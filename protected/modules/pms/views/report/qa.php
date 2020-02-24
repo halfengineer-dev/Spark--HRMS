@@ -109,32 +109,32 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'QA');
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>New Test-Request</a>',
+                'header' => '<a>New TR</a>',
                 'value' => 'New (Count)'
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>New Test-Request(Hours)</a>',
+                'header' => '<a>New TR(Hours)</a>',
                 'value' => 'New (Hours)'
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>Completed Test-Request</a>',
+                'header' => '<a>Completed TR</a>',
                 'value' => 'Completed (Count)'
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>Completed Test-Request(Hours)</a>',
+                'header' => '<a>Completed TR(Hours)</a>',
                 'value' => 'Completed (Hours)'
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>Pending Test-Request</a>',
+                'header' => '<a>Pending TR</a>',
                 'value' => 'Pending (Count)'
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>Pending Test-Request(Hours)</a>',
+                'header' => '<a>Pending TR(Hours)</a>',
                 'value' => 'Pending (Hours)'
             ]
         ]

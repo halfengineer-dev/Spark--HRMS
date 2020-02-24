@@ -1032,7 +1032,7 @@ class Request extends \app\components\TActiveRecord
             ];
             $test->andWhere([
                 'in',
-                'r.created_by_id',
+                'r.assign_to_id',
                 $users
             ]);
         }
@@ -1045,12 +1045,21 @@ class Request extends \app\components\TActiveRecord
                 $dateEnd
             ]);
         } elseif ($state == self::STATE_INPROGRESS) {
-            $test->where([
-                'r.state_id' => self::STATE_INPROGRESS
+            $test->andWhere([
+                'in',
+                'r.state_id',
+                [
+                    self::STATE_INPROGRESS
+                ]
             ]);
         } elseif ($state == self::STATE_COMPLETED) {
-            $test->where([
-                'r.state_id' => self::STATE_COMPLETED
+            $test->andWhere([
+                'in',
+                'r.state_id',
+                [
+                    self::STATE_COMPLETED,
+                    self::STATE_INREVIEW
+                ]
             ])->andWhere([
                 'between',
                 'DATE(r.end_date)',
@@ -1066,7 +1075,7 @@ class Request extends \app\components\TActiveRecord
         $test = self::find()->alias("r");
 
         if ($state == null) {
-            $test->where([
+            $test->andWhere([
                 'r.state_id' => self::STATE_REJECTED
             ])->andWhere([
                 'like',
@@ -1074,7 +1083,7 @@ class Request extends \app\components\TActiveRecord
                 $date
             ]);
         } elseif ($state == self::STATE_INPROGRESS) {
-            $test->where([
+            $test->andWhere([
                 'r.state_id' => self::STATE_INPROGRESS
             ])->andWhere([
                 'like',
@@ -1082,7 +1091,7 @@ class Request extends \app\components\TActiveRecord
                 $date
             ]);
         } elseif ($state == self::STATE_COMPLETED) {
-            $test->where([
+            $test->andWhere([
                 'r.state_id' => self::STATE_COMPLETED
             ])->andWhere([
                 'like',

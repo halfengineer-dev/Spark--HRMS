@@ -463,10 +463,11 @@ class ReportController extends TController
         if ($date == null) {
             $date = date('Y-m-d');
         }
-        $dates = [];
-        for ($i = 0; $i < $duration; $i ++) {
-            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
-        }
+        $dates = [
+            $date
+        ];
+
+        $dates[] = date('Y-m-d', strtotime(" -$duration day", strtotime($date)));
 
         $asc_dates = array_reverse($dates);
 
@@ -487,7 +488,8 @@ class ReportController extends TController
         foreach ($pcs->each() as $pc) {
             $series[$pc->id]['id'] = $pc->id;
             $series[$pc->id]['name'] = $pc;
-            $series[$pc->id]['income'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
+            $series[$pc->id]['new'] = Invoice::getExpextedTotal($asc_dates, $company_id, $pc->id);
+            $series[$pc->id]['paid'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
 
             $q = Task::getTasksPerUsersQuery($asc_dates, null, $company_id, $pc->id);
             $cn = $q->count();
@@ -504,6 +506,13 @@ class ReportController extends TController
             $series[$pc->id]['Completed (Count)'] = $cn;
             $series[$pc->id]['Completed (Hours)'] = $hn;
 
+            $q = ProjectStatus::getDailyTimeQuery($asc_dates, $company_id, null, $pc->id);
+            $cn = $q->count();
+            $hn = floor($q->sum('work_time') / 3600);
+
+            $series[$pc->id]['Status (Count)'] = $cn;
+            $series[$pc->id]['Status (Hours)'] = $hn;
+
             // Pending
             $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_INPROGRESS, $company_id, $pc->id);
             $cn = $q->count();
@@ -516,7 +525,7 @@ class ReportController extends TController
             'allModels' => $series
         ]);
 
-        return $this->render('team', [
+        return $this->render('pc', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'series' => $pcInvoiceData,
@@ -532,10 +541,11 @@ class ReportController extends TController
         if ($date == null) {
             $date = date('Y-m-d');
         }
-        $dates = [];
-        for ($i = 0; $i < $duration; $i ++) {
-            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
-        }
+        $dates = [
+            $date
+        ];
+        
+        $dates[] = date('Y-m-d', strtotime(" -$duration day", strtotime($date)));
 
         $asc_dates = array_reverse($dates);
 

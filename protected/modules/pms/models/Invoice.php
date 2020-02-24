@@ -531,7 +531,7 @@ class Invoice extends \app\components\TActiveRecord
         return $query;
     }
 
-    public static function getExpextedTotal($company_id = null, $manager_id = null)
+    public static function getExpextedTotal($dates, $company_id = null, $manager_id = null)
     {
         $query = self::find()->alias('i')
             ->cache()
@@ -543,7 +543,14 @@ class Invoice extends \app\components\TActiveRecord
                 self::STATE_SUBMITTED
             ]
         ]);
-
+        $dateStart = TArrayHelper::first($dates);
+        $dateEnd = TArrayHelper::first($dates);
+        $query->andWhere([
+            'between',
+            'DATE(i.invoiced_on)',
+            $dateStart,
+            $dateEnd
+        ]);
         if ($company_id != null) {
             $query->andWhere([
                 'i.company_id' => $company_id
@@ -637,26 +644,21 @@ class Invoice extends \app\components\TActiveRecord
     public static function totalPaidonDays($dates, $company_id = null, $user_id = null)
     {
         $query = self::find()->alias('i')->cache();
+
         $dateStart = TArrayHelper::first($dates);
         $dateEnd = TArrayHelper::first($dates);
+
         $query->andWhere([
             'i.state_id' => self::STATE_PAID
         ]);
-        if (is_array($dates)) {
-            $query->andWhere([
-                'between',
-                'DATE(i.paid_on)',
-                $dateStart,
-                $dateEnd
-            ]);
-        } else {
-            $query->andWhere([
-                'between',
-                'DATE(i.paid_on)',
-                $dateStart,
-                $dateEnd
-            ]);
-        }
+
+        $query->andWhere([
+            'between',
+            'DATE(i.paid_on)',
+            $dateStart,
+            $dateEnd
+        ]);
+
         $query->joinWith('project as p');
         if ($company_id != null) {
             $query->andWhere([

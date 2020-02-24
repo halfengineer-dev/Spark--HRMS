@@ -1457,8 +1457,8 @@ class Task extends \app\components\TActiveRecord
     public static function getTasksPerUsersQuery($dates, $state = null, $company_id = null, $users = null)
     {
         $dateStart = TArrayHelper::first($dates);
-
         $dateEnd = TArrayHelper::first($dates);
+        
         $query = self::find()->alias('t');
         $query->joinWith('project as p');
         if ($company_id != null) {
@@ -1472,7 +1472,7 @@ class Task extends \app\components\TActiveRecord
             ];
             $query->andWhere([
                 'in',
-                't.created_by_id',
+                'p.manager_id',
                 $users
             ]);
         }

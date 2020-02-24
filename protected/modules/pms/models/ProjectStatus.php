@@ -20,6 +20,7 @@ use app\modules\pms\models\Timer as PmsTimer;
 use app\modules\qa\models\Timer as QaTimer;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\components\helpers\TArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -682,20 +683,31 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $work_time;
     }
 
-    public static function getDailyTimeQuery($date, $company_id = null, $client = null)
+    public static function getDailyTimeQuery($date, $company_id = null, $client = null, $manager_id = null)
     {
-        if ($date == null) {
-            $date = date('Y-m-d');
-        }
+        $dateStart = TArrayHelper::first($date);
+        $dateEnd = TArrayHelper::first($date);
 
         $query = self::find()->cache();
         $query->where([
-            'like',
+            'between',
             'date',
-            $date
+            $dateStart,
+            $dateEnd
         ]);
+
         $query->joinWith('project as p');
 
+        if ($manager_id !== null) {
+            $manager_id = is_array($manager_id) ? $manager_id : [
+                $manager_id
+            ];
+            $query->andWhere([
+                'in',
+                'p.manager_id',
+                $manager_id
+            ]);
+        }
         if ($company_id !== null) {
             $query->andWhere([
                 'p.company_id' => $company_id

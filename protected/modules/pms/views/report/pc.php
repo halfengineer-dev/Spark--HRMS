@@ -109,8 +109,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>Income (USD)</a>',
-                'value' => 'income'
+                'header' => '<a>New (USD)</a>',
+                'value' => 'new'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Paid (USD)</a>',
+                'value' => 'paid'
             ],
             [
                 'class' => 'app\components\TSumColumn',
@@ -119,18 +124,28 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>New Tasks(Hours)</a>',
+                'header' => '<a>New (Hours)</a>',
                 'value' => 'New (Hours)'
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>Completed Tasks</a>',
+                'header' => '<a>Completed </a>',
                 'value' => 'Completed (Count)'
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>Completed Tasks(Hours)</a>',
+                'header' => '<a>Completed (Hours)</a>',
                 'value' => 'Completed (Hours)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Status (Count)</a>',
+                'value' => 'Status (Count)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Status (Hours)</a>',
+                'value' => 'Status (Hours)'
             ],
             [
                 'class' => 'app\components\TSumColumn',
