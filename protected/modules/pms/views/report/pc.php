@@ -103,9 +103,23 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
         ],
         'enableRowClick' => false,
         'columns' => [
+
+            'id',
             [
                 'header' => '<a>PC</a>',
+                'format' => 'raw',
                 'value' => 'name'
+            ],
+
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Projects</a>',
+                'value' => 'projects'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Release</a>',
+                'value' => 'releases'
             ],
             [
                 'class' => 'app\components\TSumColumn',

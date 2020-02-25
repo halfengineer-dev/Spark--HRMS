@@ -60,6 +60,8 @@ use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use app\modules\pms\models\SkillProject;
 use app\modules\employee\models\Skill;
+use app\components\helpers\TArrayHelper;
+use app\modules\pms\models\ReleaseSheetItem;
 
 /**
  * This is the model class for table "tbl_user".
@@ -410,14 +412,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'id' => SORT_DESC
         ]);
     }
+
     public function getPendingTasks()
     {
         return $this->getTasks()->andWhere([
             'state_id' => Task::STATE_ASSIGNED,
             'state_id' => Task::STATE_INPROGRESS,
-            'state_id' => Task::STATE_NEW,
+            'state_id' => Task::STATE_NEW
         ]);
     }
+
     public function getProjectsManaged()
     {
         return $this->hasMany(Project::className(), [
@@ -429,6 +433,28 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 Project::STATE_CLOSED,
                 Project::STATE_FAILED
             ]
+        ]);
+    }
+
+    public function myReleases($dates = null)
+    {
+        if ($dates == null) {
+            $dates = date('Y-m-d');
+        }
+        $dateStart = TArrayHelper::first($dates);
+        $dateEnd = TArrayHelper::last($dates);
+
+        return ReleaseSheetItem::find()->andWhere([
+            'in',
+            'project_id',
+            $this->getProjectsManaged()
+                ->select('id')
+        ])
+            ->andWhere([
+            'between',
+            'release_date',
+            $dateStart,
+            $dateEnd
         ]);
     }
 
@@ -2880,7 +2906,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'created_by_id' => 'id'
         ]);
     }
-
 
     /**
      *

@@ -33,6 +33,7 @@ use app\modules\qa\models\search\Request as RequestSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
+use app\modules\pms\models\ReleaseSheetItem;
 
 class ReportController extends TController
 {
@@ -463,13 +464,13 @@ class ReportController extends TController
         if ($date == null) {
             $date = date('Y-m-d');
         }
-        
-        $days  = ($duration - 1);
+
+        $days = ($duration - 1);
         $asc_dates = [];
 
         $asc_dates[] = date('Y-m-d', strtotime("-$days days", strtotime($date)));
         $asc_dates[] = $date;
-        //$asc_dates = array_unique($asc_dates);
+        // $asc_dates = array_unique($asc_dates);
 
         $pcs = Department::findByTitle('PC')->getUsers();
 
@@ -477,7 +478,9 @@ class ReportController extends TController
 
         foreach ($pcs->each() as $pc) {
             $series[$pc->id]['id'] = $pc->id;
-            $series[$pc->id]['name'] = $pc;
+            $series[$pc->id]['name'] = $pc->linkify();
+            $series[$pc->id]['projects'] = $pc->getProjectsManaged()->count();
+            $series[$pc->id]['releases'] = $pc->myReleases($asc_dates)->count();
             $series[$pc->id]['new'] = Invoice::getExpextedTotal($asc_dates, $company_id, $pc->id);
             $series[$pc->id]['paid'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
 
