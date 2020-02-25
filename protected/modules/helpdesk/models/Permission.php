@@ -11,7 +11,6 @@
  */
 namespace app\modules\helpdesk\models;
 
-use Mpdf\QrCode\Output\Html;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\Department;
 use app\models\EmailQueue;
@@ -19,6 +18,7 @@ use app\models\User;
 use app\modules\notification\models\Notification;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\helpers\Html;
 
 /**
  * This is the model class for table "tbl_helpdesk_permission".
