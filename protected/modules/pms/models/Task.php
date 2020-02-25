@@ -265,12 +265,7 @@ class Task extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->start_date)) {
-                $this->start_date = date('Y-m-d');
-            }
-            if (empty($this->end_date)) {
-                $this->end_date = date('Y-m-d');
-            }
+
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
@@ -708,7 +703,8 @@ class Task extends \app\components\TActiveRecord
 
                     break;
                 case self::STATE_INPROGRESS:
-                    // $this->start_date = date("Y-m-d H:i:s");
+                    $this->start_date = date("Y-m-d H:i:s");
+                    $this->end_date = null;
                     break;
                 case self::STATE_UNDERREVIEW:
                     if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRole("Manager"))) {
