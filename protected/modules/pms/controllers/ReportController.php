@@ -463,11 +463,13 @@ class ReportController extends TController
         if ($date == null) {
             $date = date('Y-m-d');
         }
+        
+        $days  = ($duration - 1);
         $asc_dates = [];
 
-        $asc_dates[] = date('Y-m-d', strtotime("-$duration days", strtotime($date)));
-
+        $asc_dates[] = date('Y-m-d', strtotime("-$days days", strtotime($date)));
         $asc_dates[] = $date;
+        //$asc_dates = array_unique($asc_dates);
 
         $pcs = Department::findByTitle('PC')->getUsers();
 
