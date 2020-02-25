@@ -421,9 +421,16 @@ class Post extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        return true;
+        if (User::isAdmin())
+            return true;
+            
+            if (User::hasRankGreaterThan(10000)) {
+                return true;
+            }
+            
+            return false;
     }
-
+    
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
