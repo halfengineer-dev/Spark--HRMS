@@ -283,15 +283,19 @@ class TaskController extends TController
         if ($model->state_id == Task::STATE_CLOSED)
             throw new HttpException(403, Yii::t('app', 'You are not allowed to Reassign Close Task.'));
         $post = Yii::$app->request->post();
+        
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        
         $oldEndDate = strtotime($model->end_date);
         $currentDate = strtotime(date('Y-m-d'));
+        
         if ($oldEndDate < $currentDate) {
             $model->end_date = date('Y-m-d', strtotime('+1 day'));
         }
+        $model->old_assign_to_id = $model->assign_to_id;
         if ($model->load($post)) {
             if ($model->state_id == Task::STATE_NEW) {
                 $model->state_id = Task::STATE_ASSIGNED;

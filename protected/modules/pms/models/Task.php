@@ -60,6 +60,8 @@ use yii\helpers\Url;
 class Task extends \app\components\TActiveRecord
 {
 
+    public $old_assign_to_id = null;
+    
     const PRIORITY_MEDIUM = 0;
 
     const PRIORITY_LOW = 1;
