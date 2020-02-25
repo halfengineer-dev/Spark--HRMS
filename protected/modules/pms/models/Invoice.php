@@ -563,7 +563,6 @@ class Invoice extends \app\components\TActiveRecord
                 'p.manager_id' => $manager_id
             ]);
         }
-        self::logQuery($query);
         return self::getTotalAmount($query);
     }
 

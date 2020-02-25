@@ -497,6 +497,7 @@ class ReportController extends TController
             $series[$pc->id]['Completed (Hours)'] = $hn;
 
             $q = ProjectStatus::getDailyTimeQuery($asc_dates, $company_id, null, $pc->id);
+            ProjectStatus::logQuery($q);
             $cn = $q->count();
             $hn = floor($q->sum('work_time') / 3600);
 

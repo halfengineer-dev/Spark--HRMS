@@ -1466,7 +1466,7 @@ class Task extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        if ($users !== null) {
+        if (!empty($users)) {
             $users = is_array($users) ? $users : [
                 $users
             ];

@@ -698,7 +698,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
         $query->joinWith('project as p');
 
-        if ($manager_id !== null) {
+        if (! empty($manager_id)) {
             $manager_id = is_array($manager_id) ? $manager_id : [
                 $manager_id
             ];
@@ -708,12 +708,12 @@ class ProjectStatus extends \app\components\TActiveRecord
                 $manager_id
             ]);
         }
-        if ($company_id !== null) {
+        if (! empty($company_id)) {
             $query->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
-        if ($client !== null) {
+        if (! empty($client)) {
             if ($client == 1) {
                 $query->andWhere([
                     'in',
