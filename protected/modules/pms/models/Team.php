@@ -119,7 +119,8 @@ class Team extends \app\components\TActiveRecord
                 'unique',
                 'skipOnError' => true,
                 'targetAttribute' => [
-                    'project_id'
+                    'project_id',
+                    'user_id'
                 ]
             ],
             [
