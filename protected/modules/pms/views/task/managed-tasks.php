@@ -101,6 +101,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 }
             ],
             [
+                'attribute' => 'assign_to_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('assign_to_id');
+                }
+            ],
+            [
                 'header' => '<a>Timer Status</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -117,6 +124,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             ],
             'EstimatedTime',
             'ActualTime',
+            
             'end_date:datetime',
             'created_on:datetime',
             [
