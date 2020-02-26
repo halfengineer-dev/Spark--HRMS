@@ -180,7 +180,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function __toString()
     {
-        return (string) $this->full_name . '[' . $this->department . ']';
+        return (string) $this->full_name . ' [' . $this->department . ']';
     }
 
     public static function getStateOptions()
