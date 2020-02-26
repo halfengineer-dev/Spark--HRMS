@@ -704,7 +704,7 @@ class Task extends \app\components\TActiveRecord
                     break;
                 case self::STATE_INPROGRESS:
                     $this->start_date = date("Y-m-d H:i:s");
-                    $this->end_date = null;
+                    //$this->end_date = null;
                     break;
                 case self::STATE_UNDERREVIEW:
                     if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRole("Manager"))) {
@@ -1001,7 +1001,7 @@ class Task extends \app\components\TActiveRecord
         $data = self::getMy($user_id);
         $data->andWhere([
             '<=',
-            'start_date',
+            'DATE(start_date)',
             date('Y-m-d')
         ]);
 
@@ -1024,7 +1024,7 @@ class Task extends \app\components\TActiveRecord
         $request = Request::getMy($user_id);
         $request->andWhere([
             '<=',
-            'start_date',
+            'DATE(start_date)',
             date('Y-m-d')
         ]);
         if ($request->count()) {
