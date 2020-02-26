@@ -26,7 +26,6 @@ class Team extends TeamModel
                 [
                     'id',
                     'project_id',
-
                     'created_by_id'
                 ],
                 'integer'

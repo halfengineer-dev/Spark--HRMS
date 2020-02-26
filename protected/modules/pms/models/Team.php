@@ -114,6 +114,16 @@ class Team extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'user_id'
+                ],
+                'unique',
+                'skipOnError' => true,
+                'targetAttribute' => [
+                    'project_id'
+                ]
+            ],
+            [
+                [
                     'project_id'
                 ],
                 'exist',
@@ -300,7 +310,7 @@ class Team extends \app\components\TActiveRecord
         ]);
         return $query;
     }
-    
+
     public static function managedProjects()
     {
         $query = self::find()->select('project_id')->andWhere([
@@ -308,11 +318,11 @@ class Team extends \app\components\TActiveRecord
         ]);
         return $query;
     }
-    
+
     public static function pendingStatus()
     {
         $query = ProjectStatus::find()->select('project_id')->andwhere([
-            'manager_id' => Yii::$app->user->id,
+            'manager_id' => Yii::$app->user->id
         ]);
         return $query;
     }
@@ -333,7 +343,6 @@ class Team extends \app\components\TActiveRecord
             $model->save();
         }
     }
-
 
     public function getWorkTime()
     {
@@ -369,7 +378,7 @@ class Team extends \app\components\TActiveRecord
 
     public static function todo($query)
     {
-        //$departmentPC = Department::findByTitle('PC');
+        // $departmentPC = Department::findByTitle('PC');
         $date = date('Y-m-d');
         $department = Yii::$app->user->identity->department;
         $from = Yii::$app->user->identity->email;
@@ -382,9 +391,8 @@ class Team extends \app\components\TActiveRecord
         $to_mails = [
             $department->email
         ];
-        
-        if ( $department->type_id == Department::TYPE_TECHNICAL)
-        {
+
+        if ($department->type_id == Department::TYPE_TECHNICAL) {
             $to_mails[] = 'pc@toxsltech.com';
         }
 
