@@ -193,7 +193,7 @@ $form = TActiveForm::begin([
                 'visible' => (! $client_id),
                 'value' => function ($data) {
 
-                    return $data->getPaidInvoices();
+                    return $data->getMilestonesTotal() - $data->getPaidInvoices();
                 }
             ],
             [
