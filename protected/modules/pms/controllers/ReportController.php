@@ -470,20 +470,16 @@ class ReportController extends TController
 
         $asc_dates[] = date('Y-m-d', strtotime("-$days days", strtotime($date)));
         $asc_dates[] = $date;
+        // $asc_dates = array_unique($asc_dates);
 
-        $pcs = User::getUsersByRank(9000)->orderBy('type_id ASC');
+        $pcs = Department::findByTitle('PC')->getUsers();
 
         $series = [];
 
         foreach ($pcs->each() as $pc) {
-
-            $c = $pc->getProjectsManaged()->count();
-            if ($c <= 0) {
-                continue;
-            }
-            $series[$pc->id]['projects'] = $c;
             $series[$pc->id]['id'] = $pc->id;
             $series[$pc->id]['name'] = $pc->linkify();
+            $series[$pc->id]['projects'] = $pc->getProjectsManaged()->count();
             $series[$pc->id]['releases'] = $pc->myReleases($asc_dates)->count();
             $series[$pc->id]['new'] = Invoice::getExpextedTotal($asc_dates, $company_id, $pc->id, null);
             $series[$pc->id]['paid'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
