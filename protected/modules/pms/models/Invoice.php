@@ -531,22 +531,25 @@ class Invoice extends \app\components\TActiveRecord
         return $query;
     }
 
-    public static function getExpextedTotal($dates, $company_id = null, $manager_id = null)
+    public static function getExpextedTotal($dates, $company_id = null, $manager_id = null, $states = [
+        self::STATE_SUBMITTED
+    ])
     {
         $query = self::find()->alias('i')
             ->cache()
-            ->joinWith("project as p")
-            ->where([
-            'in',
-            'i.state_id',
-            [
-                self::STATE_SUBMITTED
-            ]
-        ]);
-            
+            ->joinWith("project as p");
+
+        if (! empty($states)) {
+            $query->where([
+                'in',
+                'i.state_id',
+                $states
+            ]);
+        }
+
         $dateStart = TArrayHelper::first($dates);
         $dateEnd = TArrayHelper::last($dates);
-        
+
         $query->andWhere([
             'between',
             'DATE(i.created_on)',
@@ -566,34 +569,7 @@ class Invoice extends \app\components\TActiveRecord
         return self::getTotalAmount($query);
     }
 
-    public static function getPaid($id = null)
-    {
-        if ($id != null) {
-            $data = self::find()->select('amount')
-                ->where([
-                'project_id' => $id,
-                'state_id' => self::STATE_PAID
-            ])
-                ->sum();
-
-            return $data;
-        }
-        $query = self::find()->select('amount')
-            ->where([
-            'project_id' => $id,
-            'state_id' => self::STATE_PAID
-        ])
-            ->all();
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
-        return $dataProvider;
-    }
+ 
 
     public static function getDailyExpected($date, $company_id = null)
     {
