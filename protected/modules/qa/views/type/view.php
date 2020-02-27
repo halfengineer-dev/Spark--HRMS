@@ -44,9 +44,10 @@ echo \app\components\TDetailView::widget([
             'created_on:datetime'
         ]
     ])?>
+     <?php  echo $model->description;?>
 </div>
 	</div>
-    <?php  echo $model->description;?>
+   
 <?php
 
 echo UserAction::widget([
