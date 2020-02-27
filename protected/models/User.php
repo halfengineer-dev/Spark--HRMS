@@ -2985,11 +2985,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function getUsersByRank($l = 0, $h = 100000)
     {
-        $query = User::find()->alias('u')
+        $query = User::find()->active()
             ->cache()
-            ->where([
-            'u.state_id' => User::STATE_ACTIVE
-        ])
             ->joinWith('role as r')
             ->andWhere([
             'between',
@@ -2997,7 +2994,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $l,
             $h
         ])
-            ->orderBy('u.full_name ASC');
+            ->orderBy('full_name ASC');
 
         return $query;
     }
