@@ -61,7 +61,7 @@ class Task extends \app\components\TActiveRecord
 {
 
     public $old_assign_to_id = null;
-    
+
     const PRIORITY_MEDIUM = 0;
 
     const PRIORITY_LOW = 1;
@@ -704,7 +704,7 @@ class Task extends \app\components\TActiveRecord
                     break;
                 case self::STATE_INPROGRESS:
                     $this->start_date = date("Y-m-d H:i:s");
-                    //$this->end_date = null;
+                    // $this->end_date = null;
                     break;
                 case self::STATE_UNDERREVIEW:
                     if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRole("Manager"))) {
@@ -1301,18 +1301,20 @@ class Task extends \app\components\TActiveRecord
 
     public function getActualTime()
     {
-        $this->actual_time = $this->getTimers()
-            ->where([
-            'state_id' => Timer::STATE_STOP
-        ])
-            ->sum('work_time');
+        if ($this->state_id == Task::STATE_INPROGRESS) {
+            $this->actual_time = $this->getTimers()
+                ->where([
+                'state_id' => Timer::STATE_STOP
+            ])
+                ->sum('work_time');
 
-        if (is_null($this->actual_time)) {
-            $this->actual_time = 0;
+            if (is_null($this->actual_time)) {
+                $this->actual_time = 0;
+            }
+            $this->updateAttributes([
+                'actual_time'
+            ]);
         }
-        $this->updateAttributes([
-            'actual_time'
-        ]);
 
         return Yii::$app->formatter->asDuration($this->actual_time);
     }
@@ -1456,7 +1458,7 @@ class Task extends \app\components\TActiveRecord
     {
         $dateStart = TArrayHelper::first($dates);
         $dateEnd = TArrayHelper::last($dates);
-        
+
         $query = self::find()->alias('t');
         $query->joinWith('project as p');
         if ($company_id != null) {
@@ -1464,7 +1466,7 @@ class Task extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        if (!empty($users)) {
+        if (! empty($users)) {
             $users = is_array($users) ? $users : [
                 $users
             ];
@@ -1509,7 +1511,7 @@ class Task extends \app\components\TActiveRecord
             ]);
         }
 
-        //self::logQuery($query);exit;
+        // self::logQuery($query);exit;
         return $query;
     }
 
