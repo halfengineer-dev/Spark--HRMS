@@ -19,7 +19,7 @@ return [
     'it_email'  => 'it@toxsltech.com',
     //'domain' => 'promis.one',
     'extBaseUrl' => 'http://192.168.10.33/',
-    'bug-report-link' => 'http://192.168.10.33/qa/issue/add/23668',
+    'bug-report-link' => 'http://192.168.10.33/helpdesk/ticket/category/6',
     'bsVersion' => '4.3.1',
     'bsDependencyEnabled' => false,  
 ];
