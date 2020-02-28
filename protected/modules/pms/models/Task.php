@@ -348,14 +348,14 @@ class Task extends \app\components\TActiveRecord
                 'titleUniqueCheck',
                 'on' => "add"
             ],
-            [
-                'end_date',
-                'compare',
-                'compareAttribute' => 'start_date',
-                'operator' => '>=',
-                'message' => "End date can not be less than Start date.",
-                'type' => 'date'
-            ],
+//             [
+//                 'end_date',
+//                 'compare',
+//                 'compareAttribute' => 'start_date',
+//                 'operator' => '>=',
+//                 'message' => "End date can not be less than Start date.",
+//                 'type' => 'date'
+//             ],
             [
                 [
                     'title',
@@ -1262,7 +1262,7 @@ class Task extends \app\components\TActiveRecord
     public function validateTime($attribute, $params)
     {
         $valid = true;
-        $timecheck = '0:30';
+        $timecheck = '0:15';
         $time1 = strtotime($timecheck) - strtotime('TODAY');
         $time2 = $this->estimated_time;
         if (strstr($this->estimated_time, ':')) {
@@ -1270,7 +1270,7 @@ class Task extends \app\components\TActiveRecord
         }
 
         if ($time2 < $time1) {
-            $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 30 minutes'));
+            $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 15 minutes'));
             $valid = false;
         }
         return $valid;
