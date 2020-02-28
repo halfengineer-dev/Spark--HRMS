@@ -348,14 +348,14 @@ class Task extends \app\components\TActiveRecord
                 'titleUniqueCheck',
                 'on' => "add"
             ],
-//             [
-//                 'end_date',
-//                 'compare',
-//                 'compareAttribute' => 'start_date',
-//                 'operator' => '>=',
-//                 'message' => "End date can not be less than Start date.",
-//                 'type' => 'date'
-//             ],
+            // [
+            // 'end_date',
+            // 'compare',
+            // 'compareAttribute' => 'start_date',
+            // 'operator' => '>=',
+            // 'message' => "End date can not be less than Start date.",
+            // 'type' => 'date'
+            // ],
             [
                 [
                     'title',
@@ -1019,7 +1019,7 @@ class Task extends \app\components\TActiveRecord
             }
             $html .= '</ul>';
 
-            $html = '<h4> Tasks [' . \Yii::$app->formatter->asDuration($data->sum('estimated_time')) . '] </h4>' . $html;
+            $html = '<h4> Tasks [' . \Yii::$app->formatter->asHours($data->sum('estimated_time')) . '] </h4>' . $html;
         }
         $request = Request::getMy($user_id);
         $request->andWhere([
