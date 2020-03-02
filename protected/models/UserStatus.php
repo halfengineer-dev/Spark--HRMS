@@ -17,10 +17,10 @@ use app\modules\employee\models\Profile;
 use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\modules\pms\models\ProjectStatus;
 
 /**
  * This is the model class for table "tbl_user_status".

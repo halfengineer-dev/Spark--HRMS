@@ -347,7 +347,7 @@ class SkillProjectController extends TController
                 {
                     if (isset($model->project_id)) {
                         $this->menu['add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),
                             'url' => [
                                 'add',

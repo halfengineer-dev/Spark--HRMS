@@ -18,7 +18,9 @@ use yii\widgets\Pjax;
 					<li>
 		<?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
+    echo Html::a($menu['label'], $menu['url'], [
+        'class' => 'btn btn-success'
+    ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 	</li>
 				</ul>
@@ -50,7 +52,7 @@ if (! empty($menu))
                             },
                             'visible' => empty($menu)
                         ],
-                       // 'content:html',
+                        // 'content:html',
                         [
                             'attribute' => 'state_id',
                             'format' => 'raw',
@@ -72,7 +74,7 @@ if (! empty($menu))
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('created_by_id');
                             },
-                            'visible' => !empty($menu)
+                            'visible' => ! empty($menu)
                         ],
                         'created_on:datetime',
 

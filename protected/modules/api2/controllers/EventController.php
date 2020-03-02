@@ -16,6 +16,7 @@ use app\modules\attendance\models\AccessCard;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Machine;
 use app\models\User;
+use app\modules\attendance\models\Record;
 
 /**
  * UserController implements the API actions for User model.
@@ -122,6 +123,11 @@ class EventController extends ApiTxController
                 'user_id' => $model->user_id,
                 'date' => date("Y-m-d")
             ])->one();
+
+            if (! $model->save()) {
+                $response['error'] = 'This operation is not allowed';
+                $response['status'] = '400';
+            }
             if (empty($firstPunch)) {
                 $today = date('Y-m-d') . " " . '09:30';
                 $lateDuration = strtotime(date('Y-m-d H:i')) - strtotime($today);
@@ -129,8 +135,9 @@ class EventController extends ApiTxController
                     $late = \Yii::$app->formatter->asHours($lateDuration);
                     $response['msg'] = 'You are ' . $late . " late";
                 }
+
+                $response['record'] = Record::updateAttendance($model);
             }
-            $model->save();
             $response['event'] = $model;
         }
         return $response;

@@ -306,6 +306,7 @@ class Event extends \app\components\TActiveRecord
         return true;
     }
 
+
     public function asJson($with_relations = false)
     {
         $json = [];

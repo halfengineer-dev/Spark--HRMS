@@ -57,7 +57,7 @@ class Feedback extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->month_year . ':' . $this->goal->user;
+        return (string) $this->month_year . ':' . $this->goal;
     }
 
     public function isAllowed()

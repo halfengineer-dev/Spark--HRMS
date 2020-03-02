@@ -1,4 +1,5 @@
 <?php
+use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -29,7 +30,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 				<h1 class="pull-left"><?php echo Yii::t('app','Helpdesk');?> </h1>
 			</div>
 			<div class="text-right">
-        		<?php echo Html::a('',Url::toRoute(['type/add']),['class'=>'fa fa-plus btn-warning btn mb-20','id'=>"bulk_delete_session-grid"])?>
+        		<?php if(User::isAdmin()){?> <?php echo Html::a('',Url::toRoute(['type/add']),['class'=>'fa fa-plus btn-warning btn mb-20','id'=>"bulk_delete_session-grid"])?>
+        			 <?php }?>	
         </div>
 		</div>
 	</div>

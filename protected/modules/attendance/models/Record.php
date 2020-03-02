@@ -18,6 +18,7 @@ use Exception;
 use Yii;
 use yii\data\ActiveDataProvider;
 use attendance;
+use app\modules\employee\models\Roaster;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -829,6 +830,31 @@ class Record extends \app\components\TActiveRecord
             $date
         ]);
         return $records->count();
+    }
+
+    public static function updateAttendance($event)
+    {
+        $records = Record::find()->where([
+            'user_id' => $event->user_id,
+            'day' => $event->date
+        ])->one();
+
+        if (! empty($records)) {
+            return $records;
+        }
+        if (! $event->user->profile->currentRoaster) {
+            Roaster::add($event->user);
+            // $event->user->profile->addRoaster();
+        }
+        $model = new Record();
+        $model->day = $event->date;
+        $model->user_id = $event->user_id;
+        $model->state_id = self::STATE_PRESENT;
+        $model->in_time = strtotime($event->created_on);
+        $model->is_verified = self::IS_VERIFIED;
+        $model->type_id = self::TYPE_AUTO;
+        $model->save();
+        return $model;
     }
 
     public function syncUserAttendance()

@@ -12,12 +12,37 @@
 namespace app\modules\hris\controllers;
 
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * Default controller for the `hris` module
  */
 class DefaultController extends TController
 {
+
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'index'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'Directors'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
 
     /**
      * Renders the index view for the module

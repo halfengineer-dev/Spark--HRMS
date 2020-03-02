@@ -18,7 +18,6 @@ use app\components\filters\AccessRule;
 use app\models\Department;
 use app\models\User;
 use app\modules\attendance\models\LeaveRequest;
-use app\modules\attendance\models\Record;
 use app\modules\attendance\models\search\LeaveRequest as LeaveRequestSearch;
 use app\modules\attendance\models\search\Record as RecordSearch;
 use Yii;
@@ -52,9 +51,19 @@ class LeaveRequestController extends TController
                             return User::isAdmin();
                         }
                     ],
+
                     [
                         'actions' => [
-                            'index',
+                            'index'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=5000'
+                        ]
+                    ],
+
+                    [
+                        'actions' => [
                             'add',
                             'view',
                             'update',
