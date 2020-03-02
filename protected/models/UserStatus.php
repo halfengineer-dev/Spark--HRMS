@@ -456,17 +456,17 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function getWorkTime()
     {
-        return Yii::$app->formatter->asDuration($this->work_time);
+        return Yii::$app->formatter->asHours($this->work_time);
     }
 
     public function getExtraTime()
     {
-        return Yii::$app->formatter->asDuration($this->extra_time);
+        return Yii::$app->formatter->asHours($this->extra_time);
     }
 
     public function getFinalTime()
     {
-        return Yii::$app->formatter->asDuration($this->final_time);
+        return Yii::$app->formatter->asHours($this->final_time);
     }
 
     public function validateExtraWork($attribute)
@@ -504,7 +504,7 @@ class UserStatus extends \app\components\TActiveRecord
                 }
 
                 if ($this->final_time > $max_time) {
-                    $this->addError('final_time', $this->getAttributeLabel('Working hours ( Work Time + Extra Time ) should not be greater than ' . Yii::$app->formatter->asDuration($max_time)));
+                    $this->addError('final_time', $this->getAttributeLabel('Working hours ( Work Time + Extra Time ) should not be greater than ' . Yii::$app->formatter->asHours($max_time)));
                     $valid = false;
                 } else {
 

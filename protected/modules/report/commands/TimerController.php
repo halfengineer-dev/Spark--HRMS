@@ -55,7 +55,7 @@ class TimerController extends TConsoleController
             ]);
 
             $data[$modelClass::label(2)]['count'] = $query->count();
-            $data[$modelClass::label(2)]['actual_time'] = \Yii::$app->formatter->asDuration($query->sum('actual_time'));
+            $data[$modelClass::label(2)]['actual_time'] = \Yii::$app->formatter->asHours($query->sum('actual_time'));
         }
         
         $html = TEmailTemplateHelper::renderFile('@app/modules/report/template/summary.php', [

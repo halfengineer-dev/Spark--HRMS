@@ -871,7 +871,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public static function convert_seconds($time)
     {
-        return Yii::$app->formatter->asDuration($time);
+        return Yii::$app->formatter->asHours($time);
     }
 
     public function getActualTime()
@@ -889,7 +889,7 @@ class Ticket extends \app\components\TActiveRecord
             'actual_time'
         ]);
 
-        return Yii::$app->formatter->asDuration($this->actual_time);
+        return Yii::$app->formatter->asHours($this->actual_time);
     }
 
     public function stopTimer()
@@ -993,7 +993,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getEstimatedTime()
     {
-        return Yii::$app->formatter->asDuration($this->estimated_time);
+        return Yii::$app->formatter->asHours($this->estimated_time);
     }
 
     public function validateTime($attribute, $params)
@@ -1062,7 +1062,7 @@ class Ticket extends \app\components\TActiveRecord
                 $badge = $ticket->getTimerStatus();
                 $html .= '<li title="' . $ticket->title . '">';
 
-                $html .= $ticket->linkify('Ticket -' . $ticket->id) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [ ' . date('Y-m-d', strtotime($ticket->start_date)) . ' => ' . date('Y-m-d', strtotime($ticket->start_date)) . ' ] [' . \Yii::$app->formatter->asDuration($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . $badge . $ticket->getStateBadge();
+                $html .= $ticket->linkify('Ticket -' . $ticket->id) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [ ' . date('Y-m-d', strtotime($ticket->start_date)) . ' => ' . date('Y-m-d', strtotime($ticket->start_date)) . ' ] [' . \Yii::$app->formatter->asHours($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . $badge . $ticket->getStateBadge();
                 if ($ticket->isDelayed()) {
                     $html .= " <span class='badge badge-danger'> Delayed </span> &nbsp;";
                 }
@@ -1071,7 +1071,7 @@ class Ticket extends \app\components\TActiveRecord
             }
             $html .= '</ul>';
 
-            $html = '<h4> Tickets [' . \Yii::$app->formatter->asDuration($data->sum('estimated_time')) . ']</h4>' . $html;
+            $html = '<h4> Tickets [' . \Yii::$app->formatter->asHours($data->sum('estimated_time')) . ']</h4>' . $html;
         }
 
         return $html;
