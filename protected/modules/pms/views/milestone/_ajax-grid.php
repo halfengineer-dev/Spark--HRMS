@@ -18,7 +18,9 @@ use yii\widgets\Pjax;
 			<div class="col-md-12">
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'],['class'=>'btn btn-success'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
+    echo Html::a($menu['label'], $menu['url'], [
+        'class' => 'btn btn-success'
+    ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 </div>
 		</div>
@@ -55,7 +57,7 @@ if (! empty($menu))
                         'is_extended:boolean',
                         /* 'description:html',*/
                          'planned_start_date:date',
-                        'estimated_time',
+                        'estimatedTime',
                         'planned_end_date:date',
                         'actual_start_date:datetime',
                         'actual_end_date:datetime',
@@ -77,9 +79,9 @@ if (! empty($menu))
                             'attribute' => 'type_id',
                             'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                             'value' => function ($data) {
-                            return $data->getType();
+                                return $data->getType();
                             }
-                            ],
+                        ],
                        
                         /* [
                             'attribute' => 'currency_type_id',
