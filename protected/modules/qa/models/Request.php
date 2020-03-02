@@ -1163,7 +1163,7 @@ class Request extends \app\components\TActiveRecord
             'actual_time'
         ]);
 
-        return Yii::$app->formatter->asDuration($this->actual_time); // gmdate("H:i:s", $this->actual_time);
+        return Yii::$app->formatter->asHours($this->actual_time); // gmdate("H:i:s", $this->actual_time);
     }
 
     public function isAllowed()
@@ -1232,6 +1232,6 @@ class Request extends \app\components\TActiveRecord
             'actual_time'
         ]);
 
-        return Yii::$app->formatter->asDuration($this->actual_time);
+        return Yii::$app->formatter->asHours($this->actual_time);
     }
 }

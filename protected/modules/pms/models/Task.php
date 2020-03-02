@@ -1014,7 +1014,7 @@ class Task extends \app\components\TActiveRecord
                 if ($task->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
-                $html .= $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project . ' [ ' . date('Y-m-d', strtotime($task->start_date)) . ' => ' . date('Y-m-d', strtotime($task->end_date)) . ' ] [' . \Yii::$app->formatter->asDuration($task->estimated_time) . '] ' . ' ] [' . $task->getPriority() . '] ' . $badge . $task->getStateBadge();
+                $html .= $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project . ' [ ' . date('Y-m-d', strtotime($task->start_date)) . ' => ' . date('Y-m-d', strtotime($task->end_date)) . ' ] [' . \Yii::$app->formatter->asHours($task->estimated_time) . '] ' . ' ] [' . $task->getPriority() . '] ' . $badge . $task->getStateBadge();
                 $html .= '</li>';
             }
             $html .= '</ul>';
@@ -1296,7 +1296,7 @@ class Task extends \app\components\TActiveRecord
 
     public function getEstimatedTime()
     {
-        return Yii::$app->formatter->asDuration($this->estimated_time);
+        return Yii::$app->formatter->asHours($this->estimated_time);
     }
 
     public function getActualTime()
@@ -1316,7 +1316,7 @@ class Task extends \app\components\TActiveRecord
             ]);
         }
 
-        return Yii::$app->formatter->asDuration($this->actual_time);
+        return Yii::$app->formatter->asHours($this->actual_time);
     }
 
     public function isDelayed()

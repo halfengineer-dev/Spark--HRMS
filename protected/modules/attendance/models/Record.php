@@ -513,10 +513,10 @@ class Record extends \app\components\TActiveRecord
     public function getTotalWorkHours()
     {
         if ($this->total_time) {
-            return Yii::$app->formatter->asDuration($this->total_time);
+            return Yii::$app->formatter->asHours($this->total_time);
         }
         if ($this->in_time) {
-            return \Yii::$app->formatter->asDuration(strtotime(date('Y-m-d H:i:s')) - $this->in_time);
+            return \Yii::$app->formatter->asHours(strtotime(date('Y-m-d H:i:s')) - $this->in_time);
         }
     }
 
@@ -1046,7 +1046,7 @@ class Record extends \app\components\TActiveRecord
             if ($time) {
                 return $total / $query->count();
             }
-            return \Yii::$app->formatter->asDuration($total / $query->count());
+            return \Yii::$app->formatter->asHours($total / $query->count());
         }
     }
 

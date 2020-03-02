@@ -48,7 +48,7 @@ class TimerWidget extends TBaseWidget
                     $work_time = $time;
                 }
 
-                $work_time = Yii::$app->formatter->asDuration($work_time);
+                $work_time = Yii::$app->formatter->asHours($work_time);
             }
             return $this->render('_view', [
                 'model' => $this->model,

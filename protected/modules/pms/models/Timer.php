@@ -463,7 +463,7 @@ class Timer extends \app\components\TActiveRecord
 
     public function getWorkTime()
     {
-        return Yii::$app->formatter->asDuration($this->work_time);
+        return Yii::$app->formatter->asHours($this->work_time);
     }
 
     public function teamTimers()

@@ -696,7 +696,7 @@ class Goal extends \app\components\TActiveRecord
             if (! $count == 0)
                $avg = $total / $count;
         }
-        return Yii::$app->formatter->asDuration($avg);
+        return Yii::$app->formatter->asHours($avg);
     }
 
     public function getLeaveDays($month, $year, $range = false)
