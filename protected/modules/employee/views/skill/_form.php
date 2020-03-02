@@ -1,9 +1,8 @@
 <?php
-use yii\helpers\Html;
 use app\components\TActiveForm;
-use app\models\User;
-use kartik\select2\Select2;
 use app\modules\employee\models\Skill;
+use kartik\select2\Select2;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Skill */
@@ -33,7 +32,7 @@ echo $form->errorSummary($model);
     <?php
 
     echo $form->field($model, 'skill_id')->widget(Select2::classname(), [
-        'data' => Skill::getSkillOptions(),
+        'data' => Skill::getUserSkillOptions($model->employee_id),
         'options' => [
             'placeholder' => 'Select skill ...'
         ],

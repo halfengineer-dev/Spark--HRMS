@@ -11,9 +11,9 @@
  */
 namespace app\modules\employee\models;
 
+use app\models\User;
 use app\modules\skill\models\Skill as SkillModel;
 use Yii;
-use app\models\User;
 
 /**
  * This is the model class for table "tbl_employee_skill".
@@ -42,6 +42,20 @@ class Skill extends \app\components\TActiveRecord
     public static function getSkillOptions()
     {
         return self::listData(SkillModel::findActive()->all());
+    }
+
+    public static function getUserSkillOptions($id)
+    {
+        $ids = Skill::find()->where([
+            'employee_id' => $id
+        ])
+            ->select('skill_id')
+            ->column();
+        return self::listData(SkillModel::findActive()->where([
+            'not in',
+            'id',
+            $ids
+        ])->all());
     }
 
     const STATE_INACTIVE = 0;
@@ -190,6 +204,21 @@ class Skill extends \app\components\TActiveRecord
         return $this->hasOne(SkillModel::className(), [
             'id' => 'skill_id'
         ]);
+    }
+
+    public function getProfile()
+    {
+        $skills = Skill::find()->where([
+            'skill_id' => $this->skill_id
+        ])
+            ->select('employee_id')
+            ->column();
+        $request = Profile::find()->where([
+            'in',
+            'id',
+            $skills
+        ]);
+        return $request;
     }
 
     public static function getHasManyRelations()
