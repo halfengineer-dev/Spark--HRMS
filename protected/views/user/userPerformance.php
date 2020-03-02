@@ -21,6 +21,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Performance Summary');
 <?php
 echo TGridView::widget([
     'id' => 'export-grid-view',
+    'enableRowClick' => false,
     'dataProvider' => new ArrayDataProvider([
         'allModels' => $items,
         'pagination' => [

@@ -584,6 +584,22 @@ class Profile extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getRoasters()
+    {
+        return $this->hasMany(Roaster::className(), [
+            'user_id' => 'id'
+        ]);
+    }
+
+    public function getCurrentRoaster()
+    {
+        return Roaster::find()->active()
+            ->andWhere([
+            'user_id' => $this->id
+        ])
+            ->one();
+    }
+
     public function getUser()
     {
         return $this->hasOne(User::className(), [

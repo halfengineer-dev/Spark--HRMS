@@ -41,6 +41,7 @@ cmd($application, 'pms/client/update-total-paid');
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');
+cmd($application, 'employee/roaster/update-roasters');
 
 // Attendance
 // cmd($application, 'attendance/record/sync-attendence');

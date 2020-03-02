@@ -152,9 +152,11 @@ class SkillController extends TController
         if ($model->load($post)) {
             if (is_array($post['Skill']['skill_id'])) {
                 $skill = $post['Skill']['skill_id'];
+                $level = $post['Skill']['level_id'];
                 foreach ($skill as $value) {
                     $model = new Skill();
                     $model->skill_id = $value;
+                    $model->level_id = $level;
                     $model->employee_id = $id;
                     if (! $model->save()) {
                         self::log($model->getErrorsString());

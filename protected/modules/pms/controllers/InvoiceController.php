@@ -93,8 +93,7 @@ class InvoiceController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
-            if (!$project->isAllowed())
-            {
+            if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $searchModel->project_id = $project->id;
@@ -130,7 +129,7 @@ class InvoiceController extends TController
         $this->updateMenuItems($model);
 
         return $this->render('view', [
-            'model' => $model,
+            'model' => $model
         ]);
     }
 
@@ -145,7 +144,7 @@ class InvoiceController extends TController
         $model = new Invoice();
         $model->loadDefaultValues();
         $model->state_id = Invoice::STATE_DRAFT;
-        //$model->paid_on = date('Y-m-d H:i:s');
+        // $model->paid_on = date('Y-m-d H:i:s');
         $model->invoiced_on = date('Y-m-d');
 
         if (is_numeric($id)) {
@@ -153,8 +152,7 @@ class InvoiceController extends TController
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            if (!$project->isAllowed())
-            {
+            if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
 
@@ -182,7 +180,6 @@ class InvoiceController extends TController
         }
 
         if ($model->load($post) && $model->save()) {
-
 
             return $this->redirect($model->getUrl());
         }
@@ -243,6 +240,7 @@ class InvoiceController extends TController
         $model->paid_on = $old->paid_on;
 
         $model->type_id = $old->type_id;
+
         $model->state_id = $old->state_id;
 
         $model->description = $old->description;
@@ -290,6 +288,7 @@ class InvoiceController extends TController
             'model' => $model
         ]);
     }
+
     public function actionPreview($id)
     {
         $model = $this->findModel($id);
@@ -298,8 +297,10 @@ class InvoiceController extends TController
             'model' => $model,
             'pdf' => false
         ]);
-        echo $html;exit;
+        echo $html;
+        exit();
     }
+
     public function actionExportPdf($id)
     {
         $model = $this->findModel($id);
@@ -336,8 +337,7 @@ class InvoiceController extends TController
             'index'
         ]);
     }
-    
-    
+
     public function actionTransaction($id)
     {
         $model = $this->findModel($id);
@@ -351,12 +351,12 @@ class InvoiceController extends TController
         }
         if ($model->load($post)) {
             $model->state_id = Invoice::STATE_PAID;
-            //$model->paid_on = date('Y-m-d H:i:s');
+            // $model->paid_on = date('Y-m-d H:i:s');
             if ($model->save()) {
                 return $this->goBack($model->getUrl());
             }
         }
-        
+
         return $this->render('transaction', [
             'model' => $model
         ]);
@@ -402,7 +402,7 @@ class InvoiceController extends TController
                 {
                     if (isset($model->project_id)) {
                         $this->menu['add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),
                             'url' => [
                                 'add',

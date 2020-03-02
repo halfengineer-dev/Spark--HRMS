@@ -45,7 +45,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('designation_id')
             ],
-            'job_description:html',
             'emp_code',
             'joining_date:date',
             'exit_date:date',
@@ -132,6 +131,7 @@ $this->context->addPanel('Families', 'families', 'Family', $model /* ,null,true 
 $this->context->addPanel('Fitnesses', 'fitnesses', 'Fitness', $model /* ,null,true */);
 $this->context->addPanel('HealthCards', 'healthCards', 'HealthCard', $model /* ,null,true */);
 $this->context->addPanel('Entities', 'entities', 'Identity', $model /* ,null,true */);
+$this->context->addPanel('Roasters', 'roasters', 'Roaster', $model /* ,null,true */);
 $this->context->addPanel('References', 'references', 'Reference', $model /* ,null,true */);
 $this->context->addPanel('Relieves', 'relieves', 'Relieve', $model /* ,null,true */);
 $this->context->addPanel('Skills', 'skills', 'Skill', $model /* ,null,true */);

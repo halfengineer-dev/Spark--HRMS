@@ -201,7 +201,7 @@
             <!--body wrapper start-->
             <section class="main_wrapper">
                <div>
-                  <div class=" mb-0 mx-3 mt-3">
+                  <div class=" mb-0 mx-3 mt-1">
                    <?= ShadowWidget::widget ()?>
                   </div>
                   <?= Workflow::widget()?>
