@@ -167,13 +167,17 @@ class MilestoneController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            $sub = 'New Milestone';
-            $content = 'A new milestone has been created for the project';
-            $model->project->sendMailToTeam($sub, $content, $model);
 
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            $model->estimated_time = Milestone::getSeconds($post['Milestone']['estimated_time']);
+            if ($model->save()) {
+                $sub = 'New Milestone';
+                $content = 'A new milestone has been created for the project';
+                $model->project->sendMailToTeam($sub, $content, $model);
+                return $this->redirect($model->getUrl());
+            }
         }
+
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
@@ -190,14 +194,21 @@ class MilestoneController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        $model->estimated_time = gmdate('H:i', $model->estimated_time);
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+
+        if ($model->load($post)) {
+            if (isset($post['Milestone']['estimated_time'])) {
+                $model->estimated_time = Milestone::getSeconds($post['Milestone']['estimated_time']);
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
@@ -245,8 +256,14 @@ class MilestoneController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+
+        if ($model->load($post)) {
+            if (isset($post['Milestone']['estimated_time'])) {
+                $model->estimated_time = Milestone::getSeconds($post['Milestone']['estimated_time']);
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [

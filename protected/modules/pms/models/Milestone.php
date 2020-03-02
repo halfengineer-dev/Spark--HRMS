@@ -181,6 +181,12 @@ class Milestone extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'estimated_time'
+                ],
+                'validateTime'
+            ],
+            [
+                [
                     'created_by_id'
                 ],
                 'exist',
@@ -310,8 +316,6 @@ class Milestone extends \app\components\TActiveRecord
             'id' => 'project_id'
         ])->cache();
     }
-
-
 
     public static function getHasManyRelations()
     {
@@ -627,7 +631,6 @@ class Milestone extends \app\components\TActiveRecord
             ]);
         }
 
-
         if ($is_extended !== null) {
             $query->andWhere([
                 'is_extended' => $is_extended
@@ -640,7 +643,7 @@ class Milestone extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        //self::logQuery($query);exit;
+        // self::logQuery($query);exit;
         return self::getTotalAmount($query);
     }
 
@@ -693,5 +696,27 @@ class Milestone extends \app\components\TActiveRecord
             return true;
         }
         return false;
+    }
+
+    public function getEstimatedTime()
+    {
+        return Yii::$app->formatter->asHours($this->estimated_time);
+    }
+
+    public function validateTime($attribute, $params)
+    {
+        $valid = true;
+        $timecheck = '0:15';
+        $time1 = strtotime($timecheck) - strtotime('TODAY');
+        $time2 = $this->estimated_time;
+        if (strstr($this->estimated_time, ':')) {
+            $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
+        }
+
+        if ($time2 < $time1) {
+            $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 15 minutes'));
+            $valid = false;
+        }
+        return $valid;
     }
 }

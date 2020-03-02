@@ -57,7 +57,7 @@ if (User::isAdmin()) {
                 }
             ],
             'is_extended:boolean',
-            'estimated_time',
+            'estimatedTime',
             /* 'description:html',*/
             /* 'planned_start_date:date',*/
             'planned_end_date:date',
