@@ -1,7 +1,9 @@
 <?php
 use app\base\BasePageHeader;
-use app\components\TActiveForm;
+use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
+use yii\helpers\Url;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -41,36 +43,85 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Reassign');
 		<div class="content-section clearfix">
 			<div class="card-body">
 
-    <?php
-    $form = TActiveForm::begin([
-        // 'layout' => 'horizontal',
-        'id' => 'ticket-form',
-        'options' => [
-            'class' => 'row'
-        ]
-    ]);
-
-    // echo $form->errorSummary($model);
-    ?>
-
-    <div class="col-md-6 offset-md-3">
-        <?php echo $form->field($model, 'old_assign_to_id')->dropDownList($model->getAssignToOptions(),['disabled' => 'disabled']) ?>
-        <?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions()) ?>
-        <div class="form-group text-center">
-    <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
- </div>
+				<div class="col-md-6 offset-md-3">
+					<h2> Currently Assigned To User : <?= User::findOne($model->old_assign_to_id)?></h2>
 				</div>
-
-		
-
-	
+			</div>
 
 
-    <?php TActiveForm::end(); ?>
+			<div class="row mr0">
+  <?php
 
+echo TGridView::widget([
+    'id' => 'team-grid-view',
+    'dataProvider' => $dataProvider,
+    'filterModel' => $searchModel,
+    'tableOptions' => [
+        'class' => 'table table-bordered'
+    ],
+    'columns' => [
+        [
+            'attribute' => 'project_id',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->getRelatedDataLink('project_id');
+            }
+        ],
+        [
+            'attribute' => 'user_id',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->getRelatedDataLink('user_id');
+            }
+        ],
+        [
+            'attribute' => 'tasks',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->user->getPendingTasks()->count();
+            }
+        ],
+        [
+            'attribute' => 'skills',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->user->userSkills;
+            }
+        ],
+        [
+
+            'header' => '<a>Role Id</a>',
+            'format' => 'raw',
+
+            'value' => function ($data) {
+                return isset($data->user->role) ? $data->user->role->title : "";
+            }
+        ],
+        [
+            'class' => 'app\components\TActionColumn',
+            'header' => '<a>Actions</a>',
+            'template' => '{reassign}',
+            'buttons' => [
+                'reassign' => function ($url, $model, $key) {
+                    $options = [
+                        'title' => Yii::t('yii', 'View'),
+                        'aria-label' => Yii::t('yii', 'View'),
+                        'data-pjax' => '0',
+                        'class' => 'btn btn-success'
+                    ];
+                    return Html::a('<span class="glyphicon glyphicon-share-alt">Reassign</span>', Url::toRoute([
+                        'task/reassign',
+                        'id' => Yii::$app->request->get('id'),
+                        'assign_to_id' => $model->user_id
+                    ]), $options);
+                }
+            ]
+        ]
+    ]
+]);
+?>
 </div>
 		</div>
 
 	</div>
 </div>
-

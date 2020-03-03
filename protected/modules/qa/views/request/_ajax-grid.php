@@ -99,7 +99,7 @@ if (! empty($menu))
             /* 'progress_id',*/
             /* 'check_date:datetime',*/
             /* 'start_date:datetime',*/
-             'end_date:datetime',
+             'planned_end_date:datetime',
            
             
             /* 'update_time:datetime',*/

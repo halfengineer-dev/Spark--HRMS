@@ -55,6 +55,8 @@ class Task extends TaskModel
                     'title',
                     'description',
                     'conclusion',
+                    'planned_start_date',
+                    'planned_end_date',
                     'start_date',
                     'end_date',
                     'created_on'
@@ -154,8 +156,8 @@ class Task extends TaskModel
         ])
             ->andFilterWhere([
             'like',
-            't.end_date',
-            $this->end_date
+            't.planned_end_date',
+            $this->planned_end_date
         ])
             ->andFilterWhere([
             'like',

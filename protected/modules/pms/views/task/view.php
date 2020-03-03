@@ -93,8 +93,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('platform_id')
             ],
-            'start_date:date',
-            'end_date:date',
+            'planned_start_date:date',
+            'planned_end_date:date',
             'estimatedTime',
 
             [

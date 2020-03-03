@@ -416,9 +416,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getPendingTasks()
     {
         return $this->getTasks()->andWhere([
-            'state_id' => Task::STATE_ASSIGNED,
-            'state_id' => Task::STATE_INPROGRESS,
-            'state_id' => Task::STATE_NEW
+            'in',
+            'state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW
+            ]
         ]);
     }
 
@@ -1453,6 +1457,18 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $this->hasMany(Skill::className(), [
             'employee_id' => 'id'
         ]);
+    }
+
+    public function getUserSkills()
+    {
+        $data = [];
+        $skill = $this->skills;
+        if (! empty($skill)) {
+            foreach ($skill as $value) {
+                $data[] = $value->skill;
+            }
+        }
+        return implode(', ', $data);
     }
 
     public function getFeeds()

@@ -275,7 +275,14 @@ class Task extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = User::getCurrentUser();
             }
-        } else {}
+        } else {
+            if (empty($this->planned_start_date)) {
+                $this->planned_start_date = date('Y-m-d', strtotime($this->start_date));
+            }
+            if (empty($this->planned_end_date)) {
+                $this->planned_end_date = date('Y-m-d', strtotime($this->end_date));
+            }
+        }
         return parent::beforeValidate();
     }
 
@@ -328,6 +335,8 @@ class Task extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'planned_start_date',
+                    'planned_end_date',
                     'start_date',
                     'end_date',
                     'created_on',
@@ -348,14 +357,14 @@ class Task extends \app\components\TActiveRecord
                 'titleUniqueCheck',
                 'on' => "add"
             ],
-            // [
-            // 'end_date',
-            // 'compare',
-            // 'compareAttribute' => 'start_date',
-            // 'operator' => '>=',
-            // 'message' => "End date can not be less than Start date.",
-            // 'type' => 'date'
-            // ],
+            [
+                'planned_end_date',
+                'compare',
+                'compareAttribute' => 'planned_start_date',
+                'operator' => '>=',
+                'message' => "End date can not be less than Start date.",
+                'type' => 'date'
+            ],
             [
                 [
                     'title',
@@ -462,6 +471,8 @@ class Task extends \app\components\TActiveRecord
             'duplicate_id' => Yii::t('app', 'Duplicate'),
             'conclusion' => Yii::t('app', 'Conclusion'),
             'priority_id' => Yii::t('app', 'Priority'),
+            'planned_start_date' => Yii::t('app', 'Planned Start Date'),
+            'planned_end_date' => Yii::t('app', 'Planned End Date'),
             'start_date' => Yii::t('app', 'Start Date'),
             'end_date' => Yii::t('app', 'End Date'),
             'estimated_time' => Yii::t('app', 'Estimated Time'),
@@ -1001,7 +1012,7 @@ class Task extends \app\components\TActiveRecord
         $data = self::getMy($user_id);
         $data->andWhere([
             '<=',
-            'DATE(start_date)',
+            'DATE(planned_start_date)',
             date('Y-m-d')
         ]);
 
@@ -1014,7 +1025,7 @@ class Task extends \app\components\TActiveRecord
                 if ($task->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
-                $html .= $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project . ' [ ' . date('Y-m-d', strtotime($task->start_date)) . ' => ' . date('Y-m-d', strtotime($task->end_date)) . ' ] [' . \Yii::$app->formatter->asHours($task->estimated_time) . '] ' . ' ] [' . $task->getPriority() . '] ' . $badge . $task->getStateBadge();
+                $html .= $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project . ' [ ' . date('Y-m-d', strtotime($task->planned_start_date)) . ' => ' . date('Y-m-d', strtotime($task->planned_end_date)) . ' ] [' . \Yii::$app->formatter->asHours($task->estimated_time) . '] ' . ' ] [' . $task->getPriority() . '] ' . $badge . $task->getStateBadge();
                 $html .= '</li>';
             }
             $html .= '</ul>';
@@ -1024,7 +1035,7 @@ class Task extends \app\components\TActiveRecord
         $request = Request::getMy($user_id);
         $request->andWhere([
             '<=',
-            'DATE(start_date)',
+            'DATE(planned_start_date)',
             date('Y-m-d')
         ]);
         if ($request->count()) {
@@ -1036,7 +1047,7 @@ class Task extends \app\components\TActiveRecord
                 if ($request->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
-                $html .= $request->linkify('Request -' . $request->id) . ' [' . $request->type . '] ' . ' - ' . $request->project . ' [ ' . date('Y-m-d', strtotime($request->start_date)) . ' => ' . date('Y-m-d', strtotime($request->end_date)) . ' ] [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
+                $html .= $request->linkify('Request -' . $request->id) . ' [' . $request->type . '] ' . ' - ' . $request->project . ' [ ' . date('Y-m-d', strtotime($request->planned_start_date)) . ' => ' . date('Y-m-d', strtotime($request->planned_end_date)) . ' ] [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
                 $html .= '</li>';
             }
             $html .= '</ul>';
@@ -1537,7 +1548,7 @@ class Task extends \app\components\TActiveRecord
                 '>=',
                 'DATE(t.created_on)',
                 $date
-            ]) */;
+                ]) */;
         } elseif ($state == self::STATE_UNDERREVIEW) {
             $query->andWhere([
                 'in',

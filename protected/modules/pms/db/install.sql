@@ -371,6 +371,8 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_task` (
   `duplicate_id` int(11) DEFAULT NULL,
   `conclusion` varchar(256) COLLATE utf8_unicode_ci,
   `priority_id` int(11) NOT NULL DEFAULT '0',
+  `planned_start_date` datetime DEFAULT NULL,
+  `planned_end_date` datetime DEFAULT NULL,
   `start_date` datetime DEFAULT NULL,
   `end_date` datetime DEFAULT NULL,
   `estimated_time` int(11) NOT NULL,

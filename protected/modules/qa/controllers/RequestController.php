@@ -280,8 +280,8 @@ class RequestController extends TController
         $model = new Request();
         $model->loadDefaultValues();
         $model->state_id = Request::STATE_REJECTED;
-        $model->start_date = date('Y-m-d');
-        $model->end_date = date('Y-m-d', strtotime("+1 day"));
+        $model->planned_start_date = date('Y-m-d');
+        $model->planned_end_date = date('Y-m-d', strtotime("+1 day"));
         $model->type_id = 1;
         $model->result = '-';
 

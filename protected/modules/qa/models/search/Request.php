@@ -57,6 +57,8 @@ class Request extends RequestModel
                     'build_path',
                     'build_access',
                     'check_date',
+                    'planned_start_date',
+                    'planned_end_date',
                     'start_date',
                     'end_date',
                     'result',
@@ -165,13 +167,13 @@ class Request extends RequestModel
         ])
             ->andFilterWhere([
             'like',
-            'r.start_date',
-            $this->start_date
+            'r.planned_start_date',
+            $this->planned_start_date
         ])
             ->andFilterWhere([
             'like',
-            'r.end_date',
-            $this->end_date
+            'r.planned_end_date',
+            $this->planned_end_date
         ])
             ->andFilterWhere([
             'like',

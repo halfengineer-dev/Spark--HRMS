@@ -1,0 +1,21 @@
+<?php
+ 
+ 
+
+
+use yii\db\Migration;
+
+class m200228_180233_tbl_pms_task_alter extends Migration{
+    public function safeUp()
+	{
+                                    $this->execute("ALTER TABLE `tbl_pms_task` ADD `planned_start_date` DATETIME NULL DEFAULT NULL AFTER `priority_id`;
+ALTER TABLE `tbl_pms_task` ADD `planned_end_date` DATETIME NULL DEFAULT NULL AFTER `planned_start_date`;");
+                                }
+                
+	public function safeDown()
+	{
+
+		echo "m200228_180233_tbl_pms_task_alter migrating down by doing nothing....\n";
+
+	}
+}

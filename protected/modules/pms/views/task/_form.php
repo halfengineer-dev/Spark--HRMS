@@ -1,92 +1,94 @@
 <?php
-   use app\components\TActiveForm;
-   use app\models\User;
-   use kartik\time\TimePicker;
-   use yii\helpers\Html;
-   
-   /* @var $this yii\web\View */
-   /* @var $model app\modules\pms\models\Task */
-   /* @var $form yii\widgets\ActiveForm */
-   
-   ?>
+use app\components\TActiveForm;
+use app\models\User;
+use kartik\time\TimePicker;
+use yii\helpers\Html;
+
+/* @var $this yii\web\View */
+/* @var $model app\modules\pms\models\Task */
+/* @var $form yii\widgets\ActiveForm */
+
+?>
 <header class="card-header">
    <?php echo strtoupper(Yii::$app->controller->action->id); ?>
 </header>
 <div class="card-body">
    <?php
-      $form = TActiveForm::begin([
-         'id' => 'task-form',
-           'options'=>[
-               'class'=>'row'
-           ]
-      ]);
-      
-      ?>
+$form = TActiveForm::begin([
+    'id' => 'task-form',
+    'options' => [
+        'class' => 'row'
+    ]
+]);
+
+?>
    <div class="col-md-12">
-      <?php echo $form->errorSummary($model);
-         ?>
+      <?php
+
+echo $form->errorSummary($model);
+    ?>
    </div>
-   <div class="col-md-9">
+	<div class="col-md-9">
       <?php echo $form->field($model, 'title',['errorOptions' => ['encode' => false]])->textInput(['maxlength' => 256]) ?>
       <?php
-         echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
-             'options' => [
-                 'rows' => 6
-             ],
-             'preset' => 'basic'
-         ]);
-         ?>
+    echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
+        'options' => [
+            'rows' => 6
+        ],
+        'preset' => 'basic'
+    ]);
+    ?>
       <div class="row">
-         <div class="col-sm-6">
+			<div class="col-sm-6">
             <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['disabled' => !User::hasRankGreaterThan(10000)]); ?>
          </div>
-         <div class="col-sm-6">
+			<div class="col-sm-6">
             <?php
-               echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
-                   'options' => [
-                       'placeholder' => 'Enter estimated time...'
-                   ],
-                   'pluginOptions' => [
-                       'format' => 'HH:ii',
-                       'autoclose' => true,
-                       'showMeridian' => false,
-                       'defaultTime' => '00:30'
-                   ]
-               ]);
-               ?> 
+            echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+                'options' => [
+                    'placeholder' => 'Enter estimated time...'
+                ],
+                'pluginOptions' => [
+                    'format' => 'HH:ii',
+                    'autoclose' => true,
+                    'showMeridian' => false,
+                    'defaultTime' => '00:30'
+                ]
+            ]);
+            ?> 
          </div>
-      </div>
-      <div class="row">
-         <div class="col-sm-6">
+		</div>
+		<div class="row">
+			<div class="col-sm-6">
             <?php
-               echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
-                   'options' => [
-                       'class' => 'form-control'
-                   ],
-                   'clientOptions' => [
-                       'minDate' => date('Y-m-d'),
-                       'changeMonth' => true,
-                       'changeYear' => true
-                   ]
-               ])?>
+            echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
+                'options' => [
+                    'class' => 'form-control'
+                ],
+                'clientOptions' => [
+                    'minDate' => date('Y-m-d'),
+                    'changeMonth' => true,
+                    'changeYear' => true
+                ]
+            ])?>
          </div>
-         <div class="col-sm-6">
+			<div class="col-sm-6">
             <?php
-               echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
-               
-                   'options' => [
-                       'class' => 'form-control'
-                   ],
-                   'clientOptions' => [
-                       'minDate' => date('Y-m-d'),
-                       'changeMonth' => true,
-                       'changeYear' => true
-                   ]
-               ])?>
+            echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
+
+                'options' => [
+                    'class' => 'form-control'
+                ],
+                'clientOptions' => [
+                    'minDate' => date('Y-m-d'),
+                    'changeMonth' => true,
+                    'changeYear' => true
+                ]
+            ])?>
          </div>
-      </div>
-   </div>
-   <div class="col-md-3">
+		</div>
+	</div>
+	<div class="col-md-3">
       <?php echo $form->field($model, 'test_request_id')->textInput(['maxlength' => 256])?>
       <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
       <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions()) ?>
@@ -97,7 +99,7 @@
       <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
       <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(), ['disabled' => !User::hasRankGreaterThan(10000)]) ?>
    </div>
-   <div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-right">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>
    <?php TActiveForm::end(); ?>
