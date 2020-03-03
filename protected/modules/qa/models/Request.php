@@ -307,6 +307,12 @@ class Request extends \app\components\TActiveRecord
         } else {
             $this->update_time = date('Y-m-d H:i:s');
         }
+        if (empty($this->planned_start_date)) {
+            $this->planned_start_date = date('Y-m-d', strtotime($this->start_date));
+        }
+        if (empty($this->planned_end_date)) {
+            $this->planned_end_date = date('Y-m-d', strtotime($this->end_date));
+        }
         return parent::beforeValidate();
     }
 
@@ -376,6 +382,8 @@ class Request extends \app\components\TActiveRecord
                 [
                     'check_date',
                     'project_id',
+                    'planned_start_date',
+                    'planned_end_date',
                     'start_date',
                     'end_date',
                     'assign_to_id',
@@ -387,9 +395,9 @@ class Request extends \app\components\TActiveRecord
                 'safe'
             ],
             [
-                'end_date',
+                'planned_end_date',
                 'compare',
-                'compareAttribute' => 'start_date',
+                'compareAttribute' => 'planned_start_date',
                 'operator' => '>=',
                 'message' => "End date can not be less than Start date.",
                 'type' => 'date'
@@ -485,6 +493,8 @@ class Request extends \app\components\TActiveRecord
             'priority_id' => Yii::t('app', 'Priority'),
             'progress_id' => Yii::t('app', 'Progress'),
             'check_date' => Yii::t('app', 'Check Date'),
+            'planned_start_date' => Yii::t('app', 'Planned Start Date'),
+            'planned_end_date' => Yii::t('app', 'Planned End Date'),
             'start_date' => Yii::t('app', 'Start Date'),
             'end_date' => Yii::t('app', 'End Date'),
             'actual_time' => Yii::t('app', 'Actual Time'),

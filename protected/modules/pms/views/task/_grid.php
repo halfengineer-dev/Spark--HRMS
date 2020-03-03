@@ -130,7 +130,7 @@ if (User::isAdmin()) {
             ],
             'EstimatedTime',
             'ActualTime',
-            'end_date:datetime',
+            'planned_end_date:datetime',
             'created_on:datetime',
             [
                 'class' => 'app\components\TActionColumn',

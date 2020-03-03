@@ -91,8 +91,8 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
             'build_path',
             'build_access:html',
-            'start_date:date',
-            'end_date:date',
+            'planned_start_date:date',
+            'planned_end_date:date',
             [
                 'attribute' => 'actual_time',
                 'format' => 'raw',

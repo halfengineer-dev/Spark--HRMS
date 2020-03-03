@@ -84,7 +84,6 @@ class Team extends TeamModel
         }
 
         $query->andFilterWhere([
-            't.user_id' => $this->user_id,
             't.role_id' => $this->role_id,
         ]);
 

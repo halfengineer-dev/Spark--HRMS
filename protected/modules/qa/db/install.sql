@@ -135,6 +135,8 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_request` (
   `priority_id` int(11) NOT NULL DEFAULT '0',
   `progress_id` int(11) NOT NULL DEFAULT '0',
   `check_date` datetime DEFAULT NULL,
+  `planned_start_date` datetime DEFAULT NULL,
+  `planned_end_date` datetime DEFAULT NULL,
   `start_date` datetime DEFAULT NULL,
   `end_date` datetime DEFAULT NULL,
   `actual_time` int(11) NOT NULL,

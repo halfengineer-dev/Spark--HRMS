@@ -55,14 +55,27 @@ echo TGridView::widget([
             }
         ],
         [
+            'attribute' => 'tasks',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->user->getPendingTasks()->count();
+            }
+        ],
+        [
+            'attribute' => 'skills',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->user->userSkills;
+            }
+        ],
+        [
 
             'attribute' => 'work_time',
             'format' => 'raw',
             'value' => function ($data) {
-            return ($data->getWorkTime() != null) ? gmdate('H:i',$data->getWorkTime()) : "";
+                return ($data->getWorkTime() != null) ? gmdate('H:i', $data->getWorkTime()) : "";
             }
         ],
-
         [
 
             'header' => '<a>Role Id</a>',

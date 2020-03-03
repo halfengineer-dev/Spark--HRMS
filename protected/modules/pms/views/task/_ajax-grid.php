@@ -115,7 +115,7 @@ if (! empty($menu))
 
             'estimatedTime',
             'actualTime',
-            'end_date:datetime',
+            'planned_end_date:datetime',
 
             'created_on:datetime',
 

@@ -26,6 +26,7 @@ use app\modules\qa\models\Issue;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\search\Team;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -110,7 +111,7 @@ class TaskController extends TController
         $params = Yii::$app->request->queryParams;
 
         $dataProvider = $searchModel->search($params);
-        
+
         $dataProvider->query->andFilterWhere([
             'in',
             't.state_id',
@@ -124,7 +125,7 @@ class TaskController extends TController
                 // Task::STATE_CLOSED
             ]
         ]);
-        
+
         $this->updateMenuItems($searchModel);
 
         return $this->render('index', [
@@ -277,37 +278,49 @@ class TaskController extends TController
         ]);
     }
 
-    public function actionReassign($id)
+    public function actionReassign($id, $assign_to_id = null)
     {
         $model = $this->findModel($id);
-        if ($model->state_id == Task::STATE_CLOSED)
+        if ($model->state_id == Task::STATE_CLOSED) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to Reassign Close Task.'));
-        $post = Yii::$app->request->post();
-        
-        if (Yii::$app->request->isAjax && $model->load($post)) {
-            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
         }
-        
+
         $oldEndDate = strtotime($model->end_date);
         $currentDate = strtotime(date('Y-m-d'));
-        
+
         if ($oldEndDate < $currentDate) {
             $model->end_date = date('Y-m-d', strtotime('+1 day'));
         }
-        $model->old_assign_to_id = $model->assign_to_id;
-        if ($model->load($post)) {
+        if ($assign_to_id) {
+            $model->assign_to_id = $assign_to_id;
             if ($model->state_id == Task::STATE_NEW) {
                 $model->state_id = Task::STATE_ASSIGNED;
             }
             if ($model->save()) {
-
                 return $this->redirect($model->getUrl());
             }
         }
+        $model->old_assign_to_id = $model->assign_to_id;
+        $searchModel = new Team();
+        $params = Yii::$app->request->queryParams;
+
+        $project = $model->project;
+        if (is_null($project)) {
+            throw new NotFoundHttpException('The requested project does not exist.');
+        }
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+
+        $searchModel->project_id = $project->id;
+        $params['Team']['project_id'] = $project->id;
+
+        $dataProvider = $searchModel->search($params);
         $this->updateMenuItems();
         return $this->render('reassign', [
-            'model' => $model
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -344,8 +357,8 @@ class TaskController extends TController
         $model->loadDefaultValues();
         $model->scenario = "add";
         $model->state_id = Task::STATE_NEW;
-        $model->start_date = date('Y-m-d H:i:s');
-        $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
+        $model->planned_start_date = date('Y-m-d H:i:s');
+        $model->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
         $model->type_id = $type;
 
