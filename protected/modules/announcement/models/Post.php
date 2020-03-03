@@ -12,12 +12,12 @@
 namespace app\modules\announcement\models;
 
 use function Imagine\Gd\Layers\count;
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
 use yii\helpers\Html;
-use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_announcement_post".
@@ -41,7 +41,7 @@ class Post extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string)  $this->title;
+        return (string) $this->title;
     }
 
     public static function getTypeOptions()
@@ -423,14 +423,18 @@ class Post extends \app\components\TActiveRecord
     {
         if (User::isAdmin())
             return true;
-            
-            if (User::hasRankGreaterThan(10000)) {
-                return true;
-            }
-            
-            return false;
+
+        if (User::hasDepartment("HR")) {
+            return true;
+        }
+
+        if (User::hasRankGreaterThan(10000)) {
+            return true;
+        }
+
+        return false;
     }
-    
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
