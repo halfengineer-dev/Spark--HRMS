@@ -153,7 +153,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>Status (Count)</a>',
+                'header' => '<a>Status</a>',
                 'value' => 'Status (Count)'
             ],
             [
@@ -163,12 +163,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>Pending Tasks</a>',
+                'header' => '<a>Pending </a>',
                 'value' => 'Pending (Count)'
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'header' => '<a>Pending Tasks(Hours)</a>',
+                'header' => '<a>Pending (Hours)</a>',
                 'value' => 'Pending (Hours)'
             ]
         ]

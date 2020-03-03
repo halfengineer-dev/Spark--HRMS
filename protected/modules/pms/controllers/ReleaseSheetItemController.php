@@ -159,7 +159,7 @@ class ReleaseSheetItemController extends TController
             $release_users = [];
             foreach ($dataProvider->query->each() as $item) {
                 $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/releaseSheet.php', [
-                    'query' => $dataProvider->query
+                    'item' => $item
                 ]);
 
                 $subject = "[Release Plan ] " . $item->project . ':' . $item->platform;

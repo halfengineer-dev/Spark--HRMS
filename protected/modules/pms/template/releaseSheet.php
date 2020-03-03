@@ -25,27 +25,25 @@
 				</thead>
 				<tbody>
 		    <?php
-    foreach ($query->each() as $item) {
-        if ($item->type_id == 0) {
-            $class = null;
-            $type = "Medium";
-        } else {
-            $class = "class='critical'";
-            $type = "Critical";
-        }
-        ?>
+    if ($item->type_id == 0) {
+        $class = null;
+        $type = "Medium";
+    } else {
+        $class = "class='critical'";
+        $type = "Critical";
+    }
+    ?>
 			<tr <?php echo $class; ?>>
 						<td style="vertical-align: top"><?php echo $item->project->linkify(); ?></td>
 						<td style="vertical-align: top"><?php echo $item->project->manager->linkify();?></td>
 						<td style="vertical-align: top"><?php echo $type;?></td>
 						<td style="word-break: break-all; vertical-align: top"><?php echo $item->platform;?></td>
 						<td style="vertical-align: top"><?php
-        echo $item->getProjectTasks();
+    echo $item->getProjectTasks();
 
-        ?></td>
+    ?></td>
 					</tr>
-  			<?php  } ?>
-		</tbody>
+				</tbody>
 			</table>
 		</div>
 	</td>
