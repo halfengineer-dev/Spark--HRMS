@@ -441,11 +441,11 @@ class MilestoneController extends TController
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['invoice'] = [
-                            'label' => '<span class="glyphicon glyphicon-move"></span>',
+                            'label' => '<span class="glyphicon glyphicon-move">Add Invoice</span>',
                             'title' => Yii::t('app', 'Invoices'),
                             'url' => [
                                 '/pms/invoice/add',
-                                'id' => $model->project_id
+                                'm' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()
                         ];
