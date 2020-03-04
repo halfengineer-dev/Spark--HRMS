@@ -139,12 +139,11 @@ class InvoiceController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id = null, $m = null)
     {
         $model = new Invoice();
         $model->loadDefaultValues();
         $model->state_id = Invoice::STATE_DRAFT;
-        // $model->paid_on = date('Y-m-d H:i:s');
         $model->invoiced_on = date('Y-m-d');
 
         if (is_numeric($id)) {
@@ -162,11 +161,28 @@ class InvoiceController extends TController
             $ctype = Milestone::find()->where([
                 'project_id' => $id
             ])->one();
-        }
-        if ($ctype != null) {
-            $model->currency_type_id = $ctype->currency_type_id;
+            if ($ctype != null) {
+                $model->currency_type_id = $ctype->currency_type_id;
+            }
         }
 
+        if (is_numeric($m)) {
+            $milestone = Milestone::findOne($m);
+            $project = $model->project;
+
+            if ($project == null) {
+                throw new NotFoundHttpException('The requested Project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            $model->amount = $milestone->amount;
+            $model->milestone_id = $milestone->id;
+            $model->project_id = $milestone->project_id;
+            $model->client_id = $project->client_id;
+            $model->company_id = $project->company_id;
+            $model->currency_type_id = $milestone->currency_type_id;
+        }
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'currency_type_id' => Currency::class,
