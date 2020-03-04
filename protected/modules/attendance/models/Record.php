@@ -19,6 +19,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use attendance;
 use app\modules\employee\models\Roaster;
+use app\modules\comment\models\Comment;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -1143,5 +1144,20 @@ class Record extends \app\components\TActiveRecord
         }
 
         return $inTime;
+    }
+
+    public function updateHistory($comment)
+    {
+        $this->type_id = self::TYPE_MANUAL;
+        $this->updateAttributes([
+            'type_id'
+        ]);
+        $model = new Comment();
+        $model->model_type = get_class($this);
+        $model->model_id = $this->id;
+        $model->comment = $comment;
+        $model->state_id = Comment::STATE_ACTIVE;
+
+        return $model->save();
     }
 }

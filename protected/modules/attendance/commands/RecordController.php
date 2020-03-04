@@ -233,7 +233,7 @@ class RecordController extends TConsoleController
         ])->andWhere([
             '>=',
             'day',
-            '2020-01-01'
+            date('Y-m-d', strtotime('-1 month'))
         ]);
         foreach ($records->each() as $record) {
             $query = $record->getEvents();
@@ -250,14 +250,15 @@ class RecordController extends TConsoleController
                         $flag = true;
                     }
                 }
+                if ($count % 2 != 0) {
+                    $flag = true;
+                }
             }
 
-            if ($count < 6) {
-                if ($flag == true) {
-                    self::log('Updating Record for user ' . $record->user . " for " . $record->day);
-                    $record->is_verified = Record::IS_NOT_VERIFED;
-                    $record->save(false);
-                }
+            if ($flag == true || $count < 6) {
+                self::log('Updating Record for user ' . $record->user . " for " . $record->day);
+                $record->is_verified = Record::IS_NOT_VERIFED;
+                $record->save(false);
             }
         }
     }
