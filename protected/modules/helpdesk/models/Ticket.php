@@ -202,7 +202,14 @@ class Ticket extends \app\components\TActiveRecord
             if (empty($this->assign_to_id)) {
                 $this->assign_to_id = $this->getManagerId();
             }
-        } else {}
+        } else {
+            if (empty($this->planned_start_date)) {
+                $this->planned_start_date = date('Y-m-d', strtotime($this->start_date));
+            }
+            if (empty($this->planned_end_date)) {
+                $this->planned_end_date = date('Y-m-d', strtotime($this->end_date));
+            }
+        }
         return parent::beforeValidate();
     }
 
@@ -268,6 +275,8 @@ class Ticket extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'planned_start_date',
+                    'planned_end_date',
                     'start_date',
                     'end_date',
                     'created_on',
@@ -354,9 +363,9 @@ class Ticket extends \app\components\TActiveRecord
                 'trim'
             ],
             [
-                'end_date',
+                'planned_end_date',
                 'compare',
-                'compareAttribute' => 'start_date',
+                'compareAttribute' => 'planned_start_date',
                 'operator' => '>=',
                 'message' => "End date can not be less than Start date.",
                 'type' => 'date'
@@ -393,6 +402,8 @@ class Ticket extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'conclusion' => Yii::t('app', 'Conclusion'),
             'priority_id' => Yii::t('app', 'Priority'),
+            'planned_start_date' => Yii::t('app', 'Planned Start Date'),
+            'planned_end_date' => Yii::t('app', 'Planned End Date'),
             'start_date' => Yii::t('app', 'Start Date'),
             'end_date' => Yii::t('app', 'End Date'),
             'estimated_time' => Yii::t('app', 'Estimated Time'),
@@ -1030,7 +1041,7 @@ class Ticket extends \app\components\TActiveRecord
     public function isDelayed()
     {
         $now = strtotime(date('Y-m-d'));
-        $end = strtotime($this->end_date);
+        $end = strtotime($this->planned_end_date);
         if ($now > $end && $this->state_id < self::STATE_UNDERREVIEW) {
             return true;
         }
@@ -1051,7 +1062,7 @@ class Ticket extends \app\components\TActiveRecord
         ]);
         $data->andWhere([
             '<=',
-            'start_date',
+            'planned_start_date',
             date('Y-m-d')
         ]);
         $html = '';
@@ -1062,7 +1073,7 @@ class Ticket extends \app\components\TActiveRecord
                 $badge = $ticket->getTimerStatus();
                 $html .= '<li title="' . $ticket->title . '">';
 
-                $html .= $ticket->linkify('Ticket -' . $ticket->id) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [ ' . date('Y-m-d', strtotime($ticket->start_date)) . ' => ' . date('Y-m-d', strtotime($ticket->start_date)) . ' ] [' . \Yii::$app->formatter->asHours($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . $badge . $ticket->getStateBadge();
+                $html .= $ticket->linkify('Ticket -' . $ticket->id) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [ ' . date('Y-m-d', strtotime($ticket->planned_start_date)) . ' => ' . date('Y-m-d', strtotime($ticket->planned_end_date)) . ' ] [' . \Yii::$app->formatter->asHours($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . $badge . $ticket->getStateBadge();
                 if ($ticket->isDelayed()) {
                     $html .= " <span class='badge badge-danger'> Delayed </span> &nbsp;";
                 }

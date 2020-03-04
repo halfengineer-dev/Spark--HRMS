@@ -22,8 +22,8 @@ use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 use app\modules\helpdesk\models\search\TicketType;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\helpers\Url;
-use yii\helpers\VarDumper;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -150,25 +150,33 @@ class TicketController extends TController
         ]);
     }
 
-    public function actionReassign($id)
+    public function actionReassign($id, $assign_to_id = null)
     {
         $model = $this->findModel($id);
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
+        if ($assign_to_id) {
+            $model->assign_to_id = $assign_to_id;
+            if ($model->state_id == Ticket::STATE_REJECTED) {
+                $model->state_id = Ticket::STATE_ASSIGNED;
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
 
-        if ($model->state_id == Ticket::STATE_REJECTED) {
-            $model->state_id = Ticket::STATE_ASSIGNED;
-        }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
-        }
+        $model->assign_to_id = $model->assign_to_id;
+        $searchModel = new \app\models\search\User();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'type_id' => $model->helpdesk->type->id
+        ]);
+       
         $this->updateMenuItems();
         return $this->render('reassign', [
-            'model' => $model
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -270,8 +278,8 @@ class TicketController extends TController
         $model->state_id = Ticket::STATE_NEW;
         // $model->estimated_time = 0;
         // $model->actual_time = 0;
-        $model->start_date = date('Y-m-d H:i:s');
-        $model->end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
+        $model->planned_start_date = date('Y-m-d H:i:s');
+        $model->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         if (is_numeric($id)) {
             $ticket = Type::findOne($id);
         }

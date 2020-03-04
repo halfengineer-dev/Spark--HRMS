@@ -425,7 +425,51 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ]
         ]);
     }
-
+    
+    public function getRequests()
+    {
+        return $this->hasMany(Request::className(), [
+            'assign_to_id' => 'id'
+        ]);
+    }
+    
+    public function getPendingRequests()
+    {
+        return $this->getRequests()->andWhere([
+            'in',
+            'state_id',
+            [
+                Request::STATE_INPROGRESS,
+                Request::STATE_HOLD,
+                Request::STATE_ASSIGNED
+            ]
+        ]);
+    }
+    
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTicket()
+    {
+        return $this->hasMany(Ticket::className(), [
+            'assign_to_id' => 'id'
+        ]);
+    }
+    
+    public function getPendingTickets()
+    {
+        return $this->getTicket()->andWhere([
+            'in',
+            'state_id',
+            [
+                Ticket::STATE_ASSIGNED,
+                Ticket::STATE_INPROGRESS,
+                Ticket::STATE_NEW
+            ]
+        ]);
+    }
+    
     public function getProjectsManaged()
     {
         return $this->hasMany(Project::className(), [

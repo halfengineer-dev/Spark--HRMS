@@ -1,6 +1,8 @@
 <?php
-use app\components\TActiveForm;
+use app\components\TGridView;
+use app\models\User;
 use yii\helpers\Html;
+use yii\helpers\Url;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Ticket */
@@ -26,51 +28,87 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
 ?>
 <div class="wrapper">
-		<div class="card">
+	<div class="card">
 
-			<div class="ticket-index">
+		<div class="ticket-index">
 
 <?=  \app\components\PageHeader::widget(['title' => 'Ticket']); ?>
 
 
   </div>
 
-		</div>
-		<div class="card ">
+	</div>
+	<div class="card ">
+		<div class="content-section">
 			<div class="card-body">
-				<div class="content-section clearfix">
-					<div class="card-body">
+				<h3> Currently Assigned To User : <?= User::findOne($model->assign_to_id)?></h3>
+				
+  <?php
 
-    <?php
-    $form = TActiveForm::begin([
-        'id' => 'ticket-form',
-        'options'=>[
-        	'class'=>'row'
+echo TGridView::widget([
+    'id' => 'team-grid-view',
+    'dataProvider' => $dataProvider,
+    'filterModel' => $searchModel,
+    'tableOptions' => [
+        'class' => 'table table-bordered'
+    ],
+    'columns' => [
+        [
+            'attribute' => 'full_name',
+            'label' => 'Users',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->full_name;
+            }
+        ],
+        [
+            'attribute' => 'tickets',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->getPendingTickets()->count();
+            }
+        ],
+        [
+            'attribute' => 'skills',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->userSkills;
+            }
+        ],
+        [
+
+            'header' => '<a>Role Id</a>',
+            'format' => 'raw',
+
+            'value' => function ($data) {
+                return isset($data->role) ? $data->role->title : "";
+            }
+        ],
+        [
+            'class' => 'app\components\TActionColumn',
+            'header' => '<a>Actions</a>',
+            'template' => '{reassign}',
+            'buttons' => [
+                'reassign' => function ($url, $model, $key) {
+                    $options = [
+                        'title' => Yii::t('yii', 'View'),
+                        'aria-label' => Yii::t('yii', 'View'),
+                        'data-pjax' => '0',
+                        'class' => 'btn btn-success'
+                    ];
+                    return Html::a('<span class="glyphicon glyphicon-share-alt"></span> Reassign', Url::toRoute([
+                        'ticket/reassign',
+                        'id' => Yii::$app->request->get('id'),
+                        'assign_to_id' => $model->id
+                    ]), $options);
+                }
+            ]
         ]
-    ]);
+    ]
+]);
 ?>
-<div class="col-md-12">
-<?php
-    echo $form->errorSummary($model);
-    ?>
 </div>
-	<div class="col-md-6 offset-md-3">
-	<?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(),['disabled' => true]) ?>
-	<?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions()) ?>
-	<div class="text-center">
-        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
-    </div>
-			
-	</div>
-			
-
-    <?php TActiveForm::end(); ?>
-
-</div>
-				</div>
-			</div>
 		</div>
+
 	</div>
-
-
-
+</div>
