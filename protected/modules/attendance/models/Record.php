@@ -1152,12 +1152,7 @@ class Record extends \app\components\TActiveRecord
         $this->updateAttributes([
             'type_id'
         ]);
-        $model = new Comment();
-        $model->model_type = get_class($this);
-        $model->model_id = $this->id;
-        $model->comment = $comment;
-        $model->state_id = Comment::STATE_ACTIVE;
 
-        return $model->save();
+        return parent::updateHistory($comment);
     }
 }
