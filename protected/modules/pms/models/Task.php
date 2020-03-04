@@ -203,6 +203,11 @@ class Task extends \app\components\TActiveRecord
         return self::listData(Platform::find()->all());
     }
 
+    public function getMilestoneOptions()
+    {
+        return self::listData($this->project->getMilestones()->all());
+    }
+
     public function getPlatform()
     {
         return $this->hasOne(Platform::className(), [
@@ -216,12 +221,6 @@ class Task extends \app\components\TActiveRecord
             'id' => 'test_request_id'
         ]);
     }
-
-    public function getMilestoneOptions()
-    {
-        return self::listData($this->project->getMilestones()->all());
-    }
-
     public function getMilestone()
     {
         return $this->hasOne(Milestone::className(), [

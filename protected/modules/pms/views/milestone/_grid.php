@@ -56,6 +56,20 @@ if (User::isAdmin()) {
                     return $data->getRelatedDataLink('project_id');
                 }
             ],
+            [
+                'attribute' => 'Total Tasks',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getTask()->count();
+                }
+            ],
+            [
+                'attribute' => 'Pending Tasks',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingTasks()->count();
+                }
+            ],
             'is_extended:boolean',
             'estimatedTime',
             /* 'description:html',*/
