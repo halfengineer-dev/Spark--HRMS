@@ -58,7 +58,7 @@ class MyController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                           '@'
+                            '@'
                         ]
                     ],
                     [
@@ -118,7 +118,7 @@ class MyController extends TController
     {
         $model = new My();
         $model->loadDefaultValues();
-        $model->state_id = My::STATE_PENDING;
+        $model->state_id = My::STATE_COMPLETED;
 
         if (is_numeric($id)) {
             $resume = Goal::findOne($id);
@@ -126,6 +126,10 @@ class MyController extends TController
                 throw new NotFoundHttpException('The requested offer letter does not exist.');
             }
             $model->goal_id = $id;
+        }
+        $goal = Goal::findOne($id);
+        if ($goal->state_id == Goal::STATE_COMPLETED) {
+            throw new HttpException(403, 'The goal state is completed.');
         }
 
         $model->checkRelatedData([
@@ -197,7 +201,7 @@ class MyController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = My::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -266,14 +270,16 @@ class MyController extends TController
                 break;
             case 'index':
                 {
-                    /* $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'Add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
@@ -289,14 +295,16 @@ class MyController extends TController
                 break;
             case 'update':
                 {
-                 /*    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),

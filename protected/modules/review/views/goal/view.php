@@ -1,7 +1,8 @@
 <?php
+use app\base\BasePageHeader;
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
-use app\base\BasePageHeader;
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\Goal */
 
@@ -82,36 +83,40 @@ echo \app\components\TDetailView::widget([
 ])?>
 		
 		</div>
-	
+
+				</div>
+			</div>
+
 		</div>
-		</div>
-	
-    </div>
 
 		<?php
 
 echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
+    'states' => $model->getStateOptions(),
+    'visible' => User::isAdmin() || User::hasDepartment("HR")
 ]);
+
 ?>
 
 
 			<div class="card">
-				<div class="card-body">
-					<div class="goal-panel">
+			<div class="card-body">
+				<div class="goal-panel">
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feedbacks', 'feedbacks', 'Feedback', $model);
+if (User::isAdmin() || User::hasDepartment('HR')) {
+    $this->context->addPanel('Feedbacks', 'feedbacks', 'Feedback', $model);
+}
 $this->context->addPanel('Mine', 'mies', 'My', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
 			</div>
+		</div>
 
 
 

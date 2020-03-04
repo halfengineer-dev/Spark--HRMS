@@ -214,7 +214,7 @@ class GoalController extends TController
         $model->state_id = Goal::STATE_INACTIVE;
         $model->start_date = date('Y-m-d');
         $model->end_date = date('Y-m-d', strtotime('+1 year'));
-        
+
         if (is_numeric($id)) {
             $user = User::findOne($id);
             if ($user == null) {
@@ -239,7 +239,7 @@ class GoalController extends TController
         $model->checkRelatedData([
             'user_id' => User::class
         ]);
-        $model->title = ' Goal - ' .  $user->full_name . ':'. date('Y-m',strtotime($model->end_date)) ;
+        $model->title = ' Goal - ' . $user->full_name . ':' . date('Y-m', strtotime($model->end_date));
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -762,10 +762,7 @@ class GoalController extends TController
                                 'target',
                                 'id' => $model->id
                             ],
-                            'visible' => User::hasRole("Manager") && in_array($model->state_id, [
-                                Goal::STATE_INACTIVE,
-                                Goal::STATE_DEFINED
-                            ])
+                            'visible' => User::isAdmin() || User::hasDepartment('HR')
                         ];
                         $this->menu[] = [
                             'label' => '<span class="glyphicon glyphicon-comment"></span> Feedback',
