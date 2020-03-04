@@ -62,6 +62,20 @@ if (! empty($menu))
                         'actual_start_date:datetime',
                         'actual_end_date:datetime',
                         [
+                            'attribute' => 'Total Tasks',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getTask()->count();
+                            }
+                        ],
+                        [
+                            'attribute' => 'Pending Tasks',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getPendingTasks()->count();
+                            }
+                        ],
+                        [
                             'attribute' => 'amountCurrency',
                             'format' => 'raw',
                             'visible' => User::hasRankGreaterThan(10000),

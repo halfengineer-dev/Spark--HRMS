@@ -262,7 +262,7 @@ class Milestone extends \app\components\TActiveRecord
             'currency_type_id' => Yii::t('app', 'Currency Type'),
             'amount' => Yii::t('app', 'Amount'),
             'code' => Yii::t('app', 'Code'),
-            'is_extended' => Yii::t('app', 'Extended Milestone'),
+            'is_extended' => Yii::t('app', 'Extended'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
@@ -341,6 +341,22 @@ class Milestone extends \app\components\TActiveRecord
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
+    public function getPendingTasks()
+    {
+        return $this->hasMany(Task::className(), [
+            'milestone_id' => 'id'
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_INPROGRESS,
+                Task::STATE_ASSIGNED,
+                Task::STATE_NEW
+                
+            ]
+        ]);
     }
 
     public static function getHasOneRelations()

@@ -2,11 +2,11 @@
 use app\base\BasePageHeader;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
+use app\modules\pms\widgets\Release;
 use app\modules\pms\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
-use app\modules\pms\widgets\Release;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -96,7 +96,6 @@ $this->params['breadcrumbs'][] = (string) $model;
             'planned_start_date:date',
             'planned_end_date:date',
             'estimatedTime',
-
             [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',

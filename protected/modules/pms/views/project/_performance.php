@@ -24,12 +24,29 @@ use yii\helpers\Url;
                         ],
                         [
                             'url' => Url::toRoute([
+                                '/pms/task/index'
+                            ]),
+                            'data' => $model->getTotalProjectTime(),
+                            'header' => 'Total Project Hours'
+                        ],
+                        [
+                            'url' => Url::toRoute([
                                 '/pms/task/index',
                                 'Task[project_id]' => $model->id,
                                 'Task[type_id]' => Task::TYPE_ISSUE
                             ]),
                             'data' => $model->getBugsTotalTime(),
                             'header' => 'Total Bug Hours'
+                        ],
+                        [
+                            'url' => Url::toRoute([
+                                '/pms/task/index',
+                                'Task[project_id]' => $model->id,
+                                'Task[state_id]' => Task::STATE_ASSIGNED,
+                                'Task[state_id]' => Task::STATE_INPROGRESS
+                            ]),
+                            'data' => $model->getPendingTaskHours(),
+                            'header' => 'Pending Tasks Hours'
                         ],
                         [
                             'url' => Url::toRoute([

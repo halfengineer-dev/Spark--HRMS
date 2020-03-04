@@ -93,8 +93,8 @@ if (! empty($menu))
                 // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
                 'value' => function ($data) {
                     return isset($data->milestone) ? $data->milestone : '';
-                },
-                'visible' => empty($menu)
+                }
+                
             ],
             [
                 'header' => '<a>Timer Status</a>',
