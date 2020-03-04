@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	</div>
 <div class="card">
 <div class="card-body">
-	<div class="content-section clearfix">
+	<div class="content-section">
 		
 		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 </div>

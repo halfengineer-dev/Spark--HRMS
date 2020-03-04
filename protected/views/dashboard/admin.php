@@ -77,7 +77,7 @@ echo TBaseDashBox::widget([
 			<header><?php echo "Panel"?></header>
 		</div>
 		<div class="card-body">
-			<div class="content-section clearfix">
+			<div class="content-section">
 				<?php
 //     $this->context->startPanel();
 

@@ -3,7 +3,7 @@ use app\modules\attendance\models\LeaveRequest;
 ?>
 	<div class="card">
 		<div class="card-body">
-			<div class="content-section clearfix">
+			<div class="content-section">
 				
 <div><h4 class="text-center" style="text-align:center;"><strong><u>Attendance Sheet</u></strong></h4></div>
 	<div id="page">

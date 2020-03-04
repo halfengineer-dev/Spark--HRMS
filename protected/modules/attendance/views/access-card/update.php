@@ -17,7 +17,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 	</div>
 
 
-	<div class="content-section clearfix card">
+	<div class="content-section card">
 		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
 </div>
 

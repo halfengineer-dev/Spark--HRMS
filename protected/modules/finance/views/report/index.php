@@ -26,7 +26,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
 ?>
 <div class="wrapper">
 		<div class="card">
-			<header class="card-header head-border"> <?php echo Yii::t('app','Expenses Report');?> </header>
+			<header class="card-header"> <?php echo Yii::t('app','Expenses Report');?> </header>
 			<div class="task-index card-body">
 					<ul class="nav nav-tabs">
 						<li <?php if($duration == 'yearly'){?> class="active" <?php }?>><a
@@ -129,7 +129,7 @@ echo Highcharts::widget([
     ]
 ]);
 ?>
-				<div class="content-section clearfix">
+				<div class="content-section">
 				<?php Pjax::begin(['id'=>'expense-pjax-grid']); ?>
     <?php
     $dataProvider =  $dataProvider;

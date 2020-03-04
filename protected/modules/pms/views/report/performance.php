@@ -27,7 +27,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 <div class="wrapper">
 	<div class="card">
 
-		<header class="card-header head-border"> <?php echo Yii::t('app','Performance Report');?> </header>
+		<header class="card-header"> <?php echo Yii::t('app','Performance Report');?> </header>
 
 		<div class="project-index card-body">
 
@@ -95,7 +95,7 @@ $form = TActiveForm::begin([
 				</ul>
 			</div>
 
-			<div class="content-section clearfix">
+			<div class="content-section">
 		<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id'=>'project-pjax-grid']); ?>
     <?php
 

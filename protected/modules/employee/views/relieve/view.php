@@ -1,109 +1,92 @@
 <?php
-use app\modules\comment\widgets\CommentsWidget;
-use app\modules\workflow\widgets\UserAction;
-/* @var $this yii\web\View */
-/* @var $model app\modules\employee\models\Relieve */
-
-$this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Employees'),
-    'url' => [
-        '/employee'
-    ]
-];
-$this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Relieves'),
-    'url' => [
-        'index'
-    ]
-];
-$this->params['breadcrumbs'][] = (string) $model;
-?>
-
+   use app\modules\comment\widgets\CommentsWidget;
+   use app\modules\workflow\widgets\UserAction;
+   /* @var $this yii\web\View */
+   /* @var $model app\modules\employee\models\Relieve */
+   
+   $this->params['breadcrumbs'][] = [
+       'label' => Yii::t('app', 'Employees'),
+       'url' => [
+           '/employee'
+       ]
+   ];
+   $this->params['breadcrumbs'][] = [
+       'label' => Yii::t('app', 'Relieves'),
+       'url' => [
+           'index'
+       ]
+   ];
+   $this->params['breadcrumbs'][] = (string) $model;
+   ?>
 <div class="wrapper">
-	<div class="card">
-
-		<div class="relieve-view">
-            <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-        </div>
-	</div>
-
-	<div class="card">
-		<div class="card-body">
-    <?php
-
-    echo \app\components\TDetailView::widget([
-        'id' => 'relieve-detail-view',
-        'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
-        'attributes' => [
-            'id',
-            // 'title',
-            [
-                'attribute' => 'employee_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('employee_id', true)
-            ],
-            'submit_date:date',
-            'reason:html',
-            'last_working_date:date',
-            'settlement_date:date',
-            'settlement_amount',
-            'settlement_mode',
-            'reference_no',
-            'clearance_list',
-            /* [
-            'attribute' => 'type_id',
-            'value' => $model->getType(),
-            ], */
-            /* [
-            'attribute' => 'state_id',
-            'format'=>'raw',
-            'value' => $model->getStateBadge(),], */
-            'conclusion:html',
-            'created_on:datetime',
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('created_by_id')
-            ]
-        ]
-    ])?>
-
-
-<?php  ?>
-
-
-        <?php
-
-        echo UserAction::widget([
-            'model' => $model,
-            'attribute' => 'state_id',
-            'states' => $model->getStateOptions()
-        ]);
-        ?>
-
-        </div>
-	</div>
-
-
-
-	<div class="card">
-		<div class="card-body">
-			<div class="relieve-panel">
-
-<?php
-$this->context->startPanel();
-$this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-
-$this->context->endPanel();
-?>
-                </div>
-		</div>
-	</div>
-
-        <?php echo CommentsWidget::widget(['model'=>$model]); ?>
-  
+   <div class="card">
+      <div class="relieve-view">
+         <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+      </div>
+   </div>
+   <div class="card">
+      <div class="card-body">
+         <?php
+            echo \app\components\TDetailView::widget([
+                'id' => 'relieve-detail-view',
+                'model' => $model,
+                'options' => [
+                    'class' => 'table table-bordered'
+                ],
+                'attributes' => [
+                    'id',
+                    // 'title',
+                    [
+                        'attribute' => 'employee_id',
+                        'format' => 'raw',
+                        'value' => $model->getRelatedDataLink('employee_id', true)
+                    ],
+                    'submit_date:date',
+                    'reason:html',
+                    'last_working_date:date',
+                    'settlement_date:date',
+                    'settlement_amount',
+                    'settlement_mode',
+                    'reference_no',
+                    'clearance_list',
+                    /* [
+                    'attribute' => 'type_id',
+                    'value' => $model->getType(),
+                    ], */
+                    /* [
+                    'attribute' => 'state_id',
+                    'format'=>'raw',
+                    'value' => $model->getStateBadge(),], */
+                    'conclusion:html',
+                    'created_on:datetime',
+                    [
+                        'attribute' => 'created_by_id',
+                        'format' => 'raw',
+                        'value' => $model->getRelatedDataLink('created_by_id')
+                    ]
+                ]
+            ])?>
+      </div>
+   </div>
+   <?php
+      echo UserAction::widget([
+          'model' => $model,
+          'attribute' => 'state_id',
+          'states' => $model->getStateOptions()
+      ]);
+      ?>
+   <div class="card">
+      <div class="card-body">
+         <div class="relieve-panel">
+            <?php
+               $this->context->startPanel();
+               $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
+               $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+               
+               $this->context->endPanel();
+               ?>
+         </div>
+      </div>
+   </div>
+   <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 </div>

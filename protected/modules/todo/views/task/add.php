@@ -21,7 +21,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 <div class="wrapper">
 
-	<div class="content-section clearfix">
+	<div class="content-section">
     	
     		<?php echo TodoFormListWidget::widget(['page'=>20]);?>
     	

@@ -24,7 +24,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Ticket');
 <div class="wrapper">
 	<div class="user-index">
 		<div class="card">
-			<header class="card-header head-border"> <?php echo Yii::t('app','Tickets');?> </header>
+			<header class="card-header"> <?php echo Yii::t('app','Tickets');?> </header>
 			<div class="task-index card-body">
 
 <?php

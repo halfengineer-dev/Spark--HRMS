@@ -115,7 +115,7 @@
                <!--mega menu end-->
                <div class="notification-wrap">
                   <!--right notification start-->
-                  <div class="right-notification">
+                  <div class="right-notification d-flex">
                      <ul class="notification-menu mb-0">
                         <li class="dropdown">
                            <span class="d-none d-xl-block"> 
@@ -155,7 +155,7 @@
                         </li>
                         <li>
                            <a href="javascript:;"
-                              class="btn btn-default dropdown-toggle user-drop"
+                              class="dropdown-toggle user-drop"
                               data-toggle="dropdown">
                            <?php echo Yii::$app->user->identity->full_name;?>
                            <span class=" fa fa-angle-down"></span>
@@ -200,16 +200,18 @@
             <?=Breadcrumbs::widget(['links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
             <!--body wrapper start-->
             <section class="main_wrapper">
-               <div>
-                  <div class=" mb-0 mx-3 mt-1">
-                   <?= ShadowWidget::widget ()?>
+              
+                  <?= ShadowWidget::widget ()?>
+                  <div class="workflow-wrapper">
+                      <?= Workflow::widget()?>
                   </div>
-                  <?= Workflow::widget()?>
+                  <div class="wrapper pb-0">
                   <?= Summary::Widget() ?>
-                  <?= Announcements::widget() ?>			
+                  <?= Announcements::widget() ?>	
+                  </div>		
                  <div class="wrapper py-0"> <?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> </div>
                   <?= RemoteHelpWidget::widget();?>
-               </div>
+             
                <!--content section start-->
                <?=$content;?>
                <!--content section end-->

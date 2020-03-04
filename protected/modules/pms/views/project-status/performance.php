@@ -27,8 +27,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	</div>
 	<div class="card">
 
-		<div class="content-section clearfix">
-			<header class="card-header head-border"> Performance during last 30
+		<div class="content-section">
+			<header class="card-header"> Performance during last 30
 				days </header>
 
 			<div class="card-body">
