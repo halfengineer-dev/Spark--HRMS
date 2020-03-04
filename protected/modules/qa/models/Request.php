@@ -964,7 +964,7 @@ class Request extends \app\components\TActiveRecord
 
     public function isDelayed()
     {
-        $end_date = $this->end_date;
+        $end_date = $this->planned_end_date;
         $now = time() - (1 * 24 * 60 * 60);
         $end = strtotime($end_date);
         if ($now > $end && $this->state_id < self::STATE_INREVIEW)

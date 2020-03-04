@@ -1333,7 +1333,7 @@ class Task extends \app\components\TActiveRecord
     public function isDelayed()
     {
         $now = strtotime(date('Y-m-d'));
-        $end = strtotime($this->end_date);
+        $end = strtotime($this->planned_end_date);
         if ($now > $end && $this->state_id < self::STATE_UNDERREVIEW)
             return true;
 
