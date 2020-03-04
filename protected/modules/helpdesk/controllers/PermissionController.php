@@ -25,6 +25,7 @@ use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\data\ActiveDataProvider;
 
 /**
  * PermissionController implements the CRUD actions for Permission model.
@@ -402,23 +403,33 @@ class PermissionController extends TController
         }
     }
 
-    public function actionReassign($id)
+    public function actionReassign($id, $assign_to_id = null)
     {
         $model = $this->findModel($id);
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
+
+        if ($assign_to_id) {
+            $model->assign_to_id = $assign_to_id;
+            if ($model->state_id == Permission::STATE_REJECTED) {
+                $model->state_id = Permission::STATE_ASSIGNED;
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
-        if ($model->state_id == Permission::STATE_REJECTED) {
-            $model->state_id = Permission::STATE_ASSIGNED;
-        }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
-        }
+
+        $model->assign_to_id = $model->assign_to_id;
+        $searchModel = new \app\models\search\User();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'type_id' => $model->helpdesk->type->id
+        ]);
+
         $this->updateMenuItems();
         return $this->render('reassign', [
-            'model' => $model
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 

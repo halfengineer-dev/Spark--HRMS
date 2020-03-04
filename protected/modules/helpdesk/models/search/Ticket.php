@@ -28,7 +28,7 @@ class Ticket extends TicketModel
                     'state_id',
                     'estimated_time',
                     'helpdesk_id',
-                    'type_id',
+                    'type_id'
                 ],
                 'integer'
             ],
@@ -45,6 +45,8 @@ class Ticket extends TicketModel
                     'title',
                     'description',
                     'conclusion',
+                    'planned_start_date',
+                    'planned_end_date',
                     'start_date',
                     'end_date',
                     'created_on',
@@ -124,13 +126,13 @@ class Ticket extends TicketModel
         ])
             ->andFilterWhere([
             'like',
-            'r.start_date',
-            $this->start_date
+            'r.planned_start_date',
+            $this->planned_start_date
         ])
             ->andFilterWhere([
             'like',
-            'r.end_date',
-            $this->end_date
+            'r.planned_end_date',
+            $this->planned_end_date
         ])
             ->andFilterWhere([
             'like',

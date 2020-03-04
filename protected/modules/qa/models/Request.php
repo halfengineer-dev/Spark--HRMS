@@ -306,12 +306,12 @@ class Request extends \app\components\TActiveRecord
             }
         } else {
             $this->update_time = date('Y-m-d H:i:s');
-        }
-        if (empty($this->planned_start_date)) {
-            $this->planned_start_date = date('Y-m-d', strtotime($this->start_date));
-        }
-        if (empty($this->planned_end_date)) {
-            $this->planned_end_date = date('Y-m-d', strtotime($this->end_date));
+            if (empty($this->planned_start_date)) {
+                $this->planned_start_date = date('Y-m-d', strtotime($this->start_date));
+            }
+            if (empty($this->planned_end_date)) {
+                $this->planned_end_date = date('Y-m-d', strtotime($this->end_date));
+            }
         }
         return parent::beforeValidate();
     }
@@ -1028,7 +1028,7 @@ class Request extends \app\components\TActiveRecord
     {
         $dateStart = TArrayHelper::first($dates);
         $dateEnd = TArrayHelper::last($dates);
-        
+
         $test = self::find()->alias("r");
         $test->joinWith('project as p');
         if ($company_id != null) {

@@ -58,8 +58,8 @@ $this->params['breadcrumbs'][] = (string)$model;
                 'format' => 'raw',
                 'value' => $model->getPriority('priority_id')
             ],
-            'start_date:datetime',
-            'end_date:datetime',
+            'planned_start_date:datetime',
+            'planned_end_date:datetime',
             'expired_date:datetime',
             'created_on:datetime',
             [

@@ -40,17 +40,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Reassign');
 
 	</div>
 	<div class="card ">
-		<div class="content-section clearfix">
+		<div class="content-section">
 			<div class="card-body">
-
-				<div class="col-md-6 offset-md-3">
-					<h2> Currently Assigned To User : <?= User::findOne($model->old_assign_to_id)?></h2>
-				</div>
-			</div>
-
-
-			<div class="row mr0">
-  <?php
+			<h3> Currently Assigned To User : <?= User::findOne($model->old_assign_to_id)?></h3>
+					
+			 <?php
 
 echo TGridView::widget([
     'id' => 'team-grid-view',
@@ -109,7 +103,7 @@ echo TGridView::widget([
                         'data-pjax' => '0',
                         'class' => 'btn btn-success'
                     ];
-                    return Html::a('<span class="glyphicon glyphicon-share-alt">Reassign</span>', Url::toRoute([
+                    return Html::a('<span class="glyphicon glyphicon-share-alt"></span> Reassign', Url::toRoute([
                         'task/reassign',
                         'id' => Yii::$app->request->get('id'),
                         'assign_to_id' => $model->user_id
