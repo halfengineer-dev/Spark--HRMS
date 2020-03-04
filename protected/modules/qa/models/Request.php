@@ -1212,7 +1212,7 @@ class Request extends \app\components\TActiveRecord
         if ($user_id == null) {
             $user_id = \Yii::$app->user->id;
         }
-        $request = self::find()->alias('r')->andWhere([
+        $request = self::find()->alias('r')->where([
             'not in',
             'state_id',
             [
@@ -1236,6 +1236,39 @@ class Request extends \app\components\TActiveRecord
             ]);
         }
         return $request;
+    }
+
+    public static function getManaged($user_id = null, $dates = [])
+    {
+        if ($user_id == null) {
+            $user_id = \Yii::$app->user->id;
+        }
+        $query = self::find()->alias('r')->where([
+            'not in',
+            'r.state_id',
+            [
+                self::STATE_CLOSED,
+                self::STATE_COMPLETED
+            ]
+        ]);
+        $query->joinWith('project as p');
+        $query->andWhere([
+            'p.manager_id' => $user_id
+        ]);
+
+        if (! empty($dates)) {
+            $dateStart = TArrayHelper::first($dates);
+            $dateEnd = TArrayHelper::last($dates);
+
+            $query->andWhere([
+                'between',
+                'DATE(r.created_on)',
+                $dateStart,
+                $dateEnd
+            ]);
+        }
+        self::logQuery($query);
+        return $query;
     }
 
     public function getActualTime()
