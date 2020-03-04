@@ -9,10 +9,10 @@ use yii\helpers\Url;
 		</div>
 		<div id='summary' class="card-body-list">
 			<div class="content-list card-body">
-					<?php if($rejectedUserStatus > 0) {?>
+					<?php if($submittedProjectStatus > 0) {?>
 					<div class="alert-wrapper mb-10">
 					<div class="alert alert-danger">
-    					You have <?= $rejectedUserStatus?> Rejected User Status.
+    					You have <?= $submittedProjectStatus?> Project Status to be approved.
     					</div>
 				</div>
 				<?php }?>
@@ -23,7 +23,8 @@ use yii\helpers\Url;
 				</div>
 				<?php }?>
 				<?php
-				if($submittedStatus == 0 && date('l', strtotime('-1 day')) != "Sunday") {?>
+    if ($submittedStatus == 0 && date('l', strtotime('-1 day')) != "Sunday") {
+        ?>
 				<div class="alert-wrapper mb-10">
 					<div class="alert alert-danger">You did not submit the user-status
 						Yesterday.</div>
@@ -31,11 +32,11 @@ use yii\helpers\Url;
 				<?php }?>
 				
 				<?php
-    if ( ! \Yii::$app->user->identity->checkPasswordDuration()) {
+    if (! \Yii::$app->user->identity->checkPasswordDuration()) {
         ?>
 				    <div class="alert-wrapper mb-10">
 					<div class="alert alert-danger">You must change your password <?php
-       echo  Html::a('Click', \Yii::$app->user->identity->getUrl('changepassword'))?>
+        echo Html::a('Click', \Yii::$app->user->identity->getUrl('changepassword'))?>
         </div>
 				</div>
 				<?php
