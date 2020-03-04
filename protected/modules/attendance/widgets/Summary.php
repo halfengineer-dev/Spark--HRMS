@@ -6,11 +6,12 @@ use app\models\UserStatus;
 use app\modules\attendance\models\Record;
 use Yii;
 use app\models\User;
+use app\modules\pms\models\ProjectStatus;
 
 class Summary extends TBaseWidget
 {
 
-    private $_rejectedUserStatus = 0;
+    private $_submittedProjectStatus = 0;
 
     private $_workingHours = 0;
 
@@ -24,11 +25,11 @@ class Summary extends TBaseWidget
             $this->visible = true;
         }
 
-        $this->_rejectedUserStatus = $this->getRejectedUserSatus();
+        $this->_submittedProjectStatus = $this->getSubmittedProjectSatus();
         $this->_workingHours = $this->getUserWorkingHour();
         $this->_submittedStatus = $this->getStatusSubmitted();
 
-        if (($this->_rejectedUserStatus <= 0) && (($this->_workingHours > '33480' && $this->_submittedStatus != 0) || (date('l', strtotime('-1 day')) == 'Sunday'))) {
+        if (($this->_submittedProjectStatus <= 0) && (($this->_workingHours > '33480' && $this->_submittedStatus != 0) || (date('l', strtotime('-1 day')) == 'Sunday'))) {
             $this->visible = false;
         }
 
@@ -40,7 +41,7 @@ class Summary extends TBaseWidget
     public function renderHtml()
     {
         return $this->render('_summary', [
-            'rejectedUserStatus' => $this->getRejectedUserSatus(),
+            'submittedProjectStatus' => $this->getSubmittedProjectSatus(),
             'workingHours' => $this->getUserWorkingHour(),
             'submittedStatus' => $this->getStatusSubmitted()
         ]);
@@ -61,16 +62,16 @@ class Summary extends TBaseWidget
         return null;
     }
 
-    protected function getRejectedUserSatus()
+    protected function getSubmittedProjectSatus()
     {
-        $query = UserStatus::find()->where([
+        $query = ProjectStatus::find()->where([
             'created_by_id' => Yii::$app->user->id
         ])->andWhere([
             'in',
             'state_id',
             [
-                UserStatus::STATE_SUBMITTED,
-                UserStatus::STATE_REJECTED
+                ProjectStatus::STATE_SUBMITTED,
+                ProjectStatus::STATE_REJECTED
             ]
         ]);
 
