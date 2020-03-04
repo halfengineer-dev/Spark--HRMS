@@ -12,11 +12,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Todays Attendance Report');
 ?>
 
 <div class="wrapper">
-	<div class="content-section clearfix">
+	<div class="content-section">
 		<div class="row">
 			<div class="col-md-12">
 				<div class="card">
-					<div class="card-header head-border">Attendance Sheet</div>
+					<div class="card-header">Attendance Sheet</div>
 					<div class="card-body">
 						<a
 							href="<?php echo Url::toRoute(['today','company_id'=>$company_id,'email'=>Yii::$app->user->identity->email])?>"

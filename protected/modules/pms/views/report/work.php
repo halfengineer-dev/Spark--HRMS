@@ -20,7 +20,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Work Summary');
 ?>
 <div class="wrapper">
 	<div class="card">
-		<header class="card-header head-border"> <?php echo Yii::t('app','Work Summary');?> </header>
+		<header class="card-header"> <?php echo Yii::t('app','Work Summary');?> </header>
 		<div class="task-index card-body">
 			<ul class="nav nav-tabs">
 

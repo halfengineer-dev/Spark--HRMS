@@ -47,7 +47,7 @@ echo TBaseDashBox::widget([
 </div>
 
 	<div class="card">
-		<header class="card-header head-border"> <?php echo Yii::t('app','Assignment');?> </header>
+		<header class="card-header"> <?php echo Yii::t('app','Assignment');?> </header>
 		<div class="card-body">
 			<div class=" mb-20">
 							 <?php
@@ -78,7 +78,7 @@ echo TBaseDashBox::widget([
 <?php TActiveForm::end(); ?>
         
 </div>
-			<div class="content-section clearfix">
+			<div class="content-section">
 				<?php
 
     echo Tabs::widget([

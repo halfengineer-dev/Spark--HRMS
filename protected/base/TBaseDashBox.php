@@ -71,7 +71,7 @@ class TBaseDashBox extends TDashBox
             ?>
 	
 
-		<div class="col-md-3">
+		<div class="col-lg-4 col-xl-3 col-md-6 col-sm-6 col-12">
 		<div class="<?php echo $item['color']?> dashboox widget-overview">
 			<div class="value-view">
 				<h3>

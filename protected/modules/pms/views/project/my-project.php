@@ -25,9 +25,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 		</div>
 		<div class="card">
-            <header class="card-header head-border"> <?php echo Yii::t('app','Projects'); ?></header>
+            <header class="card-header"> <?php echo Yii::t('app','Projects'); ?></header>
 			<div class="card-body">
-				<div class="content-section clearfix">
+				<div class="content-section">
 					
 		<?php Pjax::begin(['id'=>'project-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php

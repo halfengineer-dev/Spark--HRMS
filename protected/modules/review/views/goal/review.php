@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = [
 	</div>
 	<div class="card">
 		<div class="card-body">
-			<div class="content-section clearfix">
+			<div class="content-section">
 				 <?php echo $output; ?>
 
 			</div>

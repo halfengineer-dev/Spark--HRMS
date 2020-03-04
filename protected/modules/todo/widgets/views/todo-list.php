@@ -9,7 +9,7 @@ use app\models\User;
 <div class="row">
 	<div class="col-md-6">
 			<div class="events-side card">
-		<header class="card-header head-border">Add TODO </header>
+		<header class="card-header">Add TODO </header>
 		<div class="card-body">
 <?php
  if(Yii::$app->controller->id=="task" && Yii::$app->controller->action->id=="add"){
@@ -66,7 +66,7 @@ echo $form->errorSummary($model);
 	<div class="col-md-6">
 	<div class="card">
 
-<header class="card-header head-border">TODO </header>
+<header class="card-header">TODO </header>
 <div class="card-body">
 <ul class="list-unstyled">
 <?php foreach($task as $data){
