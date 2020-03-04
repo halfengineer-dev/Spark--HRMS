@@ -79,7 +79,10 @@ class Goal extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
+        if (User::hasDepartment('HR')) {
+            return true;
+        }
+        if (User::hasRankGreaterThan('100')) {
             return true;
         }
         if ($this->hasAttribute('manager_id')) {
@@ -692,9 +695,9 @@ class Goal extends \app\components\TActiveRecord
                     $count ++;
                 }
             }
-           
+
             if (! $count == 0)
-               $avg = $total / $count;
+                $avg = $total / $count;
         }
         return Yii::$app->formatter->asHours($avg);
     }

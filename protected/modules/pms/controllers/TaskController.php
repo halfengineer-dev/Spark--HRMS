@@ -59,7 +59,6 @@ class TaskController extends TController
                     [
                         'actions' => [
                             'update',
-                            'clone',
                             'issue',
                             'reassign',
                             'managed-tasks'
@@ -71,7 +70,8 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
-                            'reassign'
+                            'reassign',
+                            'clone'
                         ],
                         'allow' => true,
                         'ranks' => [

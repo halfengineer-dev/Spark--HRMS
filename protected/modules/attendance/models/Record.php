@@ -19,6 +19,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use attendance;
 use app\modules\employee\models\Roaster;
+use app\modules\comment\models\Comment;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -700,7 +701,7 @@ class Record extends \app\components\TActiveRecord
             'u.role_id',
             User::ROLE_ADMIN
         ]);
-        // / to ignore user user joined later than this date and exit before this date
+        // to ignore user user joined later than this date and exit before this date
         $active_users->andWhere([
             '<=',
             'p.joining_date',
@@ -987,6 +988,15 @@ class Record extends \app\components\TActiveRecord
 
     public function getAttendanceState($attendence)
     {
+        $leave = LeaveRequest::find()->where([
+            'created_by_id' => $attendence->user_id,
+            'state_id' => LeaveRequest::STATE_APPROVED
+        ])
+            ->andWhere(new \yii\db\Expression('FIND_IN_SET(:date,start_date)'))
+            ->addParams([
+            ':date' => $attendence->day
+        ])
+            ->one();
         if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
             return self::STATE_PRESENT;
         }
@@ -996,6 +1006,9 @@ class Record extends \app\components\TActiveRecord
         }
         // // mark short leave in moring hour are less than 7:30 hours
         if ((int) $attendence->total_time >= 18000 && (int) $attendence->total_time < 27000) {
+            if ($leave) {
+                return self::STATE_HALFDAY;
+            }
             return self::STATE_UNAPPROVED_HD;
         }
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
@@ -1004,6 +1017,10 @@ class Record extends \app\components\TActiveRecord
         }
         if ((int) $attendence->total_time >= 34200) {
             return self::STATE_PRESENT;
+        }
+
+        if ($leave) {
+            return self::STATE_LEAVE;
         }
 
         return self::STATE_PRESENT;
@@ -1143,5 +1160,15 @@ class Record extends \app\components\TActiveRecord
         }
 
         return $inTime;
+    }
+
+    public function updateHistory($comment)
+    {
+        $this->type_id = self::TYPE_MANUAL;
+        $this->updateAttributes([
+            'type_id'
+        ]);
+
+        return parent::updateHistory($comment);
     }
 }
