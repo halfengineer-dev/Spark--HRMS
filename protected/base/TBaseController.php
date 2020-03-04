@@ -177,17 +177,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/index', 'calendar-o', (User::hasRankGreaterThan(9000))),
-                self::addMenu(Yii::t('app', 'Projects Report'), '//pms/report', 'file', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Hold Report'), '//pms/report/hold', 'book', User::hasRankGreaterThan(10000)),
-                self::addMenu(Yii::t('app', 'Inhouse Report'), '//pms/report/' . Client::INHOUSE, 'table', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Missing Payments Report'), '//pms/report/missing', 'server', User::hasRankGreaterThan(10000)),
-                self::addMenu(Yii::t('app', 'Performance Report'), '//pms/report/performance', 'file-text-o', User::hasRankGreaterThan(10000)),
-                self::addMenu(Yii::t('app', 'PC Team'), '//pms/report/pc', 'group', User::hasRankGreaterThan(10000)),
-                self::addMenu(Yii::t('app', 'QA Team'), '//pms/report/qa', 'group', User::hasRankGreaterThan(10000)),
-                self::addMenu(Yii::t('app', 'Work Summary'), '//pms/report/work', 'briefcase', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Invoices Report'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'history', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'list', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Calendar'), '//pms/project/calendar', 'calendar', User::hasRankGreaterThan(9000))
             ]);
         }
@@ -203,26 +193,27 @@ abstract class TBaseController extends Controller
             $nav_left['asset'] = \app\modules\asset\Module::subNav();
         }
 
-        $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'table ', (User::isAdmin()), [
-            self::addMenu(Yii::t('app', 'Projects Report'), '//pms/report', 'file', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Hold Report'), '//pms/report/hold', 'book', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Inhouse Report'), '//pms/report/' . Client::INHOUSE, 'th', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Missing Payments Report'), '//pms/report/missing', 'th-list', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Performance Report'), '//pms/report/performance', 'book', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Team'), '//pms/report/team', 'group', User::isAdmin()),
+        $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'table ', User::hasRankGreaterThan(9000), [
+            self::addMenu(Yii::t('app', 'Projects Report'), '//pms/report', 'file', User::hasRankGreaterThan(9000)),
+            self::addMenu(Yii::t('app', 'Hold Report'), '//pms/report/hold', 'book', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'Inhouse Report'), '//pms/report/' . Client::INHOUSE, 'table', User::hasRankGreaterThan(9000)),
+            self::addMenu(Yii::t('app', 'Missing Payments Report'), '//pms/report/missing', 'server', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'Performance Report'), '//pms/report/performance', 'file-text-o', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'PC Team'), '//pms/report/pc', 'group', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'QA Team'), '//pms/report/qa', 'group', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'Work Summary'), '//pms/report/work', 'briefcase', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'align-justify', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'balance-scale', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'history', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Test Requests'), '//qa/report', 'outdent', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'history', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'Test Requests'), '//qa/report', 'outdent', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Projects'), '//pms/report/project', 'file', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Expenses'), '//finance/report', 'money', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Employees'), '//report/user/report', 'users', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Tasks'), '//pms/report/task', 'tasks', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Clients'), '//pms/report/client', 'users', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Timers'), '//pms/report/timer', 'clock', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'bars', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'list', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/report/ticket', 'ticket', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Assets'), '//asset/report/', 'folder', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'folder-open', User::isAdmin())
