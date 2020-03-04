@@ -25,6 +25,7 @@ use app\modules\qa\models\search\Request as RequestSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\search\Team;
 
 /**
  * RequestController implements the CRUD actions for Request model.
@@ -451,25 +452,42 @@ class RequestController extends TController
         return $response;
     }
 
-    public function actionReassign($id)
+    public function actionReassign($id, $assign_to_id = null)
     {
         $model = $this->findModel($id);
-
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
+        
+        if ($assign_to_id) {
+            $model->assign_to_id = $assign_to_id;
+            if ($model->state_id == Request::STATE_REJECTED) {
+                $model->state_id = Request::STATE_ASSIGNED;
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
-
-        if ($model->state_id == Request::STATE_REJECTED) {
-            $model->state_id = Request::STATE_ASSIGNED;
+       
+        $model->assign_to_id = $model->assign_to_id;
+        $searchModel = new Team();
+        $params = Yii::$app->request->queryParams;
+        
+        $project = $model->project;
+        if (is_null($project)) {
+            throw new NotFoundHttpException('The requested project does not exist.');
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
+        
+        $searchModel->project_id = $project->id;
+        $params['Team']['project_id'] = $project->id;
+        
+        $dataProvider = $searchModel->search($params);
+        
         $this->updateMenuItems();
         return $this->render('reassign', [
-            'model' => $model
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
