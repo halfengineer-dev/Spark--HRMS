@@ -1267,7 +1267,7 @@ class Request extends \app\components\TActiveRecord
                 $dateEnd
             ]);
         }
-        self::logQuery($query);
+        //self::logQuery($query);
         return $query;
     }
 
