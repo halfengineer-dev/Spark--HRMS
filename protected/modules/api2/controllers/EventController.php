@@ -132,7 +132,7 @@ class EventController extends ApiTxController
                 $today = date('Y-m-d') . " " . '09:30';
                 $lateDuration = strtotime(date('Y-m-d H:i')) - strtotime($today);
                 if ($lateDuration > 0) {
-                    $late = \Yii::$app->formatter->asHours($lateDuration);
+                    $late = \Yii::$app->formatter->asDuration($lateDuration);
                     $response['msg'] = 'You are ' . $late . " late";
                 }
 
