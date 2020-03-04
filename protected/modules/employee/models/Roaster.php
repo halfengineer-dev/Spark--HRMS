@@ -13,7 +13,6 @@ namespace app\modules\employee\models;
 
 use app\models\User;
 use Yii;
-use Symfony\Component\VarDumper\VarDumper;
 
 /**
  * This is the model class for table "tbl_employee_roaster".
@@ -27,6 +26,8 @@ use Symfony\Component\VarDumper\VarDumper;
  * @property integer $working_in_night_shift
  * @property integer $time_tracking_required
  * @property string $working_hours
+ * @property string $effective_from_date
+ * @property string $effective_till_date
  * @property integer $leaves_allowed
  * @property integer $no_saturday_working
  * @property integer $is_on_site
@@ -117,7 +118,7 @@ class Roaster extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
-        if ($old_state != $this->state_id) {
+        if ($insert || $old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_INACTIVE:
                     break;
@@ -205,11 +206,14 @@ class Roaster extends \app\components\TActiveRecord
                 ],
                 'integer'
             ],
+
             [
                 [
                     'start_time',
                     'lunch_start_time',
                     'lunch_end_time',
+                    'effective_from_date',
+                    'effective_till_date',
                     'end_time',
                     'created_on'
                 ],
@@ -297,6 +301,8 @@ class Roaster extends \app\components\TActiveRecord
             'working_in_night_shift' => Yii::t('app', 'Working In Night Shift'),
             'time_tracking_required' => Yii::t('app', 'Time Tracking Required'),
             'working_hours' => Yii::t('app', 'Working Hours'),
+            'effective_from_date' => Yii::t('app', 'Effective From Date'),
+            'effective_till_date' => Yii::t('app', 'Effective Till Date'),
             'leaves_allowed' => Yii::t('app', 'Leaves Allowed'),
             'no_saturday_working' => Yii::t('app', 'No Saturday Working'),
             'is_on_site' => Yii::t('app', 'Is On Site'),
@@ -416,6 +422,8 @@ class Roaster extends \app\components\TActiveRecord
         $json['working_in_night_shift'] = $this->working_in_night_shift;
         $json['time_tracking_required'] = $this->time_tracking_required;
         $json['working_hours'] = $this->working_hours;
+        $json['effective_from_date'] = $this->effective_from_date;
+        $json['effective_till_date'] = $this->effective_till_date;
         $json['leaves_allowed'] = $this->leaves_allowed;
         $json['no_saturday_working'] = $this->no_saturday_working;
         $json['is_on_site'] = $this->is_on_site;
@@ -533,27 +541,31 @@ class Roaster extends \app\components\TActiveRecord
         }
     }
 
+    public function loadDefaultValues($skipIfSet = true)
+    {
+        parent::loadDefaultValues();
+        $this->start_time = '09:00';
+        $this->lunch_start_time = '13:30';
+        $this->lunch_end_time = '14:15';
+        $this->end_time = '18:30';
+        $this->working_in_night_shift = 0;
+        $this->time_tracking_required = 1;
+        $this->working_hours = '09:30';
+        $this->leaves_allowed = 1;
+        $this->no_saturday_working = 0;
+        $this->is_on_site = 0;
+        $this->type_id = 0;
+        $this->state_id = self::STATE_ACTIVE;
+        return $this;
+    }
+
     public static function add($user)
     {
-
-        // TODO end date check and clone old roaster Correct working hour field
         $model = new self();
         $model->loadDefaultValues();
-
         $model->user_id = $user->id;
-        $model->start_time = '09:00';
-        $model->lunch_start_time = '13:30';
-        $model->lunch_end_time = '14:15';
-        $model->end_time = '18:30';
-        $model->working_in_night_shift = 0;
-        $model->time_tracking_required = 1;
-        $model->working_hours = '09:30';
-        $model->leaves_allowed = 1;
-        $model->no_saturday_working = 0;
-        $model->is_on_site = 0;
-        $model->type_id = 0;
-        $model->state_id = self::STATE_ACTIVE;
         $model->manager_id = $user->department->manager_id;
         $model->save();
+        return $model;
     }
 }

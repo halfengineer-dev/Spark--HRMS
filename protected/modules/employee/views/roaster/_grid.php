@@ -46,6 +46,8 @@ use yii\widgets\Pjax;
             /* 'working_in_night_shift:boolean',*/
             /*'time_tracking_required',*/
             'working_hours',
+            'effective_from_date:date',
+            'effective_till_date:date',
             'leaves_allowed',
             /* 'no_saturday_working',*/
             /* 'is_on_site:boolean',*/

@@ -48,6 +48,8 @@ class Roaster extends RoasterModel
                     'end_time',
                     'working_in_night_shift',
                     'working_hours',
+                    'effective_from_date',
+                    'effective_till_date',
                     'leaves_allowed',
                     'is_on_site',
                     'created_on',
@@ -129,6 +131,18 @@ class Roaster extends RoasterModel
             'like',
             'r.working_hours',
             $this->working_hours
+        ]) 
+        
+          ->andFilterWhere([
+            'like',
+            'r.effective_from_date',
+            $this->effective_from_date
+        ])
+        
+         ->andFilterWhere([
+            'like',
+            'r.effective_till_date',
+            $this->effective_till_date
         ])
             ->andFilterWhere([
             'like',

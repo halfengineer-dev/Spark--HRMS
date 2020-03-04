@@ -54,7 +54,6 @@ class RoasterController extends TController
                             'index',
                             'view',
                             'add',
-                            'update',
                             'clone',
                             'ajax'
                         ],
@@ -108,10 +107,6 @@ class RoasterController extends TController
      */
     public function actionAdd($id)
     {
-        $model = new Roaster();
-        $model->loadDefaultValues();
-        $model->state_id = Roaster::STATE_ACTIVE;
-
         if (is_numeric($id)) {
             $employee = Profile::findOne($id);
         }
@@ -119,10 +114,11 @@ class RoasterController extends TController
         if (! isset($employee)) {
             throw new NotFoundHttpException('The requested employee does not exist.');
         }
-        if (! $employee->isAllowed()) {
-            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-        }
-        $model->user_id = $employee->id;
+        $model = new Roaster();
+        $model->loadDefaultValues();
+        $model->user_id = $employee->user->id;
+        $model->manager_id = $employee->user->department->manager_id;
+        $model->effective_from_date = $employee->joining_date;
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -134,27 +130,9 @@ class RoasterController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-
-        if ($model->load($post) && $model->validate()) {
-            if (! isset($post['update'])) {
-                $model->save();
-                Roaster::updateAll([
-                    'state_id' => Roaster::STATE_DELETED
-                ], [
-                    'AND',
-                    [
-                        'user_id' => $model->user_id
-                    ],
-                    [
-                        '!=',
-                        'id',
-                        $model->id
-                    ]
-                ]);
-                return $this->redirect($model->getUrl());
-            }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($employee->getUrl());
         }
-
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model

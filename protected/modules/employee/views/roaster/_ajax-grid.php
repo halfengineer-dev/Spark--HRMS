@@ -52,6 +52,8 @@ if (! empty($menu))
                 }
             ],
             'working_in_night_shift:boolean',
+            'effective_from_date:date',
+            'effective_till_date:date',
             /*'time_tracking_required',*/
             'working_hours',
             'leaves_allowed',
