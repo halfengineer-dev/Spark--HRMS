@@ -683,18 +683,29 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $work_time;
     }
 
-    public static function getDailyTimeQuery($dates, $company_id = null, $client = null, $manager_id = null)
+    public static function getDailyTimeQuery($dates, $company_id = null, $client = null, $manager_id = null, $created_by_id = null)
     {
         $dateStart = TArrayHelper::first($dates);
         $dateEnd = TArrayHelper::last($dates);
 
-        $query = self::find()->cache();
+        $query = self::find()->alias('s')->cache();
         $query->where([
             'between',
-            'date',
+            's.date',
             $dateStart,
             $dateEnd
         ]);
+
+        if (! empty($created_by_id)) {
+            $created_by_id = is_array($created_by_id) ? $created_by_id : [
+                $created_by_id
+            ];
+            $query->andWhere([
+                'in',
+                's.created_by_id',
+                $created_by_id
+            ]);
+        }
 
         $query->joinWith('project as p');
 

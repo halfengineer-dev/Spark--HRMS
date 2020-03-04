@@ -105,6 +105,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'QA');
         'columns' => [
             [
                 'header' => '<a>QA</a>',
+                'format' => 'raw',
                 'value' => 'name'
             ],
             [
@@ -126,6 +127,16 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'QA');
                 'class' => 'app\components\TSumColumn',
                 'header' => '<a>Completed TR(Hours)</a>',
                 'value' => 'Completed (Hours)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Status</a>',
+                'value' => 'Status (Count)'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'header' => '<a>Status (Hours)</a>',
+                'value' => 'Status (Hours)'
             ],
             [
                 'class' => 'app\components\TSumColumn',

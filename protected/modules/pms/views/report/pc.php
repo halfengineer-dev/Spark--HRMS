@@ -123,6 +123,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
             ],
             [
                 'class' => 'app\components\TSumColumn',
+                'header' => '<a>TR</a>',
+                'value' => 'TR'
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
                 'header' => '<a>New (USD)</a>',
                 'value' => 'new'
             ],

@@ -1028,7 +1028,7 @@ class Request extends \app\components\TActiveRecord
     {
         $dateStart = TArrayHelper::first($dates);
         $dateEnd = TArrayHelper::last($dates);
-        
+
         $test = self::find()->alias("r");
         $test->joinWith('project as p');
         if ($company_id != null) {
@@ -1207,12 +1207,12 @@ class Request extends \app\components\TActiveRecord
         return false;
     }
 
-    public static function getMy($user_id = null)
+    public static function getMy($user_id = null, $dates = [])
     {
         if ($user_id == null) {
             $user_id = \Yii::$app->user->id;
         }
-        $request = self::find()->Where([
+        $request = self::find()->alias('r')->andWhere([
             'not in',
             'state_id',
             [
@@ -1224,6 +1224,17 @@ class Request extends \app\components\TActiveRecord
             'assign_to_id' => $user_id
         ]);
 
+        if (! empty($dates)) {
+            $dateStart = TArrayHelper::first($dates);
+            $dateEnd = TArrayHelper::last($dates);
+
+            $request->andWhere([
+                'between',
+                'DATE(r.created_on)',
+                $dateStart,
+                $dateEnd
+            ]);
+        }
         return $request;
     }
 

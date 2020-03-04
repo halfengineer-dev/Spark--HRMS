@@ -478,9 +478,10 @@ class ReportController extends TController
 
         foreach ($pcs->each() as $pc) {
             $series[$pc->id]['id'] = $pc->id;
-            $series[$pc->id]['name'] = $pc->linkify();
+            $series[$pc->id]['name'] = $pc->linkify() . $pc->getIsPresent();
             $series[$pc->id]['projects'] = $pc->getProjectsManaged()->count();
             $series[$pc->id]['releases'] = $pc->myReleases($asc_dates)->count();
+            $series[$pc->id]['TR'] = Request::getMy($pc->id, $asc_dates)->count();
             $series[$pc->id]['new'] = Invoice::getExpextedTotal($asc_dates, $company_id, $pc->id, null);
             $series[$pc->id]['paid'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
 
@@ -548,7 +549,7 @@ class ReportController extends TController
 
         foreach ($qas->each() as $qa) {
             $series[$qa->id]['id'] = $qa->id;
-            $series[$qa->id]['name'] = $qa;
+            $series[$qa->id]['name'] = $qa->linkify() . $qa->isPresent;
 
             $q = Request::getTestRequestPerUsersQuery($asc_dates, null, $company_id, $qa->id);
             $cn = $q->count();
@@ -564,6 +565,14 @@ class ReportController extends TController
 
             $series[$qa->id]['Completed (Count)'] = $cn;
             $series[$qa->id]['Completed (Hours)'] = $hn;
+
+            $q = ProjectStatus::getDailyTimeQuery($asc_dates, $company_id, null, null, $qa->id);
+
+            $cn = $q->count();
+            $hn = floor($q->sum('work_time') / 3600);
+
+            $series[$qa->id]['Status (Count)'] = $cn;
+            $series[$qa->id]['Status (Hours)'] = $hn;
 
             // Pending
             $q = Request::getTestRequestPerUsersQuery($asc_dates, Request::STATE_INPROGRESS, $company_id, $qa->id);
