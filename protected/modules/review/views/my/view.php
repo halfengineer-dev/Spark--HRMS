@@ -1,4 +1,5 @@
 <?php
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
@@ -34,7 +35,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 		<div class="card-body">
     <?php
-    
+
     echo \app\components\TDetailView::widget([
         'id' => 'my-detail-view',
         'model' => $model,
@@ -84,19 +85,20 @@ $this->params['breadcrumbs'][] = (string) $model;
 		</div>
 	</div>
     <?php
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions(),
+        'visible' => User::isAdmin() || User::hasDepartment("HR")
+    ]);
+    ?>
 	<div class="card">
 		<div class="card-body">
 			<div class="my-panel">
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /*,null,true*/);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
