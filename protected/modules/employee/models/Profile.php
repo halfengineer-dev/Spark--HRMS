@@ -637,7 +637,8 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Package::className(), [
             'employee_id' => 'id'
-        ]);
+        ])
+        ->orderBy('effective_from_date DESC');
     }
 
     public function getCurrentPackage()

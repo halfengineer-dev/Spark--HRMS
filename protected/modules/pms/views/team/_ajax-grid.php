@@ -35,9 +35,12 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'project-platform-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
 
  <?php
-
 echo TGridView::widget([
     'id' => 'project-platform-grid-view',
+    'showFooter' => true,
+    'footerRowOptions' => [
+        'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
+    ],
     'dataProvider' => $dataProvider,
     'filterModel' => $searchModel,
     'tableOptions' => [
@@ -55,13 +58,6 @@ echo TGridView::widget([
             }
         ],
         [
-            'attribute' => 'tasks',
-            'format' => 'raw',
-            'value' => function ($data) {
-                return $data->user->getPendingTasks()->count();
-            }
-        ],
-        [
             'attribute' => 'skills',
             'format' => 'raw',
             'value' => function ($data) {
@@ -69,7 +65,31 @@ echo TGridView::widget([
             }
         ],
         [
+            'class' => 'app\components\TSumColumn',
+            'attribute' => 'Tasks',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->user->getPendingTasks()->count();
+            }
+        ],
 
+        [
+            'attribute' => 'Pending Tasks Hours',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->user->getPendingTaskHours();
+            }
+        ],
+
+        [
+            'attribute' => 'Completed Tasks Hours',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->user->getCompletedTaskHours();
+            }
+        ],
+
+        [
             'attribute' => 'work_time',
             'format' => 'raw',
             'value' => function ($data) {
@@ -80,7 +100,6 @@ echo TGridView::widget([
 
             'header' => '<a>Role Id</a>',
             'format' => 'raw',
-
             'value' => function ($data) {
                 return isset($data->user->role) ? $data->user->role->title : "";
             }

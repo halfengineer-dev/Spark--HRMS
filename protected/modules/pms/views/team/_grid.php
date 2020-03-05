@@ -28,6 +28,10 @@ use yii\widgets\Pjax;
 
     echo TGridView::widget([
         'id' => 'team-grid-view',
+        'showFooter' => true,
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
+        ],
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'tableOptions' => [
@@ -56,6 +60,46 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('user_id');
                 }
             ],
+
+            [
+                'attribute' => 'skills',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->userSkills;
+                }
+            ],
+            [
+                'class' => 'app\components\TSumColumn',
+                'attribute' => 'Tasks',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->getPendingTasks()->count();
+                }
+            ],
+
+            [
+                'attribute' => 'Pending Tasks Hours',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->getPendingTaskHours();
+                }
+            ],
+
+            [
+                'attribute' => 'Completed Tasks Hours',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->getCompletedTaskHours();
+                }
+            ],
+            [
+                'attribute' => 'work_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return ($data->getWorkTime() != null) ? gmdate('H:i', $data->getWorkTime()) : "";
+                }
+            ],
+         
             /* 'role_id',*/
              'created_on:datetime',
             [

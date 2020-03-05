@@ -522,9 +522,10 @@ class GoalController extends TController
     public function preview($id = null, $ret = false)
     {
         $goal = Goal::findOne($id);
-
         $feedbacks = $goal->feedbacks;
         $review_data = json_decode($goal->getUpdateData(), true);
+        $increment = $goal->user->profile->packages;
+    
         $attendances = Event::find()->where([
             'user_id' => $goal->user_id
         ])
@@ -557,7 +558,8 @@ class GoalController extends TController
             'goal' => $goal,
             'feedbacks' => $feedbacks,
             'review_data' => $review_data,
-            'avg' => $avg
+            'avg' => $avg,
+            'increment' => $increment
         );
         $output = $this->renderPartial('review-report', $data, true);
 
