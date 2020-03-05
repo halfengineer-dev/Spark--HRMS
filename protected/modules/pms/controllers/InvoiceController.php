@@ -168,8 +168,7 @@ class InvoiceController extends TController
 
         if (is_numeric($m)) {
             $milestone = Milestone::findOne($m);
-            $project = $model->project;
-
+            $project = $milestone->project;
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }

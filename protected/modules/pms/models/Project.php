@@ -1463,12 +1463,13 @@ class Project extends \app\components\TActiveRecord
             'in',
             'state_id',
             [
+                Task::STATE_NEW,
                 Task::STATE_ASSIGNED,
                 Task::STATE_INPROGRESS
             ]
         ]);
 
-        $sec = $query->sum('actual_time');
+        $sec = $query->sum('estimated_time');
         $hours = $sec / 3600;
         return round($hours);
     }
@@ -1857,8 +1858,8 @@ class Project extends \app\components\TActiveRecord
 
     public function getTotalProjectTime()
     {
-        $query = Project::find();
-        $sec = $query->sum('total_time');
+        $query = $this->getTasks();
+        $sec = $query->sum('actual_time');
         $hours = $sec / 3600;
         return round($hours);
     }
@@ -1876,7 +1877,6 @@ class Project extends \app\components\TActiveRecord
     public function getTraineeTotalTime($days = null)
     {
         $query = ProjectStatus::find();
-
         $query->joinWith('createdBy as user');
         $query->where([
             'project_id' => $this->id
@@ -1885,7 +1885,7 @@ class Project extends \app\components\TActiveRecord
             'user.role_id' => 6
         ]);
 
-        if ($days !== null) {
+        if ($days != null) {
             $query->andWhere([
                 '>',
                 'date',
@@ -2138,5 +2138,17 @@ class Project extends \app\components\TActiveRecord
             self::STATE_MAINTANCE,
             self::STATE_PLAN
         ]);
+    }
+
+    public function getEstimatedHours()
+    {
+        $query = $this->getTasks();
+        $time = $query->sum('estimated_time');
+
+        if ($time > 0) {
+            return round($time / 3600);
+        }
+
+        return 0;
     }
 }

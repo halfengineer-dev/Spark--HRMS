@@ -143,6 +143,7 @@ class Milestone extends \app\components\TActiveRecord
                     'amount',
                     'created_by_id',
                     'is_extended',
+                    'estimated_time',
                     'code'
                 ],
                 'integer'
@@ -180,9 +181,7 @@ class Milestone extends \app\components\TActiveRecord
                 'max' => 128
             ],
             [
-                [
-                    'estimated_time'
-                ],
+                'estimated_time',
                 'validateTime'
             ],
             [
@@ -354,7 +353,6 @@ class Milestone extends \app\components\TActiveRecord
                 Task::STATE_INPROGRESS,
                 Task::STATE_ASSIGNED,
                 Task::STATE_NEW
-                
             ]
         ]);
     }
@@ -722,17 +720,16 @@ class Milestone extends \app\components\TActiveRecord
     public function validateTime($attribute, $params)
     {
         $valid = true;
-        $timecheck = '0:15';
-        $time1 = strtotime($timecheck) - strtotime('TODAY');
-        $time2 = $this->estimated_time;
-        if (strstr($this->estimated_time, ':')) {
-            $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
+       
+        if (is_numeric($this->estimated_time)) {
+           
+            if ($this->estimated_time < 0 || $this->estimated_time > 500) {
+                $valid = false;
+                $this->addError('estimated_time', 'Estimate time should be between 0 - 500');
+              
+            }
         }
 
-        if ($time2 < $time1) {
-            $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 15 minutes'));
-            $valid = false;
-        }
         return $valid;
     }
 }

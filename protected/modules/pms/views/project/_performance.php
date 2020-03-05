@@ -20,14 +20,21 @@ use yii\helpers\Url;
                                 '/pms/task/index'
                             ]),
                             'data' => $model->getTotalTime(),
-                            'header' => 'Total Hours'
+                            'header' => 'Total Hours (Project Status)'
                         ],
                         [
                             'url' => Url::toRoute([
                                 '/pms/task/index'
                             ]),
                             'data' => $model->getTotalProjectTime(),
-                            'header' => 'Total Project Hours'
+                            'header' => 'Total Task Hours'
+                        ],
+                        [
+                            'url' => Url::toRoute([
+                                '/pms/task/index'
+                            ]),
+                            'data' => $model->getEstimatedHours(),
+                            'header' => 'Total Estimated Hours'
                         ],
                         [
                             'url' => Url::toRoute([
@@ -42,8 +49,7 @@ use yii\helpers\Url;
                             'url' => Url::toRoute([
                                 '/pms/task/index',
                                 'Task[project_id]' => $model->id,
-                                'Task[state_id]' => Task::STATE_ASSIGNED,
-                                'Task[state_id]' => Task::STATE_INPROGRESS
+                                'Task[state_id]' => Task::STATE_ASSIGNED
                             ]),
                             'data' => $model->getPendingTaskHours(),
                             'header' => 'Pending Tasks Hours'
@@ -129,7 +135,10 @@ echo TDashboard::widget([
     'items' => [
         'team' => [
             'label' => 'Recent Efforts',
-            'url' => Url::toRoute(['project-status/performance','id'=>$model->id], true)
+            'url' => Url::toRoute([
+                'project-status/performance',
+                'id' => $model->id
+            ], true)
         ]
     ]
 ]);

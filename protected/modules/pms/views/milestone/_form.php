@@ -45,17 +45,18 @@ echo $form->errorSummary($model);
 	 <?php }?>		
 	 
 	 		  <?php
-    echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
-        'options' => [
-            'placeholder' => 'Enter estimated time...'
-        ],
-        'pluginOptions' => [
-            'format' => 'HH:ii',
-            'autoclose' => true,
-            'showMeridian' => false,
-            'defaultTime' => '00:30'
-        ]
-    ]);
+    echo $form->field($model, 'estimated_time')->textInput([])->label('Estimated Time In Hours');
+    // echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+    // 'options' => [
+    // 'placeholder' => 'Enter estimated time...'
+    // ],
+    // 'pluginOptions' => [
+    // 'format' => 'HH:ii',
+    // 'autoclose' => true,
+    // 'showMeridian' => false,
+    // 'defaultTime' => '00:30'
+    // ]
+    // ]);
     ?> 
 			<?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
 	 		<?php echo $form->field($model, 'amount')->textInput() ?>
