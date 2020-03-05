@@ -169,7 +169,9 @@ class MilestoneController extends TController
         }
 
         if ($model->load($post)) {
-            $model->estimated_time = Milestone::getSeconds($post['Milestone']['estimated_time']);
+            if ($model->estimated_time > 500) {
+                $model->addError('estimated_time', 'Estimated Time can not be greater than 500');
+            }
             if ($model->save()) {
                 $sub = 'New Milestone';
                 $content = 'A new milestone has been created for the project';
@@ -194,7 +196,6 @@ class MilestoneController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        $model->estimated_time = gmdate('H:i', $model->estimated_time);
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -203,9 +204,6 @@ class MilestoneController extends TController
         }
 
         if ($model->load($post)) {
-            if (isset($post['Milestone']['estimated_time'])) {
-                $model->estimated_time = Milestone::getSeconds($post['Milestone']['estimated_time']);
-            }
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
@@ -258,8 +256,8 @@ class MilestoneController extends TController
         }
 
         if ($model->load($post)) {
-            if (isset($post['Milestone']['estimated_time'])) {
-                $model->estimated_time = Milestone::getSeconds($post['Milestone']['estimated_time']);
+            if ($model->estimated_time > 500) {
+                $model->addError('estimated_time', 'Estimated Time can not be greater than 500');
             }
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
