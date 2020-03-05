@@ -56,7 +56,7 @@ if (! empty($menu))
                         ], */
                         'is_extended:boolean',
                         /* 'description:html',*/
-                         'planned_start_date:date',
+                        // 'planned_start_date:date',
                         'estimatedTime',
                         'planned_end_date:date',
                         'actual_start_date:datetime',

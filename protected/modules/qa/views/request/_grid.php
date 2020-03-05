@@ -126,19 +126,7 @@ use yii\widgets\Pjax;
                 }
             ],
             'created_on:datetime',
-            [
-                'attribute' => 'progress_id',
-                'format' => 'raw',
-                'value' => function ($model) {
 
-                    return Progress::widget([
-                        'percent' => $model->progress_id,
-                        'barOptions' => [
-                            'class' => $model->getProgressContext()
-                        ]
-                    ]);
-                }
-            ],
             [
                 'class' => 'app\components\TActionColumn',
                 'template' => User::isAdmin() ? "{view} {update} {delete}" : ((User::hasRole("Manager") ? "{view} {update}" : "{view}")),

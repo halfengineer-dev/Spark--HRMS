@@ -9,7 +9,7 @@ use yii\helpers\Url;
 <div class="card">
 	<div class="card-body">
 		<div class="row">
-			<div class="col-md-6 project-card">
+			<div class="col-md-8 project-card">
                 	<?php
 
                 echo TBaseDashBox::widget([
@@ -91,7 +91,7 @@ use yii\helpers\Url;
 	
 		</div>
 
-			<div class="col-md-6 project-card">
+			<div class="col-md-4 project-card">
 
 
 

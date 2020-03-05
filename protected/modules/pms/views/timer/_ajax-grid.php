@@ -27,13 +27,13 @@ use yii\widgets\Pjax;
             // 'work_time:time',
             'workTime',
 
-            [
+            /* [
                 'attribute' => 'task_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('task_id');
                 }
-            ],
+            ], */
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

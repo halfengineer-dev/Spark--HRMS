@@ -534,14 +534,12 @@ class ReportController extends TController
         if ($date == null) {
             $date = date('Y-m-d');
         }
+        
+        $days = ($duration - 1);
         $asc_dates = [];
-
-        $asc_dates[] = date('Y-m-d', strtotime(" -$duration day", strtotime($date)));
-
+        
+        $asc_dates[] = date('Y-m-d', strtotime("-$days days", strtotime($date)));
         $asc_dates[] = $date;
-
-        $searchModel = new RequestSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         $qas = Department::findByTitle('QA')->getUsers();
 
@@ -587,8 +585,6 @@ class ReportController extends TController
         ]);
 
         return $this->render('qa', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
             'series' => $pcInvoiceData,
             'dates' => $asc_dates,
             'duration' => $duration,
