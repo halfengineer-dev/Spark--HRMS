@@ -11,6 +11,7 @@
  */
 namespace app\models;
 
+use app\components\helpers\TArrayHelper;
 use app\models\File as UserFiles;
 use app\modules\asset\models\Log;
 use app\modules\attendance\models\AccessCard;
@@ -23,6 +24,7 @@ use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
+use app\modules\employee\models\Skill;
 use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Permission as HelpdeskPermission;
 use app\modules\helpdesk\models\Ticket;
@@ -41,6 +43,7 @@ use app\modules\pms\models\ProjectPlatform as PmsProjectPlatform;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\ProjectStatus as PmsProjectStatus;
 use app\modules\pms\models\ProjectType as PmsProjectType;
+use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\ReleaseSheetItem as PmsReleaseSheetItem;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Task as PmsTask;
@@ -58,10 +61,6 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\SkillProject;
-use app\modules\employee\models\Skill;
-use app\components\helpers\TArrayHelper;
-use app\modules\pms\models\ReleaseSheetItem;
 
 /**
  * This is the model class for table "tbl_user".
@@ -425,14 +424,48 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ]
         ]);
     }
-    
+
+    public function getPendingTaskHours()
+    {
+        $query = Task::find()->where([
+            'project_id' => $this->id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW
+            ]
+        ]);
+        $sec = $query->sum('estimated_time');
+        $hours = $sec / 3600;
+        return round($hours);
+    }
+
+    public function getCompletedTaskHours()
+    {
+        $query = Task::find()->where([
+            'project_id' => $this->id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_UNDERREVIEW
+            ]
+        ]);
+        $sec = $query->sum('estimated_time');
+        $hours = $sec / 3600;
+        return round($hours);
+    }
+
     public function getRequests()
     {
         return $this->hasMany(Request::className(), [
             'assign_to_id' => 'id'
         ]);
     }
-    
+
     public function getPendingRequests()
     {
         return $this->getRequests()->andWhere([
@@ -445,7 +478,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ]
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -456,7 +489,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'assign_to_id' => 'id'
         ]);
     }
-    
+
     public function getPendingTickets()
     {
         return $this->getTicket()->andWhere([
@@ -469,7 +502,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ]
         ]);
     }
-    
+
     public function getProjectsManaged()
     {
         return $this->hasMany(Project::className(), [

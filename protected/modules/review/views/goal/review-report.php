@@ -1,5 +1,4 @@
 <?php
-use yii\helpers\VarDumper;
 ?>
 <div>
 	<div>
@@ -175,21 +174,23 @@ use yii\helpers\VarDumper;
 				<table width="100%" style="border: 1px solid #999"
 					cellpadding="20px" cellspacing="0" class="table-bordered">
 					<tr style="border: 1px solid #999">
-						<th style="border: 1px solid #999" width="15%"><b> Increments </b></th>
+						<th style="border: 1px solid #999" width="15%"><b> Increments</b></th>
 						<th style="border: 1px solid #999" width="15%"><b> From </b></th>
 						<th style="border: 1px solid #999" width="15%"><b> To </b></th>
 						<th style="border: 1px solid #999" width="15%"><b> Salary </b></th>
-						<th style="border: 1px solid #999" width="15%"><b> Increment CTC</b></th>
+						<th style="border: 1px solid #999" width="15%"><b> CTC </b></th>
 					</tr>
 
+<?php foreach ($increment as $increments){?>
 					<tr style="border: 1px solid #999" height="40px">
 						<td style="border: 1px solid #999" width="15%">Increment</td>
-						<td style="border: 1px solid #999" width="15%"></td>
-						<td style="border: 1px solid #999" width="15%"></td>
-						<td style="border: 1px solid #999" width="15%"></td>
-						<td style="border: 1px solid #999" width="15%"></td>
+						<td style="border: 1px solid #999" width="15%"><?php echo $increments->effective_from_date; ?></td>
+						<td style="border: 1px solid #999" width="15%"><?php echo $increments->next_review_date; ?></td>
+						<td style="border: 1px solid #999" width="15%"><?php echo $increments->in_hand; ?></td>
+						<td style="border: 1px solid #999" width="15%"><?php echo $increments->ctc; ?></td>
 					</tr>
 
+<?php }?>
 				</table>
 
 				<br> <br> <br>
