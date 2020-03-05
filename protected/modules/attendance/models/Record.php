@@ -749,6 +749,11 @@ class Record extends \app\components\TActiveRecord
                         }
                         $attendence->save();
                     }
+                } else {
+                    if ($attendence != null && $attendence->getWeekLeaves($attendence) > 2) {
+                        $attendence->state_id = Record::STATE_ABSENT;
+                        $attendence->save();
+                    }
                 }
             }
         }
@@ -891,10 +896,17 @@ class Record extends \app\components\TActiveRecord
                 $this->total_time = $out_time - $in_time;
             }
             $this->type_id = self::TYPE_AUTO;
-            $this->state_id = $this->getAttendanceState($this);
+            if (date('l', strtotime($this->day)) != 'Saturday') {
+                $this->state_id = $this->getAttendanceState($this);
+            } else {
+                $this->state_id = $this->getSaturdayAttendanceState($this);
+            }
         } else {
-            $this->total_time = $this->getTotalTime();
-            $this->state_id = self::STATE_ABSENT;
+            if (date('l', strtotime($this->day)) != 'Saturday') {
+                $this->state_id = $this->getAttendanceState($this);
+            } else {
+                $this->state_id = $this->getSaturdayAttendanceState($this);
+            }
         }
         $this->type_id = self::TYPE_AUTO;
         $this->save(false);
@@ -1000,12 +1012,12 @@ class Record extends \app\components\TActiveRecord
         if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
             return self::STATE_PRESENT;
         }
-        // / mark short leave in moring hour are less than 5:30 hours
-        if ((int) $attendence->total_time < 18000) {
+        // / mark short leave in moring hour are less than 5:15 hours
+        if ((int) $attendence->total_time < 18900) {
             return self::STATE_ABSENT;
         }
         // // mark short leave in moring hour are less than 7:30 hours
-        if ((int) $attendence->total_time >= 18000 && (int) $attendence->total_time < 27000) {
+        if ((int) $attendence->total_time >= 18900 && (int) $attendence->total_time < 27000) {
             if ($leave) {
                 return self::STATE_HALFDAY;
             }
@@ -1029,12 +1041,20 @@ class Record extends \app\components\TActiveRecord
 
     public function getSaturdayAttendanceState($attendence)
     {
-        // / mark short leave in moring hour are less than 5:30 hours
-        if ((int) $attendence->total_time < 18000) {
+        // check weekly attendance of user if having 2 absent or leave and also absent on saturday then marked absent
+        if ($this->getWeekLeaves($attendence) >= 2 && in_array($attendence->state_id, [
+            self::STATE_ABSENT,
+            self::STATE_WEEKLY_OFF,
+            self::STATE_OFFICIAL_OFF
+        ])) {
+            return self::STATE_ABSENT;
+        }
+        // / mark short leave in moring hour are less than 5:15 hours
+        if ((int) $attendence->total_time < 18900) {
             return self::STATE_OFFICIAL_OFF;
         }
         // // mark short leave in moring hour are less than 7:30 hours
-        if ((int) $attendence->total_time >= 18000 && (int) $attendence->total_time < 27000) {
+        if ((int) $attendence->total_time >= 18900 && (int) $attendence->total_time < 27000) {
             return self::STATE_EPH;
         }
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
@@ -1043,10 +1063,6 @@ class Record extends \app\components\TActiveRecord
         }
         if ((int) $attendence->total_time > 34200) {
             return self::STATE_EXTRA_PAYABLE;
-        }
-        // // change week absent for the particular user
-        if ($this->getWeekLeaves($attendence) >= 2) {
-            return self::STATE_ABSENT;
         }
         // // checking current day is joining day or not
         if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
