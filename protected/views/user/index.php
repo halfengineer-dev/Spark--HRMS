@@ -8,10 +8,10 @@ use app\base\TPageHeader;
 
 /* $this->title = Yii::t('app', 'Index'); */
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Users'),
-    'url' => [
-        'index'
-    ]
+	'label' => Yii::t('app', 'Users'),
+	'url' => [
+		'index'
+	]
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
@@ -21,10 +21,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		<?=  TPageHeader::widget(); ?>
 	</div>
 	<div class="card">
-	    <header class="card-header head-border ">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+		<header class="card-header">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
 		<div class="card-body">
-				<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
-	</div>
+			<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+		</div>
 	</div>
 </div>
 

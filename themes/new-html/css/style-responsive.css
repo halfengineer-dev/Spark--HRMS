@@ -1,6 +1,6 @@
 /* MEDIA QUERIES */
 @media screen and (max-width: 1470px) and (min-width:991px) {
-	.project-card .col-md-3 {
+	.project-card .col-md-6 {
 		width: 50% !important;
 	}
 }

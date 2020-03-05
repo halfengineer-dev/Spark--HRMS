@@ -28,8 +28,16 @@
       <div class="col-md-6">
         <?php echo $form->field($model, 'bank_account_id')->dropDownList($model->getBankAccountOptions())  ?>
    <?php //echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
-   <?php echo $form->field($model, 'currency_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
-   <?php echo $form->field($model, 'amount')->textInput() ?>
+   <div class="row">
+     <div class="col-md-6">
+        <?php echo $form->field($model, 'currency_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
+     </div>
+     <div class="col-md-6">
+       <?php echo $form->field($model, 'amount')->textInput() ?>
+     </div>
+   </div>
+  
+   
       </div>
        <div class="col-md-6">
           <?php

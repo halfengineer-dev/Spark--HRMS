@@ -4,7 +4,7 @@ use yii\helpers\Url;
 ?>
 <div class="wrapper">
 	<div class="card">
-			<header class="card-header head-border">   <?php echo ucwords(Yii::$app->controller->action->id); ?> </header>
+			<header class="card-header">   <?php echo ucwords(Yii::$app->controller->action->id); ?> </header>
 			<div class="card-body">
         		 <?php
                     echo Tabs::widget([

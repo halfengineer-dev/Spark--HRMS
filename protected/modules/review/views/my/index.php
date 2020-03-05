@@ -21,9 +21,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 			
 		</div>
 		<div class="card">
-			<header class="card-header head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+			<header class="card-header">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
 			<div class="card-body">
-				<div class="content-section clearfix">
+				<div class="content-section">
 					
 		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 </div>

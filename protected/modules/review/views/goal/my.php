@@ -36,7 +36,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'My');
 		</div>
 		<div class="card ">
 			<div class="card-body">
-				<div class="content-section clearfix">
+				<div class="content-section">
 		
 		<?php Pjax::begin(['id'=>'goal-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php

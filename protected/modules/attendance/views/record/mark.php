@@ -6,7 +6,7 @@ use yii\widgets\Pjax;
 ?>
 
 <div class="wrapper">
-	<div class="content-section clearfix">
+	<div class="content-section">
 		<div class="row">
 			<div class="col-md-12">
 				<div class="card">

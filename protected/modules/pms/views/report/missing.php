@@ -26,7 +26,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ?>
 <div class="wrapper">
 	<div class="card">
-		<header class="card-header head-border"> <?php echo Yii::t('app','Missing Payments Report');?> </header>
+		<header class="card-header"> <?php echo Yii::t('app','Missing Payments Report');?> </header>
 		<div class="project-index card-body">
          <?php
         $form = TActiveForm::begin([
@@ -61,7 +61,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 				<li <?php if($duration == '90'){?> class="active" <?php }?>><a
 					href="<?=Url::to(['missing', 'duration' => '90','company_id'=> $company_id])?>">Quaterly</a></li>
 			</ul>
-			<div class="content-section clearfix">
+			<div class="content-section">
             <?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id'=>'project-pjax-grid']); ?>
             <?php
             echo TGridView::widget([

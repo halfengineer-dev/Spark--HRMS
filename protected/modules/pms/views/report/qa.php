@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'QA');
 ?>
 <div class="wrapper">
 	<div class="card">
-		<header class="card-header head-border"> <?php echo Yii::t('app','QA Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
+		<header class="card-header"> <?php echo Yii::t('app','QA Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
 		<div class="task-index card-body">
 			<div>
 							 <?php

@@ -64,7 +64,7 @@ echo TGridView::widget([
 ]);
 ?>
 </div>
-				<div class="content-section clearfix"></div>
+				<div class="content-section"></div>
 
 
 			</div>

@@ -16,17 +16,17 @@
    ;
    ?>
 <div class="wrapper">
-      <div class="card">
-         <div class="login-history-index">
-            <?=  TPageHeader::widget(); ?>
-         </div>
+   <div class="card">
+      <div class="login-history-index">
+         <?=  TPageHeader::widget(); ?>
       </div>
-      <div class="card">
-         <header class="card-header head-border">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
-         <div class="card-body">
-            <div class="content-section clearfix">
-               <?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
-            </div>
+   </div>
+   <div class="card">
+      <header class="card-header">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+      <div class="card-body">
+         <div class="content-section">
+            <?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
          </div>
       </div>
    </div>
+</div>

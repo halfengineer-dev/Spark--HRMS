@@ -6,14 +6,14 @@ use yii\helpers\Url;
 ?>
 
 <div class="wrapper">
-	<div class="content-section clearfix">
+	<div class="content-section">
 		<div class="row">
 			<div class="col-md-12">
 
 				<div class="card">
 					<div class="card-body">
 					
-					<div class="card-header head-border">Attendance Report: <?php echo ($model != null)? $model->full_name:"";?></div>
+					<div class="card-header">Attendance Report: <?php echo ($model != null)? $model->full_name:"";?></div>
 					<div id="page">
 							<div class="table-responsive">
 								<table align="center" width="100%" border="1" cellspacing="0"

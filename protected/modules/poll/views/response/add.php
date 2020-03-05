@@ -13,15 +13,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 <div class="wrapper">
 	<div class="card">
-
-		<div
-			class="response-create">
-	<?=  \app\components\PageHeader::widget(); ?>
-</div>
+	<div class="response-create">
+		<?=  \app\components\PageHeader::widget(); ?>
+	</div>
 
 	</div>
 
-	<div class="content-section clearfix card">
+	<div class="content-section  card">
 	 <div class="card-body">
 	<?php if( isset($question) && $question->closed() ){?>
  				
@@ -32,8 +30,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 					</div>
 				
  				<?php }?>
-				<?= $this->render ( '_form', [ 'model' => $model,'question' => $question ] )?></div>
-				</div>
+		<?= $this->render ( '_form', [ 'model' => $model,'question' => $question ] )?></div>
+	</div>
 		
 </div>
 

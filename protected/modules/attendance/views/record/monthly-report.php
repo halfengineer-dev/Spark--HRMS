@@ -7,12 +7,12 @@
    use yii\web\JsExpression;
    ?>
 <div class="wrapper">
-<div class="content-section clearfix">
+<div class="content-section">
 
       <div class="card">
          <div class="card-body">
             <div class="card">
-               <div class="card-header head-border">Attendance</div>
+               <div class="card-header">Attendance</div>
                <div class="card-body">
               
                      <div class="calendar-index">		

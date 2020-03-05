@@ -6,7 +6,7 @@ use yii\helpers\Url;
 ?>
 
 <div class="wrapper">
-	<div class="content-section clearfix">
+	<div class="content-section">
 		<div class="row">
 			<div class="col-md-12">
 
@@ -66,7 +66,7 @@ echo Html::button('OK', [
 
 
 				<div class="card">
-					<div class="card-header head-border">Attendance Sheet</div>
+					<div class="card-header">Attendance Sheet</div>
 					<div class="card-body">
 
 						<div id="page">

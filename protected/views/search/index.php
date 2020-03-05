@@ -12,32 +12,32 @@
 use yii\widgets\Pjax;
 
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Dashboard')
+	'label' => Yii::t('app', 'Dashboard')
 ];
 ?>
 
 <div class="wrapper">
 
-<div class="card">
+	<div class="card">
 		<div class="card-body">
 			Search for <strong>
-                    <?php echo $q; ?>
-							</strong>
+				<?php echo $q; ?>
+			</strong>
 
 		</div>
-</div>
-<div class="card">
+	</div>
+	<div class="card">
 		<div class="card-body">
-			<div class="content-section clearfix">
-<?php Pjax::begin(['id'=>'search-pjax-ajax-tabs','enablePushState'=>false]); ?>			
-			<?php
-$this->context->startPanel();
-foreach ($items as $item) {
-    $this->context->addPanelUrl($item['title'], $item['url']);
-}
-$this->context->endPanel();
-?>
-<?php Pjax::end(); ?>
+			<div class="content-section">
+				<?php Pjax::begin(['id'=>'search-pjax-ajax-tabs','enablePushState'=>false]); ?>			
+				<?php
+				$this->context->startPanel();
+				foreach ($items as $item) {
+					$this->context->addPanelUrl($item['title'], $item['url']);
+				}
+				$this->context->endPanel();
+				?>
+				<?php Pjax::end(); ?>
 			</div>
 		</div>
 	</div>
