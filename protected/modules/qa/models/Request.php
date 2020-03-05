@@ -1243,14 +1243,8 @@ class Request extends \app\components\TActiveRecord
         if ($user_id == null) {
             $user_id = \Yii::$app->user->id;
         }
-        $query = self::find()->alias('r')->where([
-            'not in',
-            'r.state_id',
-            [
-                self::STATE_CLOSED,
-                self::STATE_COMPLETED
-            ]
-        ]);
+        $query = self::find()->alias('r');
+
         $query->joinWith('project as p');
         $query->andWhere([
             'p.manager_id' => $user_id
@@ -1267,7 +1261,7 @@ class Request extends \app\components\TActiveRecord
                 $dateEnd
             ]);
         }
-        //self::logQuery($query);
+        // self::logQuery($query);
         return $query;
     }
 
