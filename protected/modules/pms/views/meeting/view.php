@@ -21,7 +21,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class="card">
-        <div class="meeting-view">
+		<div class="meeting-view">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
         </div>
 	</div>
@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'meeting-detail-view',
         'model' => $model,
         'options' => [
@@ -46,8 +46,19 @@ echo \app\components\TDetailView::widget([
                 'value' => $model->getRelatedDataLink('project_id')
             ],
             'date:datetime',
-            'room_id',
-            'priority_id',
+            [
+                'attribute' => 'room_id',
+                'value' => function ($data) {
+                    return $data->getRoom();
+                }
+            ],
+
+            [
+                'attribute' => 'priority_id',
+                'value' => function ($data) {
+                    return $data->getPriority();
+                }
+            ],
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
@@ -65,11 +76,9 @@ echo \app\components\TDetailView::widget([
         ]
     ])?>
 
-
 <?php  echo $model->description;?>
 
-
-		<?php
+	<?php
 
 echo UserAction::widget([
     'model' => $model,
@@ -82,9 +91,6 @@ echo UserAction::widget([
 
 		</div>
 	</div>
-
-
-
 	<div class="card">
 		<div class="card-body">
 			<div class="meeting-panel">
