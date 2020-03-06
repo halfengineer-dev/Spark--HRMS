@@ -49,7 +49,13 @@ use yii\widgets\Pjax;
             ],
 
             'id',
-            'title',
+            [
+                'attribute' => 'title',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->title . " " . $data->getTimerStatus();
+                }
+                ],
             /* 'description:html',*/
             //'build_path',
             /* 'build_access:html',*/
@@ -93,7 +99,11 @@ use yii\widgets\Pjax;
             ],
             /* 'priority_id',*/
             /* 'check_date:datetime',*/
-             'planned_start_date:date',
+            [
+                'attribute' => 'planned_end_date',
+                'label' => 'Planned End',
+                'format' => 'date'
+            ],
             /* 'end_date:datetime',*/
              [
                 'attribute' => 'result',
@@ -101,13 +111,6 @@ use yii\widgets\Pjax;
                 'filter' => isset($searchModel) ? $searchModel->getResultOptions() : null,
                 'value' => function ($data) {
                     return $data->getResultBadge();
-                }
-            ],
-            [
-                'header' => '<a>Timer Status</a>',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getTimerStatus();
                 }
             ],
             /* 'update_time:datetime',*/

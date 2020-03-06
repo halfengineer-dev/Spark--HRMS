@@ -169,7 +169,8 @@ class TicketController extends TController
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
-            'type_id' => $model->helpdesk->type->id
+            'type_id' => $model->helpdesk->type->id,
+            'u.state_id' => User::STATE_ACTIVE
         ]);
        
         $this->updateMenuItems();

@@ -1,8 +1,6 @@
 <?php
-use app\components\MassAction;
 use app\components\TGridView;
 use app\models\User;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -108,13 +106,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 }
             ],
             [
-                'header' => '<a>Timer Status</a>',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getTimerStatus();
-                }
-            ],
-            [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
@@ -122,10 +113,20 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                     return $data->getPriority();
                 }
             ],
-            'EstimatedTime',
+            [
+                'attribute' => 'estimated_time',
+                'label' => 'Est. Time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getEstimatedTime();
+                }
+                ],
             'ActualTime',
-            
-            'end_date:datetime',
+            [
+                'attribute' => 'planned_end_date',
+                'label' => 'Planned End',
+                'format' => 'datetime'
+            ],
             'created_on:datetime',
             [
                 'class' => 'app\components\TActionColumn',

@@ -32,6 +32,8 @@ use Yii;
 class Team extends \app\components\TActiveRecord
 {
 
+    public $department_id, $userId;
+
     public function __toString()
     {
         return (string) $this->project_id;
