@@ -26,14 +26,13 @@ use app\modules\pms\models\Timer;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use app\modules\pms\models\search\Milestone as MilestoneSearch;
 use app\modules\pms\models\search\Project as ProjectSearch;
+use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\pms\models\search\Timer as TimerSearch;
 use app\modules\qa\models\Request;
-use app\modules\qa\models\search\Request as RequestSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
-use app\modules\pms\models\ReleaseSheetItem;
 
 class ReportController extends TController
 {
@@ -56,6 +55,7 @@ class ReportController extends TController
                             'invoice',
                             'pc',
                             'qa',
+                            'effort',
                             'milestone',
                             'missing',
                             'hold',
@@ -459,6 +459,41 @@ class ReportController extends TController
         ]);
     }
 
+    public function actionEffort($duration = "7", $company_id = null, $date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $dates = [];
+        for ($i = 0; $i <= $duration; $i ++) {
+            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
+        }
+
+        $asc_dates = array_reverse($dates);
+
+        $searchModel = new ProjectStatusSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $data = [];
+        foreach ($asc_dates as $d) {
+            $data['daily'][$d] = (int) ProjectStatus::getDailyTime($d, $company_id);
+            $data['weekly'][$d] = (int) ProjectStatus::getMonthlyWorkTime($d, $company_id);
+            $data['yearly'][$d] = (int) ProjectStatus::getYearlyWorkTime($d, $company_id);
+        }
+        $model = new ProjectStatus();
+
+        return $this->render('effort', [
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'data' => $data,
+            'dates' => $asc_dates,
+            'duration' => $duration,
+            'date' => $date,
+            'company_id' => $company_id
+        ]);
+    }
+
     public function actionPc($duration = '1', $company_id = null, $date = null)
     {
         if ($date == null) {
@@ -534,10 +569,10 @@ class ReportController extends TController
         if ($date == null) {
             $date = date('Y-m-d');
         }
-        
+
         $days = ($duration - 1);
         $asc_dates = [];
-        
+
         $asc_dates[] = date('Y-m-d', strtotime("-$days days", strtotime($date)));
         $asc_dates[] = $date;
 
@@ -613,7 +648,7 @@ class ReportController extends TController
             'DATE(m.created_on)',
             $dates
         ]);
-
+        
         $data = [];
         foreach ($asc_dates as $d) {
             $data['new'][$d] = (int) Milestone::getNewMilestones($d, $company_id, false);
