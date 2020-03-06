@@ -12,7 +12,7 @@ class TaskController extends TConsoleController
 
     public function actionDelayReport()
     {
-        self::log( __FUNCTION__. ' Sending Delay Task Report');
+        self::log(__FUNCTION__ . ' Sending Delay Task Report');
         $date = date("Y-m-d", strtotime("-1 day"));
         $query = User::findActive()->andWhere([
             '!=',
@@ -34,6 +34,34 @@ class TaskController extends TConsoleController
             'subject' => $subject,
             'html' => $message
         ], true);
+    }
+
+    public function actionCorrection()
+    {
+        $query = Task::find()->where([
+            'in',
+            'state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW,
+                Task::STATE_UNDERREVIEW
+            ]
+        ])->andWhere([
+            'is',
+            'planned_start_date',
+            null
+        ]);
+
+        echo $query->count();
+
+        foreach ($query->each() as $task) {
+            $task->planned_start_date = $task->start_date;
+            $task->planned_end_date = $task->end_date;
+            if ($task->save(false)) {
+                self::log('Update  Task  Start date ' . $task->id);
+            }
+        }
     }
 }
 
