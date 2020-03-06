@@ -16,7 +16,7 @@ class TimerController extends TConsoleController
      */
     public function actionReminder()
     {
-        self::log( __FUNCTION__. ' Send Reminder of ticket and permission');
+        self::log(__FUNCTION__ . ' Send Reminder of ticket and permission');
         $types = Type::findActive()->all();
         foreach ($types as $helpdesk) {
 
@@ -30,7 +30,7 @@ class TimerController extends TConsoleController
      */
     public function actionExpirePermissions()
     {
-        self::log( __FUNCTION__. 'Send Expire Notification');
+        self::log(__FUNCTION__ . 'Send Expire Notification');
         $query = Permission::find()->where([
             'in',
             'state_id',
@@ -99,6 +99,56 @@ class TimerController extends TConsoleController
         foreach ($query->each() as $ticket) {
             $ticket->state_id = Ticket::STATE_FIXED;
             $ticket->save();
+        }
+    }
+
+    public function actionTicketCorrection()
+    {
+        $query = Ticket::find()->where([
+            'not in',
+            'state_id',
+            [
+                Ticket::STATE_FIXED
+            ]
+        ])->andWhere([
+            'is',
+            'planned_start_date',
+            null
+        ]);
+
+        echo $query->count();
+
+        foreach ($query->each() as $ticket) {
+            $ticket->planned_start_date = $ticket->start_date;
+            $ticket->planned_end_date = $ticket->end_date;
+            if ($ticket->save(false)) {
+                self::log('Update  Task  Start date ' . $ticket->id);
+            }
+        }
+    }
+
+    public function actionPermissionCorrection()
+    {
+        $query = Permission::find()->where([
+            'not in',
+            'state_id',
+            [
+                Permission::STATE_FIXED
+            ]
+        ])->andWhere([
+            'is',
+            'planned_start_date',
+            null
+        ]);
+
+        echo $query->count();
+
+        foreach ($query->each() as $permission) {
+            $permission->planned_start_date = $permission->start_date;
+            $permission->planned_end_date = $permission->end_date;
+            if ($permission->save(false)) {
+                self::log('Update  Task  Start date ' . $permission->id);
+            }
         }
     }
 }
