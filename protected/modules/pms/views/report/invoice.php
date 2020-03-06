@@ -1,14 +1,12 @@
 <?php
 use app\components\TActiveForm;
-use app\components\TGridView;
 use app\modules\company\models\Company;
+use app\modules\pms\models\Invoice;
 use miloschuman\highcharts\Highcharts;
 use yii\bootstrap\Html;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
-use yii\widgets\Pjax;
-use app\modules\pms\models\Invoice;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -25,16 +23,15 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 ;
 ?>
 <div class="wrapper">
-		<div class="card">
-			<header class="card-header"> <?php echo Yii::t('app','Invoice Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
-			<div class="task-index card-body">
-				<div>
+	<div class="card">
+		<header class="card-header"> <?php echo Yii::t('app','Invoice Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
+		<div class="task-index card-body">
+			<div>
 							 <?php
         TActiveForm::begin([
             'method' => "GET",
             'action' => Url::to([
-                '/pms/report/invoice',
-                
+                '/pms/report/invoice'
             ])
         ]);
         ?>
@@ -90,24 +87,24 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 
 						</div>
 					</div>
-                </div>
 				</div>
+			</div>
 
+			<ul class="nav nav-tabs">
+				<li <?php if($duration == '7'){?> class="active" <?php }?>><a
+					href="<?=Url::to(['invoice', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
+				<li <?php if($duration == '30'){?> class="active" <?php }?>><a
+					href="<?=Url::to(['invoice', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
+				<li <?php if($duration == '365'){?> class="active" <?php }?>><a
+					href="<?=Url::to(['invoice', 'duration' => '365','company_id'=> $company_id])?>">Yearly</a></li>
+			</ul>
 
-				<ul class="nav nav-tabs">
-					<li <?php if($duration == '7'){?> class="active" <?php }?>><a
-						href="<?=Url::to(['invoice', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
-					<li <?php if($duration == '30'){?> class="active" <?php }?>><a
-						href="<?=Url::to(['invoice', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
-
-				</ul>
-
-				<div class='row'>
-                    <div class="col-md-12">
+			<div class='row'>
+				<div class="col-md-12">
 				<?php
 
     echo Highcharts::widget([
-        'id' =>'Highcharts-' . time(),
+        'id' => 'Highcharts-' . time(),
         'options' => [
             'credits' => array(
                 'enabled' => false
@@ -142,7 +139,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 
     ?>
 				</div>
-            </div>
+			</div>
 				
 		<?php echo $this->render('/invoice/_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 				
@@ -150,5 +147,5 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 	
 	
 			</div>
-		</div>
 	</div>
+</div>
