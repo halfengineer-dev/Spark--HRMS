@@ -38,6 +38,8 @@ cmd($application, 'qa/request/report');
 
 cmd($application, 'pms/timer/summary');
 cmd($application, 'pms/client/update-total-paid');
+cmd($application, 'pms/meeting/update-meetings');
+
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');

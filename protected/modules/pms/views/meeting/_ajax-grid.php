@@ -21,7 +21,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'meeting-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'meeting-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -42,8 +42,20 @@ echo TGridView::widget([
                 }
             ],
             'date:datetime',
-            'room_id',
-            'priority_id',
+            [
+                'attribute' => 'room_id',
+                'filter' => isset($searchModel) ? $searchModel->getRoomOptions() : null,
+                'value' => function ($data) {
+                    return $data->getRoom();
+                }
+            ],
+            [
+                'attribute' => 'priority_id',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPriority();
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -59,12 +71,14 @@ echo TGridView::widget([
                     return $data->getType();
                 }
             ],
-            /* 'created_on:datetime',*/
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+            'created_on:datetime',
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
 
             [
                 'class' => 'app\components\TActionColumn',

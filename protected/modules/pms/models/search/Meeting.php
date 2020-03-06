@@ -31,18 +31,18 @@ class Meeting extends MeetingModel
             [
                 [
                     'id',
-                    'project_id',
                     'room_id',
                     'priority_id',
                     'state_id',
-                    'type_id',
-                    'created_by_id'
+                    'type_id'
                 ],
                 'integer'
             ],
             [
                 [
                     'title',
+                    'created_by_id',
+                    'project_id',
                     'description',
                     'date',
                     'created_on'
@@ -76,7 +76,9 @@ class Meeting extends MeetingModel
      */
     public function search($params)
     {
-        $query = MeetingModel::find();
+        $query = MeetingModel::find()->alias('m')
+            ->joinWith('project as p')
+            ->joinWith('createdBy as u');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -92,39 +94,53 @@ class Meeting extends MeetingModel
         }
 
         $query->andFilterWhere([
-            'project_id' => $this->project_id,
-            'room_id' => $this->room_id,
-            'priority_id' => $this->priority_id,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'created_by_id' => $this->created_by_id
+            'm.room_id' => $this->room_id,
+            'm.priority_id' => $this->priority_id,
+            'm.state_id' => $this->state_id,
+            'm.type_id' => $this->type_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'm.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'm.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'description',
+            'm.description',
             $this->description
         ])
             ->andFilterWhere([
             'like',
-            'date',
+            'u.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'm.date',
             $this->date
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'm.created_on',
             $this->created_on
         ]);
+        if (is_numeric($this->project_id)) {
+            $query->andFilterWhere([
+                'p.id' => $this->project_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.title',
+                $this->project_id
+            ]);
+        }
 
         return $dataProvider;
     }
