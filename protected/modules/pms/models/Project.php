@@ -1989,19 +1989,23 @@ class Project extends \app\components\TActiveRecord
                 ->andWhere([
                 'assign_to_id' => $team->user_id
             ])
-                ->sum('actual_time');
-            if (! $team->user->isActive() || $projectTaskTime <= 0) {
+                ->sum('estimated_time');
+            $teamDuplicacy = Team::find()->where([
+                'project_id' => $this->id,
+                'user_id' => $team->user_id
+            ])->count();
+            if (! $team->user->isActive() || $projectTaskTime <= 0 || $teamDuplicacy > 1) {
+
                 $count ++;
                 $userTeam = Team::find()->where([
                     'project_id' => $this->id,
                     'user_id' => $team->user_id
                 ])->one();
                 if ($userTeam) {
-                    $userTeam->delete();
+                    // $userTeam->delete();
                 }
             }
         }
-
         if ($count > 0) {
             Yii::$app->session->setFlash('success', 'Team Members are successfully removed !');
         } else {

@@ -399,8 +399,7 @@ class Invoice extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PAID:
-                    if (! User::hasRankGreaterThan(9000)) {
-
+                    if (! User::hasRankGreaterThan(8000)) {
                         return false;
                     }
                     if (empty($this->transaction)) {
@@ -410,7 +409,6 @@ class Invoice extends \app\components\TActiveRecord
                     }
                     $this->paid_on = date('Y-m-d H:i:s');
                     return true;
-
                     break;
                 case self::STATE_SUBMITTED:
                 case self::STATE_CANCELLED:

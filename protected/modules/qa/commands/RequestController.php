@@ -54,5 +54,31 @@ class RequestController extends TConsoleController
             }
         }
     }
+
+    public function actionCorrection()
+    {
+        $query = Request::find()->where([
+            'not in',
+            'state_id',
+            [
+                Request::STATE_CLOSED,
+                Request::STATE_COMPLETED
+            ]
+        ])->andWhere([
+            'is',
+            'planned_start_date',
+            null
+        ]);
+
+        echo $query->count();
+
+        foreach ($query->each() as $request) {
+            $request->planned_start_date = $request->start_date;
+            $request->planned_end_date = $request->end_date;
+            if ($request->save(false)) {
+                self::log('Update  Task  Start date ' . $request->id);
+            }
+        }
+    }
 }
 
