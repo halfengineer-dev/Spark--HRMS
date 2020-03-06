@@ -425,40 +425,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    public function getPendingTaskHours()
-    {
-        $query = Task::find()->where([
-            'project_id' => $this->id
-        ])->andWhere([
-            'in',
-            'state_id',
-            [
-                Task::STATE_ASSIGNED,
-                Task::STATE_INPROGRESS,
-                Task::STATE_NEW
-            ]
-        ]);
-        $sec = $query->sum('estimated_time');
-        $hours = $sec / 3600;
-        return round($hours);
-    }
-
-    public function getCompletedTaskHours()
-    {
-        $query = Task::find()->where([
-            'project_id' => $this->id
-        ])->andWhere([
-            'in',
-            'state_id',
-            [
-                Task::STATE_UNDERREVIEW
-            ]
-        ]);
-        $sec = $query->sum('estimated_time');
-        $hours = $sec / 3600;
-        return round($hours);
-    }
-
     public function getRequests()
     {
         return $this->hasMany(Request::className(), [
@@ -503,6 +469,28 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
+    public function getPendingTicketHours()
+    {
+        $query = $this->getPendingTickets();
+        $sec = $query->sum('estimated_time');
+        $hours = $sec / 3600;
+        return round($hours);
+    }
+    
+    public function getCompletedTicketHours()
+    {
+        $query = $this->getTicket()->andWhere([
+            'in',
+            'state_id',
+            [
+                Ticket::STATE_UNDERREVIEW
+            ]
+        ]);
+        $sec = $query->sum('estimated_time');
+        $hours = $sec / 3600;
+        return round($hours);
+    }
+    
     public function getProjectsManaged()
     {
         return $this->hasMany(Project::className(), [

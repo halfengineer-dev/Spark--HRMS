@@ -41,7 +41,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	<div class="card ">
 		<div class="content-section">
 			<div class="card-body">
-				<h3> Currently Assigned To User : <?= User::findOne($model->assign_to_id)?></h3>
+				<h5> Currently Assigned To User : <?= User::findOne($model->assign_to_id)?></h5>
 				
   <?php
 
@@ -53,19 +53,13 @@ echo TGridView::widget([
         'class' => 'table table-bordered'
     ],
     'columns' => [
+        'id',
         [
             'attribute' => 'full_name',
             'label' => 'Users',
             'format' => 'raw',
             'value' => function ($data) {
                 return $data->full_name;
-            }
-        ],
-        [
-            'attribute' => 'tickets',
-            'format' => 'raw',
-            'value' => function ($data) {
-                return $data->getPendingTickets()->count();
             }
         ],
         [
@@ -76,12 +70,40 @@ echo TGridView::widget([
             }
         ],
         [
-
-            'header' => '<a>Role Id</a>',
+            'attribute' => 'type_id',
+            'header' => '<a>Department</a>',
             'format' => 'raw',
-
             'value' => function ($data) {
-                return isset($data->role) ? $data->role->title : "";
+                return $data->department;
+            }
+        ],
+        [
+            'attribute' => 'Total Tickets',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->getTicket()->count();
+            }
+        ],
+        [
+            'attribute' => 'Pending Tickets',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->getPendingTickets()->count();
+            }
+        ],
+        [
+            'attribute' => 'Pending Ticket Hours',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->getPendingTicketHours();
+            }
+        ],
+
+        [
+            'attribute' => 'Completed Ticket Hours',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->getCompletedTicketHours();
             }
         ],
         [

@@ -2,6 +2,7 @@
 use app\components\MassAction;
 use app\components\TGridView;
 use app\models\User;
+use app\modules\pms\models\Task;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
@@ -70,26 +71,60 @@ use yii\widgets\Pjax;
             ],
             [
                 'class' => 'app\components\TSumColumn',
-                'attribute' => 'Tasks',
+                'attribute' => 'Total Tasks',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->user->getPendingTasks()->count();
+                    return $data->user->getTasks()
+                        ->andWhere([
+                        'project_id' => $data->project_id
+                    ])
+                        ->count();
                 }
             ],
 
             [
+                'class' => 'app\components\TSumColumn',
+                'attribute' => 'Total Pending Tasks',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->getPendingTasks()
+                        ->andWhere([
+                        'project_id' => $data->project_id
+                    ])
+                        ->count();
+                }
+            ],
+
+            [
+                'class' => 'app\components\TSumColumn',
                 'attribute' => 'Pending Tasks Hours',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->user->getPendingTaskHours();
+                    return round($data->user->getPendingTasks()
+                        ->andWhere([
+                        'project_id' => $data->project_id
+                    ])
+                        ->sum('estimated_time') / 3600);
                 }
             ],
 
             [
+                'class' => 'app\components\TSumColumn',
                 'attribute' => 'Completed Tasks Hours',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->user->getCompletedTaskHours();
+                    return round($data->user->getTasks()
+                        ->where([
+                        'in',
+                        'state_id',
+                        [
+                            Task::STATE_UNDERREVIEW
+                        ]
+                    ])
+                        ->andWhere([
+                        'project_id' => $data->project_id
+                    ])
+                        ->sum('estimated_time') / 3600);
                 }
             ],
             [

@@ -26,7 +26,8 @@ class Team extends TeamModel
                 [
                     'id',
                     'project_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'userId'
                 ],
                 'integer'
             ],
@@ -34,7 +35,8 @@ class Team extends TeamModel
                 [
                     'user_id',
                     'role_id',
-                    'created_on'
+                    'created_on',
+                    'department_id'
                 ],
                 'safe'
             ]
@@ -67,7 +69,8 @@ class Team extends TeamModel
     {
         $query = TeamModel::find()->alias('t')
             ->joinWith('project as p')
-            ->joinWith('user as u');
+            ->joinWith('user as u')
+            ->joinWith('user.department as d');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -78,32 +81,39 @@ class Team extends TeamModel
             ]
         ]);
 
-        if (! ($this->load($params) /* && $this->validate() */
-        )) {
+        if (! ($this->load($params) /* && $this->validate() */)) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            't.role_id' => $this->role_id,
+            't.role_id' => $this->role_id
         ]);
 
         $query->andFilterWhere([
             'like',
             't.id',
             $this->id
-        ])
-        ->andFilterWhere([
+        ])->andFilterWhere([
             'like',
             't.created_on',
             $this->created_on
-        ])
-        ->andFilterWhere([
+        ]);
+        $query->andFilterWhere([
+            'like',
+            't.user_id',
+            $this->userId
+        ]);
+        $query->andFilterWhere([
             'like',
             'u.full_name',
             $this->user_id
         ]);
-        
-        
+        $query->andFilterWhere([
+            'like',
+            'd.title',
+            $this->department_id
+        ]);
+
         if (is_numeric($this->project_id)) {
             $query->andFilterWhere([
                 'p.id' => $this->project_id
@@ -115,6 +125,7 @@ class Team extends TeamModel
                 $this->project_id
             ]);
         }
+
         return $dataProvider;
     }
 }

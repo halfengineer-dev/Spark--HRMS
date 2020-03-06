@@ -58,7 +58,13 @@ if (User::isAdmin()) {
             ],
 
             'id',
-            'title',
+            [
+                'attribute' => 'title',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->title . " " . $data->getTimerStatus();
+                }
+                ],
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
@@ -114,13 +120,6 @@ if (User::isAdmin()) {
                 }
             ],
             [
-                'header' => '<a>Timer Status</a>',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getTimerStatus();
-                }
-            ],
-            [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
@@ -128,9 +127,20 @@ if (User::isAdmin()) {
                     return $data->getPriority();
                 }
             ],
-            'EstimatedTime',
+            [
+                'attribute' => 'estimated_time',
+                'label' => 'Est. Time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getEstimatedTime();
+                }
+            ],
             'ActualTime',
-            'planned_end_date:datetime',
+            [
+                'attribute' => 'planned_end_date',
+                'label' => 'Planned End',
+                'format' => 'date'
+            ],
             'created_on:datetime',
             [
                 'class' => 'app\components\TActionColumn',
