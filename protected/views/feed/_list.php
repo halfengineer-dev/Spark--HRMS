@@ -7,7 +7,7 @@ use yii\helpers\Html;
 			<div class="comment-image">
 					<?php
 					if (isset($model->createdBy)) {
-					    echo Html::img($model->createdBy->getImageUrl(), [
+					    echo Html::img($model->createdBy->getImageUrl(true), [
 					        'class' => 'img-responsive',
 					        'alt' => $model->createdBy,
 					        'height' => '50',
