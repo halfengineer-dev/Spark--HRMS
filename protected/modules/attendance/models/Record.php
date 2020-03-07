@@ -811,7 +811,7 @@ class Record extends \app\components\TActiveRecord
                     if ($is_holiday->is_working == Holiday::IS_NOT_WORKING) {
                         $attendence->state_id = Record::STATE_OFFICIAL_OFF;
                     } // check if is holiday and is working than and in time not found than absent
-                    else if ($is_holiday->is_working == Holiday::IS_WORKING) {
+                    if ($is_holiday->is_working == Holiday::IS_WORKING) {
                         if (empty($in)) {
                             $attendence->state_id = Record::STATE_ABSENT;
                         }
@@ -819,6 +819,12 @@ class Record extends \app\components\TActiveRecord
                 }
                 if ($in) {
                     $attendence->state_id = ($dayname != "Saturday") ? Record::STATE_PRESENT : Record::STATE_EXTRA_PAYABLE;
+                    if ($is_holiday) {
+                        // check if is holiday and is working than and in time not found than absent
+                        if ($is_holiday->is_working == Holiday::IS_WORKING) {
+                            $attendence->state_id = Record::STATE_PRESENT;
+                        }
+                    }
                 } else {
                     $onLeave = LeaveRequest::find()->where([
                         'created_by_id' => $active_user->id,
