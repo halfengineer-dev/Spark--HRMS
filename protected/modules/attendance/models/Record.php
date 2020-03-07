@@ -493,7 +493,6 @@ class Record extends \app\components\TActiveRecord
             ->orderBy('created_on ASC')
             ->one();
         if ($event != null) {
-
             $this->in_time = strtotime($event->date . " " . $event->time);
         }
 
@@ -918,51 +917,56 @@ class Record extends \app\components\TActiveRecord
 
     public function syncUserAttendance()
     {
-        $start_date = date("Y-m-d 08:00:00", strtotime($this->day));
-        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($this->day)));
-
-        $query = Event::find()->active()
-            ->where([
-            'user_id' => $this->user_id
-        ])
-            ->andWhere([
-            'between',
-            'created_on',
-            $start_date,
-            $end_date
-        ]);
-
-        $count = $query->count();
-        if ($count > 0) {
-            foreach ($query->each() as $key => $event) {
-                if ($key == 0) {
-                    $in_time = strtotime($event->date . " " . $event->time);
+        
+        $previousDateDay = date('l', strtotime('-1 day', strtotime($this->day)));
+        $holiday = Holiday::find()->where([
+            'day' => $this->day
+        ])->one();
+        if ($previousDateDay != "Sunday") {
+            if ($this != null && ! ($this->is_verified) && $this->type_id == self::TYPE_AUTO) {
+                $this->getInTimeOptions();
+                $this->getOutTimeOptions();
+                $this->getTotalTime();
+                // / if is not saturday and total time is greater than zero .
+                if ($previousDateDay != 'Saturday' && $this->getTotalTime() > 0) {
+                    $this->state_id = $this->getAttendanceState();
+                } else {
+                    // / if is saturday get attendance according to saturday roaster created for the employee
+                    $this->state_id = $this->getSaturdayAttendanceState();
+                    $roaster = $this->user->profile->getCurrentRoaster();
+                    if (! empty($roaster)) {
+                        if ($roaster->no_saturday_working > 0) {
+                            if ($this->getMonthPresentSaturday() > $roaster->no_saturday_working) {
+                                $this->state_id = $this->getSaturdayAttendanceState();
+                            } else {
+                                $this->state_id = $this->getAttendanceState();
+                            }
+                        }
+                    }
                 }
-                if (($count - 1) == $key) {
-                    $out_time = strtotime($event->date . " " . $event->time);
+                // // Attendance check if marked holiday in calendar
+                if ($holiday) {
+                    if ($holiday->is_working == Holiday::IS_NOT_WORKING) {
+                        $this->state_id = Record::STATE_OFFICIAL_OFF;
+                        // // Attendance if is holiday and record is there
+                        if ($this->total_time > 0) {
+                            $this->state_id = $this->getSaturdayAttendanceState();
+                        }
+                    }
+                    // // Attendance if is holiday is marked working
+                    if ($holiday->is_working == Holiday::IS_WORKING) {
+                        $this->state_id = $this->getAttendanceState();
+                    }
                 }
-            }
-            $this->in_time = $in_time;
-            $this->out_time = $out_time;
-            $this->total_time = 0;
-            if ($out_time > $in_time) {
-                $this->total_time = $out_time - $in_time;
-            }
-            $this->type_id = self::TYPE_AUTO;
-            if (date('l', strtotime($this->day)) != 'Saturday') {
-                $this->state_id = $this->getAttendanceState();
-            } else {
-                $this->state_id = $this->getSaturdayAttendanceState();
+                $this->save();
             }
         } else {
-            if (date('l', strtotime($this->day)) != 'Saturday') {
-                $this->state_id = $this->getAttendanceState();
-            } else {
-                $this->state_id = $this->getSaturdayAttendanceState();
+            if ($this != null && $this->getWeekLeaves() > 2) {
+                $this->state_id = Record::STATE_ABSENT;
+                $this->save();
             }
         }
-        $this->type_id = self::TYPE_AUTO;
-        $this->save(false);
+
         return $this;
     }
 
@@ -977,9 +981,11 @@ class Record extends \app\components\TActiveRecord
             ':date' => $this->day
         ])
             ->one();
+         
         if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
             return self::STATE_PRESENT;
         }
+       
         // / mark short leave in moring hour are less than 5:15 hours
         if ((int) $this->total_time < 18900) {
             return self::STATE_ABSENT;
@@ -998,11 +1004,10 @@ class Record extends \app\components\TActiveRecord
         if ((int) $this->total_time >= 34200) {
             return self::STATE_PRESENT;
         }
-
+        die('a');
         if ($leave) {
             return self::STATE_LEAVE;
         }
-
         return self::STATE_PRESENT;
         // /// if working hours are 9:30 than Present
     }
