@@ -57,8 +57,8 @@ if (! empty($menu))
             /*'time_tracking_required',*/
             'working_hours',
             'leaves_allowed',
-          
-            /* 'no_saturday_working',*/
+
+            'no_saturday_working',
             /* 'is_on_site:boolean',*/
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/

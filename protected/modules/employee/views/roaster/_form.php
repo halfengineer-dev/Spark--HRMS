@@ -139,8 +139,10 @@ echo $form->field($model, 'working_hours')->widget(TimePicker::classname(), [
 ?>
  </div>
 		<div class="col-md-4">
+		
   <?php echo $form->field($model, 'leaves_allowed')->textInput(['maxlength' => 128]) ?>
-  </div>
+  	 <?php echo $form->field($model, 'no_saturday_working')->textInput() ?></div>
+
 		<div class="col-md-4">
   <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
       <?php }?>	
@@ -155,7 +157,7 @@ echo $form->field($model, 'working_hours')->widget(TimePicker::classname(), [
 		</div>
 			</div>
 			<div class="row">
-				<div class="col-sm-6">  <?php echo $form->field($model, 'no_saturday_working')->checkbox() ?></div>
+
 				<div class="col-sm-6"> <?php echo $form->field($model, 'time_tracking_required')->checkbox()//$form->field($model, 'working_in_night_shift')->widget(kartik\widgets\SwitchInput::class,[]) */ ?>
          </div>
 			</div>

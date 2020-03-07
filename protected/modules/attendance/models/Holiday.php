@@ -41,6 +41,10 @@ class Holiday extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
 
+    const IS_NOT_WORKING = 0;
+
+    const IS_WORKING = 1;
+
     public static function getStateOptions()
     {
         return [
