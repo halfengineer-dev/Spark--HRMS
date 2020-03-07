@@ -28,13 +28,16 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Project Status');
            
             <?php
             TActiveForm::begin([
-                'id' => 'milestone-form',
+                'id' => 'effort-form',
                 'options' => [
                     'class' => 'row'
                 ],
                 'method' => "GET",
                 'action' => Url::to([
-                    '/pms/report/effort'
+                    'effort',
+                    'id' => $id,
+                    'duration' => $duration,
+                    'company_id' => $company_id
                 ])
             ]);
             ?>
@@ -51,6 +54,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Project Status');
 				<label>Month&nbsp;&nbsp;</label> <br>
                <?php
             echo DatePicker::widget([
+                'id' => 'effort-form-date',
                 'name' => 'date',
                 'attribute' => 'date',
                 'value' => $date,
@@ -76,15 +80,16 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Project Status');
               <?php TActiveForm::end(); ?>
                <ul class="nav nav-tabs">
 				<li <?php if($duration == '7'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['effort', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
+					href="<?=Url::to(['effort', 'id'=>$id, 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
 				<li <?php if($duration == '30'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['effort', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
+					href="<?=Url::to(['effort', 'id'=>$id,  'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
 				<li <?php if($duration == '365'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['effort', 'duration' => '365','company_id'=> $company_id])?>">Yearly</a></li>
+					href="<?=Url::to(['effort', 'id'=>$id,  'duration' => '365','company_id'=> $company_id])?>">Yearly</a></li>
 
 			</ul>
             <?php
             echo Highcharts::widget([
+                'id' => 'effort-chart',
                 'options' => [
                     'credits' => array(
                         'enabled' => false
@@ -97,7 +102,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Project Status');
                         'type' => 'spline'
                     ],
                     'xAxis' => [
-                        'categories' => array_values($dates)
+                        'categories' => array_keys($data)
                     ],
                     'yAxis' => [
                         'title' => [
@@ -107,26 +112,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Project Status');
                     'series' => [
                         [
                             'name' => 'Daily',
-                            'data' => array_values($data['daily'])
-                        ],
-                        [
-                            'name' => 'Weekly',
-                            'data' => array_values($data['weekly'])
-                        ],
-                        [
-                            'name' => 'Yearly',
-                            'data' => array_values($data['yearly'])
+                            'data' => array_values($data)
                         ]
                     ]
                 ]
             ]);
 
             ?>
-            <div class="row">
-				<div class="col-md-12">
-               <?php echo $this->render('/project-status/_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
-            </div>
-			</div>
+  
 		</div>
 	</div>
 </div>

@@ -136,7 +136,7 @@ echo TDashboard::widget([
         'team' => [
             'label' => 'Recent Efforts',
             'url' => Url::toRoute([
-                'project-status/performance',
+                'report/effort',
                 'id' => $model->id
             ], true)
         ]

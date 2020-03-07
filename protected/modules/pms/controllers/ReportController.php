@@ -459,7 +459,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionEffort($duration = "7", $company_id = null, $date = null)
+    public function actionEffort($id = null, $duration = "7", $company_id = null, $date = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -471,21 +471,20 @@ class ReportController extends TController
 
         $asc_dates = array_reverse($dates);
 
-        $searchModel = new ProjectStatusSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
         $data = [];
         foreach ($asc_dates as $d) {
-            $data['daily'][$d] = (int) ProjectStatus::getDailyTime($d, $company_id);
-            $data['weekly'][$d] = (int) ProjectStatus::getMonthlyWorkTime($d, $company_id);
-            $data['yearly'][$d] = (int) ProjectStatus::getYearlyWorkTime($d, $company_id);
+            $q = ProjectStatus::getDailyTimeQuery($d, $company_id);
+            if (! empty($id)) {
+                $q->andWhere([
+                    'project_id' => $id
+                ]);
+            }
+
+            $data[$d] = floor($q->sum('work_time') / 3600);
         }
-        $model = new ProjectStatus();
 
         return $this->render('effort', [
-            'model' => $model,
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'id' => $id,
             'data' => $data,
             'dates' => $asc_dates,
             'duration' => $duration,
@@ -648,7 +647,7 @@ class ReportController extends TController
             'DATE(m.created_on)',
             $dates
         ]);
-        
+
         $data = [];
         foreach ($asc_dates as $d) {
             $data['new'][$d] = (int) Milestone::getNewMilestones($d, $company_id, false);
