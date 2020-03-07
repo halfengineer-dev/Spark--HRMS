@@ -623,7 +623,7 @@ class UserController extends TController
         if ($thumbnail) {
             $h = is_numeric($thumbnail) ? $thumbnail : 100;
 
-            $thumb_path = UPLOAD_PATH . 'thumbnail_' . $model->image_file;
+            $thumb_path = UPLOAD_PATH . 'thumbnail_' . basename($file);
             $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
             $img->save($thumb_path);
             $file = $thumb_path;
