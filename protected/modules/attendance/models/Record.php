@@ -719,7 +719,6 @@ class Record extends \app\components\TActiveRecord
                 'p.exit_date' => null
             ]
         ]);
-
         {
             // update previous day attendance
             $previousDate = date('Y-m-d', strtotime('-1 day', strtotime($date)));
@@ -732,25 +731,47 @@ class Record extends \app\components\TActiveRecord
                     'day' => $previousDate,
                     'user_id' => $active_user->id
                 ]);
+
                 $previousDateDay = date('l', strtotime($previousDate));
                 if ($previousDateDay != "Sunday") {
                     if ($attendence != null && ! ($attendence->is_verified) && $attendence->type_id == self::TYPE_AUTO) {
-                        self::log("Updating user :$active_user  Attandance date: " . $previousDate);
-                        $attendence->getTotalTime();
-                        if ($holiday) {
-                            $attendence->state_id = self::STATE_OFFICIAL_OFF;
+                        self::log("Updating user :$active_user Attandance date: " . $previousDate);
+
+                        // / if is not saturday and total time is greater than zero .
+                        if ($previousDateDay != 'Saturday' && $attendence->getTotalTime() > 0) {
+                            $attendence->state_id = $attendence->getAttendanceState();
+                        } else {
+                            // / if is saturday get attendance according to saturday roaster created for the employee
+                            $attendence->state_id = $attendence->getSaturdayAttendanceState();
+                            $roaster = $active_user->profile->getCurrentRoaster();
+                            if (! empty($roaster)) {
+                                if ($roaster->no_saturday_working > 0) {
+                                    if ($attendence->getMonthPresentSaturday() > $roaster->no_saturday_working) {
+                                        $attendence->state_id = $attendence->getSaturdayAttendanceState();
+                                    } else {
+                                        $attendence->state_id = $attendence->getAttendanceState();
+                                    }
+                                }
+                            }
                         }
-                        if ($attendence->total_time > 0) {
-                            if ($previousDateDay != 'Saturday') {
-                                $attendence->state_id = $attendence->getAttendanceState($attendence);
-                            } else {
-                                $attendence->state_id = $attendence->getSaturdayAttendanceState($attendence);
+                        // // Attendance check if marked holiday in calendar
+                        if ($holiday) {
+                            if ($holiday->is_working == Holiday::IS_NOT_WORKING) {
+                                $attendence->state_id = Record::STATE_OFFICIAL_OFF;
+                                // // Attendance if is holiday and record is there
+                                if ($attendence->total_time > 0) {
+                                    $attendence->state_id = $attendence->getSaturdayAttendanceState();
+                                }
+                            }
+                            // // Attendance if is holiday is marked working
+                            if ($holiday->is_working == Holiday::IS_WORKING) {
+                                $attendence->state_id = $attendence->getAttendanceState();
                             }
                         }
                         $attendence->save();
                     }
                 } else {
-                    if ($attendence != null && $attendence->getWeekLeaves($attendence) > 2) {
+                    if ($attendence != null && $attendence->getWeekLeaves() > 2) {
                         $attendence->state_id = Record::STATE_ABSENT;
                         $attendence->save();
                     }
@@ -759,6 +780,9 @@ class Record extends \app\components\TActiveRecord
         }
 
         $dayname = date('l', strtotime($date));
+        $is_holiday = Holiday::find()->where([
+            'day' => $date
+        ])->one();
         foreach ($active_users->each() as $active_user) {
             self::log("Checking user :$active_user  Attandance date: " . $date);
             $attendence = Record::findOne([
@@ -766,7 +790,7 @@ class Record extends \app\components\TActiveRecord
                 'user_id' => $active_user->id
             ]);
 
-            if ($attendence == null) {
+            if (empty($attendence)) {
                 self::log("Creating user :$active_user  Attandance date: " . $date);
                 $attendence = new Record();
                 $attendence->loadDefaultValues();
@@ -776,13 +800,22 @@ class Record extends \app\components\TActiveRecord
                 $attendence->day = $date;
                 $in = $attendence->getInTimeOptions();
                 self::log("Check-in Time :$active_user  Time : " . Yii::$app->formatter->asTime($in));
-                $attendence->getOutTimeOptions();
-                $attendence->getTotalTime();
 
                 $attendence->state_id = Record::STATE_ABSENT;
 
                 if ($dayname == 'Sunday' || $dayname == 'Saturday') {
                     $attendence->state_id = Record::STATE_WEEKLY_OFF;
+                }
+                if ($is_holiday) {
+                    // check if is holiday and is not working than
+                    if ($is_holiday->is_working == Holiday::IS_NOT_WORKING) {
+                        $attendence->state_id = Record::STATE_OFFICIAL_OFF;
+                    } // check if is holiday and is working than and in time not found than absent
+                    else if ($is_holiday->is_working == Holiday::IS_WORKING) {
+                        if (empty($in)) {
+                            $attendence->state_id = Record::STATE_ABSENT;
+                        }
+                    }
                 }
                 if ($in) {
                     $attendence->state_id = ($dayname != "Saturday") ? Record::STATE_PRESENT : Record::STATE_EXTRA_PAYABLE;
@@ -797,7 +830,7 @@ class Record extends \app\components\TActiveRecord
                         $date
                     ])
                         ->one();
-                    if ($onLeave) {
+                    if (! empty($onLeave)) {
                         $attendence->state_id = ($onLeave->is_halfday) ? Record::STATE_HALFDAY : Record::STATE_LEAVE;
                     }
                 }
@@ -809,12 +842,26 @@ class Record extends \app\components\TActiveRecord
                 }
             } else {
                 if (! ($attendence->is_verified)) {
-                    self::log("Updating user attendance for : " . $active_user . " Attandance date: " . $date);
                     if ($attendence->total_time > 0) {
+                        self::log("Updating user attendance for : " . $active_user . " Attandance date: " . $date);
                         if ($dayname != 'Saturday') {
                             $attendence->state_id = $attendence->getAttendanceState($attendence);
                         } else {
                             $attendence->state_id = $attendence->getSaturdayAttendanceState($attendence);
+                        }
+                    }
+                    // // Attendance check if marked holiday in calendar
+                    if ($is_holiday) {
+                        if ($is_holiday->is_working == Holiday::IS_NOT_WORKING) {
+                            self::log("Check attendance for holiday  on " . $date . " of " . $active_user);
+                            $attendence->state_id = Record::STATE_OFFICIAL_OFF;
+                            if ($attendence->total_time > 0) {
+                                $attendence->state_id = $attendence->getSaturdayAttendanceState();
+                            }
+                        }
+                        if ($is_holiday->is_working == Holiday::IS_WORKING) {
+                            self::log("Check attendance for holiday marked Working of " . $active_user);
+                            $attendence->state_id = $attendence->getAttendanceState();
                         }
                     }
                     $attendence->type_id = self::TYPE_AUTO;
@@ -897,15 +944,15 @@ class Record extends \app\components\TActiveRecord
             }
             $this->type_id = self::TYPE_AUTO;
             if (date('l', strtotime($this->day)) != 'Saturday') {
-                $this->state_id = $this->getAttendanceState($this);
+                $this->state_id = $this->getAttendanceState();
             } else {
-                $this->state_id = $this->getSaturdayAttendanceState($this);
+                $this->state_id = $this->getSaturdayAttendanceState();
             }
         } else {
             if (date('l', strtotime($this->day)) != 'Saturday') {
-                $this->state_id = $this->getAttendanceState($this);
+                $this->state_id = $this->getAttendanceState();
             } else {
-                $this->state_id = $this->getSaturdayAttendanceState($this);
+                $this->state_id = $this->getSaturdayAttendanceState();
             }
         }
         $this->type_id = self::TYPE_AUTO;
@@ -913,121 +960,36 @@ class Record extends \app\components\TActiveRecord
         return $this;
     }
 
-    public static function syncMonth($date)
-    {
-        $active_users = User::find()->alias('u')->joinWith('profile as p');
-        $active_users->andWhere([
-            '!=',
-            'u.role_id',
-            User::ROLE_ADMIN
-        ]);
-        // / to ignore user user joined later than this date and exit before this date
-        $active_users->andWhere([
-            '<=',
-            'p.joining_date',
-            $date
-        ]);
-        $active_users->andWhere([
-            'or',
-            [
-                '>=',
-                'p.exit_date',
-                $date
-            ],
-            [
-
-                'p.exit_date' => null
-            ]
-        ]);
-        {
-            // update previous day attendance
-            $previousDate = date('Y-m-d', strtotime('-1 day', strtotime($date)));
-            $previousDateDay = date('l', strtotime($previousDate));
-
-            foreach ($active_users->each() as $active_user) {
-
-                $attendence = self::findOne([
-                    'day' => $previousDate,
-                    'user_id' => $active_user->id
-                ]);
-                if (! in_array($previousDateDay, [
-                    'Sunday',
-                    'Saturday'
-                ])) {
-                    if ($attendence != null) {
-                        self::log("Updating user :$active_user  Attandance date: " . $previousDate);
-                        $attendence->getTotalTime();
-                        $attendence->state_id = self::STATE_ABSENT;
-                        $onLeave = LeaveRequest::find()->where([
-                            'created_by_id' => $active_user->id,
-                            'state_id' => LeaveRequest::STATE_APPROVED
-                        ])
-                            ->andWhere(new \yii\db\Expression('FIND_IN_SET(:date,start_date)'))
-                            ->addParams([
-                            ':date' => $previousDate
-                        ])
-                            ->one();
-
-                        if (! empty($onLeave)) {
-                            $attendence->state_id = ($onLeave->is_halfday) ? self::STATE_HALFDAY : self::STATE_LEAVE;
-                        }
-                        if ($attendence->total_time > 0) {
-                            if ($onLeave) {
-                                $attendence->state_id = self::STATE_HALFDAY;
-                            }
-                            $attendence->state_id = $attendence->getAttendanceState($attendence);
-
-                            if ($attendence->state_id == self::STATE_UNAPPROVED_HD && $onLeave) {
-                                $attendence->state_id = self::STATE_HALFDAY;
-                            }
-                        }
-                        $holiday = Holiday::find()->where([
-                            'day' => $previousDate
-                        ])->one();
-                        if ($holiday) {
-                            $attendence->state_id = self::STATE_OFFICIAL_OFF;
-                        }
-                        if (strtotime($attendence->day) == strtotime($active_user->profile->joining_date)) {
-                            $attendence->state_id = self::STATE_PRESENT;
-                        }
-                        $attendence->type_id = self::TYPE_AUTO;
-                        $attendence->save();
-                    }
-                }
-            }
-        }
-    }
-
-    public function getAttendanceState($attendence)
+    public function getAttendanceState()
     {
         $leave = LeaveRequest::find()->where([
-            'created_by_id' => $attendence->user_id,
+            'created_by_id' => $this->user_id,
             'state_id' => LeaveRequest::STATE_APPROVED
         ])
             ->andWhere(new \yii\db\Expression('FIND_IN_SET(:date,start_date)'))
             ->addParams([
-            ':date' => $attendence->day
+            ':date' => $this->day
         ])
             ->one();
-        if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
+        if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
             return self::STATE_PRESENT;
         }
         // / mark short leave in moring hour are less than 5:15 hours
-        if ((int) $attendence->total_time < 18900) {
+        if ((int) $this->total_time < 18900) {
             return self::STATE_ABSENT;
         }
         // // mark short leave in moring hour are less than 7:30 hours
-        if ((int) $attendence->total_time >= 18900 && (int) $attendence->total_time < 27000) {
+        if ((int) $this->total_time >= 18900 && (int) $this->total_time < 27000) {
             if ($leave) {
                 return self::STATE_HALFDAY;
             }
             return self::STATE_UNAPPROVED_HD;
         }
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
-        if ((int) $attendence->total_time >= 27000 && (int) $attendence->total_time < 34200 && (int) $attendence->getAverageTime(true) < 34200) {
+        if ((int) $this->total_time >= 27000 && (int) $this->total_time < 34200 && (int) $this->getAverageTime(true) < 34200) {
             return self::STATE_SHORTLEAVE;
         }
-        if ((int) $attendence->total_time >= 34200) {
+        if ((int) $this->total_time >= 34200) {
             return self::STATE_PRESENT;
         }
 
@@ -1039,10 +1001,10 @@ class Record extends \app\components\TActiveRecord
         // /// if working hours are 9:30 than Present
     }
 
-    public function getSaturdayAttendanceState($attendence)
+    public function getSaturdayAttendanceState()
     {
         // check weekly attendance of user if having 2 absent or leave and also absent on saturday then marked absent
-        if ($this->getWeekLeaves($attendence) >= 2 && in_array($attendence->state_id, [
+        if ($this->getWeekLeaves() >= 2 && in_array($this->state_id, [
             self::STATE_ABSENT,
             self::STATE_WEEKLY_OFF,
             self::STATE_OFFICIAL_OFF
@@ -1050,22 +1012,22 @@ class Record extends \app\components\TActiveRecord
             return self::STATE_ABSENT;
         }
         // / mark short leave in moring hour are less than 5:15 hours
-        if ((int) $attendence->total_time < 18900) {
+        if ((int) $this->total_time < 18900) {
             return self::STATE_OFFICIAL_OFF;
         }
         // // mark short leave in moring hour are less than 7:30 hours
-        if ((int) $attendence->total_time >= 18900 && (int) $attendence->total_time < 27000) {
+        if ((int) $this->total_time >= 18900 && (int) $this->total_time < 27000) {
             return self::STATE_EPH;
         }
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
-        if ((int) $attendence->total_time >= 27000 && (int) $attendence->total_time < 34200 && (int) $attendence->getAverageTime(true) < 34200) {
+        if ((int) $this->total_time >= 27000 && (int) $this->total_time < 34200 && (int) $this->getAverageTime(true) < 34200) {
             return self::STATE_EPSL;
         }
-        if ((int) $attendence->total_time > 34200) {
+        if ((int) $this->total_time > 34200) {
             return self::STATE_EXTRA_PAYABLE;
         }
         // // checking current day is joining day or not
-        if (strtotime($attendence->day) == strtotime($attendence->user->profile->joining_date)) {
+        if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
             return self::STATE_EXTRA_PAYABLE;
         }
         return self::STATE_EXTRA_PAYABLE;
@@ -1075,7 +1037,7 @@ class Record extends \app\components\TActiveRecord
     public function getAverageTime($time = false)
     {
         $query = Record::find()->where([
-            'user_id' => 533
+            'user_id' => $this->user_id
         ])
             ->andWhere([
             'in',
@@ -1142,10 +1104,10 @@ class Record extends \app\components\TActiveRecord
         return gmdate('H:i', $query->average('work_time'));
     }
 
-    public function getWeekLeaves($attendance)
+    public function getWeekLeaves()
     {
         $query = self::find()->where([
-            'user_id' => $attendance->user_id
+            'user_id' => $this->user_id
         ])
             ->andWhere([
             'in',
@@ -1158,7 +1120,7 @@ class Record extends \app\components\TActiveRecord
             ->andWhere([
             '>=',
             'day',
-            date('Y-m-d', strtotime('-5 days' . $attendance->day))
+            date('Y-m-d', strtotime('-5 days' . $this->day))
         ]);
 
         return $query->count();
@@ -1176,6 +1138,30 @@ class Record extends \app\components\TActiveRecord
         }
 
         return $inTime;
+    }
+
+    public function getMonthPresentSaturday()
+    {
+        $query = Record::find()->where([
+            'user_id' => $this->user_id
+        ])
+            ->andWhere([
+            'DAYNAME(day)' => 'Saturday'
+        ])
+            ->andWhere([
+            'like',
+            'day',
+            date('Y-m-', strtotime($this->day))
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                self::STATE_PRESENT,
+                self::STATE_ABSENT
+            ]
+        ]);
+        return $query->count();
     }
 
     public function updateHistory($comment)
