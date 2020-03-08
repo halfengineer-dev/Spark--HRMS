@@ -185,8 +185,8 @@ class SummaryController extends TController
 
                 case 'Status':
                     $columns['first'] = UserStatus::getWeeklyWorkTime($week_start, $week_end) . ' [ User Status Hours ]';
-                    $columns['second'] = ProjectStatus::getWeeklyTime($week_start, $week_end) . ' [ Technical Working Hours ]';
-                    $columns['third'] = ProjectStatus::getWeeklyNonTechnicalTime($week_start, $week_end) . ' [ Non-Technical Working Hours ]';
+                    $columns['second'] = ProjectStatus::getWeeklyTime($week_start, $week_end, null, 1) . ' [ Technical Working Hours ]';
+                    $columns['third'] = ProjectStatus::getWeeklyTime($week_start, $week_end, null, 1) . ' [ Non-Technical Working Hours ]';
                     break;
                 case 'Invoice':
                     $columns['first'] = Invoice::getWeeklyNew($week_start, $week_end) . ' [ New Invoices (USD) ]';
@@ -269,8 +269,8 @@ class SummaryController extends TController
                     break;
                 case 'Status':
                     $columns['first'] = UserStatus::getMonthlyWorkTime($month) . ' [ User Status Hours ]';
-                    $columns['second'] = ProjectStatus::getMonthlyWorkTime($month) . ' [ Technical Working Hours ]';
-                    $columns['third'] = ProjectStatus::getMonthlyNonTechnicalWorkTime($month) . ' [ Non-Technical Working Hours ]';
+                    $columns['second'] = ProjectStatus::getMonthlyWorkTime($month, null, 0) . ' [ Technical Working Hours ]';
+                    $columns['third'] = ProjectStatus::getMonthlyWorkTime($month, null, 1) . ' [ Non-Technical Working Hours ]';
                     break;
                 case 'Invoice':
                     $columns['first'] = Invoice::getInvoiceSummary($month) . ' [ New Invoices (USD) ]';
@@ -350,8 +350,8 @@ class SummaryController extends TController
                     break;
                 case 'Status':
                     $columns['first'] = UserStatus::getYearlyWorkTime($year) . ' [ User Status Hours ]';
-                    $columns['second'] = ProjectStatus::getYearlyWorkTime($year) . ' [ Technical Working Hours ]';
-                    $columns['third'] = ProjectStatus::getYearlyNonTechnicalWorkTime($year) . ' [ Non-Technical Working Hours ]';
+                    $columns['second'] = ProjectStatus::getYearlyWorkTime($year, null, 0) . ' [ Technical Working Hours ]';
+                    $columns['third'] = ProjectStatus::getYearlyWorkTime($year, null, 1) . ' [ Non-Technical Working Hours ]';
                     break;
                 case 'Invoice':
                     $columns['first'] = Invoice::getInvoiceSummary($year) . ' [ New Invoices (USD) ]';
