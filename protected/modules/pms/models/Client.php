@@ -309,7 +309,16 @@ class Client extends \app\components\TActiveRecord
             'client_id' => 'id'
         ])->cache();
     }
-
+    
+    public function getLastPaymentDate()
+    {
+        $query = $this->getInvoices()
+        ->andwhere([
+            'state_id' => Invoice::STATE_PAID
+        ])
+        ->orderBy('paid_on DESC');
+        return $query->one();
+    }
     /**
      *
      * @return \yii\db\ActiveQuery

@@ -26,10 +26,24 @@ use yii\widgets\Pjax;
             'phone',
             'country',
             [
+                'attribute' => 'Projects',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getProjects()->count();
+                }
+            ],
+            [
                 'attribute' => 'Spend amount ($)',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getTotalSpend();
+                    return $data->getTotalSpend();
+                }
+            ],
+            [
+                'header' => '<a>Last Payment Date</a>',
+                'value' => function ($data) {
+                    $invoice = $data->getLastPaymentDate();
+                    return $invoice ? $invoice->paid_on : '';
                 }
             ]
         ]

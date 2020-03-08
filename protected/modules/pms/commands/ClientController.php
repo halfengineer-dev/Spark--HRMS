@@ -16,11 +16,23 @@ class ClientController extends TConsoleController
         ]);
 
         foreach ($query->each() as $client) {
-            $client->total_paid = $client->getTotalSpendAmount();           
+            $client->total_paid = $client->getTotalSpendAmount();
             self::log($client . ' ==>Total Paid: ' . $client->total_paid);
-            $client->updateAttributes([
+            $updateAttributes = [
                 'total_paid'
-            ]);
+            ];
+           /*  $invoice = $client->getLastPaymentDate();
+            if ($invoice) {
+                $paidTime = strtotime($invoice->paid_on);
+                $paidTime = strtotime('+1 year', $paidTime);
+                if ($paidTime < time()) {
+                    $client->state_id = Client::STATE_DELETED;
+                    $updateAttributes[] = 'state_id';
+                }
+            }else {
+                
+            } */
+            $client->updateAttributes($updateAttributes);
         }
     }
 }
