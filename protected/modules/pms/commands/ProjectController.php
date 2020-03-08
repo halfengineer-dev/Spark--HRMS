@@ -3,6 +3,7 @@ namespace app\modules\pms\commands;
 
 use app\components\TConsoleController;
 use app\modules\pms\models\ProjectStatus;
+use app\modules\pms\models\Project;
 
 class ProjectController extends TConsoleController
 {
@@ -31,28 +32,23 @@ class ProjectController extends TConsoleController
         }
     }
 
-    /**
-     * Update all employee's project status whose project status are in submitted state and no action is performed on these status
-     */
-    public function actionStatusUpdate()
+    public function actionTeam()
     {
-        self::log(__FUNCTION__ . ' Updating Project Status');
-        $query = ProjectStatus::find()->where([
-            '!=',
+        self::log(__FUNCTION__ . ' Updating Projects ');
+        $query = Project::find()->where([
+            'in',
             'state_id',
-            ProjectStatus::STATE_APPROVED
+            [
+                Project::STATE_DEV,
+                Project::STATE_MAINTANCE
+            ]
         ]);
 
-        self::log('Project Status Found: ' . $query->count());
+        self::log('Projects  Found: ' . $query->count());
 
-        foreach ($query->each() as $projectStatus) {
-            $type = ProjectStatus::TYPE_DEV;
-            if (in_array($projectStatus->project->state_id, $projectStatus->getTypeOptions())) {
-                $type = $projectStatus->project->state_id;
-            }
-            self::log('Status: ' . $projectStatus->createdBy);
-            $projectStatus->type_id = $type;
-            $projectStatus->save();
+        foreach ($query->each() as $project) {
+            $deleted = $project->deleteZeroHoursMembers();
+            self::log($project . '  ==> team deleted : ' . $deleted);
         }
     }
 }

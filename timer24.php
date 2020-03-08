@@ -39,6 +39,7 @@ cmd($application, 'qa/request/report');
 cmd($application, 'pms/timer/summary');
 cmd($application, 'pms/client/update-total-paid');
 cmd($application, 'pms/meeting/update-meetings');
+cmd($application, 'pms/project/team');
 
 
 // Employee

@@ -1981,36 +1981,34 @@ class Project extends \app\components\TActiveRecord
         $teamQuery = $this->getTeams();
 
         foreach ($teamQuery->each() as $team) {
+
             $count = 0;
+
             if ($team->user->role_id == User::ROLE_ADMIN) {
                 continue;
             }
+
             $projectTaskTime = $this->getTasks()
                 ->andWhere([
                 'assign_to_id' => $team->user_id
             ])
                 ->sum('estimated_time');
+
             $teamDuplicacy = Team::find()->where([
                 'project_id' => $this->id,
                 'user_id' => $team->user_id
             ])->count();
+            
+            self::log($teamDuplicacy . " teamDuplicacy");
+            
             if (! $team->user->isActive() || $projectTaskTime <= 0 || $teamDuplicacy > 1) {
-
+                self::log($team->user_id . " user will be deleted");
                 $count ++;
-                $userTeam = Team::find()->where([
-                    'project_id' => $this->id,
-                    'user_id' => $team->user_id
-                ])->one();
-                if ($userTeam) {
-                    // $userTeam->delete();
-                }
+                $team->delete();
             }
         }
-        if ($count > 0) {
-            Yii::$app->session->setFlash('success', 'Team Members are successfully removed !');
-        } else {
-            Yii::$app->session->setFlash('error', 'No Team member removed');
-        }
+
+        return $count;
     }
 
     public static function getMy()
