@@ -476,7 +476,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $hours = $sec / 3600;
         return round($hours);
     }
-    
+
     public function getCompletedTicketHours()
     {
         $query = $this->getTicket()->andWhere([
@@ -490,7 +490,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $hours = $sec / 3600;
         return round($hours);
     }
-    
+
     public function getProjectsManaged()
     {
         return $this->hasMany(Project::className(), [
@@ -2952,6 +2952,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $this->hasMany(PmsProjectStatus::className(), [
             'created_by_id' => 'id'
         ]);
+    }
+
+    public function getPmsLastProjectStatus()
+    {
+        return $this->getPmsProjectStatuses()
+            ->orderBy('date DESC')
+            ->one();
     }
 
     public function getPendingProjectStatuses()

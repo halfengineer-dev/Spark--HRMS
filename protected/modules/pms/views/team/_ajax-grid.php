@@ -94,42 +94,46 @@ echo TGridView::widget([
 
         [
             'class' => 'app\components\TSumColumn',
-            'attribute' => 'Pending Tasks Hours',
+            'attribute' => 'Pending Hours',
             'format' => 'raw',
             'value' => function ($data) {
-                return round($data->user->getPendingTasks()
+                $pending = $data->user->getPendingTasks()
                     ->andWhere([
                     'project_id' => $data->project_id
                 ])
-                    ->sum('estimated_time') / 3600);
+                    ->sum('estimated_time');
+                return round($pending / 3600);
             }
         ],
 
         [
             'class' => 'app\components\TSumColumn',
-            'attribute' => 'Completed Tasks Hours',
+            'attribute' => 'Completed Hours',
             'format' => 'raw',
             'value' => function ($data) {
-                return round($data->user->getTasks()
+                $done = $data->user->getTasks()
                     ->where([
                     'in',
                     'state_id',
                     [
-                        Task::STATE_UNDERREVIEW
+                        Task::STATE_UNDERREVIEW,
+                        Task::STATE_FIXED,
+                        Task::STATE_CLOSED
                     ]
                 ])
                     ->andWhere([
                     'project_id' => $data->project_id
                 ])
-                    ->sum('estimated_time') / 3600);
+                    ->sum('actual_time');
+                return round($done / 3600);
             }
         ],
 
         [
-            'attribute' => 'work_time',
-            'format' => 'raw',
+            'attribute' => 'last_work_day',
+            'format' => 'date',
             'value' => function ($data) {
-                return ($data->getWorkTime() != null) ? gmdate('H:i', $data->getWorkTime()) : "";
+                return $data->user->getPmsLastProjectStatus()->date;
             }
         ],
         [

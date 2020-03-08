@@ -63,6 +63,15 @@ class SkillController extends TController
                             'HR',
                             'Directors'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'my'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            '@'
+                        ]
                     ]
                 ]
             ]
@@ -113,6 +122,11 @@ class SkillController extends TController
         return $this->render('view', [
             'model' => $model
         ]);
+    }
+
+    public function actionMy()
+    {
+        return $this->actionAdd(Yii::$app->user->id);
     }
 
     /**
