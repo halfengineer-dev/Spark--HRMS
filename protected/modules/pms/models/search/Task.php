@@ -161,6 +161,11 @@ class Task extends TaskModel
         ])
             ->andFilterWhere([
             'like',
+            't.end_date',
+            $this->end_date
+        ])
+            ->andFilterWhere([
+            'like',
             't.created_on',
             $this->created_on
         ]);
