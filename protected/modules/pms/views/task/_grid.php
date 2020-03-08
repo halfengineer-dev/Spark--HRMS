@@ -62,9 +62,9 @@ if (User::isAdmin()) {
                 'attribute' => 'title',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->title . " " . $data->getTimerStatus();
+                    return $data->title . " " . $data->getTimerStatus();
                 }
-                ],
+            ],
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
@@ -88,7 +88,7 @@ if (User::isAdmin()) {
                 }
             ],
 
-            [
+            /*       [
                 'attribute' => 'commits',
                 'filter' => isset($searchModel) ? $searchModel->getCommits() : null,
                 'value' => function ($data) {
@@ -96,14 +96,14 @@ if (User::isAdmin()) {
                 }
             ],
 
-            [
+           [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',
                 // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
                 'value' => function ($data) {
                     return isset($data->milestone) ? $data->milestone : '';
                 }
-            ],
+            ], */
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -135,12 +135,8 @@ if (User::isAdmin()) {
                     return $data->getEstimatedTime();
                 }
             ],
-            'ActualTime',
-            [
-                'attribute' => 'planned_end_date',
-                'label' => 'Planned End',
-                'format' => 'date'
-            ],
+            // 'ActualTime',
+            'end_date:datetime',
             'created_on:datetime',
             [
                 'class' => 'app\components\TActionColumn',

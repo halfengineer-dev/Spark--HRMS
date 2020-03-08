@@ -82,14 +82,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                     return $data->getTypes();
                 }
             ],
-            [
+           /*  [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',
                 // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
                 'value' => function ($data) {
                     return isset($data->milestone) ? $data->milestone : '';
                 }
-            ],
+            ], */
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -127,6 +127,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'label' => 'Planned End',
                 'format' => 'datetime'
             ],
+            'end_date:datetime',
             'created_on:datetime',
             [
                 'class' => 'app\components\TActionColumn',
