@@ -32,7 +32,13 @@ if (! empty($menu))
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'title',
+            [
+                'attribute' => 'title',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->title . " " . $data->getTimerStatus();
+                }
+            ],
             /* 'description:html',*/
            /*  'build_path', */
             /* 'build_access:html',
@@ -88,20 +94,15 @@ if (! empty($menu))
                     return $data->getRelatedDataLink('assign_to_id');
                 }
             ],
-            [
-                'header' => '<a>Timer Status</a>',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getTimerStatus();
-                }
-            ],
             /* 'priority_id',*/
             /* 'progress_id',*/
             /* 'check_date:datetime',*/
             /* 'start_date:datetime',*/
-             'planned_end_date:datetime',
-           
-            
+            [
+                'attribute' => 'planned_end_date',
+                'label' => 'Planned End',
+                'format' => 'date'
+            ],
             /* 'update_time:datetime',*/
             [
                 'attribute' => 'created_by_id',
