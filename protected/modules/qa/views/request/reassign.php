@@ -86,7 +86,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 }
             ],
             [
-                'attribute' => 'Total Pending Requests',
+                'attribute' => 'Pending Requests',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->user->getPendingRequests()

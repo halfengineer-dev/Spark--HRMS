@@ -13,9 +13,9 @@ use yii\widgets\Pjax;
 ?>
 
 <div class="card">
-    <div class="card-body position-relative">
-        <div class="row mr0">
-            <div class="col-md-12">
+	<div class="card-body position-relative">
+		<div class="row mr0">
+			<div class="col-md-12">
 <?php
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], [
@@ -23,9 +23,9 @@ if (! empty($menu))
     ]);
 ?>
 </div>
-        </div>
+		</div>
 
-        <div class="col-sm-12">
+		<div class="col-sm-12">
 <?php Pjax::begin(['id'=>'task-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -40,7 +40,13 @@ if (! empty($menu))
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'title',
+            [
+                'attribute' => 'title',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->title . " " . $data->getTimerStatus();
+                }
+            ],
             [
                 'attribute' => 'platform_id',
                 'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
@@ -94,14 +100,6 @@ if (! empty($menu))
                 'value' => function ($data) {
                     return isset($data->milestone) ? $data->milestone : '';
                 }
-                
-            ],
-            [
-                'header' => '<a>Timer Status</a>',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getTimerStatus();
-                }
             ],
             /* 'description:html',*/
              [
@@ -112,11 +110,20 @@ if (! empty($menu))
                 },
                 'visible' => empty($menu)
             ],
-
-            'estimatedTime',
+            [
+                'attribute' => 'estimated_time',
+                'label' => 'Est. Time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getEstimatedTime();
+                }
+            ],
             'actualTime',
-            'planned_end_date:datetime',
-
+            [
+                'attribute' => 'planned_end_date',
+                'label' => 'Planned End',
+                'format' => 'date'
+            ],
             'created_on:datetime',
 
             [
@@ -130,5 +137,5 @@ if (! empty($menu))
  
 <?php Pjax::end(); ?>
 </div>
-    </div>
+	</div>
 </div>

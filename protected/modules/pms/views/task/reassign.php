@@ -98,7 +98,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Reassign');
             ],
 
             [
-                'attribute' => 'Total Pending Tasks',
+                'attribute' => 'Pending Tasks',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->user->getPendingTasks()
