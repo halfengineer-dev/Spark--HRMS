@@ -509,8 +509,11 @@ class TaskController extends TController
 
         $model = new Task();
         $model->loadDefaultValues();
-        $model->state_id = Task::STATE_ASSIGNED;
-
+        $model->state_id = Task::STATE_NEW;
+        
+        $model->planned_start_date = date('Y-m-d H:i:s');
+        $model->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
+        
         $model->title = $old->title;
 
         $model->description = $old->description;
@@ -530,12 +533,12 @@ class TaskController extends TController
 
         $model->priority_id = $old->priority_id;
 
-        $model->start_date = $old->start_date;
-        $model->end_date = $old->end_date;
-        if (strtotime($model->end_date) < time()) {
+        $model->planned_start_date = $old->planned_start_date;
+        $model->planned_end_date = $old->planned_end_date;
+        if (strtotime($model->planned_end_date) < time()) {
 
-            $model->start_date = date('Y-m-d');
-            $model->end_date = date('Y-m-d', strtotime('+1 day'));
+            $model->planned_start_date = date('Y-m-d');
+            $model->planned_end_date = date('Y-m-d', strtotime('+1 day'));
         }
         $model->estimated_time = gmdate('H:i', $old->estimated_time);
 
