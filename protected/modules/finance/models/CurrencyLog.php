@@ -306,4 +306,43 @@ class CurrencyLog extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
+    /**
+     * Get number of records created in each month
+     *
+     * @param integer $state
+     * @param integer $created_by_id
+     * @param string $dateAttribute
+     * @return number[]
+     */
+    public static function monthlyData($currency_id, $dateAttribute = 'created_on')
+    {
+        $date = new \DateTime(date('Y-m'));
+
+        $date->modify('-1 year');
+
+        $count = [];
+        $query = self::find()->cache();
+
+        for ($i = 1; $i <= 12; $i ++) {
+            $date->modify('+1 months');
+            $month = $date->format('Y-m');
+            $query->where([
+                'currency_id' => $currency_id
+            ]);
+            $query->andWhere([
+                'like',
+                $dateAttribute,
+                $month
+            ]);
+
+            //self::logQuery($query);
+            $data = $query->one();
+
+            if ($data) {
+                $count[$month] = floatval($data->ex_rate);
+            }
+        }
+        return $count;
+    }
 }
