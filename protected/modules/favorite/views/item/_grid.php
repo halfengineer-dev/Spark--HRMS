@@ -33,7 +33,7 @@ use yii\widgets\Pjax;
 
             // 'id',
             [
-                'attribute' => 'items',
+                'attribute' => 'model_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getModel()->linkify();
@@ -41,24 +41,24 @@ use yii\widgets\Pjax;
             ],
             /* 'project_id',*/
             'model_type',
-            'model_id'
+            'model_id',
             /*
-         * [
-         * 'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-         * 'value' => function ($data) { return $data->getStateBadge(); },],
-         * 'created_on:datetime',
-         * [
-         * 'attribute' => 'created_by_id',
-         * 'format'=>'raw',
-         * 'value' => function ($data) { return $data->getRelatedDataLink('created_by_id'); },
-         * ],
-         */
-            /*
-         * [
-         * 'class' => 'app\components\TActionColumn',
-         * 'header' => '<a>Actions</a>'
-         * ]
-         */
+             * [
+             * 'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
+             * 'value' => function ($data) { return $data->getStateBadge(); },],
+             * 'created_on:datetime',
+             * [
+             * 'attribute' => 'created_by_id',
+             * 'format'=>'raw',
+             * 'value' => function ($data) { return $data->getRelatedDataLink('created_by_id'); },
+             * ],
+             */
+            'created_on:datetime',
+            [
+                'class' => 'app\components\TActionColumn',
+                'template' => '{delete}',
+                'header' => '<a>Actions</a>'
+            ]
         ]
     ]);
     ?>
