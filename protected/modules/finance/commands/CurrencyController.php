@@ -8,12 +8,28 @@ use app\components\TConsoleController;
 class CurrencyController extends TConsoleController
 {
 
+    public $force = false;
+
+    public function options($actionID)
+    {
+        return [
+            'force'
+        ];
+    }
+
+    public function optionAliases()
+    {
+        return [
+            'f' => 'force'
+        ];
+    }
+
     public function actionSync($reset = false)
     {
-        self::log( __FUNCTION__. 'Sync Currency');
+        self::log(__FUNCTION__ . 'Sync Currency');
         self::log("Sync ");
 
-        if (date('d') == '01') {
+        if ($this->force || date('d') == '01') {
             try {
                 Currency::sync();
             } catch (Exception $e) {
@@ -25,7 +41,7 @@ class CurrencyController extends TConsoleController
 
     public function actionClear($truncate = false)
     {
-        self::log( __FUNCTION__. 'Clear Currency');
+        self::log(__FUNCTION__ . 'Clear Currency');
         $query = Currency::find();
 
         foreach ($query->batch() as $models) {
