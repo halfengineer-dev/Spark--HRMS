@@ -70,14 +70,7 @@ use app\base\BasePageHeader;
                 'header' => '<a>Assigned Tasks</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getTasks()->count();
-                }
-            ],
-            [
-                'header' => '<a>Availability</a>',
-                'format' => 'boolean',
-                'value' => function ($data) {
-                    return $data->getTasks()->count() > 2 ? 0 : 1;
+                    return $data->getPendingTasks()->count();
                 }
             ]
         ]

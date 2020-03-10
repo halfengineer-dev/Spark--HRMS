@@ -417,14 +417,27 @@ class ProjectController extends TController
         $searchModel = new \app\models\search\User();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
-            'state_id' => User::STATE_ACTIVE
+            'u.state_id' => User::STATE_ACTIVE
         ]);
         $dataProvider->query->andWhere([
             'not',
             [
-                'id' => $subQuery
+                'u.id' => $subQuery
             ]
         ]);
+       // $dataProvider->query->joinWith('tasks as t');
+      //  $dataProvider->query->select(['*','COUNT(t.id) as c']);
+//         $dataProvider->query->andWhere([
+//             'in',
+//             't.state_id',
+//             [
+//                 Task::STATE_ASSIGNED,
+//                 Task::STATE_INPROGRESS,
+//                 Task::STATE_NEW
+//             ]
+//         ]);
+       // $dataProvider->query->orderBy('c ASC');
+       // $dataProvider->sort = false;
         $model->checkRelatedData([
             'project_id' => Project::class,
             'user_id' => User::class
