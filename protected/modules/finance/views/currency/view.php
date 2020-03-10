@@ -48,8 +48,9 @@ $this->params['breadcrumbs'][] = (string) $model;
             'id',
             'name',
             'symbol',
-            'ex_rate',
-            /*[
+            'currentRate',
+            /*'ex_rate',
+            [
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
