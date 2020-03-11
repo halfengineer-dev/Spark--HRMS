@@ -12,9 +12,9 @@
 namespace app\modules\employee\models;
 
 use app\models\User;
+use app\modules\attendance\models\Record;
 use Yii;
 use yii\helpers\Html;
-use app\modules\attendance\models\Record;
 
 /**
  * This is the model class for table "tbl_employee_document".
@@ -356,6 +356,7 @@ class Document extends \app\components\TActiveRecord
             'designation' => 'User Designation',
             'IncrementDate' => 'User Increment Date',
             'NextIncrementDate' => 'User Next Increment Date',
+            'previousPackage' => 'User Previous CTC Per Annum',
             'annual' => 'User CTC Per Annum',
             'Address' => 'User Address',
             'Package' => 'User Annual Salary Package',
@@ -529,7 +530,7 @@ class Document extends \app\components\TActiveRecord
 
     public function getAnnual()
     {
-        $fmt = new \NumberFormatter($locale = 'en_IN', \NumberFormatter::DECIMAL);
+        $fmt = new \NumberFormatter('en_IN', \NumberFormatter::DECIMAL);
 
         $user = User::findOne([
             'id' => $this->employee_id
@@ -542,6 +543,25 @@ class Document extends \app\components\TActiveRecord
         }
 
         return "{annual}";
+    }
+
+    public function getPreviousPackage()
+    {
+        $fmt = new \NumberFormatter('en_IN', \NumberFormatter::DECIMAL);
+        $activePackage = $this->employee->currentPackage;
+        if (! empty($activePackage)) {
+            $salary = Package::find()->where([
+                'employee_id' => $this->employee_id
+            ])
+                ->andWhere([
+                'next_review_date' => $activePackage->effective_from_date
+            ])
+                ->one();
+        }
+        if (! empty($salary)) {
+            return "Rs. " . $fmt->format($salary->ctc * 12);
+        }
+        return "{previous}";
     }
 
     public function getaddress()
@@ -578,14 +598,16 @@ class Document extends \app\components\TActiveRecord
     {
         $user_exit = Relieve::find()->where([
             'employee_id' => $this->employee_id
-        ])->andWhere([
+        ])
+            ->andWhere([
             'in',
             'state_id',
             [
                 Relieve::STATE_ACCEPTED,
                 Relieve::STATE_UNDERCLEARANCE
             ]
-        ])->one();
+        ])
+            ->one();
 
         if ($user_exit != null) {
             return date('j<\s\up>S</\s\up>  F Y', strtotime($user_exit->last_working_date));
