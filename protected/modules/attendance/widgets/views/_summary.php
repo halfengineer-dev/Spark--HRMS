@@ -39,7 +39,7 @@ use yii\helpers\Url;
             	<?php if($submittedProjectStatus > 0) {?>
             	{
                     'id': 'm1',
-                    'class': 'alert-success',
+//                     'class': 'alert-success',
                     'content':'You have <?= $submittedProjectStatus ?> Project Status to be approved.'
                 },
 			<?php }?>
@@ -49,7 +49,7 @@ use yii\helpers\Url;
     ?>
 			{
                 'id': 'm2',
-                'class': 'alert-warning',
+//                 'class': 'alert-warning',
                 content: 'Your Working Hour are less than 9:30 Yesterday'
             },
 			<?php }?>
@@ -58,7 +58,7 @@ use yii\helpers\Url;
 {
     ?>{
                     'id': 'm3',
-                    'class': 'alert-danger',
+//                     'class': 'alert-danger',
                     'content': 'You did not submit your daily status yesterday'
                 }
 			
