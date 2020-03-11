@@ -1,6 +1,6 @@
 <?php
-use yii\helpers\Html;
-use yii\helpers\Url;
+use sjaakp\telex\Telex;
+use yii\data\ArrayDataProvider;
 
 ?>
 <div class="card widget notice-view mb-0">
@@ -12,20 +12,21 @@ use yii\helpers\Url;
 		<div class="content-list card-body">
 
 <?php
-echo \yii\widgets\ListView::widget([
-    'dataProvider' => $dataProvider,
-    'itemOptions' => [
-        'class' => 'item'
-    ],
-    'itemView' => '_view',
-    'options' => [
-        'class' => 'list-view announcement-list'
-    ]
+$dataProvider = new ArrayDataProvider([
+    'allModels' => $dataProvider->getModels()
 ]);
+$options = [
+    'speed' => 75,
+    'direction' => "reverse",
+    'timing' => "linear",
+    'pauseOnHover' => true
+];
 ?>
-<?php if ( $dataProvider->getCount() > 5){?>
-<span><?=Html::a('Show More ... ', Url::toRoute('/announcement/post'), ['class' => 'btn btn-success']);?></span>
-<?php }?>
+<?=Telex::widget(['dataProvider' => $dataProvider,
+    'bodyAttribute' => 'title',
+    'styleAttribute' => 'id',
+    'defaultOptions' =>  $options,
+])?>
 		</div>
 
 	</div>

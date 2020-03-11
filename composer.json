@@ -51,7 +51,8 @@
 		"yiisoft/yii2-bootstrap4" : "^2.0",
 		"zrashwani/arachnid" : "~2.0",
 		"spatie/http-status-check" : "*",
-		"adldap2/adldap2" : "~10.2"
+		"adldap2/adldap2" : "~10.2",
+		"sjaakp/yii2-telex": "*"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",

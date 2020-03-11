@@ -2,47 +2,73 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 ?>
-
-	<div class="card widget notice-view">
-		<div class="card-header ">
-			<h3 class="card-title">Summary</h3>
-		</div>
-		<div id='summary' class="card-body-list">
-			<div class="content-list card-body">
-					<?php if($submittedProjectStatus > 0) {?>
-					<div class="alert-wrapper mb-10">
-					<div class="alert alert-danger">
-    					You have <?= $submittedProjectStatus?> Project Status to be approved.
-    					</div>
-				</div>
-				<?php }?>
-				<?php if($workingHours > 0 && $workingHours < 33480) {?>
-				<div class="alert-wrapper mb-10">
-					<div class="alert alert-danger">You working hours are less than
-						09:30 yesteraday.</div>
-				</div>
-				<?php }?>
-				<?php
-    if ($submittedStatus == 0 && date('l', strtotime('-1 day')) != "Sunday") {
-        ?>
-				<div class="alert-wrapper mb-10">
-					<div class="alert alert-danger">You did not submit the user-status
-						Yesterday.</div>
-				</div>
-				<?php }?>
+<div class="card widget notice-view">
+	<div class="card-header ">
+		<h3 class="card-title">Summary</h3>
+	</div>
+	<div id='summary' class="card-body-list">
+		<div class="content-list card-body announcement">
+					
 				
 				<?php
     if (! \Yii::$app->user->identity->checkPasswordDuration()) {
         ?>
 				    <div class="alert-wrapper mb-10">
-					<div class="alert alert-danger">You must change your password <?php
+				<div class="alert alert-danger">You must change your password <?php
         echo Html::a('Click', \Yii::$app->user->identity->getUrl('changepassword'))?>
         </div>
-				</div>
+			</div>
 				<?php
     }
     ?>
-			</div>
+    
+    	<div id="tx"></div>
+			<script src=".../jquery.js"></script>
+			<script src=".../jquery-ui.js"></script>
+			<script src=".../dist/telex.js"></script>
+
+			<script>
+        $(document).ready(function () {
+            var qtx = Telex.widget('tx', {
+            	  speed: 75,
+                  direction: "normal",
+                  timing: "linear",
+                  pauseOnHover: true
+                   },
+            [   
+            	<?php if($submittedProjectStatus > 0) {?>
+            	{
+                    'id': 'm1',
+                    'class': 'alert-success',
+                    'content':'You have <?= $submittedProjectStatus ?> Project Status to be approved.'
+                },
+			<?php }?>
+			<?php
+// if($workingHours > 0 && $workingHours < 33480)
+{
+    ?>
+			{
+                'id': 'm2',
+                'class': 'alert-warning',
+                content: 'Your Working Hour are less than 9:30 Yesterday'
+            },
+			<?php }?>
+			<?php
+// if (($submittedStatus == 0 && $workingHours > 0) && date('l', strtotime('-1 day')) != "Sunday")
+{
+    ?>{
+                    'id': 'm3',
+                    'class': 'alert-danger',
+                    'content': 'You did not submit your daily status yesterday'
+                }
+			
+			<?php }?>
+            	
+                /* ...more messages... */
+            ]);
+        });
+    </script>
 		</div>
 	</div>
+</div>
 
