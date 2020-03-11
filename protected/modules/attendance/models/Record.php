@@ -1004,7 +1004,6 @@ class Record extends \app\components\TActiveRecord
         if ((int) $this->total_time >= 34200) {
             return self::STATE_PRESENT;
         }
-        die('a');
         if ($leave) {
             return self::STATE_LEAVE;
         }
