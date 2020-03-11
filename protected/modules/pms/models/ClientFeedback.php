@@ -359,7 +359,7 @@ class ClientFeedback extends \app\components\TActiveRecord
         if ($this->hasAttribute('manager_id') && ($this->manager_id == Yii::$app->user->id)) {
             return true;
         }
-        if (! User::isAdmin() && $this->project->is_public == self::IS_PRIVATE) {
+        if (! User::isAdmin() && $this->project->is_public == Project::IS_PRIVATE) {
             return false;
         }
         if (User::hasRankGreaterThan(10000)) {
