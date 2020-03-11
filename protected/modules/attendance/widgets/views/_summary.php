@@ -1,6 +1,5 @@
 <?php
 use yii\helpers\Html;
-use yii\helpers\Url;
 ?>
 <div class="card widget notice-view">
 	<div class="card-header ">
@@ -21,12 +20,7 @@ use yii\helpers\Url;
 				<?php
     }
     ?>
-    
     	<div id="tx"></div>
-			<script src=".../jquery.js"></script>
-			<script src=".../jquery-ui.js"></script>
-			<script src=".../dist/telex.js"></script>
-
 			<script>
         $(document).ready(function () {
             var qtx = Telex.widget('tx', {
