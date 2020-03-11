@@ -2,11 +2,11 @@
 namespace app\modules\helpdesk\commands;
 
 use app\components\TConsoleController;
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
+use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Type;
-use app\components\helpers\TEmailTemplateHelper;
-use app\modules\helpdesk\models\Permission;
 
 class TimerController extends TConsoleController
 {
@@ -93,9 +93,13 @@ class TimerController extends TConsoleController
                 Ticket::STATE_UNDERREVIEW
             ]
         ]);
+
         $query->andWhere([
-            'DATE(`created_on`)' => date('Y-m-d', strtotime('-30 days'))
+            '<=',
+            'DATE(`created_on`)',
+            date('Y-m-d', strtotime('-30 days'))
         ]);
+
         foreach ($query->each() as $ticket) {
             $ticket->state_id = Ticket::STATE_FIXED;
             $ticket->save();
