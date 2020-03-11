@@ -39,32 +39,29 @@ use yii\helpers\Url;
             	<?php if($submittedProjectStatus > 0) {?>
             	{
                     'id': 'm1',
-//                     'class': 'alert-success',
+                    'class': 'alert-success',
                     'content':'You have <?= $submittedProjectStatus ?> Project Status to be approved.'
                 },
 			<?php }?>
 			<?php
-// if($workingHours > 0 && $workingHours < 33480)
-{
+if ($workingHours > 0 && $workingHours < 33480) {
     ?>
 			{
                 'id': 'm2',
-//                 'class': 'alert-warning',
+                'class': 'alert-warning',
                 content: 'Your Working Hour are less than 9:30 Yesterday'
             },
 			<?php }?>
 			<?php
-// if (($submittedStatus == 0 && $workingHours > 0) && date('l', strtotime('-1 day')) != "Sunday")
-{
+if (($submittedStatus == 0 && $workingHours > 0) && date('l', strtotime('-1 day')) != "Sunday") {
     ?>{
                     'id': 'm3',
-//                     'class': 'alert-danger',
+                    'class': 'alert-danger',
                     'content': 'You did not submit your daily status yesterday'
                 }
 			
 			<?php }?>
             	
-                /* ...more messages... */
             ]);
         });
     </script>
