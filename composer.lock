@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "content-hash": "3af8617d1f9796fd9ace7febc29a2a3f",
+    "content-hash": "364daa99b49f76c2726b856eb6320149",
     "packages": [
         {
             "name": "2amigos/yii2-arrayquery-component",
@@ -350,7 +350,7 @@
             "version": "v3.4.1",
             "source": {
                 "type": "git",
-                "url": "git@github.com:twbs/bootstrap.git",
+                "url": "https://github.com/twbs/bootstrap.git",
                 "reference": "68b0d231a13201eb14acd3dc84e51543d16e5f7e"
             },
             "dist": {
@@ -417,7 +417,7 @@
             "version": "v1.10.0",
             "source": {
                 "type": "git",
-                "url": "git@github.com:fullcalendar/fullcalendar-scheduler.git",
+                "url": "https://github.com/fullcalendar/fullcalendar-scheduler.git",
                 "reference": "b2c545d12c7b26492610777ee7fd7108d4dd057c"
             },
             "dist": {
@@ -460,7 +460,7 @@
             "version": "3.3.11",
             "source": {
                 "type": "git",
-                "url": "https://github.com/RobinHerbots/Inputmask.git",
+                "url": "git@github.com:RobinHerbots/Inputmask.git",
                 "reference": "5e670ad62f50c738388d4dcec78d2888505ad77b"
             },
             "dist": {
@@ -501,7 +501,7 @@
             "version": "1.12.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/components/jqueryui.git",
+                "url": "git@github.com:components/jqueryui.git",
                 "reference": "44ecf3794cc56b65954cc19737234a3119d036cc"
             },
             "dist": {
@@ -568,6 +568,25 @@
                 "shasum": null
             },
             "type": "bower-asset"
+        },
+        {
+            "name": "bower-asset/telex",
+            "version": "2.0.4",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:sjaakp/telex.git",
+                "reference": "aecf4b5ea7aa2fee01aef144d6a50ce58e1fa10d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/sjaakp/telex/zipball/aecf4b5ea7aa2fee01aef144d6a50ce58e1fa10d",
+                "reference": "aecf4b5ea7aa2fee01aef144d6a50ce58e1fa10d",
+                "shasum": null
+            },
+            "type": "bower-asset",
+            "license": [
+                "MIT"
+            ]
         },
         {
             "name": "bower-asset/yii2-pjax",
@@ -997,12 +1016,12 @@
             "version": "1.7.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/facebook/php-webdriver.git",
+                "url": "https://github.com/php-webdriver/php-webdriver-archive.git",
                 "reference": "e43de70f3c7166169d0f14a374505392734160e5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/facebook/php-webdriver/zipball/e43de70f3c7166169d0f14a374505392734160e5",
+                "url": "https://api.github.com/repos/php-webdriver/php-webdriver-archive/zipball/e43de70f3c7166169d0f14a374505392734160e5",
                 "reference": "e43de70f3c7166169d0f14a374505392734160e5",
                 "shasum": ""
             },
@@ -3849,6 +3868,54 @@
                 "pdf"
             ],
             "time": "2019-01-30T14:11:19+00:00"
+        },
+        {
+            "name": "sjaakp/yii2-telex",
+            "version": "2.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sjaakp/yii2-telex.git",
+                "reference": "08dfb6945fa5986ab095446cfbd0177e4615d063"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/sjaakp/yii2-telex/zipball/08dfb6945fa5986ab095446cfbd0177e4615d063",
+                "reference": "08dfb6945fa5986ab095446cfbd0177e4615d063",
+                "shasum": ""
+            },
+            "require": {
+                "bower-asset/telex": "*",
+                "yiisoft/yii2": "*"
+            },
+            "type": "yii2-extension",
+            "autoload": {
+                "psr-4": {
+                    "sjaakp\\telex\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Sjaak Priester",
+                    "email": "sjaak@sjaakpriester.nl",
+                    "homepage": "https://sjaakpriester.nl"
+                }
+            ],
+            "description": "News scroller widget for Yii",
+            "keywords": [
+                "date",
+                "extension",
+                "news",
+                "scroller",
+                "ticker",
+                "widget",
+                "yii",
+                "yii2"
+            ],
+            "time": "2018-12-26T11:25:47+00:00"
         },
         {
             "name": "spatie/browsershot",
