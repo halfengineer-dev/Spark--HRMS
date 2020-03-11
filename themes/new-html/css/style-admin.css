@@ -1797,7 +1797,7 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 .multiple-delete {
 	background: #e55957;
 	padding: 6px 8px;
-	color: #fff;
+	color: #fff !important;
 	font-size: 12px;
 	border-radius: 2px;
 }
@@ -2850,4 +2850,8 @@ div#attendance-grid-view table th, div#attendance-grid-view table td {
 
 .mainicon span.badge {
 	padding: 0.3em 0.63em 0.3em 0.6em !important;
+}
+#event-title
+{
+	font-size:16px;
 }

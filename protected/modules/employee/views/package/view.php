@@ -30,7 +30,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 		<div class="card-body">
     <?php
-
     echo \app\components\TDetailView::widget([
         'id' => 'package-detail-view',
         'model' => $model,
@@ -58,10 +57,11 @@ $this->params['breadcrumbs'][] = (string) $model;
             'insurance',
             'gratuity',
             'totalDeductions',
-
-            // 'ctc',
-
+            'ctc',
             'in_hand',
+            'effective_from_date:date',
+            'lock_date:date',
+            'next_review_date:date',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -98,10 +98,6 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 
-
-<?php  ?>
-
-
 		<?php
 echo UserAction::widget([
     'model' => $model,
@@ -109,11 +105,8 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-
-		</div>
+</div>
 	</div>
-
-
 
 	<div class="card">
 		<div class="card-body">
@@ -122,15 +115,13 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-$this->context->addPanel('Increment Document', 'documents', 'Document', $model ,null,false);
-
+$this->context->addPanel('Increment Document', 'documents', 'Document', $model, null, false);
 $this->context->endPanel();
 ?>
 				</div>
 		</div>
 	</div>
 
-
-		<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+<?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
 </div>

@@ -73,7 +73,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'department_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('department_id');
+                    return $data->goal->user->department;
                 }
             ],
             [
@@ -91,7 +91,6 @@ use yii\widgets\Pjax;
                 }
             ],
             'created_on:datetime',
-
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

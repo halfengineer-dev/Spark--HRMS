@@ -13,6 +13,9 @@ namespace app\modules\employee\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\TPdfWriter;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
@@ -20,10 +23,6 @@ use app\modules\employee\models\search\Package as PackageSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
-use app\modules\employee\models\Document;
-use yii\helpers\Url;
 
 /**
  * PackageController implements the CRUD actions for Package model.
@@ -57,6 +56,7 @@ class PackageController extends TController
                             'add',
                             'view',
                             'update',
+                            'export-pdf',
                             'ajax',
                             'view'
                         ],
@@ -220,6 +220,19 @@ class PackageController extends TController
         ]);
     }
 
+    public function actionExportPdf($id)
+    {
+        $model = Package::find()->where([
+            'id' => $id
+        ])->all();
+        $mpdf = new TPdfWriter();
+        $mpdf->WriteHTML($this->renderPartial('salary', [
+            'models' => $model
+        ]));
+        $filename = 'Salary Sheet' . date('Y-m-d') . '.pdf';
+        $mpdf->Output($filename, 'D');
+    }
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
@@ -373,6 +386,15 @@ class PackageController extends TController
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['export'] = [
+                            'label' => '<span class="glyphicon glyphicon-user"></span>Salary Sheet',
+                            'title' => Yii::t('app', 'Salary Sheet'),
+                            'url' => [
+                                'export-pdf',
+                                'id' => $model->id
+                            ]
                             // 'visible' => User::isAdmin ()
                         ];
 
