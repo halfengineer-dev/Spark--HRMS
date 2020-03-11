@@ -63,7 +63,8 @@ class TeamController extends TController
                             '1',
                             '2',
                             '3',
-                            '8'
+                            '8',
+                            '5'
                         ]
                     ],
                     [
@@ -127,7 +128,7 @@ class TeamController extends TController
         }
 
         $dataProvider = $searchModel->search($params);
-
+        
         $this->updateMenuItems($searchModel);
 
         if (Yii::$app->request->isAjax && $id != null) {
