@@ -7,6 +7,8 @@ use app\modules\attendance\models\Record;
 use Yii;
 use app\models\User;
 use app\modules\pms\models\ProjectStatus;
+use sjaakp\telex\Telex;
+use sjaakp\telex\TelexAsset;
 
 class Summary extends TBaseWidget
 {
@@ -24,7 +26,8 @@ class Summary extends TBaseWidget
         if (! isset($this->visible)) {
             $this->visible = true;
         }
-
+        $view = $this->getView();
+        TelexAsset::register($view);
         $this->_submittedProjectStatus = $this->getSubmittedProjectSatus();
         $this->_workingHours = $this->getUserWorkingHour();
         $this->_submittedStatus = $this->getStatusSubmitted();
