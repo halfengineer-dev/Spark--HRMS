@@ -55,6 +55,7 @@ class RoasterController extends TController
                             'view',
                             'add',
                             'clone',
+                            'update',
                             'ajax'
                         ],
                         'allow' => true,

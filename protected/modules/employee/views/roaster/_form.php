@@ -153,6 +153,7 @@ echo $form->field($model, 'working_hours')->widget(TimePicker::classname(), [
 
 			<div class="row">
 				<div class="col-sm-6"><?php echo $form->field($model, 'working_in_night_shift')->checkbox() ?></div>
+				<div class="col-sm-6"><?php echo $form->field($model, 'is_payable')->checkbox() ?></div>
 				<div class="col-sm-6"> <?php echo $form->field($model, 'is_on_site')->checkbox()//$form->field($model, 'is_on_site')->widget(kartik\widgets\SwitchInput::class,[]) */ ?>
 		</div>
 			</div>

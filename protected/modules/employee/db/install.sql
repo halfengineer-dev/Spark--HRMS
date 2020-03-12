@@ -517,6 +517,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_roaster` (
   `working_hours`time NOT NULL,
   `leaves_allowed` int(11) DEFAULT NULL,
   `no_saturday_working` int(11) DEFAULT '0',
+  `is_payable` int(11) DEFAULT '0',
   `is_on_site` tinyint(1) DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',

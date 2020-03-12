@@ -56,6 +56,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'effective_till_date:date',
             'leaves_allowed',
             'no_saturday_working',
+            'is_payable:boolean',
             'is_on_site:boolean',
             /*[
                 'attribute' => 'type_id',
