@@ -921,7 +921,7 @@ class Record extends \app\components\TActiveRecord
 
     public function syncUserAttendance()
     {
-        $previousDateDay = date('l', strtotime('-1 day', strtotime($this->day)));
+        $previousDateDay = date('l', strtotime(strtotime($this->day)));
         $holiday = Holiday::find()->where([
             'day' => $this->day
         ])->one();
