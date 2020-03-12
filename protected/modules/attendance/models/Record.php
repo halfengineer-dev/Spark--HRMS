@@ -744,12 +744,11 @@ class Record extends \app\components\TActiveRecord
                             $roaster = $active_user->profile->getCurrentRoaster();
                             if (! empty($roaster)) {
                                 if ($roaster->no_saturday_working > 0) {
-                                    if ($attendence->getMonthPresentSaturday() > $roaster->no_saturday_working) {
+                                    if ($attendence->getMonthPresentSaturday() > $roaster->no_saturday_working && $roaster->is_payable == ROASTER::PAYABLE) {
                                         $attendence->state_id = $attendence->getSaturdayAttendanceState();
-                                    } else {
-                                        $attendence->state_id = $attendence->getAttendanceState();
                                     }
                                 }
+                                $attendence->state_id = $attendence->getAttendanceState();
                             }
                         }
                         // // Attendance check if marked holiday in calendar
@@ -940,11 +939,10 @@ class Record extends \app\components\TActiveRecord
                     $roaster = $this->user->profile->getCurrentRoaster();
                     if (! empty($roaster)) {
                         if ($roaster->no_saturday_working > 0) {
-                            if ($this->getMonthPresentSaturday() > $roaster->no_saturday_working) {
+                            if (($this->getMonthPresentSaturday() > $roaster->no_saturday_working) && $roaster->is_payable == Roaster::PAYABLE) {
                                 $this->state_id = $this->getSaturdayAttendanceState();
-                            } else {
-                                $this->state_id = $this->getAttendanceState();
                             }
+                            $this->state_id = $this->getAttendanceState();
                         }
                     }
                 }
@@ -986,14 +984,21 @@ class Record extends \app\components\TActiveRecord
         ])
             ->one();
 
+        // / if on leave and total time is 5:15 hour
+        if ($leave && $this->total_time < 18900) {
+            return self::STATE_LEAVE;
+        }
+
+        // / if current day is joining day than present
         if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
             return self::STATE_PRESENT;
         }
 
-        // / mark short leave in moring hour are less than 5:15 hours
+        // / mark absent in moring hour are less than 5:15 hours
         if ((int) $this->total_time < 18900) {
             return self::STATE_ABSENT;
         }
+
         // // mark short leave in moring hour are less than 7:30 hours
         if ((int) $this->total_time >= 18900 && (int) $this->total_time < 27000) {
             if ($leave) {
@@ -1001,16 +1006,17 @@ class Record extends \app\components\TActiveRecord
             }
             return self::STATE_UNAPPROVED_HD;
         }
+
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
         if ((int) $this->total_time >= 27000 && (int) $this->total_time < 34200 && (int) $this->getAverageTime(true) < 34200) {
             return self::STATE_SHORTLEAVE;
         }
+        // / if total time is equal or greater than 9:30 hours
         if ((int) $this->total_time >= 34200) {
             return self::STATE_PRESENT;
         }
-        if ($leave) {
-            return self::STATE_LEAVE;
-        }
+
+        // // default state is present
         return self::STATE_PRESENT;
         // /// if working hours are 9:30 than Present
     }
@@ -1025,18 +1031,20 @@ class Record extends \app\components\TActiveRecord
         ])) {
             return self::STATE_ABSENT;
         }
-        // / mark short leave in moring hour are less than 5:15 hours
+        // / mark short official off if hour are less than 5:15 hours
         if ((int) $this->total_time < 18900) {
             return self::STATE_OFFICIAL_OFF;
         }
-        // // mark short leave in moring hour are less than 7:30 hours
+        // // mark half day Ep in hour are less than 7:30 hours
         if ((int) $this->total_time >= 18900 && (int) $this->total_time < 27000) {
             return self::STATE_EPH;
         }
-        // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
+        // /// if working hours are greater than 7:30 than and less than 9:30 than EP short leave
         if ((int) $this->total_time >= 27000 && (int) $this->total_time < 34200 && (int) $this->getAverageTime(true) < 34200) {
             return self::STATE_EPSL;
         }
+
+        // / if working hour are greater than 9:30
         if ((int) $this->total_time > 34200) {
             return self::STATE_EXTRA_PAYABLE;
         }

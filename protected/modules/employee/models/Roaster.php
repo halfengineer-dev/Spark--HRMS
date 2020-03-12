@@ -43,6 +43,10 @@ use Yii;
 class Roaster extends \app\components\TActiveRecord
 {
 
+    const PAYABLE = 1;
+
+    const NOT_PAYABLE = 0;
+
     public function __toString()
     {
         return (string) $this->user;
@@ -187,7 +191,8 @@ class Roaster extends \app\components\TActiveRecord
                     'working_hours',
                     'created_on',
                     'manager_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'is_payable'
                 ],
                 'required'
             ],
@@ -309,6 +314,7 @@ class Roaster extends \app\components\TActiveRecord
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
+            'is_payable' => Yii::t('app', 'Is Saturday Payable'),
             'manager_id' => Yii::t('app', 'Manager'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
