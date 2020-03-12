@@ -919,13 +919,15 @@ class RecordController extends TController
 
     public function actionSyncAttendence($date)
     {
-        $query = Record::find()->where([
+        $query = Record::find()->alias('a')->joinwith('user as u')->where([
             'day' => $date
         ]);
 
         foreach ($query->each() as $record) {
             $record->syncUserAttendance();
         }
+
+        \Yii::$app->session->setFlash('info', 'Record Synced ' . $query->count());
         return $this->redirect([
             'index'
         ]);
