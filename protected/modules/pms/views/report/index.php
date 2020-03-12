@@ -141,12 +141,14 @@ $form = TActiveForm::begin([
                 }
             ],
             [
+                'class' => 'app\components\TSumColumn',
                 'header' => '<a>Total Hours</a>',
                 'value' => function ($data) {
                     return $data->getTotalTime();
                 }
             ],
             [
+                'class' => 'app\components\TSumColumn',
                 'header' => '<a>Open Tasks</a>',
                 'value' => function ($data) {
                     return $data->getOpenTasksCount();

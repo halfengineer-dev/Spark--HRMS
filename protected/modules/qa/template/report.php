@@ -7,6 +7,7 @@
 			class="release_sheet" width="100%">
 			<thead>
 				<tr>
+					<th>Sr No.</th>
 					<th>Request</th>
 					<th>Project</th>
 					<th>Bugs</th>
@@ -21,9 +22,10 @@
 			
 			<tbody>
 			<?php
-            foreach ($query->each() as $request) {
-            ?>
+                foreach ($query->each() as $key => $request) {
+                ?>
 			<tr>
+					<td><?php echo $key; ?></td>
 					<td><?php echo $request->linkify(); ?></td>
 					<td><?php echo $request->project; ?></td>
 					<td><?php echo $request->getIssues()->count();?></td>
