@@ -38,7 +38,7 @@ use yii\helpers\Html;
                 },
 			<?php }?>
 			<?php
-if ($workingHours > 0 && $workingHours < 33480) {
+if ($workingHours >= 0 && $workingHours < 33480) {
     ?>
 			{
                 'id': 'm2',
