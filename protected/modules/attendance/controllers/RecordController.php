@@ -917,9 +917,15 @@ class RecordController extends TController
         ]);
     }
 
-    public function actionSyncAttendence($date = null)
+    public function actionSyncAttendence($date)
     {
-        Record::sync($date);
+        $query = Record::find()->where([
+            'day' => $date
+        ]);
+
+        foreach ($query->each() as $record) {
+            $record->syncUserAttendance();
+        }
         return $this->redirect([
             'index'
         ]);

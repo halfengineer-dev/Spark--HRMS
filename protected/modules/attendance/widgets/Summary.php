@@ -31,11 +31,9 @@ class Summary extends TBaseWidget
         $this->_submittedProjectStatus = $this->getSubmittedProjectSatus();
         $this->_workingHours = $this->getUserWorkingHour();
         $this->_submittedStatus = $this->getStatusSubmitted();
-
-        if (($this->_submittedProjectStatus <= 0) && (($this->_workingHours > '33480' && $this->_submittedStatus != 0) || (date('l', strtotime('-1 day')) == 'Sunday'))) {
+        if (($this->_submittedProjectStatus == 0) && $this->_workingHours > 33480 && $this->_submittedStatus != 0) {
             $this->visible = false;
         }
-
         if (User::isAdmin()) {
             $this->visible = false;
         }
@@ -43,11 +41,13 @@ class Summary extends TBaseWidget
 
     public function renderHtml()
     {
-        return $this->render('_summary', [
-            'submittedProjectStatus' => $this->getSubmittedProjectSatus(),
-            'workingHours' => $this->getUserWorkingHour(),
-            'submittedStatus' => $this->getStatusSubmitted()
-        ]);
+        if ($this->visible) {
+            return $this->render('_summary', [
+                'submittedProjectStatus' => $this->getSubmittedProjectSatus(),
+                'workingHours' => $this->getUserWorkingHour(),
+                'submittedStatus' => $this->getStatusSubmitted()
+            ]);
+        }
     }
 
     protected function getUserWorkingHour()
