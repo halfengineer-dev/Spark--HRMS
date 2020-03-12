@@ -932,7 +932,7 @@ class Record extends \app\components\TActiveRecord
                 $this->getOutTimeOptions();
                 $this->getTotalTime();
                 // / if is not saturday and total time is greater than zero .
-                if ($previousDateDay != 'Saturday' && $this->getTotalTime() > 0) {
+                if ($previousDateDay != 'Saturday') {
                     $this->state_id = $this->getAttendanceState();
                 } else {
                     // / if is saturday get attendance according to saturday roaster created for the employee
