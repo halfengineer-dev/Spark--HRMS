@@ -735,9 +735,8 @@ class Record extends \app\components\TActiveRecord
                 if ($previousDateDay != "Sunday") {
                     if ($attendence != null && ! ($attendence->is_verified) && $attendence->type_id == self::TYPE_AUTO) {
                         self::log("Updating user :$active_user Attandance date: " . $previousDate);
-
                         // / if is not saturday and total time is greater than zero .
-                        if ($previousDateDay != 'Saturday' && $attendence->getTotalTime() > 0) {
+                        if ($previousDateDay != 'Saturday') {
                             $attendence->state_id = $attendence->getAttendanceState();
                         } else {
                             // / if is saturday get attendance according to saturday roaster created for the employee
@@ -764,6 +763,7 @@ class Record extends \app\components\TActiveRecord
                             }
                             // // Attendance if is holiday is marked working
                             if ($holiday->is_working == Holiday::IS_WORKING) {
+                                echo $attendence->user_id;
                                 $attendence->state_id = $attendence->getAttendanceState();
                             }
                         }
@@ -892,17 +892,22 @@ class Record extends \app\components\TActiveRecord
 
     public static function updateAttendance($event)
     {
-        $records = Record::find()->where([
+        $record = Record::find()->where([
             'user_id' => $event->user_id,
             'day' => $event->date
         ])->one();
 
-        if (! empty($records)) {
-            return $records;
+        if (empty($event->user->profile->currentRoaster)) {
+            Roaster::add($event->user);
+        }
+        if (! empty($record)) {
+            $record->state_id = self::STATE_PRESENT;
+            $record->in_time = strtotime($event->created_on);
+            $record->save();
+            return $record;
         }
         if (! $event->user->profile->currentRoaster) {
             Roaster::add($event->user);
-            // $event->user->profile->addRoaster();
         }
         $model = new Record();
         $model->day = $event->date;
@@ -917,7 +922,6 @@ class Record extends \app\components\TActiveRecord
 
     public function syncUserAttendance()
     {
-        
         $previousDateDay = date('l', strtotime('-1 day', strtotime($this->day)));
         $holiday = Holiday::find()->where([
             'day' => $this->day
@@ -981,11 +985,11 @@ class Record extends \app\components\TActiveRecord
             ':date' => $this->day
         ])
             ->one();
-         
+
         if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
             return self::STATE_PRESENT;
         }
-       
+
         // / mark short leave in moring hour are less than 5:15 hours
         if ((int) $this->total_time < 18900) {
             return self::STATE_ABSENT;

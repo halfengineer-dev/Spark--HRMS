@@ -129,13 +129,15 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Reassign');
                         'in',
                         'state_id',
                         [
-                            Task::STATE_UNDERREVIEW
+                            Task::STATE_UNDERREVIEW,
+                            Task::STATE_CLOSED,
+                            Task::STATE_FIXED
                         ]
                     ])
                         ->andWhere([
                         'project_id' => $data->project_id
                     ])
-                        ->sum('estimated_time') / 3600);
+                        ->sum('actual_time') / 3600);
                 }
             ],
             [
