@@ -350,4 +350,18 @@ class Skill extends \app\components\TActiveRecord
         }
         return parent::isAllowed();
     }
+
+    public function getSkillLevel($skill_id)
+    {
+        $data = self::find()->where([
+            'skill_id' => $skill_id,
+            'employee_id' => $this->employee_id
+        ])->one();
+
+        if ($data) {
+            return $data->level_id;
+        }
+
+        return null;
+    }
 }

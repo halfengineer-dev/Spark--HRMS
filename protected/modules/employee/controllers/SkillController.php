@@ -55,7 +55,6 @@ class SkillController extends TController
                             'add',
                             'view',
                             'update',
-                            'ajax',
                             'view'
                         ],
                         'allow' => true,
@@ -66,10 +65,12 @@ class SkillController extends TController
                     ],
                     [
                         'actions' => [
-                            'my'
+                            'my',
+                            'add',
+                            'ajax'
                         ],
                         'allow' => true,
-                        'groups' => [
+                        'roles' => [
                             '@'
                         ]
                     ]
@@ -135,53 +136,54 @@ class SkillController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id, $sid = null, $level = null, $action = 'add')
     {
+        $searchModel = new \app\modules\skill\models\search\Skill();
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         $model = new Skill();
         $model->loadDefaultValues();
-        $model->state_id = Skill::STATE_ACTIVE;
-
-        if (is_numeric($id)) {
-            $employee = Profile::findOne($id);
-        }
-        if (! isset($employee)) {
-            throw new NotFoundHttpException('The requested employee does not exist.');
-        }
-        if (! $employee->isAllowed()) {
-            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-        }
-        $model->employee_id = $employee->id;
-
-        $model->checkRelatedData([
-            'employee_id' => Profile::class,
-            'skill_id' => Skill::class
+        $model->employee_id = $id;
+        $existingSkill = Skill::find()->select('skill_id')->where([
+            'employee_id' => $id
         ]);
-
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
+        $arr = [];
+        foreach ($existingSkill->each() as $skill) {
+            $arr[] = $skill->skill_id;
         }
 
-        if ($model->load($post)) {
-            if (is_array($post['Skill']['skill_id'])) {
-                $skill = $post['Skill']['skill_id'];
-                $level = $post['Skill']['level_id'];
-                foreach ($skill as $value) {
-                    $model = new Skill();
-                    $model->skill_id = $value;
-                    $model->level_id = $level;
-                    $model->employee_id = $id;
-                    if (! $model->save()) {
-                        self::log($model->getErrorsString());
-                    }
-                }
-                return $this->redirect($employee->getUrl());
+        if ($action == 'add' && ! empty($sid) && ! empty($level) && ! empty($id)) {
+            $model->skill_id = $sid;
+
+            $model->level_id = $level;
+            if ($model->save()) {
+                return $this->redirect($model->getUrl('add', $id));
             }
         }
-        $this->updateMenuItems();
-        return $this->render('add', [
-            'model' => $model
+
+        if ($action == 'delete' && ! empty($id) && ! empty($sid)) {
+            $eskill = Skill::find()->where([
+                'employee_id' => $id,
+                'skill_id' => $sid
+            ])->one();
+
+            if ($eskill) {
+                if ($eskill->delete()) {
+                    return $this->redirect($model->getUrl('add', $id));
+                }
+            }
+        }
+
+        if ($arr) {
+            $dataProvider->query->orderBy([
+                new \yii\db\Expression('FIELD (s.id, ' . implode(',', $arr) . ') DESC')
+            ]);
+        }
+
+        return $this->render('employee-skill', [
+            'arr' => $arr,
+            'employee' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -223,9 +225,7 @@ class SkillController extends TController
 
         if (\yii::$app->request->post()) {
             $model->delete();
-            return $this->redirect([
-                'index'
-            ]);
+            return $this->redirect(\Yii::$app->request->referrer);
         }
         return $this->render('delete', [
             'model' => $model
