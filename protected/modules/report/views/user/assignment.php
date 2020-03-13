@@ -41,8 +41,18 @@ $this->params['breadcrumbs'][] = [
             ]
         ]);
         ?>
-     	
-			<div class="col-sm-4">
+	
+				<div class="col-sm-2">
+					<label>Min Hours</label>
+            <?php
+            echo Html::textInput('hours', $hours, [
+
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+				<div class="col-sm-4">
 					<label>Company</label>
             <?php
 
@@ -54,7 +64,6 @@ $this->params['breadcrumbs'][] = [
             ]);
             ?>
         </div>
-		
 <?php TActiveForm::end(); ?>
         
 </div>
@@ -67,13 +76,7 @@ $this->params['breadcrumbs'][] = [
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'enableRowClick' => false,
-        'rowOptions' => function ($model) {
-            if ($model->getPendingTasks()->sum('estimated_time') < (3600 * 4)) {
-                return [
-                    'class' => 'lesshour'
-                ];
-            }
-        },
+
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
@@ -133,7 +136,7 @@ $this->params['breadcrumbs'][] = [
                 'buttons' => [
                     'see' => function ($url, $model, $key) {
                         return Html::a('View', Url::toRoute([
-                            '/pms/team/todo?User%5Bfull_name%5D=' . $model->full_name . '&User%5Btype_id%5D=' . $model->type_id
+                            '/pms/task/index?Task[assign_to_id]=' . $model->id
                         ]), [
                             'class' => 'btn btn-primary'
                         ]);

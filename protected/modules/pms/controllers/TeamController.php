@@ -128,7 +128,7 @@ class TeamController extends TController
         }
 
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems($searchModel);
 
         if (Yii::$app->request->isAjax && $id != null) {
@@ -202,17 +202,23 @@ class TeamController extends TController
         ]);
     }
 
-    public function actionTodo()
+    public function actionTodo($user = null)
     {
         $searchModel = new UserSearchModel();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
+        if (! empty($user)) {
+            $dataProvider->query->andWhere([
+                'u.id' => $user
+            ]);
+        } else {
 
-        $dataProvider->query->andWhere([
-            'u.type_id' => Yii::$app->user->identity->type_id
-        ]);
+            $dataProvider->query->andWhere([
+                'u.type_id' => Yii::$app->user->identity->type_id
+            ]);
+        }
 
         return $this->render('todo', [
             'searchModel' => $searchModel,

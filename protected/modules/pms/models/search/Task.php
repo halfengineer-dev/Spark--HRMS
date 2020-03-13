@@ -149,12 +149,8 @@ class Task extends TaskModel
             'u.full_name',
             $this->created_by_id
         ])
-            ->andFilterWhere([
-            'like',
-            'a.full_name',
-            $this->assign_to_id
-        ])
-            ->andFilterWhere([
+            ->
+        andFilterWhere([
             'like',
             't.planned_end_date',
             $this->planned_end_date
@@ -169,6 +165,17 @@ class Task extends TaskModel
             't.created_on',
             $this->created_on
         ]);
+        if (is_numeric($this->assign_to_id)) {
+            $query->andFilterWhere([
+                't.assign_to_id' => $this->assign_to_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'a.full_name',
+                $this->assign_to_id
+            ]);
+        }
         if (is_numeric($this->project_id)) {
             $query->andFilterWhere([
                 'p.id' => $this->project_id

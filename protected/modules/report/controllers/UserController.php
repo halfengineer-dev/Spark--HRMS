@@ -74,7 +74,7 @@ class UserController extends TController
         ];
     }
 
-    public function actionAssignment($company_id = 1)
+    public function actionAssignment($hours = 4, $company_id = null)
     {
         $searchModel = new UserSearch();
         $params = Yii::$app->request->queryParams;
@@ -83,15 +83,39 @@ class UserController extends TController
             'profile as p'
         ]);
 
-        $dataProvider->query->andWhere([
-            'u.state_id' => User::STATE_ACTIVE,
-            'p.company_id' => $company_id
+        $dataProvider->query->joinWith([
+            'tasks as t'
         ]);
+
+        $dataProvider->query->andWhere([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW
+            ]
+        ]);
+        $dataProvider->query->groupBy('id');
+        if (! empty($hours)) {
+            $dataProvider->query->having('SUM(t.estimated_time) <= ' . (3600 * $hours));
+        }
+        $dataProvider->query->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+
+        if (! empty($company_id)) {
+            $dataProvider->query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
         $dataProvider->pagination->pageSize = 50;
-        return $this->render('index', [
+        return $this->render('assignment', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'company_id' => $company_id
+            'company_id' => $company_id,
+            'hours' =>$hours
         ]);
     }
 

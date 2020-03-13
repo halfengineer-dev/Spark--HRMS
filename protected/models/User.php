@@ -407,14 +407,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(Task::className(), [
             'assign_to_id' => 'id'
-        ])->orderBy([
-            'id' => SORT_DESC
         ]);
     }
 
     public function getPendingTasks()
     {
-        return $this->getTasks()->andWhere([
+        return $this->getTasks()->onCondition([
             'in',
             'state_id',
             [
@@ -422,6 +420,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 Task::STATE_INPROGRESS,
                 Task::STATE_NEW
             ]
+        ])->orderBy([
+            'id' => SORT_DESC
         ]);
     }
 
@@ -442,6 +442,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 Request::STATE_HOLD,
                 Request::STATE_ASSIGNED
             ]
+        ])->orderBy([
+            'id' => SORT_DESC
         ]);
     }
 
