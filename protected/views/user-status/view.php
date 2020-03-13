@@ -42,7 +42,16 @@ $this->params['breadcrumbs'][] = (string) $model;
             'workTime',
             'extraTime',
             'finalTime',
+            [
+                'attribute' => 'Total Hours',
+                'format' => 'raw',
+                'value' => function ($data) {
+
+                    return $data->getTotalTime();
+                }
+            ],
             'created_on:datetime',
+
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
