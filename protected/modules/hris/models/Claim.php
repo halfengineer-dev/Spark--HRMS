@@ -102,7 +102,11 @@ class Claim extends \app\components\TActiveRecord
         if (User::hasDepartment("HR")) {
             return true;
         }
-
+        
+        if (User::hasRankGreaterThan('10000')) {
+            return true;
+        }
+        
         if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
             return true;
         }
