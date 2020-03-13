@@ -51,6 +51,15 @@ class ClaimController extends TController
                     ],
                     [
                         'actions' => [
+                            'claims'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=10000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'index',
                             'add',
                             'view',
@@ -60,7 +69,6 @@ class ClaimController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-
                             '@'
                         ]
                     ]
@@ -134,6 +142,25 @@ class ClaimController extends TController
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
+        ]);
+    }
+
+    public function actionClaims()
+    {
+        $searchModel = new ClaimSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+
+        $dataProvider->query->andWhere([
+            '!=',
+            'c.user_id',
+            \Yii::$app->user->identity->id
+        ]);
+
+        $this->updateMenuItems($searchModel);
+        return $this->render('claims', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -320,8 +347,8 @@ class ClaimController extends TController
                         'title' => Yii::t('app', 'add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
@@ -356,7 +383,8 @@ class ClaimController extends TController
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
+                            'url' => $model->getUrl('update'),
+                            'visible' => (User::hasDepartment("HR") && User::isAdmin())
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
