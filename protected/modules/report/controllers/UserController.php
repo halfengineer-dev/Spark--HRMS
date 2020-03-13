@@ -66,7 +66,7 @@ class UserController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=1000'
+                            '>=9000'
                         ]
                     ]
                 ]
@@ -74,81 +74,23 @@ class UserController extends TController
         ];
     }
 
-    public function actionAssignment($company_id = null)
+    public function actionAssignment($company_id = 1)
     {
         $searchModel = new UserSearch();
-        $count_assigned = 0;
-        $count_unassigned = 0;
-        $active_arr = [];
-        $notassignProvider = [];
-        $assignedProvider = [];
-
-        $query = User::find()->alias('u')
-            ->andWhere([
-            'u.state_id' => User::STATE_ACTIVE
-        ])
-            ->joinWith('profile as p');
-        if ($company_id != null) {
-            $query->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        }
-        $active_arr = $query->all();
-        $activeProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->joinWith([
+            'profile as p'
         ]);
 
-        foreach ($active_arr as $user) {
-            $countMyTasks = Task::getMy($user->id)->count();
-            $countMyTestRequests = Request::getMy($user->id)->count();
-            if ($countMyTasks == 0 && $countMyTestRequests == 0) {
-
-                $notassignProvider[] = $user;
-            }
-        }
-
-        $assignedProvider = array_diff($active_arr, $notassignProvider);
-
-        $unAssignedDataProvider = new ArrayDataProvider([
-            'allModels' => $notassignProvider,
-            'sort' => [
-                'attributes' => [
-                    'id',
-                    'full_name',
-                    'email',
-                    'department_id',
-                    'role_id',
-                    'state_id'
-                ]
-            ]
+        $dataProvider->query->andWhere([
+            'u.state_id' => User::STATE_ACTIVE,
+            'p.company_id' => $company_id
         ]);
-
-        $assignedDataProvider = new ArrayDataProvider([
-            'allModels' => $assignedProvider,
-            'sort' => [
-                'attributes' => [
-                    'id',
-                    'full_name',
-                    'email',
-                    'department_id',
-                    'role_id',
-                    'state_id'
-                ]
-            ]
-        ]);
-
+        $dataProvider->pagination->pageSize = 50;
         return $this->render('index', [
-            'active' => $activeProvider,
             'searchModel' => $searchModel,
-            'count_unassigned' => count($notassignProvider),
-            'count_assigned' => count($assignedProvider),
-            'unAssignedDataProvider' => $unAssignedDataProvider,
-            'assignedDataProvider' => $assignedDataProvider,
+            'dataProvider' => $dataProvider,
             'company_id' => $company_id
         ]);
     }
