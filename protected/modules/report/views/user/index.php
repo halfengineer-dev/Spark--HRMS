@@ -84,7 +84,7 @@ $this->params['breadcrumbs'][] = [
                 'attribute' => 'full_name',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->full_name . " " . $data->getIsPresent(true);
+                    return $data . " " . $data->getIsPresent(true);
                 }
             ],
             [

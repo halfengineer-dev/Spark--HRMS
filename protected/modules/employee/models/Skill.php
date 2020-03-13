@@ -142,17 +142,17 @@ class Skill extends \app\components\TActiveRecord
                 ],
                 'safe'
             ],
-            [
-                [
-                    'employee_id'
-                ],
-                'exist',
-                'skipOnError' => true,
-                'targetClass' => Profile::className(),
-                'targetAttribute' => [
-                    'employee_id' => 'id'
-                ]
-            ]
+//             [
+//                 [
+//                     'employee_id'
+//                 ],
+//                 'exist',
+//                 'skipOnError' => true,
+//                 'targetClass' => Profile::className(),
+//                 'targetAttribute' => [
+//                     'employee_id' => 'id'
+//                 ]
+//             ]
             /*
          * [
          * [
