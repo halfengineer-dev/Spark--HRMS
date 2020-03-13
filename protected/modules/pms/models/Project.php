@@ -1999,10 +1999,10 @@ class Project extends \app\components\TActiveRecord
                 'project_id' => $this->id,
                 'user_id' => $team->user_id
             ])->count();
-            
+
             self::log($teamDuplicacy . " teamDuplicacy");
-            
-            if (! $team->user->isActive() || $projectTaskTime <= 0 || $teamDuplicacy > 1) {
+
+            if (! ($team->user->isActive() && $team->user->hasRankGreaterThan(9000)) || $projectTaskTime <= 0 || $teamDuplicacy > 1) {
                 self::log($team->user_id . " user will be deleted");
                 $count ++;
                 $team->delete();
