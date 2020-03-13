@@ -146,6 +146,7 @@
                      $this->context->addPanel('Tickets', 'helpdeskTickets', 'Ticket', $model);
                      $this->context->addPanel('Permissions', 'helpdeskPermissions', 'Permission', $model);
                      $this->context->addPanel('User Feedback', 'reviewFeedbacks', 'Feedback', $model);
+                     $this->context->addPanel('Skills', 'skills', 'Skill', $model);
                      $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
                      $this->context->addPanelUrl('Payslips', Url::toRoute([
                          'payroll/payslip/my'

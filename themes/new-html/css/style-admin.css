@@ -85,10 +85,19 @@ a, button {
 	font-size: 14px;
 }
 
-.fade:not (.show ) {
-	opacity: 1;
+.fade
+:not
+ 
+(
+.show
+ 
+)
+{
+opacity
+:
+ 
+1;
 }
-
 .mb-10 {
 	margin-bottom: 10px;
 }
@@ -2851,7 +2860,11 @@ div#attendance-grid-view table th, div#attendance-grid-view table td {
 .mainicon span.badge {
 	padding: 0.3em 0.63em 0.3em 0.6em !important;
 }
-#event-title
-{
-	font-size:16px;
+
+#event-title {
+	font-size: 16px;
+}
+
+.skill-table .form-group {
+	margin-bottom: 0;
 }
