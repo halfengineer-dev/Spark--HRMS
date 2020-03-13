@@ -637,8 +637,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Package::className(), [
             'employee_id' => 'id'
-        ])
-        ->orderBy('effective_from_date DESC');
+        ])->orderBy('effective_from_date DESC');
     }
 
     public function getCurrentPackage()
@@ -653,6 +652,13 @@ class Profile extends \app\components\TActiveRecord
         return $this->hasOne(File::className(), [
             'id' => 'profile_image'
         ]);
+    }
+
+    public function getRoaster()
+    {
+        return $this->hasMany(Roaster::className(), [
+            'user_id' => 'id'
+        ])->one();
     }
 
     public function getAccessCard()
