@@ -14,8 +14,6 @@ use app\modules\employee\models\Profile;
 class TimerController extends TConsoleController
 {
 
- 
-
     /**
      * Send pending emails
      *
@@ -23,7 +21,7 @@ class TimerController extends TConsoleController
      */
     public function actionUserStatus()
     {
-        self::log( __FUNCTION__. ' Updating  User Status');
+        self::log(__FUNCTION__ . ' Updating  User Status');
         $query = UserStatus::find()->where([
             'in',
             'state_id',
@@ -37,9 +35,13 @@ class TimerController extends TConsoleController
         ]);
         self::log('Status Found: ' . $query->count());
         foreach ($query->each() as $dayStatus) {
-            self::log('Status: ' . $dayStatus->createdBy);
+            self::log('Status: ' . $dayStatus->createdBy . " " . $dayStatus->date);
             if ($dayStatus->areAllProjectStatusApproved() && $dayStatus->work_time >= (8.5 * 3600)) {
                 $dayStatus->state_id = UserStatus::STATE_APPROVED;
+                if ($dayStatus->final_time > $dayStatus->getTotalTime(true)) {
+                    $dayStatus->state_id = UserStatus::STATE_REJECTED;
+                    $dayStatus->updateHistory('Daily Status total Time is greater than actual present time so rejected');
+                }
                 $dayStatus->save();
             }
         }

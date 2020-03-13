@@ -203,7 +203,8 @@ class ProjectStatus extends \app\components\TActiveRecord
                     'work_done',
                     'work_pending'
                 ],
-                'string'
+                'string',
+                'max' => 10000
             ],
             [
                 [
