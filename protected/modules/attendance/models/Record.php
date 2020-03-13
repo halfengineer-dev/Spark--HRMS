@@ -1078,6 +1078,11 @@ class Record extends \app\components\TActiveRecord
             '!=',
             'DAYNAME(day)',
             'Saturday'
+        ])
+            ->andWhere([
+            '!=',
+            'day',
+            date('Y-m-d')
         ]);
 
         $total = 0;
@@ -1089,7 +1094,7 @@ class Record extends \app\components\TActiveRecord
             if ($time) {
                 return $total / $query->count();
             }
-            return \Yii::$app->formatter->asHours($total / $query->count());
+            return \Yii::$app->formatter->asDuration($total / $query->count());
         }
     }
 

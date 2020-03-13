@@ -15,6 +15,8 @@ use app\modules\company\models\Company;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\jui\Tabs;
+use yii\widgets\Pjax;
+use app\components\TGridView;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Report')
@@ -24,27 +26,7 @@ $this->params['breadcrumbs'][] = [
 ];
 ?>
 <div class="wrapper">
-    <div class="card">
-        <div class="card-body pb-0">
-<?php
-echo TBaseDashBox::widget([
-    'items' => [
-        [
-            'url' => "#",
-            'data' => $count_assigned,
-            'header' => "User Having Task"
-        ],
-        [
-            'url' => "#",
-            'data' => $count_unassigned,
-            'header' => "User Having N0 Task"
-        ]
-    ]
-]);
 
-?>
-</div>
-</div>
 
 	<div class="card">
 		<header class="card-header"> <?php echo Yii::t('app','Assignment');?> </header>
@@ -52,12 +34,9 @@ echo TBaseDashBox::widget([
 			<div class=" mb-20">
 							 <?php
         $form = TActiveForm::begin([
-            'action' => [
-                '/report/user/index'
-            ],
             'method' => "GET",
-            'options'=>[
-                'class'=>'row'
+            'options' => [
+                'class' => 'row'
             ]
         ]);
         ?>
@@ -79,37 +58,71 @@ echo TBaseDashBox::widget([
         
 </div>
 			<div class="content-section">
-				<?php
+				
+<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'user-pjax-grid']); ?>
 
-    echo Tabs::widget([
-        'items' => [
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'user-grid-view',
+        'dataProvider' => $dataProvider,
+        'filterModel' => $searchModel,
+        'enableRowClick' => false,
+        'rowOptions' => function ($model) {
+            if ($model->getPendingTasks()->sum('estimated_time') < (3600 * 4)) {
+                return [
+                    'class' => 'lesshour'
+                ];
+            }
+        },
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
+        'columns' => [
+            'id',
             [
-                'label' => 'Active Users [' . ($count_assigned + $count_unassigned) . ']',
-                'content' => $this->render('_grid.php', [
-                    'tab' => 1,
-                    'dataProvider' => $active,
-                    'searchModel' => $searchModel,
-                ])
+                'attribute' => 'full_name',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->full_name . " " . $data->getIsPresent(true);
+                }
             ],
             [
-                'label' => 'Users Having Tasks[' . $count_assigned . ']',
-                'content' => $this->render('_grid.php', [
-                    'tab' => 2,
-                    'dataProvider' => $assignedDataProvider,
-                    'searchModel' => $searchModel,
-                ])
+                'attribute' => 'role_id',
+                'filter' => $searchModel->getRoleOptions(),
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('role_id');
+                }
             ],
             [
-                'label' => 'Users Having No Task [' . $count_unassigned . ']',
-                'content' => $this->render('_grid.php', [
-                    'tab' => 3,
-                    'dataProvider' => $unAssignedDataProvider,
-                    'searchModel' => $searchModel,
-                ])
+                'attribute' => 'type_id',
+                'header' => '<a>Department</a>',
+                'filter' => isset($searchModel) ? $searchModel->getDepartmentOptions() : null,
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('type_id');
+                }
+            ],
+            [
+                'header' => 'Pending Tasks',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingTasks()->count();
+                }
+            ],
+            [
+                'header' => 'Pending Work Hours',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Yii::$app->formatter->asHours($data->getPendingTasks()
+                        ->sum('estimated_time'));
+                }
             ]
         ]
     ]);
     ?>
+<?php Pjax::end(); ?>
 
 
 			</div>
