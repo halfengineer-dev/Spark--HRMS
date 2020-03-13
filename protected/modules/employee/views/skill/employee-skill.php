@@ -78,7 +78,18 @@ td .level-list a.btn {
                                     'skill_level' => function ($url, $model, $key) use ($employee, $skillLevels) {
 
                                         $button = '<div class="level-list">';
+                                        $class = '';
                                         foreach ($skillLevels as $level) {
+
+                                            if ($level < 3) {
+                                                $class = ' btn btn-danger';
+                                            }
+                                            if ($level > 3 && $level < 7) {
+                                                $class = 'btn btn-warning';
+                                            }
+                                            if ($level > 7) {
+                                                $class = ' btn btn-success';
+                                            }
                                             $button .= Html::a('Level ' . $level, Url::toRoute([
                                                 '/employee/skill/add',
                                                 'id' => $employee->employee_id,
@@ -86,7 +97,7 @@ td .level-list a.btn {
                                                 'level' => $level,
                                                 'action' => 'add'
                                             ]), [
-                                                'class' => 'btn btn-success'
+                                                'class' => $class
                                             ]);
                                         }
                                         $button .= '</div>';

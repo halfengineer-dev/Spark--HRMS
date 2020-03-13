@@ -138,6 +138,12 @@ class SkillController extends TController
      */
     public function actionAdd($id, $sid = null, $level = null, $action = 'add')
     {
+        if (! User::hasDepartment('HR')) {
+            if (\Yii::$app->user->identity->id != $id) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+        }
+
         $searchModel = new \app\modules\skill\models\search\Skill();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         $model = new Skill();
