@@ -21,6 +21,7 @@ use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\modules\attendance\models\Record;
 
 /**
  * This is the model class for table "tbl_user_status".
@@ -184,10 +185,18 @@ class UserStatus extends \app\components\TActiveRecord
                 [
 
                     'work_done',
-                    'work_pending',
+
                     'extra_work'
                 ],
-                'string'
+                'string',
+                'max' => 10000
+            ],
+            [
+                [
+                    'work_pending'
+                ],
+                'string',
+                'max' => 1000
             ],
             [
                 [
@@ -860,6 +869,24 @@ class UserStatus extends \app\components\TActiveRecord
             }
         }
         return true;
+    }
+
+    public function getTotalTime($formatted = false)
+    {
+        $record = Record::find()->where([
+            'day' => $this->date,
+            'user_id' => $this->created_by_id
+        ])->one();
+
+        // self::logQuery($record);
+        if ($record) {
+            if ($formatted) {
+                return $record->total_time;
+            }
+            return \Yii::$app->formatter->asHours($record->total_time);
+        }
+
+        return null;
     }
 }
 
