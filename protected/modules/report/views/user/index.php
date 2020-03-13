@@ -17,6 +17,7 @@ use yii\helpers\Html;
 use yii\jui\Tabs;
 use yii\widgets\Pjax;
 use app\components\TGridView;
+use yii\helpers\Url;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Report')
@@ -59,8 +60,6 @@ $this->params['breadcrumbs'][] = [
 </div>
 			<div class="content-section">
 				
-<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'user-pjax-grid']); ?>
-
     <?php
 
     echo TGridView::widget([
@@ -111,6 +110,14 @@ $this->params['breadcrumbs'][] = [
                     return $data->getPendingTasks()->count();
                 }
             ],
+
+            [
+                'header' => 'Pending Requests',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingRequests()->count();
+                }
+            ],
             [
                 'header' => 'Pending Work Hours',
                 'format' => 'raw',
@@ -118,11 +125,24 @@ $this->params['breadcrumbs'][] = [
                     return Yii::$app->formatter->asHours($data->getPendingTasks()
                         ->sum('estimated_time'));
                 }
+            ],
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>',
+                'template' => '{see}',
+                'buttons' => [
+                    'see' => function ($url, $model, $key) {
+                        return Html::a('View', Url::toRoute([
+                            '/pms/team/todo?User%5Bfull_name%5D=' . $model->full_name . '&User%5Btype_id%5D=' . $model->type_id
+                        ]), [
+                            'class' => 'btn btn-primary'
+                        ]);
+                    }
+                ]
             ]
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
 
 
 			</div>
