@@ -46,20 +46,22 @@ img {
 	  <?php
 foreach ($models as $model) {
     ?>
-  <table width="100%" style="border-collapse: collapse">
+    
+     <table width="100%" style="border-collapse: collapse" border="1"
+		cellpadding="3">
 
 		<tr>
-			<td width="50%">Name :  <?php echo $model->employee->full_name;?></td>
+			<td>Name :  <?php echo $model->employee->full_name;?></td>
+			<td>Department :  <?php echo $model->employee->user->department;?></td>
 		</tr>
+
 		<tr>
-			<td width="50%">Designation :  <?php echo $model->employee->designation;?></td>
-		</tr>
-		<tr>
-			<td width="50%">Department :  <?php echo $model->employee->user->department;?></td>
+			<td>Designation :  <?php echo $model->employee->designation;?></td>
+			<td>Date Of Joining :  <?php echo $model->employee->joining_date;?></td>
 		</tr>
 
 	</table>
-	<br> &nbsp;You shall receive salary as detailed below :
+
 	<br>
 	<br>
 	<table width="100%" style="border-collapse: collapse" border="1"
@@ -165,11 +167,11 @@ foreach ($models as $model) {
 	<br>
 	<table width="100%">
 		<tr>
-			<td colspan="2">Date :<?= date('Y-m-d') ?></td>
-		</tr>
-		<tr>
 			<td>Place :</td>
 			<td align="right">Signature</td>
+		</tr>
+		<tr>
+			<td colspan="2">Date : <?= date('Y-m-d') ?></td>
 		</tr>
 	</table>
 	
