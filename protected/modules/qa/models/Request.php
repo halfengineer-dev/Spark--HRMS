@@ -41,6 +41,7 @@ use yii\helpers\Html;
  * @property string $check_date
  * @property string $start_date
  * @property string $end_date
+ * @property integer $estimated_time
  * @property integer $actual_time
  * @property string $result
  * @property string $created_on
@@ -350,6 +351,7 @@ class Request extends \app\components\TActiveRecord
                     'platform_id',
                     'test_plan_id',
                     'project_id',
+                    'estimated_time',
                     // 'result',
                     'assign_to_id',
                     'created_by_id'
@@ -363,6 +365,12 @@ class Request extends \app\components\TActiveRecord
                     'result'
                 ],
                 'string'
+            ],
+            [
+                [
+                    'estimated_time'
+                ],
+                'validateTime'
             ],
             [
                 [
@@ -497,6 +505,7 @@ class Request extends \app\components\TActiveRecord
             'planned_end_date' => Yii::t('app', 'Planned End Date'),
             'start_date' => Yii::t('app', 'Start Date'),
             'end_date' => Yii::t('app', 'End Date'),
+            'estimated_time' => Yii::t('app', 'Estimated Time'),
             'actual_time' => Yii::t('app', 'Actual Time'),
             'result' => Yii::t('app', 'Result'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -758,6 +767,7 @@ class Request extends \app\components\TActiveRecord
         $json['check_date'] = $this->check_date;
         $json['start_date'] = $this->start_date;
         $json['end_date'] = $this->end_date;
+        $json['estimated_time'] = $this->estimated_time;
         $json['actual_time'] = $this->actual_time;
         $json['result'] = $this->result;
         $json['created_on'] = $this->created_on;
@@ -898,11 +908,34 @@ class Request extends \app\components\TActiveRecord
             $model->check_date = $faker->dateTime($max = 'now', $timezone = null);
             $model->start_date = $faker->dateTime($max = 'now', $timezone = null);
             $model->end_date = $faker->dateTime($max = 'now', $timezone = null);
+            $model->estimated_time = 1;
             $model->actual_time = 1;
             $model->result = $faker->text;
             $model->assign_to_id = 1;
             $model->save();
         }
+    }
+
+    public function getEstimatedTime()
+    {
+        return Yii::$app->formatter->asHours($this->estimated_time);
+    }
+
+    public function validateTime($attribute, $params)
+    {
+        $valid = true;
+        $timecheck = '0:15';
+        $time1 = strtotime($timecheck) - strtotime('TODAY');
+        $time2 = $this->estimated_time;
+        if (strstr($this->estimated_time, ':')) {
+            $time2 = strtotime($this->estimated_time) - strtotime('TODAY');
+        }
+
+        if ($time2 < $time1) {
+            $this->addError($attribute, $this->getAttributeLabel('Estimated Time should be greater than 15 minutes'));
+            $valid = false;
+        }
+        return $valid;
     }
 
     public static function getTestingCount()

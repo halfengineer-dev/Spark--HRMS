@@ -93,6 +93,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'build_access:html',
             'planned_start_date:date',
             'planned_end_date:date',
+            'estimatedTime',
             [
                 'attribute' => 'actual_time',
                 'format' => 'raw',

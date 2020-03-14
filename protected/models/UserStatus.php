@@ -13,6 +13,7 @@ namespace app\models;
 
 use app\components\helpers\TEmailTemplateHelper;
 use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
 use app\modules\employee\models\Profile;
 use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Ticket;
@@ -21,7 +22,6 @@ use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\modules\attendance\models\Record;
 
 /**
  * This is the model class for table "tbl_user_status".
@@ -52,14 +52,17 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (Yii::$app->user->identity->hasRank(10000))
+        if (Yii::$app->user->identity->hasRank(10000)) {
             return true;
+        }
 
-        if (User::hasDepartment("HR"))
+        if (User::hasDepartment("HR")) {
             return true;
+        }
 
-        if ($this->created_by_id == Yii::$app->user->identity->id)
+        if ($this->created_by_id == Yii::$app->user->identity->id) {
             return true;
+        }
 
         return parent::isAllowed();
     }
@@ -686,6 +689,20 @@ class UserStatus extends \app\components\TActiveRecord
                 }
             }
         return 0;
+    }
+
+    public function onComment()
+    {
+        $message = TEmailTemplateHelper::renderFile('@app/modules/comment/template/newComment.php', [
+            'user' => $this->createdBy,
+            'model' => $this
+        ]);
+        $subject = "A New Comment has been added on your user status";
+        EmailQueue::add([
+            'to' => $this->createdBy->email,
+            'subject' => $subject,
+            'html' => $message
+        ], true);
     }
 
     public static function getYearlyWorkTime($year)

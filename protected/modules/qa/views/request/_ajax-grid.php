@@ -65,6 +65,15 @@ if (! empty($menu))
                     return $data->getStateBadge();
                 }
             ],
+            
+            [
+                'attribute' => 'estimated_time',
+                'label' => 'Est. Time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getEstimatedTime();
+                }
+                ],
             [
                 'attribute' => 'result',
                 'format' => 'raw',
