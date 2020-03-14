@@ -669,11 +669,9 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionPerformance($duration = "30", $company_id = null, $id = null, $startDate = null, $date = null)
+    public function actionPerformance($duration = "30", $company_id = null, $id = null)
     {
-        if ($date == null) {
-            $date = date('Y-m-d');
-        }
+        $date = date('Y-m-d');
 
         $startDate = date('Y-m-d', strtotime('-' . $duration . ' days'));
 
@@ -682,7 +680,21 @@ class ReportController extends TController
         $query = Project::find()->alias('t')
             ->cache()
             ->joinWith('type as ty')
-            ->joinWith('company as c');
+            ->joinWith('company as c')
+            ->joinWith('projectStatuses as ps');
+
+        $query->select([
+            't.*',
+            'SUM(ps.work_time) as work_time'
+        ]);
+        
+        $query->orderBy('work_time DESC');
+
+        $query->onCondition([
+            '>',
+            'date',
+            $startDate
+        ]);
 
         $query->andWhere([
             'not in',

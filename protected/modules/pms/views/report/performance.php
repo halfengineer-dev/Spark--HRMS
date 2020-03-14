@@ -51,31 +51,7 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
-				<div class="col-sm-3">
-					<div class="">
 
-						<label>Month&nbsp;&nbsp;</label> <br>
-            <?php
-
-            echo DatePicker::widget([
-                'id' => 'picker' . time(),
-                'name' => 'date',
-                'attribute' => 'date',
-                'value' => $date,
-                // 'dateFormat' => 'yyyy-MM',
-                'options' => [
-                    'autoclose' => true,
-                    'endDate' => date("Y-m-d"),
-                    'minViewMode' => 'months'
-                ],
-                'clientOptions' => [
-                    'maxDate' => 'yyyy-MM',
-                    'changeYear' => true
-                ]
-            ]);
-            ?>
-           </div>
-				</div>
 				<div class="col-sm-2">
                         <?php
 
