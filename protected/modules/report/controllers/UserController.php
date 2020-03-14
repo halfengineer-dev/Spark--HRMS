@@ -96,9 +96,14 @@ class UserController extends TController
                 Task::STATE_NEW
             ]
         ]);
-        $dataProvider->query->groupBy('id');
+        $dataProvider->query->groupBy('u.id');
+        $dataProvider->query->select([
+            'u.*',
+            'SUM(t.estimated_time) as work_time'
+        ]);
+        $dataProvider->query->orderBy('work_time ASC');
         if (! empty($hours)) {
-            $dataProvider->query->having('SUM(t.estimated_time) <= ' . (3600 * $hours));
+            $dataProvider->query->having('work_time <= ' . (3600 * $hours));
         }
         $dataProvider->query->andWhere([
             'u.state_id' => User::STATE_ACTIVE
@@ -115,7 +120,7 @@ class UserController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'company_id' => $company_id,
-            'hours' =>$hours
+            'hours' => $hours
         ]);
     }
 
