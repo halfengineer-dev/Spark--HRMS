@@ -68,6 +68,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'check_date:datetime',
             'start_date:datetime',
             'end_date:datetime',
+            'estimated_time:datetime',
             'result:html',
             'created_on:datetime',
             'update_time:datetime',

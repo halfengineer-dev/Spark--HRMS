@@ -97,6 +97,14 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
+            [
+                'attribute' => 'estimated_time',
+                'label' => 'Est. Time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getEstimatedTime();
+                }
+                ],
             /* 'priority_id',*/
             /* 'check_date:datetime',*/
             [

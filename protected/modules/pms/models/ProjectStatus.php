@@ -21,6 +21,8 @@ use app\modules\qa\models\Timer as QaTimer;
 use Yii;
 use yii\data\ActiveDataProvider;
 use app\components\helpers\TArrayHelper;
+use app\models\EmailQueue;
+use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -953,5 +955,19 @@ class ProjectStatus extends \app\components\TActiveRecord
         }
 
         return true;
+    }
+
+    public function onComment()
+    {
+        $message = TEmailTemplateHelper::renderFile('@app/modules/comment/template/newComment.php', [
+            'user' => $this->createdBy,
+            'model' => $this
+        ]);
+        $subject = "A New Comment has been added on your Project Status";
+        EmailQueue::add([
+            'to' => $this->createdBy->email,
+            'subject' => $subject,
+            'html' => $message
+        ], true);
     }
 }
