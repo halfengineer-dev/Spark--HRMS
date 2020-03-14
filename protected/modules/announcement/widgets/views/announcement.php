@@ -12,12 +12,10 @@ use yii\data\ArrayDataProvider;
 		<div class="content-list card-body">
 
 <?php
-$dataProvider = new ArrayDataProvider([
-    'allModels' => $dataProvider->getModels()
-]);
+
 $options = [
-    'speed' => 75,
-    'direction' => "reverse",
+    'speed' => 50,
+    //'direction' => "reverse",
     'timing' => "linear",
     'pauseOnHover' => true
 ];
