@@ -13,7 +13,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/pms/task/my'
             ]),
-            
+
             'data' => Task::getMy()->count(),
             'header' => "Pending Tasks"
         ],
@@ -21,7 +21,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/pms/project/my'
             ]),
-            
+
             'data' => Project::getMy()->count(),
             'header' => "Projects"
         ],
@@ -29,30 +29,29 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/helpdesk/ticket/my'
             ]),
-            
+
             'data' => Ticket::getMy()->count(),
             'header' => "Tickets"
         ],
         [
             'url' => Url::toRoute([
-                '/attendance/leave-request'
+                '/attendance/leave-request/my'
             ]),
-            
+
             'data' => LeaveRequest::getMy()->count(),
             'header' => "Leave Requests",
-            'visible' =>  User::hasRankGreaterThan(500)
-       
+            'visible' => User::hasRankGreaterThan(500)
         ],
         [
             'url' => Url::toRoute([
                 '/attendance/leave-request/my'
             ]),
-            
+
             'data' => LeaveRequest::getMy()->count(),
             'header' => "Leave Requests",
             'visible' => User::hasRole('Employee') && ! User::hasRankGreaterThan(500)
         ]
-      ]
+    ]
 ]);
 
 ?>

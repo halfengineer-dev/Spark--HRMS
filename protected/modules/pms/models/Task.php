@@ -221,6 +221,7 @@ class Task extends \app\components\TActiveRecord
             'id' => 'test_request_id'
         ]);
     }
+
     public function getMilestone()
     {
         return $this->hasOne(Milestone::className(), [
@@ -1619,5 +1620,19 @@ class Task extends \app\components\TActiveRecord
         }
 
         return false;
+    }
+
+    public function onComment()
+    {
+        $message = TEmailTemplateHelper::renderFile('@app/modules/comment/template/newComment.php', [
+            'user' => $this->assignTo,
+            'model' => $this
+        ]);
+        $subject = "A New Comment has been added on your Task";
+        EmailQueue::add([
+            'to' => $this->createdBy->email,
+            'subject' => $subject,
+            'html' => $message
+        ], true);
     }
 }

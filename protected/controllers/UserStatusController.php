@@ -155,8 +155,14 @@ class UserStatusController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         $dataProvider->query->andWhere([
-            't.state_id' => UserStatus::STATE_REJECTED,
             'u.state_id' => User::STATE_ACTIVE
+        ])->andWhere([
+            'in',
+            't.state_id',
+            [
+                UserStatus::STATE_REJECTED,
+                UserStatus::STATE_SUBMITTED
+            ]
         ]);
 
         return $this->render('index', [

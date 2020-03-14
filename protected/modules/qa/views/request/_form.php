@@ -1,6 +1,7 @@
 <?php
 use app\components\TActiveForm;
 use app\models\User;
+use kartik\time\TimePicker;
 use yii\helpers\Html;
 
 /* @var $this yii\web\View */
@@ -16,18 +17,18 @@ use yii\helpers\Html;
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
         'id' => 'request-form',
-          'options'=>[
-                        'class'=>'row'
-                      ]
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
-?>
+    ?>
 <div class="col-md-12">
     <?php
-  echo $form->errorSummary($model);
+    echo $form->errorSummary($model);
     ?>
 </div>
 
-<div class="col-md-9">
+	<div class="col-md-9">
 
  <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
 	 		<?php
@@ -53,37 +54,53 @@ use yii\helpers\Html;
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>
     <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>
+    
+     <?php
+    echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+        'options' => [
+            'placeholder' => 'Enter estimated time...'
+        ],
+        'pluginOptions' => [
+            'format' => 'HH:ii',
+            'autoclose' => true,
+            'showMeridian' => false,
+            'defaultTime' => '00:30'
+        ]
+    ]);
+    ?> 
 	 		
     <?php //echo $form->field($model, 'progress_id')->dropDownList($model->getProgressOptions(), ['prompt' => '']) ?>
 	 		
      <?php
 
-        echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
-            // 'dateFormat' => 'php:Y-m-d',
-            'options' => [
-                'class' => 'form-control'
-            ],
-            'clientOptions' => [
-                'minDate' => date('Y-m-d'),
-                'maxDate' => date('Y-m-d', strtotime('+30 days')),
-                'changeMonth' => true,
-                'changeYear' => true
-            ]
-        ])?>
+    echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
+        // 'dateFormat' => 'php:Y-m-d',
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'minDate' => date('Y-m-d'),
+            'maxDate' => date('Y-m-d', strtotime('+30 days')),
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ])?>
 	 		 <?php
 
-        echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
-            // 'dateFormat' => 'php:Y-m-d',
-            'options' => [
-                'class' => 'form-control'
-            ],
-            'clientOptions' => [
-                'minDate' => date('Y-m-d'),
-                'maxDate' => date('Y-m-d', strtotime('+30 days')),
-                'changeMonth' => true,
-                'changeYear' => true
-            ]
-        ])?>
+    echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
+        // 'dateFormat' => 'php:Y-m-d',
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'minDate' => date('Y-m-d'),
+            'maxDate' => date('Y-m-d', strtotime('+30 days')),
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ])?>
+        
+        
 	 		 <?php //echo  $form->field($model, 'result')->dropDownList($model->getResultOptions(), ['prompt' => '']) ?>
 	 		
 <?php //echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>

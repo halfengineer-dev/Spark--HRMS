@@ -61,6 +61,7 @@ class Request extends RequestModel
                     'planned_end_date',
                     'start_date',
                     'end_date',
+                    'estimated_time',
                     'result',
                     'created_on',
                     'update_time',
@@ -132,7 +133,8 @@ class Request extends RequestModel
             'r.type_id' => $this->type_id,
             'r.priority_id' => $this->priority_id,
             'r.progress_id' => $this->progress_id,
-            'r.actual_time' => $this->actual_time
+            'r.actual_time' => $this->actual_time,
+            'r.estimated_time' => $this->estimated_time
         ]);
 
         $query->andFilterWhere([

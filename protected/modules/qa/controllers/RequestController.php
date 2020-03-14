@@ -18,6 +18,7 @@ use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
+use app\modules\pms\models\search\Team;
 use app\modules\qa\models\Request;
 use app\modules\qa\models\TestPlan;
 use app\modules\qa\models\Type;
@@ -25,7 +26,6 @@ use app\modules\qa\models\search\Request as RequestSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\search\Team;
 
 /**
  * RequestController implements the CRUD actions for Request model.
@@ -329,8 +329,12 @@ class RequestController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            $model->estimated_time = strtotime($post['Request']['estimated_time']) - strtotime('TODAY');
+            if ($model->save()) {
+
+                return $this->redirect($model->getUrl());
+            }
         }
 
         $this->updateMenuItems();
@@ -349,11 +353,20 @@ class RequestController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        $model->estimated_time = gmdate('H:i', $model->estimated_time);
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            if (isset($post['Request']['estimated_time'])) {
+                $model->estimated_time = Request::getSeconds($post['Request']['estimated_time']);
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
@@ -403,14 +416,20 @@ class RequestController extends TController
         $model->update_time = $old->update_time;
 
         $model->assign_to_id = $old->assign_to_id;
+        $model->estimated_time = gmdate('H:i', $old->estimated_time);
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            if (isset($post['Request']['estimated_time'])) {
+                $model->estimated_time = Request::getSeconds($post['Request']['estimated_time']);
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
@@ -455,7 +474,7 @@ class RequestController extends TController
     public function actionReassign($id, $assign_to_id = null)
     {
         $model = $this->findModel($id);
-        
+
         if ($assign_to_id) {
             $model->assign_to_id = $assign_to_id;
             if ($model->state_id == Request::STATE_REJECTED) {
@@ -465,11 +484,11 @@ class RequestController extends TController
                 return $this->redirect($model->getUrl());
             }
         }
-       
+
         $model->assign_to_id = $model->assign_to_id;
         $searchModel = new Team();
         $params = Yii::$app->request->queryParams;
-        
+
         $project = $model->project;
         if (is_null($project)) {
             throw new NotFoundHttpException('The requested project does not exist.');
@@ -477,12 +496,12 @@ class RequestController extends TController
         if (! $project->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
-        
+
         $searchModel->project_id = $project->id;
         $params['Team']['project_id'] = $project->id;
-        
+
         $dataProvider = $searchModel->search($params);
-        
+
         $this->updateMenuItems();
         return $this->render('reassign', [
             'model' => $model,
