@@ -293,6 +293,9 @@ class RequestController extends TController
         if ($project == null) {
             throw new NotFoundHttpException('The requested Project does not exist.');
         }
+        if (! $project->isActive()) {
+            throw new NotFoundHttpException('The requested Project is not in a valid state.');
+        }
         if (! $project->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
@@ -492,6 +495,9 @@ class RequestController extends TController
         $project = $model->project;
         if (is_null($project)) {
             throw new NotFoundHttpException('The requested project does not exist.');
+        }
+        if (! $project->isActive()) {
+            throw new NotFoundHttpException('The requested Project is not in a valid state.');
         }
         if (! $project->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));

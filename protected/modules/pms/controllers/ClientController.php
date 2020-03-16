@@ -113,15 +113,6 @@ class ClientController extends TController
         $model->loadDefaultValues();
         $model->state_id = Client::STATE_ACTIVE;
 
-        /*
-         * if (is_numeric($id)) {
-         * $resume = Resume::findOne($id);
-         * if ($resume)
-         * $model->id = $id;
-         * else
-         * throw new NotFoundHttpException('The requested resume does not exist.');
-         * }
-         */
 
         $model->checkRelatedData([
             'company_id' => Company::class,

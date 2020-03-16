@@ -154,7 +154,7 @@ class ProjectPlatformController extends TController
                 $model->project_id = $id;
             else
                 throw new NotFoundHttpException('The requested project does not exist.');
-            if (! $project->isAllowed()) {
+                if (! $project->isAllowed() || $project->isActive()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
         }
