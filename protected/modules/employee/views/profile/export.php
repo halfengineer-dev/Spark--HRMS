@@ -30,7 +30,6 @@
 </head>
 <body>
 	<h3 class="tg-amwm">Responsibility Letter</h3>
-	<span> Date : <?= date('Y-m-d') ?></span>
 	  <?php
 foreach ($models as $model) {
     ?>
@@ -56,7 +55,7 @@ foreach ($models as $model) {
 		
 		<tr>
 			<td width="33.33%">Working Hours</td>
-			<td width="33.33%"><?php echo Yii::$app->formatter->asTime($model->roaster->working_hours);?>
+			<td width="33.33%"><?php echo $model->roaster->working_hours . ' Hours ';?>
 			</td>
 		
 		
@@ -71,7 +70,7 @@ foreach ($models as $model) {
     }
     ;
     ?>
-			</td>
+		</td>
 		
 		
 		<tr>
@@ -88,15 +87,26 @@ foreach ($models as $model) {
 		<span style="border-bottom: 1px solid #000;">Job Description</span>
 	</h3>
 		<?= $model->job_description; ?><br>
-	<p
-		style="text-align: right; position: absolute; bottom: 10%; right: 8%; color: #000; font-size: 16px;">Acceptance
-		& Signature of employee</p>
-	<?php
+    <br><br><br>
+	<br><br><br>
+	<br><br><br>
+	<br><br><br>
+	<br><br><br>
+	<table width="100%" style="position: absolute; bottom: 10%; right: 8%;">
+
+		<tr>
+			<td>Place :</td>
+			<td style="text-align: right; color: #000; font-size: 16px;">Acceptance
+				& Signature of employee</td>
+		</tr>
+		<tr>
+			<td colspan="2">Date :</td>
+		</tr>
+	</table>
+<?php
 }
 ?>
 	<br>
-
-
 
 </body>
 </html>
