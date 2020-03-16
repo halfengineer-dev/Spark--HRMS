@@ -443,4 +443,9 @@ class Post extends \app\components\TActiveRecord
             'question_id' => 'id'
         ]);
     }
+
+    public function isAllowed()
+    {
+        return true;
+    }
 }
