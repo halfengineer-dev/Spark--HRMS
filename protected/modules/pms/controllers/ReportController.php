@@ -59,12 +59,13 @@ class ReportController extends TController
                             'milestone',
                             'missing',
                             'hold',
-                            'performance'
+                            'performance',
+                            'work',
+                            'assignment'
                         ],
                         'allow' => true,
-                        'groups' => [
-                            'Marketing',
-                            'PC'
+                        'ranks' => [
+                            '>=9000'
                         ]
                     ],
                     [
@@ -76,15 +77,7 @@ class ReportController extends TController
                             '>=1000'
                         ]
                     ],
-                    [
-                        'actions' => [
-                            'work'
-                        ],
-                        'allow' => true,
-                        'ranks' => [
-                            '>=9000'
-                        ]
-                    ],
+
                     [
                         'actions' => [
                             'client',
@@ -687,7 +680,7 @@ class ReportController extends TController
             't.*',
             'SUM(ps.work_time) as work_time'
         ]);
-        
+
         $query->orderBy('work_time DESC');
 
         $query->onCondition([
@@ -802,6 +795,62 @@ class ReportController extends TController
             'client_id' => $id,
             'duration' => $duration,
             'date' => $date
+        ]);
+    }
+
+    public function actionAssignment($minhours = 0, $maxhours = 4, $company_id = null)
+    {
+        if ($minhours > $maxhours) {
+            $minhours = $maxhours;
+        }
+        $searchModel = new \app\models\search\User();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->joinWith([
+            'profile as p'
+        ]);
+
+        $dataProvider->query->joinWith([
+            'tasks as t'
+        ]);
+
+        $dataProvider->query->andWhere([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW
+            ]
+        ]);
+        $dataProvider->query->groupBy('u.id');
+        $dataProvider->query->select([
+            'u.*',
+            'SUM(t.estimated_time) as work_time'
+        ]);
+        $dataProvider->query->orderBy('work_time ASC');
+        if (! empty($minhours)) {
+            $dataProvider->query->having('work_time >= ' . (3600 * $minhours));
+        } elseif (! empty($maxhours)) {
+            $dataProvider->query->having('work_time < ' . (3600 * $maxhours));
+        }
+        $dataProvider->query->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+
+        if (! empty($company_id)) {
+            $dataProvider->query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+
+        $dataProvider->pagination->pageSize = 50;
+        return $this->render('assignment', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'company_id' => $company_id,
+            'maxhours' => $maxhours,
+            'minhours' => $minhours
         ]);
     }
 

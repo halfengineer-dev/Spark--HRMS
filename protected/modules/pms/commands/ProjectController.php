@@ -34,6 +34,11 @@ class ProjectController extends TConsoleController
 
     public function actionTeam()
     {
+        if (! $this->force && date('d') != '01') {
+            self::log(__FUNCTION__ . ' Not updating ');
+            return 0;
+        }
+
         self::log(__FUNCTION__ . ' Updating Projects ');
         $query = Project::find()->where([
             'in',

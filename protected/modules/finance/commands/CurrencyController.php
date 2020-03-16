@@ -8,22 +8,6 @@ use app\components\TConsoleController;
 class CurrencyController extends TConsoleController
 {
 
-    public $force = false;
-
-    public function options($actionID)
-    {
-        return [
-            'force'
-        ];
-    }
-
-    public function optionAliases()
-    {
-        return [
-            'f' => 'force'
-        ];
-    }
-
     public function actionSync($reset = false)
     {
         self::log(__FUNCTION__ . 'Sync Currency');

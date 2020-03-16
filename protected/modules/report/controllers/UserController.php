@@ -59,70 +59,13 @@ class UserController extends TController
                             'HR',
                             'Directors'
                         ]
-                    ],
-                    [
-                        'actions' => [
-                            'assignment'
-                        ],
-                        'allow' => true,
-                        'ranks' => [
-                            '>=9000'
-                        ]
                     ]
                 ]
             ]
         ];
     }
 
-    public function actionAssignment($hours = 4, $company_id = null)
-    {
-        $searchModel = new UserSearch();
-        $params = Yii::$app->request->queryParams;
-        $dataProvider = $searchModel->search($params);
-        $dataProvider->query->joinWith([
-            'profile as p'
-        ]);
 
-        $dataProvider->query->joinWith([
-            'tasks as t'
-        ]);
-
-        $dataProvider->query->andWhere([
-            'in',
-            't.state_id',
-            [
-                Task::STATE_ASSIGNED,
-                Task::STATE_INPROGRESS,
-                Task::STATE_NEW
-            ]
-        ]);
-        $dataProvider->query->groupBy('u.id');
-        $dataProvider->query->select([
-            'u.*',
-            'SUM(t.estimated_time) as work_time'
-        ]);
-        $dataProvider->query->orderBy('work_time ASC');
-        if (! empty($hours)) {
-            $dataProvider->query->having('work_time <= ' . (3600 * $hours));
-        }
-        $dataProvider->query->andWhere([
-            'u.state_id' => User::STATE_ACTIVE
-        ]);
-
-        if (! empty($company_id)) {
-            $dataProvider->query->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        }
-
-        $dataProvider->pagination->pageSize = 50;
-        return $this->render('assignment', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-            'company_id' => $company_id,
-            'hours' => $hours
-        ]);
-    }
 
     public function actionEmployee()
     {

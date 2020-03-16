@@ -215,7 +215,7 @@ abstract class TBaseController extends Controller
             self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Tasks'), '//pms/report/task', 'tasks', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Clients'), '//pms/report/client', 'users', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Assignment'), '//report/user/assignment', 'list', User::hasRankGreaterThan(9000)),
+            self::addMenu(Yii::t('app', 'Assignments'), '//pms/report/assignment', 'list', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/report/ticket', 'ticket', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Assets'), '//asset/report/', 'folder', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'folder-open', User::isAdmin())
