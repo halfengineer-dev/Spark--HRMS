@@ -11,9 +11,9 @@ use Yii;
 use yii\helpers\ArrayHelper;
 use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
+use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
-use yii\web\HttpException;
 
 /**
  * This is the model class for table "tbl_file".
@@ -156,12 +156,12 @@ class File extends \app\components\TActiveRecord
                 'string',
                 'max' => 128
             ],
-//             [
-//                 [
-//                     'name'
-//                 ],
-//                 'unique'
-//             ],
+            // [
+            // [
+            // 'name'
+            // ],
+            // 'unique'
+            // ],
             [
                 [
                     'name',
@@ -359,7 +359,7 @@ class File extends \app\components\TActiveRecord
                 $attachment->name = basename($filename);
                 $filename = $dir . '/' . $filename;
                 $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
-                if (is_file(UPLOAD_PATH . $filename)){
+                if (is_file(UPLOAD_PATH . $filename)) {
                     unlink(UPLOAD_PATH . $filename);
                 }
                 @file_put_contents(UPLOAD_PATH . $filename, $data);
@@ -378,7 +378,9 @@ class File extends \app\components\TActiveRecord
     public function getModel()
     {
         $modelType = $this->model_type;
-        return $modelType::findOne($this->model_id);
+        if (class_exists($modelType)) {
+            return $modelType::findOne($this->model_id);
+        }
     }
 
     public function getFullPath()

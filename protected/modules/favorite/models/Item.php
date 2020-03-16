@@ -344,7 +344,9 @@ class Item extends \app\components\TActiveRecord
     public function getModel()
     {
         $modelType = $this->model_type;
-        return $modelType::findOne($this->model_id);
+        if (class_exists($modelType)) {
+            return $modelType::findOne($this->model_id);
+        }
     }
 
     public function getUrl($action = 'view', $id = null)
