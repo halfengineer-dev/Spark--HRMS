@@ -1172,6 +1172,12 @@ class Project extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
+        if (\Yii::$app instanceof yii\console\Application) {
+            $comment = "Updating Projects";
+            $this->updateHistory($comment);
+            return true;
+        }
+
         if (! parent::beforeSave($insert)) {
             return false;
         }
@@ -1213,6 +1219,10 @@ class Project extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
+        if (\Yii::$app instanceof yii\console\Application) {
+            return true;
+        }
+
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
         if (! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
@@ -1982,7 +1992,6 @@ class Project extends \app\components\TActiveRecord
         $teamQuery = $this->getTeams();
 
         foreach ($teamQuery->each() as $team) {
-
             $count = 0;
 
             if ($team->user->role_id == User::ROLE_ADMIN) {
@@ -2002,7 +2011,7 @@ class Project extends \app\components\TActiveRecord
 
             self::log($teamDuplicacy . " teamDuplicacy");
 
-            if (! ($team->user->isActive() && $team->user->hasRankGreaterThan(9000)) || $projectTaskTime <= 0 || $teamDuplicacy > 1) {
+            if (! ($team->user->isActive() && $team->user->hasRank(10000)) || $projectTaskTime <= 0 || $teamDuplicacy > 1) {
                 self::log($team->user_id . " user will be deleted");
                 $count ++;
                 $team->delete();
