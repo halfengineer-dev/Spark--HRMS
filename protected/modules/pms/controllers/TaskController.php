@@ -370,7 +370,10 @@ class TaskController extends TController
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            if (! $project->isAllowed() && $project->isActive()) {
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            if (! $project->isActive()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $model->project_id = $project->id;

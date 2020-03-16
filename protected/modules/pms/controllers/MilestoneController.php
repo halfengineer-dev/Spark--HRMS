@@ -91,7 +91,10 @@ class MilestoneController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
-            if (! $project->isAllowed() && $project->isActive()) {
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            if (! $project->isActive()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $searchModel->project_id = $project->id;
@@ -147,9 +150,13 @@ class MilestoneController extends TController
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            if (! $project->isAllowed() && $project->isActive()) {
+            if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            
             $model->project_id = $id;
             $model->is_extended = $project->client->getProjects()->count() > 1 ? 1 : 0;
         }

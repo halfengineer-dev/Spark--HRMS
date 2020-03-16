@@ -93,9 +93,13 @@ class InvoiceController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
-            if (! $project->isAllowed() && $project->isActive()) {
+            if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            
             $searchModel->project_id = $project->id;
             $params['Invoice']['project_id'] = $project->id;
         }
@@ -151,7 +155,10 @@ class InvoiceController extends TController
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            if (! $project->isAllowed() && $project->isActive()) {
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            if (! $project->isActive()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
 
@@ -172,9 +179,13 @@ class InvoiceController extends TController
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            if (! $project->isAllowed() && $project->isActive()) {
+            if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            
             $model->amount = $milestone->amount;
             $model->milestone_id = $milestone->id;
             $model->project_id = $milestone->project_id;
