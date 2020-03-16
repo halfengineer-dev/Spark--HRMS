@@ -18,8 +18,6 @@ use app\modules\pms\models\Meeting;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\search\Meeting as MeetingSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -117,9 +115,13 @@ class MeetingController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
-            if (! $project->isAllowed() || $project->isActive()) {
+            if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            
             $searchModel->project_id = $project->id;
             $params['Meeting']['project_id'] = $project->id;
         }
@@ -212,7 +214,7 @@ class MeetingController extends TController
         $model = new Meeting();
         $model->loadDefaultValues();
         $model->state_id = Meeting::STATE_NEW;
-        
+
         $model->title = $old->title;
 
         $model->description = $old->description;
@@ -226,7 +228,7 @@ class MeetingController extends TController
         $model->priority_id = $old->priority_id;
 
         $model->type_id = $old->type_id;
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
