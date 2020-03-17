@@ -366,6 +366,7 @@ class Document extends \app\components\TActiveRecord
             'NoticePeriod' => 'User Notice Period',
             'his' => 'His/Her',
             'him' => 'him/her',
+            'department' => 'User Department',
             'smallHis' => 'his/her',
             'himself' => 'herself/himself',
             'ReferenceNumber' => 'Reference Code'
@@ -381,6 +382,21 @@ class Document extends \app\components\TActiveRecord
     {
         $user = $this->employee;
         return Html::encode($user->full_name);
+    }
+
+    public function getdepartment()
+    {
+        $user = User::findOne([
+            'id' => $this->employee_id,
+            'state_id' => User::STATE_ACTIVE
+        ]);
+        if ($user != null) {
+            $salary = $user->lastSalary();
+            if ($salary != null && $user->department != null) {
+                return Html::encode($user->department);
+            }
+        }
+        return $user->profile->department;
     }
 
     public function getJoiningDate()
