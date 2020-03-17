@@ -1,8 +1,7 @@
 <?php
-use app\modules\workflow\widgets\UserAction;
-
-use app\modules\comment\widgets\CommentsWidget;
 use app\base\BasePageHeader;
+use app\modules\comment\widgets\CommentsWidget;
+use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\models\UserStatus */
 $this->params['breadcrumbs'][] = [
@@ -123,7 +122,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Project Status', 'currentProjectStatus', 'ProjectStatus', $model /* ,null,true */);
+$this->context->addPanel('Project Status', 'currentProjectStatus', 'ProjectStatus', $model, null, false);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();

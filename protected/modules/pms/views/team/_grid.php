@@ -134,6 +134,13 @@ use yii\widgets\Pjax;
                     return ($data->getWorkTime() != null) ? gmdate('H:i', $data->getWorkTime()) : "";
                 }
             ],
+            [
+                'attribute' => 'last_work_day',
+                'format' => 'date',
+                'value' => function ($data) {
+                    return isset($data->user->getPmsLastProjectStatus()->date) ? $data->user->getPmsLastProjectStatus()->date : '';
+                }
+            ],
          
             /* 'role_id',*/
              'created_on:datetime',
