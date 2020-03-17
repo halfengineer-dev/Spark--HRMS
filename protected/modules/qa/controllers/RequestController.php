@@ -488,7 +488,7 @@ class RequestController extends TController
             }
         }
 
-        $model->assign_to_id = $model->assign_to_id;
+        $model->old_assign_to_id = $model->assign_to_id;
         $searchModel = new Team();
         $params = Yii::$app->request->queryParams;
 
