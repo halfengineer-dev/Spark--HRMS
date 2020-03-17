@@ -133,9 +133,10 @@ echo TGridView::widget([
             'attribute' => 'last_work_day',
             'format' => 'date',
             'value' => function ($data) {
-                return $data->user->getPmsLastProjectStatus()->date;
+                return isset($data->user->getPmsLastProjectStatus()->date) ? $data->user->getPmsLastProjectStatus()->date : '';
             }
         ],
+
         [
 
             'header' => '<a>Role Id</a>',
