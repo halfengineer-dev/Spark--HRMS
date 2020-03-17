@@ -96,6 +96,8 @@ class Request extends \app\components\TActiveRecord
         return self::listData(Type::findActive()->all());
     }
 
+    public $old_assign_to_id = null;
+
     const STATE_REJECTED = 0;
 
     const STATE_ASSIGNED = 1;
