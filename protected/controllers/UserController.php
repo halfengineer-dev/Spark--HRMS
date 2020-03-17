@@ -360,7 +360,7 @@ class UserController extends TController
             $model->removePasswordResetToken();
             $model->generateAuthKey();
             $model->last_password_change = date('Y-m-d H:i:s');
-            
+
             if ($model->save()) {
                 \Yii::$app->session->setFlash('success', 'New password is saved successfully.');
             } else {
@@ -749,7 +749,8 @@ class UserController extends TController
                         'title' => Yii::t('app', 'Work Transfer'),
                         'url' => [
                             'transfer',
-                            'id' => $model->id
+                            'id' => $model->id,
+                            'softdelete' => true
                         ],
                         'visible' => User::isManager()
                     );

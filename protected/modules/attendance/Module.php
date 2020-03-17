@@ -6,12 +6,10 @@
 namespace app\modules\attendance;
 
 use app\components\TModule;
+use app\modules\attendance\models\AccessCard;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
-use yii\helpers\VarDumper;
-use app\models\User;
-use app\modules\attendance\models\AccessCard;
 
 /**
  * attendance module definition class
@@ -76,8 +74,10 @@ class Module extends TModule
                 'user_id' => $from_user_id
             ])->one();
 
-            $card->state_id = AccessCard::STATE_INACTIVE;
-            $card->save();
+            if (! empty($card)) {
+                $card->state_id = AccessCard::STATE_INACTIVE;
+                $card->save();
+            }
         }
         return $data;
     }
