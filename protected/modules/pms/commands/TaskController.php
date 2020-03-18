@@ -66,6 +66,7 @@ class TaskController extends TConsoleController
         foreach ($query->each() as $task) {
             self::log('Updating  Task assignTo  from :' . $task->assignTo . ' ==>' . $task->project->manager);
             $task->assign_to_id = $task->project->manager_id;
+            $task->state_id = Task::STATE_NEW;
             $task->save();
         }
     }
