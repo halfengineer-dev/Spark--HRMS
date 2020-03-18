@@ -56,7 +56,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'attribute' => 'user_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('user_id');
+                return $data->getRelatedDataLink('user_id')  . " " . $data->user->getIsPresent(true);
                 }
             ],
             [
