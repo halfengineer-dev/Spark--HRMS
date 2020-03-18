@@ -700,7 +700,10 @@ class Task extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+        
+        if (\Yii::$app instanceof yii\console\Application)
+            return true;
+        
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
