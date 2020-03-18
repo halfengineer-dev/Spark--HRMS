@@ -292,12 +292,18 @@ class TaskController extends TController
             $model->end_date = date('Y-m-d', strtotime('+1 day'));
         }
         if ($assign_to_id) {
-            $model->assign_to_id = $assign_to_id;
-            if ($model->state_id == Task::STATE_NEW) {
-                $model->state_id = Task::STATE_ASSIGNED;
-            }
-            if ($model->save()) {
-                return $this->redirect($model->getUrl());
+            $user = User::findOne($assign_to_id);
+            if ($user && $user->isActive()) {
+                $model->project->addTeam($user);
+
+                $model->assign_to_id = $assign_to_id;
+                if ($model->state_id == Task::STATE_NEW) {
+                    $model->state_id = Task::STATE_ASSIGNED;
+                }
+
+                if ($model->save()) {
+                    return $this->redirect($model->getUrl());
+                }
             }
         }
         $model->old_assign_to_id = $model->assign_to_id;
@@ -516,10 +522,10 @@ class TaskController extends TController
         $model = new Task();
         $model->loadDefaultValues();
         $model->state_id = Task::STATE_NEW;
-        
+
         $model->planned_start_date = date('Y-m-d H:i:s');
         $model->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
-        
+
         $model->title = $old->title;
 
         $model->description = $old->description;

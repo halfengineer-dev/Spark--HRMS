@@ -449,7 +449,7 @@ class ProjectController extends TController
                 $response['status'] = 'NOK';
                 foreach ($teamIds as $teamId) {
                     $user = User::findOne($teamId);
-                    if ($user) {
+                    if ($user && $user->isActive()) {
                         $model->addTeam($user);
                     }
                 }

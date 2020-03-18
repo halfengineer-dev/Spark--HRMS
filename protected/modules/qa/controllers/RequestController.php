@@ -479,12 +479,17 @@ class RequestController extends TController
         $model = $this->findModel($id);
 
         if ($assign_to_id) {
-            $model->assign_to_id = $assign_to_id;
-            if ($model->state_id == Request::STATE_REJECTED) {
-                $model->state_id = Request::STATE_ASSIGNED;
-            }
-            if ($model->save()) {
-                return $this->redirect($model->getUrl());
+            $user = User::findOne($assign_to_id);
+
+            if ($user && $user->isActive()) {
+                $model->project->addTeam($user);
+                $model->assign_to_id = $assign_to_id;
+                if ($model->state_id == Request::STATE_REJECTED) {
+                    $model->state_id = Request::STATE_ASSIGNED;
+                }
+                if ($model->save()) {
+                    return $this->redirect($model->getUrl());
+                }
             }
         }
 
