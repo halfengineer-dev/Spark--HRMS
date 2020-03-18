@@ -134,8 +134,7 @@ class Project extends \app\components\TActiveRecord
             $user_id = \Yii::$app->user->identity->id;
         }
         $query = Team::find()->where([
-            'user_id' => $user_id
-        ])->andWhere([
+            'user_id' => $user_id,
             'project_id' => $this->id
         ]);
         $count = $query->count();
