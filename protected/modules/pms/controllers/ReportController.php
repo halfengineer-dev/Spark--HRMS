@@ -680,7 +680,7 @@ class ReportController extends TController
             't.*',
             'SUM(ps.work_time) as work_time'
         ]);
-
+        $query->groupBy('ps.project_id');
         $query->orderBy('work_time DESC');
 
         $query->onCondition([

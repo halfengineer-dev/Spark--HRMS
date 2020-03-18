@@ -36,31 +36,37 @@ class TaskController extends TConsoleController
         ], true);
     }
 
-    public function actionCorrection()
+    public function actionAssignedTo()
     {
-        $query = Task::find()->where([
+        $query = Task::find()->alias('t')
+            ->joinWith('project as p')
+            ->joinWith('createdBy as u')
+            ->joinWith('assignTo as a');
+
+        $query->where([
             'in',
-            'state_id',
+            't.state_id',
             [
                 Task::STATE_ASSIGNED,
                 Task::STATE_INPROGRESS,
                 Task::STATE_NEW,
-                Task::STATE_UNDERREVIEW
+                Task::STATE_HOLD
             ]
-        ])->andWhere([
-            'is',
-            'planned_start_date',
-            null
+        ]);
+        $query->andWhere([
+            'not in',
+            'a.state_id',
+            [
+                User::STATE_ACTIVE
+            ]
         ]);
 
-        echo $query->count();
+        self::log('Tasks not assigned properly : ' . $query->count());
 
         foreach ($query->each() as $task) {
-            $task->planned_start_date = $task->start_date;
-            $task->planned_end_date = $task->end_date;
-            if ($task->save(false)) {
-                self::log('Update  Task  Start date ' . $task->id);
-            }
+            self::log('Updating  Task assignTo  from :' . $task->assignTo . ' ==>' . $task->project->manager);
+            $task->assign_to_id = $task->project->manager_id;
+            $task->save();
         }
     }
 }

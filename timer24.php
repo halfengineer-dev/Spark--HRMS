@@ -40,7 +40,7 @@ cmd($application, 'pms/timer/summary');
 cmd($application, 'pms/client/update-total-paid');
 cmd($application, 'pms/meeting/update-meetings');
 cmd($application, 'pms/project/team');
-
+cmd($application, 'pms/task/assigned-to');
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');

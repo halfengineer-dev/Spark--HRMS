@@ -52,6 +52,10 @@ class ProjectController extends TConsoleController
         self::log('Projects  Found: ' . $query->count());
 
         foreach ($query->each() as $project) {
+            if (! $project->manager->isActive()) {
+                $project->manager_id = Project::getCurrentUser();
+                $project->save();
+            }
             $deleted = $project->deleteZeroHoursMembers();
             self::log($project . '  ==> team deleted : ' . $deleted);
         }
