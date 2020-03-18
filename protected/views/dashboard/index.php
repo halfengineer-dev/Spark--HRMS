@@ -31,8 +31,11 @@ $this->params['breadcrumbs'][] = [
 	<div class="card">
 		<div class="card-body pb-0">
             
-      
-
+<?php
+if (User::isAdmin()) {
+    echo $this->render('_admin');
+}
+?>
 <?= $this->render ( '_my' )?>
 <?= $this->render ( '_managed')?>
 
