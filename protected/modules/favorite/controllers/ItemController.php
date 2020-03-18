@@ -106,6 +106,9 @@ class ItemController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id);
+
+        $this->redirect($model->getModel()
+            ->getUrl());
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
@@ -176,12 +179,10 @@ class ItemController extends TController
         $count = Item::getMyFavorites()->count();
 
         if (! empty($count)) {
-            $query = Item::getMyFavorites()
-                ->limit('5')
-                ->orderBy([
+            $query = Item::getMyFavorites()->limit('5')->orderBy([
                 'id' => SORT_DESC
             ]);
-       
+
             foreach ($query->each() as $favorite) {
 
                 $time = \Yii::$app->formatter->asRelativeTime(strtotime($favorite->created_on));

@@ -348,9 +348,4 @@ class Item extends \app\components\TActiveRecord
             return $modelType::findOne($this->model_id);
         }
     }
-
-    public function getUrl($action = 'view', $id = null)
-    {
-        return $this->getModel()->getUrl();
-    }
 }
