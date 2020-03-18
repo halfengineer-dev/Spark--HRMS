@@ -2004,7 +2004,7 @@ class Project extends \app\components\TActiveRecord
 
         foreach ($teamQuery->each() as $team) {
 
-            if ($team->user->isActive() && $team->user->hasRankGreaterThan(9000)) {
+            if ($team->user->isActive() && $team->user->role->rank_id >= 9000) {
                 continue;
             }
 
