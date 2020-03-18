@@ -17,30 +17,27 @@ use yii\helpers\Html;
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
         'id' => 'ticket-form',
-        'options'=>[
-            'class'=>'row'
+        'options' => [
+            'class' => 'row'
         ]
     ]);
 
-
-?>
+    ?>
 
 <div class="col-md-12">
   <?php
-    echo $form->errorSummary($model);
-    ?>
+echo $form->errorSummary($model);
+?>
 </div>
-<div class="col-md-9">
+	<div class="col-md-9">
  <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
 	 		
 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
 	<?php /*echo $form->field($model, 'conclusion')->textInput(['maxlength' => 256]) */ ?>
 </div>
 	<div class="col-md-3">
-	 <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => true]) ?>
- <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
-	 		
-<?php
+	
+	<?php
 
 echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
@@ -54,10 +51,7 @@ echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::clas
         'changeYear' => true
     ]
 ])?>
-	 		
-
-
-		 <?php
+	  <?php
 
 echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
@@ -72,9 +66,7 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
     ]
 ])?>
 	 		
-
-
-		 <?php
+ <?php
 
 echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
     'options' => [
@@ -88,27 +80,28 @@ echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
     ]
 ]);
 ?>
-	 		 <?php 
-/*
-       * echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
-       * 'options' => [
-       * 'placeholder' => 'Enter actual time...'
-       * ],
-       * 'pluginOptions' => [
-       * 'format' => 'HH:ii',
-       * 'autoclose' => true,
-       * 'showMeridian' => false,
-       * // 'defaultTime' => '00:30'
-       * ]
-       * ]);
-       */
-    ?>
-	 		<?php //echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
-		 
-		 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---']) ?>
+  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---']) ?>
+	 <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => true]) ?>
+	
+ <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
 	 		
-
+ <?php
+/*
+ * echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
+ * 'options' => [
+ * 'placeholder' => 'Enter actual time...'
+ * ],
+ * 'pluginOptions' => [
+ * 'format' => 'HH:ii',
+ * 'autoclose' => true,
+ * 'showMeridian' => false,
+ * // 'defaultTime' => '00:30'
+ * ]
+ * ]);
+ */
+?>
+	 		<?php //echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
+		
 
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>	
