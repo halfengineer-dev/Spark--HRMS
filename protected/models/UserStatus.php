@@ -339,6 +339,7 @@ class UserStatus extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+        
         // TODO : start here
         if (\Yii::$app instanceof yii\console\Application)
             return true;

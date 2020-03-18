@@ -700,10 +700,10 @@ class Task extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        
+
         if (\Yii::$app instanceof yii\console\Application)
             return true;
-        
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
@@ -756,7 +756,7 @@ class Task extends \app\components\TActiveRecord
 
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
-        if (! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
+        if (! \Yii::$app instanceof yii\console\Application && ! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
             $sub = $this->getSubject();
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
