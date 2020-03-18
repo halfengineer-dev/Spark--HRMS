@@ -1992,9 +1992,8 @@ class Project extends \app\components\TActiveRecord
         $teamQuery = $this->getTeams();
 
         foreach ($teamQuery->each() as $team) {
-            $count = 0;
 
-            if ($team->user->role_id == User::ROLE_ADMIN) {
+            if ($team->user->isActive() && $team->user->hasRankGreaterThan(9000)) {
                 continue;
             }
 
@@ -2004,18 +2003,23 @@ class Project extends \app\components\TActiveRecord
             ])
                 ->sum('estimated_time');
 
+            if ($projectTaskTime > 0) {
+                continue;
+            }
+
             $teamDuplicacy = Team::find()->where([
                 'project_id' => $this->id,
                 'user_id' => $team->user_id
             ])->count();
 
             self::log($teamDuplicacy . " teamDuplicacy");
-
-            if (! ($team->user->isActive() && $team->user->hasRank(10000)) || $projectTaskTime <= 0 || $teamDuplicacy > 1) {
-                self::log($team->user_id . " user will be deleted");
-                $count ++;
-                $team->delete();
+            if ($teamDuplicacy <= 1) {
+                continue;
             }
+
+            self::log($team->user_id . " user will be deleted");
+            $count ++;
+            $team->delete();
         }
 
         return $count;
