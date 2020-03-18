@@ -1,7 +1,6 @@
 <?php
 use app\components\TActiveForm;
 use app\models\User;
-use kartik\time\TimePicker;
 use yii\helpers\Html;
 
 /* @var $this yii\web\View */
@@ -38,44 +37,19 @@ echo $form->errorSummary($model);
 </div>
 	<div class="col-md-3">
 	
-	
-
  <?php // $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled'=>'disabled']) ?>
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-	 <?php }?>		
-	 
-	 		  <?php
-    echo $form->field($model, 'estimated_time')->textInput([])->label('Estimated Time In Hours');
-    // echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
-    // 'options' => [
-    // 'placeholder' => 'Enter estimated time...'
-    // ],
-    // 'pluginOptions' => [
-    // 'format' => 'HH:ii',
-    // 'autoclose' => true,
-    // 'showMeridian' => false,
-    // 'defaultTime' => '00:30'
-    // ]
-    // ]);
-    ?> 
-			<?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
-	 		<?php echo $form->field($model, 'amount')->textInput() ?>
-	 		
-	 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
-	 		 
-	 		<?php echo $form->field($model, 'is_extended')->checkbox()  ?>
-	 		
-	 		 <?php
-    echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
-        'options' => [
-            'class' => 'form-control'
-        ],
-        'clientOptions' => [
-            'minDate' => date('Y-m-d'),
-            'changeMonth' => true,
-            'changeYear' => true
-        ]
-    ])?>
+ 
+  <?php
+echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 	<?php
 
 echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
@@ -88,6 +62,33 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
         'changeYear' => true
     ]
 ])?>
+
+ <?php
+echo $form->field($model, 'estimated_time')
+    ->textInput([])
+    ->label('Estimated Time In Hours');
+// echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+// 'options' => [
+// 'placeholder' => 'Enter estimated time...'
+// ],
+// 'pluginOptions' => [
+// 'format' => 'HH:ii',
+// 'autoclose' => true,
+// 'showMeridian' => false,
+// 'defaultTime' => '00:30'
+// ]
+// ]);
+?> 
+    <?php echo $form->field($model, 'amount')->textInput() ?>
+	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	 <?php }?>		
+	 
+	 		<?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
+			
+	 	   <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
+	 		 
+	 		<?php echo $form->field($model, 'is_extended')->checkbox()  ?>
+	 		
 	 			</div>
 
 	<div class="form-group col-md-12 text-right">

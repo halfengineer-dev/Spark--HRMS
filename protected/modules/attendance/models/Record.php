@@ -938,7 +938,7 @@ class Record extends \app\components\TActiveRecord
                     $this->state_id = $this->getSaturdayAttendanceState();
                     $roaster = $this->user->profile->getCurrentRoaster();
                     if (! empty($roaster)) {
-                        if ($roaster->no_saturday_working > 0) {
+                        if ($roaster->no_saturday_working >= 0) {
                             if (($this->getMonthPresentSaturday() > $roaster->no_saturday_working) && $roaster->is_payable == Roaster::PAYABLE) {
                                 $this->state_id = $this->getSaturdayAttendanceState();
                             }

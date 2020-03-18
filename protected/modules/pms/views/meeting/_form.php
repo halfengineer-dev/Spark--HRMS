@@ -1,7 +1,7 @@
 <?php
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Meeting */
@@ -14,10 +14,10 @@ use app\models\User;
 
     <?php
     $form = TActiveForm::begin([
-     'id' => 'meeting-form',
-     'options'=>[
-     	'class'=>'row'
-     ]
+        'id' => 'meeting-form',
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
     ?>
     <div class="col-md-12">
@@ -32,7 +32,7 @@ use app\models\User;
 	 		
 </div>
 	<div class="col-sm-3">
-	<?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['disabled' => true]) ?>
+	
 	 <?php
 
 echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
@@ -50,10 +50,12 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
  <?php echo $form->field($model, 'room_id')->dropDownList($model->getRoomOptions(), ['prompt' => '']) ?>
 	 		
 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>
-	 		
+	 
+	  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>		
 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
- <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+
+ <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['disabled' => true]) ?>
 	 		
 </div>
 

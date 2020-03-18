@@ -32,25 +32,12 @@ use yii\helpers\Html;
 	<div class="col-md-9">
  <?php echo $form->field($model, 'title')->textInput(['maxlength' => 128]) ?>
 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?>
- 		 <?php echo $form->field($model, 'manager_id')->dropDownList($model->getManagerOptions(), ['prompt' => '---SELECT---']) ?>
+ 		
  <?php //echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); */ ?>
 </div>
 	<div class="col-md-3">
-			 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---'])  ?>
-	 		
- <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
-	 		
- <?php echo $form->field($model, 'is_public')->checkbox()  ?>
- 
- 
-<?php
-if (Yii::$app->controller->action->id == 'clone') {
-    echo $form->field($model, 'transfer_task')
-        ->checkbox()
-        ->label('Transfer Task');
-}
-?>
- <?php
+	
+	 <?php
 
 echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
@@ -76,11 +63,25 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
         'changeYear' => true
     ]
 ])?>
+			 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---'])  ?>
 	 		
+ <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
+	 		
+ <?php echo $form->field($model, 'is_public')->checkbox()  ?>
+ 
+ 
+<?php
+if (Yii::$app->controller->action->id == 'clone') {
+    echo $form->field($model, 'transfer_task')
+        ->checkbox()
+        ->label('Transfer Task');
+}
+?>
+ 		
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
-
+   <?php echo $form->field($model, 'manager_id')->dropDownList($model->getManagerOptions(), ['prompt' => '---SELECT---']) ?>
 		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions()) ?>
 	 	
 	</div>
