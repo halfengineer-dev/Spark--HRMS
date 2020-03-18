@@ -25,10 +25,12 @@ namespace app\models;
  */
 class EmailQueue extends \app\components\TEmailQueue
 {
+
     public static function add($args = [], $trySendNow = true)
     {
-        parent::add($args,false);
+        parent::add($args, false);
     }
+
     /**
      *
      * @param
@@ -43,11 +45,9 @@ class EmailQueue extends \app\components\TEmailQueue
         }
         $this->state_id = self::STATE_DELETED;
         self::log($to_email . ' Unsubscribed and so email Discarded');
-        if (! $this->updateAttributes([
+        $this->updateAttributes([
             'state_id'
-        ])) {
-            var_dump($this->errors);
-        }
+        ]);
         return false;
     }
 }
