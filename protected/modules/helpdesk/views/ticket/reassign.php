@@ -59,7 +59,7 @@ echo TGridView::widget([
             'label' => 'Users',
             'format' => 'raw',
             'value' => function ($data) {
-                return $data->full_name;
+            return $data . " " . $data->getIsPresent(true);
             }
         ],
         [

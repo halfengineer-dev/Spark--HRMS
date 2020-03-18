@@ -25,7 +25,7 @@ $form = TActiveForm::begin([
    <div class="col-md-12">
       <?php
 
-echo $form->errorSummary($model);
+    echo $form->errorSummary($model);
     ?>
    </div>
 	<div class="col-md-9">
@@ -43,24 +43,22 @@ echo $form->errorSummary($model);
             <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['disabled' => !User::hasRankGreaterThan(10000)]); ?>
          </div>
 			<div class="col-sm-6">
-            <?php
-            echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
-                'options' => [
-                    'placeholder' => 'Enter estimated time...'
-                ],
-                'pluginOptions' => [
-                    'format' => 'HH:ii',
-                    'autoclose' => true,
-                    'showMeridian' => false,
-                    'defaultTime' => '00:30'
-                ]
-            ]);
-            ?> 
+	    <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
          </div>
 		</div>
 		<div class="row">
 			<div class="col-sm-6">
-            <?php
+			   <?php echo $form->field($model, 'test_request_id')->textInput(['maxlength' => 256])?>
+
+         </div>
+			<div class="col-sm-6">
+      <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
+         </div>
+		</div>
+	</div>
+	<div class="col-md-3">
+   
+             <?php
             echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
                 'options' => [
                     'class' => 'form-control'
@@ -71,9 +69,8 @@ echo $form->errorSummary($model);
                     'changeYear' => true
                 ]
             ])?>
-         </div>
-			<div class="col-sm-6">
-            <?php
+
+             <?php
             echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
 
                 'options' => [
@@ -85,19 +82,30 @@ echo $form->errorSummary($model);
                     'changeYear' => true
                 ]
             ])?>
-         </div>
-		</div>
-	</div>
-	<div class="col-md-3">
-      <?php echo $form->field($model, 'test_request_id')->textInput(['maxlength' => 256])?>
-      <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
-      <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions()) ?>
-      <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+                  <?php
+                echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+                    'options' => [
+                        'placeholder' => 'Enter estimated time...'
+                    ],
+                    'pluginOptions' => [
+                        'format' => 'HH:ii',
+                        'autoclose' => true,
+                        'showMeridian' => false,
+                        'defaultTime' => '00:30'
+                    ]
+                ]);
+                ?> 
+     
+       <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(), ['disabled' => !User::hasRankGreaterThan(10000)]) ?>
+        <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions()) ?>
+
+            <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '---Select---'])  ?>
+            
+             <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
       <?php if(User::isAdmin()){?>   <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
       <?php }?>     
-      <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '---Select---'])  ?>
-      <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
-      <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(), ['disabled' => !User::hasRankGreaterThan(10000)]) ?>
+
+     
    </div>
 	<div class="form-group col-md-12 text-right">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
