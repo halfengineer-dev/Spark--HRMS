@@ -64,10 +64,37 @@ class TaskController extends TConsoleController
         self::log('Tasks not assigned properly : ' . $query->count());
 
         foreach ($query->each() as $task) {
-            self::log( $task->id . ' :Updating   assignTo   :' . $task->assignTo . ' ==>' . $task->project->manager);
+            self::log($task->id . ' :Updating   assignTo   :' . $task->assignTo . ' ==>' . $task->project->manager);
             $task->assign_to_id = $task->project->manager_id;
             $task->state_id = Task::STATE_NEW;
             $task->save();
+            $task->project->addTeam($task->assign_to_id, 0);
+        }
+    }
+
+    public function actionTeam()
+    {
+        $query = Task::find()->alias('t')
+            ->joinWith('project as p')
+            ->joinWith('createdBy as u')
+            ->joinWith('assignTo as a');
+
+        $query->where([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW,
+                Task::STATE_HOLD
+            ]
+        ]);
+
+        self::log('Tasks team    : ' . $query->count());
+
+        foreach ($query->each() as $task) {
+
+            $task->project->addTeam($task->assignTo, $task->project->manager_id == $task->assign_to_id ? 0 : 1);
         }
     }
 }

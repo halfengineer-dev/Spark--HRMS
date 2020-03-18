@@ -111,18 +111,28 @@ class Project extends \app\components\TActiveRecord
 
     public function addOwner()
     {
-        $projectteam = new Team();
-        $user = \Yii::$app->user->identity;
-        $projectteam->user_id = $user->id;
-        $projectteam->role_id = 1;
-        $projectteam->project_id = $this->id;
-        $projectteam->save();
+        $this->addTeam(\Yii::$app->user->identity, 0);
     }
 
-    public function isInTeam()
+    public function addTeam($user, $role = 1)
     {
+        if (! $user->isActive() || $this->isInTeam($user->id))
+            return;
+        $projectteam = new Team();
+        $projectteam->loadDefaultValues();
+        $projectteam->user_id = $user->id;
+        $projectteam->role_id = $role;
+        $projectteam->project_id = $this->id;
+        return $projectteam->save();
+    }
+
+    public function isInTeam($user_id = null)
+    {
+        if ($user_id == null) {
+            $user_id = \Yii::$app->user->identity->id;
+        }
         $query = Team::find()->where([
-            'user_id' => \Yii::$app->user->identity->id
+            'user_id' => $user_id
         ])->andWhere([
             'project_id' => $this->id
         ]);

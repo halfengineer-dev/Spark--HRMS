@@ -120,9 +120,8 @@ class ProjectController extends TController
         if ($count > 0) {
             foreach ($tasksQuery->each() as $task) {
                 $task->state_id = Task::STATE_CLOSED;
-                if  (! $task->save(false))
-                {
-                    $count--;
+                if (! $task->save(false)) {
+                    $count --;
                 }
             }
             Yii::$app->session->setFlash('success', $count . '  task(s) have been marked closed successfully!');
@@ -404,7 +403,9 @@ class ProjectController extends TController
     public function actionAssign($id, $action = null, $user = null)
     {
         $model = $this->findModel($id);
-
+        if (! $model->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'project state not valid.'));
+        }
         if (isset($action) && $action == 'remove') {
             $model->removeTeam($user);
             $this->redirect($model->getUrl());
@@ -425,23 +426,20 @@ class ProjectController extends TController
                 'u.id' => $subQuery
             ]
         ]);
-       // $dataProvider->query->joinWith('tasks as t');
-      //  $dataProvider->query->select(['*','COUNT(t.id) as c']);
-//         $dataProvider->query->andWhere([
-//             'in',
-//             't.state_id',
-//             [
-//                 Task::STATE_ASSIGNED,
-//                 Task::STATE_INPROGRESS,
-//                 Task::STATE_NEW
-//             ]
-//         ]);
-       // $dataProvider->query->orderBy('c ASC');
-       // $dataProvider->sort = false;
-        $model->checkRelatedData([
-            'project_id' => Project::class,
-            'user_id' => User::class
-        ]);
+        // $dataProvider->query->joinWith('tasks as t');
+        // $dataProvider->query->select(['*','COUNT(t.id) as c']);
+        // $dataProvider->query->andWhere([
+        // 'in',
+        // 't.state_id',
+        // [
+        // Task::STATE_ASSIGNED,
+        // Task::STATE_INPROGRESS,
+        // Task::STATE_NEW
+        // ]
+        // ]);
+        // $dataProvider->query->orderBy('c ASC');
+        // $dataProvider->sort = false;
+
         $post = Yii::$app->request->post();
         if (isset($post['Team']) && isset($post['Team']['ids'])) {
 
@@ -450,14 +448,9 @@ class ProjectController extends TController
                 Yii::$app->response->format = 'json';
                 $response['status'] = 'NOK';
                 foreach ($teamIds as $teamId) {
-
-                    $new = new Team();
-                    $new->loadDefaultValues();
-                    $new->project_id = $id;
-                    $new->role_id = Yii::$app->user->id;
-                    $new->user_id = $teamId;
-                    if (! $new->save()) {
-                        return $response['status'] = $new->getErrors();
+                    $user = User::findOne($teamId);
+                    if ($user) {
+                        $model->addTeam($user);
                     }
                 }
                 $response['status'] = 'OK';
