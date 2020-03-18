@@ -93,7 +93,7 @@ class TaskController extends TConsoleController
         self::log('Tasks team    : ' . $query->count());
 
         foreach ($query->each() as $task) {
-
+            self::log($task->id. 'Task     project: '. $task->project );
             $task->project->addTeam($task->assignTo, $task->project->manager_id == $task->assign_to_id ? 0 : 1);
         }
     }

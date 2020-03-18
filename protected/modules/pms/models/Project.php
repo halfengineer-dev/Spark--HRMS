@@ -116,8 +116,10 @@ class Project extends \app\components\TActiveRecord
 
     public function addTeam($user, $role = 1)
     {
-        if (! $user->isActive() || $this->isInTeam($user->id))
+        if (! $user->isActive() || $this->isInTeam($user->id)) {
             return;
+        }
+        self::log($this . ' :project   added   user: ' . $user);
         $projectteam = new Team();
         $projectteam->loadDefaultValues();
         $projectteam->user_id = $user->id;
