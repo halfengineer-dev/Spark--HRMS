@@ -60,10 +60,9 @@ class ClientController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1',
-                            '2'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ]
@@ -112,7 +111,6 @@ class ClientController extends TController
         $model = new Client();
         $model->loadDefaultValues();
         $model->state_id = Client::STATE_ACTIVE;
-
 
         $model->checkRelatedData([
             'company_id' => Company::class,
@@ -171,7 +169,7 @@ class ClientController extends TController
 
         $model->email = $old->email;
 
-        //$model->total_paid = $old->total_paid;
+        // $model->total_paid = $old->total_paid;
 
         $model->phone = $old->phone;
 

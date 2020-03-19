@@ -86,7 +86,7 @@ class ReportController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=10000'
+                            '>10000'
                         ]
                     ]
                 ]
