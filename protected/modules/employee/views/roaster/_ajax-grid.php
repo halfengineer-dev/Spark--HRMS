@@ -53,13 +53,13 @@ if (! empty($menu))
             ],
             'working_in_night_shift:boolean',
             'effective_from_date:date',
-            'effective_till_date:date',
-            /*'time_tracking_required',*/
+            // 'effective_till_date:date',
+            /* 'time_tracking_required', */
             'working_hours',
             'leaves_allowed',
             'is_payable:boolean',
             'no_saturday_working',
-            /* 'is_on_site:boolean',*/
+            'is_on_site:boolean',
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
           

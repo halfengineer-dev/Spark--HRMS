@@ -47,11 +47,11 @@ use yii\widgets\Pjax;
             /*'time_tracking_required',*/
             'working_hours',
             'effective_from_date:date',
-            'effective_till_date:date',
+            // 'effective_till_date:date',
             'leaves_allowed',
             'no_saturday_working',
             'is_payable:boolean',
-            /* 'is_on_site:boolean',*/
+            'is_on_site:boolean',
             /* [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
