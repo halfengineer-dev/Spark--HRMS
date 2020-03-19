@@ -70,6 +70,7 @@ abstract class TBaseController extends Controller
                     $ip = Yii::$app->getRequest()->getUserIP();
                     if (! StringHelper::startsWith($ip, '192.168') && ! $roaster->is_on_site) {
                         // Stopp access;
+                        Yii::$app->user->logout();
                         throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
                     }
                 }
