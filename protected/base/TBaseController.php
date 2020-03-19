@@ -14,7 +14,9 @@ namespace app\base;
 use app\models\User;
 use app\modules\pms\models\Client;
 use Yii;
+use yii\helpers\StringHelper;
 use yii\web\Controller;
+use yii\web\HttpException;
 
 abstract class TBaseController extends Controller
 {
@@ -61,7 +63,18 @@ abstract class TBaseController extends Controller
         if (! Yii::$app->user->isGuest) {
             $this->layout = 'main';
         }
-
+        $user = Yii::$app->user->identity;
+        if ($user != null) {
+            $roaster = $user->profile->getCurrentRoaster();
+            if (! $user->hasRank(100000) && ! empty($roaster)) {
+                // check if user not local and onsite not set
+                $ip = Yii::$app->getRequest()->getUserIP();
+                if (! StringHelper::startsWith($ip, '192.168') && ! $roaster->is_on_site) {
+                    // Stopp access;
+                    throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+                }
+            }
+        }
         if (\Yii::$app->controller->route != '/dashboard/index') {
 
             $this->menu[] = array(
