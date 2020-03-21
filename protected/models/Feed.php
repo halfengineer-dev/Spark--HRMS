@@ -336,6 +336,10 @@ class Feed extends \app\components\TActiveRecord
 
     public static function add($obj, $content)
     {
+        //Dont add feed for console updates.
+        if (\Yii::$app instanceof yii\console\Application) {
+            return null;
+        }
         $model = new self();
         $class = get_class($obj);
         $model->model_type = $class;
