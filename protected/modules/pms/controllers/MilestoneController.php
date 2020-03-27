@@ -94,9 +94,7 @@ class MilestoneController extends TController
             if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
-            if (! $project->isActive()) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            }
+
             $searchModel->project_id = $project->id;
             $params['Milestone']['project_id'] = $project->id;
         }
@@ -154,7 +152,7 @@ class MilestoneController extends TController
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             if (! $project->isActive()) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+                throw new HttpException(403, Yii::t('app', 'The requested Project is not active.'));
             }
             
             $model->project_id = $id;

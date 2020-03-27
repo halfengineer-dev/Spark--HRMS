@@ -24,9 +24,25 @@ use yii\helpers\VarDumper;
  * @property User $user
  */
 class LoginHistory extends \app\components\TActiveRecord {
+    
+    public function __toString()
+    {
+        return (string) 'Logged-in ' . $this->getUser() . '  :' . $this->getState();
+    }
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUser()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'user_id'
+        ]);
+    }
+    
     protected function processFeed($insert, $changedAttributes)
     {
-        $msg = 'Logged-in';
+        $msg = 'Logged-in ' . $this->getUser();
         
         if ($this->hasAttribute('id')) {
             $this->updateFeeds($msg);
