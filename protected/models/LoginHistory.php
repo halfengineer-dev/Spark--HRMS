@@ -24,7 +24,8 @@ use yii\helpers\VarDumper;
  * @property User $user
  */
 class LoginHistory extends \app\components\TActiveRecord {
-    
+	const STATE_FAILED = 0;
+	const STATE_SUCCESS = 1;    
     public function __toString()
     {
         return (string) 'Logged-in ' . $this->getUser() . '  :' . $this->getState();
@@ -62,11 +63,7 @@ class LoginHistory extends \app\components\TActiveRecord {
 			if ( YII_DEBUG ) exit ();
 		}
 	}
-	public function __toString() {
-		return ( string ) $this->user_id;
-	}
-	const STATE_FAILED = 0;
-	const STATE_SUCCESS = 1;
+
 	public static function getStateOptions() {
 		return [
 				self::STATE_FAILED=> "Failed",

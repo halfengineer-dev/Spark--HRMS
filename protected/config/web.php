@@ -2,6 +2,11 @@
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 $params = require (__DIR__ . '/params.php');
 
@@ -153,8 +158,7 @@ if (YII_ENV == 'dev') {
         'allowedIPs' => [
             '127.0.0.1',
             '::1',
-            '192.168.10.*',
-            '61.246.7.159'
+            '192.168.10.51',
         ]
     ];
     $config['modules']['tugii'] = [
