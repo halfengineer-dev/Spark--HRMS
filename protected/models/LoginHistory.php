@@ -28,7 +28,7 @@ class LoginHistory extends \app\components\TActiveRecord {
 	const STATE_SUCCESS = 1;    
     public function __toString()
     {
-        return (string) 'Logged-in ' . $this->getUser() . '  :' . $this->getState();
+        return (string) 'Logged-in ' . $this->user . '  :' . $this->getState();
     }
     /**
      *
