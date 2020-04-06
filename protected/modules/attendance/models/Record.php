@@ -868,6 +868,9 @@ class Record extends \app\components\TActiveRecord
                             $attendence->state_id = $attendence->getAttendanceState();
                         }
                     }
+                    if ($dayname == 'Sunday' || $dayname == 'Saturday') {
+                        $attendence->state_id = Record::STATE_WEEKLY_OFF;
+                    }
                     $attendence->type_id = self::TYPE_AUTO;
                     $attendence->getTotalTime();
                     $attendence->save();
