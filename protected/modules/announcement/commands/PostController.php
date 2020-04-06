@@ -1,12 +1,12 @@
 <?php
 namespace app\modules\announcement\commands;
 
+use app\components\TConsoleController;
 use app\models\EmailQueue;
 use app\modules\announcement\models\Post;
 use app\modules\announcement\models\PostUser;
-use yii\base\Controller;
 
-class PostController extends Controller
+class PostController extends TConsoleController
 {
 
     /**
