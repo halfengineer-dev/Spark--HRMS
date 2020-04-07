@@ -62,6 +62,7 @@ cmd($application, 'training/session/reminder');
 
 // Finance
 cmd($application, 'finance/currency/sync');
+cmd($application, 'payroll/reset/summary');
 
 // Report
 cmd($application, 'report/assignment/daily');
