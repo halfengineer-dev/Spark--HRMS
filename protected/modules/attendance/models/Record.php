@@ -726,52 +726,56 @@ class Record extends \app\components\TActiveRecord
             ])->one();
             foreach ($active_users->each() as $active_user) {
 
-                $attendence = Record::findOne([
+                $previousDayAttendence = Record::findOne([
                     'day' => $previousDate,
                     'user_id' => $active_user->id
                 ]);
 
+                if ($previousDayAttendence == null || $previousDayAttendence->type_id == self::TYPE_MANUAL || $previousDayAttendence->is_verified) {
+                    self::log("MANUAL or Verified so skipping  user :$active_user  Attandance date: " . $previousDate);
+                    continue;
+                }
+
                 $previousDateDay = date('l', strtotime($previousDate));
                 if ($previousDateDay != "Sunday") {
-                    if ($attendence != null && ! ($attendence->is_verified) && $attendence->type_id == self::TYPE_AUTO) {
-                        self::log("Updating user :$active_user Attandance date: " . $previousDate);
-                        // / if is not saturday and total time is greater than zero .
-                        if ($previousDateDay != 'Saturday') {
-                            $attendence->state_id = $attendence->getAttendanceState();
-                        } else {
-                            // / if is saturday get attendance according to saturday roaster created for the employee
-                            $attendence->state_id = $attendence->getSaturdayAttendanceState();
-                            $roaster = $active_user->profile->getCurrentRoaster();
-                            if (! empty($roaster)) {
-                                if ($roaster->no_saturday_working > 0) {
-                                    if ($attendence->getMonthPresentSaturday() > $roaster->no_saturday_working && $roaster->is_payable == ROASTER::PAYABLE) {
-                                        $attendence->state_id = $attendence->getSaturdayAttendanceState();
-                                    }
-                                }
-                                $attendence->state_id = $attendence->getAttendanceState();
-                            }
-                        }
-                        // // Attendance check if marked holiday in calendar
-                        if ($holiday) {
-                            if ($holiday->is_working == Holiday::IS_NOT_WORKING) {
-                                $attendence->state_id = Record::STATE_OFFICIAL_OFF;
-                                // // Attendance if is holiday and record is there
-                                if ($attendence->total_time > 0) {
-                                    $attendence->state_id = $attendence->getSaturdayAttendanceState();
+                    self::log("Updating user :$active_user Attandance date: " . $previousDate);
+                    // / if is not saturday and total time is greater than zero .
+                    if ($previousDateDay != 'Saturday') {
+                        $previousDayAttendence->state_id = $previousDayAttendence->getAttendanceState();
+                    } else {
+                        // / if is saturday get attendance according to saturday roaster created for the employee
+                        $previousDayAttendence->state_id = $previousDayAttendence->getSaturdayAttendanceState();
+                        $roaster = $active_user->profile->getCurrentRoaster();
+                        if (! empty($roaster)) {
+                            if ($roaster->no_saturday_working > 0) {
+                                if ($previousDayAttendence->getMonthPresentSaturday() > $roaster->no_saturday_working && $roaster->is_payable == ROASTER::PAYABLE) {
+                                    $previousDayAttendence->state_id = $previousDayAttendence->getSaturdayAttendanceState();
                                 }
                             }
-                            // // Attendance if is holiday is marked working
-                            if ($holiday->is_working == Holiday::IS_WORKING) {
-                                echo $attendence->user_id;
-                                $attendence->state_id = $attendence->getAttendanceState();
-                            }
+                            $previousDayAttendence->state_id = $previousDayAttendence->getAttendanceState();
                         }
-                        $attendence->save();
                     }
+                    // // Attendance check if marked holiday in calendar
+                    if ($holiday) {
+                        if ($holiday->is_working == Holiday::IS_NOT_WORKING) {
+                            $previousDayAttendence->state_id = Record::STATE_OFFICIAL_OFF;
+                            // // Attendance if is holiday and record is there
+                            if ($previousDayAttendence->total_time > 0) {
+                                $previousDayAttendence->state_id = $previousDayAttendence->getSaturdayAttendanceState();
+                            }
+                        }
+                        // // Attendance if is holiday is marked working
+                        if ($holiday->is_working == Holiday::IS_WORKING) {
+                            echo $previousDayAttendence->user_id;
+                            $previousDayAttendence->state_id = $previousDayAttendence->getAttendanceState();
+                        }
+                    }
+                    $previousDayAttendence->save();
                 } else {
-                    if ($attendence != null && $attendence->getWeekLeaves() > 2) {
-                        $attendence->state_id = Record::STATE_ABSENT;
-                        $attendence->save();
+                    if ($previousDayAttendence != null && $previousDayAttendence->getWeekLeaves() > 2) {
+                        self::log("changing   :$active_user  Attandance STATE_ABSENT  Sunday date: " . $previousDate);
+                        $previousDayAttendence->state_id = Record::STATE_ABSENT;
+                        $previousDayAttendence->save();
                     }
                 }
             }
@@ -845,36 +849,41 @@ class Record extends \app\components\TActiveRecord
                     self::log($e->getTraceAsString());
                 }
             } else {
-                if (! ($attendence->is_verified)) {
-                    if ($attendence->total_time > 0) {
-                        self::log("Updating user attendance for : " . $active_user . " Attandance date: " . $date);
-                        if ($dayname != 'Saturday') {
-                            $attendence->state_id = $attendence->getAttendanceState($attendence);
-                        } else {
-                            $attendence->state_id = $attendence->getSaturdayAttendanceState($attendence);
-                        }
-                    }
-                    // // Attendance check if marked holiday in calendar
-                    if ($is_holiday) {
-                        if ($is_holiday->is_working == Holiday::IS_NOT_WORKING) {
-                            self::log("Check attendance for holiday  on " . $date . " of " . $active_user);
-                            $attendence->state_id = Record::STATE_OFFICIAL_OFF;
-                            if ($attendence->total_time > 0) {
-                                $attendence->state_id = $attendence->getSaturdayAttendanceState();
-                            }
-                        }
-                        if ($is_holiday->is_working == Holiday::IS_WORKING) {
-                            self::log("Check attendance for holiday marked Working of " . $active_user);
-                            $attendence->state_id = $attendence->getAttendanceState();
-                        }
-                    }
-                    if ($dayname == 'Sunday' || $dayname == 'Saturday') {
-                        $attendence->state_id = Record::STATE_WEEKLY_OFF;
-                    }
-                    $attendence->type_id = self::TYPE_AUTO;
-                    $attendence->getTotalTime();
-                    $attendence->save();
+
+                if ($attendence->type_id == self::TYPE_MANUAL || $attendence->is_verified) {
+                    self::log("MANUAL or Verified so skipping  user :$active_user  Attandance date: " . $date);
+
+                    continue;
                 }
+
+                if ($attendence->total_time > 0) {
+                    self::log("Updating user attendance for : " . $active_user . " Attandance date: " . $date);
+                    if ($dayname != 'Saturday') {
+                        $attendence->state_id = $attendence->getAttendanceState($attendence);
+                    } else {
+                        $attendence->state_id = $attendence->getSaturdayAttendanceState($attendence);
+                    }
+                }
+                // // Attendance check if marked holiday in calendar
+                if ($is_holiday) {
+                    if ($is_holiday->is_working == Holiday::IS_NOT_WORKING) {
+                        self::log("Check attendance for holiday  on " . $date . " of " . $active_user);
+                        $attendence->state_id = Record::STATE_OFFICIAL_OFF;
+                        if ($attendence->total_time > 0) {
+                            $attendence->state_id = $attendence->getSaturdayAttendanceState();
+                        }
+                    }
+                    if ($is_holiday->is_working == Holiday::IS_WORKING) {
+                        self::log("Check attendance for holiday marked Working of " . $active_user);
+                        $attendence->state_id = $attendence->getAttendanceState();
+                    }
+                }
+                if ($dayname == 'Sunday' || $dayname == 'Saturday') {
+                    $attendence->state_id = Record::STATE_WEEKLY_OFF;
+                }
+                $attendence->type_id = self::TYPE_AUTO;
+                $attendence->getTotalTime();
+                $attendence->save();
             }
         }
     }
