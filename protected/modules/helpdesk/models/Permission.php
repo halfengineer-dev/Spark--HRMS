@@ -795,4 +795,12 @@ class Permission extends \app\components\TActiveRecord
 
         return $html;
     }
+    public function getPermissions()
+    {
+        $query = self::find()->alias('l')->where([
+            'created_by_id' => $this->created_by_id,
+            'helpdesk_id' => $this->helpdesk_id
+        ]);
+        return $query;
+    }
 }

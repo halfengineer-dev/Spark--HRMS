@@ -23,39 +23,39 @@ $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
-    <div class="card">
-         <div class="ticket-view">
+	<div class="card">
+		<div class="ticket-view">
             <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
       </div>
-    </div>
+	</div>
 
-    <div class="card">
-        <div class="card-body">
-            <div class="row">
-            <div class="col-sm-6">
+	<div class="card">
+		<div class="card-body">
+			<div class="row">
+				<div class="col-sm-6">
                
                 <?php
-    if ($model->conclusion != null) {
-        ?>      <div class="card-header">
-                            <h4>Conclusion :</h4>
-                        </div>
-                        <div class="card-body">
-                            <p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
-                        </div>
+                if ($model->conclusion != null) {
+                    ?>      <div class="card-header">
+						<h4>Conclusion :</h4>
+					</div>
+					<div class="card-body">
+						<p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+					</div>
 
-                        <hr />
+					<hr />
                         <?php }?>
                 
                 <div class="card-header">
-                            <h4>Description :</h4>
-                        </div>
-                        <div class="card-body">
+						<h4>Description :</h4>
+					</div>
+					<div class="card-body">
                         <?php  echo HtmlPurifier::process($model->description);?>
                         </div>
 
-            </div>
+				</div>
 
-            <div class="col-sm-6">
+				<div class="col-sm-6">
         
     <?php
 
@@ -111,12 +111,12 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 </div>
-</div>
+			</div>
 
-        </div>
+		</div>
 
-    </div>
-    <div class="card">
+	</div>
+	<div class="card">
         
        <?php
 
@@ -129,22 +129,24 @@ $this->params['breadcrumbs'][] = (string) $model;
 
     </div>
 
-    <div class="card">
-        <div class="card-body">
-            <div class="ticket-panel">
+	<div class="card">
+		<div class="card-body">
+			<div class="ticket-panel">
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
-if (User::isAdmin() || User::hasDepartment("HR") || User::hasDepartment("IT"))
+if (User::isAdmin() || User::hasDepartment("HR") || User::hasDepartment("IT")) {
     $this->context->addPanel('Tickets', 'tickets', 'Ticket', $model, null, false);
+}
+$this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
+$this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
                 </div>
-        </div>
-    </div>
+		</div>
+	</div>
 
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
