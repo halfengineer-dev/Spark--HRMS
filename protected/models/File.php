@@ -313,14 +313,16 @@ class File extends \app\components\TActiveRecord
 
     public static function add($model, $data = null, $filename = null)
     {
-        $old = File::find()->where([
-            'model_type' => get_class($model),
-            'model_id' => $model->id,
-            'name' => basename($filename)
-        ])->one();
+        if (isset($filename)) {
+            $old = File::find()->where([
+                'model_type' => get_class($model),
+                'model_id' => $model->id,
+                'name' => basename($filename)
+            ])->one();
 
-        if ($old) {
-            return $old;
+            if ($old) {
+                return $old;
+            }
         }
         $attachment = new File();
         $attachment->loadDefaultValues();
@@ -365,7 +367,7 @@ class File extends \app\components\TActiveRecord
                 @file_put_contents(UPLOAD_PATH . $filename, $data);
             }
         }
-        $attachment->size = @filesize(UPLOAD_PATH . $filename);
+        $attachment->size = filesize(UPLOAD_PATH . $filename);
         $attachment->key = $filename;
 
         if (! $attachment->save()) {

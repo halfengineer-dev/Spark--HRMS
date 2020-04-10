@@ -7,6 +7,8 @@ use yii\bootstrap\Html;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
+use yii\widgets\ListView;
+use app\models\Feed;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -145,7 +147,18 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 				
 
 	
-	
 			</div>
 	</div>
+
+	<div class="card">
+<?php
+echo ListView::widget([
+    'dataProvider' => Feed::getRecentFeedsWhere([
+        'model_type' => Invoice::class
+    ]),
+    'layout' => "{summary}\n\n{items}",
+    'itemView' => '//feed/_list'
+]);
+?>
+</div>
 </div>

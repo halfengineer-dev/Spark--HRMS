@@ -336,7 +336,7 @@ class Feed extends \app\components\TActiveRecord
 
     public static function add($obj, $content)
     {
-        //Dont add feed for console updates.
+        // Dont add feed for console updates.
         if (\Yii::$app instanceof yii\console\Application) {
             return null;
         }
@@ -381,6 +381,33 @@ class Feed extends \app\components\TActiveRecord
             ]);
         }
 
+        return new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => ($page) ? 5 : 20
+            ],
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+    }
+
+    public static function getRecentFeedsWhere($conditions = [], $page = null)
+    {
+        $query = Feed::find()->cache();
+
+        if (! User::isAdmin()) {
+
+            $query->where([
+                'created_by_id' => \Yii::$app->user->id
+            ]);
+        }
+        if (is_array($conditions)) {
+
+            $query->andWhere($conditions);
+        }
         return new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
