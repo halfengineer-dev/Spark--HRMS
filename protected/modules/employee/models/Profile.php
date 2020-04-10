@@ -451,7 +451,13 @@ class Profile extends \app\components\TActiveRecord
             'employee_id' => 'id'
         ]);
     }
-
+    public function getActiveBank()
+    {
+        return Bank::find()->where( [
+            'employee_id' => $this->id
+        ])->active()->one();
+    }
+    
     /**
      *
      * @return \yii\db\ActiveQuery
