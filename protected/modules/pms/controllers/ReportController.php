@@ -26,7 +26,6 @@ use app\modules\pms\models\Timer;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use app\modules\pms\models\search\Milestone as MilestoneSearch;
 use app\modules\pms\models\search\Project as ProjectSearch;
-use app\modules\pms\models\search\ProjectStatus as ProjectStatusSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\pms\models\search\Timer as TimerSearch;
 use app\modules\qa\models\Request;
