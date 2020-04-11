@@ -52,9 +52,9 @@ abstract class TBaseController extends Controller
     protected $_author = '@jiWebTech';
 
     // nav-left-medium';
-    protected $_pageCaption = 'ProMIS.ONE - A powerful tool to recruit best candidates and build great teams.';
+    protected $_pageCaption = 'ProMIS.ONE - ERP software';
 
-    protected $_pageDescription = 'ProMIS.ONE create a wonderful software platform that directly promote a commercial message to a group of people using email.';
+    protected $_pageDescription = 'ProMIS.ONE ERP software for managing projects, tasks, employees, payroll, helpdesk and more.';
 
     protected $_pageKeywords = 'ProMIS.ONE';
 
