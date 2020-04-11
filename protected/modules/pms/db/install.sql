@@ -11,8 +11,8 @@ SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 DROP TABLE IF EXISTS `tbl_pms_project_type`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_project_type` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `description` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) NOT NULL,
@@ -20,15 +20,15 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project_type` (
   INDEX(`title`),
   KEY `fk_pms_project_type_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_pms_project_type_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 -- -------------------------------------------
 -- TABLE `tbl_pms_project`
 -- -------------------------------------------
 DROP TABLE IF EXISTS `tbl_pms_project`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci,
+  `title` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
   `client_id` int(11) NOT NULL,
   `is_public` int(11) DEFAULT '0',
   `is_archived` tinyint(1) DEFAULT '0',
@@ -37,14 +37,14 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
   `actual_start_date` datetime DEFAULT NULL,
   `actual_end_date` datetime DEFAULT NULL,
 
-  `conclusion` text COLLATE utf8_unicode_ci,
+  `conclusion` text COLLATE utf8mb4_unicode_ci,
 
   `type_id` int(11) DEFAULT '0',  
   `state_id` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) NOT NULL DEFAULT '1',
   `progress_id` int(11) DEFAULT NULL,
-  `avg_rate` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `total_time` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `avg_rate` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `total_time` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `lead_id` int(11) DEFAULT NULL,
   `old_project_id` int(11) DEFAULT NULL,  
   `manager_id` int(11) NOT NULL ,
@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
   CONSTRAINT `fk_pms_project_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`),
     KEY `fk_pms_project_company_id` (`company_id`),
   CONSTRAINT `fk_pms_project_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_pms_client`
@@ -68,15 +68,15 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
 DROP TABLE IF EXISTS `tbl_pms_client`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_client` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `email` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `total_paid` int(11) DEFAULT NULL,
-  `phone` varchar(32) COLLATE utf8_unicode_ci NOT NULL,
-  `alternate_email` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `company_name` varchar(512) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `skype_id` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `address` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `country` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `phone` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `alternate_email` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `company_name` varchar(512) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `skype_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) NOT NULL DEFAULT '1',
   `created_by_id` int(11) NOT NULL,
@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_client` (
   CONSTRAINT `fk_pms_client_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   KEY `fk_pms_client_company_id` (`company_id`),
   CONSTRAINT `fk_pms_client_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_pms_client_feedback`
@@ -98,7 +98,7 @@ DROP TABLE IF EXISTS `tbl_pms_client_feedback`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_client_feedback` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `project_id` int(11) NOT NULL,
-  `content` text COLLATE utf8_unicode_ci NOT NULL,
+  `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) NOT NULL,
@@ -108,7 +108,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_client_feedback` (
   KEY `fk_client_feedback_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_client_feedback_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_client_feedback_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_pms_client_status`
@@ -118,7 +118,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_client_status` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `date` date NOT NULL,
   `project_id` int(11) NOT NULL,
-  `content` text COLLATE utf8_unicode_ci NOT NULL,
+  `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '1',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
@@ -129,7 +129,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_client_status` (
   KEY `fk_client_status_project_id` (`project_id`),
     CONSTRAINT `fk_client_status_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`),
   CONSTRAINT `fk_client_status_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -138,8 +138,8 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_client_status` (
 DROP TABLE IF EXISTS `tbl_pms_agreement`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_agreement` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `content` text COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `is_scope` tinyint(1) NOT NULL,
   `is_terms` tinyint(1) NOT NULL,
   `is_confidential` tinyint(1) NOT NULL,
@@ -166,7 +166,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_agreement` (
   
   KEY `fk_pms_agreement_client_id` (`client_id`),
   CONSTRAINT `fk_pms_agreement_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -183,7 +183,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_invoice` (
   `transaction` varchar(255) DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
-  `description` text COLLATE utf8_unicode_ci,
+  `description` text COLLATE utf8mb4_unicode_ci,
   `project_id` int(11) NOT NULL,
   `milestone_id` int(11) DEFAULT NULL,
   `client_id` int(11) NOT NULL,
@@ -199,7 +199,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_invoice` (
   CONSTRAINT `fk_pms_invoice_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`),
   KEY `fk_pms_invoice_company_id` (`company_id`),
   CONSTRAINT `fk_pms_invoice_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -208,11 +208,11 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_invoice` (
 DROP TABLE IF EXISTS `tbl_pms_milestone`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_milestone` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
   `project_id` int(11) NOT NULL,
   `code` int(11) NOT NULL,
   `is_extended` int(1) NOT NULL DEFAULT '0',
-  `description` text COLLATE utf8_unicode_ci,
+  `description` text COLLATE utf8mb4_unicode_ci,
   `planned_start_date` date DEFAULT NULL,
   `planned_end_date` date DEFAULT NULL,
   `actual_start_date` datetime DEFAULT NULL,
@@ -232,7 +232,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_milestone` (
   CONSTRAINT `fk_milestone_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_milestone_type` FOREIGN KEY (`type_id`) REFERENCES `tbl_pms_project_type` (`id`),
   CONSTRAINT `fk_milestone_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -250,7 +250,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_platform` (
   PRIMARY KEY (`id`),
   KEY `fk_pms_platform_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_pms_platform_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_pms_project_platform`
@@ -260,7 +260,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project_platform` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `type_id` int(11) NOT NULL,
   `project_id` int(11) NOT NULL,
-  `repo_url` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+  `repo_url` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) DEFAULT NULL,
   `created_on` datetime NOT NULL,
@@ -271,7 +271,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project_platform` (
   CONSTRAINT `fk_project_plateform_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_project_plateform_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`),
   CONSTRAINT `fk_project_plateform_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_pms_platform` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -281,11 +281,11 @@ DROP TABLE IF EXISTS `tbl_pms_project_status`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_project_status` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `date` date NOT NULL,
-  `release_info` text COLLATE utf8_unicode_ci NOT NULL,
-  `work_done` text COLLATE utf8_unicode_ci NOT NULL,
-  `work_pending` text COLLATE utf8_unicode_ci,
+  `release_info` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `work_done` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `work_pending` text COLLATE utf8mb4_unicode_ci,
   `work_time` int(11) NOT NULL,
-  `rate` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `rate` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '1',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `project_id` int(11) NOT NULL DEFAULT '0',
@@ -296,7 +296,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project_status` (
   CONSTRAINT `fk_pms_project_status_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   KEY `fk_project_status_project` (`project_id`),
   CONSTRAINT `fk_project_status_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_pms_project_team`
@@ -314,7 +314,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_team` (
   KEY `fk_pms_team_user` (`user_id`),
   CONSTRAINT `fk_pms_team_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_pms_team_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`) 
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_pms_release_sheet_item`
@@ -327,7 +327,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_release_sheet_item` (
   `platform_id` int(11) DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
-  `comment` text COLLATE utf8_unicode_ci,
+  `comment` text COLLATE utf8mb4_unicode_ci,
   `release_sheet_id` int(11) NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
@@ -335,7 +335,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_release_sheet_item` (
   KEY `fk_release_sheet_item_create_user` (`created_by_id`),
   CONSTRAINT `fk_release_sheet_item_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_release_sheet_item_project_id` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_pms_task_type`
@@ -343,8 +343,8 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_release_sheet_item` (
 DROP TABLE IF EXISTS `tbl_pms_task_type`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_task_type` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `description` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) NOT NULL,
@@ -352,7 +352,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_task_type` (
   INDEX(`title`),
   KEY `fk_pms_task_type_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_pms_task_type_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_pms_task`
@@ -360,8 +360,8 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_task_type` (
 DROP TABLE IF EXISTS `tbl_pms_task`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_task` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci,
+  `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
   `project_id` int(11) NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
@@ -369,7 +369,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_task` (
   `test_request_id` int(11) DEFAULT NULL,
   `milestone_id` int(11) DEFAULT NULL,
   `duplicate_id` int(11) DEFAULT NULL,
-  `conclusion` varchar(256) COLLATE utf8_unicode_ci,
+  `conclusion` varchar(256) COLLATE utf8mb4_unicode_ci,
   `priority_id` int(11) NOT NULL DEFAULT '0',
   `planned_start_date` datetime DEFAULT NULL,
   `planned_end_date` datetime DEFAULT NULL,
@@ -390,7 +390,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_task` (
   CONSTRAINT `fk_pms_task_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`),
   CONSTRAINT `fk_pms_task_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_pms_task_assign_to_id` FOREIGN KEY (`assign_to_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_pms_task_link`
@@ -401,13 +401,13 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_task_link` (
   `task_id` int(11) NOT NULL,
   `link_type_id` int(11) NOT NULL,
   `link_task_id` int(11) NOT NULL,
-  `description` text COLLATE utf8_unicode_ci,
+  `description` text COLLATE utf8mb4_unicode_ci,
   PRIMARY KEY (`id`),
   KEY `fk_pms_task_link_task` (`task_id`),
   KEY `fk_pms_task_link_linked_task` (`link_task_id`),
   CONSTRAINT `fk_task_link_task` FOREIGN KEY (`link_task_id`) REFERENCES `tbl_pms_task` (`id`),
   CONSTRAINT `fk_task_task` FOREIGN KEY (`task_id`) REFERENCES `tbl_pms_task` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 -- -------------------------------------------
 -- TABLE `tbl_pms_timer`
 -- -------------------------------------------
@@ -426,7 +426,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_timer` (
   CONSTRAINT `fk_pms_timer_task` FOREIGN KEY (`task_id`) REFERENCES `tbl_pms_task` (`id`),
   KEY `fk_pms_timer_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_pms_timer_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -445,7 +445,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_skill_project` (
   KEY `fk_pms_skill_project_project` (`project_id`),
   CONSTRAINT `fk_pms_skill_project_skill` FOREIGN KEY (`skill_id`) REFERENCES `tbl_skill` (`id`),
   CONSTRAINT `fk_pms_skill_project_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -454,13 +454,13 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_skill_project` (
 DROP TABLE IF EXISTS `tbl_pms_project_report`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_project_report` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `content` text COLLATE utf8_unicode_ci NOT NULL,
-  `learnings` text COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `learnings` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `show_in_portfolio` tinyint(1) NOT NULL DEFAULT '1',
-  `demo_links` text COLLATE utf8_unicode_ci DEFAULT NULL,
+  `demo_links` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `project_id` int(11) NOT NULL,  
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
@@ -470,7 +470,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project_report` (
   KEY `fk_pms_project_report_create_user` (`created_by_id`),
   CONSTRAINT `fk_pms_project_report_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_pms_project_report_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -479,8 +479,8 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project_report` (
 DROP TABLE IF EXISTS `tbl_pms_meeting`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_meeting` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `project_id` int(11) NOT NULL,
   `date` datetime NOT NULL,
   `room_id` int(11) NOT NULL,
@@ -494,7 +494,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_meeting` (
   KEY `fk_pms_meeting_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_pms_meeting_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_pms_meeting_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
