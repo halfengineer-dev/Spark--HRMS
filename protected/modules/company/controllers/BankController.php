@@ -1,27 +1,28 @@
 <?php
 /**
- *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  *
  * All Rights Reserved.
  * Proprietary and confidential :  All information contained herein is, and remains
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\company\controllers;
 
-use app\components\TActiveForm;
-use app\components\TController;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
-use app\models\User;
+use Yii;
 use app\modules\company\models\Bank;
 use app\modules\company\models\Company;
 use app\modules\company\models\search\Bank as BankSearch;
-use Yii;
-use yii\web\HttpException;
+use app\components\TController;
 use yii\web\NotFoundHttpException;
+
+use app\models\User;
+use yii\web\HttpException;
+use app\components\TActiveForm;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * BankController implements the CRUD actions for Bank model.
@@ -41,14 +42,22 @@ class BankController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete',
-                            'mass',
+                            'delete'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
                             'index',
                             'add',
                             'view',
                             'update',
                             'clone',
-                            'ajax'
+                            'ajax',
+                            'mass'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -155,6 +164,13 @@ class BankController extends TController
         ]);
     }
 
+    /**
+     * Clone an existing Bank model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
     public function actionClone($id)
     {
         $old = $this->findModel($id);
@@ -171,13 +187,21 @@ class BankController extends TController
 
         $model->ifsc_code = $old->ifsc_code;
 
-        $model->branch = $old->branch;
+        $model->bank_key = $old->bank_key;
+
+        $model->bank_name = $old->bank_name;
 
         $model->address = $old->address;
 
         $model->type_id = $old->type_id;
+        // $model->state_id = $old->state_id
+        $model->state_id = $old->state_id;
+        // $model->created_on = $old->created_on
+        $model->created_on = $old->created_on;
 
         $model->company_id = $old->company_id;
+        // $model->created_by_id = $old->created_by_id
+        $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -303,7 +327,7 @@ class BankController extends TController
                             'clear'
                         ],
                         'htmlOptions' => [
-                            'data-confirm' => "Are you sure to delete all items?"
+                            'data-confirm' => "Are you sure to delete these items?"
                         ],
                         'visible' => User::isAdmin()
                     ];
@@ -343,12 +367,9 @@ class BankController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
+                            'label' => '<span class="glyphicon glyphicon-file">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ]
+                            'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
                         );
                         $this->menu['update'] = [

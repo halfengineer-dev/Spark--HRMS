@@ -6,24 +6,21 @@ use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\modules\company\models\Bank */
 
-/* $this->title = Yii::t('app', 'Add');*/
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Companies'), 'url' => ['/company']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Banks'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 
 <div class="wrapper">
 	<div class="card">
-
-		<div
-			class="bank-create">
-	<?=  \app\components\PageHeader::widget(); ?>
-</div>
-
+		<div class="bank-create">
+			<?=  \app\components\PageHeader::widget(); ?>
+		</div>
 	</div>
 
 	<div class="content-section clearfix card">
-
-		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
+		<?= $this->render ( '_form', [ 'model' => $model ] )?>
+	</div>
 </div>
 
 

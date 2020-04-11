@@ -1,20 +1,19 @@
 <?php
 /**
- *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  *
  * All Rights Reserved.
  * Proprietary and confidential :  All information contained herein is, and remains
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\company\models;
 
+use Yii;
 use app\models\User;
 use app\modules\finance\models\BankSummary as FinanceBankSummary;
-use Yii;
-use yii\helpers\StringHelper;
 
 /**
  * This is the model class for table "tbl_company_bank".
@@ -24,7 +23,8 @@ use yii\helpers\StringHelper;
  * @property string $debit_account_no
  * @property string $swift_code
  * @property string $ifsc_code
- * @property string $branch
+ * @property string $bank_key
+ * @property string $bank_name
  * @property string $address
  * @property integer $type_id
  * @property integer $state_id
@@ -82,9 +82,9 @@ class Bank extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "success",
-            self::STATE_ACTIVE => "primary",
-            self::STATE_DELETED => "info"
+            self::STATE_INACTIVE => "secondary",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -96,7 +96,7 @@ class Bank extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DELETED => "Delete"
         ];
     }
 
@@ -140,7 +140,7 @@ class Bank extends \app\components\TActiveRecord
                     'debit_account_no',
                     'swift_code',
                     'ifsc_code',
-                    'branch',
+                    'bank_name',
                     'address',
                     'created_on',
                     'company_id',
@@ -151,7 +151,6 @@ class Bank extends \app\components\TActiveRecord
             [
                 [
                     'type_id',
-                    'debit_account_no',
                     'state_id',
                     'company_id',
                     'created_by_id'
@@ -170,11 +169,18 @@ class Bank extends \app\components\TActiveRecord
                     'debit_account_no',
                     'swift_code',
                     'ifsc_code',
-                    'branch',
+                    'bank_name',
                     'address'
                 ],
                 'string',
                 'max' => 255
+            ],
+            [
+                [
+                    'bank_key'
+                ],
+                'string',
+                'max' => 32
             ],
             [
                 [
@@ -204,10 +210,17 @@ class Bank extends \app\components\TActiveRecord
                     'debit_account_no',
                     'swift_code',
                     'ifsc_code',
-                    'branch',
-                    'address'
+                    'bank_name',
+                    'address',
+                    'bank_key'
                 ],
                 'trim'
+            ],
+            [
+                [
+                    'bank_name'
+                ],
+                'app\components\validators\TNameValidator'
             ],
             [
                 [
@@ -238,7 +251,8 @@ class Bank extends \app\components\TActiveRecord
             'debit_account_no' => Yii::t('app', 'Current Account No'),
             'swift_code' => Yii::t('app', 'SWIFT Code'),
             'ifsc_code' => Yii::t('app', 'IFSC Code'),
-            'branch' => Yii::t('app', 'Branch'),
+            'bank_key' => Yii::t('app', 'Bank Key'),
+            'bank_name' => Yii::t('app', 'Bank Name'),
             'address' => Yii::t('app', 'Address'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
@@ -301,13 +315,14 @@ class Bank extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
+
         $relations['FinanceBankSummaries'] = [
             'financeBankSummaries',
             'FinanceBankSummary',
             'id',
             'bank_account_id'
         ];
-        $relations['id'] = [
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
@@ -336,9 +351,7 @@ class Bank extends \app\components\TActiveRecord
         if (! parent::beforeDelete()) {
             return false;
         }
-        FinanceBankSummary::deleteRelatedAll([
-            'bank_account_id' => $this->id
-        ]);
+        FinanceBankSummary::deleteRelatedAll(['bank_account_id'=>$this->id]);
         return true;
     }
 
@@ -360,7 +373,8 @@ class Bank extends \app\components\TActiveRecord
         $json['debit_account_no'] = $this->debit_account_no;
         $json['swift_code'] = $this->swift_code;
         $json['ifsc_code'] = $this->ifsc_code;
-        $json['branch'] = $this->branch;
+        $json['bank_key'] = $this->bank_key;
+        $json['bank_name'] = $this->bank_name;
         $json['address'] = $this->address;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
@@ -378,7 +392,7 @@ class Bank extends \app\components\TActiveRecord
                 }
                 $json['company'] = $relationData;
             } else {
-                $json['Company'] = $list;
+                $json['company'] = $list;
             }
             // createdBy
             $list = $this->createdBy;
@@ -390,7 +404,19 @@ class Bank extends \app\components\TActiveRecord
                 }
                 $json['createdBy'] = $relationData;
             } else {
-                $json['CreatedBy'] = $list;
+                $json['createdBy'] = $list;
+            }
+            // financeBankSummaries
+            $list = $this->financeBankSummaries;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['financeBankSummaries'] = $relationData;
+            } else {
+                $json['financeBankSummaries'] = $list;
             }
         }
         return $json;
@@ -412,10 +438,11 @@ class Bank extends \app\components\TActiveRecord
             $model->debit_account_no = $faker->text(10);
             $model->swift_code = $faker->text(10);
             $model->ifsc_code = $faker->text(10);
-            $model->branch = $faker->text(10);
+            $model->bank_key = $faker->text(10);
+            $model->bank_name = $faker->name;
             $model->address = $faker->text(10);
             $model->type_id = 0;
-            $model->state_id = 0;
+            $model->state_id = $states[rand(0, count($states))];
             $model->company_id = 1;
             $model->save();
         }
@@ -437,7 +464,9 @@ class Bank extends \app\components\TActiveRecord
 
             $model->ifsc_code = isset($item['ifsc_code']) ? $item['ifsc_code'] : $faker->text(10);
 
-            $model->branch = isset($item['branch']) ? $item['branch'] : $faker->text(10);
+            $model->bank_key = isset($item['bank_key']) ? $item['bank_key'] : $faker->text(10);
+
+            $model->bank_name = isset($item['bank_name']) ? $item['bank_name'] : $faker->name;
 
             $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
 
