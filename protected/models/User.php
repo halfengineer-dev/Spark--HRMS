@@ -116,32 +116,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public $search;
 
-    const STATE_ABSENT = 0;
-
-    const STATE_PRESENT = 1;
-
-    const STATE_OFFICIAL_OFF = 2;
-
-    const STATE_LEAVE = 3;
-
-    const STATE_HALFDAY = 4;
-
-    const STATE_SHORTLEAVE = 5;
-
-    const STATE_REVIEW = 6;
-
-    const STATE_WEEKLY_OFF = 7;
-
-    const STATE_EXTRA_PAYABLE = 8;
-
-    const STATE_EPH = 9;
-
-    const STATE_UNAPPROVED_HD = 10;
-
-    const STATE_EPSL = 11;
-
-    const STATE_NOT_EXTRA_PAYABLE = 12;
-
     const STATE_INACTIVE = 0;
 
     const STATE_ACTIVE = 1;
@@ -190,53 +164,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             self::STATE_BANNED => "Banned",
             self::STATE_DELETED => "Deleted"
         ];
-    }
-
-    public static function getUserStateOptions()
-    {
-        return [
-            self::STATE_ABSENT => "Absent",
-            self::STATE_PRESENT => "Present",
-            self::STATE_OFFICIAL_OFF => "Official Off",
-            self::STATE_LEAVE => "Leave",
-            self::STATE_HALFDAY => "Approved Half Day",
-            self::STATE_SHORTLEAVE => "Short Leave",
-            self::STATE_REVIEW => "Review",
-            self::STATE_WEEKLY_OFF => "Weekly Off",
-            self::STATE_EXTRA_PAYABLE => "Extra Payable",
-            self::STATE_EPH => "Extra Payable Halfday",
-            self::STATE_UNAPPROVED_HD => "Unapproved Half Day",
-            self::STATE_EPSL => "Extra Payable Short Leave",
-            self::STATE_NOT_EXTRA_PAYABLE => "Not Extra Payable"
-        ];
-    }
-
-    public function getUserStateBadge()
-    {
-        $list = [
-            self::STATE_ABSENT => "secondary",
-            self::STATE_PRESENT => "success",
-            self::STATE_OFFICIAL_OFF => "primary",
-            self::STATE_LEAVE => "info",
-            self::STATE_HALFDAY => "info",
-            self::STATE_SHORTLEAVE => "success",
-            self::STATE_REVIEW => "danger",
-            self::STATE_WEEKLY_OFF => "secondary",
-            self::STATE_EXTRA_PAYABLE => "primary",
-            self::STATE_EPH => "danger",
-            self::STATE_UNAPPROVED_HD => "primary",
-            self::STATE_EPSL => "success",
-            self::STATE_NOT_EXTRA_PAYABLE => "primary"
-        ];
-        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getUserState(), [
-            'class' => 'badge badge-' . $list[$this->state_id]
-        ]) : 'Not Defined';
-    }
-
-    public function getUserState()
-    {
-        $list = self::getUserStateOptions();
-        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
     public function getState()

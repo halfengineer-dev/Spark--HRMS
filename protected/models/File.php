@@ -227,6 +227,9 @@ class File extends \app\components\TActiveRecord
 
     public function beforeDelete()
     {
+        if (! parent::beforeDelete()) {
+            return false;
+        }
         $path = $this->getFullPath();
         self::log("File full Path:" . $path);
         if (is_file($path)) {
@@ -349,9 +352,10 @@ class File extends \app\components\TActiveRecord
 
             if ($data instanceof UploadedFile) {
                 $attachment->name = $data->basename . '.' . $data->extension;
-                $filename = $dir . '/' . $attachment->model_id . '_' . $attachment->name;
+                $filename = $attachment->model_id . '_' . $attachment->name;
 
                 $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
+                $filename = $dir . '/' . $filename;
                 if (is_file(UPLOAD_PATH . $filename)) {
                     unlink(UPLOAD_PATH . $filename);
                 }
@@ -359,8 +363,9 @@ class File extends \app\components\TActiveRecord
             } else {
 
                 $attachment->name = basename($filename);
-                $filename = $dir . '/' . $filename;
                 $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
+
+                $filename = $dir . '/' . $filename;
                 if (is_file(UPLOAD_PATH . $filename)) {
                     unlink(UPLOAD_PATH . $filename);
                 }
@@ -372,7 +377,6 @@ class File extends \app\components\TActiveRecord
 
         if (! $attachment->save()) {
             throw new HttpException(400, Yii::t('app', $attachment->getErrorsString()));
-            return null;
         }
         return $attachment;
     }

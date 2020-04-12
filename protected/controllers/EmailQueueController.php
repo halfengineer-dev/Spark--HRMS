@@ -215,9 +215,7 @@ class EmailQueueController extends TController
     {
         $this->layout = 'guest-out';
         $model = $this->findModel($id, false);
-        $unsubs = new Unsubscribe();
-        $unsubs->email = $model->to_email;
-        $unsubs->save();
+        Unsubscribe::add($model->to_email);
         return $this->render('unsubscribe-view', [
             'model' => $model
         ]);
@@ -227,10 +225,7 @@ class EmailQueueController extends TController
     {
         $this->layout = 'guest-out';
         $model = $this->findModel($id, false);
-        $unsubscribe = Unsubscribe::check($model->to_email);
-        if ($unsubscribe) {
-            $unsubscribe->delete();
-        }
+        Unsubscribe::remove($model->to_email);
         return $this->render('subscribe-view', [
             'model' => $model
         ]);
