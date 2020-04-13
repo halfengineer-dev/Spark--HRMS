@@ -354,7 +354,7 @@ class File extends \app\components\TActiveRecord
                 $attachment->name = $data->basename . '.' . $data->extension;
                 $filename = $attachment->model_id . '_' . $attachment->name;
 
-                $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
+                $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '-', $filename);
                 $filename = $dir . '/' . $filename;
                 if (is_file(UPLOAD_PATH . $filename)) {
                     unlink(UPLOAD_PATH . $filename);
@@ -363,7 +363,7 @@ class File extends \app\components\TActiveRecord
             } else {
 
                 $attachment->name = basename($filename);
-                $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '', $filename);
+                $filename = $attachment->model_id . '_' .preg_replace("/[^A-Za-z0-9\_\-\.]/", '-', $filename);
 
                 $filename = $dir . '/' . $filename;
                 if (is_file(UPLOAD_PATH . $filename)) {
@@ -372,7 +372,7 @@ class File extends \app\components\TActiveRecord
                 @file_put_contents(UPLOAD_PATH . $filename, $data);
             }
         }
-        $attachment->size = filesize(UPLOAD_PATH . $filename);
+        $attachment->size = @filesize(UPLOAD_PATH . $filename);
         $attachment->key = $filename;
 
         if (! $attachment->save()) {
