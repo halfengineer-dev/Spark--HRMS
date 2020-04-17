@@ -838,7 +838,7 @@ class UserStatus extends \app\components\TActiveRecord
             if (! empty($project->work_pending))
                 $this->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
         }
-        return $projects->sum('actual_time');
+        return $projects->sum('work_time');
     }
 
     public function todayTicketTime($date = null)
