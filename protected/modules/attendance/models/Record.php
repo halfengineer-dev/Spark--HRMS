@@ -20,6 +20,7 @@ use yii\data\ActiveDataProvider;
 use attendance;
 use app\modules\employee\models\Roaster;
 use app\modules\comment\models\Comment;
+use app\modules\pms\models\ProjectStatus;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -1130,7 +1131,26 @@ class Record extends \app\components\TActiveRecord
         ]);
         return $query->count();
     }
-
+    public function getProjectStatus()
+    {
+        return ProjectStatus::find()->where([
+            'created_by_id' => $this->user_id
+        ])->andWhere([
+            'date'=> $this->day
+            
+        ]);
+        
+    }
+    public function getUserStatus()
+    {
+        return UserStatus::find()->where([
+            'created_by_id' => $this->user_id
+        ])->andWhere([
+            'date'=> $this->day
+            
+        ]);
+        
+    }
     public function getUserStatusTime()
     {
         $query = UserStatus::find()->where([

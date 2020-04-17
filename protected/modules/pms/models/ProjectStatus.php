@@ -11,7 +11,6 @@
  */
 namespace app\modules\pms\models;
 
-use app\models\Department;
 use app\models\Feed;
 use app\models\User;
 use app\modules\gitlab\models\Commit;

@@ -8,12 +8,31 @@ use app\components\TConsoleController;
 class BankController extends TConsoleController
 {
 
-    public function actionSync($reset = false)
+    public function actionSyncAll($reset = false)
     {
-        self::log( __FUNCTION__. 'Sync Bank');
+        self::log(__FUNCTION__ . 'Sync Bank');
+
+        $banksQuery = Bank::find()->active();
+        foreach ($banksQuery->each() as $bank)
+            try {
+                self::log("Sync " . $bank->id);
+                $bank->getBankApi();
+            } catch (Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+            }
+    }
+
+    public function actionSyncBank($id)
+    {
+        self::log(__FUNCTION__ . 'Sync Bank' . $id);
         self::log("Sync ");
-        $banks = Bank::find()->active()->all();
-        foreach ( $banks  as $bank)
+        $bank = Bank::findOne($id);
+
+        if ( $bank == null )
+        {
+            return 0;
+        }
         try {
             $bank->getBankApi();
         } catch (Exception $e) {

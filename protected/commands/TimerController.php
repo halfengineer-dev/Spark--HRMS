@@ -48,5 +48,42 @@ class TimerController extends TConsoleController
 
         return true;
     }
+
+    public function actionAutoStatusAttendance()
+    {
+        self::log(__FUNCTION__ . ' adding  User Status');
+        $query = User::findActive();
+        foreach ($query->each() as $user) {
+            self::log('User  Found: ' . $user);
+            $lastUserStatus = $user->getUserStatuses()
+                ->andWhere([
+                'date' => date('Y-m-d', strtotime('-1 day'))
+            ])
+                ->one();
+            if ($lastUserStatus == null) {
+                $lastProjectsStatus = $user->getPmsProjectStatuses()
+                    ->andWhere([
+                    'date' => date('Y-m-d', strtotime('-1 day'))
+                ])
+                    ->all();
+
+                foreach ($lastProjectsStatus->each() as $dayProjectStatus) {
+                    self::log($dayProjectStatus->date . ' Status: ' . $dayProjectStatus->createdBy);
+                }
+            }
+            if ($lastUserStatus == null) {
+                if ($dayStatus->areAllProjectStatusApproved() && $dayStatus->work_time >= (8.5 * 3600)) {
+                    $dayStatus->state_id = UserStatus::STATE_APPROVED;
+                    if ($dayStatus->final_time > $dayStatus->getTotalTime(true)) {
+                        $dayStatus->state_id = UserStatus::STATE_REJECTED;
+                        $dayStatus->updateHistory('Daily Status total Time is greater than actual present time so rejected');
+                    }
+                    $dayStatus->save();
+                }
+            }
+        }
+
+        return true;
+    }
 }
 

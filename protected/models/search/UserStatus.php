@@ -49,7 +49,8 @@ class UserStatus extends UserStatusModel
                     'work_pending',
                     'extra_work',
                     'created_on',
-                    'department_id'
+                    'department_id',
+                    'created_by_id',
                 ],
                 'safe'
             ]

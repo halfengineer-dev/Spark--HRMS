@@ -13,6 +13,7 @@ namespace app\modules\company\models;
 
 use Yii;
 use app\models\User;
+use app\components\helpers\TStringHelper;
 use app\modules\finance\models\BankSummary as FinanceBankSummary;
 
 /**
@@ -481,10 +482,11 @@ class Bank extends \app\components\TActiveRecord
     public function getBankApi()
     {
         self::log("getBankApi " . $this);
-        if (! StringHelper::startsWith($this->ifsc_code, 'ICI')) {
+        if (! TStringHelper::startsWith($this->ifsc_code, 'ICI')) {
             return 0;
         }
-        $endpoint = 'https://developerapi.icicibank.com:8443';
+        //https://apigwuat.icicibank.com:8443/api/Corporate/CIB/v1/BalanceInquiry
+        $endpoint =   'https://developerapi.icicibank.com:8443'; //'https://apigwuat.icicibank.com:8443' ;//
         $api = '/api/corporate/CIB/v1/BalanceInquiry/SV';
         $client = new \GuzzleHttp\Client();
 
@@ -494,16 +496,24 @@ class Bank extends \app\components\TActiveRecord
         //"UNIQUEREFERENCENumber": "A628AB4C19111EE8A7D75D45FCDBD000",
         //"AccountNumber": "000401000887XX"
 
+//         "AGGRID":"CUST0247"      
+//         "AGGRNAME":"TOXSL" 
+//         "CORPID":"CIBNEXT"  
+//         "USERID":"CIBTESTING6"  
+//         "ACCOUNTNO":"000405001257"
+
         $res = $client->post( $endpoint . $api, [
             'headers' => [
-                'apikey' => 'l7xx5b4126d3a6da4a85a7be02e6e4edf26d'
+               'apikey' => 'l7xx5b4126d3a6da4a85a7be02e6e4edf26d'
+                // 'apikey' => 'a94887ad0abb4d24b915d7932eb90663'
             ],
             'json' => [
-                "CORPORATEId"=> "CIBNEXTXX",
-                "USERId"=> "31363XX",
-                "AGGREGATORId"=> "AGGR0101XX",
-                "UNIQUEREFERENCENumber"=> "A628AB4C19111EE8A7D75D45FCDBD000",
-                "AccountNumber"=> $this->debit_account_no
+                "CORPORATEId"=>  "CIBNEXTXX",
+                "USERId"=>  "31363XX",
+                "AGGREGATORId"=>  "AGGR0101XX",
+                "UNIQUEREFERENCENumber"=>  "A628AB4C19111EE8A7D75D45FCDBD000",
+                "AccountNumber"=>   $this->debit_account_no
+              
             ]
         ]);
         echo $res->getStatusCode();

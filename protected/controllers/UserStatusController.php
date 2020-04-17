@@ -23,6 +23,7 @@ use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\models\Department;
 
 /**
  * UserStatusController implements the CRUD actions for UserStatus model.
@@ -59,6 +60,15 @@ class UserStatusController extends TController
                         'allow' => true,
                         'groups' => [
                             'HR'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'date'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'PC'
                         ]
                     ],
                     [
@@ -146,6 +156,27 @@ class UserStatusController extends TController
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
+        ]);
+    }
+
+    public function actionDate($date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $searchModel = new UserStatusSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        // $dataProvider->query->joinwith('u.department as d');
+        $dataProvider->query->andWhere([
+            'u.state_id' => User::STATE_ACTIVE,
+            't.date' => $date
+            // 'u.department.type_id' => Department::TYPE_TECHNICAL
+        ]);
+        $this->updateMenuItems();
+        return $this->render('date', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'date' => $date
         ]);
     }
 
@@ -474,6 +505,7 @@ class UserStatusController extends TController
                     ];
                 }
                 break;
+            case 'date':
             case 'pending':
             case 'index':
                 {
@@ -482,6 +514,17 @@ class UserStatusController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $date = Yii::$app->request->getQueryParam('date', date('Y-m-d'));
+                    $date = date('Y-m-d', strtotime('-1 day', strtotime($date)));
+                    $this->menu['date'] = [
+                        'label' => '<span class="glyphicon glyphicon-list">' . $date . '</span>',
+                        'title' => Yii::t('app', 'Date: ' . $date),
+                        'url' => [
+                            'date',
+                            'date' => $date
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
@@ -498,6 +541,7 @@ class UserStatusController extends TController
                     ];
                 }
                 break;
+
             case 'update':
                 {
                     $this->menu['add'] = [
