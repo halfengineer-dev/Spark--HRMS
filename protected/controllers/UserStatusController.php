@@ -228,27 +228,10 @@ class UserStatusController extends TController
         $model->work_pending = "";
         $model->work_time = "00:00:00";
         $model->extra_time = "00:00";
-        $projects = ProjectStatus::find()->where([
-            'created_by_id' => Yii::$app->user->id,
-            'date' => date('Y-m-d')
-        ]);
-
-        $time = 0;
-        foreach ($projects->each() as $project) {
-            if (! empty($project->work_done))
-                $model->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . $project->workTime . "]" . "</h3>" . $project->work_done;
-            if (! empty($project->work_pending))
-                $model->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
-
-            $time += $project->work_time;
-        }
-
+        
+        $time += $model->todayTaskTime();
         $time += $model->todayTicketTime();
         $time += $model->todayPermissionTime();
-
-        if ($projects != null && $projects->count() == 0) {
-            $model->addError('work_time', 'Please submit your project status first.');
-        }
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

@@ -339,7 +339,7 @@ class UserStatus extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        
+
         // TODO : start here
         if (\Yii::$app instanceof yii\console\Application)
             return true;
@@ -820,14 +820,38 @@ class UserStatus extends \app\components\TActiveRecord
         ], true);
     }
 
-    public function todayTicketTime()
+    public function todayTaskTime($date = null)
     {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $projects = ProjectStatus::find()->where([
+            'created_by_id' => Yii::$app->user->id,
+            'date' => $date
+        ]);
+        if ($projects != null && $projects->count() == 0) {
+            $this->addError('work_time', 'Please submit your project status first.');
+        }
+        foreach ($projects->each() as $project) {
+            if (! empty($project->work_done))
+                $this->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . $project->workTime . "]" . "</h3>" . $project->work_done;
+            if (! empty($project->work_pending))
+                $this->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
+        }
+        return $projects->sum('actual_time');
+    }
+
+    public function todayTicketTime($date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
         $query = Ticket::getMy();
 
         $query->andWhere([
             'like',
             'DATE(`end_date`)',
-            date('Y-m-d')
+            $date
         ]);
         $query->andWhere([
             'in',
@@ -847,14 +871,17 @@ class UserStatus extends \app\components\TActiveRecord
         return $work_time == null ? 0 : $work_time;
     }
 
-    public function todayPermissionTime()
+    public function todayPermissionTime($date = null)
     {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
         $query = Permission::getMy();
 
         $query->andWhere([
             'like',
             'DATE(`end_date`)',
-            date('Y-m-d')
+            $date
         ]);
         $query->andWhere([
             'in',

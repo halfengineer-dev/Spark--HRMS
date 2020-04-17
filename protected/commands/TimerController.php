@@ -61,15 +61,22 @@ class TimerController extends TConsoleController
             ])
                 ->one();
             if ($lastUserStatus == null) {
-                $lastProjectsStatus = $user->getPmsProjectStatuses()
-                    ->andWhere([
-                    'date' => date('Y-m-d', strtotime('-1 day'))
-                ])
-                    ->all();
-
-                foreach ($lastProjectsStatus->each() as $dayProjectStatus) {
-                    self::log($dayProjectStatus->date . ' Status: ' . $dayProjectStatus->createdBy);
-                }
+                
+                $model = new UserStatus();
+                $model->loadDefaultValues();
+                $model->date = date('Y-m-d');
+                $model->extra_time = 0;
+                $model->state_id = UserStatus::STATE_SUBMITTED;
+                
+                $model->work_done = "";
+                $model->work_pending = "";
+                $model->work_time = "00:00:00";
+                
+                $model->work_time += $model->todayTaskTime();
+                $model->work_time += $model->todayTicketTime();
+                $model->work_time += $model->todayPermissionTime();
+                
+                $model->save();
             }
             if ($lastUserStatus == null) {
                 if ($dayStatus->areAllProjectStatusApproved() && $dayStatus->work_time >= (8.5 * 3600)) {
