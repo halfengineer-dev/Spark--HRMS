@@ -10,8 +10,9 @@ use app\components\TConsoleController;
 use app\models\UserStatus;
 use app\models\User;
 use app\modules\employee\models\Profile;
+use app\modules\attendance\models\search\Record;
 
-class TimerController extends TConsoleController
+class StatusController extends TConsoleController
 {
 
     /**
@@ -49,43 +50,59 @@ class TimerController extends TConsoleController
         return true;
     }
 
-    public function actionAutoStatusAttendance()
+    /**
+     * automatically set attendance based on user status status. 
+     * php console.php status/auto-status-attendance 2020-04-17
+     * @param string $date // Y-m-d
+     * @return boolean
+     */
+    public function actionAutoStatusAttendance($date = null)
     {
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-1 day'));
+        }
         self::log(__FUNCTION__ . ' adding  User Status');
         $query = User::findActive();
         foreach ($query->each() as $user) {
             self::log('User  Found: ' . $user);
             $lastUserStatus = $user->getUserStatuses()
                 ->andWhere([
-                'date' => date('Y-m-d', strtotime('-1 day'))
+                'date' => $date
             ])
                 ->one();
             if ($lastUserStatus == null) {
-                
+
                 $model = new UserStatus();
                 $model->loadDefaultValues();
-                $model->date = date('Y-m-d');
+                $model->date = $date;
+                $model->created_by_id = $user->id;
+
                 $model->extra_time = 0;
                 $model->state_id = UserStatus::STATE_SUBMITTED;
-                
+
                 $model->work_done = "";
                 $model->work_pending = "";
-                $model->work_time = "00:00:00";
-                
+                $model->work_time = 0;
+                $model->work_pending = $date . ' None';
+
                 $model->work_time += $model->todayTaskTime();
                 $model->work_time += $model->todayTicketTime();
                 $model->work_time += $model->todayPermissionTime();
-                
-                $model->save();
+
+                self::log('new User Status : ' . $model);
+                if ($model->save()) {
+                    $lastUserStatus = $model;
+                }
             }
-            if ($lastUserStatus == null) {
-                if ($dayStatus->areAllProjectStatusApproved() && $dayStatus->work_time >= (8.5 * 3600)) {
-                    $dayStatus->state_id = UserStatus::STATE_APPROVED;
-                    if ($dayStatus->final_time > $dayStatus->getTotalTime(true)) {
-                        $dayStatus->state_id = UserStatus::STATE_REJECTED;
-                        $dayStatus->updateHistory('Daily Status total Time is greater than actual present time so rejected');
-                    }
-                    $dayStatus->save();
+            if ($lastUserStatus != null  && $lastUserStatus->state_id != UserStatus::STATE_APPROVED) {
+                self::log(' User Status work_time: ' . $lastUserStatus->getWorkTime());
+                if ($lastUserStatus->areAllProjectStatusApproved() && $lastUserStatus->work_time >= (8.5 * 3600)) {
+                    $lastUserStatus->state_id = UserStatus::STATE_APPROVED;
+
+                    $lastUserStatus->updateAttributes([
+                        'state_id'
+                    ]);
+                    Record::statusAttendance($lastUserStatus);
                 }
             }
         }

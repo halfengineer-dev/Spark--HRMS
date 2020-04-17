@@ -902,6 +902,36 @@ class Record extends \app\components\TActiveRecord
         return $records->count();
     }
 
+    public static function statusAttendance($status)
+    {
+        if ($status->state_id != UserStatus::STATE_APPROVED) {
+            return null;
+        }
+        $record = Record::find()->where([
+            'user_id' => $status->created_by_id,
+            'day' => $status->date
+        ])->one();
+
+        if (! empty($record)) {
+            $record->total_time = $status->work_time;
+
+            $record->state_id = $record->getAttendanceState();
+            $record->save();
+            return $record;
+        }
+
+        $model = new Record();
+        $model->day = $status->date;
+        $model->user_id = $status->created_by_id;
+        $model->total_time = $status->work_time;
+        $model->is_verified = self::IS_NOT_VERIFED;
+        $model->type_id = self::TYPE_MANUAL;
+
+        $model->state_id = $model->getAttendanceState();
+        $model->save();
+        return $model;
+    }
+
     public static function updateAttendance($event)
     {
         $record = Record::find()->where([
@@ -1131,26 +1161,25 @@ class Record extends \app\components\TActiveRecord
         ]);
         return $query->count();
     }
+
     public function getProjectStatus()
     {
         return ProjectStatus::find()->where([
             'created_by_id' => $this->user_id
         ])->andWhere([
-            'date'=> $this->day
-            
+            'date' => $this->day
         ]);
-        
     }
+
     public function getUserStatus()
     {
         return UserStatus::find()->where([
             'created_by_id' => $this->user_id
         ])->andWhere([
-            'date'=> $this->day
-            
+            'date' => $this->day
         ]);
-        
     }
+
     public function getUserStatusTime()
     {
         $query = UserStatus::find()->where([

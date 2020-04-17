@@ -820,17 +820,15 @@ class UserStatus extends \app\components\TActiveRecord
         ], true);
     }
 
-    public function todayTaskTime($date = null)
+    public function todayTaskTime()
     {
-        if ($date == null) {
-            $date = date('Y-m-d');
-        }
         $projects = ProjectStatus::find()->where([
-            'created_by_id' => Yii::$app->user->id,
-            'date' => $date
+            'created_by_id' => $this->created_by_id,
+            'date' => $this->date
         ]);
         if ($projects != null && $projects->count() == 0) {
             $this->addError('work_time', 'Please submit your project status first.');
+            return 0;
         }
         foreach ($projects->each() as $project) {
             if (! empty($project->work_done))
@@ -841,17 +839,14 @@ class UserStatus extends \app\components\TActiveRecord
         return $projects->sum('work_time');
     }
 
-    public function todayTicketTime($date = null)
+    public function todayTicketTime()
     {
-        if ($date == null) {
-            $date = date('Y-m-d');
-        }
-        $query = Ticket::getMy();
+        $query = Ticket::getMy($this->created_by_id);
 
         $query->andWhere([
             'like',
             'DATE(`end_date`)',
-            $date
+            $this->date
         ]);
         $query->andWhere([
             'in',
@@ -871,17 +866,14 @@ class UserStatus extends \app\components\TActiveRecord
         return $work_time == null ? 0 : $work_time;
     }
 
-    public function todayPermissionTime($date = null)
+    public function todayPermissionTime()
     {
-        if ($date == null) {
-            $date = date('Y-m-d');
-        }
-        $query = Permission::getMy();
+        $query = Permission::getMy($this->created_by_id);
 
         $query->andWhere([
             'like',
             'DATE(`end_date`)',
-            $date
+            $this->date
         ]);
         $query->andWhere([
             'in',

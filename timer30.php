@@ -37,6 +37,7 @@ if ( $hr == '09' && $min == '30') {
     cmd($application, 'attendance/record/time-report');
 }
 
-cmd($application, 'timer/user-status');
+cmd($application, 'status/auto-status-attendance');
+cmd($application, 'status/user-status');
 cmd($application, 'pms/project/update-status');
 cmd($application, 'clear/email-queue');
