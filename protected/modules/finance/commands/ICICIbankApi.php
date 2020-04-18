@@ -69,7 +69,7 @@ class ICICIbankApi extends Component
 
     public static function log($strings)
     {
-        echo $strings . PHP_EOL;
+        //echo $strings . PHP_EOL;
     }
 
     private function getBankPublicKey()
