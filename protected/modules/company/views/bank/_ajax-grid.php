@@ -36,18 +36,18 @@ echo TGridView::widget([
             'title',
             'debit_account_no',
             /*'swift_code',
-            'ifsc_code',
-             'bank_key',*/
+            'ifsc_code',*/
+             'bank_key',
             'bank_name',
             // 'address',
             'balance',
-            [
+           /* [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ],
+            ],*/
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -56,7 +56,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            'created_on:datetime',
+            //'created_on:datetime',
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',
