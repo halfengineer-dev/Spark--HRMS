@@ -21,34 +21,48 @@ use app\modules\company\models\Bank;
 class BankController extends TConsoleController
 {
 
+    /**
+     * Sync all ICICI Bank accounts
+     *
+     * @param boolean $reset
+     */
     public function actionSyncAll($reset = false)
     {
-        self::log(__FUNCTION__ . 'Sync Bank All');
+        if ($this->force || date('l') == 'Monday') {
 
-        $banksQuery = Bank::find()->active();
-        $banksQuery->andWhere([
-            'like',
-            'bank_name',
-            'ICICI Bank'
-        ]);
-        foreach ($banksQuery->each() as $bank)
-            try {
-                self::log("Sync " . $bank);
-                $api = new ICICIbankApi([
-                    'bank' => $bank
-                ]);
+            self::log(__FUNCTION__ . 'Sync Bank All');
 
-                $data = $api->balanceCheck();
+            $banksQuery = Bank::find()->active();
+            $banksQuery->andWhere([
+                'like',
+                'bank_name',
+                'ICICI Bank'
+            ]);
+            foreach ($banksQuery->each() as $bank)
+                try {
+                    self::log("Sync " . $bank);
+                    $api = new ICICIbankApi([
+                        'bank' => $bank
+                    ]);
 
-                if ($data) {
-                    $bank->addSummary($data);
+                    $data = $api->balanceCheck();
+
+                    if ($data) {
+                        $bank->addSummary($data);
+                    }
+                } catch (Exception $e) {
+                    echo $e->getMessage();
+                    echo $e->getTraceAsString();
                 }
-            } catch (Exception $e) {
-                echo $e->getMessage();
-                echo $e->getTraceAsString();
-            }
+        }
     }
 
+    /**
+     * Sync Bank account by ID
+     *
+     * @param integer $id
+     * @return number
+     */
     public function actionSyncBank($id)
     {
         self::log(__FUNCTION__ . 'Sync Bank' . $id);
@@ -72,6 +86,12 @@ class BankController extends TConsoleController
         }
     }
 
+    /**
+     * Get Bank Statement
+     *
+     * @param integer $id
+     * @return number
+     */
     public function actionBankStatement($id)
     {
         self::log(__FUNCTION__ . 'BankStatement ' . $id);
