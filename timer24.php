@@ -31,11 +31,8 @@ function cmd($application, $cmd)
     }
 }
 
-// qa
-cmd($application, 'qa/request/report');
 
 // PMS module
-
 cmd($application, 'pms/timer/summary');
 cmd($application, 'pms/client/update-total-paid');
 cmd($application, 'pms/meeting/update-meetings');
@@ -45,6 +42,9 @@ cmd($application, 'pms/task/assigned-to');
 // Employee
 cmd($application, 'employee/profile/birthday-post');
 
+cmd($application, 'announcement/post/check-emails');
+cmd($application, 'training/session/reminder');
+
 // Attendance
 // cmd($application, 'attendance/record/sync-attendence');
 // cmd($application, 'attendance/record/time-report');
@@ -52,20 +52,23 @@ cmd($application, 'attendance/record/break-report');
 cmd($application, 'attendance/record/verify');
 cmd($application, 'attendance/record/cancel-leave');
 
-// Helpdesk
-cmd($application, 'helpdesk/timer/reminder');
-cmd($application, 'helpdesk/timer/expire-tickets');
-cmd($application, 'helpdesk/timer/expire-permissions');
-
-cmd($application, 'announcement/post/check-emails');
-cmd($application, 'training/session/reminder');
 
 // Finance
 cmd($application, 'finance/currency/sync');
+cmd($application, 'finance/bank/sync-all');
 cmd($application, 'payroll/reset/summary');
 
 // Report
 cmd($application, 'report/assignment/daily');
 cmd($application, 'report/timer/summary');
+
+
+// qa
+cmd($application, 'qa/request/report');
+
+// Helpdesk
+cmd($application, 'helpdesk/timer/reminder');
+cmd($application, 'helpdesk/timer/expire-tickets');
+cmd($application, 'helpdesk/timer/expire-permissions');
 
 cmd($application, 'backup/timer');

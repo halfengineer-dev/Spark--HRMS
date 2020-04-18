@@ -17,9 +17,7 @@ use app\models\UserStatus;
 use Exception;
 use Yii;
 use yii\data\ActiveDataProvider;
-use attendance;
 use app\modules\employee\models\Roaster;
-use app\modules\comment\models\Comment;
 use app\modules\pms\models\ProjectStatus;
 
 /**
@@ -237,14 +235,14 @@ class Record extends \app\components\TActiveRecord
                 ],
                 'required'
             ],
-            // [
-            // [
-            // 'in_time',
-            // 'out_time'
-            // ],
-            // 'string',
-            // 'max' => 255
-            // ],
+            [
+                'day',
+                'unique',
+                'targetAttribute' => [
+                    'day',
+                    'user_id'
+                ]
+            ],
             [
                 [
                     'created_by_id'
@@ -447,11 +445,10 @@ class Record extends \app\components\TActiveRecord
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
-        $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
 
-            $model->day = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->day = date("Y-m-d 08:00:00");
             $model->user_id = 1;
             $model->type_id = 0;
             $model->state_id = 0;
@@ -923,7 +920,7 @@ class Record extends \app\components\TActiveRecord
         $model = new Record();
         $model->day = $status->date;
         $model->user_id = $status->created_by_id;
-        $model->total_time = $status->work_time;
+        $model->total_time = $status->final_time ;//$status->work_time;
         $model->is_verified = self::IS_NOT_VERIFED;
         $model->type_id = self::TYPE_MANUAL;
 
@@ -1260,5 +1257,22 @@ class Record extends \app\components\TActiveRecord
         ]);
 
         return parent::updateHistory($comment);
+    }
+    public function deleteIfDuplicate()
+    {
+        self::log( 'deleteIfDuplicate for : ' . $this->id);
+        $query = self::find()->where([
+            'user_id' => $this->user_id,
+            'day' => $this->day
+        ]);
+        
+        $query->andWhere(['not in','id',[$this->id] ]);
+        
+        foreach( $query->each() as $model)
+        {
+            self::log( 'Duplicate Found ' . $model->id);
+            $model->delete();
+        }
+        
     }
 }

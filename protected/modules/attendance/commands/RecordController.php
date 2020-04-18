@@ -68,7 +68,7 @@ class RecordController extends TConsoleController
         foreach ($active_users->each() as $user) {
             $attendence = Record::findOne([
                 'day' => $date,
-                'state_id' => Record::STATE_PRESENT,
+                // 'state_id' => Record::STATE_PRESENT,
                 'user_id' => $user->id
             ]);
             if ($attendence != null) {
@@ -321,6 +321,31 @@ class RecordController extends TConsoleController
         foreach ($leaves->each() as $leave) {
             $leave->state_id = LeaveRequest::STATE_REJECTED;
             $leave->save();
+        }
+    }
+
+    /**
+     * Remove duplicate
+     */
+    public function actionRemoveDuplicate()
+    {
+        self::log(__FUNCTION__ . 'Remove Duplicate Attendance');
+        $date = date('Y-m-d', strtotime('-3 day'));
+
+        $query = Record::find();
+
+        $query->where([
+            'is_verified' => Record::IS_NOT_VERIFED
+        ])->andWhere([
+            '>',
+            'day',
+            $date
+        ]);
+
+        $list = $query->all();
+
+        foreach ($list as $record) {
+            $record->deleteIfDuplicate();
         }
     }
 }
