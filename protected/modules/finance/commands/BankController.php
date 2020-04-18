@@ -11,9 +11,9 @@
  */
 namespace app\modules\finance\commands;
 
-use app\modules\company\models\Bank;
 use yii\base\Exception;
 use app\components\TConsoleController;
+use app\modules\company\models\Bank;
 
 /**
  * BankController implements the commands

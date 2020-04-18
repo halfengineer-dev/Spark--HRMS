@@ -38,7 +38,7 @@ class ICICIbankApi extends Component
     public $params = [
         "AGGRID" => "CUST0247",
         "CORPID" => "CIBNEXT",
-        "USERID"=> "SHIVPANJ",
+        "USERID" => "SHIVPANJ",
         "ACCOUNTNO" => "000405001257"
     ];
 
@@ -53,7 +53,7 @@ class ICICIbankApi extends Component
             $this->params["AGGRID"] = "AGGRID";
             $this->params['URN'] = 'URN';
         } else {
-            $this->params['URN'] = 'URN' . substr( $this->bank->bank_key, 0, 5);
+            $this->params['URN'] = 'URN' . substr($this->bank->bank_key, 0, 5);
             $this->params['CORPID'] = $this->bank->bank_key;
             $this->params['ACCOUNTNO'] = $this->bank->debit_account_no;
             $this->endpoint = 'https://api.icicibank.com:8443';
@@ -74,7 +74,7 @@ class ICICIbankApi extends Component
 
     private function getBankPublicKey()
     {
-        $file = ($this->modeUAT == 1)? 'icicibank.pem' : 'api-icicibank-com.pem';
+        $file = ($this->modeUAT == 1) ? 'icicibank.pem' : 'api-icicibank-com.pem';
         $pub_key_string = file_get_contents(__DIR__ . '/toxsl-icici/' . $file);
         $pub_key_string = openssl_get_publickey($pub_key_string);
         self::log('icicibank Key :' . $pub_key_string);
@@ -96,8 +96,8 @@ class ICICIbankApi extends Component
 
     public function balanceCheck()
     {
-        //$this->check('/api/Corporate/CIB/v1/Registration');
-        //$this->check('/api/Corporate/CIB/v1/RegistrationStatus');
+        // $this->check('/api/Corporate/CIB/v1/Registration');
+        // $this->check('/api/Corporate/CIB/v1/RegistrationStatus');
         return $this->check('/api/Corporate/CIB/v1/BalanceInquiry');
     }
 
@@ -146,6 +146,7 @@ class ICICIbankApi extends Component
         }
         return null;
     }
+
     public function statementCheck()
     {
         $url = $this->endpoint . '/api/Corporate/CIB/v1/AccountStatement';
@@ -177,11 +178,11 @@ class ICICIbankApi extends Component
         $httpcode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
         $err = curl_error($curl);
         curl_close($curl);
-        
+
         self::log('HTTP:' . $httpcode);
         self::log($response);
         self::log('Error' . $err);
-        
+
         if ($httpcode == 200) {
             // $private_key = $this->getPrivateKey();
             // $responseDecoded = base64_decode($response);
@@ -192,30 +193,38 @@ class ICICIbankApi extends Component
         }
         return null;
     }
-    
+
     private function statementData($respStatement)
     {
         self::log('statementData:' . $respStatement);
         $resp = json_decode($respStatement);
         var_dump($resp);
         $data = base64_decode($resp->encryptedData);
+        self::log('data:' . $data);
         $iv = substr($data, 0, 16);
         self::log('iv:' . $iv);
         $key = $this->decryptData($resp->encryptedKey);
         self::log('key:' . $key);
-        if (16 !== strlen($key))
+        if (16 !== strlen($key)) {
+            // Error
             $key = hash('MD5', $key, true);
-            $data = openssl_encrypt($data, 'AES-128-CBC', $key, OPENSSL_RAW_DATA, $iv);
-            self::log('openssl_decrypt data:' . $data);
-            $padding = ord($data[strlen($data) - 1]);
-            
-            $response = substr($data, 0, - $padding);
-            self::log('response:' . $response);
-            $response = substr($response, 16);
-            self::log('response:' . $response);
-            
-            return json_decode($response);
+        }
+        
+        $data = openssl_decrypt($data, 'AES-128-CBC', $key, OPENSSL_ZERO_PADDING, $iv);
+        if (empty($data)) {
+            return null;
+        }
+        self::log('openssl_decrypt data:' . $data);
+        $padding = ord($data[strlen($data) - 1]);
+
+        $response = substr($data, 0, - $padding);
+        self::log('response:' . $response);
+        $response = substr($response, 16);
+        self::log('response:' . $response);
+
+        return json_decode($response);
     }
+
     private function encryptData($source)
     {
         $pub_key_string = $this->getCrt();
