@@ -13,8 +13,8 @@ namespace app\modules\company\models;
 
 use Yii;
 use app\models\User;
-use app\components\helpers\TStringHelper;
 use app\modules\finance\models\BankSummary as FinanceBankSummary;
+use app\modules\finance\models\Currency;
 
 /**
  * This is the model class for table "tbl_company_bank".
@@ -352,7 +352,9 @@ class Bank extends \app\components\TActiveRecord
         if (! parent::beforeDelete()) {
             return false;
         }
-        FinanceBankSummary::deleteRelatedAll(['bank_account_id'=>$this->id]);
+        FinanceBankSummary::deleteRelatedAll([
+            'bank_account_id' => $this->id
+        ]);
         return true;
     }
 
@@ -479,48 +481,26 @@ class Bank extends \app\components\TActiveRecord
         }
     }
 
-    public function getBankApi()
+    public function addSummary($data)
     {
-        self::log("getBankApi " . $this);
-        if (! TStringHelper::startsWith($this->ifsc_code, 'ICI')) {
-            return 0;
+        self::log('addSummary ');
+
+        if ($data == null) {
+            return;
         }
-        //https://apigwuat.icicibank.com:8443/api/Corporate/CIB/v1/BalanceInquiry
-        $endpoint =   'https://developerapi.icicibank.com:8443'; //'https://apigwuat.icicibank.com:8443' ;//
-        $api = '/api/corporate/CIB/v1/BalanceInquiry/SV';
-        $client = new \GuzzleHttp\Client();
+        $model = new FinanceBankSummary();
+        $model->loadDefaultValues();
 
-        //"CORPORATEId": "CIBNEXTXX",
-        //"USERId": "31363XX",
-        //"AGGREGATORId": "AGGR0101XX",
-        //"UNIQUEREFERENCENumber": "A628AB4C19111EE8A7D75D45FCDBD000",
-        //"AccountNumber": "000401000887XX"
+        $c = Currency::getByName($data['CURRENCY']);
 
-//         "AGGRID":"CUST0247"      
-//         "AGGRNAME":"TOXSL" 
-//         "CORPID":"CIBNEXT"  
-//         "USERID":"CIBTESTING6"  
-//         "ACCOUNTNO":"000405001257"
-
-        $res = $client->post( $endpoint . $api, [
-            'headers' => [
-               'apikey' => 'l7xx5b4126d3a6da4a85a7be02e6e4edf26d'
-                // 'apikey' => 'a94887ad0abb4d24b915d7932eb90663'
-            ],
-            'json' => [
-                "CORPORATEId"=>  "CIBNEXTXX",
-                "USERId"=>  "31363XX",
-                "AGGREGATORId"=>  "AGGR0101XX",
-                "UNIQUEREFERENCENumber"=>  "A628AB4C19111EE8A7D75D45FCDBD000",
-                "AccountNumber"=>   $this->debit_account_no
-              
-            ]
-        ]);
-        echo $res->getStatusCode();
-        // "200"
-        echo $res->getHeader('content-type')[0];
-        // 'application/json; charset=utf8'
-        echo $res->getBody();
-        // {"type":"User"...'
+        $model->currency_id = $c->id;
+        $model->amount = intval($data['EFFECTIVEBAL']);
+        $model->day = date('Y-m-d');
+        $model->type_id = 0;
+        $model->state_id = self::STATE_ACTIVE;
+        $model->bank_account_id = $this->id;
+        if ($model->save()) {
+            self::log('saved ' . $model->id);
+        }
     }
 }
