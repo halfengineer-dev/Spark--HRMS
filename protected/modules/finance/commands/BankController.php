@@ -9,7 +9,6 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
 namespace app\modules\finance\commands;
 
 use app\modules\company\models\Bank;
@@ -19,7 +18,6 @@ use app\components\TConsoleController;
 /**
  * BankController implements the commands
  */
-
 class BankController extends TConsoleController
 {
 
@@ -31,7 +29,15 @@ class BankController extends TConsoleController
         foreach ($banksQuery->each() as $bank)
             try {
                 self::log("Sync " . $bank->id);
-                $bank->getBankApi();
+                $api = new ICICIbankApi([
+                    'bank' => $bank
+                ]);
+
+                $data = $api->balanceCheck();
+
+                if ($data) {
+                    $bank->addSummary($data);
+                }
             } catch (Exception $e) {
                 echo $e->getMessage();
                 echo $e->getTraceAsString();
@@ -44,13 +50,38 @@ class BankController extends TConsoleController
         self::log("Sync ");
         $bank = Bank::findOne($id);
 
-        if ( $bank == null )
-        {
+        if ($bank == null) {
             return 0;
         }
-        $api = new ICICIbankApi();
+        $api = new ICICIbankApi([
+            'bank' => $bank
+        ]);
         try {
-            echo $api->balanceCheck($bank->debit_account_no);
+            $data =  $api->balanceCheck();
+            if ($data) {
+                $bank->addSummary($data);
+            }
+        } catch (Exception $e) {
+            echo $e->getMessage();
+            echo $e->getTraceAsString();
+        }
+    }
+
+    public function actionBankStatement($id)
+    {
+        self::log(__FUNCTION__ . 'BankStatement ' . $id);
+
+        $bank = Bank::findOne($id);
+
+        if ($bank == null) {
+            return 0;
+        }
+        $api = new ICICIbankApi([
+            'bank' => $bank
+        ]);
+        try {
+            // echo $api->balanceCheck();
+            echo $api->statementCheck();
         } catch (Exception $e) {
             echo $e->getMessage();
             echo $e->getTraceAsString();

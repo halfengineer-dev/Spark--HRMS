@@ -118,7 +118,7 @@ class BankSummary extends \app\components\TActiveRecord
                 $this->created_by_id = self::getCurrentUser();
             }
             if (empty($this->title)) {
-                $this->title = $this->bankAccount . ':'. $this->amount ;
+                $this->title = $this->bankAccount . ':' . $this->amount;
             }
         } else {}
         return parent::beforeValidate();
@@ -392,7 +392,7 @@ class BankSummary extends \app\components\TActiveRecord
 
     public function getControllerID()
     {
-        return '/finance/bank-summary' ;//. parent::getControllerID();
+        return '/finance/bank-summary'; // . parent::getControllerID();
     }
 
     public static function addTestData($count = 1)
@@ -438,5 +438,6 @@ class BankSummary extends \app\components\TActiveRecord
             }
         }
     }
+
 
 }
