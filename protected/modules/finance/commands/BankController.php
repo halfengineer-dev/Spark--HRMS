@@ -23,12 +23,17 @@ class BankController extends TConsoleController
 
     public function actionSyncAll($reset = false)
     {
-        self::log(__FUNCTION__ . 'Sync Bank');
+        self::log(__FUNCTION__ . 'Sync Bank All');
 
         $banksQuery = Bank::find()->active();
+        $banksQuery->andWhere([
+            'like',
+            'bank_name',
+            'ICICI Bank'
+        ]);
         foreach ($banksQuery->each() as $bank)
             try {
-                self::log("Sync " . $bank->id);
+                self::log("Sync " . $bank);
                 $api = new ICICIbankApi([
                     'bank' => $bank
                 ]);
@@ -57,7 +62,7 @@ class BankController extends TConsoleController
             'bank' => $bank
         ]);
         try {
-            $data =  $api->balanceCheck();
+            $data = $api->balanceCheck();
             if ($data) {
                 $bank->addSummary($data);
             }
