@@ -920,12 +920,14 @@ class Record extends \app\components\TActiveRecord
         $model = new Record();
         $model->day = $status->date;
         $model->user_id = $status->created_by_id;
-        $model->total_time = $status->final_time ;//$status->work_time;
+        $model->total_time = $status->final_time; // $status->work_time;
         $model->is_verified = self::IS_NOT_VERIFED;
         $model->type_id = self::TYPE_MANUAL;
 
         $model->state_id = $model->getAttendanceState();
-        $model->save();
+        if ($model->save()) {
+            self::log(' AttendanceState : ' . $model);
+        }
         return $model;
     }
 
@@ -1258,21 +1260,26 @@ class Record extends \app\components\TActiveRecord
 
         return parent::updateHistory($comment);
     }
+
     public function deleteIfDuplicate()
     {
-        self::log( 'deleteIfDuplicate for : ' . $this->id);
+        self::log('deleteIfDuplicate for : ' . $this->id);
         $query = self::find()->where([
             'user_id' => $this->user_id,
             'day' => $this->day
         ]);
-        
-        $query->andWhere(['not in','id',[$this->id] ]);
-        
-        foreach( $query->each() as $model)
-        {
-            self::log( 'Duplicate Found ' . $model->id);
+
+        $query->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+
+        foreach ($query->each() as $model) {
+            self::log('Duplicate Found ' . $model->id);
             $model->delete();
         }
-        
     }
 }

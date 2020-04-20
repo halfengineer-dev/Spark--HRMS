@@ -113,6 +113,10 @@ $config = [
             ],
 
             'urls' => [
+                [
+                    'loc' => '/',
+                    'priority' => '1.0'
+                ],
 
                 [
                     'loc' => '/site/about'
@@ -158,7 +162,7 @@ if (YII_ENV == 'dev') {
         'allowedIPs' => [
             '127.0.0.1',
             '::1',
-            '192.168.10.51',
+            '192.168.10.*'
         ]
     ];
     $config['modules']['tugii'] = [
@@ -168,6 +172,10 @@ if (YII_ENV == 'dev') {
         'errorAction' => 'site/error'
     ];
 } else {
+$config['modules']['logger'] = [
+    'class' => 'app\modules\logger\Module',
+'sendLogEmailsTo' => 'it@toxsltech.com'
+];
     $config['components']['errorHandler'] = [
         'errorAction' => 'logger/log/custom-error'
     ];
@@ -292,10 +300,7 @@ $config['modules']['helpdesk'] = [
 $config['modules']['favorite'] = [
     'class' => 'app\modules\favorite\Module'
 ];
-$config['modules']['logger'] = [
-    'class' => 'app\modules\logger\Module',
-    'sendLogEmailsTo' => 'it@toxsltech.com'
-];
+
 $config['modules']['payroll'] = [
     'class' => 'app\modules\payroll\Module'
 ];
@@ -309,3 +314,4 @@ $config['modules']['todo'] = [
     'class' => 'app\modules\todo\Module'
 ];
 return $config;
+

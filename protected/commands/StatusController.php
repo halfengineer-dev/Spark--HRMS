@@ -61,10 +61,11 @@ class StatusController extends TConsoleController
         if ($date == null) {
             $date = date('Y-m-d', strtotime('-1 day'));
         }
-        self::log(__FUNCTION__ . ' adding  User Status');
+
         $query = User::findActive();
+        self::log(__FUNCTION__ . ' adding  User Status for ' . $query->count());
+        
         foreach ($query->each() as $user) {
-            self::log('User  Found: ' . $user);
             $lastUserStatus = $user->getUserStatuses()
                 ->andWhere([
                 'date' => $date
@@ -89,25 +90,27 @@ class StatusController extends TConsoleController
                 $model->work_time += $model->todayTicketTime();
                 $model->work_time += $model->todayPermissionTime();
 
-                self::log('new User Status : ' . $model);
                 if ($model->save()) {
                     $lastUserStatus = $model;
+                    self::log('new User Status : ' . $model);
                 }
             }
-            if ($lastUserStatus != null  && $lastUserStatus->state_id != UserStatus::STATE_APPROVED) {
+            if ($lastUserStatus == null) {
+                self::log('NO  User Status : '  );
+                return 0;
+            }
+            if ( $lastUserStatus->state_id != UserStatus::STATE_APPROVED) {
                 self::log(' User Status work_time: ' . $lastUserStatus->getWorkTime());
                 if ($lastUserStatus->areAllProjectStatusApproved() && $lastUserStatus->work_time >= (8.5 * 3600)) {
                     $lastUserStatus->state_id = UserStatus::STATE_APPROVED;
 
-                    $lastUserStatus->updateAttributes([
-                        'state_id'
-                    ]);
+                    $lastUserStatus->save();
                     Record::statusAttendance($lastUserStatus);
                 }
             }
         }
 
-        return true;
+        return 1;
     }
 }
 

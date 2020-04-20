@@ -103,20 +103,18 @@ class TBaseActiveRecord extends ActiveRecord
         self::log("beforeStateChange from :$old_state_id  to :$state_id");
     }
 
-    public function afterStateChange($old_state_id, $state_id)
-    {
-        self::log("afterStateChange from :$$old_state_id  to :$state_id");
-    }
-
     public function afterSave($insert, $changedAttributes)
     {
         if (! $insert && ($this->oldAttributes['state_id'] != $this->state_id)) {
-            $this->beforeStateChange($this->oldAttributes['state_id'], $this->state_id);
+            $this->afterStateChange($this->oldAttributes['state_id'], $this->state_id);
         }
         WorkflowType::afterModelSave($this, $insert, $changedAttributes);
         return parent::afterSave($insert, $changedAttributes);
     }
-
+    public function afterStateChange($old_state_id, $state_id)
+    {
+        self::log("afterStateChange from :$$old_state_id  to :$state_id");
+    }
     public function afterDelete()
     {
         WorkflowType::afterModelDelete($this);
