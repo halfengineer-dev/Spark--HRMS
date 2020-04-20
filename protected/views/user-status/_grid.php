@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'user-status-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'user-status-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -39,13 +39,22 @@ echo TGridView::widget([
             /* 'extra_work:html',*/
             'extraTime',
             'finalTime',
-             [
+            [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('created_by_id');
+                    return $data->getRelatedDataLink('created_by_id');
                 }
-                ], 
+            ],
+            [
+                'header' => '<a>Attendance</a>',
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                      $record  = $data->createdBy->getUserAttendance($data->date);
+                      return $record ? $record->getState() :'Not Marked yet';
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

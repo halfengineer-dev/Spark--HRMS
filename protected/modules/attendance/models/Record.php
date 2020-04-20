@@ -78,7 +78,7 @@ class Record extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->user . " " . $this->day . " [ " . date('l', strtotime($this->day)) . " ] ";
+        return (string) $this->user . " " . $this->day . " [ " . date('l', strtotime($this->day)) . " ] " . $this->getState();
     }
 
     public static function getUserOptions()
