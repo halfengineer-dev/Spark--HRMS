@@ -30,7 +30,7 @@ use app\models\Department;
  */
 class UserStatusController extends TController
 {
-
+    
     public function behaviors()
     {
         return [
@@ -49,56 +49,56 @@ class UserStatusController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isAdmin();
+                        return User::isAdmin();
                         }
-                    ],
-                    [
-                        'actions' => [
-                            'all-rejected',
-                            'verify-status'
                         ],
-                        'allow' => true,
-                        'groups' => [
-                            'HR'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'date'
+                        [
+                            'actions' => [
+                                'all-rejected',
+                                'verify-status'
+                            ],
+                            'allow' => true,
+                            'groups' => [
+                                'HR'
+                            ]
                         ],
-                        'allow' => true,
-                        'groups' => [
-                            'PC'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'add',
-                            'my',
-                            'view',
-                            'update',
-                            'ajax',
-                            'rejected',
-                            'pending'
+                        [
+                            'actions' => [
+                                'date'
+                            ],
+                            'allow' => true,
+                            'groups' => [
+                                'PC'
+                            ]
                         ],
-                        'allow' => true,
-                        'roles' => [
-                            '@'
+                        [
+                            'actions' => [
+                                'add',
+                                'my',
+                                'view',
+                                'update',
+                                'ajax',
+                                'rejected',
+                                'pending'
+                            ],
+                            'allow' => true,
+                            'roles' => [
+                                '@'
+                            ]
                         ]
-                    ]
-                ]
-            ],
-            'verbs' => [
-                'class' => \yii\filters\VerbFilter::class,
-                'actions' => [
-                    'delete' => [
-                        'post'
-                    ]
-                ]
-            ]
-        ];
+                        ]
+                        ],
+                        'verbs' => [
+                            'class' => \yii\filters\VerbFilter::class,
+                            'actions' => [
+                                'delete' => [
+                                    'post'
+                                ]
+                            ]
+                        ]
+                        ];
     }
-
+    
     /**
      * Lists all UserStatus models.
      *
@@ -117,7 +117,7 @@ class UserStatusController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-
+    
     /**
      * Lists all UserStatus models.
      *
@@ -126,16 +126,16 @@ class UserStatusController extends TController
     public function actionIndex()
     {
         $searchModel = new UserStatusSearch();
-
+        
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
+        
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-
+    
     /**
      * Displays a single UserStatus model.
      *
@@ -145,20 +145,20 @@ class UserStatusController extends TController
     public function actionView($id, $on_leave = null)
     {
         $max_time = "08:30";
-
+        
         if (! empty($on_leave))
             $max_time = "05:30";
-        $model = $this->findModel($id);
-        if (! yii::$app->user->identity->hasRank('100000') && $model->final_time < UserStatus::getSeconds($max_time)) {
-            Yii::$app->session->setFlash('fail', '<i class="fa fa-exclamation-triangle vd_red"></i> Your working hours ( Work Time + Extra Time ) are less than ' . $max_time . ' hours !');
-        }
-
-        $this->updateMenuItems($model);
-        return $this->render('view', [
-            'model' => $model
-        ]);
+            $model = $this->findModel($id);
+            if (! yii::$app->user->identity->hasRank('100000') && $model->final_time < UserStatus::getSeconds($max_time)) {
+                Yii::$app->session->setFlash('fail', '<i class="fa fa-exclamation-triangle vd_red"></i> Your working hours ( Work Time + Extra Time ) are less than ' . $max_time . ' hours !');
+            }
+            
+            $this->updateMenuItems($model);
+            return $this->render('view', [
+                'model' => $model
+            ]);
     }
-
+    
     public function actionDate($date = null)
     {
         if ($date == null) {
@@ -179,12 +179,12 @@ class UserStatusController extends TController
             'date' => $date
         ]);
     }
-
+    
     public function actionAllRejected()
     {
         $searchModel = new UserStatusSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
+        
         $dataProvider->query->andWhere([
             'u.state_id' => User::STATE_ACTIVE
         ])->andWhere([
@@ -195,13 +195,13 @@ class UserStatusController extends TController
                 UserStatus::STATE_SUBMITTED
             ]
         ]);
-
+        
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-
+    
     /**
      * Creates a new UserStatus model.
      * If creation is successful, the browser will be redirected to the 'view' page.
@@ -214,7 +214,7 @@ class UserStatusController extends TController
             'date' => date('Y-m-d'),
             'created_by_id' => Yii::$app->user->id
         ]);
-
+        
         if ($today_status != null) {
             return $this->redirect($today_status->getUrl('update'));
         }
@@ -223,7 +223,8 @@ class UserStatusController extends TController
         $model->date = date('Y-m-d');
         $model->extra_time = 0;
         $model->state_id = UserStatus::STATE_SUBMITTED;
-
+        $model->created_by_id = Yii::$app->user->id;
+        
         $model->work_done = "";
         $model->work_pending = "";
         $model->work_time = "00:00:00";
@@ -232,28 +233,28 @@ class UserStatusController extends TController
         $time += $model->todayTaskTime();
         $time += $model->todayTicketTime();
         $time += $model->todayPermissionTime();
-
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-
+        
         $worktime_minutes = gmdate('H:i', $time);
-
+        
         if ($model->load($post)) {
-
+            
             $query = LeaveRequest::find()->andWhere([
                 'created_by_id' => Yii::$app->user->id,
                 'state_id' => LeaveRequest::STATE_APPROVED,
                 'start_date' => date('Y-m-d')
             ])
-                ->andWhere([
+            ->andWhere([
                 '!=',
                 'is_halfday',
                 '0'
             ])
-                ->one();
+            ->one();
             // / TODO
             $leave_id = null;
             $max_time = UserStatus::getSeconds("08:30:00");
@@ -264,9 +265,9 @@ class UserStatusController extends TController
             $model->work_time = UserStatus::getSeconds($worktime_minutes);
             $extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
             $model->extra_time = $extra_time;
-
+            
             $model->final_time = $model->work_time + $extra_time;
-
+            
             if ($model->save()) {
                 $this->redirect([
                     'view',
@@ -281,7 +282,7 @@ class UserStatusController extends TController
             'model' => $model
         ]);
     }
-
+    
     /**
      * Updates an existing UserStatus model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -292,39 +293,39 @@ class UserStatusController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        
         if (! ($model->isEditAllowed()))
             throw new HttpException(403, Yii::t('app', 'User status is in approved state, You Cannot update your user status.'));
-
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-        if ($model->load($post)) {
-            if (isset($post['UserStatus']['work_time'])) {
-                $model->work_time = UserStatus::getSeconds($post['UserStatus']['work_time']);
+            
+            $post = \yii::$app->request->post();
+            if (\yii::$app->request->isAjax && $model->load($post)) {
+                \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+                return TActiveForm::validate($model);
             }
-            if (isset($post['UserStatus']['extra_time'])) {
-                $model->extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
+            if ($model->load($post)) {
+                if (isset($post['UserStatus']['work_time'])) {
+                    $model->work_time = UserStatus::getSeconds($post['UserStatus']['work_time']);
+                }
+                if (isset($post['UserStatus']['extra_time'])) {
+                    $model->extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
+                }
+                $model->final_time = $model->work_time + $model->extra_time;
+                
+                if (! $model->save()) {
+                    $model->work_time = $model->getWorkTime();
+                    $model->extra_time = $model->getExtraTime();
+                }
+                return $this->redirect($model->getUrl());
             }
             $model->final_time = $model->work_time + $model->extra_time;
-
-            if (! $model->save()) {
-                $model->work_time = $model->getWorkTime();
-                $model->extra_time = $model->getExtraTime();
-            }
-            return $this->redirect($model->getUrl());
-        }
-        $model->final_time = $model->work_time + $model->extra_time;
-        $model->work_time = gmdate('H:i', $model->work_time);
-        $model->extra_time = gmdate('H:i', $model->extra_time);
-        $this->updateMenuItems($model);
-        return $this->render('update', [
-            'model' => $model
-        ]);
+            $model->work_time = gmdate('H:i', $model->work_time);
+            $model->extra_time = gmdate('H:i', $model->extra_time);
+            $this->updateMenuItems($model);
+            return $this->render('update', [
+                'model' => $model
+            ]);
     }
-
+    
     /**
      * Deletes an existing UserStatus model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -335,7 +336,7 @@ class UserStatusController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-
+        
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -346,7 +347,7 @@ class UserStatusController extends TController
             'model' => $model
         ]);
     }
-
+    
     public function actionPending()
     {
         $searchModel = new UserStatusSearch();
@@ -360,7 +361,7 @@ class UserStatusController extends TController
                 UserStatus::STATE_SUBMITTED
             ]
         ]);
-
+        
         $dataProvider->query->andWhere([
             't.created_by_id' => \Yii::$app->user->id
         ]);
@@ -370,7 +371,7 @@ class UserStatusController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-
+    
     public function actionRejected()
     {
         $searchModel = new UserStatusSearch();
@@ -383,7 +384,7 @@ class UserStatusController extends TController
                 UserStatus::STATE_REJECTED
             ]
         ]);
-
+        
         $dataProvider->query->andWhere([
             't.created_by_id' => \Yii::$app->user->id
         ]);
@@ -392,7 +393,7 @@ class UserStatusController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-
+    
     /**
      * Truncate an existing UserStatus model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -414,14 +415,14 @@ class UserStatusController extends TController
             'index'
         ]);
     }
-
+    
     public function actionVerifyStatus($id)
     {
         $user = User::findOne($id);
         if (empty($user)) {
             throw new NotFoundHttpException('User Not Found.');
         }
-
+        
         $query = $user->getUserStatuses()->andWhere([
             'in',
             'state_id',
@@ -430,7 +431,7 @@ class UserStatusController extends TController
                 UserStatus::STATE_SUBMITTED
             ]
         ]);
-
+        
         foreach ($query->each() as $status) {
             $status->state_id = UserStatus::STATE_APPROVED;
             $status->save(false);
@@ -438,19 +439,19 @@ class UserStatusController extends TController
         \Yii::$app->session->setFlash('info', 'All pending status approved');
         $this->redirect(\Yii::$app->request->referrer);
     }
-
+    
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-
+        
         $status = UserStatus::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
         }
         return $response;
     }
-
+    
     /**
      * Finds the UserStatus model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -462,20 +463,20 @@ class UserStatusController extends TController
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = UserStatus::findOne($id)) !== null) {
-
+            
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-
-            return $model;
+                
+                return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-
+    
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-
+            
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -524,7 +525,7 @@ class UserStatusController extends TController
                     ];
                 }
                 break;
-
+                
             case 'update':
                 {
                     $this->menu['add'] = [
@@ -545,7 +546,7 @@ class UserStatusController extends TController
                     ];
                 }
                 break;
-
+                
             default:
             case 'view':
                 {

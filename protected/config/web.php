@@ -172,15 +172,15 @@ if (YII_ENV == 'dev') {
         'errorAction' => 'site/error'
     ];
 } else {
-$config['modules']['logger'] = [
-    'class' => 'app\modules\logger\Module',
-'sendLogEmailsTo' => 'it@toxsltech.com'
-];
+
     $config['components']['errorHandler'] = [
         'errorAction' => 'logger/log/custom-error'
     ];
 }
-
+$config['modules']['logger'] = [
+    'class' => 'app\modules\logger\Module',
+    'sendLogEmailsTo' => 'it@toxsltech.com'
+];
 if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = @include ('ldap.php');
 }

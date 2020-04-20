@@ -17,7 +17,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 		<div
 			class="user-status-create">
-	<?=  TPageHeader::widget(['title' => "User Status"]); ?>
+	<?=  TPageHeader::widget(['title' => "User Status :" . $model->createdBy ]); ?>
 </div>
 
 	</div>
