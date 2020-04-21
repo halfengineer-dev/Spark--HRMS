@@ -133,6 +133,7 @@
                          $this->context->addPanel('Skills', 'skills', 'Skill', $model);
                          $this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
                          $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);
+                         $this->context->addPanel('LoginHistories', 'loginHistories', 'LoginHistory', $model);
                      }
                      $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model);
                      $this->context->addPanel('Projects', 'pmsProjects', 'Project', $model);
@@ -147,7 +148,7 @@
                      $this->context->addPanel('Permissions', 'helpdeskPermissions', 'Permission', $model);
                      $this->context->addPanel('User Feedback', 'reviewFeedbacks', 'Feedback', $model);
                      $this->context->addPanel('Skills', 'skills', 'Skill', $model);
-                     $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
+                     $this->context->addPanel('Feeds', 'myFeeds', 'Feed', $model);
                      $this->context->addPanelUrl('Payslips', Url::toRoute([
                          'payroll/payslip/my'
                      ]));

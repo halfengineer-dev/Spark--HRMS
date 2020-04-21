@@ -1464,8 +1464,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return implode(', ', $data);
     }
-
-    public function getFeeds()
+    public function getMyFeeds()
     {
         return $this->hasMany(Feed::className(), [
             'created_by_id' => 'id'
