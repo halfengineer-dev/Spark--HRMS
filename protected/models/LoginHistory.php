@@ -229,7 +229,11 @@ class LoginHistory extends \app\components\TActiveRecord
     public static function getHasOneRelations()
     {
         $relations = [];
-
+        $relations['user_id'] = [
+            'user',
+            'User',
+            'id'
+        ];
         return $relations;
     }
 

@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 		<div class="card-body">
     <?php
-    
+
     echo \app\components\TDetailView::widget([
         'id' => 'login-history-detail-view',
         'model' => $model,
@@ -39,11 +39,11 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
-           /*  [
+            [
                 'attribute' => 'user_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('user_id')
-            ], */
+            ],
             'user_ip',
             [
                 'attribute' => 'type_id',
@@ -64,25 +64,22 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <?php  ?>
 
- 			<div>
-
-
-		</div>
+ 			<div></div>
 		</div>
 	</div>
             <?php
 
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
+            echo UserAction::widget([
+                'model' => $model,
+                'attribute' => 'state_id',
+                'states' => $model->getStateOptions()
+            ]);
+            ?>
 <div class="card">
 		
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 
 $this->context->endPanel();
 ?>
