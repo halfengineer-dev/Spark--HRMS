@@ -1,8 +1,13 @@
 <?php
-
 /**
- * Company: ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- * Author : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\models;
 
@@ -80,7 +85,7 @@ class Feed extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "primary",
+            self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];

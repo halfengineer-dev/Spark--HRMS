@@ -73,7 +73,15 @@ if (User::hasDepartment('HR') || User::isAdmin()) {
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-
+            [
+                'header' => '<a>Attendance</a>',
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    $record = $data->createdBy->getUserAttendance($data->date);
+                    return $record ? $record->getStateBadge() : 'Not Marked yet';
+                }
+            ],
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

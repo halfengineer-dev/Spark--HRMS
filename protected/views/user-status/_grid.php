@@ -52,7 +52,7 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'value' => function ($data) {
                       $record  = $data->createdBy->getUserAttendance($data->date);
-                      return $record ? $record->getState() :'Not Marked yet';
+                      return $record ? $record->getStateBadge() :'Not Marked yet';
                 }
             ],
             [

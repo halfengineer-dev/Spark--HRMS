@@ -3,7 +3,6 @@
 /* @var $this yii\web\View */
 /* @var $user common\models\User */
 ?>
-<?php $date = date("Y-m-d", strtotime("-1 day"));?>
 
 <tr>
 	<td>
@@ -15,15 +14,17 @@
 			<thead>
 				<tr>
 					<th>User Status Not Sent By</th>
+					<th>Attendence</th>
 				</tr>
 			</thead>
 			<tbody>
 			<?php
-foreach ($models as $user) {
+    foreach ($models as $attendence) {
     ?>
 			<tr>
 
-					<td><?php echo $user->full_name .'['.$user->department.']'; ?></td>
+					<td><?php echo $attendence->user ?></td>
+					<td><?php echo $attendence->getState() ?></td>
 				</tr>
   			<?php } ?>
 		</tbody>

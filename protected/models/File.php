@@ -33,12 +33,6 @@ use yii\web\UploadedFile;
 class File extends \app\components\TActiveRecord
 {
 
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
-
     const TYPE_FILE = 0;
 
     const TYPE_LINK = 1;
@@ -48,11 +42,6 @@ class File extends \app\components\TActiveRecord
     public function __toString()
     {
         return (string) $this->name;
-    }
-
-    public static function getProjectOptions()
-    {
-        return ArrayHelper::Map(Project::findActive()->all(), 'id', 'title');
     }
 
     public static function getTypeOptions()
@@ -72,9 +61,10 @@ class File extends \app\components\TActiveRecord
 
     public function getProject()
     {
-        $list = self::getProjectOptions();
-        return isset($list[$this->project_id]) ? $list[$this->project_id] : 'Not Defined';
-    }
+       return $this->hasOne(Project::class, [
+            'id' => 'project_id'
+        ]);  
+ }
 
     public function beforeValidate()
     {
@@ -316,6 +306,9 @@ class File extends \app\components\TActiveRecord
 
     public static function add($model, $data = null, $filename = null)
     {
+        if (empty($data)) {
+            return null;
+        }
         if (isset($filename)) {
             $old = File::find()->where([
                 'model_type' => get_class($model),
@@ -335,20 +328,17 @@ class File extends \app\components\TActiveRecord
 
         $attachment->created_by_id = self::getCurrentUser();
 
-        if ($model instanceof Project) {
-            $attachment->project_id = $model->id;
-            $attachment->type_id = 1;
-        } else if ($model->hasAttribute('project_id')) {
-            $attachment->project_id = $model->project->id;
-            $attachment->type_id = 1;
+        $models = StringHelper::dirname($attachment->model_type);
+        $module = StringHelper::dirname($models);
+        $dir = StringHelper::basename($module);
+        if ($dir == 'app') {
+            $dir = '.';
         }
-        $dir = StringHelper::basename($attachment->model_type);
+        $dir = $dir . '/' . StringHelper::basename($attachment->model_type);
 
         if (! is_dir(UPLOAD_PATH . $dir)) {
             @mkdir(UPLOAD_PATH . $dir, FILE_MODE, true);
         }
-
-        if ($data) {
 
             if ($data instanceof UploadedFile) {
                 $attachment->name = $data->basename . '.' . $data->extension;
@@ -371,8 +361,13 @@ class File extends \app\components\TActiveRecord
                 }
                 @file_put_contents(UPLOAD_PATH . $filename, $data);
             }
-        }
+
+        $attachment->size = 0;
+
+        if (is_file(UPLOAD_PATH . $filename)) {
+
         $attachment->size = @filesize(UPLOAD_PATH . $filename);
+        }
         $attachment->key = $filename;
 
         if (! $attachment->save()) {

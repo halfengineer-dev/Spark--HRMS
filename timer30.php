@@ -19,6 +19,7 @@ function dlog($str)
 function cmd($application, $cmd)
 {
     try {
+        dlog($cmd);
         $application->runAction($cmd);
     } catch (Exception $ex) {
         dlog('Command Failed:' . $cmd);

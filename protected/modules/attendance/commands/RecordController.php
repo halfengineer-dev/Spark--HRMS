@@ -75,8 +75,8 @@ class RecordController extends TConsoleController
                 $msg = '';
                 if (($attendence->state_id == Record::STATE_PRESENT) || $attendence->state_id == Record::STATE_EXTRA_PAYABLE) {
                     $work_time = $attendence->total_time;
-                    if ($work_time < '33480') {
-                        $attends[] = $attendence;
+                    if ($work_time < 33480) {
+                        $attends[$attendence->user_id] = $attendence;
                         $msg = $attendence->user . ", your working hours are less than 09:30 on " . $date;
                         // Announcements::addNew($msg, $user->id);
                     }
@@ -98,7 +98,7 @@ class RecordController extends TConsoleController
                     'created_by_id' => $user->id
                 ])->count();
                 if ($userStatus == 0) {
-                    $status[] = $user;
+                    $status[$user->id] = $attendence;
                 }
             }
         }
