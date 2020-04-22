@@ -55,7 +55,8 @@ class UserStatusController extends TController
                         [
                             'actions' => [
                                 'all-rejected',
-                                'verify-status'
+                                'verify-status',
+                                'date'
                             ],
                             'allow' => true,
                             'groups' => [
