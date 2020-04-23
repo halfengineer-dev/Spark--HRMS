@@ -228,6 +228,10 @@ class UserStatus extends \app\components\TActiveRecord
                 'validateExtraWork'
             ], */
             [
+                'work_pending',
+                'app\components\validators\TKeywordValidator'
+            ],
+            [
                 [
                     'created_by_id'
                 ],
