@@ -105,7 +105,6 @@ class BankController extends TConsoleController
             'bank' => $bank
         ]);
         try {
-            // echo $api->balanceCheck();
             echo $api->statementCheck();
         } catch (Exception $e) {
             echo $e->getMessage();

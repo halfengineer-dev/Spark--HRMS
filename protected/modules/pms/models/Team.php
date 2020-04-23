@@ -409,4 +409,17 @@ class Team extends \app\components\TActiveRecord
         }
         return $response;
     }
+ /*   public function afterSave($insert, $changedAttributes)
+    {
+        if ( $insert )
+        {
+            $this->project->projectPlatforms
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    public function afterDelete()
+    {
+        
+        return parent::afterDelete();
+    }*/
 }

@@ -69,7 +69,7 @@ class ICICIbankApi extends Component
 
     public static function log($strings)
     {
-        //echo $strings . PHP_EOL;
+        echo $strings . PHP_EOL;
     }
 
     private function getBankPublicKey()
@@ -149,6 +149,9 @@ class ICICIbankApi extends Component
 
     public function statementCheck()
     {
+        $this->params['FROMDATE'] = date('d-m-Y', strtotime('-7 days'));
+        $this->params['TODATE'] = date('d-m-Y');
+
         $url = $this->endpoint . '/api/Corporate/CIB/v1/AccountStatement';
         self::log('url:' . $url);
         self::log('header:' . VarDumper::dump($this->header));
@@ -189,41 +192,26 @@ class ICICIbankApi extends Component
             // self::log('responseDecoded:' . $responseDecoded);
             // openssl_private_decrypt($responseDecoded, $respStatement, $private_key);
             // self::log('respStatement:' . $respStatement);
-            return $this->statementData($response);
+            return $this->statementData2($response);
         }
         return null;
     }
 
-    private function statementData($respStatement)
+    private function statementData2($response)
     {
-        self::log('statementData:' . $respStatement);
-        $resp = json_decode($respStatement);
-        var_dump($resp);
+        self::log('response:' . $response);
+        $resp = json_decode($response);
         $data = base64_decode($resp->encryptedData);
-        self::log('data:' . $data);
         $iv = substr($data, 0, 16);
-        self::log('iv:' . $iv);
         $key = $this->decryptData($resp->encryptedKey);
-        self::log('key:' . $key);
-        if (16 !== strlen($key)) {
-            // Error
-            $key = hash('MD5', $key, true);
-        }
-        
-        $data = openssl_decrypt($data, 'AES-128-CBC', $key, OPENSSL_ZERO_PADDING, $iv);
-        if (empty($data)) {
-            return null;
-        }
-        self::log('openssl_decrypt data:' . $data);
-        $padding = ord($data[strlen($data) - 1]);
-
-        $response = substr($data, 0, - $padding);
-        self::log('response:' . $response);
-        $response = substr($response, 16);
-        self::log('response:' . $response);
-
-        return json_decode($response);
+        $data = openssl_decrypt($data, 'aes-128-cbc', $key, OPENSSL_RAW_DATA, $iv);
+        $response = substr($data, 16);
+        self::log('response out :' . $response);
+        $response = json_decode($response);
+        var_dump($response);
+        return $response;
     }
+
 
     private function encryptData($source)
     {
