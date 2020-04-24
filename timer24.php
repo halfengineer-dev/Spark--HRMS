@@ -38,6 +38,7 @@ cmd($application, 'pms/timer/summary');
 cmd($application, 'pms/client/update-total-paid');
 cmd($application, 'pms/meeting/update-meetings');
 cmd($application, 'pms/project/team');
+cmd($application, 'pms/task/assigned-to');
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');
@@ -59,8 +60,8 @@ cmd($application, 'finance/bank/sync-all');
 cmd($application, 'payroll/reset/summary');
 
 // Report
-cmd($application, 'report/assignment/daily');
-cmd($application, 'report/timer/summary');
+//cmd($application, 'report/assignment/daily');
+//cmd($application, 'report/timer/summary');
 
 
 // qa
@@ -72,6 +73,3 @@ cmd($application, 'helpdesk/timer/expire-tickets');
 cmd($application, 'helpdesk/timer/expire-permissions');
 
 cmd($application, 'backup/timer');
-
-
-cmd($application, 'pms/task/assigned-to');

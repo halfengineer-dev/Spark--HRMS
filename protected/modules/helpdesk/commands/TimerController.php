@@ -102,7 +102,7 @@ class TimerController extends TConsoleController
 
         foreach ($query->each() as $ticket) {
             $ticket->state_id = Ticket::STATE_FIXED;
-            $ticket->save();
+            $ticket->save(false);
         }
     }
 

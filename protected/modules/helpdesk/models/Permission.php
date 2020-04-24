@@ -259,6 +259,13 @@ class Permission extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'conclusion'
+                ],
+                'required',
+                'on' => "conclusion"
+            ],
+            [
+                [
                     'assign_to_id'
                 ],
                 'exist',

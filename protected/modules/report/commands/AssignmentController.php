@@ -50,7 +50,7 @@ class AssignmentController extends TConsoleController
         self::log( __FUNCTION__ . strlen($html));
         if(strlen($html) > 65000){
             $allowed_tags = array("html", "body", "b", "br", "em", "hr", "i", "li", "ol", "p", "s", "span", "table", "tr", "td", "u", "ul",'thead','tbody','th');
-            $html = strip_tags($html,imlode(',', $allowed_tags));
+            $html = strip_tags($html,implode(',', $allowed_tags));
         }
         $to = \Yii::$app->params['pc_email'];
         $sub = '[Report]' . " Daily Assignment ";

@@ -2,13 +2,12 @@
 namespace app\modules\report\commands;
 
 use app\components\TConsoleController;
-use app\modules\pms\models\Task;
-use app\modules\qa\models\Request;
-use yii\helpers\VarDumper;
-use app\modules\helpdesk\models\Permission;
-use app\modules\helpdesk\models\Ticket;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
+use app\modules\helpdesk\models\Permission;
+use app\modules\helpdesk\models\Ticket;
+use app\modules\pms\models\Task;
+use app\modules\qa\models\Request;
 
 class TimerController extends TConsoleController
 {
