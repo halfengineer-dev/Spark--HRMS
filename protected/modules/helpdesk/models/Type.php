@@ -494,7 +494,7 @@ class Type extends \app\components\TActiveRecord
         if ($query->count() > 0) {
 
             $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticketList.php', [
-                'tickets' => $query->all()
+                'ticketsQuery' => $query
             ]);
 
             $sub = '[Tickets] :' . "List of tickets not considered yet.";
@@ -529,7 +529,7 @@ class Type extends \app\components\TActiveRecord
         if ($query->count() > 0) {
 
             $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticketList.php', [
-                'tickets' => $query->all()
+                'ticketsQuery' => $query
             ]);
 
             $sub = '[Tickets] :' . "List of Permissions not considered yet.";

@@ -67,8 +67,8 @@ class TaskController extends TConsoleController
             self::log($task->id . ' :Updating   assignTo   :' . $task->assignTo . ' ==>' . $task->project->manager);
             $task->assign_to_id = $task->project->manager_id;
             $task->state_id = Task::STATE_NEW;
-            $task->save();
-            $task->project->addTeam($task->assign_to_id, 0);
+            $task->save(false);
+            $task->project->addTeam($task->assignTo, 0);
         }
     }
 

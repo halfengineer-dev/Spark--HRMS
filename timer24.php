@@ -38,7 +38,6 @@ cmd($application, 'pms/timer/summary');
 cmd($application, 'pms/client/update-total-paid');
 cmd($application, 'pms/meeting/update-meetings');
 cmd($application, 'pms/project/team');
-cmd($application, 'pms/task/assigned-to');
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');
@@ -73,3 +72,6 @@ cmd($application, 'helpdesk/timer/expire-tickets');
 cmd($application, 'helpdesk/timer/expire-permissions');
 
 cmd($application, 'backup/timer');
+
+
+cmd($application, 'pms/task/assigned-to');

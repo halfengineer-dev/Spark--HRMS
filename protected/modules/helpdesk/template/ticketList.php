@@ -14,8 +14,7 @@
 				<th>Assigned To</th>
 			</tr>
                 <?php
-                $tasks = $tickets;
-                foreach ($tasks->each() as $task) {
+                foreach ($ticketsQuery->each() as $task) {
                     ?>
                <tr align="center">
 				<td><?php echo $task->linkify() . '&nbsp' . '[' . $task->getState() . ']';?></td>
