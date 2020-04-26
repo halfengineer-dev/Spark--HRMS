@@ -393,7 +393,7 @@ class Meeting extends \app\components\TActiveRecord
             $sub = $this->getSubject();
             $content = $this->getContent($old_state);
 
-            foreach ($this->project->getTeamList() as $user) {
+            foreach ($this->project->getTeamListQuery()->each() as $user) {
                 EmailQueue::add([
                     'model' => $this,
                     'to' => $user->email,

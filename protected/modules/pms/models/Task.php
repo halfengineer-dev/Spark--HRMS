@@ -781,7 +781,7 @@ class Task extends \app\components\TActiveRecord
                     break;
             }
             if ($sendEmail) {
-                foreach ($this->project->getTeamList() as $user) {
+                foreach ($this->project->getTeamListQuery()->each() as $user) {
                     EmailQueue::add([
                         'model' => $this,
                         'to' => $user->email,

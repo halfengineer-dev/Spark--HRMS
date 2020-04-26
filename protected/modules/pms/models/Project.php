@@ -181,14 +181,17 @@ class Project extends \app\components\TActiveRecord
     {
         return self::listData(ProjectType::findActive()->all());
     }
-
-    public function getTeamList()
+    public function getTeamListQuery()
     {
         $query = User::findActive()->joinWith('pmsTeams as team')->orderBy('full_name ASC');
         $query->andWhere([
             'team.project_id' => $this->id
         ]);
-        return $query->all();
+        return $query;
+    }
+    public function getTeamList()
+    {
+        return $this->getTeamListQuery()->all();
     }
 
     public function getPlatformsOptions()
@@ -1699,7 +1702,7 @@ class Project extends \app\components\TActiveRecord
                 'model' => $this
             ]);
         }
-        foreach ($this->getTeamList() as $user) {
+        foreach ($this->getTeamListQuery()->each() as $user) {
             EmailQueue::add([
                 'to' => $user->email,
                 'subject' => $sub,

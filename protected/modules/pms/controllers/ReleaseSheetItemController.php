@@ -164,8 +164,8 @@ class ReleaseSheetItemController extends TController
 
                 $subject = "[Release Plan ] " . $item->project . ':' . $item->platform;
 
-                $users = $item->project->getTeamList();
-                foreach ($users as $to) {
+                $usersQuery = $item->project->getTeamListQuery();
+                foreach ($usersQuery->each() as $to) {
                     if (! $to->isActive()) {
                         continue;
                     }
