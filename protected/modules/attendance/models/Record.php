@@ -1025,9 +1025,7 @@ class Record extends \app\components\TActiveRecord
             ':date' => $this->day
         ])
             ->one();
-
-        // / if on leave and total time is 5:15 hour
-        if ($leave && $this->total_time < 18900) {
+        if ($leave ) {
             return self::STATE_LEAVE;
         }
 

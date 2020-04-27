@@ -105,9 +105,10 @@ class StatusController extends TConsoleController
                     $lastUserStatus->state_id = UserStatus::STATE_APPROVED;
 
                     $lastUserStatus->save();
-                    Record::statusAttendance($lastUserStatus);
                 }
             }
+            
+            Record::statusAttendance($lastUserStatus);
         }
 
         return 1;
