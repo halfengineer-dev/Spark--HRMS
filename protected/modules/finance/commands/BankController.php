@@ -14,6 +14,7 @@ namespace app\modules\finance\commands;
 use yii\base\Exception;
 use app\components\TConsoleController;
 use app\modules\company\models\Bank;
+use app\modules\finance\models\BankSummary;
 
 /**
  * BankController implements the commands
@@ -42,13 +43,18 @@ class BankController extends TConsoleController
                 try {
                     self::log("Sync " . $bank);
                     $api = new ICICIbankApi([
-                        'bank' => $bank
+                        'params' => [
+                            'CORPID' => $bank->bank_key,
+                            "USERID" => "SHIVPANJ",
+                            'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+                            'ACCOUNTNO' => $bank->debit_account_no
+                        ]
                     ]);
 
                     $data = $api->balanceCheck();
 
                     if ($data) {
-                        $bank->addSummary($data);
+                        BankSummary::addSummary($bank, $data);
                     }
                 } catch (Exception $e) {
                     echo $e->getMessage();
@@ -73,12 +79,18 @@ class BankController extends TConsoleController
             return 0;
         }
         $api = new ICICIbankApi([
-            'bank' => $bank
+            'params' => [
+                'CORPID' => $bank->bank_key,
+                "USERID" => "SHIVPANJ",
+                'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+                'ACCOUNTNO' => $bank->debit_account_no
+            ]
         ]);
         try {
             $data = $api->balanceCheck();
+            $statement = $api->statementCheck();
             if ($data) {
-                $bank->addSummary($data);
+                BankSummary::addSummary($bank, $data, $statement);
             }
         } catch (Exception $e) {
             echo $e->getMessage();
@@ -102,10 +114,100 @@ class BankController extends TConsoleController
             return 0;
         }
         $api = new ICICIbankApi([
-            'bank' => $bank
+            'params' => [
+                'CORPID' => $bank->bank_key,
+                "USERID" => "SHIVPANJ",
+                'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+                'ACCOUNTNO' => $bank->debit_account_no
+            ]
         ]);
         try {
-            echo $api->statementCheck();
+            echo $api->statementCheck([
+                'FROMDATE' => date('d-m-Y', strtotime('-7 days')),
+                'TODATE' => date('d-m-Y')
+            ]);
+        } catch (Exception $e) {
+            echo $e->getMessage();
+            echo $e->getTraceAsString();
+        }
+    }
+
+    /**
+     * Bank Transcation
+     *
+     * @param integer $id
+     * @return number
+     */
+    public function actionTransaction($id)
+    {
+        self::log(__FUNCTION__ . ' bank ' . $id);
+
+        $bank = Bank::findOne($id);
+
+        if ($bank == null) {
+            return 0;
+        }
+        $api = new ICICIbankApi([
+            'modeUAT' => 1,
+            'params' => [
+                'CORPID' => $bank->bank_key,
+                "USERID" => "SHIVPANJ",
+                'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+                'DEBITACC' => $bank->debit_account_no
+            ]
+        ]);
+
+        $uniqueID = date('Hi');
+        try {
+            $out = $api->transaction([
+                'CREDITACC' => '003101507685',
+                'IFSC' => 'ICIC0000011',
+                'AMOUNT' => '1.00',
+                'CURRENCY' => 'INR',
+                'PAYEENAME' => 'SHIV',
+                'REMARKS' => 'Salary April 2020',
+                'UNIQUEID' => $uniqueID,
+                'TXNTYPE' => 'TPA'
+            ]);
+
+            var_dump($out);
+        } catch (Exception $e) {
+            echo $e->getMessage();
+            echo $e->getTraceAsString();
+        }
+    }
+
+    /**
+     * Bank Transcation
+     *
+     * @param integer $id
+     * @return number
+     */
+    public function actionTransactionStatus($id, $uniqueID)
+    {
+        self::log(__FUNCTION__ . ' bank ' . $id);
+
+        $bank = Bank::findOne($id);
+
+        if ($bank == null) {
+            return 0;
+        }
+        $api = new ICICIbankApi([
+            'modeUAT' => 1,
+            'params' => [
+                'CORPID' => $bank->bank_key,
+                "USERID" => "SHIVPANJ",
+                'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+            ]
+        ]);
+
+        try {
+            $out = $api->transactionStatus([
+
+                'UNIQUEID' => $uniqueID
+            ]);
+
+            var_dump($out);
         } catch (Exception $e) {
             echo $e->getMessage();
             echo $e->getTraceAsString();

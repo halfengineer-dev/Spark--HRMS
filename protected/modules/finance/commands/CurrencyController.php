@@ -9,7 +9,6 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
 namespace app\modules\finance\commands;
 
 use app\modules\finance\models\Currency;
@@ -19,7 +18,6 @@ use app\components\TConsoleController;
 /**
  * CurrencyController implements the commands
  */
-
 class CurrencyController extends TConsoleController
 {
 

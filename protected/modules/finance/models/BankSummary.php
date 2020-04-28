@@ -438,6 +438,28 @@ class BankSummary extends \app\components\TActiveRecord
             }
         }
     }
-
+    
+    public static function addSummary($bank, $data, $statement = null)
+    {
+        self::log('addSummary ');
+        
+        if ($data == null) {
+            return;
+        }
+        $model = new self();
+        $model->loadDefaultValues();
+        
+        $c = Currency::getByName($data['CURRENCY']);
+        
+        $model->currency_id = $c->id;
+        $model->amount = intval($data['EFFECTIVEBAL']);
+        $model->day = date('Y-m-d');
+        $model->type_id = 0;
+        $model->state_id = self::STATE_ACTIVE;
+        $model->bank_account_id = $bank->id;
+        if ($model->save()) {
+            self::log('saved ' . $model->id);
+        }
+    }
 
 }

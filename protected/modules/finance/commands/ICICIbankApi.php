@@ -13,6 +13,7 @@ namespace app\modules\finance\commands;
 
 use yii\base\Component;
 use yii\helpers\VarDumper;
+use app\components\helpers\TArrayHelper;
 
 /**
  * ICICIbankApi implements the ICICI APIs
@@ -23,39 +24,37 @@ class ICICIbankApi extends Component
     public $modeUAT = 0;
 
     public $apikey = [
-        'a9803f761bd34b8d877350561fac4a75',
-        'a94887ad0abb4d24b915d7932eb90663'
+        'a9803f761bd34b8d877350561fac4a75', // prod
+        'a94887ad0abb4d24b915d7932eb90663' // UAT
     ];
-
-    public $ip = '136.232.161.118';
 
     public $endpoint = 'https://apigwuat.icicibank.com:8443';
 
     public $header;
 
-    public $bank;
-
-    public $params = [
+    public $default_params = [
         "AGGRID" => "CUST0247",
-        "CORPID" => "CIBNEXT",
-        "USERID" => "SHIVPANJ",
-        "ACCOUNTNO" => "000405001257"
     ];
+
+    public $params = [];
 
     public function init()
     {
         parent::init();
 
-        if (empty($this->bank)) {
-            throw new \Exception();
-        }
+        $this->params = array_merge($this->default_params, $this->params);
+
+        self::log('mode:' . $this->modeUAT ? 'UAT' : 'PROD');
+
         if ($this->modeUAT) {
-            $this->params["AGGRID"] = "AGGRID";
+            $this->params["AGGRID"] = "CUST0247";
+            $this->params["AGGRNAME"] = "TOXSL";
             $this->params['URN'] = 'URN';
+            $this->endpoint = 'https://apigwuat.icicibank.com:8443';
+            $this->params["USERID"] = "CIBTESTING2";
+            $this->params["CORPID"] = "CIBNEXT";
         } else {
-            $this->params['URN'] = 'URN' . substr($this->bank->bank_key, 0, 5);
-            $this->params['CORPID'] = $this->bank->bank_key;
-            $this->params['ACCOUNTNO'] = $this->bank->debit_account_no;
+
             $this->endpoint = 'https://api.icicibank.com:8443';
         }
 
@@ -74,10 +73,10 @@ class ICICIbankApi extends Component
 
     private function getBankPublicKey()
     {
-        $file = ($this->modeUAT == 1) ? 'icicibank.pem' : 'api-icicibank-com.pem';
+        $file = ($this->modeUAT == 1) ? 'prod-icicibank.pem' : 'uat-icicibank.pem';
         $pub_key_string = file_get_contents(__DIR__ . '/toxsl-icici/' . $file);
         $pub_key_string = openssl_get_publickey($pub_key_string);
-        self::log('icicibank Key :' . $pub_key_string);
+        // self::log('icicibank Key :' . $pub_key_string);
         return $pub_key_string;
     }
 
@@ -90,18 +89,55 @@ class ICICIbankApi extends Component
     {
         $private_key = file_get_contents(__DIR__ . '/toxsl-icici/ca.key');
         $private_key = openssl_get_privatekey($private_key, "");
-        self::log($private_key);
+        // self::log($private_key);
         return $private_key;
     }
 
+    public function transaction($params)
+    {
+        if (! empty($params)) {
+            $this->params = array_merge($this->params, $params);
+        }
+        
+        $this->params['DEBITACC'] = '000405001257';
+        
+        
+        return $this->call('/api/Corporate/CIB/v1/Transaction');
+    }
+    public function transactionStatus($params)
+    {
+        if (! empty($params)) {
+            $this->params = array_merge($this->params, $params);
+        }
+        unset ( $this->params["AGGRNAME"]);
+    
+        return $this->call('/api/Corporate/CIB/v1/TransactionInquiry');
+    }
     public function balanceCheck()
     {
-        // $this->check('/api/Corporate/CIB/v1/Registration');
-        // $this->check('/api/Corporate/CIB/v1/RegistrationStatus');
-        return $this->check('/api/Corporate/CIB/v1/BalanceInquiry');
+        // $this->call('/api/Corporate/CIB/v1/Registration');
+        // $this->call('/api/Corporate/CIB/v1/RegistrationStatus');
+        return $this->call('/api/Corporate/CIB/v1/BalanceInquiry');
     }
 
-    public function check($api)
+    public function statementCheck($params = [])
+    {
+        if (! empty($params)) {
+            $this->params = array_merge($this->params, $params);
+        }
+
+        if (! isset($this->params['FROMDATE'])) {
+            $this->params['FROMDATE'] = date('d-m-Y', strtotime('-7 days'));
+        }
+        if (! isset($this->params['TODATE'])) {
+            $this->params['TODATE'] = date('d-m-Y');
+        }
+
+        $response = $this->call('/api/Corporate/CIB/v1/AccountStatement', true);
+        return $this->statementData2($response);
+    }
+
+    public function call($api, $raw = false)
     {
         $url = $this->endpoint . $api;
         self::log('url:' . $url);
@@ -110,7 +146,7 @@ class ICICIbankApi extends Component
         $crypttext = '';
         self::log('text:' . $text);
         openssl_public_encrypt($text, $crypttext, $this->getBankPublicKey());
-        self::log('crypttext:' . $crypttext);
+        // self::log('crypttext:' . $crypttext);
         $enc = base64_encode($crypttext);
         self::log('Encoded:' . $enc);
         $final_request = json_encode($enc);
@@ -138,61 +174,14 @@ class ICICIbankApi extends Component
         self::log('Error' . $err);
 
         if ($httpcode == 200) {
+            if ($raw) {
+                return $response;
+            }
             $private_key = $this->getPrivateKey();
             $resp = '';
             openssl_private_decrypt(base64_decode($response), $resp, $private_key);
             self::log($resp);
             return json_decode($resp, 1);
-        }
-        return null;
-    }
-
-    public function statementCheck()
-    {
-        $this->params['FROMDATE'] = date('d-m-Y', strtotime('-7 days'));
-        $this->params['TODATE'] = date('d-m-Y');
-
-        $url = $this->endpoint . '/api/Corporate/CIB/v1/AccountStatement';
-        self::log('url:' . $url);
-        self::log('header:' . VarDumper::dump($this->header));
-        $text = json_encode($this->params);
-        $crypttext = '';
-        self::log('text:' . $text);
-        openssl_public_encrypt($text, $crypttext, $this->getBankPublicKey());
-        self::log('crypttext:' . $crypttext);
-        $enc = base64_encode($crypttext);
-        self::log('Encoded:' . $enc);
-        $final_request = json_encode($enc);
-        self::log('final_request:' . $final_request);
-        $curl = curl_init();
-        curl_setopt_array($curl, array(
-            CURLOPT_PORT => "8443",
-            CURLOPT_URL => $url,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => "",
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 120,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "POST",
-            CURLOPT_POSTFIELDS => $final_request,
-            CURLOPT_HTTPHEADER => $this->header
-        ));
-        $response = curl_exec($curl);
-        $httpcode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        $err = curl_error($curl);
-        curl_close($curl);
-
-        self::log('HTTP:' . $httpcode);
-        self::log($response);
-        self::log('Error' . $err);
-
-        if ($httpcode == 200) {
-            // $private_key = $this->getPrivateKey();
-            // $responseDecoded = base64_decode($response);
-            // self::log('responseDecoded:' . $responseDecoded);
-            // openssl_private_decrypt($responseDecoded, $respStatement, $private_key);
-            // self::log('respStatement:' . $respStatement);
-            return $this->statementData2($response);
         }
         return null;
     }
@@ -211,7 +200,6 @@ class ICICIbankApi extends Component
         var_dump($response);
         return $response;
     }
-
 
     private function encryptData($source)
     {
