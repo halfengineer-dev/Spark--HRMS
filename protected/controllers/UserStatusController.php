@@ -211,8 +211,9 @@ class UserStatusController extends TController
      */
     public function actionAdd()
     {
+        $date = date('Y-m-d', strtotime('-8 hours'));
         $today_status = UserStatus::findOne([
-            'date' => date('Y-m-d'),
+            'date' => $date,
             'created_by_id' => Yii::$app->user->id
         ]);
         

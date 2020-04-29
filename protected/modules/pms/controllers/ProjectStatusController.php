@@ -263,7 +263,7 @@ class ProjectStatusController extends TController
         $model->loadDefaultValues();
         $model->type_id = Project::STATE_DEV;
         $model->state_id = ProjectStatus::STATE_SUBMITTED;
-        $model->date = date('Y-m-d');
+        $model->date = date('Y-m-d', strtotime('-8 hours'));
         $model->work_time = "00:00:00";
 
         if (is_numeric($id)) {
