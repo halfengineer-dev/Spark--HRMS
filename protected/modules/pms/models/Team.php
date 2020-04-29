@@ -16,6 +16,7 @@ use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
 use Yii;
+use app\modules\gitlab\models\Node;
 
 /**
  * This is the model class for table "tbl_pms_team".
@@ -228,25 +229,6 @@ class Team extends \app\components\TActiveRecord
         return $relations;
     }
 
-    public function beforeDelete()
-    {
-        if (! parent::beforeDelete()) {
-            return false;
-        }
-        // TODO : start here
-        return true;
-    }
-
-    public function beforeSave($insert)
-    {
-        if (! parent::beforeSave($insert)) {
-            return false;
-        }
-        // TODO : start here
-
-        return true;
-    }
-
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -409,17 +391,40 @@ class Team extends \app\components\TActiveRecord
         }
         return $response;
     }
- /*   public function afterSave($insert, $changedAttributes)
+
+    public function beforeDelete()
     {
-        if ( $insert )
-        {
-            $this->project->projectPlatforms
+        if (! parent::beforeDelete()) {
+            return false;
+        }
+        // TODO : start here
+        return true;
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        if ($insert) {
+            foreach ($this->project->projectPlatforms as $platform) {
+                Node::addMember($platform->repo_url, $this->user, $this->role_id <= 1);
+            }
         }
         return parent::afterSave($insert, $changedAttributes);
     }
+
     public function afterDelete()
     {
-        
+        foreach ($this->project->projectPlatforms as $platform) {
+            Node::removeMember($platform->repo_url, $this->user);
+        }
         return parent::afterDelete();
-    }*/
+    }
 }

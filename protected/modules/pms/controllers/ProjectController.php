@@ -406,9 +406,16 @@ class ProjectController extends TController
         if (! $model->isActive()) {
             throw new HttpException(403, Yii::t('app', 'project state not valid.'));
         }
+        if (isset($action) && $action == 'add') {
+            $user = User::findOne($user);
+            if ($user && $user->isActive()) {
+                $model->addTeam($user);
+            }
+            return $this->redirect($model->getUrl());
+        }
         if (isset($action) && $action == 'remove') {
             $model->removeTeam($user);
-            $this->redirect($model->getUrl());
+            return $this->redirect($model->getUrl());
         }
         // Find Project Team
         $subQuery = Team::find()->select('user_id')->where([

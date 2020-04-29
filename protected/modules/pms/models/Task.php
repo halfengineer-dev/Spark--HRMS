@@ -42,6 +42,8 @@ use yii\helpers\Url;
  * @property integer $duplicate_id
  * @property string $conclusion
  * @property integer $priority_id
+ * @property string $planned_start_date
+ * @property string $planned_end_date
  * @property string $start_date
  * @property string $end_date
  * @property integer $estimated_time
@@ -52,10 +54,10 @@ use yii\helpers\Url;
  * @property User $assignTo
  * @property User $createdBy
  * @property Project $project
- * @property TaskType $type
  * @property TaskLink[] $taskLinks
  * @property TaskLink[] $taskLinks0
  * @property Timer[] $timers
+ * @property TaskType $type
  */
 class Task extends \app\components\TActiveRecord
 {
@@ -93,7 +95,7 @@ class Task extends \app\components\TActiveRecord
     public function __toString()
     {
         $milestone = empty($this->milestone) ? $this->getPriority() : 'M-' . $this->milestone->code . '][' . $this->getPriority();
-        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $milestone . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
+        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $milestone . '] ' . '  [' . date('Y-m-d', strtotime($this->planned_end_date)) . '] ';
     }
 
     public static function getProjectOptions()

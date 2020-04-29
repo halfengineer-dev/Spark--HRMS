@@ -4,9 +4,37 @@ namespace app\modules\pms\commands;
 use app\components\TConsoleController;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Project;
+use app\models\User;
 
 class ProjectController extends TConsoleController
 {
+
+    /**
+     * Project Add user
+     *
+     * @param integer $id
+     * @param integer $user
+     */
+    public function actionTeamAdd($id, $user)
+    {
+        $model = Project::findOne($id);
+        $user = User::findOne($user);
+        if ($user && $user->isActive()) {
+            $model->addTeam($user);
+        }
+    }
+
+    /**
+     * Project Add user
+     *
+     * @param integer $id
+     * @param integer $user
+     */
+    public function actionTeamRemove($id, $user)
+    {
+        $model = Project::findOne($id);
+        $model->removeTeam($user);
+    }
 
     /**
      * Update all employee's project status whose project status are in submitted state and no action is performed on these status

@@ -339,7 +339,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getPendingTasks()
     {
-        return $this->getTasks()->onCondition([
+        return $this->getTasks()
+            ->onCondition([
             'in',
             'state_id',
             [
@@ -347,7 +348,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 Task::STATE_INPROGRESS,
                 Task::STATE_NEW
             ]
-        ])->orderBy([
+        ])
+            ->orderBy([
             'id' => SORT_DESC
         ]);
     }
@@ -361,7 +363,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getPendingRequests()
     {
-        return $this->getRequests()->andWhere([
+        return $this->getRequests()
+            ->andWhere([
             'in',
             'state_id',
             [
@@ -369,7 +372,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 Request::STATE_HOLD,
                 Request::STATE_ASSIGNED
             ]
-        ])->orderBy([
+        ])
+            ->orderBy([
             'id' => SORT_DESC
         ]);
     }
@@ -1230,6 +1234,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      * @param string $email
      * @return static|null
      */
+    public function getUsername()
+    {
+        return substr($this->email, 0, strpos($this->email, '@'));
+    }
+
+    /**
+     * Finds user by email
+     *
+     * @param string $email
+     * @return static|null
+     */
     public static function findByUsername($username)
     {
         if (! strstr($username, '@')) {
@@ -1464,6 +1479,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return implode(', ', $data);
     }
+
     public function getMyFeeds()
     {
         return $this->hasMany(Feed::className(), [

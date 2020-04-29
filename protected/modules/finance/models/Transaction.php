@@ -1,0 +1,441 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
+ */
+namespace app\modules\finance\models;
+
+use Yii;
+use app\models\Feed;
+use app\models\User;
+use yii\helpers\ArrayHelper;
+
+/**
+ * This is the model class for table "tbl_finance_transaction".
+ *
+ * @property integer $id
+ * @property string $title
+ * @property string $account
+ * @property string $ifsc
+ * @property string $mobile
+ * @property integer $model_id
+ * @property string $model_type
+ * @property string $amount
+ * @property integer $currency_id
+ * @property string $response
+ * @property string $transaction
+ * @property integer $type_id
+ * @property integer $state_id
+ * @property string $created_on
+ * @property string $completed_on
+ * @property integer $created_by_id === Related data ===
+ * @property User $createdBy
+ */
+class Transaction extends \app\components\TActiveRecord
+{
+
+    public function __toString()
+    {
+        return (string) $this->title;
+    }
+
+    public static function getModelOptions()
+    {
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
+    }
+
+    public function getModel()
+    {
+        $list = self::getModelOptions();
+        return isset($list[$this->model_id]) ? $list[$this->model_id] : 'Not Defined';
+    }
+
+    public static function getCurrencyOptions()
+    {
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
+    }
+
+    public function getCurrency()
+    {
+        $list = self::getCurrencyOptions();
+        return isset($list[$this->currency_id]) ? $list[$this->currency_id] : 'Not Defined';
+    }
+
+    public static function getTypeOptions()
+    {
+        return [
+            "TYPE1",
+            "TYPE2",
+            "TYPE3"
+        ];
+    }
+
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
+    const STATE_INACTIVE = 0;
+
+    const STATE_ACTIVE = 1;
+
+    const STATE_DELETED = 2;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_INACTIVE => "secondary",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'badge badge-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
+    public static function getActionOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "Deactivate",
+            self::STATE_ACTIVE => "Activate",
+            self::STATE_DELETED => "Delete"
+        ];
+    }
+
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->created_on)) {
+                $this->created_on = date('Y-m-d H:i:s');
+            }
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = self::getCurrentUser();
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%finance_transaction}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'title',
+                    'model_id',
+                    'model_type',
+                    'amount',
+                    'currency_id',
+                    'created_on',
+                    'completed_on',
+                    'created_by_id'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'model_id',
+                    'currency_id',
+                    'type_id',
+                    'state_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'response'
+                ],
+                'string'
+            ],
+            [
+                [
+                    'created_on',
+                    'completed_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'title',
+                    'model_type',
+                    'amount',
+                    'transaction'
+                ],
+                'string',
+                'max' => 255
+            ],
+            [
+                [
+                    'account',
+                    'ifsc',
+                    'mobile'
+                ],
+                'string',
+                'max' => 32
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'created_by_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'title',
+                    'model_type',
+                    'amount',
+                    'transaction',
+                    'account',
+                    'ifsc',
+                    'mobile'
+                ],
+                'trim'
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getTypeOptions())
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'title' => Yii::t('app', 'Title'),
+            'account' => Yii::t('app', 'Account'),
+            'ifsc' => Yii::t('app', 'Ifsc'),
+            'mobile' => Yii::t('app', 'Mobile'),
+            'model_id' => Yii::t('app', 'Model'),
+            'model_type' => Yii::t('app', 'Model Type'),
+            'amount' => Yii::t('app', 'Amount'),
+            'currency_id' => Yii::t('app', 'Currency'),
+            'response' => Yii::t('app', 'Response'),
+            'transaction' => Yii::t('app', 'Transaction'),
+            'type_id' => Yii::t('app', 'Type'),
+            'state_id' => Yii::t('app', 'State'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'completed_on' => Yii::t('app', 'Completed On'),
+            'created_by_id' => Yii::t('app', 'Created By')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
+    }
+
+    public static function getHasManyRelations()
+    {
+        $relations = [];
+
+        $relations['feeds'] = [
+            'feeds',
+            'Feed',
+            'model_id'
+        ];
+        return $relations;
+    }
+
+    public static function getHasOneRelations()
+    {
+        $relations = [];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
+        return $relations;
+    }
+
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
+            return false;
+        }
+        // TODO : start here
+        return true;
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        // TODO : start here
+
+        return true;
+    }
+
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['title'] = $this->title;
+        $json['account'] = $this->account;
+        $json['ifsc'] = $this->ifsc;
+        $json['mobile'] = $this->mobile;
+        $json['model_id'] = $this->model_id;
+        $json['model_type'] = $this->model_type;
+        $json['amount'] = $this->amount;
+        $json['currency_id'] = $this->currency_id;
+        $json['response'] = $this->response;
+        $json['transaction'] = $this->transaction;
+        $json['type_id'] = $this->type_id;
+        $json['state_id'] = $this->state_id;
+        $json['created_on'] = $this->created_on;
+        $json['completed_on'] = $this->completed_on;
+        $json['created_by_id'] = $this->created_by_id;
+        if ($with_relations) {
+            // createdBy
+            $list = $this->createdBy;
+
+            if (is_array($list)) {
+                $relationData = [];
+                foreach ($list as $item) {
+                    $relationData[] = $item->asJson();
+                }
+                $json['createdBy'] = $relationData;
+            } else {
+                $json['createdBy'] = $list;
+            }
+        }
+        return $json;
+    }
+
+    public function getControllerID()
+    {
+        return '/finance/' . parent::getControllerID();
+    }
+
+    public static function addTestData($count = 1)
+    {
+        $faker = \Faker\Factory::create();
+        $states = array_keys(self::getStateOptions());
+        for ($i = 0; $i < $count; $i ++) {
+            $model = new self();
+            $model->loadDefaultValues();
+            $model->title = $faker->text(10);
+            $model->account = $faker->text(10);
+            $model->ifsc = $faker->text(10);
+            $model->mobile = $faker->text(10);
+            $model->model_id = 1;
+            $model->model_type = $faker->text(10);
+            $model->amount = $faker->text(10);
+            $model->currency_id = 1;
+            $model->response = $faker->text;
+            $model->transaction = $faker->text(10);
+            $model->type_id = 0;
+            $model->state_id = $states[rand(0, count($states))];
+            $model->completed_on = $faker->dateTime($max = 'now', $timezone = null);
+            $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        if (self::find()->count() != 0) {
+            return;
+        }
+
+        $faker = \Faker\Factory::create();
+        foreach ($data as $item) {
+            $model = new self();
+            $model->loadDefaultValues();
+
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+
+            $model->account = isset($item['account']) ? $item['account'] : $faker->text(10);
+
+            $model->ifsc = isset($item['ifsc']) ? $item['ifsc'] : $faker->text(10);
+
+            $model->mobile = isset($item['mobile']) ? $item['mobile'] : $faker->text(10);
+
+            $model->model_id = isset($item['model_id']) ? $item['model_id'] : 1;
+
+            $model->model_type = isset($item['model_type']) ? $item['model_type'] : $faker->text(10);
+
+            $model->amount = isset($item['amount']) ? $item['amount'] : $faker->text(10);
+
+            $model->currency_id = isset($item['currency_id']) ? $item['currency_id'] : 1;
+
+            $model->response = isset($item['response']) ? $item['response'] : $faker->text;
+
+            $model->transaction = isset($item['transaction']) ? $item['transaction'] : $faker->text(10);
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->completed_on = isset($item['completed_on']) ? $item['completed_on'] : $faker->dateTime($max = 'now', $timezone = null);
+            $model->save();
+        }
+    }
+}
