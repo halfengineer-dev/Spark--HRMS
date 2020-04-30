@@ -111,7 +111,7 @@ class StatusController extends TConsoleController
             }
             if ($lastUserStatus == null) {
                 self::log('NO  User Status : ');
-                return 0;
+                continue;
             }
             if ($lastUserStatus->state_id != UserStatus::STATE_APPROVED) {
                 self::log(' User Status work_time: ' . $lastUserStatus->getWorkTime());
