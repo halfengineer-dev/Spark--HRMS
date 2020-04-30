@@ -22,6 +22,7 @@ use yii\data\ActiveDataProvider;
 use app\components\helpers\TArrayHelper;
 use app\models\EmailQueue;
 use app\components\helpers\TEmailTemplateHelper;
+use app\modules\gitlab\models\Event;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -325,10 +326,23 @@ class ProjectStatus extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getCommits()
+    public function getGitCommits()
     {
-        return $this->hasMany(Commit::className(), [
-            'task_id' => 'id'
+        return Commit::find()->alias('c')
+            ->joinWith('task as t')
+            ->where([
+                't.project_id' => $this->project_id,
+                'c.created_by_id' => $this->created_by_id,
+                'DATE(c.created_on)' => $this->date
+        ]);
+    }
+
+    public function getGitEvents()
+    {
+        return $this->hasMany(Event::className(), [
+            'project_id' => 'project_id'
+        ])->onCondition([
+            'DATE(created_on)' => $this->date
         ]);
     }
 
@@ -438,13 +452,6 @@ class ProjectStatus extends \app\components\TActiveRecord
 
         foreach ($tasks as $task) {
             $this->work_done .= $task->linkify() . '[' . $task->getState() . ']' . "<br/>";
-            if (! empty($task->todaysCommits)) {
-
-                $this->work_done .= "Commits :-" . "<br/>";
-                foreach ($task->todaysCommits as $commit) {
-                    $this->work_done .= $commit->linkify() . "<br/>";
-                }
-            }
         }
 
         return $work_time;

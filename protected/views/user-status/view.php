@@ -127,6 +127,8 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Project Status', 'currentProjectStatus', 'ProjectStatus', $model, null, false);
+$this->context->addPanel('GitEvents', 'gitEvents', 'Event', $model);
+$this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();

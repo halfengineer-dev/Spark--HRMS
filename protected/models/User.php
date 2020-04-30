@@ -61,6 +61,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
+use app\modules\gitlab\models\Commit;
 
 /**
  * This is the model class for table "tbl_user".
@@ -3121,5 +3122,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $profile->exit_date = date('Y-m-d');
 
         $profile->save();
+    }
+
+    public function getGitCommits()
+    {
+        return $this->hasMany(Commit::className(), [
+            'created_by_id' => 'id'
+        ]);
     }
 }

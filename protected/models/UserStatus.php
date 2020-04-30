@@ -22,6 +22,8 @@ use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\modules\gitlab\models\Event;
+use app\modules\gitlab\models\Commit;
 
 /**
  * This is the model class for table "tbl_user_status".
@@ -317,6 +319,24 @@ class UserStatus extends \app\components\TActiveRecord
     {
         return $this->getProjectStatus()->andWhere([
             'date' => $this->date
+        ]);
+    }
+
+    public function getGitCommits()
+    {
+        return $this->hasMany(Commit::className(), [
+            'created_by_id' => 'created_by_id'
+        ])->onCondition([
+            'DATE(created_on)' => $this->date
+        ]);
+    }
+
+    public function getGitEvents()
+    {
+        return $this->hasMany(Event::className(), [
+            'created_by_id' => 'created_by_id'
+        ])->onCondition([
+            'DATE(created_on)' => $this->date
         ]);
     }
 
