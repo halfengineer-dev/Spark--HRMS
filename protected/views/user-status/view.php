@@ -37,6 +37,10 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
+            [
+                'attribute' => 'type_id',
+                'value' => $model->getType()
+            ],
             'date:date',
             'workTime',
             'extraTime',

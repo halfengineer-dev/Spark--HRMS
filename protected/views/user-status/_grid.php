@@ -51,8 +51,8 @@ use yii\widgets\Pjax;
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                      $record  = $data->createdBy->getUserAttendance($data->date);
-                      return $record ? $record->getStateBadge() :'Not Marked yet';
+                    $record = $data->createdBy->getUserAttendance($data->date);
+                    return $record ? $record->getStateBadge() : 'Not Marked yet';
                 }
             ],
             [
@@ -63,9 +63,14 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
-            /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },], */
-            
+            [
+                'attribute' => 'type_id',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
+
             'created_on:datetime',
 
             [

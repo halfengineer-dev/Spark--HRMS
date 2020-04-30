@@ -57,13 +57,13 @@ if (User::hasDepartment('HR') || User::isAdmin()) {
                     return $data->getStateBadge();
                 }
             ],
-     /*        [
+             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ], */
+            ], 
              'created_on:datetime',
             [
                 'header' => "User",
