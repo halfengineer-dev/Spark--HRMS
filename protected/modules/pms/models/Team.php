@@ -414,7 +414,7 @@ class Team extends \app\components\TActiveRecord
     {
         if ($insert) {
             foreach ($this->project->projectPlatforms as $platform) {
-                Node::addMember($platform->repo_url, $this->user, $this->role_id <= 1);
+                Node::addMember($platform->repo_url, $this->user, $this->role_id == 1);
             }
         }
         return parent::afterSave($insert, $changedAttributes);
