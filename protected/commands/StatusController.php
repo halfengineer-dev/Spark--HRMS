@@ -7,9 +7,8 @@
 namespace app\commands;
 
 use app\components\TConsoleController;
-use app\models\UserStatus;
 use app\models\User;
-use app\modules\employee\models\Profile;
+use app\models\UserStatus;
 use app\modules\attendance\models\search\Record;
 
 class StatusController extends TConsoleController
@@ -38,11 +37,24 @@ class StatusController extends TConsoleController
         foreach ($query->each() as $dayStatus) {
             self::log('Status: ' . $dayStatus->createdBy . " " . $dayStatus->date);
             if ($dayStatus->areAllProjectStatusApproved() && $dayStatus->work_time >= (8.5 * 3600)) {
+                $msg = ' Auto approved based on working hours';
                 $dayStatus->state_id = UserStatus::STATE_APPROVED;
-                if ($dayStatus->final_time > $dayStatus->getTotalTime(true)) {
-                    $dayStatus->state_id = UserStatus::STATE_REJECTED;
-                    $dayStatus->updateHistory('Daily Status total Time is greater than actual present time so rejected');
+
+                $user = $dayStatus->createdBy;
+                if (! empty($user->profile)) {
+                    $roaster = $user->profile->getCurrentRoaster();
+                    if ($roaster && $roaster->is_on_site) {
+                        // DO Nothing
+                        $dayStatus->type_id = $roaster->is_on_site ? UserStatus::TYPE_WFO : UserStatus::TYPE_WFO;
+                        $msg .= '. Work from home';
+                    }
                 }
+                if ($dayStatus->type_id == UserStatus::TYPE_WFO && $dayStatus->final_time > $dayStatus->getTotalTime(true)) {
+                    $dayStatus->state_id = UserStatus::STATE_REJECTED;
+                    $msg = 'Daily Status total Time is greater than actual present time so rejected';
+                }
+                $dayStatus->updateHistory($msg);
+
                 $dayStatus->save();
             }
         }
@@ -51,9 +63,11 @@ class StatusController extends TConsoleController
     }
 
     /**
-     * automatically set attendance based on user status status. 
+     * automatically set attendance based on user status status.
      * php console.php status/auto-status-attendance 2020-04-17
-     * @param string $date // Y-m-d
+     *
+     * @param string $date
+     *            // Y-m-d
      * @return boolean
      */
     public function actionAutoStatusAttendance($date = null)
@@ -64,7 +78,7 @@ class StatusController extends TConsoleController
 
         $query = User::findActive();
         self::log(__FUNCTION__ . ' adding  User Status for ' . $query->count());
-        
+
         foreach ($query->each() as $user) {
             $lastUserStatus = $user->getUserStatuses()
                 ->andWhere([
@@ -96,10 +110,10 @@ class StatusController extends TConsoleController
                 }
             }
             if ($lastUserStatus == null) {
-                self::log('NO  User Status : '  );
+                self::log('NO  User Status : ');
                 return 0;
             }
-            if ( $lastUserStatus->state_id != UserStatus::STATE_APPROVED) {
+            if ($lastUserStatus->state_id != UserStatus::STATE_APPROVED) {
                 self::log(' User Status work_time: ' . $lastUserStatus->getWorkTime());
                 if ($lastUserStatus->areAllProjectStatusApproved() && $lastUserStatus->work_time >= (8.5 * 3600)) {
                     $lastUserStatus->state_id = UserStatus::STATE_APPROVED;
@@ -107,7 +121,7 @@ class StatusController extends TConsoleController
                     $lastUserStatus->save();
                 }
             }
-            
+
             Record::statusAttendance($lastUserStatus);
         }
 

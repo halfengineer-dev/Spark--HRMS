@@ -122,12 +122,18 @@ class UserStatus extends \app\components\TActiveRecord
         ];
     }
 
+    const TYPE_WFO = 0;
+
+    const TYPE_WFH = 1;
+
+    const TYPE_WFS = 2;
+
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "WorkFromOffice",
+            "WorkFromHome",
+            "WorkFromClientSite"
         ];
     }
 
@@ -145,6 +151,14 @@ class UserStatus extends \app\components\TActiveRecord
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
+            }
+
+            if (! empty($this->createdBy->profile)) {
+                $roaster = $this->createdBy->profile->getCurrentRoaster();
+                if ($roaster && $roaster->is_on_site) {
+                    // DO Nothing
+                    $this->type_id = $roaster->is_on_site ? UserStatus::TYPE_WFO : UserStatus::TYPE_WFO;
+                }
             }
         } else {}
         return parent::beforeValidate();
@@ -912,7 +926,7 @@ class UserStatus extends \app\components\TActiveRecord
         return true;
     }
 
-    public function getTotalTime($formatted = false)
+    public function getTotalTime($unformatted = false)
     {
         $record = Record::find()->where([
             'day' => $this->date,
@@ -921,7 +935,7 @@ class UserStatus extends \app\components\TActiveRecord
 
         // self::logQuery($record);
         if ($record) {
-            if ($formatted) {
+            if ($unformatted) {
                 return $record->total_time;
             }
             return \Yii::$app->formatter->asHours($record->total_time);
