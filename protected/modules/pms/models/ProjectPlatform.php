@@ -13,6 +13,7 @@ namespace app\modules\pms\models;
 
 use app\models\User;
 use Yii;
+use app\modules\gitlab\models\Node;
 
 /**
  * This is the model class for table "tbl_pms_project_platform".
@@ -31,9 +32,16 @@ use Yii;
 class ProjectPlatform extends \app\components\TActiveRecord
 {
 
+    public $node_id;
+
     public function __toString()
     {
         return (string) $this->type . '-' . $this->project->id;
+    }
+
+    public static function getNodeOptions()
+    {
+        return self::listData(Node::findActive()->all());
     }
 
     public static function getTypeOptions()
@@ -92,6 +100,14 @@ class ProjectPlatform extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
+            if (empty($this->repo_url)) {
+                $project_path = $this->project->title;
+                $project_path = preg_replace('/[^a-zA-Z0-9]+/', '-', $project_path);
+                $project_path = $this->type . '/' . $project_path . '-' . $this->type . '-' . $this->project_id;
+                $project_path = strtolower($project_path);
+                $project_path = str_replace('--', '-', $project_path);
+                $this->repo_url = $this->node->getUri() . '/' . $project_path;
+            }
         } else {}
         return parent::beforeValidate();
     }
@@ -124,13 +140,15 @@ class ProjectPlatform extends \app\components\TActiveRecord
                 [
                     'type_id',
                     'project_id',
-                    'repo_url',
-                    'created_on'
+                    // 'repo_url',
+                    'created_on',
+                    'node_id'
                 ],
                 'required'
             ],
             [
                 [
+                    'node_id',
                     'type_id',
                     'project_id',
                     'state_id',
@@ -233,6 +251,15 @@ class ProjectPlatform extends \app\components\TActiveRecord
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
         ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getNode()
+    {
+        return Node::findOne($this->node_id);
     }
 
     /**
@@ -378,5 +405,10 @@ class ProjectPlatform extends \app\components\TActiveRecord
             $model->state_id = 0;
             $model->save();
         }
+    }
+
+    public function gitCreateProject()
+    {
+        return Node::addProject($this->repo_url);
     }
 }

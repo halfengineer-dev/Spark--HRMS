@@ -55,7 +55,8 @@ class ProjectPlatformController extends TController
                             'add',
                             'update',
                             'view',
-                            'clone'
+                            'clone',
+                            'git'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -136,6 +137,22 @@ class ProjectPlatformController extends TController
     }
 
     /**
+     * Create on Git a single ProjectPlatform model.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionGit($id)
+    {
+        $model = $this->findModel($id);
+        $model->gitCreateProject();
+        $this->updateMenuItems($model);
+        return $this->render('view', [
+            'model' => $model
+        ]);
+    }
+
+    /**
      * Creates a new ProjectPlatform model.
      * If creation is successful, the browser will be redirected to the 'view' page.
      *
@@ -154,12 +171,12 @@ class ProjectPlatformController extends TController
                 $model->project_id = $id;
             else
                 throw new NotFoundHttpException('The requested project does not exist.');
-                if (! $project->isAllowed()) {
-                    throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-                }
-                if (! $project->isActive()) {
-                    throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-                }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
         }
 
         $model->checkRelatedData([
@@ -374,6 +391,13 @@ class ProjectPlatformController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['git'] = array(
+                            'label' => '<span class="glyphicon glyphicon-play"></span>',
+                            'title' => Yii::t('app', 'Clone'),
+                            'url' => $model->getUrl('git')
+                           
+                            // 'visible' => User::isAdmin ()
+                        );
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),

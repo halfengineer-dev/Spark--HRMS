@@ -222,7 +222,7 @@ class UserStatusController extends TController
         }
         $model = new UserStatus();
         $model->loadDefaultValues();
-        $model->date = date('Y-m-d');
+        $model->date = $date;
         $model->extra_time = 0;
         $model->state_id = UserStatus::STATE_SUBMITTED;
         $model->created_by_id = Yii::$app->user->id;
