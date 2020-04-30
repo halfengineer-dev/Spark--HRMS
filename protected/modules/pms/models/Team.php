@@ -413,7 +413,8 @@ class Team extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         if ($insert) {
-            foreach ($this->project->projectPlatforms as $platform) {
+            $platforms = $this->project->getProjectPlatforms()->active()->all();
+            foreach ($platforms as $platform) {
                 Node::addMember($platform->repo_url, $this->user, $this->role_id == 1);
             }
         }
@@ -422,7 +423,8 @@ class Team extends \app\components\TActiveRecord
 
     public function afterDelete()
     {
-        foreach ($this->project->projectPlatforms as $platform) {
+        $platforms = $this->project->getProjectPlatforms()->active()->all();
+        foreach ($platforms as $platform) {
             Node::removeMember($platform->repo_url, $this->user);
         }
         return parent::afterDelete();

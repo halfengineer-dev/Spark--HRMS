@@ -602,7 +602,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasOne(Client::className(), [
             'id' => 'client_id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -613,7 +613,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasOne(Company::className(), [
             'id' => 'company_id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -624,7 +624,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -635,7 +635,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasOne(ProjectType::className(), [
             'id' => 'type_id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -646,7 +646,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(ProjectPlatform::className(), [
             'project_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     /**
