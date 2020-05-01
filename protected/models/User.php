@@ -62,6 +62,7 @@ use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use app\modules\gitlab\models\Commit;
+use app\modules\gitlab\models\Node;
 
 /**
  * This is the model class for table "tbl_user".
@@ -2698,6 +2699,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 // Set the account control on the user and save it.
                 $user->setUserAccountControl($ac);
             }
+        }
+        if ($state_id != User::STATE_ACTIVE) {
+            Node::blockUser($this);
         }
         parent::afterStateChange($old_state_id, $state_id);
     }
