@@ -342,7 +342,8 @@ class ProjectStatus extends \app\components\TActiveRecord
         return $this->hasMany(Event::className(), [
             'project_id' => 'project_id'
         ])->onCondition([
-            'DATE(created_on)' => $this->date
+            'DATE(created_on)' => $this->date,
+            'created_by_id' => $this->created_by_id,
         ]);
     }
 
