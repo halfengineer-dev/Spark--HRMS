@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_transaction` (
   `model_type` varchar(255) NOT NULL,
   `amount` varchar(255) NOT NULL,
   `currency_id` int(11) NOT NULL, 
+  `remarks` varchar(255) NOT NULL,
   `response` TEXT NULL DEFAULT NULL,
   `transaction` varchar(255) DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
