@@ -62,17 +62,18 @@ class Transaction extends \app\components\TActiveRecord
 
     public static function getCurrencyOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return self::listData(Currency::findActive()->all());
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getCurrency()
     {
-        $list = self::getCurrencyOptions();
-        return isset($list[$this->currency_id]) ? $list[$this->currency_id] : 'Not Defined';
+        return $this->hasOne(Currency::className(), [
+            'id' => 'currency_id'
+        ]);
     }
 
     public static function getTypeOptions()
@@ -90,18 +91,21 @@ class Transaction extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_NEW = 0;
 
-    const STATE_ACTIVE = 1;
+    const STATE_PENDING = 1;
 
-    const STATE_DELETED = 2;
+    const STATE_COMPLETED = 2;
+
+    const STATE_CANCELLED = 3;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_NEW => "New",
+            self::STATE_PENDING => "Pending",
+            self::STATE_COMPLETED => "Completed",
+            self::STATE_CANCELLED => "Cancelled"
         ];
     }
 
@@ -114,9 +118,10 @@ class Transaction extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "secondary",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_NEW => "secondary",
+            self::STATE_PENDING => "warning",
+            self::STATE_COMPLETED => "success",
+            self::STATE_CANCELLED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -126,9 +131,10 @@ class Transaction extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_NEW => "New",
+            self::STATE_PENDING => "Pending",
+            self::STATE_COMPLETED => "Completed",
+            self::STATE_CANCELLED => "Cancelled"
         ];
     }
 
@@ -313,6 +319,11 @@ class Transaction extends \app\components\TActiveRecord
             'User',
             'id'
         ];
+        $relations['currency_id'] = [
+            'currency',
+            'Currency',
+            'id'
+        ];
         return $relations;
     }
 
@@ -395,7 +406,7 @@ class Transaction extends \app\components\TActiveRecord
             $model->transaction = $faker->text(10);
             $model->type_id = 0;
             $model->state_id = $states[rand(0, count($states))];
-            $model->completed_on = $faker->dateTime($max = 'now', $timezone = null);
+            $model->completed_on = date('Y-m-d H:i:s');
             $model->save();
         }
     }
@@ -434,7 +445,7 @@ class Transaction extends \app\components\TActiveRecord
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
 
-            $model->completed_on = isset($item['completed_on']) ? $item['completed_on'] : $faker->dateTime($max = 'now', $timezone = null);
+            $model->completed_on = isset($item['completed_on']) ? $item['completed_on'] : date('Y-m-d H:i:s');
             $model->save();
         }
     }

@@ -15,6 +15,7 @@ use yii\base\Exception;
 use app\components\TConsoleController;
 use app\modules\company\models\Bank;
 use app\modules\finance\models\BankSummary;
+use app\modules\finance\models\Transaction;
 
 /**
  * BankController implements the commands
@@ -197,7 +198,7 @@ class BankController extends TConsoleController
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",
-                'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+                'URN' => 'URN' . substr($bank->bank_key, 0, 5)
             ]
         ]);
 
@@ -211,6 +212,110 @@ class BankController extends TConsoleController
         } catch (Exception $e) {
             echo $e->getMessage();
             echo $e->getTraceAsString();
+        }
+    }
+
+    /**
+     * Bank Process Transcations
+     *
+     * @param integer $id
+     * @return number
+     */
+    public function actionProccess($id)
+    {
+        $bank = Bank::findOne($id);
+
+        if ($bank == null) {
+            return 0;
+        }
+
+        self::log(__FUNCTION__ . 'Clear Transactions');
+        $query = Transaction::find();
+
+        $query->where([
+            'state_id' => Transaction::STATE_NEW
+        ])
+            ->limit(2)
+            ->orderBy('id asc');
+
+        $api = new ICICIbankApi([
+            'modeUAT' => 1,
+            'params' => [
+                'CORPID' => $bank->bank_key,
+                "USERID" => "SHIVPANJ",
+                'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+                'DEBITACC' => $bank->debit_account_no
+            ]
+        ]);
+        foreach ($query->each() as $model) {
+
+            try {
+                $out = $api->transaction([
+                    'CREDITACC' => $model->account,
+                    'IFSC' => $model->ifsc,
+                    'AMOUNT' => $model->amount,
+                    'CURRENCY' => 'INR',
+                    'PAYEENAME' => $model->title,
+                    'REMARKS' => $model->title,
+                    'UNIQUEID' => $model->id,
+                    'TXNTYPE' => 'TPA'
+                ]);
+                $model->state_id == Transaction::STATE_PENDING;
+                $model->save();
+                var_dump($out);
+            } catch (Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+            }
+        }
+    }
+
+    /**
+     * Bank Process Transcations
+     *
+     * @param integer $id
+     * @return number
+     */
+    public function actionUpdateStatus($id)
+    {
+        $bank = Bank::findOne($id);
+
+        if ($bank == null) {
+            return 0;
+        }
+
+        self::log(__FUNCTION__ . 'Clear Transactions');
+        $query = Transaction::find();
+
+        $query->where([
+            'state_id' => Transaction::STATE_PENDING
+        ])
+            ->limit(2)
+            ->orderBy('id asc');
+
+        $api = new ICICIbankApi([
+            'modeUAT' => 1,
+            'params' => [
+                'CORPID' => $bank->bank_key,
+                "USERID" => "SHIVPANJ",
+                'URN' => 'URN' . substr($bank->bank_key, 0, 5)
+            ]
+        ]);
+
+        foreach ($query->each() as $model) {
+            try {
+                $out = $api->transactionStatus([
+
+                    'UNIQUEID' => $model->id
+                ]);
+
+                $model->state_id == Transaction::STATE_COMPLETED;
+                $model->save();
+                var_dump($out);
+            } catch (Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+            }
         }
     }
 }
