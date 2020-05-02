@@ -162,7 +162,7 @@ class ProjectPlatformController extends TController
     {
         $model = new ProjectPlatform();
         $model->loadDefaultValues();
-        $model->state_id = ProjectPlatform::STATE_ACTIVE;
+        $model->state_id = ProjectPlatform::STATE_INACTIVE;
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -395,7 +395,7 @@ class ProjectPlatformController extends TController
                             'label' => '<span class="glyphicon glyphicon-play"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('git')
-                           
+
                             // 'visible' => User::isAdmin ()
                         );
                         $this->menu['clone'] = array(

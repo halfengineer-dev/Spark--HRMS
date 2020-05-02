@@ -33,7 +33,7 @@ echo TGridView::widget([
 
             'id',
             'title',
-            /* 'description:html',*/
+             'description:html',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

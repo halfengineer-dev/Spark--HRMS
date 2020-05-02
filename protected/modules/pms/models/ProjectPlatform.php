@@ -1,13 +1,13 @@
 <?php
 /**
- *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  *
  * All Rights Reserved.
  * Proprietary and confidential :  All information contained herein is, and remains
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\pms\models;
 
@@ -21,6 +21,8 @@ use app\modules\gitlab\models\Node;
  * @property integer $id
  * @property integer $type_id
  * @property integer $project_id
+ * @property integer $git_node_id
+ * @property integer $git_project_id
  * @property string $repo_url
  * @property integer $state_id
  * @property integer $created_by_id
@@ -32,21 +34,19 @@ use app\modules\gitlab\models\Node;
 class ProjectPlatform extends \app\components\TActiveRecord
 {
 
-    public $node_id;
-
     public function __toString()
     {
         return (string) $this->type . '-' . $this->project->id;
     }
 
-    public static function getNodeOptions()
-    {
-        return self::listData(Node::findActive()->all());
-    }
-
     public static function getTypeOptions()
     {
         return self::listData(Platform::findActive()->all());
+    }
+
+    public static function getNodeOptions()
+    {
+        return self::listData(Node::findActive()->all());
     }
 
     const STATE_INACTIVE = 0;
@@ -141,16 +141,16 @@ class ProjectPlatform extends \app\components\TActiveRecord
                     'type_id',
                     'project_id',
                     // 'repo_url',
-                    'created_on',
-                    'node_id'
+                    'created_on'
                 ],
                 'required'
             ],
             [
                 [
-                    'node_id',
                     'type_id',
                     'project_id',
+                    'git_node_id',
+                    'git_project_id',
                     'state_id',
                     'created_by_id'
                 ],
@@ -235,6 +235,8 @@ class ProjectPlatform extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'type_id' => Yii::t('app', 'Type'),
             'project_id' => Yii::t('app', 'Project'),
+            'git_node_id' => Yii::t('app', 'Git Node'),
+            'git_project_id' => Yii::t('app', 'Git Project'),
             'repo_url' => Yii::t('app', 'Repo Url'),
             'state_id' => Yii::t('app', 'State'),
             'created_by_id' => Yii::t('app', 'Created By'),
@@ -259,7 +261,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
      */
     public function getNode()
     {
-        return Node::findOne($this->node_id);
+        return Node::findOne($this->git_node_id);
     }
 
     /**
@@ -288,7 +290,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
     {
         $relations = [];
 
-        $relations['id'] = [
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
@@ -342,6 +344,8 @@ class ProjectPlatform extends \app\components\TActiveRecord
         $json['id'] = $this->id;
         $json['type_id'] = $this->type_id;
         $json['project_id'] = $this->project_id;
+        $json['git_node_id'] = $this->git_node_id;
+        $json['git_project_id'] = $this->git_project_id;
         $json['repo_url'] = $this->repo_url;
         $json['state_id'] = $this->state_id;
         $json['created_by_id'] = $this->created_by_id;
@@ -357,7 +361,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
                 }
                 $json['createdBy'] = $relationData;
             } else {
-                $json['CreatedBy'] = $list;
+                $json['createdBy'] = $list;
             }
             // project
             $list = $this->project;
@@ -369,7 +373,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
                 }
                 $json['project'] = $relationData;
             } else {
-                $json['Project'] = $list;
+                $json['project'] = $list;
             }
             // type
             $list = $this->type;
@@ -381,7 +385,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
                 }
                 $json['type'] = $relationData;
             } else {
-                $json['Type'] = $list;
+                $json['type'] = $list;
             }
         }
         return $json;
@@ -398,17 +402,50 @@ class ProjectPlatform extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-
+            $model->loadDefaultValues();
             $model->type_id = 0;
             $model->project_id = 1;
+            $model->git_node_id = 1;
+            $model->git_project_id = 1;
             $model->repo_url = $faker->text(10);
-            $model->state_id = 0;
+            $model->state_id = $states[rand(0, count($states))];
+            $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        if (self::find()->count() != 0) {
+            return;
+        }
+
+        $faker = \Faker\Factory::create();
+        foreach ($data as $item) {
+            $model = new self();
+            $model->loadDefaultValues();
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+
+            $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
+
+            $model->git_node_id = isset($item['git_node_id']) ? $item['git_node_id'] : 1;
+
+            $model->git_project_id = isset($item['git_project_id']) ? $item['git_project_id'] : 1;
+
+            $model->repo_url = isset($item['repo_url']) ? $item['repo_url'] : $faker->text(10);
+            $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }
     }
 
     public function gitCreateProject()
     {
-        return Node::addProject($this->repo_url);
+        $git_project_id = Node::addProject($this->repo_url);
+        if (is_numeric($git_project_id)) {
+            $this->git_project_id = $git_project_id;
+            $this->updateAttributes([
+                'git_project_id'
+            ]);
+        }
     }
 }

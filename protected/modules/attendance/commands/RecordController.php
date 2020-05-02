@@ -187,12 +187,13 @@ class RecordController extends TConsoleController
 
     public function actionSyncMonth($ym = '2020-01')
     {
+        $today = strtotime(date('Y-m-d'));
         self::log("Attendence for month :" . $ym);
         $date = date('Y-m-d', strtotime($ym));
         $i = 0;
         while ($i < 31) {
             self::log("Updating Attendence for date :" . $date);
-            if (strtotime($date) == strtotime(date('Y-m-d'))) {
+            if (strtotime($date) == $today) {
                 break;
             }
             Record::sync($date);

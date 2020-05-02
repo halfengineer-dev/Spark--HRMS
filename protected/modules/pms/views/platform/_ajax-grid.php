@@ -22,7 +22,7 @@ if (! empty($menu))
             <?php Pjax::begin(['id'=>'platform-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
 
-echo TGridView::widget([
+                echo TGridView::widget([
                     'id' => 'platform-ajax-grid-view',
                     'dataProvider' => $dataProvider,
                     'filterModel' => $searchModel,
@@ -34,7 +34,7 @@ echo TGridView::widget([
 
                         'id',
                         'title',
-                        /* 'description:html',*/
+                        'description:html',
                         [
                             'attribute' => 'state_id',
                             'format' => 'raw',
@@ -50,7 +50,7 @@ echo TGridView::widget([
                                 return $data->getType();
                             }
                         ],
-                         'created_on:datetime',
+                        'created_on:datetime',
                         [
                             'attribute' => 'created_by_id',
                             'format' => 'raw',

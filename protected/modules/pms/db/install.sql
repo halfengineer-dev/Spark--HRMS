@@ -260,6 +260,8 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project_platform` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `type_id` int(11) NOT NULL,
   `project_id` int(11) NOT NULL,
+  `git_node_id` INT NULL ,
+  `git_project_id` INT NULL,
   `repo_url` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) DEFAULT NULL,
