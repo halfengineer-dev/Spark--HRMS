@@ -38,14 +38,19 @@ use yii\widgets\Pjax;
             'model_id',
             'model_type',
             'amount',
-            'currency_id',
+            [
+				'attribute' => 'currency_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('currency_id');  },
+				],
+            'remarks',
             /* 'response:html',*/
             /* 'transaction',*/
             ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],
-            [
+            /* [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
+			'value' => function ($data) { return $data->getStateBadge();  },],*/
             /* 'created_on:datetime',*/
             /* 'completed_on:datetime',*/
             /* [

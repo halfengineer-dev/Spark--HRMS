@@ -12,9 +12,7 @@
 namespace app\modules\finance\models;
 
 use Yii;
-use app\models\Feed;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_finance_transaction".
@@ -28,6 +26,7 @@ use yii\helpers\ArrayHelper;
  * @property string $model_type
  * @property string $amount
  * @property integer $currency_id
+ * @property string $remarks
  * @property string $response
  * @property string $transaction
  * @property integer $type_id
@@ -43,21 +42,6 @@ class Transaction extends \app\components\TActiveRecord
     public function __toString()
     {
         return (string) $this->title;
-    }
-
-    public static function getModelOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
-    public function getModel()
-    {
-        $list = self::getModelOptions();
-        return isset($list[$this->model_id]) ? $list[$this->model_id] : 'Not Defined';
     }
 
     public static function getCurrencyOptions()
@@ -203,11 +187,13 @@ class Transaction extends \app\components\TActiveRecord
                 ],
                 'safe'
             ],
+
             [
                 [
                     'title',
                     'model_type',
                     'amount',
+                    'remarks',
                     'transaction'
                 ],
                 'string',

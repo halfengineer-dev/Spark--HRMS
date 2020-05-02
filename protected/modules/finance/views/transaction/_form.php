@@ -30,6 +30,7 @@ use app\models\User;
                      </div>
    <div class="col-md-6">
                   <?php echo $form->field($model, 'currency_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
+                              <?php echo $form->field($model, 'remarks')->textInput(['maxlength' => 255]) ?>
                               <?php /*echo  $form->field($model, 'response')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'response')->textarea(['rows' => 6]); */ ?>
                               <?php /*echo $form->field($model, 'transaction')->textInput(['maxlength' => 255]) */ ?>
                               <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>

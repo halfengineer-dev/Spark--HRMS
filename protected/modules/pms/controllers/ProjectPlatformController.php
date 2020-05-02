@@ -43,7 +43,8 @@ class ProjectPlatformController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
+                            'mass',
+                            'git'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -56,7 +57,6 @@ class ProjectPlatformController extends TController
                             'update',
                             'view',
                             'clone',
-                            'git'
                         ],
                         'allow' => true,
                         'roles' => [

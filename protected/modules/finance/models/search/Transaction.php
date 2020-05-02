@@ -28,7 +28,7 @@ class Transaction extends TransactionModel
     {
         return [
             [['id', 'model_id', 'currency_id', 'type_id', 'state_id', 'created_by_id'], 'integer'],
-            [['title', 'account', 'ifsc', 'mobile', 'model_type', 'amount', 'response', 'transaction', 'created_on', 'completed_on'], 'safe'],
+            [['title', 'account', 'ifsc', 'mobile', 'model_type', 'amount', 'remarks', 'response', 'transaction', 'created_on', 'completed_on'], 'safe'],
         ];
     }
 
@@ -82,6 +82,7 @@ class Transaction extends TransactionModel
             ->andFilterWhere(['like', 'mobile', $this->mobile])
             ->andFilterWhere(['like', 'model_type', $this->model_type])
             ->andFilterWhere(['like', 'amount', $this->amount])
+            ->andFilterWhere(['like', 'remarks', $this->remarks])
             ->andFilterWhere(['like', 'response', $this->response])
             ->andFilterWhere(['like', 'transaction', $this->transaction])
             ->andFilterWhere(['like', 'created_on', $this->created_on])

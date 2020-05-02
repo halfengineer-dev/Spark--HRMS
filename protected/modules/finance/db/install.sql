@@ -220,6 +220,7 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_transaction` (
   `model_type` varchar(255) NOT NULL,
   `amount` varchar(255) NOT NULL,
   `currency_id` int(11) NOT NULL, 
+  `remarks` varchar(255) NOT NULL,
   `response` TEXT NULL DEFAULT NULL,
   `transaction` varchar(255) DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
@@ -231,7 +232,6 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_transaction` (
   KEY `fk_finance_transaction_create_user` (`created_by_id`),
   CONSTRAINT `fk_finance_transaction_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 
 -- -------------------------------------------
 

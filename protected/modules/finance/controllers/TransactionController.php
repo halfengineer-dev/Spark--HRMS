@@ -127,6 +127,7 @@ class TransactionController extends TController
         
         $model->checkRelatedData([
        	'created_by_id' => User::class,
+	'currency_id' => Currency::class,
         ]);
 		$post = \yii::$app->request->post ();
 		if (\yii::$app->request->isAjax && $model->load ( $post )) {
@@ -200,6 +201,8 @@ class TransactionController extends TController
 		  $model->amount  = $old->amount;
 				
 		  $model->currency_id  = $old->currency_id;
+				
+		  $model->remarks  = $old->remarks;
 				
 		  $model->response  = $old->response;
 				
