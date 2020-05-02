@@ -45,6 +45,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('project_id')
             ],
+            [
+                'attribute' => 'git_node_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('git_node_id')
+            ],
+            'git_project_id',
             'repo_url:url',
             /* [
 			'attribute' => 'state_id',
