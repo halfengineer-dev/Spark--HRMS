@@ -72,4 +72,9 @@ cmd($application, 'helpdesk/timer/reminder');
 cmd($application, 'helpdesk/timer/expire-tickets');
 cmd($application, 'helpdesk/timer/expire-permissions');
 
+// Gitlab
+cmd($application, 'gitlab/event');
+
+cmd($application, 'clear/email-queue');
+
 cmd($application, 'backup/timer');
