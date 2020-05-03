@@ -24,6 +24,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use app\modules\gitlab\models\Event;
 use app\modules\gitlab\models\Commit;
+use app\modules\gitlab\models\Merge;
 
 /**
  * This is the model class for table "tbl_user_status".
@@ -334,6 +335,15 @@ class UserStatus extends \app\components\TActiveRecord
     public function getGitEvents()
     {
         return $this->hasMany(Event::className(), [
+            'created_by_id' => 'created_by_id'
+        ])->onCondition([
+            'DATE(created_on)' => $this->date
+        ]);
+    }
+
+    public function getGitMerges()
+    {
+        return $this->hasMany(Merge::className(), [
             'created_by_id' => 'created_by_id'
         ])->onCondition([
             'DATE(created_on)' => $this->date

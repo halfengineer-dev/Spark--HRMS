@@ -23,6 +23,7 @@ use app\components\helpers\TArrayHelper;
 use app\models\EmailQueue;
 use app\components\helpers\TEmailTemplateHelper;
 use app\modules\gitlab\models\Event;
+use app\modules\gitlab\models\Merge;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -331,9 +332,9 @@ class ProjectStatus extends \app\components\TActiveRecord
         return Commit::find()->alias('c')
             ->joinWith('task as t')
             ->where([
-                't.project_id' => $this->project_id,
-                'c.created_by_id' => $this->created_by_id,
-                'DATE(c.created_on)' => $this->date
+            't.project_id' => $this->project_id,
+            'c.created_by_id' => $this->created_by_id,
+            'DATE(c.created_on)' => $this->date
         ]);
     }
 
@@ -343,7 +344,17 @@ class ProjectStatus extends \app\components\TActiveRecord
             'project_id' => 'project_id'
         ])->onCondition([
             'DATE(created_on)' => $this->date,
-            'created_by_id' => $this->created_by_id,
+            'created_by_id' => $this->created_by_id
+        ]);
+    }
+
+    public function getGitMerges()
+    {
+        return $this->hasMany(Merge::className(), [
+            'git_project_id' => 'project_id'
+        ])->onCondition([
+            'DATE(created_on)' => $this->date,
+            'created_by_id' => $this->created_by_id
         ]);
     }
 

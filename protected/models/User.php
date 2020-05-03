@@ -61,8 +61,9 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
-use app\modules\gitlab\models\Commit;
-use app\modules\gitlab\models\Node;
+use app\modules\gitlab\models\Commit as GitCommit;
+use app\modules\gitlab\models\Merge as GitMerge;
+use app\modules\gitlab\models\Node as GitNode;
 
 /**
  * This is the model class for table "tbl_user".
@@ -2208,7 +2209,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'p.company_id' => $company_id
             ]);
         }
-        // echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
 
@@ -2701,7 +2701,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
         }
         if ($state_id != User::STATE_ACTIVE) {
-            Node::blockUser($this);
+            GitNode::blockUser($this);
         }
         parent::afterStateChange($old_state_id, $state_id);
     }
@@ -3130,7 +3130,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getGitCommits()
     {
-        return $this->hasMany(Commit::className(), [
+        return $this->hasMany(GitCommit::className(), [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    public function getGitMerges()
+    {
+        return $this->hasMany(GitMerge::className(), [
             'created_by_id' => 'id'
         ]);
     }
