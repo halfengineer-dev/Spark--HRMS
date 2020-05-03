@@ -181,6 +181,7 @@ class Project extends \app\components\TActiveRecord
     {
         return self::listData(ProjectType::findActive()->all());
     }
+
     public function getTeamListQuery()
     {
         $query = User::findActive()->joinWith('pmsTeams as team')->orderBy('full_name ASC');
@@ -189,6 +190,7 @@ class Project extends \app\components\TActiveRecord
         ]);
         return $query;
     }
+
     public function getTeamList()
     {
         return $this->getTeamListQuery()->all();
@@ -2029,6 +2031,17 @@ class Project extends \app\components\TActiveRecord
             self::log($teamDuplicacy . " teamDuplicacy");
             if ($teamDuplicacy <= 1) {
                 continue;
+            }
+
+            $status = $team->user->getPmsLastProjectStatus();
+
+            if ($status != null) {
+
+                self::log('Last Worked on ' . $status->date);
+
+                if (strtotime($status->date) > strtotime('-15 days')) {
+                    continue;
+                }
             }
 
             self::log($team->user_id . " user will be deleted");

@@ -55,7 +55,7 @@ echo TGridView::widget([
             'format' => 'raw',
 
             'value' => function ($data) {
-                return ($data->user != null) ? $data->getRelatedDataLink('user_id') : "";
+                return $data->getRelatedDataLink('user_id');
             }
         ],
         [
@@ -133,7 +133,8 @@ echo TGridView::widget([
             'attribute' => 'last_work_day',
             'format' => 'date',
             'value' => function ($data) {
-                return isset($data->user->getPmsLastProjectStatus()->date) ? $data->user->getPmsLastProjectStatus()->date : '';
+                $status = $data->user->getPmsLastProjectStatus();
+                return isset($status) ? $status->date : 'Never';
             }
         ],
 
@@ -142,7 +143,7 @@ echo TGridView::widget([
             'header' => '<a>Role Id</a>',
             'format' => 'raw',
             'value' => function ($data) {
-                return isset($data->user->role) ? $data->user->role->title : "";
+                return $data->user->role->title;
             }
         ],
         [
