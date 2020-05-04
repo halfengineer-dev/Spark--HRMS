@@ -195,6 +195,7 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_bank_summary` (
   `day` date NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
+  `content` TEXT DEFAULT NULL ,
   `bank_account_id` int(11) DEFAULT NULL,
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,

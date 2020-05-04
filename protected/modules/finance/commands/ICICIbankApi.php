@@ -13,13 +13,14 @@ namespace app\modules\finance\commands;
 
 use yii\base\Component;
 use yii\helpers\VarDumper;
-use app\components\helpers\TArrayHelper;
 
 /**
  * ICICIbankApi implements the ICICI APIs
  */
 class ICICIbankApi extends Component
 {
+
+    public $dryRun = false;
 
     public $modeUAT = 0;
 
@@ -33,7 +34,7 @@ class ICICIbankApi extends Component
     public $header;
 
     public $default_params = [
-        "AGGRID" => "CUST0247",
+        "AGGRID" => "CUST0247"
     ];
 
     public $params = [];
@@ -98,21 +99,28 @@ class ICICIbankApi extends Component
         if (! empty($params)) {
             $this->params = array_merge($this->params, $params);
         }
-        
-        $this->params['DEBITACC'] = '000405001257';
-        
-        
+        if ($this->modeUAT) {
+            $this->params['IFSC'] = 'ICIC0000011';
+            $this->params['DEBITACC'] = '000405001257';
+            $this->params['CREDITACC'] = '000405002777';
+        } else {
+            unset($this->params["AGGRNAME"]);
+        }
         return $this->call('/api/Corporate/CIB/v1/Transaction');
     }
+
     public function transactionStatus($params)
     {
         if (! empty($params)) {
             $this->params = array_merge($this->params, $params);
         }
-        unset ( $this->params["AGGRNAME"]);
-    
+        if (! $this->modeUAT) {
+            unset($this->params["AGGRNAME"]);
+        }
+
         return $this->call('/api/Corporate/CIB/v1/TransactionInquiry');
     }
+
     public function balanceCheck()
     {
         // $this->call('/api/Corporate/CIB/v1/Registration');
@@ -164,6 +172,9 @@ class ICICIbankApi extends Component
             CURLOPT_POSTFIELDS => $final_request,
             CURLOPT_HTTPHEADER => $this->header
         ));
+        if ($this->dryRun) {
+            return null;
+        }
         $response = curl_exec($curl);
         $httpcode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
         $err = curl_error($curl);

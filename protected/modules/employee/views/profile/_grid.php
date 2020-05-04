@@ -64,16 +64,19 @@ use yii\widgets\Pjax;
 			'value' => function ($data) { return $data->getType();  },],*/
              [
 			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
-             'created_on:datetime',
+			'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            'created_on:datetime',
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',
-                'filter'=> isset($searchModel)?$searchModel->getCompanyOptions():null,
+                'filter' => isset($searchModel) ? $searchModel->getCompanyOptions() : null,
                 'value' => function ($data) {
                 return $data->getRelatedDataLink('company_id');
                 }
-                ],
+            ],
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

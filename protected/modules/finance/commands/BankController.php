@@ -149,7 +149,8 @@ class BankController extends TConsoleController
             return 0;
         }
         $api = new ICICIbankApi([
-            'modeUAT' => 1,
+            'dryRun' => $this->dryRun,
+            //'modeUAT' => 1,
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",
@@ -162,11 +163,11 @@ class BankController extends TConsoleController
         try {
             $out = $api->transaction([
                 'CREDITACC' => '003101507685',
-                'IFSC' => 'ICIC0000011',
+                'IFSC' => 'ICIC0000031',
                 'AMOUNT' => '1.00',
                 'CURRENCY' => 'INR',
                 'PAYEENAME' => 'SHIV',
-                'REMARKS' => 'Salary April 2020',
+                'REMARKS' => 'Test',
                 'UNIQUEID' => $uniqueID,
                 'TXNTYPE' => 'TPA'
             ]);
@@ -194,7 +195,7 @@ class BankController extends TConsoleController
             return 0;
         }
         $api = new ICICIbankApi([
-            'modeUAT' => 1,
+            //'modeUAT' => 1,
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",

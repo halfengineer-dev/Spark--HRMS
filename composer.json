@@ -23,12 +23,12 @@
 	},
 	"minimum-stability" : "stable",
 	"require" : {
-		"php" : ">=7.0.0",
+		"php" : ">=7.4.0",
 		"yiisoft/yii2" : "*",
 		"yiisoft/yii2-swiftmailer" : "*",
 		"yiisoft/yii2-jui" : "*",
 		"yiisoft/yii2-imagine" : "*",
-		"yiisoft/yii2-bootstrap4" : "^2.0",
+		"yiisoft/yii2-bootstrap4" : "*",
 		"yiisoft/yii2-authclient" : "*",
 		"mpdf/mpdf" : "*",
 		"mpdf/qrcode" : "*",
@@ -48,21 +48,19 @@
 		"kartik-v/yii2-widget-timepicker" : "dev-master",
 		"kartik-v/yii2-widget-fileinput" : "*",
 		"kartik-v/yii2-widget-select2" : "*",
-		"zrashwani/arachnid" : "~2.0",
+		"zrashwani/arachnid" : "*",
 		"spatie/http-status-check" : "*",
-		"adldap2/adldap2" : "~10.2",
-		"sjaakp/yii2-telex": "*"
+		"adldap2/adldap2" : "*",
+		"sjaakp/yii2-telex" : "*"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
 		"yiisoft/yii2-gii" : "*",
 		"yiisoft/yii2-faker" : "*",
-		"guzzlehttp/guzzle" : ">=4.1.4 <7.0",
-		"codeception/codeception" : "^3.1.0",
-		"phpunit/phpunit" : "~6.5.5",
-		"codeception/verify" : "~1.1.0",
-		"symfony/event-dispatcher" : "< 4.2.8",
-		"symfony/browser-kit" : ">=2.7 < 4.1.0"
+		"guzzlehttp/guzzle" : "*",
+		"codeception/codeception" : "*",
+		"phpunit/phpunit" : "*",
+		"codeception/verify" : "*"
 	},
 	"config" : {
 		"process-timeout" : 1800,

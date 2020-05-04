@@ -26,6 +26,7 @@ use yii\helpers\StringHelper;
  * @property string $day
  * @property integer $type_id
  * @property integer $state_id
+ * @property string $content
  * @property integer $bank_account_id
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
@@ -49,9 +50,9 @@ class BankSummary extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Weekly",
+            "Monthly",
+            "Daily"
         ];
     }
 
@@ -164,7 +165,8 @@ class BankSummary extends \app\components\TActiveRecord
             [
                 [
                     'day',
-                    'created_on'
+                    'created_on',
+                    'content'
                 ],
                 'safe'
             ],
@@ -245,6 +247,7 @@ class BankSummary extends \app\components\TActiveRecord
             'day' => Yii::t('app', 'Day'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
+            'content' => Yii::t('app', 'Transcation Details'),
             'bank_account_id' => Yii::t('app', 'Bank Account'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
@@ -438,28 +441,28 @@ class BankSummary extends \app\components\TActiveRecord
             }
         }
     }
-    
+
     public static function addSummary($bank, $data, $statement = null)
     {
         self::log('addSummary ');
-        
+
         if ($data == null) {
             return;
         }
         $model = new self();
         $model->loadDefaultValues();
-        
+
         $c = Currency::getByName($data['CURRENCY']);
-        
+
         $model->currency_id = $c->id;
         $model->amount = intval($data['EFFECTIVEBAL']);
         $model->day = date('Y-m-d');
         $model->type_id = 0;
         $model->state_id = self::STATE_ACTIVE;
+        $model->content = json_encode($statement);
         $model->bank_account_id = $bank->id;
         if ($model->save()) {
             self::log('saved ' . $model->id);
         }
     }
-
 }
