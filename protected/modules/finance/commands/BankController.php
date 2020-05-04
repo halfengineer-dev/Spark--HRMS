@@ -47,7 +47,7 @@ class BankController extends TConsoleController
                         'params' => [
                             'CORPID' => $bank->bank_key,
                             "USERID" => "SHIVPANJ",
-                            'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+                            'URN' => $bank->getUrn(),
                             'ACCOUNTNO' => $bank->debit_account_no
                         ]
                     ]);
@@ -83,7 +83,7 @@ class BankController extends TConsoleController
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",
-                'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+                'URN' => $bank->getUrn(),
                 'ACCOUNTNO' => $bank->debit_account_no
             ]
         ]);
@@ -118,7 +118,7 @@ class BankController extends TConsoleController
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",
-                'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+                'URN' => $bank->getUrn(),
                 'ACCOUNTNO' => $bank->debit_account_no
             ]
         ]);
@@ -154,7 +154,7 @@ class BankController extends TConsoleController
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",
-                'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+                'URN' => $bank->getUrn(),
                 'DEBITACC' => $bank->debit_account_no
             ]
         ]);
@@ -244,7 +244,7 @@ class BankController extends TConsoleController
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",
-                'URN' => 'URN' . substr($bank->bank_key, 0, 5),
+                'URN' => $bank->getUrn(),
                 'DEBITACC' => $bank->debit_account_no
             ]
         ]);
@@ -290,12 +290,18 @@ class BankController extends TConsoleController
 
         $query->where([
             'state_id' => Transaction::STATE_PENDING
+        ]);
+
+        $query->where([
+            '>=',
+            'due_on',
+            date('Y-m-d')
         ])
-            ->limit(2)
+            ->limit(10)
             ->orderBy('id asc');
 
         $api = new ICICIbankApi([
-            'modeUAT' => 1,
+            // 'modeUAT' => 1,
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",

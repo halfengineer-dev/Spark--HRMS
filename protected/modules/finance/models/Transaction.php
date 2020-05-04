@@ -32,6 +32,7 @@ use app\models\User;
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
+ * @property string $due_on
  * @property string $completed_on
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
@@ -128,6 +129,9 @@ class Transaction extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
+            if (empty($this->due_on)) {
+                $this->due_on = date('Y-m-d');
+            }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
@@ -159,6 +163,7 @@ class Transaction extends \app\components\TActiveRecord
                     'amount',
                     'currency_id',
                     'created_on',
+                    'due_on',
                     'completed_on',
                     'created_by_id'
                 ],
@@ -269,6 +274,7 @@ class Transaction extends \app\components\TActiveRecord
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
+            'due_on' => Yii::t('app', 'Due On'),
             'completed_on' => Yii::t('app', 'Completed On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];

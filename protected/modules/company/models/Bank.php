@@ -481,4 +481,8 @@ class Bank extends \app\components\TActiveRecord
         }
     }
 
+    public function getURN()
+    {
+        return 'URN' . substr($this->bank_key, 0, 5);
+    }
 }
