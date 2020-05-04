@@ -114,7 +114,7 @@ use app\modules\gitlab\models\Node as GitNode;
  * @property AttendanceLeaveRequest[] $attendanceLeaveRequests
  * @property WikiDocument[] $wikiDocuments
  */
-class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper, RuleActionHelper
+class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper
 {
 
     public $search;
@@ -1535,7 +1535,24 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     }
 
     public static function getEmails($states, $types)
-    {}
+    {
+        $query = self::find()->cache();
+
+        if (! empty($states)) {
+            $query->where([
+                'in',
+                'state_id',
+                $states
+            ]);
+        }
+        if (! empty($types)) {
+            $query->andWhere([
+                'in',
+                'role_id',
+                $types
+            ]);
+        }
+    }
 
     public static function checkExt($file)
     {}
@@ -1543,14 +1560,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public static function getTypeOptions()
     {
         return ArrayHelper::Map(Department::findActive()->all(), 'id', 'title');
-    }
-
-    public static function handleAction($rule, $data)
-    {}
-
-    public static function findByEmail($email)
-    {
-        return self::findByUsername($email);
     }
 
     public static function getChartData()

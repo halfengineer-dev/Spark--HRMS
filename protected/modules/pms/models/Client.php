@@ -17,6 +17,8 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\VarDumper;
 use app\components\World;
+use app\modules\massemailer\helpers\EmailImportHelper;
+use app\modules\emailreader\helpers\RuleActionHelper;
 
 /**
  * This is the model class for table "tbl_pms_client".
@@ -40,7 +42,7 @@ use app\components\World;
  * @property Invoice[] $invoices
  * @property Project[] $projects
  */
-class Client extends \app\components\TActiveRecord
+class Client extends \app\components\TActiveRecord implements EmailImportHelper, RuleActionHelper
 {
 
     public $count = 0;
@@ -309,16 +311,17 @@ class Client extends \app\components\TActiveRecord
             'client_id' => 'id'
         ])->cache();
     }
-    
+
     public function getLastPaymentDate()
     {
         $query = $this->getInvoices()
-        ->andwhere([
+            ->andwhere([
             'state_id' => Invoice::STATE_PAID
         ])
-        ->orderBy('paid_on DESC');
+            ->orderBy('paid_on DESC');
         return $query->one();
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -625,11 +628,48 @@ class Client extends \app\components\TActiveRecord
     {
         if (User::isAdmin())
             return true;
-        
+
         if (User::hasRankGreaterThan(10000)) {
             return true;
         }
 
         return false;
     }
+
+    public static function getEmails($states, $types)
+    {
+        $query = self::find()->cache();
+
+        if (! empty($states)) {
+            $query->where([
+                'in',
+                'state_id',
+                $states
+            ]);
+        }
+        if (! empty($types)) {
+            $query->andWhere([
+                'in',
+                'type_id',
+                $types
+            ]);
+        }
+        return $query;
+    }
+
+    public static function getTypeOptions()
+    {
+        return [];
+    }
+
+    public static function checkExt($file)
+    {}
+
+    public static function handleAction($rule, $data)
+    {
+        //
+    }
+
+    public static function findByEmail($email)
+    {}
 }

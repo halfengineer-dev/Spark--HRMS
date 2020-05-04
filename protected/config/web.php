@@ -192,11 +192,14 @@ $config['modules']['backup'] = [
 ];
 $config['modules']['massemailer'] = [
     'class' => 'app\modules\massemailer\Module',
-    'emailImportHelper' => 'app\models\User'
+    'emailImportHelper' => [
+        'app\models\User',
+        'app\modules\pms\models\Client'
+    ]
 ];
 $config['modules']['emailreader'] = [
     'class' => 'app\modules\emailreader\Module',
-    'ruleActionHelper' => 'app\models\User'
+    'ruleActionHelper' => 'app\modules\pms\models\Client'
 ];
 $config['modules']['security'] = [
     'class' => 'app\modules\security\Module'

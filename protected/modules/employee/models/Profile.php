@@ -648,9 +648,7 @@ class Profile extends \app\components\TActiveRecord
 
     public function getCurrentPackage()
     {
-        return $this->getPackages()
-            ->orderBy('id DESC')
-            ->one();
+        return $this->getPackages()->one();
     }
 
     public function getProfileImage()

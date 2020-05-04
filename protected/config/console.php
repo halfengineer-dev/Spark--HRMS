@@ -24,7 +24,7 @@ $config = [
     'controllerMap' => [
         'clear' => 'app\components\commands\ClearController',
         'module' => 'app\components\commands\ModuleController',
-        'user' => 'app\components\commands\UserController',
+        'user' => 'app\components\commands\UserController'
     ],
     'components' => [
         'urlManager' => [
@@ -52,13 +52,12 @@ $config = [
                     'levels' => [
                         'error',
                         'warning',
-						'trace'
+                        'trace'
                     ]
                 ]
             ]
         ],
         'mailer' => require (MAILER_CONFIG_FILE_PATH)
-    
     ],
     'params' => $params,
     'aliases' => [
@@ -68,7 +67,7 @@ $config = [
 ];
 
 if (file_exists(DB_CONFIG_FILE_PATH)) {
-    
+
     $config['components']['db'] = require (DB_CONFIG_FILE_PATH);
 }
 $config['modules']['backup'] = [
@@ -81,17 +80,18 @@ $config['modules']['installer'] = [
     'class' => 'app\modules\installer\Module',
     'sqlfile' => [
         DB_BACKUP_FILE_PATH . '/install.sql'
-    
     ]
 ];
 $config['modules']['massemailer'] = [
     'class' => 'app\modules\massemailer\Module',
-    'emailImportHelper' => 'app\models\User'
+    'emailImportHelper' => [
+        'app\models\User',
+        'app\modules\pms\models\Client'
+    ]
 ];
 $config['modules']['emailreader'] = [
     'class' => 'app\modules\emailreader\Module',
-    'ruleActionHelper' => 'app\models\User'
-
+    'ruleActionHelper' => 'app\modules\pms\models\Client'
 ];
 $config['modules']['security'] = [
     'class' => 'app\modules\security\Module'
