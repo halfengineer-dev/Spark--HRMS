@@ -150,7 +150,7 @@ class BankController extends TConsoleController
         }
         $api = new ICICIbankApi([
             'dryRun' => $this->dryRun,
-            //'modeUAT' => 1,
+             //'modeUAT' => 1,
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",
@@ -164,7 +164,7 @@ class BankController extends TConsoleController
             $out = $api->transaction([
                 'CREDITACC' => '003101507685',
                 'IFSC' => 'ICIC0000031',
-                'AMOUNT' => '1.00',
+                'AMOUNT' => '100',
                 'CURRENCY' => 'INR',
                 'PAYEENAME' => 'SHIV',
                 'REMARKS' => 'Test',

@@ -55,7 +55,7 @@ class ICICIbankApi extends Component
             $this->params["USERID"] = "CIBTESTING2";
             $this->params["CORPID"] = "CIBNEXT";
         } else {
-
+            $this->params["AGGRNAME"] = "TOXSL";
             $this->endpoint = 'https://api.icicibank.com:8443';
         }
 
@@ -104,7 +104,7 @@ class ICICIbankApi extends Component
             $this->params['DEBITACC'] = '000405001257';
             $this->params['CREDITACC'] = '000405002777';
         } else {
-            unset($this->params["AGGRNAME"]);
+            // unset($this->params["AGGRNAME"]);
         }
         return $this->call('/api/Corporate/CIB/v1/Transaction');
     }
@@ -150,9 +150,10 @@ class ICICIbankApi extends Component
         $url = $this->endpoint . $api;
         self::log('url:' . $url);
         self::log('header:' . VarDumper::dump($this->header));
+        self::log('header:' . VarDumper::dump($this->params));
         $text = json_encode($this->params);
         $crypttext = '';
-        self::log('text:' . $text);
+        //self::log('text:' . $text);
         openssl_public_encrypt($text, $crypttext, $this->getBankPublicKey());
         // self::log('crypttext:' . $crypttext);
         $enc = base64_encode($crypttext);
@@ -192,7 +193,12 @@ class ICICIbankApi extends Component
             $resp = '';
             openssl_private_decrypt(base64_decode($response), $resp, $private_key);
             self::log($resp);
-            return json_decode($resp, 1);
+            $out =  json_decode($resp, 1);
+            
+            if ( $out['RESPONSE'] == 'SUCCESS')
+            {
+                return $out;
+            }
         }
         return null;
     }
