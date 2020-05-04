@@ -150,7 +150,7 @@ class BankController extends TConsoleController
         }
         $api = new ICICIbankApi([
             'dryRun' => $this->dryRun,
-             //'modeUAT' => 1,
+            // 'modeUAT' => 1,
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",
@@ -163,7 +163,7 @@ class BankController extends TConsoleController
         try {
             $out = $api->transaction([
                 'CREDITACC' => '003101507685',
-                'IFSC' => 'ICIC0000031',
+                'IFSC' => 'ICIC0000011', // 'ICIC0000031',
                 'AMOUNT' => '100',
                 'CURRENCY' => 'INR',
                 'PAYEENAME' => 'SHIV',
@@ -195,7 +195,7 @@ class BankController extends TConsoleController
             return 0;
         }
         $api = new ICICIbankApi([
-            //'modeUAT' => 1,
+            // 'modeUAT' => 1,
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",
@@ -253,7 +253,7 @@ class BankController extends TConsoleController
             try {
                 $out = $api->transaction([
                     'CREDITACC' => $model->account,
-                    'IFSC' => $model->ifsc,
+                    'IFSC' => 'ICIC0000011', // $model->ifsc,
                     'AMOUNT' => $model->amount,
                     'CURRENCY' => 'INR',
                     'PAYEENAME' => $model->title,
@@ -310,8 +310,19 @@ class BankController extends TConsoleController
                     'UNIQUEID' => $model->id
                 ]);
 
-                $model->state_id == Transaction::STATE_COMPLETED;
-                $model->save();
+                if ($out['RESPONSE'] == 'SUCCESS') {
+                    if ($out['STATUS'] == 'SUCCESS') {
+                        $model->state_id == Transaction::STATE_COMPLETED;
+                        $model->transaction = $out['UTRNUMBER'];
+
+                        $model->save();
+                    }
+                    if ($out['STATUS'] == 'FAILURE') {
+                        $model->state_id == Transaction::STATE_CANCELLED;
+
+                        $model->save();
+                    }
+                }
                 var_dump($out);
             } catch (Exception $e) {
                 echo $e->getMessage();
