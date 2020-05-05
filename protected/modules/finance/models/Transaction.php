@@ -13,6 +13,7 @@ namespace app\modules\finance\models;
 
 use Yii;
 use app\models\User;
+use app\modules\company\models\Bank;
 
 /**
  * This is the model class for table "tbl_finance_transaction".
@@ -29,6 +30,7 @@ use app\models\User;
  * @property string $remarks
  * @property string $response
  * @property string $transaction
+ * @property integer $bank_id
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
@@ -135,7 +137,11 @@ class Transaction extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+        } else {
+            if (empty($this->completed_on) && $this->state_id == self::STATE_COMPLETED) {
+                $this->completed_on = date('Y-m-d H:i:s');
+            }
+        }
         return parent::beforeValidate();
     }
 
@@ -162,6 +168,7 @@ class Transaction extends \app\components\TActiveRecord
                     'model_type',
                     'amount',
                     'currency_id',
+                    'bank_id',
                     'created_on',
                     'due_on',
                     'completed_on',
@@ -175,7 +182,8 @@ class Transaction extends \app\components\TActiveRecord
                     'currency_id',
                     'type_id',
                     'state_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'bank_id'
                 ],
                 'integer'
             ],
@@ -271,6 +279,7 @@ class Transaction extends \app\components\TActiveRecord
             'currency_id' => Yii::t('app', 'Currency'),
             'response' => Yii::t('app', 'Response'),
             'transaction' => Yii::t('app', 'Transaction'),
+            'bank_id' => Yii::t('app', 'Bank'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -288,6 +297,17 @@ class Transaction extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBank()
+    {
+        return $this->hasOne(Bank::className(), [
+            'id' => 'bank_id'
         ]);
     }
 
@@ -314,6 +334,11 @@ class Transaction extends \app\components\TActiveRecord
         $relations['currency_id'] = [
             'currency',
             'Currency',
+            'id'
+        ];
+        $relations['bank_id'] = [
+            'bank',
+            'Bank',
             'id'
         ];
         return $relations;
@@ -394,11 +419,11 @@ class Transaction extends \app\components\TActiveRecord
             $model->model_type = $faker->text(10);
             $model->amount = $faker->text(10);
             $model->currency_id = 1;
+            $model->bank_id = 1;
             $model->response = $faker->text;
             $model->transaction = $faker->text(10);
             $model->type_id = 0;
             $model->state_id = $states[rand(0, count($states))];
-            $model->completed_on = date('Y-m-d H:i:s');
             $model->save();
         }
     }
@@ -433,11 +458,10 @@ class Transaction extends \app\components\TActiveRecord
             $model->response = isset($item['response']) ? $item['response'] : $faker->text;
 
             $model->transaction = isset($item['transaction']) ? $item['transaction'] : $faker->text(10);
-
+            $model->bank_id = isset($item['bank_id']) ? $item['bank_id'] : 1;
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-            $model->state_id = self::STATE_ACTIVE;
+            $model->state_id = self::STATE_NEW;
 
-            $model->completed_on = isset($item['completed_on']) ? $item['completed_on'] : date('Y-m-d H:i:s');
             $model->save();
         }
     }

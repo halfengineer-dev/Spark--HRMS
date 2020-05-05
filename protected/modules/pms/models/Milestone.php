@@ -637,12 +637,10 @@ class Milestone extends \app\components\TActiveRecord
             ]);
         }
 
-        if (!empty($is_extended )) {
+        if (isset($is_extended )) {
             $query->andWhere([
                 'is_extended' => $is_extended
             ]);
-           // self::logQuery($query);
-           // exit();
         }
 
         if ($company_id != null) {
@@ -651,7 +649,8 @@ class Milestone extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-       
+        
+        //self::logQuery($query);
         return self::getTotalAmount($query);
     }
 

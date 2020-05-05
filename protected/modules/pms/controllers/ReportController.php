@@ -647,6 +647,7 @@ class ReportController extends TController
             $data['completed'][$d] = (int) Milestone::getCompletedMilestoneAmount($d, $company_id);
             $data['failed'][$d] = (int) Milestone::getFailedMilestoneAmount($d, $company_id);
         }
+        
         $model = new Milestone();
 
         return $this->render('milestone', [

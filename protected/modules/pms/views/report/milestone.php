@@ -78,12 +78,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
 				<div class="well extended-summary float-right">
                <?php
 
-            $n = Milestone::getNewMilestones($dates, $company_id, false);
-            $ex = Milestone::getNewMilestones($dates, $company_id, true);
+            $n = Milestone::getNewMilestones($dates, $company_id, 0);
+            $ex = Milestone::getNewMilestones($dates, $company_id, 1);
             ?>
                   Total Amount : <?php echo ($n + $ex) ?> ( USD ) <br>
-                  New Amount : <?php $n; ?> ( USD ) <br>
-                  Extened Amount : <?php echo $ex; ?> ( USD ) <br>
+                  New Amount : <?php echo $n; ?> ( USD ) <br>
+                  Extened Amount : <?php echo $ex;?> ( USD ) <br>
 				</div>
 			</div>
 
