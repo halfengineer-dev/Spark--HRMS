@@ -50,7 +50,7 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->date;
+        return (string) "UserStatus:" . $this->date . " [ " . date('l', strtotime($this->date)) . " ] by " . $this->createdBy;
     }
 
     public function isAllowed()
@@ -122,6 +122,25 @@ class UserStatus extends \app\components\TActiveRecord
             self::STATE_SUBMITTED => "Submitted",
             self::STATE_APPROVED => "Approved",
             self::STATE_REJECTED => "Rejected"
+        ];
+    }
+
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_DRAFT => [
+                self::STATE_SUBMITTED
+            ],
+            self::STATE_SUBMITTED => [
+                self::STATE_APPROVED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_APPROVED => [
+                self::STATE_REJECTED
+            ],
+            self::STATE_REJECTED => [
+                self::STATE_APPROVED
+            ]
         ];
     }
 

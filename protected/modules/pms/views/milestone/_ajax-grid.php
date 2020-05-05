@@ -57,11 +57,11 @@ if (! empty($menu))
                         'is_extended:boolean',
                         /* 'description:html',*/
                         // 'planned_start_date:date',
-                        'estimatedTime',
+                        //'estimatedTime',
                         'planned_end_date:date',
                         'actual_start_date:datetime',
                         'actual_end_date:datetime',
-                        [
+                       /* [
                             'attribute' => 'Total Tasks',
                             'format' => 'raw',
                             'value' => function ($data) {
@@ -74,7 +74,7 @@ if (! empty($menu))
                             'value' => function ($data) {
                                 return $data->getPendingTasks()->count();
                             }
-                        ],
+                        ],*/
                         [
                             'attribute' => 'amountCurrency',
                             'format' => 'raw',
@@ -96,22 +96,15 @@ if (! empty($menu))
                                 return $data->getType();
                             }
                         ],
-                       
-                        /* [
-                            'attribute' => 'currency_type_id',
-                            'value' => function ($data) {
-                                return $data->currency;
-                            }
-                        ], */
-                       
-                         'created_on:datetime',
-                       /*  [
+
+                        'created_on:datetime',
+                        [
                             'attribute' => 'created_by_id',
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('created_by_id');
                             }
-                        ], */
+                        ],
 
                         [
                             'class' => 'app\components\TActionColumn',

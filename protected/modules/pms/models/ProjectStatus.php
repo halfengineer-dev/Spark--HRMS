@@ -54,7 +54,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return "Project Status:" . $this->createdBy;
+        return (string) "ProjectStatus:" . $this->date . " [ " . date('l', strtotime($this->date)) . " ] by " . $this->createdBy;
     }
 
     public function isAllowed()
@@ -132,6 +132,25 @@ class ProjectStatus extends \app\components\TActiveRecord
             self::STATE_SUBMITTED => "Submit",
             self::STATE_APPROVED => "Approve",
             self::STATE_REJECTED => "Reject"
+        ];
+    }
+
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_DRAFT => [
+                self::STATE_SUBMITTED
+            ],
+            self::STATE_SUBMITTED => [
+                self::STATE_APPROVED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_APPROVED => [
+                self::STATE_REJECTED
+            ],
+            self::STATE_REJECTED => [
+                self::STATE_APPROVED
+            ]
         ];
     }
 

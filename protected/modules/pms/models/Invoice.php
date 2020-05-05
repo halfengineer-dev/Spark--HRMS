@@ -529,9 +529,7 @@ class Invoice extends \app\components\TActiveRecord
         return $query;
     }
 
-    public static function getExpextedTotal($dates, $company_id = null, $manager_id = null, $states = [
-        self::STATE_SUBMITTED
-    ])
+    public static function getExpectedTotal($dates, $company_id = null, $manager_id = null, $states = [])
     {
         $query = self::find()->alias('i')
             ->cache()
@@ -564,10 +562,10 @@ class Invoice extends \app\components\TActiveRecord
                 'p.manager_id' => $manager_id
             ]);
         }
+        //self::logQuery($query);
+        //exit();
         return self::getTotalAmount($query);
     }
-
- 
 
     public static function getDailyExpected($date, $company_id = null)
     {

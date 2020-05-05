@@ -508,7 +508,7 @@ class ReportController extends TController
             $series[$pc->id]['projects'] = $pc->getProjectsManaged()->count();
             $series[$pc->id]['releases'] = $pc->myReleases($asc_dates)->count();
             $series[$pc->id]['TR'] = Request::getManaged($pc->id, $asc_dates)->count();
-            $series[$pc->id]['new'] = Invoice::getExpextedTotal($asc_dates, $company_id, $pc->id, Invoice::STATE_SUBMITTED);
+            $series[$pc->id]['new'] = Invoice::getExpectedTotal($asc_dates, $company_id, $pc->id);
             $series[$pc->id]['paid'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
 
             $q = Task::getTasksPerUsersQuery($asc_dates, null, $company_id, $pc->id);
@@ -642,8 +642,8 @@ class ReportController extends TController
 
         $data = [];
         foreach ($asc_dates as $d) {
-            $data['new'][$d] = (int) Milestone::getNewMilestones($d, $company_id, false);
-            $data['extended'][$d] = (int) Milestone::getNewMilestones($d, $company_id, true);
+            $data['new'][$d] = (int) Milestone::getNewMilestones($d, $company_id, 0);
+            $data['extended'][$d] = (int) Milestone::getNewMilestones($d, $company_id, 1);
             $data['completed'][$d] = (int) Milestone::getCompletedMilestoneAmount($d, $company_id);
             $data['failed'][$d] = (int) Milestone::getFailedMilestoneAmount($d, $company_id);
         }

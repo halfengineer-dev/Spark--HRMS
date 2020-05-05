@@ -142,7 +142,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
             ?>
             <div class="row">
 				<div class="col-md-12">
-               <?php echo $this->render('/milestone/_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+               <?php echo $this->render('/milestone/_ajax-grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
             </div>
 			</div>
 		</div>

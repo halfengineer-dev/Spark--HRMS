@@ -622,15 +622,7 @@ class Milestone extends \app\components\TActiveRecord
     public static function getNewMilestones($dates, $company_id = null, $is_extended = null)
     {
         $query = self::find()->alias('m')->cache();
-        /*
-         * $query->where([
-         * 'not in',
-         * 'm.state_id',
-         * [
-         * self::STATE_INCOMPLETE
-         * ]
-         * ]);
-         */
+
         if (is_array($dates)) {
             $query->andWhere([
                 'in',
@@ -639,16 +631,18 @@ class Milestone extends \app\components\TActiveRecord
             ]);
         } else {
             $query->andWhere([
-                'like',
-                'm.created_on',
+                '=',
+                'DATE(m.created_on)',
                 $dates
             ]);
         }
 
-        if ($is_extended !== null) {
+        if (!empty($is_extended )) {
             $query->andWhere([
                 'is_extended' => $is_extended
             ]);
+           // self::logQuery($query);
+           // exit();
         }
 
         if ($company_id != null) {
@@ -657,7 +651,7 @@ class Milestone extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        // self::logQuery($query);exit;
+       
         return self::getTotalAmount($query);
     }
 
@@ -720,13 +714,12 @@ class Milestone extends \app\components\TActiveRecord
     public function validateTime($attribute, $params)
     {
         $valid = true;
-       
+
         if (is_numeric($this->estimated_time)) {
-           
+
             if ($this->estimated_time < 0 || $this->estimated_time > 500) {
                 $valid = false;
                 $this->addError('estimated_time', 'Estimate time should be between 0 - 500');
-              
             }
         }
 

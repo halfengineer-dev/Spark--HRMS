@@ -36,16 +36,13 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
-            'day:date',
+           // 'day:date',
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('user_id')
             ],
-            [
-                'attribute' => 'type_id',
-                'value' => $model->getType()
-            ],
+           
             /* [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -60,7 +57,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                     return $data->getTotalWorkHours();
                 }
             ],
-
+            [
+                'attribute' => 'type_id',
+                'value' => $model->getType()
+            ],
             'is_verified:boolean',
             'created_on:datetime',
             [

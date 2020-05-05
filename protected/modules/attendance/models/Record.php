@@ -78,7 +78,7 @@ class Record extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->user . " " . $this->day . " [ " . date('l', strtotime($this->day)) . " ] " . $this->getState();
+        return (string) $this->user . " " . $this->day . " [ " . date('l', strtotime($this->day)) . " ] ";
     }
 
     public static function getUserOptions()
@@ -1025,7 +1025,7 @@ class Record extends \app\components\TActiveRecord
             ':date' => $this->day
         ])
             ->one();
-        if ($leave ) {
+        if ($leave) {
             return self::STATE_LEAVE;
         }
 

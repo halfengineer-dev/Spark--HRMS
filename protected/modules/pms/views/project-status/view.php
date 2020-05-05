@@ -36,7 +36,11 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
-            'date:date',
+            // 'date:date',
+            [
+                'attribute' => 'type_id',
+                'value' => $model->getType()
+            ],
             'workTime',
             [
                 'attribute' => 'project_id',
@@ -51,10 +55,6 @@ $this->params['breadcrumbs'][] = (string) $model;
              * 'value' => $model->getStateBadge()
              * ],
              */
-            [
-                'attribute' => 'type_id',
-                'value' => $model->getType()
-            ],
 
             'created_on:datetime',
             [
