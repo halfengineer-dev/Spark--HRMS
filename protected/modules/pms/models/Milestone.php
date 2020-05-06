@@ -631,7 +631,7 @@ class Milestone extends \app\components\TActiveRecord
             ]);
         } else {
             $query->andWhere([
-                '=',
+                'like',
                 'DATE(m.created_on)',
                 $dates
             ]);
