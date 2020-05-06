@@ -30,6 +30,7 @@ class BankController extends TConsoleController
      */
     public function actionSyncAll($reset = false)
     {
+        self::log(__FUNCTION__ . 'Sync All Starts');
         if ($this->force || date('l') == 'Monday') {
 
             self::log(__FUNCTION__ . 'Sync Bank All');
@@ -40,28 +41,11 @@ class BankController extends TConsoleController
                 'bank_name',
                 'ICICI Bank'
             ]);
-            foreach ($banksQuery->each() as $bank)
-                try {
-                    self::log("Sync " . $bank);
-                    $api = new ICICIbankApi([
-                        'params' => [
-                            'CORPID' => $bank->bank_key,
-                            "USERID" => "SHIVPANJ",
-                            'URN' => $bank->getUrn(),
-                            'ACCOUNTNO' => $bank->debit_account_no
-                        ]
-                    ]);
-
-                    $data = $api->balanceCheck();
-
-                    if ($data) {
-                        BankSummary::addSummary($bank, $data);
-                    }
-                } catch (Exception $e) {
-                    echo $e->getMessage();
-                    echo $e->getTraceAsString();
-                }
+            foreach ($banksQuery->each() as $bank) {
+                $this->actionSyncBank($bank->id);
+            }
         }
+        self::log(__FUNCTION__ . 'Sync All Ends');
     }
 
     /**
@@ -73,7 +57,6 @@ class BankController extends TConsoleController
     public function actionSyncBank($id)
     {
         self::log(__FUNCTION__ . 'Sync Bank' . $id);
-        self::log("Sync ");
         $bank = Bank::findOne($id);
 
         if ($bank == null) {
@@ -222,38 +205,44 @@ class BankController extends TConsoleController
      * @param integer $id
      * @return number
      */
-    public function actionProccess($id)
+    public function actionProccess()
     {
-        $bank = Bank::findOne($id);
-
-        if ($bank == null) {
-            return 0;
-        }
-
-        self::log(__FUNCTION__ . 'Clear Transactions');
+        self::log(__FUNCTION__ . 'Process Transactions');
         $query = Transaction::find();
 
         $query->where([
             'state_id' => Transaction::STATE_NEW
+        ]);
+
+        $query->where([
+            '>=',
+            'due_on',
+            date('Y-m-d')
         ])
             ->limit(2)
             ->orderBy('id asc');
 
-        $api = new ICICIbankApi([
-            'modeUAT' => 1,
-            'params' => [
-                'CORPID' => $bank->bank_key,
-                "USERID" => "SHIVPANJ",
-                'URN' => $bank->getUrn(),
-                'DEBITACC' => $bank->debit_account_no
-            ]
-        ]);
         foreach ($query->each() as $model) {
 
+            $bank = $model->bank;
+
+            if ($bank == null) {
+                return 0;
+            }
+
+            $api = new ICICIbankApi([
+                'modeUAT' => 1,
+                'params' => [
+                    'CORPID' => $bank->bank_key,
+                    "USERID" => "SHIVPANJ",
+                    'URN' => $bank->getUrn(),
+                    'DEBITACC' => $bank->debit_account_no
+                ]
+            ]);
             try {
                 $out = $api->transaction([
                     'CREDITACC' => $model->account,
-                    'IFSC' => 'ICIC0000011', // $model->ifsc,
+                    'IFSC' => $model->ifsc,
                     'AMOUNT' => $model->amount,
                     'CURRENCY' => 'INR',
                     'PAYEENAME' => $model->title,
@@ -279,40 +268,34 @@ class BankController extends TConsoleController
      */
     public function actionUpdateStatus($id)
     {
-        $bank = Bank::findOne($id);
-
-        if ($bank == null) {
-            return 0;
-        }
-
-        self::log(__FUNCTION__ . 'Clear Transactions');
+        self::log(__FUNCTION__ . 'Update Transactions');
         $query = Transaction::find();
 
         $query->where([
             'state_id' => Transaction::STATE_PENDING
-        ]);
-
-        $query->where([
-            '>=',
-            'due_on',
-            date('Y-m-d')
         ])
-            ->limit(10)
+            ->limit(2)
             ->orderBy('id asc');
 
-        $api = new ICICIbankApi([
-            // 'modeUAT' => 1,
-            'params' => [
-                'CORPID' => $bank->bank_key,
-                "USERID" => "SHIVPANJ",
-                'URN' => 'URN' . substr($bank->bank_key, 0, 5)
-            ]
-        ]);
-
         foreach ($query->each() as $model) {
+
+            $bank = $model->bank;
+
+            if ($bank == null) {
+                return 0;
+            }
+
+            $api = new ICICIbankApi([
+                // 'modeUAT' => 1,
+                'params' => [
+                    'CORPID' => $bank->bank_key,
+                    "USERID" => "SHIVPANJ",
+                    'URN' => $bank->getUrn()
+                ]
+            ]);
+
             try {
                 $out = $api->transactionStatus([
-
                     'UNIQUEID' => $model->id
                 ]);
 

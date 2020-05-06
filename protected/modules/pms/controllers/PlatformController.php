@@ -56,11 +56,8 @@ class PlatformController extends TController
                             'clone'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1',
-                            '2',
-                            '8',
-                            '9'
+                        'ranks' => [
+                            '>=10000'
                         ]
                     ],
                     [

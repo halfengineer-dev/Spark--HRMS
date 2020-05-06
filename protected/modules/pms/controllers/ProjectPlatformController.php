@@ -56,14 +56,11 @@ class ProjectPlatformController extends TController
                             'add',
                             'update',
                             'view',
-                            'clone',
+                            'clone'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1',
-                            '2',
-                            '8',
-                            '9'
+                        'ranks' => [
+                            '>=9000'
                         ]
                     ],
                     [

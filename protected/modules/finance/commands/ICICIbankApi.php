@@ -13,6 +13,7 @@ namespace app\modules\finance\commands;
 
 use yii\base\Component;
 use yii\helpers\VarDumper;
+use app\components\helpers\TStringHelper;
 
 /**
  * ICICIbankApi implements the ICICI APIs
@@ -103,9 +104,13 @@ class ICICIbankApi extends Component
             $this->params['IFSC'] = 'ICIC0000011';
             $this->params['DEBITACC'] = '000405001257';
             $this->params['CREDITACC'] = '000405002777';
-        } else {
-            // unset($this->params["AGGRNAME"]);
         }
+        if (! $this->modeUAT) {
+            if (TStringHelper::startsWith($this->params['IFSC'], 'ICIC')) {
+                $this->params['IFSC'] = 'ICIC0000011';
+            }
+        }
+
         return $this->call('/api/Corporate/CIB/v1/Transaction');
     }
 
@@ -123,6 +128,9 @@ class ICICIbankApi extends Component
 
     public function balanceCheck()
     {
+        if (! $this->modeUAT) {
+            unset($this->params["AGGRNAME"]);
+        }
         // $this->call('/api/Corporate/CIB/v1/Registration');
         // $this->call('/api/Corporate/CIB/v1/RegistrationStatus');
         return $this->call('/api/Corporate/CIB/v1/BalanceInquiry');
@@ -153,7 +161,7 @@ class ICICIbankApi extends Component
         self::log('header:' . VarDumper::dump($this->params));
         $text = json_encode($this->params);
         $crypttext = '';
-        //self::log('text:' . $text);
+        // self::log('text:' . $text);
         openssl_public_encrypt($text, $crypttext, $this->getBankPublicKey());
         // self::log('crypttext:' . $crypttext);
         $enc = base64_encode($crypttext);
@@ -193,10 +201,9 @@ class ICICIbankApi extends Component
             $resp = '';
             openssl_private_decrypt(base64_decode($response), $resp, $private_key);
             self::log($resp);
-            $out =  json_decode($resp, 1);
-            
-            if ( $out['RESPONSE'] == 'SUCCESS')
-            {
+            $out = json_decode($resp, 1);
+
+            if ($out['RESPONSE'] == 'SUCCESS') {
                 return $out;
             }
         }
