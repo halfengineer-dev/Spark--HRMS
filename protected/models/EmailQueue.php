@@ -29,11 +29,17 @@ class EmailQueue extends \app\components\TEmailQueue
     public static function add($args = [], $trySendNow = true)
     {
         $mail = parent::add($args, false);
-        if ($mail->state_id == self::STATE_SENT) {
-            // Delete emails alreday sent
-            $mail->delete();
-        }
+
         return $mail;
+    }
+
+    public function sendNow()
+    {
+        parent::sendNow();
+        if ($this->state_id == self::STATE_SENT) {
+            // Delete emails alreday sent
+            $this->delete();
+        }
     }
 
     /**
