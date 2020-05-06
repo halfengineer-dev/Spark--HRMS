@@ -1248,15 +1248,26 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      * @param string $email
      * @return static|null
      */
+    public static function findByEmail($email)
+    {
+        return static::findOne([
+            'email' => $email,
+            'state_id' => self::STATE_ACTIVE
+        ]);
+    }
+
+    /**
+     * Finds user by email
+     *
+     * @param string $email
+     * @return static|null
+     */
     public static function findByUsername($username)
     {
         if (! strstr($username, '@')) {
-            $username = $username . '@toxsltech.com';
+            $username = $username . '@' . ENABLE_LDAP;
         }
-        return static::findOne([
-            'email' => $username,
-            'state_id' => self::STATE_ACTIVE
-        ]);
+        return static::findByEmail($username);
     }
 
     /**

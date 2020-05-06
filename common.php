@@ -5,10 +5,10 @@ define('PROJECT_ID', 'promis_one_new');
 define('PROJECT_NAME', 'ProMIS.ONE');
 
 define('ENABLE_ERP', true);
-define('ENABLE_LDAP', true);
+define('ENABLE_LDAP', 'toxsltech.com');
 
-//defined ( 'DRYRUN' ) or define ( 'DRYRUN', true );
-//defined( 'YII_ENV' ) or define ( 'YII_ENV', 'prod' );
+// defined ( 'DRYRUN' ) or define ( 'DRYRUN', true );
+defined('YII_ENV') or define('YII_ENV', 'prod');
 defined('YII_ENV') or define('YII_ENV', 'dev');
 
 if (YII_ENV == 'dev') {

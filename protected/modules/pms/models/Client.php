@@ -19,6 +19,9 @@ use yii\helpers\VarDumper;
 use app\components\World;
 use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\emailreader\helpers\RuleActionHelper;
+use app\modules\emailreader\models\Rule;
+use app\modules\emailreader\models\Email;
+use app\modules\finance\models\Currency;
 
 /**
  * This is the model class for table "tbl_pms_client".
@@ -665,11 +668,69 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
     public static function checkExt($file)
     {}
 
-    public static function handleAction($rule, $data)
+    public static function handleAction($rule, $email)
     {
-        //
+        self::log("handleAction :email: " . $email . '  :rule:' . $rule);
+
+        if ($rule->type_id == Rule::TYPE_COLLECT) {
+
+            return self::parseEmail($email);
+        }
+        return false;
+    }
+
+    public static function parseEmail(Email $model)
+    {
+        self::log("parseEmail :" . $model->id);
+
+        $emailID = Email::cleanEmailAddress($model->from);
+        $name = Email::getName($model->from);
+
+        $content = strip_tags($model->content);
+
+        echo $content;
+
+        if (preg_match('/paypal.com$/', $emailID)) {
+
+            if (preg_match('/paid/', $model->subject)) {
+
+                if (preg_match('/Transaction ID: (?<id>[A-Z0-9]+)/', $content, $matches)) {
+                    $transactionID = $matches['id'];
+                    self::log("transactionID :" . $transactionID);
+                    $invoice = Invoice::findOne([
+                        'transaction' => $transactionID
+                    ]);
+                    if ($invoice && $invoice->isPaid()) {
+                        self::log("found" . $invoice);
+                    }
+                }
+                if (preg_match('/You received a(.*)\p{Sc}(?<amount>(\d{4,})|((\d+(\,|\.))+\d{2,}))\s+(?<currency>[A-Z]{3}) payment/', $content, $matches)) {
+
+                    $amount = str_replace(',', '', $matches['amount']);
+                    $currency = Currency::getByName($matches['currency']);
+
+                    self::log("amount :" . $amount);
+                    self::log("currency :" . $currency);
+
+                    $query = Invoice::find()->where([
+                        'amount' => (int) $amount,
+                        'currency_id ' => $currency->id
+                    ]);
+
+                    $query->andWhere([]);
+
+                    if ($invoice) {
+                        self::log("found" . $invoice);
+                    }
+                }
+            }
+        }
     }
 
     public static function findByEmail($email)
-    {}
+    {
+        return self::findOne([
+            'email' => $email
+        ]);
+    }
 }

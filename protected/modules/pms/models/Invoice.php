@@ -793,5 +793,9 @@ class Invoice extends \app\components\TActiveRecord
 
         return $scenarios;
     }
+    public function isPaid()
+    {
+        return ($this->state_id == $this::STATE_PAID);
+    }
 }
 
