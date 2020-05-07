@@ -693,7 +693,7 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
         if (preg_match('/paid/', $subject)) {
 
             $amount = self::getAmount($content);
-
+            $address = self::getAddress($content);
             $emails = TRegExHelper::findMatching($content, TRegExHelper::PATTERN_EMAIL);
             if (! empty($emails[0])) {
                 $client = Client::findByEmail($emails[0][0]);
@@ -706,11 +706,13 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
                 if ($invoice && $invoice->isPaid()) {
                     self::log("found: " . $invoice->id);
                     // TODO : update clinet info
-                    if ($client == null || $client != $invoice->client) {
+                    if ($client == null) {
                         $client = $invoice->client;
                         $client->alternate_email = $emails[0][0];
+                        $client->address = $address;
                         $client->updateAttributes([
-                            'alternate_email'
+                            'alternate_email',
+                            'address'
                         ]);
                         self::log($client . " :updated:alternate_email " . $client->alternate_email);
                     }
@@ -759,6 +761,16 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
             $transactionID = $matches['id'];
             self::log("transactionID :" . $transactionID);
             return $transactionID;
+        }
+        return null;
+    }
+
+    public static function getAddress($content)
+    {
+        if (preg_match('/<!-- AddressDisplayWrapper : start -->(.*)<!-- AddressDisplayWrapper : end -->/', $content, $matches)) {
+            $address = strip_tags($matches[0]);
+            self::log("address :" . $address);
+            return $address;
         }
         return null;
     }
