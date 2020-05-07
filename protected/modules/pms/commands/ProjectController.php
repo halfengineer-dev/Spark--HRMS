@@ -60,6 +60,30 @@ class ProjectController extends TConsoleController
         }
     }
 
+    /**
+     * Update all employee's project status whose project status are in submitted state and no action is performed on these status
+     */
+    public function actionApproveStatus()
+    {
+        self::log(__FUNCTION__ . ' Approve Project Status');
+        $query = ProjectStatus::find()->where([
+            'state_id' => ProjectStatus::STATE_SUBMITTED
+        ])->andWhere([
+            '>',
+            'date',
+            date('Y-m-d', strtotime('-7 days'))
+        ]);
+
+        self::log('Project Status Found: ' . $query->count());
+
+        foreach ($query->each() as $projectStatus) {
+            self::log('Status: ' . $projectStatus->createdBy);
+            $projectStatus->state_id = ProjectStatus::STATE_REJECTED;
+            $projectStatus->updateHistory('Automatically Rejected after 7 days.');
+            $projectStatus->save();
+        }
+    }
+
     public function actionTeam()
     {
         if (! $this->force && date('d') != '01') {
