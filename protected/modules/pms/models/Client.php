@@ -22,6 +22,7 @@ use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\emailreader\models\Rule;
 use app\modules\emailreader\models\Email;
 use app\modules\finance\models\Currency;
+use app\components\helpers\TRegExHelper;
 
 /**
  * This is the model class for table "tbl_pms_client".
@@ -674,63 +675,95 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
 
         if ($rule->type_id == Rule::TYPE_COLLECT) {
 
-            return self::parseEmail($email);
+            $emailID = Email::cleanEmailAddress($email->from);
+            $name = Email::getName($email->from);
+
+            if (preg_match('/paypal.com$/', $emailID)) {
+
+                return self::parsePaypalEmail($email->subject, $email->content);
+            }
+            // TODO hanlding for other types.
         }
         return false;
     }
 
-    public static function parseEmail(Email $model)
+    public static function parsePaypalEmail($subject, $content)
     {
-        self::log("parseEmail :" . $model->id);
+        $client = null;
+        if (preg_match('/paid/', $subject)) {
 
-        $emailID = Email::cleanEmailAddress($model->from);
-        $name = Email::getName($model->from);
+            $amount = self::getAmount($content);
 
-        $content = strip_tags($model->content);
+            $emails = TRegExHelper::findMatching($content, TRegExHelper::PATTERN_EMAIL);
+            if (! empty($emails[0])) {
+                $client = Client::findByEmail($emails[0][0]);
+            }
+            $transactionID = self::getTxn(strip_tags($content));
+            if ($transactionID) {
+                $invoice = Invoice::findOne([
+                    'transaction' => $transactionID
+                ]);
+                if ($invoice && $invoice->isPaid()) {
+                    self::log("found: " . $invoice->id);
+                    return true;
+                } else {
+                    if ($client) {
+                        $invoice = $client->getInvoices()
+                            ->andWhere([
+                            'amount' => $amount,
+                            'state_id' => Invoice::STATE_SUBMITTED
+                        ])
+                            ->orderBy('id DESC')
+                            ->one();
 
-        echo $content;
-
-        if (preg_match('/paypal.com$/', $emailID)) {
-
-            if (preg_match('/paid/', $model->subject)) {
-
-                if (preg_match('/Transaction ID: (?<id>[A-Z0-9]+)/', $content, $matches)) {
-                    $transactionID = $matches['id'];
-                    self::log("transactionID :" . $transactionID);
-                    $invoice = Invoice::findOne([
-                        'transaction' => $transactionID
-                    ]);
-                    if ($invoice && $invoice->isPaid()) {
-                        self::log("found" . $invoice);
+                        if ($invoice) {
+                            // lets update state;
+                            $invoice->state_id = Invoice::STATE_PAID;
+                            $invoice->transaction = $transactionID;
+                            $invoice->created_by_id = self::getCurrentUser();
+                            $invoice->save();
+                        }
                     }
-                }
-                if (preg_match('/You received a(.*)\p{Sc}(?<amount>(\d{4,})|((\d+(\,|\.))+\d{2,}))\s+(?<currency>[A-Z]{3}) payment/', $content, $matches)) {
-
-                    $amount = str_replace(',', '', $matches['amount']);
-                    $currency = Currency::getByName($matches['currency']);
-
-                    self::log("amount :" . $amount);
-                    self::log("currency :" . $currency);
-
-                    $query = Invoice::find()->where([
-                        'amount' => (int) $amount,
-                        'currency_id ' => $currency->id
-                    ]);
-
-                    $query->andWhere([]);
-
-                    if ($invoice) {
-                        self::log("found" . $invoice);
-                    }
+                    // TODO add transcation
                 }
             }
         }
     }
 
+    public static function getAmount($content)
+    {
+        if (preg_match('/You received a(.*)\p{Sc}(?<amount>(\d{4,})|((\d+(\,|\.))+\d{2,}))\s+(?<currency>[A-Z]{3}) payment/', $content, $matches)) {
+
+            $amount = str_replace(',', '', $matches['amount']);
+            $currency = Currency::getByName($matches['currency']);
+
+            self::log("amount :" . $amount);
+            self::log("currency :" . $currency);
+            return floor(floatval($amount));
+        }
+        return 0;
+    }
+
+    public static function getTxn($content)
+    {
+        if (preg_match('/Transaction ID: (?<id>[A-Z0-9]+)/', $content, $matches)) {
+            $transactionID = $matches['id'];
+            self::log("transactionID :" . $transactionID);
+            return $transactionID;
+        }
+        return null;
+    }
+
     public static function findByEmail($email)
     {
-        return self::findOne([
-            'email' => $email
-        ]);
+        return self::find()->where([
+            'OR',
+            [
+                'email' => $email
+            ],
+            [
+                'alternate_email' => $email
+            ]
+        ])->one();
     }
 }

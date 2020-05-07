@@ -395,6 +395,10 @@ class Invoice extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+        if (\Yii::$app instanceof yii\console\Application) {
+            return true;
+        }
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
@@ -562,8 +566,8 @@ class Invoice extends \app\components\TActiveRecord
                 'p.manager_id' => $manager_id
             ]);
         }
-        //self::logQuery($query);
-        //exit();
+        // self::logQuery($query);
+        // exit();
         return self::getTotalAmount($query);
     }
 
@@ -793,6 +797,7 @@ class Invoice extends \app\components\TActiveRecord
 
         return $scenarios;
     }
+
     public function isPaid()
     {
         return ($this->state_id == $this::STATE_PAID);

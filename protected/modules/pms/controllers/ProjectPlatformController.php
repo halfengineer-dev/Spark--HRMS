@@ -164,16 +164,17 @@ class ProjectPlatformController extends TController
         if (is_numeric($id)) {
             $project = Project::findOne($id);
 
-            if ($project)
-                $model->project_id = $id;
-            else
+            if (! $project) {
+
                 throw new NotFoundHttpException('The requested project does not exist.');
+            }
             if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             if (! $project->isActive()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
+            $model->project_id = $id;
         }
 
         $model->checkRelatedData([
