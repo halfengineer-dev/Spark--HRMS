@@ -705,6 +705,15 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
                 ]);
                 if ($invoice && $invoice->isPaid()) {
                     self::log("found: " . $invoice->id);
+                    // TODO : update clinet info
+                    if ($client == null || $client != $invoice->client) {
+                        $client = $invoice->client;
+                        $client->alternate_email = $emails[0][0];
+                        $client->updateAttributes([
+                            'alternate_email'
+                        ]);
+                        self::log($client . " :updated:alternate_email " . $client->alternate_email);
+                    }
                     return true;
                 } else {
                     if ($client) {
@@ -765,5 +774,18 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
                 'alternate_email' => $email
             ]
         ])->one();
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getInboxEmails()
+    {
+        return $this->hasMany(Email::className(), [
+            'from' => 'email'
+        ])->onCondition([
+            'from' => 'alternate_email'
+        ]);
     }
 }
