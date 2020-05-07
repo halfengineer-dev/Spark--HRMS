@@ -377,6 +377,19 @@ class ProjectStatus extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getUnapprovedGitMergesCount()
+    {
+        return $this->getGitMerges()
+            ->andWhere([
+            'not in',
+            'state_id',
+            [
+                Merge::STATE_MERGED
+            ]
+        ])
+            ->count();
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -440,7 +453,10 @@ class ProjectStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if (! User::isAdmin() && $this->created_by_id == Yii::$app->user->id)
                         return false;
-
+                    if ($this->getUnapprovedGitMergesCount() > 0) {
+                        $this->addError('title', 'Unmerged requests found on git');
+                        return false;
+                    }
                     break;
                 case self::STATE_DRAFT:
                     return false;
