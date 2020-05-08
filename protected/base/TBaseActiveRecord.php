@@ -111,10 +111,12 @@ class TBaseActiveRecord extends ActiveRecord
         WorkflowType::afterModelSave($this, $insert, $changedAttributes);
         return parent::afterSave($insert, $changedAttributes);
     }
+
     public function afterStateChange($old_state_id, $state_id)
     {
         self::log("afterStateChange from :$$old_state_id  to :$state_id");
     }
+
     public function afterDelete()
     {
         WorkflowType::afterModelDelete($this);
@@ -135,7 +137,7 @@ class TBaseActiveRecord extends ActiveRecord
 
     public static function getMyFavorites()
     {
-        return FavoriteItem::find()->where([
+        return FavoriteItem::find()->cache()->where([
             'state_id' => FavoriteItem::STATE_ACTIVE,
             'created_by_id' => \Yii::$app->user->id
         ]);
@@ -148,7 +150,7 @@ class TBaseActiveRecord extends ActiveRecord
         ])->andWhere([
             'model_type' => get_called_class(),
             'state_id' => FavoriteItem::STATE_ACTIVE
-        ]);
+        ])->cache();
     }
 
     public function getIsFavorite()
@@ -158,7 +160,7 @@ class TBaseActiveRecord extends ActiveRecord
             'model_id' => $this->id,
             'state_id' => FavoriteItem::STATE_ACTIVE,
             'created_by_id' => \Yii::$app->user->id
-        ])->count();
+        ])->cache()->count();
     }
 
     public function saveUploadedFileModel($model, $attribute = 'image_file', $old = null)
@@ -179,10 +181,5 @@ class TBaseActiveRecord extends ActiveRecord
         } else {
             Yii::debug($strings);
         }
-    }
-
-    public static function getSeconds($times)
-    {
-        return (strtotime($times) - strtotime('TODAY'));
     }
 }

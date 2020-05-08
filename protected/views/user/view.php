@@ -165,7 +165,7 @@ echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
     'states' => $model->getStateOptions(),
-    'visible' => User::isAdmin()
+    'visible' => User::hasRankGreaterThan(5000)
 ]);
 ?>
    <?php echo  \app\modules\comment\widgets\CommentsWidget::widget(['model'=>$model]); ?>

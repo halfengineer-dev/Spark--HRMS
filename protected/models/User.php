@@ -1001,7 +1001,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 [
                     'full_name'
                 ],
-                'app\components\validators\TNameValidator',
+                'app\components\validators\TNameValidator'
             ],
 
             [
@@ -1430,7 +1430,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $user = Yii::$app->user->identity;
         if ($user == null)
             return false;
-        return ($user->isActive() && $user->role_id == UserRole::findByTitle('Manager')->id || self::isAdmin());
+        return ($user->isActive() && $user->hasRank(1000));
     }
 
     public function isSelf()
@@ -1447,7 +1447,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($user == null)
             return false;
 
-        return ($user->isActive() && $user->role_id == User::ROLE_ADMIN);
+        return ($user->isActive() && $user->hasRank(100000));
     }
 
     public static function isGuest()

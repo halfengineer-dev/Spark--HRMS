@@ -29,8 +29,7 @@ use yii\helpers\Html;
 	<?php echo $form->field($model, 'type_id')->dropDownList($model->getDepartmentOptions())->label('Department') ?>	
  	 <?php //echo $form->field($model, 'password')->passwordInput(['maxlength' => 128]) ?>
  <?php
-// echo $form->field($model, 'date_of_birth')->widget(yii\jui\DatePicker::class,
-([
+/* echo $form->field($model, 'date_of_birth')->widget(yii\jui\DatePicker::class, [
     // 'dateFormat' => 'php:Y-m-d',
     'options' => [
         'class' => 'form-control'
@@ -40,7 +39,8 @@ use yii\helpers\Html;
         'changeMonth' => true,
         'changeYear' => true
     ]
-])?>
+]); */
+?>
  <?php //echo $form->field($model, 'gender')->textInput() ?>
 
  <?php //echo $form->field($model, 'about_me')->textInput(['maxlength' => 255]) ?>
@@ -52,7 +52,7 @@ use yii\helpers\Html;
 <?php //echo $form->field($model, 'country')->textInput(['maxlength' => 255]) ?>
  <?php //echo $form->field($model, 'zipcode')->textInput(['maxlength' => 255]) ?>
 </div>
-<div class="col-md-6">
+	<div class="col-md-6">
 <?php //echo $form->field($model, 'language')->textInput(['maxlength' => 255]) ?>
  <?php echo $form->field($model, 'profile_file')->fileInput() ?>
  <?php //echo $form->field($model, 'tos')->textInput() ?>
@@ -60,10 +60,11 @@ use yii\helpers\Html;
 	 <?php if (User::isManager()){?>
 	 		
 	 		<?php echo $form->field($model, 'role_id')->dropDownList($model->getRoleOptions(), ['prompt' => '']) ?>
-	 		
+	 	<?php }?>
+	 	<?php if(User::isAdmin()){?>	
 		    <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-		    
-		<?php }?>
+		  <?php }?>  
+		
 	 		
  <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
  <?php
@@ -114,7 +115,7 @@ use yii\helpers\Html;
 
 </div>
 
-<div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-right">
 		<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'user-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
 </div>
 <?php TActiveForm::end(); ?>
