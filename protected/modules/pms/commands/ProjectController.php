@@ -55,7 +55,7 @@ class ProjectController extends TConsoleController
         foreach ($query->each() as $projectStatus) {
             self::log('Status: ' . $projectStatus->createdBy);
             $projectStatus->state_id = ProjectStatus::STATE_REJECTED;
-            $projectStatus->updateHistory('Automatically Rejected after 2 days.');
+            $projectStatus->updateHistory('AI Rejected after 2 days.');
             $projectStatus->save();
         }
 
@@ -88,7 +88,7 @@ class ProjectController extends TConsoleController
                 continue;
             }
             $projectStatus->state_id = ProjectStatus::STATE_APPROVED;
-            $projectStatus->updateHistory('Automatically Rejected after 7 days.');
+            $projectStatus->updateHistory('AI approved');
             $projectStatus->save();
         }
     }
