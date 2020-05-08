@@ -182,4 +182,9 @@ class TBaseActiveRecord extends ActiveRecord
             Yii::debug($strings);
         }
     }
+    public static function getSeconds($times)
+    {
+        return (strtotime($times) - strtotime('TODAY'));
+    }
+
 }
