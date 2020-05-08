@@ -119,7 +119,11 @@ class Invoice extends InvoiceModel
             'i.id',
             $this->id
         ]);
-
+        $query->andFilterWhere([
+            'like',
+            'i.transaction',
+            $this->transaction
+        ]);
         $query->andFilterWhere([
             'like',
             'i.invoiced_on',

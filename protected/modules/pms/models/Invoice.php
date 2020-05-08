@@ -17,7 +17,6 @@ use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use Yii;
-use yii\data\ActiveDataProvider;
 
 /**
  * This is the model class for table "tbl_pms_invoice".
