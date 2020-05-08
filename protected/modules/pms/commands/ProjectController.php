@@ -47,7 +47,7 @@ class ProjectController extends TConsoleController
         ])->andWhere([
             '<',
             'date',
-            date('Y-m-d', strtotime('-7 days'))
+            date('Y-m-d', strtotime('-2 days'))
         ]);
 
         self::log('Project Status Found: ' . $query->count());
@@ -55,7 +55,7 @@ class ProjectController extends TConsoleController
         foreach ($query->each() as $projectStatus) {
             self::log('Status: ' . $projectStatus->createdBy);
             $projectStatus->state_id = ProjectStatus::STATE_REJECTED;
-            $projectStatus->updateHistory('Automatically Rejected after 7 days.');
+            $projectStatus->updateHistory('Automatically Rejected after 2 days.');
             $projectStatus->save();
         }
 
@@ -73,14 +73,21 @@ class ProjectController extends TConsoleController
         ])->andWhere([
             '>',
             'date',
-            date('Y-m-d', strtotime('-7 days'))
+            date('Y-m-d', strtotime('-2 days'))
         ]);
 
         self::log('Project Status Found: ' . $query->count());
 
         foreach ($query->each() as $projectStatus) {
-            self::log('Status: ' . $projectStatus->createdBy);
-            $projectStatus->state_id = ProjectStatus::STATE_REJECTED;
+            self::log('Project Status: ' . $projectStatus);
+
+            if ($projectStatus->getGitMerges() == 0) {
+                continue;
+            }
+            if ($projectStatus->getUnapprovedGitMergesCount() > 0) {
+                continue;
+            }
+            $projectStatus->state_id = ProjectStatus::STATE_APPROVED;
             $projectStatus->updateHistory('Automatically Rejected after 7 days.');
             $projectStatus->save();
         }
