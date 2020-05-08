@@ -81,7 +81,7 @@ class ProjectController extends TConsoleController
         foreach ($query->each() as $projectStatus) {
             self::log('Project Status: ' . $projectStatus);
 
-            if ($projectStatus->getGitMerges() == 0) {
+            if ($projectStatus->getGitMerges()->count() == 0) {
                 continue;
             }
             if ($projectStatus->getUnapprovedGitMergesCount() > 0) {
