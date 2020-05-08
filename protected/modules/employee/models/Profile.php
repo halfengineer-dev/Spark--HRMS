@@ -449,15 +449,19 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasOne(Bank::className(), [
             'employee_id' => 'id'
-        ]);
+        ])->cache();
     }
+
     public function getActiveBank()
     {
-        return Bank::find()->where( [
+        return Bank::find()->where([
             'employee_id' => $this->id
-        ])->active()->one();
+        ])
+            ->cache()
+            ->active()
+            ->one();
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -532,7 +536,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasOne(Company::className(), [
             'id' => 'company_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -543,7 +547,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -554,7 +558,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasOne(Designation::className(), [
             'id' => 'designation_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -594,15 +598,13 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Roaster::className(), [
             'user_id' => 'id'
-        ]);
+        ])->cache();
     }
 
     public function getCurrentRoaster()
     {
-        return Roaster::find()->active()
-            ->andWhere([
-            'user_id' => $this->id
-        ])
+        return $this->getRoasters()
+            ->active()
             ->one();
     }
 
@@ -610,7 +612,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -643,7 +645,9 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Package::className(), [
             'employee_id' => 'id'
-        ])->orderBy('effective_from_date DESC');
+        ])
+            ->cache()
+            ->orderBy('effective_from_date DESC');
     }
 
     public function getCurrentPackage()
@@ -658,18 +662,11 @@ class Profile extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getRoaster()
-    {
-        return $this->hasMany(Roaster::className(), [
-            'user_id' => 'id'
-        ])->one();
-    }
-
     public function getAccessCard()
     {
         return $this->hasMany(AccessCard::className(), [
             'user_id' => 'id'
-        ]);
+        ])->cache();
     }
 
     public static function getHasManyRelations()

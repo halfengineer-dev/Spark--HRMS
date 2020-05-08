@@ -8,7 +8,6 @@ use yii\widgets\Pjax;
  *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
- * @var app\models\search\Favorite $searchModel
  */
 
 ?>
@@ -36,7 +35,8 @@ use yii\widgets\Pjax;
                 'attribute' => 'model_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getModel()->linkify();
+                    $model = $data->getModel();
+                    return ($model) ? $data->getModel()->linkify() : '';
                 }
             ],
             /* 'project_id',*/
@@ -46,13 +46,16 @@ use yii\widgets\Pjax;
              * [
              * 'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
              * 'value' => function ($data) { return $data->getStateBadge(); },],
-             * 'created_on:datetime',
-             * [
-             * 'attribute' => 'created_by_id',
-             * 'format'=>'raw',
-             * 'value' => function ($data) { return $data->getRelatedDataLink('created_by_id'); },
-             * ],
-             */
+             * */
+              'created_on:datetime',
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
+
             'created_on:datetime',
             [
                 'class' => 'app\components\TActionColumn',

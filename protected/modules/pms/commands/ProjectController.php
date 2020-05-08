@@ -58,6 +58,8 @@ class ProjectController extends TConsoleController
             $projectStatus->updateHistory('Automatically Rejected after 7 days.');
             $projectStatus->save();
         }
+
+        $this->actionApproveStatus();
     }
 
     /**

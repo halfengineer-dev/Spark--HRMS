@@ -17,6 +17,7 @@ use app\models\User;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
+use app\models\Department;
 
 /**
  * This is the model class for table "tbl_attendance_leave_request".
@@ -571,7 +572,7 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        $to = \Yii::$app->params['hr_email'];
+        $to = Department::findByTitle('HR')->email;
         $from = $this->createdBy->email;
         $view = "@app/modules/attendance/template/leave-request-reply.php";
         switch ($this->state_id) {

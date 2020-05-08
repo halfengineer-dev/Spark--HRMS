@@ -97,8 +97,8 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
 $this->context->addPanel('GitMerges', 'gitMerges', 'Merge', $model);
+$this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
 $this->context->addPanel('GitEvents', 'gitEvents', 'Event', $model);
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);

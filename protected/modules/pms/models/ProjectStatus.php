@@ -54,7 +54,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) "Project:" . $this->project->id . ' : ' . $this->date . " [ " . date('l', strtotime($this->date)) . " ] by " . $this->createdBy;
+        return (string)  $this->project . ' : ' . $this->date . " [ " . date('l', strtotime($this->date)) . " ] by " . $this->createdBy;
     }
 
     public function isAllowed()

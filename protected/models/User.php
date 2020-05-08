@@ -198,7 +198,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasOne(UserRole::className(), [
             'id' => 'role_id'
-        ]);
+        ])->cache(10);
     }
 
     public static function getDepartmentOptions()
@@ -210,7 +210,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasOne(Department::className(), [
             'id' => 'type_id'
-        ])->cache();
+        ])->cache(10);
     }
 
     public static function getActiveUsers()
@@ -326,7 +326,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(Project::class, [
             'created_by_id' => 'id'
-        ]);
+        ])->cache(10);
     }
 
     /**
@@ -337,7 +337,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(Task::className(), [
             'assign_to_id' => 'id'
-        ]);
+        ])->cache(10);
     }
 
     public function getPendingTasks()
@@ -1001,8 +1001,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 [
                     'full_name'
                 ],
-                'match',
-                'pattern' => '/^[a-zA-Z ]*$/'
+                'app\components\validators\TNameValidator',
             ],
 
             [
