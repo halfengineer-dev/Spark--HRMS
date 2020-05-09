@@ -137,6 +137,7 @@ class Task extends \app\components\TActiveRecord
                 self::STATE_CLOSED
             ],
             self::STATE_UNDERREVIEW => [
+                self::STATE_ASSIGNED,
                 self::STATE_FIXED,
                 self::STATE_CLOSED
             ],

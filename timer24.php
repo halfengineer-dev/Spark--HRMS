@@ -57,7 +57,7 @@ cmd($application, 'attendance/record/cancel-leave');
 // Finance
 cmd($application, 'finance/currency/sync');
 cmd($application, 'finance/bank/sync-all');
-cmd($application, 'payroll/reset/summary');
+cmd($application, 'payroll/process/summary');
 
 // Report
 //cmd($application, 'report/assignment/daily');

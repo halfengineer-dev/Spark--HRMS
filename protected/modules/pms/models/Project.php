@@ -1188,16 +1188,17 @@ class Project extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
+
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        
         if (\Yii::$app instanceof yii\console\Application) {
             $comment = "Updating Projects";
             $this->updateHistory($comment);
             return true;
         }
-
-        if (! parent::beforeSave($insert)) {
-            return false;
-        }
-
+        
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
