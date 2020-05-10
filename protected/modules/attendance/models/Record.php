@@ -505,7 +505,6 @@ class Record extends \app\components\TActiveRecord
         if ($event != null) {
             $this->out_time = strtotime($event->date . " " . $event->time);
         }
-
         return $this->out_time;
     }
 
@@ -698,6 +697,7 @@ class Record extends \app\components\TActiveRecord
             'u.role_id',
             User::ROLE_ADMIN
         ]);
+
         // to ignore user user joined later than this date and exit before this date
         $active_users->andWhere([
             '<=',
@@ -764,7 +764,7 @@ class Record extends \app\components\TActiveRecord
                         }
                         // // Attendance if is holiday is marked working
                         if ($holiday->is_working == Holiday::IS_WORKING) {
-                            echo $previousDayAttendence->user_id;
+                            // echo $previousDayAttendence->user_id;
                             $previousDayAttendence->state_id = $previousDayAttendence->getAttendanceState();
                         }
                     }
@@ -1016,6 +1016,33 @@ class Record extends \app\components\TActiveRecord
 
     public function getAttendanceState()
     {
+        $state_id = self::STATE_ABSENT;
+        
+        
+        // / if current day is joining day than present
+        if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
+            $state_id = self::STATE_PRESENT;
+            return $state_id;
+        }
+        
+        $holiday = Holiday::find()->where([
+            'day' => $this->day
+        ])->one();
+
+        if ($holiday) {
+            if ($holiday->is_working == Holiday::IS_NOT_WORKING) {
+
+                $state_id = Record::STATE_OFFICIAL_OFF;
+                // // Attendance if is holiday and record is there
+            }
+        }
+
+        $dayname = date('l', strtotime($this->day));
+
+        if ($dayname == 'Sunday' || $dayname == 'Saturday') {
+            $state_id = Record::STATE_WEEKLY_OFF;
+        }
+
         $leave = LeaveRequest::find()->where([
             'created_by_id' => $this->user_id,
             'state_id' => LeaveRequest::STATE_APPROVED
@@ -1025,40 +1052,35 @@ class Record extends \app\components\TActiveRecord
             ':date' => $this->day
         ])
             ->one();
-        if ($leave) {
-            return self::STATE_LEAVE;
-        }
-
-        // / if current day is joining day than present
-        if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
-            return self::STATE_PRESENT;
-        }
-
-        // / mark absent in moring hour are less than 5:15 hours
-        if ((int) $this->total_time < 18900) {
-            return self::STATE_ABSENT;
-        }
 
         // // mark short leave in moring hour are less than 7:30 hours
         if ((int) $this->total_time >= 18900 && (int) $this->total_time < 27000) {
             if ($leave) {
-                return self::STATE_HALFDAY;
+                $state_id = self::STATE_HALFDAY;
+            } else {
+                $state_id = self::STATE_UNAPPROVED_HD;
             }
-            return self::STATE_UNAPPROVED_HD;
+            return $state_id;
         }
-
+        if ($leave) {
+            $state_id = $leave->is_halfday ? self::STATE_HALFDAY : self::STATE_LEAVE;
+            return $state_id;
+        }
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
         if ((int) $this->total_time >= 27000 && (int) $this->total_time < 34200 && (int) $this->getAverageTime(true) < 34200) {
-            return self::STATE_SHORTLEAVE;
+            $state_id = self::STATE_SHORTLEAVE;
         }
         // / if total time is equal or greater than 9:30 hours
         if ((int) $this->total_time >= 34200) {
-            return self::STATE_PRESENT;
+            $state_id = self::STATE_PRESENT;
         }
 
-        // // default state is present
-        return self::STATE_PRESENT;
-        // /// if working hours are 9:30 than Present
+        // / mark absent in moring hour are less than 5:15 hours
+        if ((int) $this->total_time < 18900) {
+            $state_id = self::STATE_ABSENT;
+        }
+
+        return $state_id;
     }
 
     public function getSaturdayAttendanceState()

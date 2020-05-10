@@ -119,9 +119,9 @@ class ICICIbankApi extends Component
         if (! empty($params)) {
             $this->params = array_merge($this->params, $params);
         }
-        if (! $this->modeUAT) {
-            unset($this->params["AGGRNAME"]);
-        }
+        // if (! $this->modeUAT) {
+        unset($this->params["AGGRNAME"]);
+        // }
 
         return $this->call('/api/Corporate/CIB/v1/TransactionInquiry');
     }
@@ -203,9 +203,9 @@ class ICICIbankApi extends Component
             self::log($resp);
             $out = json_decode($resp, 1);
 
-            if ($out['RESPONSE'] == 'SUCCESS') {
-                return $out;
-            }
+            // if ($out['RESPONSE'] == 'SUCCESS') {
+            return $out;
+            // }
         }
         return null;
     }

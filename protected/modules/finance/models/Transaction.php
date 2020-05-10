@@ -66,9 +66,9 @@ class Transaction extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Salary",
+            "Bill",
+            "Others"
         ];
     }
 
@@ -86,13 +86,16 @@ class Transaction extends \app\components\TActiveRecord
 
     const STATE_CANCELLED = 3;
 
+    const STATE_FAILED = 4;
+
     public static function getStateOptions()
     {
         return [
             self::STATE_NEW => "New",
             self::STATE_PENDING => "Pending",
             self::STATE_COMPLETED => "Completed",
-            self::STATE_CANCELLED => "Cancelled"
+            self::STATE_CANCELLED => "Cancelled",
+            self::STATE_FAILED => "Failed"
         ];
     }
 
@@ -105,10 +108,11 @@ class Transaction extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_NEW => "secondary",
+            self::STATE_NEW => "primary",
             self::STATE_PENDING => "warning",
             self::STATE_COMPLETED => "success",
-            self::STATE_CANCELLED => "danger"
+            self::STATE_CANCELLED => "secondary",
+            self::STATE_FAILED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -171,7 +175,6 @@ class Transaction extends \app\components\TActiveRecord
                     'bank_id',
                     'created_on',
                     'due_on',
-                    'completed_on',
                     'created_by_id'
                 ],
                 'required'
@@ -192,6 +195,14 @@ class Transaction extends \app\components\TActiveRecord
                     'response'
                 ],
                 'string'
+            ],
+
+            [
+                [
+                    'remarks'
+                ],
+                'match',
+                'pattern' => '/[^A-Za-z0-9\s]+/'
             ],
             [
                 [
@@ -311,6 +322,11 @@ class Transaction extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getBankUniqueID()
+    {
+        return sprintf('%06d', $this->id);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -361,6 +377,19 @@ class Transaction extends \app\components\TActiveRecord
         // TODO : start here
 
         return true;
+    }
+
+    /**
+     *
+     * {@inheritdoc}
+     * @see \app\base\TBaseActiveRecord::afterStateChange()
+     */
+    public function afterStateChange($old_state_id, $state_id)
+    {
+        $model = $this->getModel();
+        if ($model && method_exists($model, 'handleTranscation')) {
+            $model->handleTranscation($this);
+        }
     }
 
     public function asJson($with_relations = false)

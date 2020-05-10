@@ -108,6 +108,9 @@ class Bank extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
+            if (empty($this->ifsc_no)) {
+                $this->ifsc_no = $this->getIFSC();
+            }
         } else {}
         return parent::beforeValidate();
     }
@@ -409,12 +412,21 @@ class Bank extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
             return true;
         }
         return parent::isAllowed();
+    }
+
+    public function getIFSC()
+    {
+        if (empty($this->ifsc_no)) {
+            $code = substr($this->account, 0, 4);
+            return sprintf('ICIC%07d', intval($code));
+        }
+        return $this->ifsc_no;
     }
 }

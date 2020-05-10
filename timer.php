@@ -34,7 +34,6 @@ cmd($application, '/emailreader/email/sync');
 cmd($application, '/emailreader/email/clean');
 cmd($application, '/emailreader/email/send');
 cmd($application, '/massemailer/campaign/process');
-cmd($application, '/payroll/download/report');
 
 flock($fp, LOCK_UN);
 

@@ -132,8 +132,8 @@ class BankController extends TConsoleController
             return 0;
         }
         $api = new ICICIbankApi([
-            'dryRun' => $this->dryRun,
-            // 'modeUAT' => 1,
+            // 'dryRun' => $this->dryRun,
+            'modeUAT' => $this->dryRun ? 1 : 0,
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",
@@ -178,11 +178,11 @@ class BankController extends TConsoleController
             return 0;
         }
         $api = new ICICIbankApi([
-            // 'modeUAT' => 1,
+            'modeUAT' => $this->dryRun ? 1 : 0,
             'params' => [
                 'CORPID' => $bank->bank_key,
                 "USERID" => "SHIVPANJ",
-                'URN' => 'URN' . substr($bank->bank_key, 0, 5)
+                'URN' => $bank->getUrn()
             ]
         ]);
 
@@ -205,9 +205,8 @@ class BankController extends TConsoleController
      * @param integer $id
      * @return number
      */
-    public function actionProccess()
+    public function actionProcess()
     {
-        self::log(__FUNCTION__ . 'Process Transactions');
         $query = Transaction::find();
 
         $query->where([
@@ -221,7 +220,7 @@ class BankController extends TConsoleController
         ])
             ->limit(2)
             ->orderBy('id asc');
-
+        self::log(__FUNCTION__ . 'Processing Transactions: ' . $query->count());
         foreach ($query->each() as $model) {
 
             $bank = $model->bank;
@@ -229,9 +228,9 @@ class BankController extends TConsoleController
             if ($bank == null) {
                 return 0;
             }
-
+            self::log($model->id . ' process ' . $model);
             $api = new ICICIbankApi([
-                'modeUAT' => 1,
+                // 'modeUAT' => $this->dryRun ? 1 : 0,
                 'params' => [
                     'CORPID' => $bank->bank_key,
                     "USERID" => "SHIVPANJ",
@@ -246,13 +245,29 @@ class BankController extends TConsoleController
                     'AMOUNT' => $model->amount,
                     'CURRENCY' => 'INR',
                     'PAYEENAME' => $model->title,
-                    'REMARKS' => $model->title,
-                    'UNIQUEID' => $model->id,
+                    'REMARKS' => $model->title, // $model->remarks,
+                    'UNIQUEID' => $model->getBankUniqueID(),
                     'TXNTYPE' => 'TPA'
                 ]);
-                $model->state_id == Transaction::STATE_PENDING;
-                $model->save();
+
                 var_dump($out);
+                if (! isset($out['RESPONSE'])) {
+                    exit();
+                }
+                if (strtoupper($out['RESPONSE']) == 'SUCCESS') {
+                    $model->state_id == Transaction::STATE_PENDING;
+                    if (strtoupper($out['STATUS']) == 'SUCCESS') {
+                        $model->state_id == Transaction::STATE_COMPLETED;
+                        if (isset($out['UTRNUMBER'])) {
+                            $model->transaction = $out['UTRNUMBER'];
+                        }
+                        $model->response = $out['REQID'];
+                    }
+                    if (strtoupper($out['STATUS']) == 'FAILURE') {
+                        $model->state_id == Transaction::STATE_FAILED;
+                    }
+                    $model->save();
+                }
             } catch (Exception $e) {
                 echo $e->getMessage();
                 echo $e->getTraceAsString();
@@ -266,9 +281,8 @@ class BankController extends TConsoleController
      * @param integer $id
      * @return number
      */
-    public function actionUpdateStatus($id)
+    public function actionUpdateStatus()
     {
-        self::log(__FUNCTION__ . 'Update Transactions');
         $query = Transaction::find();
 
         $query->where([
@@ -277,6 +291,7 @@ class BankController extends TConsoleController
             ->limit(2)
             ->orderBy('id asc');
 
+        self::log(__FUNCTION__ . 'Update Transactions: ' . $query->count());
         foreach ($query->each() as $model) {
 
             $bank = $model->bank;
@@ -284,6 +299,7 @@ class BankController extends TConsoleController
             if ($bank == null) {
                 return 0;
             }
+            self::log($model->id . 'Updating Transactions' . $model);
 
             $api = new ICICIbankApi([
                 // 'modeUAT' => 1,
@@ -296,23 +312,26 @@ class BankController extends TConsoleController
 
             try {
                 $out = $api->transactionStatus([
-                    'UNIQUEID' => $model->id
+                    'UNIQUEID' => $model->getBankUniqueID()
                 ]);
 
-                if ($out['RESPONSE'] == 'SUCCESS') {
-                    if ($out['STATUS'] == 'SUCCESS') {
-                        $model->state_id == Transaction::STATE_COMPLETED;
-                        $model->transaction = $out['UTRNUMBER'];
-
-                        $model->save();
-                    }
-                    if ($out['STATUS'] == 'FAILURE') {
-                        $model->state_id == Transaction::STATE_CANCELLED;
-
-                        $model->save();
-                    }
-                }
                 var_dump($out);
+                if (! isset($out['RESPONSE'])) {
+                    exit();
+                }
+                if (strtoupper($out['RESPONSE']) == 'SUCCESS') {
+                    if (strtoupper($out['STATUS']) == 'SUCCESS') {
+                        $model->state_id == Transaction::STATE_COMPLETED;
+                        if (isset($out['UTRNUMBER'])) {
+                            $model->transaction = $out['UTRNUMBER'];
+                        }
+                        $model->response = $out['REQID'];
+                    }
+                    if (strtoupper($out['STATUS']) == 'FAILURE') {
+                        $model->state_id == Transaction::STATE_FAILED;
+                    }
+                    $model->save();
+                }
             } catch (Exception $e) {
                 echo $e->getMessage();
                 echo $e->getTraceAsString();

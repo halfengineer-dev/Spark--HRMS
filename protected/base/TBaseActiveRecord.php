@@ -177,7 +177,7 @@ class TBaseActiveRecord extends ActiveRecord
     public static function log($strings)
     {
         if (php_sapi_name() == "cli") {
-            echo $strings . PHP_EOL;
+            echo get_called_class() . ' : ' . $strings . PHP_EOL;
         } else {
             Yii::debug($strings);
         }

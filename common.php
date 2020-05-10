@@ -23,8 +23,8 @@ defined('FILE_MODE') or define('FILE_MODE', 0755);
 if (isset($_COOKIE['codeception'])) {
     define('YII_TEST', true);
 }
-defined('BASE_PATH') or define('BASE_PATH', dirname(__FILE__) . '/protected');
-defined('PROTECTED_PATH') or define('PROTECTED_PATH', dirname(__FILE__) . '/protected');
+defined('BASE_PATH') or define('BASE_PATH', __DIR__ . '/protected');
+defined('PROTECTED_PATH') or define('PROTECTED_PATH', __DIR__ . '/protected');
 
 // db config path setting
 defined('UPLOAD_PATH') or define('UPLOAD_PATH', BASE_PATH . '/uploads/');
@@ -46,8 +46,8 @@ if (! is_dir(DB_BACKUP_FILE_PATH))
     @mkdir(DB_BACKUP_FILE_PATH);
 if (! is_dir(RUNTIME_PATH))
     @mkdir(RUNTIME_PATH);
-if (! is_dir(dirname(__FILE__) . '/assets'))
-    @mkdir(dirname(__FILE__) . '/assets', FILE_MODE, true);
-if (is_dir(dirname(__FILE__) . '/protected/runtime'))
-    @chmod(dirname(__FILE__) . '/protected/runtime', FILE_MODE);
+if (! is_dir(__DIR__ . '/assets'))
+    @mkdir(__DIR__ . '/assets', FILE_MODE, true);
+if (is_dir(RUNTIME_PATH))
+    @chmod(RUNTIME_PATH, FILE_MODE);
 
