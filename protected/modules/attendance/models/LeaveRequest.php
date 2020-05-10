@@ -575,42 +575,45 @@ class LeaveRequest extends \app\components\TActiveRecord
         $to = Department::findByTitle('HR')->email;
         $from = $this->createdBy->email;
         $view = "@app/modules/attendance/template/leave-request-reply.php";
-        switch ($this->state_id) {
-            case self::STATE_PENDING:
-                $view = "@app/modules/attendance/template/leave-request.php";
-                $subject = "Leave Requested : " . $this->start_date;
-                break;
-            case self::STATE_APPROVED:
-                {
-                    $to = $this->createdBy->email;
-                    $from = \Yii::$app->user->identity->email;
-                    $subject = "Leave Approved: " . $this->start_date;
-                }
-                break;
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+        if ($insert || $old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_PENDING:
+                    $view = "@app/modules/attendance/template/leave-request.php";
+                    $subject = "Leave Requested : " . $this->start_date;
+                    break;
+                case self::STATE_APPROVED:
+                    {
+                        $to = $this->createdBy->email;
+                        $from = \Yii::$app->user->identity->email;
+                        $subject = "Leave Approved: " . $this->start_date;
+                    }
+                    break;
 
-            case self::STATE_REJECTED:
-                {
+                case self::STATE_REJECTED:
+                    {
 
-                    $subject = "Leave Rejected : " . $this->start_date;
-                }
-                break;
-            case self::STATE_CANCELLED:
-                {
-                    $subject = "Leave Cancelled : " . $this->start_date;
-                }
-                break;
-        }
+                        $subject = "Leave Rejected : " . $this->start_date;
+                    }
+                    break;
+                case self::STATE_CANCELLED:
+                    {
+                        $subject = "Leave Cancelled : " . $this->start_date;
+                    }
+                    break;
+            }
 
-        if ($to != null && $from != null) {
-            $message = TEmailTemplateHelper::renderFile($view, [
-                'model' => $this
-            ]);
-            EmailQueue::add([
-                'from' => $from,
-                'to' => $to,
-                'subject' => $subject,
-                'html' => $message
-            ], true);
+            if ($to != null && $from != null) {
+                $message = TEmailTemplateHelper::renderFile($view, [
+                    'model' => $this
+                ]);
+                EmailQueue::add([
+                    'from' => $from,
+                    'to' => $to,
+                    'subject' => $subject,
+                    'html' => $message
+                ], true);
+            }
         }
         return parent::afterSave($insert, $changedAttributes);
     }

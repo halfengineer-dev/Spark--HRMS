@@ -864,9 +864,9 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
-        if ($insert || $old_state != $this->state_id) {
+        if (!$insert && $old_state != $this->state_id) {
             $this->sendStateMail();
         }
 

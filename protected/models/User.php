@@ -20,11 +20,13 @@ use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\LeaveRequest as AttendanceLeaveRequest;
 use app\modules\attendance\models\Record;
 use app\modules\attendance\models\Record as AttendanceRecord;
-use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\modules\employee\models\Skill;
+use app\modules\gitlab\models\Commit as GitCommit;
+use app\modules\gitlab\models\Merge as GitMerge;
+use app\modules\gitlab\models\Node as GitNode;
 use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Permission as HelpdeskPermission;
 use app\modules\helpdesk\models\Ticket;
@@ -61,9 +63,6 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
-use app\modules\gitlab\models\Commit as GitCommit;
-use app\modules\gitlab\models\Merge as GitMerge;
-use app\modules\gitlab\models\Node as GitNode;
 
 /**
  * This is the model class for table "tbl_user".
@@ -2704,6 +2703,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function afterStateChange($old_state_id, $state_id)
     {
         if (defined('ENABLE_LDAP')) {
+            self::log('afterStateChange   ENABLE_LDAP : ');
             $user = $this->findLdapUser();
             if ($user) {
                 $ac = $user->getUserAccountControlObject();
@@ -2720,7 +2720,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
         }
         if ($state_id != User::STATE_ACTIVE) {
-            GitNode::blockUser($this);
+            GitNode::blockUser($this->getUsername());
         }
         parent::afterStateChange($old_state_id, $state_id);
     }
@@ -2736,7 +2736,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         Yii::$app->ldap->getDefaultProvider()->connect();
         $search = Yii::$app->ldap->getDefaultProvider()->search();
 
-        self::log("Searching user : $username");
+        self::log("Searching user :" . $username);
 
         $user = $search->findBy('samaccountname', $username);
 

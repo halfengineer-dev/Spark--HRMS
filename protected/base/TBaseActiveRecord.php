@@ -20,6 +20,7 @@ use Yii;
 use yii\db\ActiveRecord;
 use yii\helpers\Url;
 use yii\web\UploadedFile;
+use yii\helpers\VarDumper;
 
 /**
  * This is the generic model class
@@ -105,8 +106,8 @@ class TBaseActiveRecord extends ActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        if (! $insert && ($this->oldAttributes['state_id'] != $this->state_id)) {
-            $this->afterStateChange($this->oldAttributes['state_id'], $this->state_id);
+        if (! $insert && ($changedAttributes['state_id'] != $this->state_id)) {
+            $this->afterStateChange($changedAttributes['state_id'], $this->state_id);
         }
         WorkflowType::afterModelSave($this, $insert, $changedAttributes);
         return parent::afterSave($insert, $changedAttributes);
@@ -147,10 +148,12 @@ class TBaseActiveRecord extends ActiveRecord
     {
         return $this->hasMany(FavoriteItem::class, [
             'model_id' => 'id'
-        ])->andWhere([
+        ])
+            ->andWhere([
             'model_type' => get_called_class(),
             'state_id' => FavoriteItem::STATE_ACTIVE
-        ])->cache();
+        ])
+            ->cache();
     }
 
     public function getIsFavorite()
@@ -160,7 +163,9 @@ class TBaseActiveRecord extends ActiveRecord
             'model_id' => $this->id,
             'state_id' => FavoriteItem::STATE_ACTIVE,
             'created_by_id' => \Yii::$app->user->id
-        ])->cache()->count();
+        ])
+            ->cache()
+            ->count();
     }
 
     public function saveUploadedFileModel($model, $attribute = 'image_file', $old = null)
@@ -182,9 +187,9 @@ class TBaseActiveRecord extends ActiveRecord
             Yii::debug($strings);
         }
     }
+
     public static function getSeconds($times)
     {
         return (strtotime($times) - strtotime('TODAY'));
     }
-
 }
