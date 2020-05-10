@@ -20,7 +20,6 @@ use Yii;
 use yii\db\ActiveRecord;
 use yii\helpers\Url;
 use yii\web\UploadedFile;
-use yii\helpers\VarDumper;
 
 /**
  * This is the generic model class
@@ -106,8 +105,10 @@ class TBaseActiveRecord extends ActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        if (! $insert && ($changedAttributes['state_id'] != $this->state_id)) {
-            $this->afterStateChange($changedAttributes['state_id'], $this->state_id);
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+
+        if (! $insert && ($old_state != $this->state_id)) {
+            $this->afterStateChange($old_state, $this->state_id);
         }
         WorkflowType::afterModelSave($this, $insert, $changedAttributes);
         return parent::afterSave($insert, $changedAttributes);
