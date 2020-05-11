@@ -215,7 +215,7 @@ class BankController extends TConsoleController
             'state_id' => Transaction::STATE_NEW
         ]);
 
-        $query->where([
+        $query->andWhere([
             '>=',
             'due_on',
             date('Y-m-d')
