@@ -109,42 +109,42 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'QA');
                 'value' => 'name'
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>New TR</a>',
                 'value' => 'New (Count)'
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>New TR(Hours)</a>',
                 'value' => 'New (Hours)'
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>Completed TR</a>',
                 'value' => 'Completed (Count)'
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>Completed TR(Hours)</a>',
                 'value' => 'Completed (Hours)'
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>Status</a>',
                 'value' => 'Status (Count)'
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>Status (Hours)</a>',
                 'value' => 'Status (Hours)'
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>Pending TR</a>',
                 'value' => 'Pending (Count)'
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>Pending TR(Hours)</a>',
                 'value' => 'Pending (Hours)'
             ]

@@ -141,14 +141,14 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>Total Hours</a>',
                 'value' => function ($data) {
                     return $data->getTotalTime();
                 }
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>Open Tasks</a>',
                 'value' => function ($data) {
                     return $data->getOpenTasksCount();
@@ -166,7 +166,7 @@ $form = TActiveForm::begin([
                 'filter' => false
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>All (USD)</a>',
                 'filter' => false,
                 'visible' => (! $client_id),
@@ -176,7 +176,7 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>UnPaid (USD)</a>',
                 'filter' => false,
                 'visible' => (! $client_id),
@@ -186,7 +186,7 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>Expected (USD)</a>',
                 'filter' => false,
                 'visible' => (! $client_id),

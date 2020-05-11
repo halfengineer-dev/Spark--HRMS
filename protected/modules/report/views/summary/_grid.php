@@ -21,42 +21,42 @@ echo TGridView::widget([
             'value' => 'time'
         ],
         [
-            'class' => 'app\components\TSumColumn',
+            'class' => 'app\components\app\components\grid\TSumColumn',
             'header' => '<a>Expense (USD)</a>',
             'value' => 'expense'
         ],
         [
-            'class' => 'app\components\TSumColumn',
+            'class' => 'app\components\app\components\grid\TSumColumn',
             'header' => '<a>Income (USD)</a>',
             'value' => 'income'
         ],
         [
-            'class' => 'app\components\TSumColumn',
+            'class' => 'app\components\app\components\grid\TSumColumn',
             'header' => '<a>Total Invoiced (USD)</a>',
             'value' => 'gross_income'
         ],
         [
-            'class' => 'app\components\TSumColumn',
+            'class' => 'app\components\app\components\grid\TSumColumn',
             'header' => '<a>New Projects</a>',
             'value' => 'new_project'
         ],
         [
-            'class' => 'app\components\TSumColumn',
+            'class' => 'app\components\app\components\grid\TSumColumn',
             'header' => '<a>Extened Projects</a>',
             'value' => 'extended_project'
         ],
         [
-            //'class' => 'app\components\TSumColumn',
+            //'class' => 'app\components\app\components\grid\TSumColumn',
             'header' => '<a>Projected Projects</a>',
             'value' => 'projected_projects'
         ],
         [
-            //'class' => 'app\components\TSumColumn',
+            //'class' => 'app\components\app\components\grid\TSumColumn',
             'header' => '<a>Projected Income</a>',
             'value' => 'projected_income'
         ],
         [
-            //'class' => 'app\components\TSumColumn',
+            //'class' => 'app\components\app\components\grid\TSumColumn',
             'header' => '<a>Projected Expenses</a>',
             'value' => 'projected_expenses'
         ]

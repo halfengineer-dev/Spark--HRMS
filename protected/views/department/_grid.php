@@ -48,7 +48,7 @@ use yii\widgets\Pjax;
             ],
 
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'attribute' => 'users',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -72,7 +72,7 @@ use yii\widgets\Pjax;
                 }
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'attribute' => 'expense',
                 'format' => 'raw',
                 // 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,

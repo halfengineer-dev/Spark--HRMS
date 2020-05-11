@@ -153,7 +153,7 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>All (USD)</a>',
                 'filter' => false,
                 'visible' => (! $client_id),
@@ -163,7 +163,7 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>UnPaid (USD)</a>',
                 'filter' => false,
                 'visible' => (! $client_id),
@@ -173,7 +173,7 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'class' => 'app\components\TSumColumn',
+                'class' => 'app\components\app\components\grid\TSumColumn',
                 'header' => '<a>Expected (USD)</a>',
                 'filter' => false,
                 'visible' => (! $client_id),

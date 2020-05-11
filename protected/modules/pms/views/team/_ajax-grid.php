@@ -67,7 +67,7 @@ echo TGridView::widget([
         ],
 
         [
-            'class' => 'app\components\TSumColumn',
+            'class' => 'app\components\app\components\grid\TSumColumn',
             'attribute' => 'Total Tasks',
             'format' => 'raw',
             'value' => function ($data) {
@@ -80,7 +80,7 @@ echo TGridView::widget([
         ],
 
         [
-            'class' => 'app\components\TSumColumn',
+            'class' => 'app\components\app\components\grid\TSumColumn',
             'attribute' => 'Pending Tasks',
             'format' => 'raw',
             'value' => function ($data) {
@@ -93,7 +93,7 @@ echo TGridView::widget([
         ],
 
         [
-            'class' => 'app\components\TSumColumn',
+            'class' => 'app\components\app\components\grid\TSumColumn',
             'attribute' => 'Pending Hours',
             'format' => 'raw',
             'value' => function ($data) {
@@ -107,7 +107,7 @@ echo TGridView::widget([
         ],
 
         [
-            'class' => 'app\components\TSumColumn',
+            'class' => 'app\components\app\components\grid\TSumColumn',
             'attribute' => 'Completed Hours',
             'format' => 'raw',
             'value' => function ($data) {
