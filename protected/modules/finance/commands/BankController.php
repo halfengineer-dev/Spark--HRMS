@@ -23,6 +23,8 @@ use app\modules\finance\models\Transaction;
 class BankController extends TConsoleController
 {
 
+    public $limit = 1;
+
     /**
      * Sync all ICICI Bank accounts
      *
@@ -218,7 +220,7 @@ class BankController extends TConsoleController
             'due_on',
             date('Y-m-d')
         ])
-            ->limit(2)
+            ->limit($this->limit)
             ->orderBy('id asc');
         self::log(__FUNCTION__ . 'Processing Transactions: ' . $query->count());
         foreach ($query->each() as $model) {
@@ -288,7 +290,7 @@ class BankController extends TConsoleController
         $query->where([
             'state_id' => Transaction::STATE_PENDING
         ])
-            ->limit(2)
+            ->limit($this->limit)
             ->orderBy('id asc');
 
         self::log(__FUNCTION__ . 'Update Transactions: ' . $query->count());

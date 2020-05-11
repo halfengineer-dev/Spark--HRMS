@@ -227,9 +227,12 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_transaction` (
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,
-  `completed_on` datetime NOT NULL,
+  `completed_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
+  INDEX (`model_id`),
+  INDEX (`model_type`),
+  INDEX (`state_id`),
   KEY `fk_finance_transaction_create_user` (`created_by_id`),
   CONSTRAINT `fk_finance_transaction_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
