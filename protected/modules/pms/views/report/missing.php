@@ -164,7 +164,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                     ],
 
                     [
-                        'class' => 'app\components\app\components\grid\TSumColumn',
+                        'class' => 'app\components\grid\TSumColumn',
                         'header' => '<a>All (USD)</a>',
                         'filter' => false,
                         'visible' => (! $client_id),
@@ -174,7 +174,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                         }
                     ],
                     [
-                        'class' => 'app\components\app\components\grid\TSumColumn',
+                        'class' => 'app\components\grid\TSumColumn',
                         'header' => '<a>Paid (USD)</a>',
                         'filter' => false,
                         'visible' => (! $client_id),
@@ -184,7 +184,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                         }
                     ],
                     [
-                        'class' => 'app\components\app\components\grid\TSumColumn',
+                        'class' => 'app\components\grid\TSumColumn',
                         'header' => '<a>Expected (USD)</a>',
                         'filter' => false,
                         'visible' => (! $client_id),

@@ -83,7 +83,7 @@ use app\models\User;
                 }
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'expense',
                 'format' => 'raw',
                 // 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,

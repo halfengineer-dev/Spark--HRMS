@@ -70,7 +70,7 @@ use yii\widgets\Pjax;
                 }
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'Total Tasks',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -83,7 +83,7 @@ use yii\widgets\Pjax;
             ],
 
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'Total Pending Tasks',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -96,7 +96,7 @@ use yii\widgets\Pjax;
             ],
 
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'Pending Tasks Hours',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -109,7 +109,7 @@ use yii\widgets\Pjax;
             ],
 
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'Completed Tasks Hours',
                 'format' => 'raw',
                 'value' => function ($data) {

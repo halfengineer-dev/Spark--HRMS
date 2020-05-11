@@ -112,67 +112,67 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
             ],
 
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Projects</a>',
                 'value' => 'projects'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Release</a>',
                 'value' => 'releases'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>TR</a>',
                 'value' => 'TR'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>New (USD)</a>',
                 'value' => 'new'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Paid (USD)</a>',
                 'value' => 'paid'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>New Tasks</a>',
                 'value' => 'New (Count)'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>New (Hours)</a>',
                 'value' => 'New (Hours)'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Completed </a>',
                 'value' => 'Completed (Count)'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Completed (Hours)</a>',
                 'value' => 'Completed (Hours)'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Status</a>',
                 'value' => 'Status (Count)'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Status (Hours)</a>',
                 'value' => 'Status (Hours)'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Pending </a>',
                 'value' => 'Pending (Count)'
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Pending (Hours)</a>',
                 'value' => 'Pending (Hours)'
             ]

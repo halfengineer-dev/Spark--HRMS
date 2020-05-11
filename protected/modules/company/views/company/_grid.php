@@ -49,7 +49,7 @@ use yii\widgets\Pjax;
             /* 'address',*/
             /* 'country',*/
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'projectsCount',
                 'value' => function ($data) {
                     return $data->getProjectsCount();
@@ -57,7 +57,7 @@ use yii\widgets\Pjax;
                 'visible' => User::isAdmin()
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'clientsCount',
                 'value' => function ($data) {
                     return $data->getClientsCount();
@@ -65,7 +65,7 @@ use yii\widgets\Pjax;
                 'visible' => User::isAdmin()
             ],
             [
-                'class' => 'app\components\app\components\grid\TSumColumn',
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'financeBalance',
                 'value' => function ($data) {
                     return $data->getFinanceBalance();
