@@ -224,13 +224,19 @@ class BankController extends TConsoleController
             ->orderBy('id asc');
         self::log(__FUNCTION__ . 'Processing Transactions: ' . $query->count());
         foreach ($query->each() as $model) {
-
+            self::log($model->id . ' process ' . $model);
+            $installYesnno = \yii\helpers\BaseConsole::input("Continue ? (Y/n) ");
+            if ($installYesnno != 'Y') {
+                self::log('Cancelled');
+                self::log('====================== END ==================================');
+                return 0;
+            }
             $bank = $model->bank;
 
             if ($bank == null) {
                 return 0;
             }
-            self::log($model->id . ' process ' . $model);
+       
             $api = new ICICIbankApi([
                 // 'modeUAT' => $this->dryRun ? 1 : 0,
                 'params' => [
