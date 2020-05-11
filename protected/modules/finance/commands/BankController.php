@@ -327,7 +327,7 @@ class BankController extends TConsoleController
                         if (isset($out['UTRNUMBER'])) {
                             $model->transaction = $out['UTRNUMBER'];
                         }
-                        $model->response = $out['REQID'];
+                        
                     }
                     if (strtoupper($out['STATUS']) == 'FAILURE') {
                         $model->state_id = Transaction::STATE_FAILED;
