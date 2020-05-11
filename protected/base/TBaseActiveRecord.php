@@ -120,7 +120,7 @@ class TBaseActiveRecord extends ActiveRecord
 
     public function afterStateChange($old_state_id, $state_id)
     {
-        self::log("afterStateChange from :$$old_state_id  to :$state_id");
+        self::log("afterStateChange from :$old_state_id  to :$state_id");
     }
 
     public function afterDelete()
