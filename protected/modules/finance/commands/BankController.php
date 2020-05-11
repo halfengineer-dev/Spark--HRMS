@@ -16,6 +16,7 @@ use app\components\TConsoleController;
 use app\modules\company\models\Bank;
 use app\modules\finance\models\BankSummary;
 use app\modules\finance\models\Transaction;
+use app\components\helpers\TArrayHelper;
 
 /**
  * BankController implements the commands
@@ -24,7 +25,20 @@ class BankController extends TConsoleController
 {
 
     public $limit = 1;
-
+    
+    public function options($actionID)
+    {
+        return TArrayHelper::merge(parent::options($actionID), [
+            'limit'
+        ]);
+    }
+    
+    public function optionAliases()
+    {
+        return TArrayHelper::merge(parent::optionAliases(), [
+            'l' => 'limit'
+        ]);
+    }
     /**
      * Sync all ICICI Bank accounts
      *
