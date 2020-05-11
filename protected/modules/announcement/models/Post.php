@@ -493,7 +493,7 @@ class Post extends \app\components\TActiveRecord
         return false;
     }
 
-    public static function addAnnouncement($title, $content)
+    public static function addAnnouncement($title, $content, $user_id = null)
     {
         $model = new Post();
         $model->title = $title;
@@ -502,11 +502,16 @@ class Post extends \app\components\TActiveRecord
         $model->type_id = Category::TYPE_CRITICAL;
         $model->state_id = self::STATE_PUBLISHED;
         $model->end_time = date('Y-m-d 23:55:00');
-        $model->save();
-        $postUser = new PostUser();
-        $postUser->loadDefaultValues();
-        $postUser->announcement_id = $model->id;
-        $postUser->state_id = PostUser::STATE_ACTIVE;
-        $postUser->save();
+        if ($model->save()) {
+            $postUser = new PostUser();
+            $postUser->loadDefaultValues();
+            $postUser->announcement_id = $model->id;
+            $postUser->state_id = PostUser::STATE_ACTIVE;
+            if ($user_id) {
+                $postUser->user_id = $user_id;
+            }
+            $postUser->save();
+        }
+        return $model;
     }
 }
