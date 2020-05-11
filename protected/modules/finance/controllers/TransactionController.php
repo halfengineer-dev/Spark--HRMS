@@ -21,78 +21,83 @@ use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\modules\finance\models\Currency;
+
 /**
  * TransactionController implements the CRUD actions for Transaction model.
  */
 class TransactionController extends TController
 {
-  public function behaviors() {
-		return [
-				'access' => [
-						'class' => AccessControl::className (),
-						'ruleConfig' => [
-								'class' => AccessRule::className ()
-						],
-						'rules' => [
-								[
-										'actions' => [
-												'clear',
-												'delete',
-										],
-										'allow' => true,
-										'matchCallback' => function () {
-                                            return User::isAdmin();
-                                        }
-								],
-								[
-										'actions' => [
-												'index',
-												'add',
-												'view',
-												'update',
-												'clone',
-												'ajax',
-												'mass'
-										],
-										'allow' => true,
-										'roles' => [
-												'@'
-										]
-								],
-								[
-										'actions' => [
 
-												'view',
-										],
-										'allow' => true,
-										'roles' => [
-												'?',
-												'*'
-										]
-								]
-						]
-				]
-		];
-	}
+    public function behaviors()
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => [
+                    [
+                        'actions' => [
+                            'clear',
+                            'delete'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'add',
+                            'view',
+                            'update',
+                            'clone',
+                            'ajax',
+                            'mass'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
+                    ],
+                    [
+                        'actions' => [
 
+                            'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '?',
+                            '*'
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    }
 
     /**
      * Lists all Transaction models.
+     *
      * @return mixed
      */
     public function actionIndex()
     {
         $searchModel = new TransactionSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- 		$this->updateMenuItems();
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $dataProvider
         ]);
     }
 
     /**
      * Displays a single Transaction model.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -100,13 +105,15 @@ class TransactionController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-        return $this->render('view', ['model' => $model]);
-
+        return $this->render('view', [
+            'model' => $model
+        ]);
     }
 
     /**
      * Creates a new Transaction model.
      * If creation is successful, the browser will be redirected to the 'view' page.
+     *
      * @return mixed
      */
     public function actionAdd(/* $id*/)
@@ -114,39 +121,41 @@ class TransactionController extends TController
         $model = new Transaction();
         $model->loadDefaultValues();
         $model->state_id = Transaction::STATE_ACTIVE;
-        
-       /* if (is_numeric($id)) {
-            $post = Post::findOne($id);
-            if ($post == null)
-            {
-              throw new NotFoundHttpException('The requested post does not exist.');
-            }
-            $model->id = $id;
-                
-        }*/
-        
+
+        /*
+         * if (is_numeric($id)) {
+         * $post = Post::findOne($id);
+         * if ($post == null)
+         * {
+         * throw new NotFoundHttpException('The requested post does not exist.');
+         * }
+         * $model->id = $id;
+         *
+         * }
+         */
+
         $model->checkRelatedData([
-       	'created_by_id' => User::class,
-	'currency_id' => Currency::class,
+            'created_by_id' => User::class,
+            'currency_id' => Currency::class
         ]);
-		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
 
     /**
      * Updates an existing Transaction model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -154,88 +163,88 @@ class TransactionController extends TController
     {
         $model = $this->findModel($id);
 
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
-    
+
     /**
      * Clone an existing Transaction model.
      * If update is successful, the browser will be redirected to the 'view' page.
+     *
      * @param integer $id
      * @return mixed
      */
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-        
+
         $model = new Transaction();
         $model->loadDefaultValues();
         $model->state_id = Transaction::STATE_ACTIVE;
-        
-        //$model->id  = $old->id		
-		  $model->id  = $old->id;
-				
-		  $model->title  = $old->title;
-				
-		  $model->account  = $old->account;
-				
-		  $model->ifsc  = $old->ifsc;
-				
-		  $model->mobile  = $old->mobile;
-				
-		  $model->model_id  = $old->model_id;
-				
-		  $model->model_type  = $old->model_type;
-				
-		  $model->amount  = $old->amount;
-				
-		  $model->currency_id  = $old->currency_id;
-				
-		  $model->remarks  = $old->remarks;
-				
-		  $model->response  = $old->response;
-				
-		  $model->transaction  = $old->transaction;
-				
-		  $model->type_id  = $old->type_id;
-		//$model->state_id  = $old->state_id		
-		  $model->state_id  = $old->state_id;
-		//$model->created_on  = $old->created_on		
-		  $model->created_on  = $old->created_on;
-				
-		  $model->completed_on  = $old->completed_on;
-		//$model->created_by_id  = $old->created_by_id		
-		  $model->created_by_id  = $old->created_by_id;
-				
- 		$post = \yii::$app->request->post ();
-		if (\yii::$app->request->isAjax && $model->load ( $post )) {
-			\yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-			return TActiveForm::validate ( $model );
-		}
+
+        // $model->id = $old->id
+        $model->id = $old->id;
+
+        $model->title = $old->title;
+
+        $model->account = $old->account;
+
+        $model->ifsc = $old->ifsc;
+
+        $model->mobile = $old->mobile;
+
+        $model->model_id = $old->model_id;
+
+        $model->model_type = $old->model_type;
+
+        $model->amount = $old->amount;
+
+        $model->currency_id = $old->currency_id;
+
+        $model->remarks = $old->remarks;
+
+        $model->response = $old->response;
+
+        $model->transaction = $old->transaction;
+
+        $model->type_id = $old->type_id;
+        // $model->state_id = $old->state_id
+        $model->state_id = $old->state_id;
+        // $model->created_on = $old->created_on
+        $model->created_on = $old->created_on;
+
+        $model->completed_on = $old->completed_on;
+        // $model->created_by_id = $old->created_by_id
+        $model->created_by_id = $old->created_by_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-                'model' => $model,
-            ]);
-
+            'model' => $model
+        ]);
     }
-    
+
     /**
      * Deletes an existing Transaction model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -243,18 +252,21 @@ class TransactionController extends TController
     {
         $model = $this->findModel($id);
 
-		if(\yii::$app->request->post())
-		{
-			$model->delete();
-        	return $this->redirect(['index']);
-		}
-		return $this->render('delete', [
-                'model' => $model,
+        if (\yii::$app->request->post()) {
+            $model->delete();
+            return $this->redirect([
+                'index'
             ]);
+        }
+        return $this->render('delete', [
+            'model' => $model
+        ]);
     }
+
     /**
      * Truncate an existing Transaction model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
+     *
      * @param integer $id
      * @return mixed
      */
@@ -276,6 +288,7 @@ class TransactionController extends TController
     /**
      * Finds the Transaction model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
+     *
      * @param integer $id
      * @return Transaction the loaded model
      * @throws NotFoundHttpException if the model cannot be found
@@ -284,18 +297,19 @@ class TransactionController extends TController
     {
         if (($model = Transaction::findOne($id)) !== null) {
 
-			if ($accessCheck && ! ($model->isAllowed ()))
-				throw new HttpException ( 403, Yii::t ( 'app', 'You are not allowed to access this page.' ) );
+            if ($accessCheck && ! ($model->isAllowed()))
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
             return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-   protected function updateMenuItems($model = null)
+
+    protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['manage'] = [
@@ -351,7 +365,7 @@ class TransactionController extends TController
                     ];
                 }
                 break;
- 
+
             default:
             case 'view':
                 {
@@ -367,10 +381,10 @@ class TransactionController extends TController
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone'),
+                            'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
                         );
-                      $this->menu['update'] = [
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')

@@ -257,16 +257,16 @@ class BankController extends TConsoleController
                     exit();
                 }
                 if (strtoupper($out['RESPONSE']) == 'SUCCESS') {
-                    $model->state_id == Transaction::STATE_PENDING;
+                    $model->state_id = Transaction::STATE_PENDING;
                     if (strtoupper($out['STATUS']) == 'SUCCESS') {
-                        $model->state_id == Transaction::STATE_COMPLETED;
+                        $model->state_id = Transaction::STATE_COMPLETED;
                         if (isset($out['UTRNUMBER'])) {
                             $model->transaction = $out['UTRNUMBER'];
                         }
                         $model->response = $out['REQID'];
                     }
                     if (strtoupper($out['STATUS']) == 'FAILURE') {
-                        $model->state_id == Transaction::STATE_FAILED;
+                        $model->state_id = Transaction::STATE_FAILED;
                     }
                     $model->save();
                 }
@@ -323,14 +323,14 @@ class BankController extends TConsoleController
                 }
                 if (strtoupper($out['RESPONSE']) == 'SUCCESS') {
                     if (strtoupper($out['STATUS']) == 'SUCCESS') {
-                        $model->state_id == Transaction::STATE_COMPLETED;
+                        $model->state_id = Transaction::STATE_COMPLETED;
                         if (isset($out['UTRNUMBER'])) {
                             $model->transaction = $out['UTRNUMBER'];
                         }
                         $model->response = $out['REQID'];
                     }
                     if (strtoupper($out['STATUS']) == 'FAILURE') {
-                        $model->state_id == Transaction::STATE_FAILED;
+                        $model->state_id = Transaction::STATE_FAILED;
                     }
                     $model->save();
                 }

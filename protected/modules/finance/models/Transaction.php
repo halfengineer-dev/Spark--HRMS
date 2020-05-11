@@ -142,7 +142,7 @@ class Transaction extends \app\components\TActiveRecord
                 $this->created_by_id = self::getCurrentUser();
             }
         } else {
-            if (empty($this->completed_on) && $this->state_id == self::STATE_COMPLETED) {
+            if ($this->state_id == self::STATE_COMPLETED) {
                 $this->completed_on = date('Y-m-d H:i:s');
             }
         }
@@ -377,6 +377,14 @@ class Transaction extends \app\components\TActiveRecord
         // TODO : start here
 
         return true;
+    }
+
+    public function getModel()
+    {
+        $modelType = $this->model_type;
+        if (class_exists($modelType)) {
+            return $modelType::findOne($this->model_id);
+        }
     }
 
     /**
