@@ -41,16 +41,7 @@ class IncomeTypeController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
-                        ],
-                        'allow' => true,
-                        'groups' => [
-                            'Directors'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'index',
+                            'mass',
                             'add',
                             'view',
                             'update',
@@ -59,7 +50,6 @@ class IncomeTypeController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'Marketing',
                             'Directors'
                         ]
                     ]
@@ -189,7 +179,7 @@ class IncomeTypeController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = IncomeType::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

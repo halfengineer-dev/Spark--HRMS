@@ -42,15 +42,7 @@ class CurrencyController extends TController
                             'clear',
                             'delete',
                             'sync',
-                            'mass'
-                        ],
-                        'allow' => true,
-                        'groups' => [
-                            'Directors'
-                        ]
-                    ],
-                    [
-                        'actions' => [
+                            'mass',
                             'index',
                             'add',
                             'view',
@@ -59,7 +51,6 @@ class CurrencyController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'Marketing',
                             'Directors'
                         ]
                     ]

@@ -59,7 +59,6 @@ class ChequeTemplateController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'Marketing',
                             'Directors',
                             'HR'
                         ]

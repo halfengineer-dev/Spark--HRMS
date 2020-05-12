@@ -43,15 +43,7 @@ class ProjectionController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
-                        ],
-                        'allow' => true,
-                        'groups' => [
-                            'Directors'
-                        ]
-                    ],
-                    [
-                        'actions' => [
+                            'mass',
                             'index',
                             'add',
                             'view',
@@ -61,7 +53,6 @@ class ProjectionController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'Marketing',
                             'Directors',
                             'HR'
                         ]
@@ -163,7 +154,7 @@ class ProjectionController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Projection::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

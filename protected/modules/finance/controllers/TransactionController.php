@@ -41,15 +41,7 @@ class TransactionController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
-                    ],
-                    [
-                        'actions' => [
+                            'delete',
                             'index',
                             'add',
                             'view',
@@ -59,20 +51,9 @@ class TransactionController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '?',
-                            '*'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ]

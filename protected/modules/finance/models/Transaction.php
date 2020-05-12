@@ -441,6 +441,14 @@ class Transaction extends \app\components\TActiveRecord
         return '/finance/' . parent::getControllerID();
     }
 
+    public function isAllowed()
+    {
+        if (User::isAdmin()) {
+            return true;
+        }
+        return false;
+    }
+
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();

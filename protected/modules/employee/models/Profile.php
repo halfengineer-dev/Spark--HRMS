@@ -1119,7 +1119,7 @@ class Profile extends \app\components\TActiveRecord
 
     public function getControllerID()
     {
-        return '/employee/profile' . parent::getControllerID();
+        return '/user';
     }
 
     public static function addTestData($count = 1)

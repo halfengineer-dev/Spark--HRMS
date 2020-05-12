@@ -23,7 +23,6 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\components\filters\AccessControl;
 
-
 /**
  * CurrencyLogController implements the CRUD actions for CurrencyLog model.
  */
@@ -43,15 +42,7 @@ class CurrencyLogController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
-                        ],
-                        'allow' => true,
-                        'groups' => [
-                            'Directors'
-                        ]
-                    ],
-                    [
-                        'actions' => [
+                            'mass',
                             'index',
                             'add',
                             'view',
@@ -61,7 +52,6 @@ class CurrencyLogController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'Marketing',
                             'Directors'
                         ]
                     ]
@@ -250,7 +240,7 @@ class CurrencyLogController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = CurrencyLog::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
