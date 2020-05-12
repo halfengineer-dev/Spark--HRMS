@@ -101,7 +101,7 @@ class TransactionController extends TController
     {
         $model = new Transaction();
         $model->loadDefaultValues();
-        $model->state_id = Transaction::STATE_ACTIVE;
+        $model->state_id = Transaction::STATE_NEW;
 
         /*
          * if (is_numeric($id)) {

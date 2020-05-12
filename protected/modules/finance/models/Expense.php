@@ -15,6 +15,7 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
+use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_finance_expense".
@@ -537,6 +538,32 @@ class Expense extends \app\components\TActiveRecord
             $model->company_id = 1;
             $model->save();
         }
+    }
+
+    public static function addPaidSalary($title, $amount, $company_id, $day)
+    {
+        $model = self::find()->where([
+            'title' => $title,
+            'day' => $day
+        ]);
+
+        if ($model) {
+            return true;
+        }
+        $model = new self();
+        $model->loadDefaultValues();
+        $model->title = $title;
+        $model->currency_id = 5; // INR
+        $model->amount = $amount;
+        $model->due_date = $day;
+        $model->day = $day;
+
+        $model->type_id = 8;
+        $model->state_id = self::STATE_PAID;
+        $model->description = $title;
+        $model->company_id = $company_id;
+
+        return $model->save();
     }
 
     public static function addData($data)
