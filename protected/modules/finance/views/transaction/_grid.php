@@ -19,7 +19,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'transaction-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'transaction-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,

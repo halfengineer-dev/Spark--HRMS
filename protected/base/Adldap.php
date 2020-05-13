@@ -33,7 +33,7 @@ class Adldap extends Component
 
         // create a log channel
         $log = new Logger('ldap');
-        $log->pushHandler(new StreamHandler(UPLOAD_PATH . 'your.log', Logger::WARNING));
+        $log->pushHandler(new StreamHandler(RUNTIME_PATH . '/ldap.log', Logger::WARNING));
 
 
         \Adldap\Adldap::setLogger($log);

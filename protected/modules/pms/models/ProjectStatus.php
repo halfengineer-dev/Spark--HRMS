@@ -381,10 +381,10 @@ class ProjectStatus extends \app\components\TActiveRecord
     {
         return $this->getGitMerges()
             ->andWhere([
-            'not in',
+            'in',
             'state_id',
             [
-                Merge::STATE_MERGED
+                Merge::STATE_NEW
             ]
         ])
             ->count();

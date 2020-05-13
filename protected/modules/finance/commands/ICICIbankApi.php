@@ -35,7 +35,8 @@ class ICICIbankApi extends Component
     public $header;
 
     public $default_params = [
-        "AGGRID" => "CUST0247"
+        "AGGRID" => "CUST0247",
+        "AGGRNAME" => "TOXSL"
     ];
 
     public $params = [];
@@ -44,19 +45,21 @@ class ICICIbankApi extends Component
     {
         parent::init();
 
+        if (YII_ENV == 'dev') {
+            $this->modeUAT = 1;
+        }
+
         $this->params = array_merge($this->default_params, $this->params);
 
         self::log('mode:' . $this->modeUAT ? 'UAT' : 'PROD');
 
         if ($this->modeUAT) {
             $this->params["AGGRID"] = "CUST0247";
-            $this->params["AGGRNAME"] = "TOXSL";
             $this->params['URN'] = 'URN';
             $this->endpoint = 'https://apigwuat.icicibank.com:8443';
             $this->params["USERID"] = "CIBTESTING2";
             $this->params["CORPID"] = "CIBNEXT";
         } else {
-            $this->params["AGGRNAME"] = "TOXSL";
             $this->endpoint = 'https://api.icicibank.com:8443';
         }
 

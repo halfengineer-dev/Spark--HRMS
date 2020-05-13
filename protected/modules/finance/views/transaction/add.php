@@ -1,13 +1,20 @@
 <?php
 
-use yii\helpers\Html;
-
-
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Transaction */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Finances'), 'url' => ['/finance']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Transactions'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Finances'),
+    'url' => [
+        '/finance'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Transactions'),
+    'url' => [
+        'index'
+    ]
+];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 ?>
 

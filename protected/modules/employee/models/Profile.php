@@ -17,6 +17,7 @@ use app\models\User;
 use app\modules\attendance\models\AccessCard;
 use app\modules\company\models\Company;
 use Yii;
+use app\modules\massemailer\helpers\EmailImportHelper;
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -64,7 +65,7 @@ use Yii;
  * @property Warning[] $warnings
  * @property WorkHistory[] $workHistories
  */
-class Profile extends \app\components\TActiveRecord
+class Profile extends \app\components\TActiveRecord implements EmailImportHelper
 {
 
     public function __toString()
@@ -1250,4 +1251,9 @@ class Profile extends \app\components\TActiveRecord
 
         return parent::isAllowed();
     }
+    public static function getEmails($states, $types)
+    {
+        
+    }
+
 }

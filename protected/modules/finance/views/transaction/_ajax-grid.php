@@ -21,7 +21,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'transaction-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'transaction-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,

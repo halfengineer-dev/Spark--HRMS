@@ -545,7 +545,8 @@ class UserController extends TController
         if ($model->load(Yii::$app->request->post())) {
             $model->state_id = User::STATE_ACTIVE;
             $model->role_id = UserRole::findByTitle('Employee');
-            if ($model->validate()) {
+            if ($model->validate() && $model->addLdapUser()) {
+
                 $model->setPassword($model->password);
                 $model->generatePasswordResetToken();
                 $model->state_id = User::STATE_ACTIVE;

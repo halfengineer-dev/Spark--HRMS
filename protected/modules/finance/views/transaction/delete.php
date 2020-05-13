@@ -1,8 +1,7 @@
 <?php
-use app\components\useraction\UserAction;
+use app\components\TActiveForm;
 use app\modules\comment\widgets\CommentsWidget;
 use yii\helpers\Html;
-use app\components\TActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Transaction */
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Finances'), 'url' => ['/finance']];
