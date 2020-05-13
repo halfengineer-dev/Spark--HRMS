@@ -97,10 +97,10 @@ class CalendarController extends TController
             $events[] = $event;
         }
 
-        $lastmonth = date('Y-m', strtotime('-1 month'));
+        $lastmonth = date('Y-m' . '-01', strtotime('-1 month'));
         $leaves = LeaveRequest::find()->where([
             '>=',
-            'created_on',
+            'DATE(created_on)',
             $lastmonth
         ]);
 
