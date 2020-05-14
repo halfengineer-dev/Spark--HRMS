@@ -105,31 +105,7 @@ class LoginForm extends Model
                 return false;
             }
             if (defined('ENABLE_LDAP')) {
-                $username = $this->username;
-                if (strstr($this->username, '@')) {
-                    $username = substr($this->username, 0, strpos($this->username, '@'));
-                }
-                try {
-
-                    if (! Yii::$app->ldap->getDefaultProvider()
-                        ->auth()
-                        ->attempt($username, $this->password)) {
-                        $this->addError($attribute, 'Incorrect AD email or password.');
-                        return false;
-                    }
-                } catch (\Adldap\Auth\UsernameRequiredException $e) {
-                    $this->addError($attribute, 'Email required');
-                    // The user didn't supply a username.
-                } catch (\Adldap\Auth\PasswordRequiredException $e) {
-                    // The user didn't supply a password.
-                    $this->addError($attribute, 'Password required.');
-                }
-                // TODO Sync local password
-                $user->setPassword($this->password);
-                $user->updateAttributes([
-                    'password'
-                ]);
-                return true;
+                return $user->ldapValidatePassowrd($this->password);
             } else if (! $user->validatePassword($this->password)) {
                 $this->addError($attribute, 'Incorrect email or password.');
             }

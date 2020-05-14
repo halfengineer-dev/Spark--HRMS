@@ -440,12 +440,16 @@ class ProjectPlatform extends \app\components\TActiveRecord
 
     public function gitCreateProject()
     {
+        if (! $this->isActive()) {
+            return false;
+        }
         $git_project_id = Node::addProject($this->repo_url);
         if (is_numeric($git_project_id)) {
             $this->git_project_id = $git_project_id;
-            $this->updateAttributes([
+            return $this->updateAttributes([
                 'git_project_id'
             ]);
         }
+        return false;
     }
 }

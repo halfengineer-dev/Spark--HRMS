@@ -11,6 +11,7 @@
  */
 namespace app\models;
 
+use app\base\LdapUserTrait;
 use app\components\helpers\TArrayHelper;
 use app\models\File as UserFiles;
 use app\modules\asset\models\Log;
@@ -26,7 +27,6 @@ use app\modules\employee\models\Relieve;
 use app\modules\employee\models\Skill;
 use app\modules\gitlab\models\Commit as GitCommit;
 use app\modules\gitlab\models\Merge as GitMerge;
-use app\modules\gitlab\models\Node as GitNode;
 use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Permission as HelpdeskPermission;
 use app\modules\helpdesk\models\Ticket;
@@ -115,7 +115,8 @@ use yii\web\NotFoundHttpException;
  */
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper
 {
-
+    use LdapUserTrait;
+    
     public $search;
 
     const STATE_INACTIVE = 0;
@@ -2700,49 +2701,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return "<span class='badge badge-" . $class . "'>" . $status . "</span>";
     }
 
-    public function afterStateChange($old_state_id, $state_id)
-    {
-        if (defined('ENABLE_LDAP')) {
-            self::log('afterStateChange   ENABLE_LDAP : ');
-            $user = $this->findLdapUser();
-            if ($user) {
-                $ac = $user->getUserAccountControlObject();
-                self::log('getUserAccountControlObject  : ' . $this->getStateBadge());
-                // Mark the account as enabled (normal).
-                if ($state_id != User::STATE_ACTIVE) {
-                    $ac->accountIsLocked();
-                } else {
-                    $ac->accountIsNormal();
-                }
-
-                // Set the account control on the user and save it.
-                $user->setUserAccountControl($ac);
-            }
-        }
-        if ($state_id != User::STATE_ACTIVE) {
-            GitNode::blockUser($this->getUsername());
-        }
-        parent::afterStateChange($old_state_id, $state_id);
-    }
-
-    /**
-     */
-    public function findLdapUser()
-    {
-        $username = $this->email;
-        if (strstr($this->email, '@')) {
-            $username = substr($this->email, 0, strpos($this->email, '@'));
-        }
-        Yii::$app->ldap->getDefaultProvider()->connect();
-        $search = Yii::$app->ldap->getDefaultProvider()->search();
-
-        self::log("Searching user :" . $username);
-
-        $user = $search->findBy('samaccountname', $username);
-
-        return $user;
-    }
-
     public function checkPasswordDuration()
     {
         if (! empty($this->last_password_change)) {
@@ -3059,11 +3017,19 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        if (\Yii::$app instanceof yii\console\Application) {
+
+        if ($insert) {
+            $this->ldapAddUser();
+        }
+
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+
+        if ($old_state == $this->state_id) {
             return true;
         }
-        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
-        if ($old_state != $this->state_id) {
+
+        if (\Yii::$app instanceof yii\web\Application) {
+
             switch ($this->state_id) {
                 case self::STATE_DELETED:
                     if ($this->profile->state_id == Profile::STATE_ACTIVE) {
@@ -3081,9 +3047,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                     }
                     break;
             }
-            if ($this->state_id != User::STATE_ACTIVE) {
-                $this->generateAuthKey();
-            }
+        }
+        if (! $this->ldapStateUpdate()) {
+            return false;
+        }
+        if ($this->state_id == User::STATE_ACTIVE) {
+            $this->generateAuthKey();
         }
 
         return true;

@@ -52,6 +52,11 @@ class Transaction extends \app\components\TActiveRecord
         return self::listData(Currency::findActive()->all());
     }
 
+    public static function getBankOptions()
+    {
+        return self::listData(Bank::findActive()->all());
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -280,7 +285,7 @@ class Transaction extends \app\components\TActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
-            'title' => Yii::t('app', 'Title'),
+            'title' => Yii::t('app', 'Payee'),
             'account' => Yii::t('app', 'Account'),
             'ifsc' => Yii::t('app', 'Ifsc'),
             'mobile' => Yii::t('app', 'Mobile'),
@@ -324,7 +329,7 @@ class Transaction extends \app\components\TActiveRecord
 
     public function getBankUniqueID()
     {
-        return sprintf('%06d', $this->id);
+        return sprintf('%d%06d', $this->bank_id, $this->id);
     }
 
     public static function getHasManyRelations()

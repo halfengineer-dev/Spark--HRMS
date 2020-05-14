@@ -13,7 +13,6 @@ namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
-use app\components\World;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
