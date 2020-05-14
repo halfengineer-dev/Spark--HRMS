@@ -284,7 +284,17 @@ class TaskController extends TController
         if ($model->state_id == Task::STATE_CLOSED) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to Reassign Close Task.'));
         }
-
+        $project = $model->project;
+        if (is_null($project)) {
+            throw new NotFoundHttpException('The requested project does not exist.');
+        }
+        if (! $project->isActive()) {
+            throw new NotFoundHttpException('The requested Project is not in a valid state.');
+        }
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        
         $oldEndDate = strtotime($model->end_date);
         $currentDate = strtotime(date('Y-m-d'));
 
@@ -308,23 +318,13 @@ class TaskController extends TController
         }
         $model->old_assign_to_id = $model->assign_to_id;
         $searchModel = new Team();
-        $params = Yii::$app->request->queryParams;
 
-        $project = $model->project;
-        if (is_null($project)) {
-            throw new NotFoundHttpException('The requested project does not exist.');
-        }
-        if (! $project->isActive()) {
-            throw new NotFoundHttpException('The requested Project is not in a valid state.');
-        }
-        if (! $project->isAllowed()) {
-            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-        }
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'project_id' => $project->id,
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
 
-        $searchModel->project_id = $project->id;
-        $params['Team']['project_id'] = $project->id;
-
-        $dataProvider = $searchModel->search($params);
         $this->updateMenuItems();
         return $this->render('reassign', [
             'model' => $model,
