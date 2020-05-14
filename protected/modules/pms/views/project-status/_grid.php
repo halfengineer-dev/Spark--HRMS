@@ -70,6 +70,13 @@ if (User::isAdmin()) {
                     return $data->getType();
                 }
             ],
+            [
+                'attribute' => 'gitMerges',
+
+                'value' => function ($data) {
+                    return $data->getGitMerges()->count();
+                }
+            ],
 
             'created_on:datetime',
             [
