@@ -179,10 +179,10 @@ class UserStatus extends \app\components\TActiveRecord
                 $roaster = $this->createdBy->profile->getCurrentRoaster();
                 if ($roaster && $roaster->is_on_site) {
                     // DO Nothing
-                    $this->type_id = $roaster->is_on_site ? UserStatus::TYPE_WFO : UserStatus::TYPE_WFO;
+                    $this->type_id = $roaster->is_on_site ? UserStatus::TYPE_WFH : UserStatus::TYPE_WFO;
                 }
             }
-        } else {}
+        }
         return parent::beforeValidate();
     }
 
@@ -866,7 +866,7 @@ class UserStatus extends \app\components\TActiveRecord
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
-        if (!$insert && $old_state != $this->state_id) {
+        if (! $insert && $old_state != $this->state_id) {
             $this->sendStateMail();
         }
 

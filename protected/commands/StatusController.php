@@ -45,7 +45,7 @@ class StatusController extends TConsoleController
                     $roaster = $user->profile->getCurrentRoaster();
                     if ($roaster && $roaster->is_on_site) {
                         // DO Nothing
-                        $dayStatus->type_id = $roaster->is_on_site ? UserStatus::TYPE_WFO : UserStatus::TYPE_WFO;
+                        $dayStatus->type_id = $roaster->is_on_site ? UserStatus::TYPE_WFH : UserStatus::TYPE_WFO;
                         $msg .= '. Work from home';
                     }
                 }
