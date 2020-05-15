@@ -41,6 +41,8 @@ class ProjectController extends TConsoleController
      */
     public function actionUpdateStatus()
     {
+        $this->actionApproveStatus();
+
         self::log(__FUNCTION__ . ' Updating Project Status');
         $query = ProjectStatus::find()->where([
             'state_id' => ProjectStatus::STATE_SUBMITTED
@@ -58,8 +60,6 @@ class ProjectController extends TConsoleController
             $projectStatus->updateHistory('AI Rejected after 2 days.');
             $projectStatus->save();
         }
-
-        $this->actionApproveStatus();
     }
 
     /**
@@ -71,7 +71,7 @@ class ProjectController extends TConsoleController
         $query = ProjectStatus::find()->where([
             'state_id' => ProjectStatus::STATE_SUBMITTED
         ])->andWhere([
-            '>',
+            '>=',
             'date',
             date('Y-m-d', strtotime('-2 days'))
         ]);
