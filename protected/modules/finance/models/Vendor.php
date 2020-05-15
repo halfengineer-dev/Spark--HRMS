@@ -23,6 +23,9 @@ use Yii;
  * @property string $contact_no
  * @property string $email
  * @property string $description
+ * @property string $bank_account
+ * @property string $bank_ifsc
+ * @property string $bank_name
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
@@ -35,7 +38,7 @@ class Vendor extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title;
+        return (string) $this->id . ':' . $this->title;
     }
 
     public static function getTypeOptions()
@@ -162,6 +165,21 @@ class Vendor extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'bank_account',
+                    'bank_name'
+                ],
+                'string',
+                'max' => 32
+            ],
+            [
+                [
+                    'bank_ifsc'
+                ],
+                'string',
+                'max' => 16
+            ],
+            [
+                [
                     'created_by_id'
                 ],
                 'exist',
@@ -187,15 +205,30 @@ class Vendor extends \app\components\TActiveRecord
                     'title',
                     'full_name',
                     'email',
-                    'contact_no'
+                    'contact_no',
+                    'bank_account',
+                    'bank_name',
+                    'bank_ifsc'
                 ],
                 'trim'
+            ],
+            [
+                [
+                    'full_name'
+                ],
+                'app\components\validators\TNameValidator'
             ],
             [
                 [
                     'email'
                 ],
                 'email'
+            ],
+            [
+                [
+                    'bank_name'
+                ],
+                'app\components\validators\TNameValidator'
             ],
             [
                 [
@@ -227,6 +260,9 @@ class Vendor extends \app\components\TActiveRecord
             'contact_no' => Yii::t('app', 'Contact No'),
             'email' => Yii::t('app', 'Email'),
             'description' => Yii::t('app', 'Description'),
+            'bank_account' => Yii::t('app', 'Bank Account'),
+            'bank_ifsc' => Yii::t('app', 'Bank IFSC'),
+            'bank_name' => Yii::t('app', 'Bank Name'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -312,6 +348,9 @@ class Vendor extends \app\components\TActiveRecord
         $json['contact_no'] = $this->contact_no;
         $json['email'] = $this->email;
         $json['description'] = $this->description;
+        $json['bank_account'] = $this->bank_account;
+        $json['bank_ifsc'] = $this->bank_ifsc;
+        $json['bank_name'] = $this->bank_name;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['created_on'] = $this->created_on;
@@ -356,12 +395,15 @@ class Vendor extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-
+            $model->loadDefaultValues();
             $model->title = $faker->text(10);
             $model->full_name = $faker->name;
             $model->contact_no = $faker->text(10);
             $model->email = $faker->email;
             $model->description = $faker->text;
+            $model->bank_account = $faker->text(10);
+            $model->bank_ifsc = $faker->text(10);
+            $model->bank_name = $faker->name;
             $model->type_id = 0;
             $model->state_id = $states[rand(0, count($states))];
             $model->save();
@@ -370,11 +412,14 @@ class Vendor extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
-        $faker = \Faker\Factory::create();
-        if (self::find()->count() != 0)
+        if (self::find()->count() != 0) {
             return;
+        }
+
+        $faker = \Faker\Factory::create();
         foreach ($data as $item) {
             $model = new self();
+            $model->loadDefaultValues();
 
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
 
@@ -386,27 +431,31 @@ class Vendor extends \app\components\TActiveRecord
 
             $model->description = isset($item['description']) ? $item['description'] : $faker->text;
 
+            $model->bank_account = isset($item['bank_account']) ? $item['bank_account'] : $faker->text(10);
+
+            $model->bank_ifsc = isset($item['bank_ifsc']) ? $item['bank_ifsc'] : $faker->text(10);
+
+            $model->bank_name = isset($item['bank_name']) ? $item['bank_name'] : $faker->name;
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            if (! $model->save()) {
-                self::log($model->getErrorsString());
-            }
+            $model->save();
         }
+
     }
-    
     public function isAllowed()
     {
         if (User::isAdmin())
             return true;
-            
-            if (User::hasDepartment("HR")) {
-                return true;
-            }
-            
-            if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
-                return true;
-            }
-            
-            return false;
+
+        if (User::hasDepartment("HR")) {
+            return true;
+        }
+
+        if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        return false;
     }
 }

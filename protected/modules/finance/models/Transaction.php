@@ -129,8 +129,9 @@ class Transaction extends \app\components\TActiveRecord
         return [
             self::STATE_NEW => "New",
             self::STATE_PENDING => "Pending",
-            self::STATE_COMPLETED => "Completed",
-            self::STATE_CANCELLED => "Cancelled"
+            self::STATE_COMPLETED => "Complete",
+            self::STATE_CANCELLED => "Cancel",
+            self::STATE_FAILED => "Fail"
         ];
     }
 
@@ -207,7 +208,7 @@ class Transaction extends \app\components\TActiveRecord
                     'remarks'
                 ],
                 'match',
-                'pattern' => '/[^A-Za-z0-9\s]+/'
+                'pattern' => '/[A-Za-z0-9\s]+/'
             ],
             [
                 [

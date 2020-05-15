@@ -11,17 +11,17 @@
  */
 namespace app\modules\finance\controllers;
 
-use app\components\TActiveForm;
+use Yii;
+use app\modules\finance\models\Vendor;
+use app\modules\finance\models\search\Vendor as VendorSearch;
 use app\components\TController;
+use yii\web\NotFoundHttpException;
+use app\models\User;
+use yii\web\HttpException;
+use app\components\TActiveForm;
+use app\modules\finance\models\VendorType;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\models\User;
-use app\modules\finance\models\Vendor;
-use app\modules\finance\models\VendorType;
-use app\modules\finance\models\search\Vendor as VendorSearch;
-use Yii;
-use yii\web\HttpException;
-use yii\web\NotFoundHttpException;
 
 /**
  * VendorController implements the CRUD actions for Vendor model.
@@ -45,9 +45,9 @@ class VendorController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'groups' => [
-                            'Directors'
-                        ]
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ],
                     [
                         'actions' => [
@@ -180,6 +180,10 @@ class VendorController extends TController
 
         $model = new Vendor();
         $model->loadDefaultValues();
+        $model->state_id = Vendor::STATE_ACTIVE;
+
+        // $model->id = $old->id
+        $model->id = $old->id;
 
         $model->title = $old->title;
 
@@ -191,9 +195,19 @@ class VendorController extends TController
 
         $model->description = $old->description;
 
-        $model->type_id = $old->type_id;
+        $model->bank_account = $old->bank_account;
 
+        $model->bank_ifsc = $old->bank_ifsc;
+
+        $model->bank_name = $old->bank_name;
+
+        $model->type_id = $old->type_id;
+        // $model->state_id = $old->state_id
         $model->state_id = $old->state_id;
+        // $model->created_on = $old->created_on
+        $model->created_on = $old->created_on;
+        // $model->created_by_id = $old->created_by_id
+        $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -251,18 +265,6 @@ class VendorController extends TController
         return $this->redirect([
             'index'
         ]);
-    }
-
-    public function actionMass($action = 'delete')
-    {
-        \Yii::$app->response->format = 'json';
-        $response['status'] = 'NOK';
-        
-        $status = Vendor::massDelete('delete');
-        if ($status == true) {
-            $response['status'] = 'OK';
-        }
-        return $response;
     }
 
     /**

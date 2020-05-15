@@ -22,10 +22,12 @@ use app\modules\finance\models\Currency;
 use app\modules\finance\models\Expense;
 use app\modules\finance\models\ExpenseType;
 use app\modules\finance\models\search\Expense as ExpenseSearch;
+use app\modules\finance\models\VendorForm;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
+use app\modules\finance\models\Vendor;
 
 /**
  * ExpenseController implements the CRUD actions for Expense model.
@@ -60,7 +62,8 @@ class ExpenseController extends TController
                             'view',
                             'update',
                             'ajax',
-                            'clone'
+                            'clone',
+                            'transaction'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -100,6 +103,52 @@ class ExpenseController extends TController
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
         return $this->render('view', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Create Transcation
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionTransaction($id, $vendor = null)
+    {
+        $model = $this->findModel($id);
+        $formModel = new VendorForm();
+
+        if ($vendor) {
+            $vendorModel = Vendor::findOne($vendor);
+            if ($vendorModel) {
+                $formModel->id = $vendorModel->id;
+                $formModel->bank_ifsc = $vendorModel->bank_ifsc;
+                $formModel->bank_account = $vendorModel->bank_account;
+            }
+        }
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $formModel->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($formModel);
+        }
+        if ($formModel->load($post) && $formModel->validate()) {
+
+            if (! empty($formModel->id)) {
+                $vendorModel = Vendor::findOne($formModel->id);
+                $formModel->bank_ifsc = $vendorModel->bank_ifsc;
+                $formModel->bank_account = $vendorModel->bank_account;
+            }
+            if (! empty($formModel->bank_account) && ! empty($formModel->bank_ifsc)) {
+                if ($model->createTranscation($formModel->bank_account, $formModel->bank_ifsc, preg_replace('/[^a-zA-Z0-9]/', '', $model->title))) {
+                    return $this->redirect($model->getUrl());
+                }
+                $formModel->addError('bank_account', 'transaction could not be created.');
+            }
+        }
+
+        $this->updateMenuItems($model);
+        return $this->render('transaction', [
+            'formModel' => $formModel,
             'model' => $model
         ]);
     }
@@ -400,13 +449,16 @@ class ExpenseController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['transaction'] = array(
+                            'label' => '<span class="glyphicon glyphicon-star"></span>',
+                            'title' => Yii::t('app', 'Transaction'),
+                            'url' => $model->getUrl('transaction')
+                            // 'visible' => User::isAdmin ()
+                        );
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ]
+                            'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
                         );
                         $this->menu['update'] = [

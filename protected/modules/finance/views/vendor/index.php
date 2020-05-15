@@ -9,23 +9,24 @@ use yii\grid\GridView;
 
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Finances'), 'url' => ['/finance']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Vendors'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 <div class="wrapper">
 		<div class="card">
 			<div class="vendor-index">
-<?=  \app\components\PageHeader::widget(); ?>
- </div>
+				<?=  \app\components\PageHeader::widget(); ?>
+			</div>
 			
 		</div>
-		<div class="card ">
-			<header class="card-header">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+		<div class="card">
+			<header class="card-header"> 
+			  <?php echo strtoupper(Yii::$app->controller->action->id); ?> 
+			</header>
 			<div class="card-body">
-				<div class="content-section">
-					
-						<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+				<div class="content-section clearfix">
+					<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 				</div>
 			</div>
 		</div>
-	</div>
+</div>
 

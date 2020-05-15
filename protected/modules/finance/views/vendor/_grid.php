@@ -1,5 +1,4 @@
 <?php
-
 use app\components\TGridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -9,6 +8,7 @@ use app\models\User;
 use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\finance\models\search\Vendor $searchModel
@@ -16,19 +16,23 @@ use yii\widgets\Pjax;
 
 ?>
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_vendor-grid"])?>
-<?php Pjax::begin(['id'=>'vendor-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'vendor-grid-view',
+<?php Pjax::begin(['id'=>'vendor-pjax-grid']); ?>
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'vendor-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-           [ 
-								'name' => 'check',
-								'class' => 'yii\grid\CheckboxColumn',
-								'visible' => User::isAdmin () 
-						],
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            [
+                'name' => 'check',
+                'class' => 'yii\grid\CheckboxColumn',
+                'visible' => User::isAdmin()
+            ],
 
             'id',
             'title',
@@ -36,24 +40,41 @@ use yii\widgets\Pjax;
             'contact_no',
             /* 'email:email',*/
             /* 'description:html',*/
+             'bank_account',
+            /* 'bank_ifsc',*/
+            /* 'bank_name',*/
             [
-				'attribute' => 'type_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('type_id');  },
-				],
+                'attribute' => 'type_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('type_id');
+                }
+            ],
             [
-			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
-             'created_on:datetime',
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            /* 'created_on:datetime',*/
             [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 <script> 
 $('#bulk_delete_vendor-grid').click(function(e) {

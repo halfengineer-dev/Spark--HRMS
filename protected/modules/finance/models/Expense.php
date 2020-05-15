@@ -15,6 +15,7 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
+use app\modules\finance\models\Transaction;
 use yii\helpers\VarDumper;
 
 /**
@@ -545,9 +546,10 @@ class Expense extends \app\components\TActiveRecord
         $model = self::find()->where([
             'title' => $title,
             'day' => $day
-        ]);
+        ])->one();
 
         if ($model) {
+            self::log('already there');
             return true;
         }
         $model = new self();
@@ -780,6 +782,89 @@ class Expense extends \app\components\TActiveRecord
         }
 
         return parent::isAllowed();
+    }
+
+    public function getTransactions()
+    {
+        return $this->hasMany(Transaction::class, [
+            'model_id' => 'id'
+        ])->andWhere([
+            'model_type' => get_called_class()
+        ]);
+    }
+
+    public function createTranscation($bank_account, $bank_ifsc, $remarks, $clean = false)
+    {
+        if ($this->state_id != self::STATE_UNPAID) {
+            return false;
+        }
+
+        $query = $this->getTransactions()->andWhere([
+            'in',
+            'state_id',
+            [
+                Transaction::STATE_NEW
+            ]
+        ]);
+
+        if ($query->count() > 0) {
+            self::log($this . ' : alreday there: ' . $query->count());
+
+            if ($clean) {
+                self::deleteRelatedAll($query);
+            } else {
+                return true;
+            }
+        }
+
+        $model = new Transaction();
+        $model->loadDefaultValues();
+        $model->title = $this->title;
+        $model->account = $bank_account;
+        $model->ifsc = $bank_ifsc;
+        // $model->mobile = $this->contact_no;
+        $model->model_id = $this->id;
+        $model->model_type = get_class();
+        $model->amount = (string) $this->amount;
+        $model->currency_id = $this->currency_id;
+        $model->remarks = $remarks;
+        $model->bank_id = $this->company->banks[0]->id;
+        $model->type_id = 1;
+        $model->state_id = Transaction::STATE_NEW;
+        if (! $model->save()) {
+            VarDumper::dump($model);
+            exit();
+        }
+        return true;
+    }
+
+    public function cancelTranscation()
+    {
+        $query = $this->getTransactions()->where([
+            'state_id' => Transaction::STATE_NEW
+        ]);
+        foreach ($query->each() as $transcation) {
+            self::log('cancelTranscation : ' . $transcation);
+            $transcation->state_id == Transaction::STATE_CANCELLED;
+            $transcation->save();
+        }
+    }
+
+    public function handleTranscation($transcation)
+    {
+        self::log('handleTranscation:' . $transcation->getState());
+
+        if ($transcation->state_id == Transaction::STATE_COMPLETED) {
+
+            $this->description = $transcation->transaction;
+            $this->day = $transcation->completed_on;
+            $this->state_id = self::STATE_PAID;
+            $this->type_id = self::PAYMENT_ONLINE;
+            $this->save();
+        }
+        if ($transcation->state_id == Transaction::STATE_FAILED) {
+            // TODO We may have to try again !!!
+        }
     }
 
     public static function getExportColumn()

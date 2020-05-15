@@ -1,46 +1,42 @@
 <?php
-   use yii\helpers\Html;
-   use app\components\TActiveForm;
-   use app\models\User;
-   
-   /* @var $this yii\web\View */
-   /* @var $model app\modules\finance\models\Vendor */
-   /* @var $form yii\widgets\ActiveForm */
-   ?>
+use yii\helpers\Html;
+use app\components\TActiveForm;
+use app\models\User;
+/* @var $this yii\web\View */
+/* @var $model app\modules\finance\models\Vendor */
+/* @var $form yii\widgets\ActiveForm */
+?>
 <header class="card-header">
    <?php echo strtoupper(Yii::$app->controller->action->id); ?>
 </header>
 <div class="card-body">
-   <?php 
-      $form = TActiveForm::begin([
-      					 //'layout' => 'horizontal',
-      						'id'	=> 'vendor-form',
-                        'options'=>[
-                       'class'=>'row'
-                     ]
-      						]);
-      						
-      ?>
-      <div class="col-md-12">
-           <?php                
-      echo $form->errorSummary($model);   
-      ?>
-      </div>
-      <div class="col-md-6">
-          <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
-   <?php echo $form->field($model, 'full_name')->textInput(['maxlength' => 255]) ?>
-<?php echo $form->field($model, 'contact_no')->textInput(['maxlength' => 20]) ?>
-      </div>
-       <div class="col-md-6">
-           
-   
-   <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-   <?php if(User::isAdmin()){?>   <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-   <?php }?>
-       </div>
-   <div class="form-group text-right col-md-12">
-     <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'vendor-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
-      </div>
-  
-<?php TActiveForm::end(); ?>
+   <?php
+
+$form = TActiveForm::begin([
+    //
+    'id' => 'vendor-form',
+    'options' => [
+        'class' => 'row'
+    ]
+]);
+echo $form->errorSummary($model);
+?>
+         <div class="col-md-6">
+                  <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
+                              <?php echo $form->field($model, 'full_name')->textInput(['maxlength' => 255]) ?>
+                              <?php echo $form->field($model, 'contact_no')->textInput(['maxlength' => 20]) ?>
+                              <?php echo $form->field($model, 'email')->textInput(['maxlength' => 255])  ?>
+                              <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
+                     </div>
+	<div class="col-md-6">
+                  <?php echo $form->field($model, 'bank_account')->textInput(['maxlength' => 32])  ?>
+                              <?php echo $form->field($model, 'bank_ifsc')->textInput(['maxlength' => 16])  ?>
+                              <?php echo $form->field($model, 'bank_name')->textInput(['maxlength' => 32])  ?>
+                              <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+                        <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+      <?php }?>         </div>
+	<div class="col-md-12 text-right">
+      <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'vendor-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+   </div>
+   <?php TActiveForm::end(); ?>
 </div>
