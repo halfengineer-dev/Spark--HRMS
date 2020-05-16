@@ -194,7 +194,9 @@ $config['modules']['massemailer'] = [
     'class' => 'app\modules\massemailer\Module',
     'emailImportHelper' => [
         'app\models\User',
-        'app\modules\pms\models\Client'
+        'app\modules\pms\models\Client',
+        'app\modules\employee\models\Profile',
+        'app\modules\finance\models\Vendor'
     ]
 ];
 $config['modules']['emailreader'] = [

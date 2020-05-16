@@ -68,6 +68,9 @@ use app\modules\massemailer\helpers\EmailImportHelper;
 class Profile extends \app\components\TActiveRecord implements EmailImportHelper
 {
 
+    public $email;
+
+    // alias for private_email
     public function __toString()
     {
         return (string) $this->user;
@@ -1251,9 +1254,26 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
 
         return parent::isAllowed();
     }
+
     public static function getEmails($states, $types)
     {
-        
-    }
+        $query = self::find()->cache();
 
+        $query->select('private_email as email');
+
+        if (! empty($states)) {
+            $query->where([
+                'in',
+                'state_id',
+                $states
+            ]);
+        }
+        if (! empty($types)) {
+            $query->andWhere([
+                'in',
+                'type_id',
+                $types
+            ]);
+        }
+    }
 }

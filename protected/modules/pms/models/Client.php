@@ -15,7 +15,6 @@ use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
 use yii\data\ActiveDataProvider;
-use yii\helpers\VarDumper;
 use app\components\World;
 use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\emailreader\helpers\RuleActionHelper;
@@ -654,7 +653,7 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
         if (! empty($types)) {
             $query->andWhere([
                 'in',
-                'type_id',
+                'company_id',
                 $types
             ]);
         }
@@ -663,11 +662,8 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
 
     public static function getTypeOptions()
     {
-        return [];
+        return self::getCompanyOptions();
     }
-
-    public static function checkExt($file)
-    {}
 
     public static function handleAction($rule, $email)
     {
@@ -800,4 +796,7 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
             'from' => 'alternate_email'
         ]);
     }
+    public static function checkExt($file)
+    {}
+
 }

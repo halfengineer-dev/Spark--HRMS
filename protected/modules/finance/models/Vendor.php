@@ -13,6 +13,7 @@ namespace app\modules\finance\models;
 
 use app\models\User;
 use Yii;
+use app\modules\massemailer\helpers\EmailImportHelper;
 
 /**
  * This is the model class for table "tbl_finance_vendor".
@@ -33,7 +34,7 @@ use Yii;
  * @property User $createdBy
  * @property VendorType $type
  */
-class Vendor extends \app\components\TActiveRecord
+class Vendor extends \app\components\TActiveRecord implements EmailImportHelper
 {
 
     public function __toString()
@@ -441,8 +442,8 @@ class Vendor extends \app\components\TActiveRecord
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }
-
     }
+
     public function isAllowed()
     {
         if (User::isAdmin())
@@ -457,5 +458,25 @@ class Vendor extends \app\components\TActiveRecord
         }
 
         return false;
+    }
+
+    public static function getEmails($states, $types)
+    {
+        $query = self::find()->cache();
+
+        if (! empty($states)) {
+            $query->where([
+                'in',
+                'state_id',
+                $states
+            ]);
+        }
+        if (! empty($types)) {
+            $query->andWhere([
+                'in',
+                'type_id',
+                $types
+            ]);
+        }
     }
 }
