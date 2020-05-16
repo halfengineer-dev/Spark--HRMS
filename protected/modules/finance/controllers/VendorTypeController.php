@@ -180,9 +180,7 @@ class VendorTypeController extends TController
         $model->loadDefaultValues();
 
         $model->title = $old->title;
-
-        $model->state_id = $old->state_id;
-
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

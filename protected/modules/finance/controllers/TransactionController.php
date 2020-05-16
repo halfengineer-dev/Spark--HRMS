@@ -171,10 +171,8 @@ class TransactionController extends TController
 
         $model = new Transaction();
         $model->loadDefaultValues();
-        $model->state_id = Transaction::STATE_ACTIVE;
+        $model->state_id = Transaction::STATE_NEW;
 
-        // $model->id = $old->id
-        $model->id = $old->id;
 
         $model->title = $old->title;
 
@@ -184,9 +182,9 @@ class TransactionController extends TController
 
         $model->mobile = $old->mobile;
 
-        $model->model_id = $old->model_id;
+        //$model->model_id = $old->model_id;
 
-        $model->model_type = $old->model_type;
+        //$model->model_type = $old->model_type;
 
         $model->amount = $old->amount;
 
@@ -194,19 +192,7 @@ class TransactionController extends TController
 
         $model->remarks = $old->remarks;
 
-        $model->response = $old->response;
-
-        $model->transaction = $old->transaction;
-
         $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id
-        $model->state_id = $old->state_id;
-        // $model->created_on = $old->created_on
-        $model->created_on = $old->created_on;
-
-        $model->completed_on = $old->completed_on;
-        // $model->created_by_id = $old->created_by_id
-        $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

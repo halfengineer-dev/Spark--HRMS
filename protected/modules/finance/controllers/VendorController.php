@@ -182,9 +182,6 @@ class VendorController extends TController
         $model->loadDefaultValues();
         $model->state_id = Vendor::STATE_ACTIVE;
 
-        // $model->id = $old->id
-        $model->id = $old->id;
-
         $model->title = $old->title;
 
         $model->full_name = $old->full_name;
@@ -200,14 +197,6 @@ class VendorController extends TController
         $model->bank_ifsc = $old->bank_ifsc;
 
         $model->bank_name = $old->bank_name;
-
-        $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id
-        $model->state_id = $old->state_id;
-        // $model->created_on = $old->created_on
-        $model->created_on = $old->created_on;
-        // $model->created_by_id = $old->created_by_id
-        $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
