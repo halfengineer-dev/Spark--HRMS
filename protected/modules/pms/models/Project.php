@@ -184,9 +184,12 @@ class Project extends \app\components\TActiveRecord
 
     public function getTeamListQuery()
     {
-        $query = User::findActive()->joinWith('pmsTeams as team')->orderBy('full_name ASC');
+        $query = User::find()->alias('u')
+            ->joinWith('pmsTeams as team')
+            ->orderBy('full_name ASC');
         $query->andWhere([
-            'team.project_id' => $this->id
+            'team.project_id' => $this->id,
+            'u.state_id' => User::STATE_ACTIVE
         ]);
         return $query;
     }
@@ -1188,17 +1191,16 @@ class Project extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
-
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        
+
         if (\Yii::$app instanceof yii\console\Application) {
             $comment = "Updating Projects";
             $this->updateHistory($comment);
             return true;
         }
-        
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {

@@ -131,7 +131,7 @@ echo TGridView::widget([
 
         [
             'attribute' => 'last_work_day',
-            'format' => 'date',
+            'format' => 'raw',
             'value' => function ($data) {
                 $status = $data->user->getPmsLastProjectStatus();
                 return isset($status) ? $status->date : 'Never';
