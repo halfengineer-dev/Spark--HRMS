@@ -44,9 +44,9 @@ class RecordController extends TConsoleController
      */
     public function actionSync()
     {
-        self::log(__FUNCTION__ . ' Syncing Attendance');
         $date = $this->date != null ? $this->date : date('Y-m-d');
-
+        
+        self::log(__FUNCTION__ . ' Syncing Attendance :' . $date);
         Record::sync($date);
     }
 
@@ -189,16 +189,14 @@ class RecordController extends TConsoleController
     {
         $today = strtotime(date('Y-m-d'));
         self::log("Attendence for month :" . $ym);
-        $date = date('Y-m-d', strtotime($ym));
-        $i = 0;
-        while ($i < 31) {
+
+        for ($i = 1; $i <= 31; $i ++) {
+            $date = sprintf("%s%02d%", $ym, $i);
             self::log("Updating Attendence for date :" . $date);
-            if (strtotime($date) == $today) {
+            if ($date == $today) {
                 break;
             }
             Record::sync($date);
-            $date = date('Y-m-d', strtotime('+1 day', strtotime($date)));
-            $i ++;
         }
         self::log("Updated Attendence for month :" . $ym);
     }
@@ -261,7 +259,7 @@ class RecordController extends TConsoleController
             if ($flag == true || $count < 6) {
                 self::log('Updating Record for user ' . $record->user . " for " . $record->day);
                 $record->is_verified = Record::IS_NOT_VERIFED;
-                $record->save(false);
+                $record->save();
             }
         }
     }

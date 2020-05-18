@@ -142,6 +142,17 @@ class ProjectPlatformController extends TController
     public function actionGit($id)
     {
         $model = $this->findModel($id);
+        $project = $model->project;
+        if (! $project) {
+
+            throw new NotFoundHttpException('The requested project does not exist.');
+        }
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        if (! $project->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
         $model->gitCreateProject();
         $this->updateMenuItems($model);
         return $this->render('view', [

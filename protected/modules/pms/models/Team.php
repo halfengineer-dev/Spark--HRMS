@@ -314,7 +314,6 @@ class Team extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
-        $faker = \Faker\Factory::create();
         if (self::find()->count() != 0)
             return;
         foreach ($data as $item) {
@@ -413,9 +412,13 @@ class Team extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         if ($insert) {
-            $platforms = $this->project->getProjectPlatforms()->active()->all();
+            $platforms = $this->project->getProjectPlatforms()
+                ->active()
+                ->all();
             foreach ($platforms as $platform) {
-                Node::addMember($platform->repo_url, $this->user, $this->role_id == 1);
+                if (strstr($this->user->department->title, $platform->type->title)) {
+                    Node::addMember($platform->repo_url, $this->user, $this->role_id == 1);
+                }
             }
         }
         return parent::afterSave($insert, $changedAttributes);
@@ -423,7 +426,9 @@ class Team extends \app\components\TActiveRecord
 
     public function afterDelete()
     {
-        $platforms = $this->project->getProjectPlatforms()->active()->all();
+        $platforms = $this->project->getProjectPlatforms()
+            ->active()
+            ->all();
         foreach ($platforms as $platform) {
             Node::removeMember($platform->repo_url, $this->user);
         }
