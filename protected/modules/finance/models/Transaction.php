@@ -44,7 +44,7 @@ class Transaction extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title;
+        return (string) $this->title . ' ==> ' . $this->amount;
     }
 
     public static function getCurrencyOptions()

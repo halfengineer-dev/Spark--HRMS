@@ -65,7 +65,7 @@ class BankController extends TConsoleController
     }
 
     /**
-     * Sync Bank account by ID
+     * TEST:Sync Bank account by ID
      *
      * @param integer $id
      * @return number
@@ -99,7 +99,7 @@ class BankController extends TConsoleController
     }
 
     /**
-     * Get Bank Statement
+     * TEST:Get Bank Statement
      *
      * @param integer $id
      * @return number
@@ -133,7 +133,7 @@ class BankController extends TConsoleController
     }
 
     /**
-     * Bank Transcation
+     * TEST:Bank Transcation
      *
      * @param integer $id
      * @return number
@@ -179,7 +179,7 @@ class BankController extends TConsoleController
     }
 
     /**
-     * Bank Transcation
+     * TEST: Bank Transcation status check
      *
      * @param integer $id
      * @return number
@@ -216,7 +216,7 @@ class BankController extends TConsoleController
     }
 
     /**
-     * Bank Process Transcations
+     * Bank Process Transcations 
      *
      * @param integer $id
      * @return number
@@ -298,7 +298,7 @@ class BankController extends TConsoleController
     }
 
     /**
-     * Bank Process Transcations
+     * Bank check  Transcations status 
      *
      * @param integer $id
      * @return number
