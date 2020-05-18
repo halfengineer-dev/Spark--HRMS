@@ -47,7 +47,7 @@ trait LdapUserTrait
      */
     public function ldapAddUser()
     {
-        if (! defined('ENABLE_LDAP')) {
+        if (! defined('ENABLE_LDAP') || 1 /* skip*/) {
             return true;
         }
         $username = $this->getUsername();

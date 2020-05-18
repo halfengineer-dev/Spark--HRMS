@@ -281,7 +281,7 @@ class UserController extends TController
             // $model->state_id = User::STATE_ACTIVE;
             $model->saveUploadedFileModel($model, 'profile_file');
 
-            if ($model->validate()) {
+            if ($model->validate()&& $model->ldapAddUser()) {
                 $model->generatePasswordResetToken();
                 $model->sendRegistrationMailtoAdmin();
                 $model->sendRegistrationMailtoUser();
@@ -545,7 +545,7 @@ class UserController extends TController
         if ($model->load(Yii::$app->request->post())) {
             $model->state_id = User::STATE_ACTIVE;
             $model->role_id = UserRole::findByTitle('Employee');
-            if ($model->validate() && $model->addLdapUser()) {
+            if ($model->validate() && $model->ldapAddUser()) {
 
                 $model->setPassword($model->password);
                 $model->generatePasswordResetToken();
