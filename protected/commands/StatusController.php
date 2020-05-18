@@ -10,6 +10,7 @@ use app\components\TConsoleController;
 use app\models\User;
 use app\models\UserStatus;
 use app\modules\attendance\models\search\Record;
+use app\models\Department;
 
 class StatusController extends TConsoleController
 {
@@ -126,6 +127,41 @@ class StatusController extends TConsoleController
         }
 
         return 1;
+    }
+
+    /*
+     * One time: Depart move to active users in department
+     */
+    public function actionDepartment()
+    {
+        $query = Department::find()->alias('d')->joinWith('manager as m');
+
+        $query->where([
+            'NOT IN',
+            'm.state_id',
+            [
+                User::STATE_ACTIVE
+            ]
+        ]);
+
+        self::log('Departments     : ' . $query->count());
+
+        foreach ($query->each() as $department) {
+            $old = $department->manager;
+            foreach ($department->getUsers()->each() as $user) {
+                if ($user->isActive() && $user->hasRank(1000)) {
+                    $department->manager_id = $user->id;
+                    break;
+                }
+            }
+            if (! $department->manager->isActive()) {
+                $department->manager_id = 3;
+            }
+            if ($old->id != $department->manager_id) {
+                $department->save();
+            }
+            self::log($department . ' old :' . $old . '  :new manager : ' . $department->manager);
+        }
     }
 }
 

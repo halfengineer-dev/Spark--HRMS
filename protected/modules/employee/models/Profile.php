@@ -70,6 +70,8 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
 
     public $email;
 
+    private $_roaster = null;
+
     // alias for private_email
     public function __toString()
     {
@@ -607,9 +609,15 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
 
     public function getCurrentRoaster()
     {
-        return $this->getRoasters()
-            ->active()
-            ->one();
+        if ($this->_roaster == null) {
+            $this->_roaster = $this->getRoasters()
+                ->active()
+                ->one();
+            if ($this->_roaster == null) {
+                Roaster::add($this->user);
+            }
+        }
+        return $this->_roaster;
     }
 
     public function getUser()

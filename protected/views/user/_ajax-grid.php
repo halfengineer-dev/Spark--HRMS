@@ -88,9 +88,10 @@ use app\models\User;
                 'format' => 'raw',
                 // 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getEmployeePackages()
+                    $package = $data->getEmployeePackages()
                         ->active()
-                        ->one()->ctc;
+                        ->one();
+                    return $package ? $package->ctc : 'Not Set';
                 },
                 'visible' => User::isAdmin()
             ],

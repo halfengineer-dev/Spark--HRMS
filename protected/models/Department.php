@@ -279,15 +279,17 @@ class Department extends \app\components\TActiveRecord
     {
         return $this->hasMany(User::className(), [
             'type_id' => 'id'
-        ])->andWhere([
+        ])->onCondition([
             'state_id' => User::STATE_ACTIVE
         ]);
     }
 
     public function getExpense()
     {
-        return Package::find()->active()->andWhere([
-            'employee_id' => $this->getUsers()->select('id')
+        return Package::find()->active()
+            ->andWhere([
+            'employee_id' => $this->getUsers()
+                ->select('id')
         ])
             ->sum('ctc');
     }
