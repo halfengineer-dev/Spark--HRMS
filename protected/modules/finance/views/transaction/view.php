@@ -47,6 +47,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'format' => 'raw',
                     'value' => $model->getRelatedDataLink('currency_id')
                 ],
+                [
+                    'attribute' => 'bank_id',
+                    'format' => 'raw',
+                    'value' => $model->getRelatedDataLink('bank_id')
+                ],
                 'remarks',
                 'response:html',
                 'transaction',

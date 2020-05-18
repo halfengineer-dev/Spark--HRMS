@@ -14,6 +14,7 @@ namespace app\modules\company\models;
 use Yii;
 use app\models\User;
 use app\modules\finance\models\BankSummary as FinanceBankSummary;
+use app\modules\finance\models\Transaction as FinanceTransaction;
 use app\modules\finance\models\Currency;
 
 /**
@@ -313,10 +314,26 @@ class Bank extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getFinanceTransactions()
+    {
+        return $this->hasMany(FinanceTransaction::className(), [
+            'bank_id' => 'id'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        $relations['FinanceTransactions'] = [
+            'financeTransactions',
+            'FinanceTransaction',
+            'id',
+            'bank_account_id'
+        ];
         $relations['FinanceBankSummaries'] = [
             'financeBankSummaries',
             'FinanceBankSummary',

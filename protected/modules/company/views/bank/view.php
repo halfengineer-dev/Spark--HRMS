@@ -27,7 +27,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
          <?php
 
-echo \app\components\TDetailView::widget([
+        echo \app\components\TDetailView::widget([
             'id' => 'bank-detail-view',
             'model' => $model,
             'options' => [
@@ -66,7 +66,7 @@ echo \app\components\TDetailView::widget([
          <?php  ?>
          <?php
 
-echo UserAction::widget([
+        echo UserAction::widget([
             'model' => $model,
             'attribute' => 'state_id',
             'states' => $model->getStateOptions()
@@ -79,7 +79,8 @@ echo UserAction::widget([
 			<div class="bank-panel">
             <?php
             $this->context->startPanel();
-$this->context->addPanel('Summary', 'financeBankSummaries', 'BankSummary', $model /* ,null,true */);
+            $this->context->addPanel('Transactions', 'financeTransactions', 'Transaction', $model /* ,null,true */);
+            $this->context->addPanel('Summary', 'financeBankSummaries', 'BankSummary', $model /* ,null,true */);
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>

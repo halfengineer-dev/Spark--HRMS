@@ -42,12 +42,15 @@ use yii\widgets\Pjax;
             //'model_id',
             //'model_type',
             'amount',
-            /* [
-				'attribute' => 'currency_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('currency_id');  },
-				],
-            'remarks',
+            [
+                'attribute' => 'currency_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('currency_id');
+                }
+            ],
+            'bank_id',
+            /*'remarks',
             'response:html',*/
             /* 'transaction',*/
             [
