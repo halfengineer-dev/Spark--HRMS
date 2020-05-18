@@ -35,8 +35,8 @@ class ICICIbankApi extends Component
     public $header;
 
     public $default_params = [
-        "AGGRID" => "CUST0247",
-        "AGGRNAME" => "TOXSL"
+        "AGGRID" => "CUST0247"
+        // "AGGRNAME" => "TOXSL"
     ];
 
     public $params = [];
