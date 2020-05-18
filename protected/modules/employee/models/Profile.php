@@ -604,7 +604,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
     {
         return $this->hasMany(Roaster::className(), [
             'user_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     public function getCurrentRoaster()
