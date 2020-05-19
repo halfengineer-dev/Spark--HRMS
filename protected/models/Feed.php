@@ -368,7 +368,7 @@ class Feed extends \app\components\TActiveRecord
 
         if ($class != Record::class) {
             $date = date('Y-m-d', strtotime('-8 hours'));
-            Record::mark($date, Yii::$app->user->identity, Record::STATE_PRESENT);
+            Record::markFromFeeds($date, Yii::$app->user->identity);
         }
         return $model->save();
     }

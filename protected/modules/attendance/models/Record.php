@@ -542,7 +542,33 @@ class Record extends \app\components\TActiveRecord
         return $present;
     }
 
-    public static function mark($date, $user = null, $state = null)
+    public static function markFromFeeds($date, $user)
+    {
+        $attendance = Record::find()->andWhere([
+            'user_id' => $user->id,
+            'day' => $date
+        ])->one();
+
+        if ($attendance == null) {
+            $attendance = new Record();
+            $attendance->user_id = $user->id;
+
+            $attendance->is_verified = 0;
+            $attendance->day = $date;
+            $attendance->total_time = 0;
+
+            $attendance->state_id = Record::STATE_PRESENT;
+
+            return $attendance->save();
+        }
+
+        if ($attendance->state_id != Record::STATE_PRESENT) {
+            $attendance->state_id = Record::STATE_PRESENT; // temporary show
+            $attendance->save();
+        }
+    }
+
+    public static function mark($date, $user = null)
     {
         $query = self::find();
         if ($user != null && $user->hasJoinedBeforeDate($date)) {
@@ -560,20 +586,12 @@ class Record extends \app\components\TActiveRecord
                 $attendance->day = $date;
                 $attendance->total_time = 0;
 
-                if ($state !== null) {
-                    $attendance->state_id = Record::STATE_PRESENT;
-                } else {
-                    $attendance->state_id = $attendance->updateAttendanceState();
-                }
+                $attendance->state_id = $attendance->updateAttendanceState();
 
                 $attendance->save();
             } else {
-                if ($state !== null) {
-                    $attendance->state_id = Record::STATE_PRESENT;
-                    $attendance->save();
-                } else {
-                    $attendance->syncUserAttendance();
-                }
+
+                $attendance->syncUserAttendance();
             }
         } else {
             $query->andWhere([
