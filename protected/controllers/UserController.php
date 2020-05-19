@@ -281,7 +281,7 @@ class UserController extends TController
             // $model->state_id = User::STATE_ACTIVE;
             $model->saveUploadedFileModel($model, 'profile_file');
 
-            if ($model->validate()&& $model->ldapAddUser()) {
+            if ($model->validate() && $model->ldapAddUser()) {
                 $model->generatePasswordResetToken();
                 $model->sendRegistrationMailtoAdmin();
                 $model->sendRegistrationMailtoUser();
@@ -653,7 +653,7 @@ class UserController extends TController
             if ($model->save()) {
                 $msg = 'Password Changed';
                 if (defined('ENABLE_LDAP')) {
-                    $user = $model->findLdapUser();
+                    $user = $model->ldapFindUser();
                     if ($user) {
                         try {
 

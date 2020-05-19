@@ -112,6 +112,7 @@ class ICICIbankApi extends Component
             if (TStringHelper::startsWith($this->params['IFSC'], 'ICIC')) {
                 $this->params['IFSC'] = 'ICIC0000011';
             }
+            $this->params["AGGRNAME"] = "TOXSL";
         }
 
         return $this->call('/api/Corporate/CIB/v1/Transaction');

@@ -14,6 +14,7 @@ namespace app\models;
 use app\modules\pms\models\Project;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\modules\attendance\models\Record;
 
 /**
  * This is the model class for table "tbl_feed".
@@ -362,6 +363,10 @@ class Feed extends \app\components\TActiveRecord
         }
         $model->state_id = Feed::STATE_ACTIVE;
 
+        
+        //TEST CODE :attendace
+        //Auto mark present on promis
+        Record::mark($date)
         return $model->save();
     }
 

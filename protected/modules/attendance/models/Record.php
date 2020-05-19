@@ -542,7 +542,7 @@ class Record extends \app\components\TActiveRecord
         return $present;
     }
 
-    public static function mark($date, $user = null)
+    public static function mark($date, $user = null, $state = null)
     {
         $query = self::find();
         if ($user != null && $user->hasJoinedBeforeDate($date)) {
@@ -553,72 +553,23 @@ class Record extends \app\components\TActiveRecord
             ])->one();
 
             if ($attendance == null) {
-                $user_model = new Record();
-                $user_model->user_id = $user->id;
-                $dayname = date('l', strtotime($date));
+                $attendance = new Record();
+                $attendance->user_id = $user->id;
 
-                if ($dayname == "Sunday") {
-                    $user_model->state_id = Record::STATE_WEEKLY_OFF;
-                } elseif ($dayname == "Saturday") {
-                    $user_model->state_id = Record::STATE_OFFICIAL_OFF;
+                $attendance->is_verified = 0;
+                $attendance->day = $date;
+                $attendance->total_time = 0;
+
+                if ($state !== null) {
+                    $attendance->state_id = Record::STATE_PRESENT;
                 } else {
-                    $user_model->state_id = Record::STATE_ABSENT;
-                }
-                $user_model->is_verified = 0;
-                $user_model->day = $date;
-                $user_model->total_time = 0;
-
-                $dates = Holiday::find()->all();
-
-                foreach ($dates as $d) {
-                    if ($date == $d->day) {
-                        $user_model->state_id = Record::STATE_OFFICIAL_OFF;
-                        $user_model->is_verified = 1;
-                    }
+                    $attendance->state_id = $attendance->updateAttendanceState();
                 }
 
-                $result = LeaveRequest::find()->andWhere([
-                    'created_by_id' => $user->id
-                ])
-                    ->andWhere([
-                    'like',
-                    'start_date',
-                    $date
-                ])
-                    ->one();
-
-                if ($result) {
-
-                    if ($result->state_id == LeaveRequest::STATE_APPROVED) {
-                        if ($result->is_halfday == 1) {
-                            $user_model->state_id = Record::STATE_HALFDAY;
-                        } else {
-                            $user_model->state_id = Record::STATE_LEAVE;
-                        }
-                    } else {
-                        if ($result->is_halfday == 1) {
-                            $user_model->state_id = Record::STATE_UNAPPROVED_HD;
-                        } elseif ($result->is_shortleave == 1) {
-                            $user_model->state_id = Record::STATE_REVIEW;
-                        } else {
-                            if ($dayname == "Saturday") {
-                                $user_model->state_id = Record::STATE_OFFICIAL_OFF;
-                            } else {
-                                $user_model->state_id = Record::STATE_ABSENT;
-                            }
-                        }
-                    }
-                }
-
-                $user_model->save();
+                $attendance->save();
             } else {
-                if ($attendance->state_id == self::STATE_ABSENT && $attendance->is_verified == Record::IS_NOT_VERIFED) {
-                    if ($attendance->getRecordInTimeOptions() > 0) {
-                        $attendance->state_id = self::STATE_PRESENT;
-                        $attendance->in_time = $attendance->getRecordInTimeOptions();
-                        $attendance->save(false);
-                    }
-                }
+
+                $attendance->syncUserAttendance();
             }
         } else {
             $query->andWhere([
@@ -889,14 +840,16 @@ class Record extends \app\components\TActiveRecord
 
     public function syncUserAttendance()
     {
-        $this->getInTimeOptions();
-        $this->getOutTimeOptions();
-        $this->getTotalTime();
+        if ($this->type_id != self::TYPE_MANUAL && ! $this->is_verified) {
 
-        $this->state_id = $this->updateAttendanceState();
+            $this->getInTimeOptions();
+            $this->getOutTimeOptions();
+            $this->getTotalTime();
 
-        $this->save();
+            $this->state_id = $this->updateAttendanceState();
 
+            $this->save();
+        }
         return $this;
     }
 
