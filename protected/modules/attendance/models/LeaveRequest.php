@@ -750,16 +750,15 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public static function getMy()
     {
-        $total_leave_ids = [];
-        $past_leave_ids = self::getFutureLeaves(true);
-        $future_leave_ids = self::getFutureLeaves();
-        $total_leave_ids = array_merge($past_leave_ids, $future_leave_ids);
+        $query = LeaveRequest::find()->cache(10);
 
-        $query = LeaveRequest::find()->andWhere([
-            'in',
-            'id',
-            $total_leave_ids
+        $query->andWhere([
+            'state_id' => self::STATE_PENDING
         ]);
+        if (! User::isAdmin() && ! (\Yii::$app->user->identity->department->title == "HR"))
+            $query->andWhere([
+                'created_by_id' => \Yii::$app->user->id
+            ]);
 
         return $query;
     }

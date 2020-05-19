@@ -15,9 +15,11 @@ class QuickLinks extends TBaseWidget
 
     public function renderHtml()
     {
-        $count = QuickLink::find()->where([
+        $count = QuickLink::find()->cache(10)
+            ->where([
             'state_id' => QuickLink::STATE_ACTIVE
-        ])->count();
+        ])
+            ->count();
 
         echo $this->render('_quickLink', [
             'id' => $this->id,

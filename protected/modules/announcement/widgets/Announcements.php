@@ -24,7 +24,8 @@ class Announcements extends TBaseWidget
 
     protected function getRecentNotices()
     {
-        $query = Post::find()->alias('p')
+        $query = Post::find()->cache()
+            ->alias('p')
             ->andWhere([
             'p.state_id' => Post::STATE_PUBLISHED
         ])
