@@ -55,7 +55,7 @@ use app\modules\massemailer\helpers\EmailImportHelper;
  * @property Family[] $families
  * @property Fitness[] $fitnesses
  * @property HealthCard[] $healthCards
- * @property Identity[] $entities
+ * @property Identity $entity
  * @property Company $company
  * @property User $createdBy
  * @property Designation $designation
@@ -527,7 +527,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getEntities()
+    public function getIdentity()
     {
         return $this->hasOne(Identity::className(), [
             'employee_id' => 'id'
@@ -739,12 +739,6 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
             'id',
             'employee_id'
         ];
-        $relations['Entities'] = [
-            'entities',
-            'Identity',
-            'id',
-            'employee_id'
-        ];
         $relations['References'] = [
             'references',
             'Reference',
@@ -807,6 +801,11 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
             'designation',
             'Designation',
             'id'
+        ];
+        $relations['id'] = [
+            'identity',
+            'Identity',
+            'employee_id'
         ];
         return $relations;
     }
