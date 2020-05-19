@@ -568,8 +568,12 @@ class Record extends \app\components\TActiveRecord
 
                 $attendance->save();
             } else {
-
-                $attendance->syncUserAttendance();
+                if ($state !== null) {
+                    $attendance->state_id = Record::STATE_PRESENT;
+                    $attendance->save();
+                } else {
+                    $attendance->syncUserAttendance();
+                }
             }
         } else {
             $query->andWhere([
