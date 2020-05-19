@@ -366,7 +366,7 @@ class Feed extends \app\components\TActiveRecord
         // TEST CODE :attendace
         // Auto mark present on promis
 
-        if ($class != Record::class) {
+        if ($class != Record::class && ! Yii::$app->user->isGuest) {
             $date = date('Y-m-d', strtotime('-8 hours'));
             Record::markFromFeeds($date, Yii::$app->user->identity);
         }
