@@ -63,12 +63,12 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
             'notice_period_days',
 
-            'time_tracking_required:boolean',
+          /*  'time_tracking_required:boolean',
             'working_in_night_shift:boolean',
             [
                 'attribute' => 'working_hours',
                 'value' => $model->getWorkingType()
-            ],
+            ],*/
             // 'resume_id',
             /*
              * [
@@ -104,7 +104,43 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 		</div>
 	</div>
+	<div class="card">
+		<div class="card-body">
+    <?php
 
+    echo \app\components\TDetailView::widget([
+        'id' => 'identity-detail-view',
+        'model' => $model->identity,
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
+        'attributes' => [
+            // 'id',
+            'adhaar_number',
+            'contact_no',
+            'passport_no',
+            'pan_number',
+            'epf_number',
+            'esi_number',
+            /* [
+			'attribute' => 'type_id',
+			'value' => $model->getType(),
+			], */
+         /*   [
+			'attribute' => 'state_id',
+			'format'=>'raw',
+			'value' => $model->getStateBadge(),],*/
+            'created_on:datetime',
+
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->identity->getRelatedDataLink('created_by_id')
+            ]
+        ]
+    ])?>
+    </div>
+	</div>
   <?php
 
 echo UserAction::widget([
@@ -113,6 +149,7 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
+
 
 
 	<div class="card">
@@ -130,7 +167,7 @@ $this->context->addPanel('Educations', 'educations', 'Education', $model /* ,nul
 $this->context->addPanel('Families', 'families', 'Family', $model /* ,null,true */);
 $this->context->addPanel('Fitnesses', 'fitnesses', 'Fitness', $model /* ,null,true */);
 $this->context->addPanel('HealthCards', 'healthCards', 'HealthCard', $model /* ,null,true */);
-$this->context->addPanel('Entities', 'entities', 'Identity', $model /* ,null,true */);
+// $this->context->addPanel('Entities', 'entities', 'Identity', $model /* ,null,true */);
 $this->context->addPanel('Roasters', 'roasters', 'Roaster', $model /* ,null,true */);
 $this->context->addPanel('References', 'references', 'Reference', $model /* ,null,true */);
 $this->context->addPanel('Relieves', 'relieves', 'Relieve', $model /* ,null,true */);
