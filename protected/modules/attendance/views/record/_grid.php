@@ -1,7 +1,7 @@
 <?php
 use app\components\MassAction;
 use app\components\TActiveForm;
-use app\components\TGridView;
+use app\components\grid\TGridView;
 use app\models\User;
 use app\modules\attendance\models\Record;
 use app\modules\company\models\Company;

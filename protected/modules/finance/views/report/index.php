@@ -1,6 +1,6 @@
 <?php
 use app\components\TActiveForm;
-use app\components\TGridView;
+use app\components\grid\TGridView;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Expense;
 use miloschuman\highcharts\Highcharts;

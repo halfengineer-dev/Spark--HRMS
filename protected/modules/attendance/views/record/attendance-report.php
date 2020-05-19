@@ -1,5 +1,5 @@
 <?php
-use app\components\TGridView;
+use app\components\grid\TGridView;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
 use app\modules\payroll\models\FinancialYear;

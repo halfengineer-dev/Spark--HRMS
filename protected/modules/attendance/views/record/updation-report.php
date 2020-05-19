@@ -1,6 +1,6 @@
 <?php
 use yii\helpers\Html;
-use app\components\TGridView;
+use app\components\grid\TGridView;
 use app\models\User;
 
 /* @var $this yii\web\View */

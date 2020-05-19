@@ -1,5 +1,5 @@
 <?php
-use app\components\TGridView;
+use app\components\grid\TGridView;
 use app\models\User;
 use app\modules\pms\models\Task;
 use app\modules\todo\widgets\TodoFormListWidget;

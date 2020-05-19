@@ -5,7 +5,7 @@
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 /* $this->title = Yii::t('app', 'Index'); */
-use app\components\TGridView;
+use app\components\grid\TGridView;
 use app\models\User;
 use app\modules\finance\models\Currency;
 use yii\widgets\Pjax;

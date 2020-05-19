@@ -1,6 +1,6 @@
 <?php
 use app\components\MassAction;
-use app\components\TGridView;
+use app\components\grid\TGridView;
 use app\models\User;
 use app\modules\pms\models\Task;
 use yii\helpers\Url;

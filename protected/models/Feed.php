@@ -363,10 +363,13 @@ class Feed extends \app\components\TActiveRecord
         }
         $model->state_id = Feed::STATE_ACTIVE;
 
-        
-        //TEST CODE :attendace
-        //Auto mark present on promis
-        Record::mark($date)
+        // TEST CODE :attendace
+        // Auto mark present on promis
+
+        if ($class != Record::class) {
+            $date = date('Y-m-d', strtotime('-8 hours'));
+            Record::mark($date, Yii::$app->user->identity, Record::STATE_PRESENT);
+        }
         return $model->save();
     }
 

@@ -1,6 +1,6 @@
 <?php
 
-use app\components\TGridView;
+use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\widgets\Pjax;

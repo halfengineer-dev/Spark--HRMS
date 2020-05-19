@@ -1,6 +1,6 @@
 <?php
 use app\components\TActiveForm;
-use app\components\TGridView;
+use app\components\grid\TGridView;
 use app\modules\employee\models\Skill;
 use yii\helpers\Html;
 

@@ -1,6 +1,6 @@
 <?php
 use app\base\BasePageHeader;
-use app\components\TGridView;
+use app\components\grid\TGridView;
 use app\models\User;
 use app\modules\qa\models\Request;
 use yii\helpers\Html;

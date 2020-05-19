@@ -1,5 +1,5 @@
 <?php
-use app\components\TGridView;
+use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
 use yii\helpers\Url;
