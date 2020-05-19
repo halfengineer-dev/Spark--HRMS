@@ -562,7 +562,7 @@ class Record extends \app\components\TActiveRecord
             return $attendance->save();
         }
 
-        if ($attendance->state_id != Record::STATE_PRESENT) {
+        if ($attendance->state_id == Record::STATE_ABSENT) {
             $attendance->state_id = Record::STATE_PRESENT; // temporary show
             $attendance->save();
         }
