@@ -35,7 +35,8 @@ $config = [
             'class' => 'app\components\TSession'
         ],
         'cache' => [
-            'class' => 'yii\caching\FileCache'
+            'class' => 'yii\caching\FileCache',
+            'defaultDuration' => 60
         ],
         'user' => [
             'class' => 'app\components\WebUser'
