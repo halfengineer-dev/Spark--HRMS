@@ -1266,7 +1266,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
     {
         $query = self::find()->cache();
 
-        $query->select('private_email as email');
+        $query->select(['*','private_email as email']);
 
         if (! empty($states)) {
             $query->where([
@@ -1282,5 +1282,6 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
                 $types
             ]);
         }
+        return $query;
     }
 }
