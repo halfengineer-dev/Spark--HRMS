@@ -377,11 +377,6 @@ class Feed extends \app\components\TActiveRecord
     {
         $query = Feed::find()->cache();
 
-        if ($project_id != null)
-            $query->where([
-                'project_id' => $project_id
-            ]);
-
         if (! User::isAdmin()) {
 
             $query->where([
@@ -393,7 +388,10 @@ class Feed extends \app\components\TActiveRecord
                 Project::getMy()->select('id')
             ]);
         }
-
+        if ($project_id !== null)
+            $query->andWhere([
+                'project_id' => $project_id
+            ]);
         return new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
