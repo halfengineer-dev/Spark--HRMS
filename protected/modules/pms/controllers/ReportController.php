@@ -427,7 +427,7 @@ class ReportController extends TController
 
         $dataProvider->query->andFilterWhere([
             'in',
-            'DATE(i.invoiced_on)',
+            'DATE(i.paid_on)',
             $dates
         ]);
         $dataProvider->query->orderBy('paid_on DESC');
