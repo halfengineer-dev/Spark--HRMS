@@ -25,6 +25,8 @@ use yii\widgets\Pjax;
 			<div class="row mr0">
 				<div class="col-md-12">
 					<ul class="btn-group list-inline">
+						<li> <?php echo Html::a('<i class="glyphicon glyphicon-plus"></i> Sync Git Users',Url::toRoute(['project/git-sync','id' => $searchModel->project_id]),['class'=>' btn btn-warning'])?>
+					</li>
 						<li> <?php echo Html::a('<i class="glyphicon glyphicon-plus"></i> Manage Users',Url::toRoute(['project/assign','id' => $searchModel->project_id]),['class'=>' btn btn-warning'])?>
 					</li>
 						<li><?php echo Html::a('<i class="glyphicon glyphicon-trash"></i> Delete Users',Url::toRoute(['project/delete-user','id' => $searchModel->project_id]),['class'=>'btn btn-warning'])?>

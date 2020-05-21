@@ -412,16 +412,33 @@ class Team extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         if ($insert) {
+            $this->gitAddUser();
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function gitAddUser()
+    {
+        $count = 0;
+        if ($this->user->isActive()) {
+
             $platforms = $this->project->getProjectPlatforms()
                 ->active()
                 ->all();
             foreach ($platforms as $platform) {
                 if (stristr($platform->type->description, $this->user->department->title)) {
-                    Node::addMember($platform->repo_url, $this->user, $this->role_id == 1);
+                    if (Node::addMember($platform->repo_url, $this->user, $this->role_id == 1)) {
+                        $count ++;
+                    }
                 }
             }
         }
-        return parent::afterSave($insert, $changedAttributes);
+        return $count;
+    }
+
+    public function gitRemoveUser()
+    {
+        return Node::blockUser($this->user);
     }
 
     public function afterDelete()

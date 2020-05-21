@@ -71,7 +71,8 @@ class ProjectController extends TController
                             'tasks',
                             'clone',
                             'message',
-                            'conclusion'
+                            'conclusion',
+                            'git-sync'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -473,6 +474,36 @@ class ProjectController extends TController
         ]);
     }
 
+    /**
+     * Add team user on Git
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionGitSync($id)
+    {
+        $model = $this->findModel($id);
+        if (! $model) {
+
+            throw new NotFoundHttpException('The requested project does not exist.');
+        }
+        if (! $model->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        if (! $model->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        foreach ($model->teams as $team) {
+            if ($team->user->isActive()) {
+                $team->gitAddUser();
+            } else {
+                $team->gitRemoveUser();
+                $team->delete();
+            }
+        }
+        return $this->redirect($model->getUrl());
+    }
+
     public function actionConclusion($id)
     {
         $model = $this->findModel($id);
@@ -499,7 +530,7 @@ class ProjectController extends TController
             $model->state_id = Project::STATE_CLOSED;
 
             if ($model->save()) {
-                $this->redirect($model->getUrl());
+                return $this->redirect($model->getUrl());
             }
         }
         $this->updateMenuItems($model);
@@ -529,7 +560,7 @@ class ProjectController extends TController
             $subject = $id . '-' . $project_title . ': ' . $post['Project']['title'];
             $model->sendMailToTeam($subject, $content, $model, $view);
             Yii::$app->session->setFlash('success', 'Your Message has been sent!');
-            $this->redirect($model->getUrl());
+            return $this->redirect($model->getUrl());
         }
 
         return $this->render('message', [
