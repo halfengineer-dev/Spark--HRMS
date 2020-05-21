@@ -416,7 +416,7 @@ class Team extends \app\components\TActiveRecord
                 ->active()
                 ->all();
             foreach ($platforms as $platform) {
-                if (strstr($this->user->department->title, $platform->type->title)) {
+                if (stristr($platform->type->description, $this->user->department->title)) {
                     Node::addMember($platform->repo_url, $this->user, $this->role_id == 1);
                 }
             }

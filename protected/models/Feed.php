@@ -395,7 +395,7 @@ class Feed extends \app\components\TActiveRecord
         return new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
-                'pageSize' => ($page) ? 5 : 20
+                'pageSize' => 20
             ],
             'sort' => [
                 'defaultOrder' => [
