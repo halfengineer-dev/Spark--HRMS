@@ -523,12 +523,7 @@ class Record extends \app\components\TActiveRecord
                 return $this->total_time;
             }
         }
-        if ($this->out_time != '00:00') {
-            if ($this->out_time > $this->in_time) {
-                $this->total_time = $this->out_time - $this->in_time;
-                return $this->total_time;
-            }
-        }
+
         return 0;
     }
 
@@ -805,33 +800,44 @@ class Record extends \app\components\TActiveRecord
 
     public static function statusAttendance($status)
     {
-        if ($status->state_id != UserStatus::STATE_APPROVED) {
+        $total_time = 0;
+
+        if ($status->state_id == UserStatus::STATE_APPROVED) {
+            $total_time = $status->work_time;
+        }
+
+        if ($status->date == date('Y-m-d')) {
+            // skip for current day
             return null;
         }
+
         $record = Record::find()->where([
             'user_id' => $status->created_by_id,
             'day' => $status->date
         ])->one();
 
         if (! empty($record)) {
-            $record->total_time = $status->work_time;
 
-            $record->state_id = $record->updateAttendanceState();
-            $record->save();
+            $record->total_time = $total_time;
+            $state = $record->updateAttendanceState();
+            if ($record->state_id != $state) {
+                $record->state_id = $state;
+                self::log($record . ' Updated  User  Attendance : ' . $record->getState());
+                $record->save();
+            }
             return $record;
         }
 
         $model = new Record();
         $model->day = $status->date;
         $model->user_id = $status->created_by_id;
-        $model->total_time = $status->final_time; // $status->work_time;
+        $model->total_time = $total_time;
         $model->is_verified = self::IS_NOT_VERIFED;
         $model->type_id = self::TYPE_MANUAL;
 
         $model->state_id = $model->updateAttendanceState();
-        if ($model->save()) {
-            self::log(' AttendanceState : ' . $model);
-        }
+        $model->save();
+        self::log($model . ' New User  Attendance : ' . $model->getState());
         return $model;
     }
 

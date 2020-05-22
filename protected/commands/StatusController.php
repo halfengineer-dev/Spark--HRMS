@@ -74,10 +74,16 @@ class StatusController extends TConsoleController
     public function actionAutoStatusAttendance($date = null)
     {
         if ($date == null) {
-            $date = date('Y-m-d', strtotime('-1 day'));
+            $date = date('Y-m-d', strtotime('-2 day'));
         }
 
         $query = User::findActive();
+        $query->andWhere([
+            '!=',
+            'u.role_id',
+            User::ROLE_ADMIN
+        ]);
+
         self::log(__FUNCTION__ . ' adding  User Status for ' . $query->count());
 
         foreach ($query->each() as $user) {
@@ -111,7 +117,7 @@ class StatusController extends TConsoleController
                 }
             }
             if ($lastUserStatus == null) {
-                self::log('NO  User Status : ');
+                self::log('NO  User Status : ' . $user);
                 continue;
             }
             if ($lastUserStatus->state_id != UserStatus::STATE_APPROVED) {
