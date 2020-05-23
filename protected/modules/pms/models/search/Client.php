@@ -26,13 +26,14 @@ class Client extends ClientModel
                 [
                     'id',
                     'state_id',
-                    'total_paid',
+                    // 'total_paid',
                     'phone'
                 ],
                 'integer'
             ],
             [
                 [
+                    'total_paid',
                     'company_id',
                     'created_by_id'
                 ],
@@ -97,9 +98,11 @@ class Client extends ClientModel
         }
 
         $query->andFilterWhere([
-            'c.state_id' => $this->state_id
+            'c.state_id' => $this->state_id,
+            'c.company_id' => $this->company_id
         ]);
 
+        $query->andFilterCompare('c.total_paid', $this->total_paid);
         $query->andFilterWhere([
             'like',
             'c.id',
@@ -114,11 +117,6 @@ class Client extends ClientModel
             'like',
             'c.email',
             $this->email
-        ])
-            ->andFilterWhere([
-            'like',
-            'c.total_paid',
-            $this->total_paid
         ])
             ->andFilterWhere([
             'like',
@@ -154,11 +152,6 @@ class Client extends ClientModel
             'like',
             'c.created_on',
             $this->created_on
-        ])
-            ->andFilterWhere([
-            'like',
-            'cm.title',
-            $this->company_id
         ])
             ->andFilterWhere([
             'like',

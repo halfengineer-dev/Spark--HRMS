@@ -53,6 +53,7 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',
+                'filter' => $searchModel->getCompanyOptions(),
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('company_id');
                 }
@@ -64,7 +65,7 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-             'created_on:datetime',
+            'created_on:datetime',
 
             [
                 'class' => 'app\components\TActionColumn',
