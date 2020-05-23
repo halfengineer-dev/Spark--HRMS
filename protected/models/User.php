@@ -11,7 +11,6 @@
  */
 namespace app\models;
 
-use app\base\LdapUserTrait;
 use app\components\helpers\TArrayHelper;
 use app\models\File as UserFiles;
 use app\modules\asset\models\Log;
@@ -63,6 +62,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
+use app\base\LdapUserTrait;
 
 /**
  * This is the model class for table "tbl_user".
@@ -116,7 +116,7 @@ use yii\web\NotFoundHttpException;
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper
 {
     use LdapUserTrait;
-    
+
     public $search;
 
     const STATE_INACTIVE = 0;

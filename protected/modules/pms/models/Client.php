@@ -509,33 +509,6 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
         }
     }
 
-    public static function activeClients($count = false, $company_id = null)
-    {
-        $query = self::find()->cache();
-        $query->andWhere([
-            'state_id' => self::STATE_ACTIVE
-        ]);
-
-        if ($company_id != null) {
-            $query->andWhere([
-                'company_id' => $company_id
-            ]);
-        }
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC
-                ]
-            ]
-        ]);
-        if ($count) {
-            return $dataProvider->getCount();
-        } else {
-            return $dataProvider;
-        }
-    }
-
     public function getTotalClients()
     {
         $query = Client::find()->cache();
@@ -543,29 +516,6 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
             'country' => $this->country
         ]);
         return $query->count();
-    }
-
-    public static function amountCount($company_id = null)
-    {
-        $query = self::find()->alias('c');
-
-        if ($company_id != null) {
-            $query->andWhere([
-                'c.company_id' => $company_id
-            ]);
-        }
-        $query->orderBy('total_paid DESC');
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'sort' => [
-                'defaultOrder' => [
-                    'country' => SORT_DESC
-                ]
-            ]
-        ]);
-
-        return $dataProvider;
     }
 
     public static function countryCount($company_id = null)

@@ -42,7 +42,10 @@ class ClientController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
+                            'mass',
+                            'active',
+                            'spend',
+                            'country'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -80,6 +83,71 @@ class ClientController extends TController
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists of Active Client models.
+     *
+     * @return mixed
+     */
+    public function actionActive($country_id = null)
+    {
+        $searchModel = new ClientSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andWhere([
+            'c.state_id' => Client::STATE_ACTIVE
+        ]);
+        if ($country_id !== null) {
+            $dataProvider->query->andWhere([
+                'country_id' => $country_id
+            ]);
+        }
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists of Active Client models.
+     *
+     * @return mixed
+     */
+    public function actionSpend($country_id = null)
+    {
+        $searchModel = new ClientSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->orderBy([
+            'total_paid' => SORT_DESC
+        ]);
+        if ($country_id !== null) {
+            $dataProvider->query->andWhere([
+                'country_id' => $country_id
+            ]);
+        }
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists of Active Client models.
+     *
+     * @return mixed
+     */
+    public function actionCountry($country_id = null)
+    {
+        $dataProvider = Client::countryCount($country_id);
+
+        $this->updateMenuItems();
+        return $this->render('country', [
             'dataProvider' => $dataProvider
         ]);
     }

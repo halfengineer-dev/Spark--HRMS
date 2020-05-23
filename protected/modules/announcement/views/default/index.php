@@ -1,12 +1,73 @@
-<div class="announcement-default-index">
-    <h1><?= $this->context->action->uniqueId ?></h1>
-    <p>
-        This is the view content for action "<?= $this->context->action->id ?>".
-        The action belongs to the controller "<?= get_class($this->context) ?>"
-        in the "<?= $this->context->module->id ?>" module.
-    </p>
-    <p>
-        You may customize this page by editing the following file:<br>
-        <code><?= __FILE__ ?></code>
-    </p>
+<?php
+use app\base\TBaseDashBox;
+use app\modules\company\models\Company;
+use yii\helpers\Url;
+use app\modules\announcement\models\Post;
+
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Events'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
+;
+;
+?>
+
+<div class="wrapper">
+	<div class="card">
+		<div class="card-body">
+<?php
+
+echo TBaseDashBox::widget([
+    'items' => [
+
+        [
+            'url' => Url::toRoute([
+                '/announcement/post/index'
+            ]),
+
+            'data' => Post::findActive()->count(),
+            'header' => Post::label(2)
+        ]
+    ]
+]);
+?>
+</div>
+	</div>
+
+	<div class="card">
+		<div class="card-body">
+			Welcome <strong>
+                    <?php echo Yii::$app->user->identity->full_name; ?>
+							</strong>
+
+
+		</div>
+	</div>
+
+	<div class="clearfix"></div>
+
+	<div class="card">
+		<div class="card-body">
+<?php
+
+$searchModel = new \app\modules\announcement\models\search\Post();
+$dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+$dataProvider->pagination->pageSize = 5;
+
+echo $this->render('/post/_grid', [
+    'dataProvider' => $dataProvider,
+    'searchModel' => $searchModel
+]);
+
+?>
+
+
+
+	</div>
+
+	</div>
+
 </div>

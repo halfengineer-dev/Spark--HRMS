@@ -6,6 +6,8 @@ use app\modules\pms\models\Invoice;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\jui\Tabs;
+use yii\helpers\Url;
+use app\base\TDashboard;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -37,8 +39,8 @@ $form = TActiveForm::begin([
     ]
 ]);
 ?>
-     	
-			<div class="col-sm-4">
+
+		<div class="col-sm-4">
 					<label>Company</label>
             <?php
 
@@ -49,51 +51,29 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
-		
-<?php TActiveForm::end(); ?>
-        
-</div>
+        <?php TActiveForm::end(); ?>
+                
+        </div>
 
-<?php
 
-echo Tabs::widget([
-    'items' => [
-        [
-            'label' => 'Active Clients',
-            'content' => $this->render('active-client', [
-                'tab' => 1,
-                'dataProvider' => Client::activeClients(false, $company_id)
-            ])
-        ],
-        [
-            'label' => 'Country-wise Client\'s Count',
-            'content' => $this->render('country', [
-                'tab' => 2,
-                'dataProvider' => Client::countryCount($company_id)
-            ])
-        ],
-        [
-            'label' => 'Amount Spent Wise',
-            'content' => $this->render('amount', [
-                'tab' => 3,
-                'dataProvider' => Client::amountCount($company_id)
-            ])
-        ]
-    ],
-    'options' => [
-        'tag' => 'div'
-    ],
-    'itemOptions' => [
-        'tag' => 'div'
-    ],
-    'headerOptions' => [
-        'class' => 'my-class'
-    ],
-    'clientOptions' => [
-        'collapsible' => false
-    ]
-]);
-?>
+        <?php
+        $this->context->startPanel();
+        $this->context->addPanelUrl('Active Clients', Url::toRoute([
+            '/pms/client/active',
+            'company_id' => $company_id
+        ]));
+        $this->context->addPanelUrl('Amount Spent Wise', Url::toRoute([
+            '/pms/client/spend',
+            'company_id' => $company_id
+        ]));
+
+        $this->context->addPanelUrl('Country-wise Client\'s Count', Url::toRoute([
+            '/pms/client/country',
+            'company_id' => $company_id
+        ]));
+        $this->context->endPanel();
+        ?>
+
 
 		</div>
 	</div>
