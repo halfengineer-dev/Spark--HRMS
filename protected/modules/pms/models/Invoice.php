@@ -749,38 +749,29 @@ class Invoice extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = $this . ' :State Changed to ' . $this->getState();
-        return $subject;
-    }
-
-    public function getContent($old_state)
-    {
-        $msg = ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
-        $msg .= $this->linkify();
-        return $msg;
+        return $this . ' : Changed';
     }
 
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
-
+        $subject = $this->getSubject();
+        $content = $this->getChangedContent($changedAttributes);
         if ($insert || $old_state != $this->state_id) {
-            $subject = $this->getSubject();
-            $content = $this->getContent($old_state);
+            $subject = $this . ' :State Changed to ' . $this->getState();
             switch ($this->state_id) {
                 case self::STATE_PAID:
 
-                    EmailQueue::sendEmailToAdmins([
-                        'subject' => $subject,
-                        'html' => $content
-                    ]);
                     break;
 
                 default:
                     break;
             }
         }
-
+        EmailQueue::sendEmailToAdmins([
+            'subject' => $subject,
+            'html' => $content
+        ]);
         return parent::afterSave($insert, $changedAttributes);
     }
 
@@ -808,19 +799,7 @@ class Invoice extends \app\components\TActiveRecord
             $msg = 'Create new ' . $this->label();
         else {
             $msg = 'Modified ' . $this->label();
-
-            foreach ($changedAttributes as $key => $change) {
-                if (! empty($change)) {
-                    if ($key == 'state_id') {
-                        $change = $this->getState();
-                    }
-                    if ($key == 'type_id') {
-                        $change = $this->type;
-                    }
-                    $list = self::attributeLabels();
-                    $msg .= " " . $list[$key] . " : $change ,";
-                }
-            }
+            $msg .= $this->getChangedContent($changedAttributes);
         }
 
         if ($this->hasAttribute('id')) {

@@ -67,13 +67,13 @@ class SearchController extends TController
                         return $this->redirect($model->getUrl());
                     }
                 }
-                
+
                 if ($searchModel == 'TR') {
                     if (($model = Request::findOne($id)) !== null) {
                         return $this->redirect($model->getUrl());
                     }
                 }
-                
+
                 if ($searchModel == 'User') {
                     if (($model = User::findOne($id)) !== null) {
                         return $this->redirect($model->getUrl());
@@ -157,19 +157,19 @@ class SearchController extends TController
             $formKey = StringHelper::basename($model);
 
             foreach ($attributes as $attribute) {
-                $query->andFilterWhere([
+                $query->orFilterWhere([
                     'like',
                     $attribute,
                     $q
                 ]);
                 $getParams[$formKey . '[' . $attribute . ']'] = $q;
-                break;
             }
             $count = $query->count();
             if ($count > 0) {
                 $item = [];
                 $item['title'] = $model::label(2) . '[' . $count . ']';
                 $item['url'] = (new $model())->getUrl('index', $getParams);
+                $item['$count'] = $count;
                 $items[] = $item;
             }
         }

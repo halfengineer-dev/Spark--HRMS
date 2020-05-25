@@ -13,7 +13,7 @@ body {
 	line-height: 23px;
 }
 
-.border tr td , th{
+.border tr td, th {
 	border: 1px solid #777;
 }
 </style>
@@ -38,10 +38,9 @@ $client = $model->client;
 						<!-- inner-table row start -->
 			<td width="40%" colspan="3" style="text-align: left;">
 				<div style="font-size: 20px;">
-				<p>Bill To:</p>
+					<p>Bill To:</p>
 					<b><?= $client->name;?></b>
-				</div>
-<b><?= $client->company_name;?></b><br>
+				</div> <b><?= $client->company_name;?></b><br>
 							<?=$client->address?><br>
 							Phone: <?=$client->phone?>
 	
@@ -49,7 +48,7 @@ $client = $model->client;
 			<td style="text-align: right;" width="60%">
 						<?php echo Html::img( $pdf ? $model->project->company->getImagePath():$model->project->company->getImageUrl(true),['width'=>'150']);?>
 						<div>
-						
+
 					<b><?php echo $model->project->company->legal_name?></b><br />
 							<?php echo $model->project->company->address?></div>
 			</td>
@@ -63,18 +62,24 @@ $client = $model->client;
 			<td style="text-align: right;" colspan="4" id="no-border">
 				<table class="border" width="50%" cellspacing="0" cellpadding="5">
 					<tr style="text-align: center;">
-						<th width="15%" style="white-space:nowrap;">Invoice no.</th>
-						<th  width="15%"  style="white-space:nowrap;">Date</th>
-						<?php if(isset( $model->gst)){?><th  width="15%" style="white-space:nowrap;">GST</th><?php }?>
-						<?php if(isset( $model->type)){?><th  width="15%" style="white-space:nowrap;">Type</th><?php }?>
-						<?php if(isset( $model->transaction)){?><th  width="15%" style="white-space:nowrap;">Transaction Number</th><?php }?>
+						<th width="15%" style="white-space: nowrap;">Invoice no.</th>
+						<th width="15%" style="white-space: nowrap;">Date</th>
+						<?php if(isset( $model->gst)){?><th width="15%"
+							style="white-space: nowrap;">GST</th><?php }?>
+						<?php if(isset( $model->type)){?><th width="15%"
+							style="white-space: nowrap;">Type</th><?php }?>
+						<?php if(isset( $model->transaction)){?><th width="15%"
+							style="white-space: nowrap;">Transaction Number</th><?php }?>
 					</tr>
 					<tr style="text-align: center;">
-						<td  style="white-space:nowrap;text-align: center;"><?= $model->code?></td>
-						<td  style="white-space:nowrap;text-align: center;"><?= \Yii::$app->formatter->asDate($model->invoiced_on, 'medium');?></td>
-						<?php if(isset( $model->gst)){?><td  style="white-space:nowrap;text-align: center;"><?= $model->gst?></td><?php }?>
-						<?php if(isset( $model->type)){?><td  style="white-space:nowrap;text-align: center;"><?= $model->getType()?></td><?php }?>
-						<?php if(isset( $model->transaction)){?><td  style="white-space:nowrap;text-align: center;"><?= $model->transaction?></td><?php }?>
+						<td style="white-space: nowrap; text-align: center;"><?= $model->code?></td>
+						<td style="white-space: nowrap; text-align: center;"><?= \Yii::$app->formatter->asDate($model->invoiced_on, 'medium');?></td>
+						<?php if(isset( $model->gst)){?><td
+							style="white-space: nowrap; text-align: center;"><?= $model->gst?></td><?php }?>
+						<?php if(isset( $model->type)){?><td
+							style="white-space: nowrap; text-align: center;"><?= $model->getType()?></td><?php }?>
+						<?php if(isset( $model->transaction)){?><td
+							style="white-space: nowrap; text-align: center;"><?= $model->transaction?></td><?php }?>
 						
 					</tr>
 
@@ -88,8 +93,8 @@ $client = $model->client;
 
 		<tr>
 			<td colspan="4" style="vertical-align: top;">
-				<table  cellpadding="5px" cellspacing="0" width="100%"
-					height="50%" class="border">
+				<table cellpadding="5px" cellspacing="0" width="100%" height="50%"
+					class="border">
 					<!-- description -->
 
 					<tr bgcolor="#e8e3e3">
@@ -100,8 +105,11 @@ $client = $model->client;
 					</tr>
 					<tr>
 
-						<td style="text-align: center; vertical-align: top; height: 400px;"><b><?php echo $model->project  ?></b> <br><?php echo $model->description?></td>
-						<td style="text-align: center; vertical-align: top; height: 120px;"> <?= $model->amountCurrency?></td>
+						<td
+							style="text-align: center; vertical-align: top; height: 400px;"><b><?php echo $model->project  ?></b>
+							<br><?php echo $model->description?></td>
+						<td
+							style="text-align: center; vertical-align: top; height: 120px;"> <?= $model->amountCurrency?></td>
 					</tr>
 
 					<tr>
@@ -130,13 +138,14 @@ $client = $model->client;
 			<td colspan="4"
 				style="color: #ff1a1a; padding: 2px; text-align: center; border-top: 1px solid #e6e6e6;"
 				width="100%" height="50px" align="center">
-				<p  style="text-align: center;">
+				<p style="text-align: center;">
             					<?= $model->getStateBadge()?></p>
 			</td>
 		</tr>
 
-		<tr style="text-align:center; clear: both; width: 100%;">
-			<td colspan="4" style="border-top: 1px solid #e6e6e6; text-align:center;"><p
+		<tr style="text-align: center; clear: both; width: 100%;">
+			<td colspan="4"
+				style="border-top: 1px solid #e6e6e6; text-align: center;"><p
 					style="margin-top: 40px;">This is a computer-generated document. No
 					signature is required.</p></td>
 		</tr>

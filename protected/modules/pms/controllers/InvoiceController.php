@@ -63,7 +63,8 @@ class InvoiceController extends TController
                             'ajax',
                             'export-pdf',
                             'preview',
-                            'transaction'
+                            'transaction',
+                            'report'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -96,22 +97,23 @@ class InvoiceController extends TController
             if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
-            
+
             $searchModel->project_id = $project->id;
             $params['Invoice']['project_id'] = $project->id;
+            $this->menu['report'] = [
+                'label' => '<span class="glyphicon glyphicon-report"></span>',
+                'title' => Yii::t('app', 'Report'),
+                'url' => [
+                    'report',
+                    'id' => $project->id
+                ]
+            ];
         }
 
         $dataProvider = $searchModel->search($params);
 
         $this->updateMenuItems($searchModel);
 
-        if (\yii::$app->request->isAjax && $id != null) {
-            return $this->renderAjax('_ajax-grid', [
-                'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider,
-                'menu' => $this->menu['add']
-            ]);
-        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -182,7 +184,7 @@ class InvoiceController extends TController
             if (! $project->isActive()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
-            
+
             $model->amount = $milestone->amount;
             $model->milestone_id = $milestone->id;
             $model->project_id = $milestone->project_id;
@@ -324,10 +326,37 @@ class InvoiceController extends TController
         exit();
     }
 
+    public function actionReport($id, $pdf = true)
+    {
+        if (! is_numeric($id)) {
+            throw new NotFoundHttpException('The requested project does not exist.');
+        }
+        $project = Project::findOne($id);
+        if (is_null($project)) {
+            throw new NotFoundHttpException('The requested project does not exist.');
+        }
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+
+        $html = $this->renderPartial('report', [
+            'project' => $project,
+            'pdf' => $pdf
+        ]);
+        if (! $pdf) {
+            return $html;
+        }
+        $mpdf = new TPdfWriter();
+
+        $mpdf->WriteHTML($html);
+
+        $mpdf->Output($project . '-invoices.pdf', 'D');
+    }
+
     public function actionExportPdf($id)
     {
         $model = $this->findModel($id);
-        $this->updateMenuItems($model);
+
         $html = $this->renderPartial('template', [
             'model' => $model,
             'pdf' => true

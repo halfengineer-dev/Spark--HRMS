@@ -20,12 +20,14 @@ use Yii;
 use yii\db\ActiveRecord;
 use yii\helpers\Url;
 use yii\web\UploadedFile;
+use app\components\helpers\TLogHelper;
 
 /**
  * This is the generic model class
  */
 class TBaseActiveRecord extends ActiveRecord
 {
+    use TLogHelper;
 
     public function isOwner()
     {
@@ -184,17 +186,29 @@ class TBaseActiveRecord extends ActiveRecord
         return false;
     }
 
-    public static function log($strings)
-    {
-        if (php_sapi_name() == "cli") {
-            echo get_called_class() . ' : ' . $strings . PHP_EOL;
-        } else {
-            Yii::debug($strings);
-        }
-    }
-
     public static function getSeconds($times)
     {
         return (strtotime($times) - strtotime('TODAY'));
+    }
+
+    public function getChangedContent($changedAttributes)
+    {
+        $msg = '';
+        foreach ($changedAttributes as $key => $change) {
+            if (! empty($change)) {
+
+                if ($key == 'state_id') {
+                    $change = $this->getStateOptions()[$this->oldAttributes[$key]] . '==>' . $this->getState();
+                } else if ($key == 'type_id') {
+                    $change = $this->getTypeOptions()[$this->oldAttributes[$key]] . '==>' . $this->gettype();
+                } else {
+                    $list = $this->attributeLabels();
+                    $change = $list[$key] . ' : ' . $change . '==>' . $this->oldAttributes[$key];
+                }
+
+                $msg .= $change . PHP_EOL;
+            }
+        }
+        return $msg;
     }
 }

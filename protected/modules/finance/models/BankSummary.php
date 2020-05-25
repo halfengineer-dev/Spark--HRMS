@@ -14,7 +14,6 @@ namespace app\modules\finance\models;
 use app\models\User;
 use app\modules\company\models\Bank as CompanyBank;
 use Yii;
-use yii\helpers\StringHelper;
 
 /**
  * This is the model class for table "tbl_finance_bank_summary".

@@ -11,6 +11,7 @@
  */
 namespace app\modules\pms\models;
 
+use app\models\EmailQueue;
 use app\models\User;
 use app\modules\finance\models\Currency;
 use Yii;
@@ -481,25 +482,29 @@ class Milestone extends \app\components\TActiveRecord
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
-            $sub = $this->getSubject();
+            $subject = $this->getSubject();
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_NSY:
                     $sub = 'New Milestone : ' . $this->id . $this->title;
                     $content = 'A New Milestone[' . $this->id . ']' . $this->title . ' has been created ';
-                    $this->project->sendMailToTeam($sub, $content);
+                    $this->project->sendMailToTeam($subject, $content);
                     break;
                 case self::STATE_COMPLETED:
-                    $this->project->sendMailToTeam($sub, $content);
+                    $this->project->sendMailToTeam($subject, $content);
                     break;
                 case self::STATE_INCOMPLETE:
-                    $this->project->sendMailToTeam($sub, $content);
+                    $this->project->sendMailToTeam($subject, $content);
                     break;
                 case self::STATE_ONGOING:
-                    $this->project->sendMailToTeam($sub, $content);
+                    $this->project->sendMailToTeam($subject, $content);
                     break;
             }
         }
+        EmailQueue::sendEmailToAdmins([
+            'subject' => 'Modified',
+            'html' => $this->getChangedContent($changedAttributes)
+        ]);
         return parent::afterSave($insert, $changedAttributes);
     }
 
@@ -637,7 +642,7 @@ class Milestone extends \app\components\TActiveRecord
             ]);
         }
 
-        if (isset($is_extended )) {
+        if (isset($is_extended)) {
             $query->andWhere([
                 'is_extended' => $is_extended
             ]);
@@ -649,8 +654,8 @@ class Milestone extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
-        
-        //self::logQuery($query);
+
+        // self::logQuery($query);
         return self::getTotalAmount($query);
     }
 
@@ -723,5 +728,20 @@ class Milestone extends \app\components\TActiveRecord
         }
 
         return $valid;
+    }
+
+    protected function processFeed($insert, $changedAttributes)
+    {
+        if ($insert)
+            $msg = 'Create new ' . $this->label();
+        else {
+            $msg = 'Modified ' . $this->label();
+
+            $msg .= $this->getChangedContent($changedAttributes);
+        }
+
+        if ($this->hasAttribute('id')) {
+            $this->updateFeeds($msg);
+        }
     }
 }
