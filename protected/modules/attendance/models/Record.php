@@ -696,6 +696,8 @@ class Record extends \app\components\TActiveRecord
 
     public static function sync($date)
     {
+        self::log(__FUNCTION__ . ' Syncing Attendance :' . $date);
+
         $active_users = User::find()->alias('u')->joinWith('profile as p');
         $active_users->andWhere([
             '!=',

@@ -45,8 +45,11 @@ class RecordController extends TConsoleController
     public function actionSync()
     {
         $date = $this->date != null ? $this->date : date('Y-m-d');
-        
-        self::log(__FUNCTION__ . ' Syncing Attendance :' . $date);
+
+        self::log(__FUNCTION__ . ' command  :' . $date);
+        // sync for yesterday as well
+        $previousDay = date('Y-m-d', strtotime('-1 day ', strtotime($date)));
+        Record::sync($previousDay);
         Record::sync($date);
     }
 
@@ -187,11 +190,11 @@ class RecordController extends TConsoleController
 
     public function actionSyncMonth($ym = '2020-01')
     {
-        $today = strtotime(date('Y-m-d'));
+        $today = date('Y-m-d');
         self::log("Attendence for month :" . $ym);
 
-        for ($i = 1; $i <= 31; $i ++) {
-            $date = sprintf("%s%02d%", $ym, $i);
+        for ($i = 24; $i <= 31; $i ++) {
+            $date = sprintf("%s-%02d", $ym, $i);
             self::log("Updating Attendence for date :" . $date);
             if ($date == $today) {
                 break;
