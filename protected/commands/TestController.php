@@ -56,11 +56,9 @@ class TestController extends TConsoleController
         'app\modules\poll\models\Response'
     ];
 
-    public static function log($string)
-    {
-        echo $string . PHP_EOL;
-    }
-
+    /**
+     * reset data.
+     */
     public function actionIndex()
     {
         $this->actionClean();

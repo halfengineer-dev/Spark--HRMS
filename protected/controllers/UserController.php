@@ -11,9 +11,6 @@
  */
 namespace app\controllers;
 
-use Adldap\AdldapException;
-use Adldap\Models\UserPasswordIncorrectException;
-use Adldap\Models\UserPasswordPolicyException;
 use Imagine\Image\ManipulatorInterface;
 use app\components\TActiveForm;
 use app\components\TController;
@@ -651,21 +648,9 @@ class UserController extends TController
             $model->last_password_change = date('Y-m-d h:i:s');
             $model->generateAuthKey();
             if ($model->save()) {
-                $msg = 'Password Changed';
+                
                 if (defined('ENABLE_LDAP')) {
-                    $user = $model->ldapFindUser();
-                    if ($user) {
-                        try {
-
-                            $user->changePassword($newModel->oldPassword, $newModel->newPassword, true);
-                        } catch (AdldapException $e) {
-                            $msg = $e->getMessage();
-                        } catch (UserPasswordIncorrectException $e) {
-                            $msg = $e->getMessage();
-                        } catch (UserPasswordPolicyException $e) {
-                            $msg = $e->getMessage();
-                        }
-                    }
+                    $msg = $model->ldapChangePassword($newModel->oldPassword, $newModel->newPassword);
                 }
                 Yii::$app->getSession()->setFlash('success', $msg);
                 return $this->redirect([

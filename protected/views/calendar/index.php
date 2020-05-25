@@ -1,7 +1,6 @@
 <?php
-use yii\jui\Tabs;
-use yii\helpers\Url;
 use app\models\User;
+use yii\helpers\Url;
 ?>
 <div class="wrapper">
 	<div class="card">

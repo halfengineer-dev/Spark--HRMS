@@ -62,7 +62,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
-use app\base\LdapUserTrait;
+use app\components\ldap\LdapUserTrait;
 
 /**
  * This is the model class for table "tbl_user".
