@@ -107,21 +107,21 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 		<div class="card-body">
     <?php
-
-    echo \app\components\TDetailView::widget([
-        'id' => 'identity-detail-view',
-        'model' => $model->identity,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
-        'attributes' => [
-            // 'id',
-            'adhaar_number',
-            'contact_no',
-            'passport_no',
-            'pan_number',
-            'epf_number',
-            'esi_number',
+    if (isset($model->identity)) {
+        echo \app\components\TDetailView::widget([
+            'id' => 'identity-detail-view',
+            'model' => $model->identity,
+            'options' => [
+                'class' => 'table table-bordered'
+            ],
+            'attributes' => [
+                // 'id',
+                'adhaar_number',
+                'contact_no',
+                'passport_no',
+                'pan_number',
+                'epf_number',
+                'esi_number',
             /* [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
@@ -132,13 +132,15 @@ $this->params['breadcrumbs'][] = (string) $model;
 			'value' => $model->getStateBadge(),],*/
             'created_on:datetime',
 
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('created_by_id')
+                [
+                    'attribute' => 'created_by_id',
+                    'format' => 'raw',
+                    'value' => $model->identity->getRelatedDataLink('created_by_id')
+                ]
             ]
-        ]
-    ])?>
+        ]);
+    }
+    ?>
     </div>
 	</div>
   <?php
