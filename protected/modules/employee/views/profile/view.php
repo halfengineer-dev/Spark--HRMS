@@ -135,7 +135,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
-                'value' => $model->identity->getRelatedDataLink('created_by_id')
+                'value' => $model->getRelatedDataLink('created_by_id')
             ]
         ]
     ])?>

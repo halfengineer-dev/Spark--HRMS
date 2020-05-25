@@ -58,15 +58,7 @@
 		"yiisoft/yii2-gii" : "*",
 		"yiisoft/yii2-faker" : "*",
 		"guzzlehttp/guzzle" : "*",
-		"codeception/codeception" : "*",
-		"phpunit/phpunit" : "*",
-		"codeception/verify" : "*"
-	},
-	"config" : {
-		"process-timeout" : 1800,
-		"fxp-asset" : {
-			"enabled" : false
-		}
+		"codeception/codeception" : "*"
 	},
 	"repositories" : [{
 			"type" : "composer",
