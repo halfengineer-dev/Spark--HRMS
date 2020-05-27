@@ -384,19 +384,9 @@ class Document extends \app\components\TActiveRecord
         return Html::encode($user->full_name);
     }
 
-    public function getdepartment()
+    public function getDepartment()
     {
-        $user = User::findOne([
-            'id' => $this->employee_id,
-            'state_id' => User::STATE_ACTIVE
-        ]);
-        if ($user != null) {
-            $salary = $user->lastSalary();
-            if ($salary != null && $user->department != null) {
-                return Html::encode($user->department);
-            }
-        }
-        return $user->profile->department;
+        return $this->employee->user->department;
     }
 
     public function getJoiningDate()
