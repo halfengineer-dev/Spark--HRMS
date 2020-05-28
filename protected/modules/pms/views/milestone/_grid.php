@@ -57,6 +57,7 @@ if (User::isAdmin()) {
                 }
             ],
             [
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'Total Tasks',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -64,6 +65,7 @@ if (User::isAdmin()) {
                 }
             ],
             [
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'Pending Tasks',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -71,7 +73,10 @@ if (User::isAdmin()) {
                 }
             ],
             'is_extended:boolean',
-            'estimatedTime',
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'attribute' => 'estimated_time'
+            ],
             /* 'description:html',*/
             /* 'planned_start_date:date',*/
             'planned_end_date:date',

@@ -747,18 +747,13 @@ class Invoice extends \app\components\TActiveRecord
         return $amount;
     }
 
-    public function getSubject()
-    {
-        return $this . ' : Changed';
-    }
-
     public function afterSave($insert, $changedAttributes)
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
-        $subject = $this->getSubject();
+
         $content = $this->getChangedContent($changedAttributes);
         if ($insert || $old_state != $this->state_id) {
-            $subject = $this . ' :State Changed to ' . $this->getState();
+
             switch ($this->state_id) {
                 case self::STATE_PAID:
 
@@ -769,7 +764,7 @@ class Invoice extends \app\components\TActiveRecord
             }
         }
         EmailQueue::sendEmailToAdmins([
-            'subject' => $subject,
+            'subject' => empty($changedAttributes) ? 'created' . $this : 'Modified:' . $this,
             'html' => $content . $this->linkify()
         ]);
         return parent::afterSave($insert, $changedAttributes);

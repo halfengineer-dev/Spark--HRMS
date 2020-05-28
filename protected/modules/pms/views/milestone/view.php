@@ -44,7 +44,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             'code',
-            'estimatedTime',
+            'estimated_time',
             // 'title',
             [
                 'attribute' => 'project_id',

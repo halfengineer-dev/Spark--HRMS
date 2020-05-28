@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use app\models\User;
 use yii\helpers\Html;
+use kartik\time\TimePicker;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Milestone */
@@ -75,7 +76,7 @@ echo $form->field($model, 'estimated_time')
 // 'format' => 'HH:ii',
 // 'autoclose' => true,
 // 'showMeridian' => false,
-// 'defaultTime' => '00:30'
+// 'defaultTime' => '10:00'
 // ]
 // ]);
 ?> 
