@@ -770,7 +770,7 @@ class Invoice extends \app\components\TActiveRecord
         }
         EmailQueue::sendEmailToAdmins([
             'subject' => $subject,
-            'html' => $content
+            'html' => $content . $this->linkify()
         ]);
         return parent::afterSave($insert, $changedAttributes);
     }

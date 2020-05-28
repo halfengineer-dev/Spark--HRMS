@@ -486,7 +486,7 @@ class Milestone extends \app\components\TActiveRecord
             $content = $this->getContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_NSY:
-                    $sub = 'New Milestone : ' . $this->id . $this->title;
+                    $subject = 'New Milestone : ' . $this->id . $this->title;
                     $content = 'A New Milestone[' . $this->id . ']' . $this->title . ' has been created ';
                     $this->project->sendMailToTeam($subject, $content);
                     break;
@@ -502,16 +502,15 @@ class Milestone extends \app\components\TActiveRecord
             }
         }
         EmailQueue::sendEmailToAdmins([
-            'subject' => 'Modified',
-            'html' => $this->getChangedContent($changedAttributes)
+            'subject' => 'Modified:' . $this,
+            'html' => $this->getChangedContent($changedAttributes) . $this->linkify()
         ]);
         return parent::afterSave($insert, $changedAttributes);
     }
 
     public function getSubject()
     {
-        $subject = $this . ' :State Changed to ' . $this->getState();
-        return $subject;
+        return $this . ' :State Changed to ' . $this->getState();
     }
 
     public function getContent($old_state)
