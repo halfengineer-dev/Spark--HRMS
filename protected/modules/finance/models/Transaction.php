@@ -380,8 +380,12 @@ class Transaction extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
 
+        if ($old_state == self::STATE_COMPLETED && ! User::isAdmin()) {
+            $this->addError('amount', 'Cannot be upodated in paid state.');
+            return false;
+        }
         return true;
     }
 
