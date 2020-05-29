@@ -196,16 +196,15 @@ class TBaseActiveRecord extends ActiveRecord
         $msg = '';
         foreach ($changedAttributes as $key => $change) {
             if (! empty($change)) {
-                $old = $this->oldAttributes[$key];
 
                 $list = $this->attributeLabels();
 
                 if ($key == 'state_id') {
-                    $change = $list[$key] . ' : ' . $this->getStateOptions()[$old] . '==>' . $this->getState();
+                    $change = $list[$key] . ' : ' . $this->getStateOptions()[$change] . '==>' . $this->getState();
                 } else if ($key == 'type_id') {
-                    $change = $list[$key] . ' : ' . $this->getTypeOptions()[$old] . '==>' . $this->gettype();
+                    $change = $list[$key] . ' : ' . $this->getTypeOptions()[$change] . '==>' . $this->gettype();
                 } else {
-                    $change = $list[$key] . ' : ' . $old . '==>' . $change;
+                    $change = $list[$key] . ' : ' . $change . '==>' . $this->$key;
                 }
 
                 $msg .= $change . PHP_EOL;
