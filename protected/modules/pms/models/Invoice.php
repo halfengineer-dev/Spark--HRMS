@@ -397,8 +397,13 @@ class Invoice extends \app\components\TActiveRecord
         if (\Yii::$app instanceof yii\console\Application) {
             return true;
         }
-
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+
+        if ($old_state == self::STATE_PAID && ! User::isAdmin()) {
+            $this->addError('amount', 'Cannot be upodated in paid state.');
+            return false;
+        }
+
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PAID:
