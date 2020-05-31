@@ -69,7 +69,8 @@ class TeamController extends TController
                     ],
                     [
                         'actions' => [
-                            'todo-all'
+                            'todo-all',
+                            
                         ],
                         'allow' => true,
                         'ranks' => [

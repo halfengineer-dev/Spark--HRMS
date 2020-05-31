@@ -2022,23 +2022,15 @@ class Project extends \app\components\TActiveRecord
             ])
                 ->sum('estimated_time');
 
-            if ($projectTaskTime > 0) {
+            if ($team->user->isActive() && $projectTaskTime > 0) {
                 continue;
             }
 
-            $teamDuplicacy = Team::find()->where([
-                'project_id' => $this->id,
-                'user_id' => $team->user_id
-            ])->count();
 
-            self::log($teamDuplicacy . " teamDuplicacy");
-            if ($teamDuplicacy <= 1) {
-                continue;
-            }
 
             $status = $team->user->getPmsLastProjectStatus();
 
-            if ($status != null) {
+            if ($team->user->isActive() && $status != null) {
 
                 self::log('Last Worked on ' . $status->date);
 
@@ -2046,7 +2038,16 @@ class Project extends \app\components\TActiveRecord
                     continue;
                 }
             }
-
+            
+            $teamDuplicacy = Team::find()->where([
+                'project_id' => $this->id,
+                'user_id' => $team->user_id
+            ])->count();
+            
+            self::log($teamDuplicacy . " teamDuplicacy");
+            if ($team->user->isActive() && $teamDuplicacy <= 1) {
+                continue;
+            }
             self::log($team->user_id . " user will be deleted");
             $count ++;
             $team->delete();

@@ -21,6 +21,7 @@ use app\base\TDashboard;
 use app\models\User;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\qa\models\Request;
+use app\modules\todo\widgets\TodoFormListWidget;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -53,7 +54,7 @@ if (User::isAdmin()) {
 		</div>
 	</div>
 
-
+<?= TodoFormListWidget::widget(['page' => 5]); ?>
 	<div class="clearfix"></div>
 <?php
 echo TDashboard::widget([
