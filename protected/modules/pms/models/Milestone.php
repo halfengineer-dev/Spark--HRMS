@@ -502,7 +502,7 @@ class Milestone extends \app\components\TActiveRecord
             }
         }
         EmailQueue::sendEmailToAdmins([
-            'subject' => empty($changedAttributes) ? 'created' . $this : 'Modified:' . $this,
+            'subject' => $insert ? 'Created: ' . $this : 'Modified: ' . $this,
             'html' => $this->getChangedContent($changedAttributes) . $this->linkify()
         ]);
         return parent::afterSave($insert, $changedAttributes);
