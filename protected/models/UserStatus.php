@@ -50,7 +50,7 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) "UserStatus:" . $this->date . " [ " . date('l', strtotime($this->date)) . " ] by " . $this->createdBy->full_name;
+        return (string) "UserStatus:" . $this->date . " [ " . date('l', strtotime($this->date)) . " ] by " . $this->createdBy;
     }
 
     public function isAllowed()
