@@ -126,13 +126,13 @@ class CalendarController extends TController
         $relieves = Relieve::find()->where([
             '>=',
             'last_working_date',
-            date('Y-m')
+            date('Y-m') . '-01'
         ]);
 
         $clearance = Relieve::find()->where([
             '>=',
             'settlement_date',
-            date('Y-m')
+            date('Y-m') . '-01'
         ]);
         $events = [];
         foreach ($relieves->each() as $model) {
