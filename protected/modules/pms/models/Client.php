@@ -746,7 +746,12 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
             'from' => 'alternate_email'
         ]);
     }
+
     public static function checkExt($file)
     {}
 
+    public static function parseEmail(Email $model)
+    {
+        return null;
+    }
 }
