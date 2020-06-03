@@ -92,8 +92,7 @@ class AgreementController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
-            if (!$project->isAllowed())
-            {
+            if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $searchModel->project_id = $project->id;
@@ -149,12 +148,11 @@ class AgreementController extends TController
                 'view',
                 'id' => $agreement->id
             ]);
-        } else {
-            $model = new Agreement();
         }
+        $model = new Agreement();
+
         $model->loadDefaultValues();
         $model->state_id = Agreement::STATE_INACTIVE;
-
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -168,9 +166,9 @@ class AgreementController extends TController
         if ($model->load($post)) {
 
             $model->title = Html::encode($project->title) . '_SLA';
-            $output = $this->preview($id, true, $post['Agreement']);
+
             if ($model->content == null) {
-                $model->content = $output;
+                $model->content = $this->preview($id, true, $post['Agreement']);
             }
             $model->save();
             return $this->redirect($model->getUrl('update', $model->id));
@@ -215,6 +213,7 @@ class AgreementController extends TController
 
         if ($ret)
             return $output;
+        echo $output;
     }
 
     public function actionPdf($id)

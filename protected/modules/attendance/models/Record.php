@@ -821,7 +821,7 @@ class Record extends \app\components\TActiveRecord
         $total_time = 0;
 
         if ($status->state_id == UserStatus::STATE_APPROVED) {
-            $total_time = $status->work_time;
+            $total_time = $status->final_time;
         }
 
         if ($status->date == date('Y-m-d')) {

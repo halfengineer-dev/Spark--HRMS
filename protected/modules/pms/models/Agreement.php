@@ -90,12 +90,16 @@ class Agreement extends \app\components\TActiveRecord
         ];
     }
 
+    const TYPE_SLA = 0;
+    const TYPE_EXECUTION_PLAN =1;
+    const TYPE_REPORT = 2;
+    
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "TYPE_SLA",
+            "TYPE_EXECUTION_PLAN",
+            "TYPE_REPORT"
         ];
     }
 
