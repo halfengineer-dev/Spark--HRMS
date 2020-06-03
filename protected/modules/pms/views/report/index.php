@@ -127,29 +127,29 @@ $form = TActiveForm::begin([
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('company_id');
                 }
-            ], */
+            ], 
             [
                 'attribute' => 'progress_id',
                 'value' => function ($data) {
                     return $data->progress_id;
                 }
-            ],
+            ],*/
             [
-                'header' => '<a>Performance</a>',
+                'header' => '<a>Perf.</a>',
                 'value' => function ($data) {
                     return $data->getPerformance();
                 }
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>Total Hours</a>',
+                'header' => '<a>Total (Hrs)</a>',
                 'value' => function ($data) {
                     return $data->getTotalTime();
                 }
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>Open Tasks</a>',
+                'header' => '<a>Tasks</a>',
                 'value' => function ($data) {
                     return $data->getOpenTasksCount();
                 }
@@ -160,14 +160,14 @@ $form = TActiveForm::begin([
                     return $data->getPendingProjectStatuses();
                 }
             ],
-            [
-                'attribute' => 'planned_end_date',
-                // 'type' => 'timeago',
-                'filter' => false
-            ],
+//             [
+//                 'attribute' => 'planned_end_date',
+//                 // 'type' => 'timeago',
+//                 'filter' => false
+//             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>All (USD)</a>',
+                'header' => '<a>All($)</a>',
                 'filter' => false,
                 'visible' => (! $client_id),
                 'value' => function ($data) {
@@ -177,7 +177,7 @@ $form = TActiveForm::begin([
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>UnPaid (USD)</a>',
+                'header' => '<a>UnPaid($)</a>',
                 'filter' => false,
                 'visible' => (! $client_id),
                 'value' => function ($data) {
@@ -187,7 +187,7 @@ $form = TActiveForm::begin([
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>Expected (USD)</a>',
+                'header' => '<a>Exp.($)</a>',
                 'filter' => false,
                 'visible' => (! $client_id),
                 'value' => function ($data) {

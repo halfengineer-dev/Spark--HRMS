@@ -373,7 +373,7 @@ class Feed extends \app\components\TActiveRecord
         return $model->save();
     }
 
-    public static function getRecentFeeds($project_id = null, $page = null)
+    public static function getRecentFeeds($project_id = null, $page = 20)
     {
         $query = Feed::find()->cache();
 
@@ -395,7 +395,7 @@ class Feed extends \app\components\TActiveRecord
         return new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
-                'pageSize' => 20
+                'pageSize' => $page
             ],
             'sort' => [
                 'defaultOrder' => [
