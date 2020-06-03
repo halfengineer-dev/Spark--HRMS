@@ -86,16 +86,26 @@ a, button {
 }
 
 .fade
+
+
 :not
+
  
+
 (
 .show
+
  
+
 )
 {
 opacity
+
+
 :
+
  
+
 1;
 }
 .mb-10 {
@@ -434,7 +444,7 @@ ul.pagination {
 	color: #fff;
 	border-radius: 0;
 	display: block;
-	padding: 10px 15px;
+	padding: 6px 15px;
 }
 
 .side-navigation>li>a:hover, .side-navigation>li>a:active {
@@ -492,7 +502,7 @@ ul.pagination {
 	color: #fff;
 	font-size: 11px;
 	display: block;
-	padding: 10px 5px 10px 50px;
+	padding: 6px 5px 6px 50px;
 	-moz-transition: all 0.2s ease-out 0s;
 	-webkit-transition: all 0.2s ease-out 0s;
 	transition: all 0.2s ease-out 0s;
