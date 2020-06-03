@@ -27,30 +27,26 @@ class UserStatus extends UserStatusModel
             [
                 [
                     'id',
-                    'work_time',
-                    'extra_time',
-                    'final_time',
+                    // 'work_time',
+                    // 'extra_time',
+                    // 'final_time',
                     'state_id',
                     'type_id'
                 ],
                 'integer'
             ],
+
             [
                 'created_by_id',
-                'integer',
-                'when' => function ($model) {
-                    return is_numeric($model->created_by_id);
-                }
+                'string'
             ],
             [
                 [
                     'date',
-                    'work_done',
-                    'work_pending',
-                    'extra_work',
-                    'created_on',
-                    'department_id',
-                    'created_by_id',
+                    // 'work_done',
+                    // 'work_pending',
+                    // 'extra_work',
+                    'created_on'
                 ],
                 'safe'
             ]
@@ -97,24 +93,18 @@ class UserStatus extends UserStatusModel
         }
 
         $query->andFilterWhere([
-            't.work_time' => $this->work_time,
-            't.extra_time' => $this->extra_time,
-            't.final_time' => $this->final_time,
+            // 't.work_time' => $this->work_time,
+            // 't.extra_time' => $this->extra_time,
+            // 't.final_time' => $this->final_time,
             't.state_id' => $this->state_id,
             't.type_id' => $this->type_id
         ]);
 
-        if (is_numeric($this->created_by_id)) {
-            $query->andFilterWhere([
-                'u.id' => $this->created_by_id
-            ]);
-        } else {
-            $query->andFilterWhere([
-                'like',
-                'u.full_name',
-                $this->created_by_id
-            ]);
-        }
+        $query->andFilterWhere([
+            'like',
+            'u.full_name',
+            $this->created_by_id
+        ]);
 
         $query->andFilterWhere([
             'like',
@@ -128,27 +118,12 @@ class UserStatus extends UserStatusModel
         ])
             ->andFilterWhere([
             'like',
-            't.work_done',
-            $this->work_done
-        ])
-            ->andFilterWhere([
-            'like',
-            't.work_pending',
-            $this->work_pending
-        ])
-            ->andFilterWhere([
-            'like',
-            't.extra_work',
-            $this->extra_work
-        ])
-            ->andFilterWhere([
-            'like',
             't.created_on',
             $this->created_on
         ]);
-        $query->andFilterWhere([
-            'u.type_id' => $this->department_id
-        ]);
+        // $query->andFilterWhere([
+        // 'u.type_id' => $this->department_id
+        // ]);
 
         return $dataProvider;
     }

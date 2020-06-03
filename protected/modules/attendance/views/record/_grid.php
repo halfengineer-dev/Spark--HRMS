@@ -32,10 +32,12 @@ if (User::isAdmin()) {
 <div class="row">
 	<div class="col-md-3">
 		<label>Company</label>
-         <?php echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()->all(), 'id', 'title'));
-            ?>
+         <?php
+
+echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()->all(), 'id', 'title'));
+        ?>
         </div>
-        <div class="col-md-9">
+	<div class="col-md-9">
 				 <?php
     $form = TActiveForm::begin([
         'id' => 'my-submit-form',
@@ -47,12 +49,12 @@ if (User::isAdmin()) {
     ]);
     ?>
     <div class="row">
-            <div class="col-md-6">
-        		
-        
-        			<label>Month</label> <br>
+			<div class="col-md-6">
+
+
+				<label>Month</label> <br>
                     <?php
-        
+
                     echo DatePicker::widget([
                         'name' => 'date',
                         'attribute' => 'date',
@@ -70,22 +72,24 @@ if (User::isAdmin()) {
                     ]);
                     ?>>
         </div>
-        <div class="col-md-3">
+			<div class="col-md-3">
         
-        	<?php echo '&nbsp; &nbsp';
-                    echo Html::submitButton(Yii::t('app', 'Export'), [
-                        'id' => 'my-submit-form-submit',
-                        'class' => 'btn btn-success'
-                    ]);
-                    ?>   
+        	<?php
+
+echo '&nbsp; &nbsp';
+        echo Html::submitButton(Yii::t('app', 'Export'), [
+            'id' => 'my-submit-form-submit',
+            'class' => 'btn btn-success'
+        ]);
+        ?>   
               
         
         	</div>
-    
-    </div>
-		
 
-</div>
+		</div>
+
+
+	</div>
 </div>
 <?php TActiveForm::end(); ?>
         
@@ -149,6 +153,7 @@ if (User::isAdmin()) {
             'is_verified:boolean',
             [
                 'header' => '<a>User Status</a>',
+                'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getStatus();
                 }

@@ -206,17 +206,17 @@ class RecordController extends TConsoleController
 
     public function actionUnlock()
     {
-        self::log(__FUNCTION__ . 'Locking Attendance');
-        $date = date('Y-m', strtotime('-30 days'));
+        $date = $this->date != null ? $this->date : date('Y-m-d', strtotime('-1 days'));
+
+        self::log(__FUNCTION__ . 'Locking Attendance ' . $date);
 
         $records = Record::find()->where([
             'is_verified' => Record::IS_VERIFIED
         ])->andWhere([
-            '>=',
+            '=',
             'day',
-            $date . '-01'
+            $date
         ]);
-        self::log('Getting Attendance of date ' . $date);
 
         foreach ($records->each() as $record) {
             self::log('Unlock Verify Attendance of user ' . $record->user_id . ' for date ' . $record->day);
@@ -228,7 +228,7 @@ class RecordController extends TConsoleController
         }
     }
 
-    public function actionUnlockAttendance()
+    public function actionUnlockMonth()
     {
         self::log(__FUNCTION__ . ' UnLocking Attendance');
 

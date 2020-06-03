@@ -520,11 +520,15 @@ class Record extends \app\components\TActiveRecord
 
             if ($out_time > $in_time) {
                 $this->total_time = (integer) $out_time - (integer) $in_time;
-                return $this->total_time;
+            }
+            $status = $this->userStatus;
+            if ($this->total_time == 0 && $status && $status->state_id == UserStatus::STATE_APPROVED) {
+
+                $this->total_time = $status->work_time;
             }
         }
 
-        return 0;
+        return $this->total_time;
     }
 
     public static function getPresentEmployees()
@@ -620,13 +624,10 @@ class Record extends \app\components\TActiveRecord
      */
     public function getStatus()
     {
-        $status = UserStatus::find()->where([
-            'date' => $this->day,
-            'created_by_id' => $this->user_id
-        ])->one();
+        $status = $this->userStatus;
 
         if ($status != null) {
-            return "Sent";
+            return $status->getStateBadge();
         } else {
             return "Not Sent";
         }
@@ -787,6 +788,21 @@ class Record extends \app\components\TActiveRecord
         self::log($attendence . "Checking Attandance : " . $attendence->getState());
     }
 
+    public function syncUserAttendance()
+    {
+        if ($this->type_id != self::TYPE_MANUAL && ! $this->is_verified) {
+
+            $this->getInTimeOptions();
+            $this->getOutTimeOptions();
+            $this->getTotalTime();
+
+            $this->state_id = $this->updateAttendanceState();
+
+            $this->save();
+        }
+        return $this;
+    }
+
     public static function getRecordCount($userId, $state, $date)
     {
         $records = Record::find()->where([
@@ -868,21 +884,6 @@ class Record extends \app\components\TActiveRecord
         return $model;
     }
 
-    public function syncUserAttendance()
-    {
-        if ($this->type_id != self::TYPE_MANUAL && ! $this->is_verified) {
-
-            $this->getInTimeOptions();
-            $this->getOutTimeOptions();
-            $this->getTotalTime();
-
-            $this->state_id = $this->updateAttendanceState();
-
-            $this->save();
-        }
-        return $this;
-    }
-
     public function updateAttendanceState()
     {
         $state_id = self::STATE_ABSENT;
@@ -892,14 +893,15 @@ class Record extends \app\components\TActiveRecord
             // Attendance if is holiday and record is there
         }
         $roaster = $this->getRoaster();
-        /*
-         * if ($roaster->no_saturday_working >= 0) {
-         * if (($this->getMonthPresentSaturday() > $roaster->no_saturday_working) $roaster->is_payable == Roaster::PAYABLE) {
-         * $this->state_id = $this->getSaturdayAttendanceState();
-         * }
-         * $this->state_id = $this->updateAttendanceState();
-         * }
-         */
+
+        // if ($roaster->no_saturday_working >= 0) {
+        // if (($this->getMonthPresentSaturday() > $roaster->no_saturday_working)) {
+        // if ($roaster->is_payable == Roaster::PAYABLE) {
+        // $this->state_id = $this->getSaturdayAttendanceState();
+        // }
+        // $this->state_id = $this->updateAttendanceState();
+        // }
+        // }
 
         if ($this->isWeekend()) {
             $state_id = Record::STATE_WEEKLY_OFF;
@@ -1040,8 +1042,7 @@ class Record extends \app\components\TActiveRecord
     public function getUserStatus()
     {
         return UserStatus::find()->where([
-            'created_by_id' => $this->user_id
-        ])->andWhere([
+            'created_by_id' => $this->user_id,
             'date' => $this->day
         ]);
     }

@@ -48,7 +48,7 @@ use yii\widgets\Pjax;
             ],
             [
                 'header' => '<a>Attendance</a>',
-                'attribute' => 'created_by_id',
+                'attribute' => 'attendance',
                 'format' => 'raw',
                 'value' => function ($data) {
                     $record = $data->createdBy->getUserAttendance($data->date);

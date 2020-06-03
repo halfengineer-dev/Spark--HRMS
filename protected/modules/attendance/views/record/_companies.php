@@ -200,6 +200,7 @@ $form = TActiveForm::begin([
             'is_verified:boolean',
             [
                 'header' => '<a>User Status</a>',
+                'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getStatus();
                 }

@@ -80,7 +80,7 @@ class StatusController extends TConsoleController
         $query = User::findActive();
         $query->andWhere([
             '!=',
-            'u.role_id',
+            'role_id',
             User::ROLE_ADMIN
         ]);
 

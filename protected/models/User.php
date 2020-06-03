@@ -158,7 +158,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $name = $this->full_name . ' [' . $this->department . ']';
         if (! $this->isActive()) {
-            $name .= $this->getStateBadge();
+            $name .= ' [' . $this->getState() . ']';
         }
         return (string) $name;
     }
