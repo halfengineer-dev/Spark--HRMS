@@ -25,20 +25,21 @@ class BankController extends TConsoleController
 {
 
     public $limit = 1;
-    
+
     public function options($actionID)
     {
         return TArrayHelper::merge(parent::options($actionID), [
             'limit'
         ]);
     }
-    
+
     public function optionAliases()
     {
         return TArrayHelper::merge(parent::optionAliases(), [
             'l' => 'limit'
         ]);
     }
+
     /**
      * Sync all ICICI Bank accounts
      *
@@ -216,12 +217,12 @@ class BankController extends TConsoleController
     }
 
     /**
-     * Bank Process Transcations 
+     * Bank Process Transcations
      *
      * @param integer $id
      * @return number
      */
-    public function actionProcess()
+    public function actionProcess($id = null)
     {
         $query = Transaction::find();
 
@@ -229,6 +230,11 @@ class BankController extends TConsoleController
             'state_id' => Transaction::STATE_NEW
         ]);
 
+        if ($id !== null && is_numeric($id)) {
+            $query->andWhere([
+                'id' => $id
+            ]);
+        }
         $query->andWhere([
             '>=',
             'due_on',
@@ -250,7 +256,7 @@ class BankController extends TConsoleController
             if ($bank == null) {
                 return 0;
             }
-       
+
             $api = new ICICIbankApi([
                 // 'modeUAT' => $this->dryRun ? 1 : 0,
                 'params' => [
@@ -298,7 +304,7 @@ class BankController extends TConsoleController
     }
 
     /**
-     * Bank check  Transcations status 
+     * Bank check Transcations status
      *
      * @param integer $id
      * @return number
@@ -347,7 +353,6 @@ class BankController extends TConsoleController
                         if (isset($out['UTRNUMBER'])) {
                             $model->transaction = $out['UTRNUMBER'];
                         }
-                        
                     }
                     if (strtoupper($out['STATUS']) == 'FAILURE') {
                         $model->state_id = Transaction::STATE_FAILED;
