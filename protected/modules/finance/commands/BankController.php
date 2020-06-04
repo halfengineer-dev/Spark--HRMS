@@ -275,7 +275,7 @@ class BankController extends TConsoleController
                     'PAYEENAME' => $model->title,
                     'REMARKS' => $model->title, // $model->remarks,
                     'UNIQUEID' => $model->getBankUniqueID(),
-                    'TXNTYPE' => 'TPA'
+                    'TXNTYPE' => 'RGS'
                 ]);
 
                 var_dump($out);

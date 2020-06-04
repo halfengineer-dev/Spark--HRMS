@@ -111,6 +111,7 @@ class ICICIbankApi extends Component
         if (! $this->modeUAT) {
             if (TStringHelper::startsWith($this->params['IFSC'], 'ICIC')) {
                 $this->params['IFSC'] = 'ICIC0000011';
+                $this->params['TXNTYPE'] = 'TPA';
             }
             $this->params["AGGRNAME"] = "TOXSL";
         }
