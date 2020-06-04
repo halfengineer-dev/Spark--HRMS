@@ -41,6 +41,8 @@ class ICICIbankApi extends Component
 
     public $params = [];
 
+    public $last_call = [];
+
     public function init()
     {
         parent::init();
@@ -186,6 +188,11 @@ class ICICIbankApi extends Component
             CURLOPT_POSTFIELDS => $final_request,
             CURLOPT_HTTPHEADER => $this->header
         ));
+        $this->last_call['api'] = [
+            'url' => $url,
+            'params' => $text
+        ];
+
         if ($this->dryRun) {
             return null;
         }
@@ -198,6 +205,8 @@ class ICICIbankApi extends Component
         self::log($response);
         self::log('Error' . $err);
 
+        $this->last_call['http_code'] = $httpcode;
+
         if ($httpcode == 200) {
             if ($raw) {
                 return $response;
@@ -208,11 +217,27 @@ class ICICIbankApi extends Component
             self::log($resp);
             $out = json_decode($resp, 1);
 
-            // if ($out['RESPONSE'] == 'SUCCESS') {
+            $this->last_call['response'] = $out;
+
+            if ($out['RESPONSE'] == 'SUCCESS') {}
             return $out;
-            // }
         }
         return null;
+    }
+
+    public function isHttpOk()
+    {
+        return $this->last_call['http_code'] == 200;
+    }
+
+    public function isSuceess()
+    {
+        return $this->last_call['response']['RESPONSE'] == 'SUCCESS';
+    }
+
+    public function isFailure()
+    {
+        return $this->last_call['response']['RESPONSE'] == 'FAILURE';
     }
 
     private function statementData2($response)

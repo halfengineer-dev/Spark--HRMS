@@ -274,24 +274,22 @@ class BankController extends TConsoleController
                     'CURRENCY' => 'INR',
                     'PAYEENAME' => $model->title,
                     'REMARKS' => $model->title, // $model->remarks,
-                    'UNIQUEID' => $model->getBankUniqueID(),
+                    'UNIQUEID' => "TOXSL" . $model->getBankUniqueID(),
                     'TXNTYPE' => 'RGS'
                 ]);
 
                 var_dump($out);
-                if (! isset($out['RESPONSE'])) {
-                    exit();
-                }
-                if (strtoupper($out['RESPONSE']) == 'SUCCESS') {
+
+                if ($api->isHttpOk()) {
                     $model->state_id = Transaction::STATE_PENDING;
-                    if (strtoupper($out['STATUS']) == 'SUCCESS') {
+                    if ($api->isSuceess()) {
                         $model->state_id = Transaction::STATE_COMPLETED;
                         if (isset($out['UTRNUMBER'])) {
                             $model->transaction = $out['UTRNUMBER'];
                         }
                         $model->response = $out['REQID'];
                     }
-                    if (strtoupper($out['STATUS']) == 'FAILURE') {
+                    if ($api->isFailure()) {
                         $model->state_id = Transaction::STATE_FAILED;
                     }
                     $model->save();
@@ -344,17 +342,16 @@ class BankController extends TConsoleController
                 ]);
 
                 var_dump($out);
-                if (! isset($out['RESPONSE'])) {
-                    exit();
-                }
-                if (strtoupper($out['RESPONSE']) == 'SUCCESS') {
-                    if (strtoupper($out['STATUS']) == 'SUCCESS') {
+
+                if ($api->isHttpOk()) {
+                    if ($api->isSuceess()) {
                         $model->state_id = Transaction::STATE_COMPLETED;
                         if (isset($out['UTRNUMBER'])) {
                             $model->transaction = $out['UTRNUMBER'];
                         }
+                        $model->response = $out['REQID'];
                     }
-                    if (strtoupper($out['STATUS']) == 'FAILURE') {
+                    if ($api->isFailure()) {
                         $model->state_id = Transaction::STATE_FAILED;
                     }
                     $model->save();
