@@ -2033,7 +2033,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 Record::STATE_EXTRA_PAYABLE,
                 Record::STATE_EPH,
                 Record::STATE_EPSL,
-                Record::STATE_NOT_EXTRA_PAYABLE
             ]
         ])
             ->count();

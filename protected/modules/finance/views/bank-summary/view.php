@@ -2,6 +2,8 @@
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use app\components\Json2Table;
+use yii\data\ArrayDataProvider;
+use app\components\TGridView;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\BankSummary */
 
@@ -70,8 +72,31 @@ $this->params['breadcrumbs'][] = (string) $model;
     ])?>
 
 
-<?php  echo Json2Table::formatContent($model->content)?>
+<?php
+$data = json_decode($model->content, true);
+$dataProvider = new ArrayDataProvider([
+    'allModels' => $data['Record']
+]);
 
+?>
+ <?php
+
+echo TGridView::widget([
+    'id' => 'bank-summary-grid-view',
+    'dataProvider' => $dataProvider,
+    'tableOptions' => [
+        'class' => 'table table-bordered'
+    ],
+    'columns' => [
+        // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+
+        'TXNDATE',
+        'AMOUNT',
+        'TYPE',
+        'BALANCE'
+    ]
+]);
+?>
 </div>
 	</div>
  <?php
