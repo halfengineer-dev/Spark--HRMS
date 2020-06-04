@@ -42,7 +42,7 @@ class RecordController extends TConsoleController
      *         
      * @return mixed
      */
-    public function actionSync()
+    public function actionSync($user = null)
     {
         $date = $this->date != null ? $this->date : date('Y-m-d');
 
@@ -51,6 +51,17 @@ class RecordController extends TConsoleController
         $previousDay = date('Y-m-d', strtotime('-1 day ', strtotime($date)));
         Record::sync($previousDay);
         Record::sync($date);
+    }
+
+    public function actionSyncUser($user = null)
+    {
+        $date = $this->date != null ? $this->date : date('Y-m-d');
+
+        $active_user = User::findOne($user);
+
+        self::log($active_user . ' :actionSyncUser  :' . $date);
+
+        Record::syncUser($active_user, $date);
     }
 
     /**

@@ -16,6 +16,7 @@ use Yii;
 
 /**
  * This is the model class for table "tbl_employee_roaster".
+ * This is the model class for table "tbl_employee_roaster".
  *
  * @property integer $id
  * @property integer $user_id
@@ -30,12 +31,13 @@ use Yii;
  * @property string $effective_till_date
  * @property integer $leaves_allowed
  * @property integer $no_saturday_working
+ * @property integer $is_payable
  * @property integer $is_on_site
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
  * @property integer $manager_id
- * @property integer $created_by_id === Related data ===
+ * @property integer $created_by_id //=== Related data ===//
  * @property User $createdBy
  * @property User $manager
  * @property User $user

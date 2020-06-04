@@ -894,17 +894,11 @@ class Record extends \app\components\TActiveRecord
         }
         $roaster = $this->getRoaster();
 
-        // if ($roaster->no_saturday_working >= 0) {
-        // if (($this->getMonthPresentSaturday() > $roaster->no_saturday_working)) {
-        // if ($roaster->is_payable == Roaster::PAYABLE) {
-        // $this->state_id = $this->getSaturdayAttendanceState();
-        // }
-        // $this->state_id = $this->updateAttendanceState();
-        // }
-        // }
-
         if ($this->isWeekend()) {
-            $state_id = Record::STATE_WEEKLY_OFF;
+
+            if ($roaster->no_saturday_working == 0) {
+                $state_id = Record::STATE_WEEKLY_OFF;
+            }
         }
 
         $leave = LeaveRequest::find()->cache()
@@ -927,21 +921,24 @@ class Record extends \app\components\TActiveRecord
             return $state_id;
         }
 
-        if ($this->total_time > 0) {
-            // / if current day is joining day than present
-            if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
-                $state_id = self::STATE_PRESENT;
-                return $state_id;
-            }
+        // It means total_time > 0
+
+        // / if current day is joining day than present
+        if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
+            $state_id = self::STATE_PRESENT;
+            return $state_id;
         }
+
         $extra_payable = false;
-        if ($state_id != self::STATE_ABSENT && $this->total_time > 0) {
+        if ($state_id != self::STATE_ABSENT) {
             // when weekend off or officialoff or leave
             $extra_payable = true;
         }
-
+        if ($this->isWeekend() && $roaster->is_payable) {
+            $extra_payable = true;
+        }
         // // mark short leave in moring hour are less than 7:30 hours
-        if ((int) $this->total_time >= 18900 && (int) $this->total_time < 27000) {
+        if ($this->total_time >= 18900 && $this->total_time < 27000) {
             if ($leave) {
                 $state_id = self::STATE_HALFDAY;
             } else {
@@ -951,16 +948,16 @@ class Record extends \app\components\TActiveRecord
         }
 
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
-        if ((int) $this->total_time >= 27000 && (int) $this->total_time < 34200 && (int) $this->getAverageTime(true) < 34200) {
+        if ($this->total_time >= 27000 && $this->total_time < 34200 && $this->getAverageTime(true) < 34200) {
             $state_id = $extra_payable ? self::STATE_EPSL : self::STATE_SHORTLEAVE;
         }
         // / if total time is equal or greater than 9:30 hours
-        if ((int) $this->total_time >= 34200) {
+        if ($this->total_time >= 34200) {
             $state_id = $extra_payable ? self::STATE_EXTRA_PAYABLE : self::STATE_PRESENT;
         }
 
         // / mark absent in moring hour are less than 5:15 hours
-        if ((int) $this->total_time < 18900 && $extra_payable == false) {
+        if ($this->total_time < 18900 && $extra_payable == false) {
             $state_id = self::STATE_ABSENT;
         }
 
@@ -996,17 +993,16 @@ class Record extends \app\components\TActiveRecord
             date('Y-m-d')
         ]);
 
-        $total = 0;
-        foreach ($query->each() as $record) {
-            $total += (int) $record->total_time;
-        }
+        $total = $query->sum('total_time');
 
         if ($query->count() > 0) {
+            $out = $total / $query->count();
             if ($time) {
-                return $total / $query->count();
+                return $out;
             }
-            return \Yii::$app->formatter->asDuration($total / $query->count());
+            return \Yii::$app->formatter->asDuration($out);
         }
+        return 0;
     }
 
     public function getUserLeaves()

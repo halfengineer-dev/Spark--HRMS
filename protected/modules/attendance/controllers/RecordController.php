@@ -898,7 +898,7 @@ class RecordController extends TController
             $result['OfficialOff'] = $user->user->getOfficialOff($month, $year);
             $result['Leaves'] = $user->user->getTotalLeaves($month, $year);
             $result['ExtraPayable'] = $user->user->getExtraPayable($month, $year);
-            $result['ExtraNotPayable'] = $user->user->getExtraNotPayable($month, $year);
+            //$result['ExtraNotPayable'] = $user->user->getExtraNotPayable($month, $year);
             $result['Total Days Of Month'] = $user->user->getTotalDays($month, $year);
             $salary = $user->user->lastSalary();
             $result['Salary'] = $salary != null ? $salary->in_hand : "";
