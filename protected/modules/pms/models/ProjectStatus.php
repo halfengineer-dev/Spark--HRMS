@@ -377,6 +377,19 @@ class ProjectStatus extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getActiveGitMergesCount()
+    {
+        return $this->getGitMerges()
+            ->andWhere([
+            'not in',
+            'state_id',
+            [
+                Merge::STATE_DELETED
+            ]
+        ])
+            ->count();
+    }
+
     public function getUnapprovedGitMergesCount()
     {
         return $this->getGitMerges()
