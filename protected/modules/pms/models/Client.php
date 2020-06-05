@@ -677,7 +677,8 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
                             // lets update state;
                             $invoice->state_id = Invoice::STATE_PAID;
                             $invoice->transaction = $transactionID;
-                            $invoice->created_by_id = self::getCurrentUser();
+                            $invoice->paid_on = date('Y-m-d H:i:s');
+                            // $invoice->created_by_id = self::getCurrentUser();
                             $invoice->save();
                         }
                     }
@@ -753,5 +754,19 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
     public static function parseEmail(Email $model)
     {
         return null;
+    }
+
+    protected function processFeed($insert, $changedAttributes)
+    {
+        if ($insert)
+            $msg = 'Create new ' . $this->label();
+        else {
+            $msg = 'Modified ' . $this->label();
+            $msg .= $this->getChangedContent($changedAttributes);
+        }
+
+        if ($this->hasAttribute('id')) {
+            $this->updateFeeds($msg);
+        }
     }
 }
