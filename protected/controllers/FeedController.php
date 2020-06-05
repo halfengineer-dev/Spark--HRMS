@@ -279,7 +279,7 @@ class FeedController extends TController
 
     public function actionMore($id = null)
     {
-        $dataProvider = Feed::getRecentFeeds($id, true);
+        $dataProvider = Feed::getRecentFeeds($id );
         return $this->render('more', [
             'dataProvider' => $dataProvider
         ]);
