@@ -504,12 +504,8 @@ class Record extends \app\components\TActiveRecord
 
     public function getTotalWorkHours()
     {
-        if ($this->total_time) {
-            return Yii::$app->formatter->asHours($this->total_time);
-        }
-        if ($this->in_time) {
-            return \Yii::$app->formatter->asHours(strtotime(date('Y-m-d H:i:s')) - $this->in_time);
-        }
+        $total_time = $this->getTotalTime();
+        return Yii::$app->formatter->asHours($total_time);
     }
 
     public function getTotalTime()
@@ -612,8 +608,7 @@ class Record extends \app\components\TActiveRecord
     public function isDelayed()
     {
         $time = $this->getTotalTime();
-        $worktime = 33480;
-        if ($time < $worktime && $this->state_id == self::STATE_PRESENT) {
+        if ($time < 33480 && $this->state_id == self::STATE_PRESENT) {
             return true;
         }
     }
@@ -1144,6 +1139,45 @@ class Record extends \app\components\TActiveRecord
         foreach ($query->each() as $model) {
             self::log('Duplicate Found ' . $model->id);
             $model->delete();
+        }
+    }
+
+    public static function getAttandanceStateLetter($date, $profile)
+    {
+        $month_year = date('Y-m', strtotime($date));
+        if ($profile != null) {
+
+            if ($profile->joining_date != null) {
+                $join_month_year = date('Y-m', strtotime($profile->joining_date));
+                if ($join_month_year == $month_year && $date < $profile->joining_date)
+                    return "J";
+            }
+
+            if ($profile->exit_date != "0000-00-00") {
+                $exit_month_year = date('Y-m', strtotime($profile->exit_date));
+                if ($exit_month_year == $month_year && $date > $profile->exit_date)
+                    return "E";
+            }
+        }
+
+        $attendance = $profile->user->getAttendanceRecord($date);
+
+        if ($attendance != null) {
+            $acronym = '';
+            $state = $attendance->getState();
+            $words = explode(' ', $state);
+            foreach ($words as $word) {
+                $acronym .= $word[0];
+            }
+            if ($attendance->state_id == self::STATE_PRESENT && $attendance->isDelayed()) {
+
+                $mark = $attendance->getTotalWorkHours();
+                $acronym = $acronym . '[' . $mark . ']';
+            }
+
+            return $acronym;
+        } else {
+            return null;
         }
     }
 }

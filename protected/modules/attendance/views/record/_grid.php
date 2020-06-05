@@ -29,26 +29,29 @@ if (User::isAdmin()) {
     ]);
 }
 ?>
+<?php
+$form = TActiveForm::begin([
+    'id' => 'my-submit-form',
+    'action' => [
+        'export',
+        'export' => 1
+    ],
+
+    'method' => 'get'
+]);
+
+?>
 <div class="row">
 	<div class="col-md-3">
 		<label>Company</label>
          <?php
 
-echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()->all(), 'id', 'title'));
+        echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()->all(), 'id', 'title'));
         ?>
         </div>
 	<div class="col-md-9">
-				 <?php
-    $form = TActiveForm::begin([
-        'id' => 'my-submit-form',
-        'action' => [
-            'export',
-            'export' => 1
-        ],
-        'method' => "GET"
-    ]);
-    ?>
-    <div class="row">
+
+		<div class="row">
 			<div class="col-md-6">
 
 
@@ -76,7 +79,6 @@ echo Html::dropDownList('', 'company_id', ArrayHelper::map(Company::findActive()
         
         	<?php
 
-echo '&nbsp; &nbsp';
         echo Html::submitButton(Yii::t('app', 'Export'), [
             'id' => 'my-submit-form-submit',
             'class' => 'btn btn-success'

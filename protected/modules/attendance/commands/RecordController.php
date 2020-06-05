@@ -199,12 +199,15 @@ class RecordController extends TConsoleController
         }
     }
 
-    public function actionSyncMonth($ym = '2020-01')
+    public function actionSyncMonth($ym = null)
     {
         $today = date('Y-m-d');
+        if ($ym == null) {
+            $ym = date('Y-m');
+        }
         self::log("Attendence for month :" . $ym);
 
-        for ($i = 24; $i <= 31; $i ++) {
+        for ($i = 1; $i <= 31; $i ++) {
             $date = sprintf("%s-%02d", $ym, $i);
             self::log("Updating Attendence for date :" . $date);
             if ($date == $today) {
@@ -239,42 +242,25 @@ class RecordController extends TConsoleController
         }
     }
 
-    public function actionUnlockMonth()
+    public function actionUnlockMonth($ym = null)
     {
-        self::log(__FUNCTION__ . ' UnLocking Attendance');
+        if ($ym == null) {
+            $ym = date('Y-m');
+        }
+        self::log(__FUNCTION__ . ' UnLocking month Attendance' . $ym);
 
         $records = Record::find()->where([
             'is_verified' => Record::IS_VERIFIED
         ])->andWhere([
-            '>=',
+            'like',
             'day',
-            date('Y-m-d', strtotime('-1 month'))
+            $ym
         ]);
         foreach ($records->each() as $record) {
-            $query = $record->getEvents();
-            $count = $query->count();
-            $flag = false;
-            foreach ($query->each() as $key => $event) {
-                if ($key == 0) {
-                    if ($event->type_id != Event::TYPE_IN) {
-                        $flag = true;
-                    }
-                }
-                if ($key == $count - 1) {
-                    if ($event->type_id != Event::TYPE_OUT) {
-                        $flag = true;
-                    }
-                }
-                if ($count % 2 != 0) {
-                    $flag = true;
-                }
-            }
 
-            if ($flag == true || $count < 6) {
-                self::log('Updating Record for user ' . $record->user . " for " . $record->day);
-                $record->is_verified = Record::IS_NOT_VERIFED;
-                $record->save();
-            }
+            self::log('unlocking  Record for user ' . $record->user . " for " . $record->day);
+            $record->is_verified = Record::IS_NOT_VERIFED;
+            $record->save();
         }
     }
 

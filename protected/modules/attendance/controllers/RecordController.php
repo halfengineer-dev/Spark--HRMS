@@ -28,6 +28,7 @@ use app\modules\employee\models\Profile;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\data\ArrayDataProvider;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -833,30 +834,37 @@ class RecordController extends TController
             return $output;
     }
 
-    public function actionExport($company_id = 1)
+    public function actionExport($company_id = 1, $date = null)
     {
-        $month = date('m', strtotime("last month"));
-        $year = date('Y', strtotime("last month"));
-        $date = \yii::$app->request->post('date');
-        if ($date != null) {
-            $ndate = $date . '-01';
-            $month = date('m', strtotime($ndate));
-            $year = date('Y', strtotime($ndate));
+        $date = Yii::$app->request->post('date', $date);
+        if ($date == null) {
+            $date = date('Y-m', strtotime("last month"));
         }
+
+        $ndate = $date . '-01';
+        $month = date('m', strtotime($ndate));
+        $year = date('Y', strtotime($ndate));
 
         $result = [];
         $data = [];
-        $user_ids = [];
         if ($company_id) {
-            $profile = Profile::findActive()->andWhere([
-                'company_id' => $company_id
+            $profile = Profile::find()->alias('p')
+                ->joinWith('user as u')
+                ->andWhere([
+                'company_id' => $company_id,
+                'u.state_id' => User::STATE_ACTIVE
+            ]);
+            $profile->andWhere([
+                '!=',
+                'u.role_id',
+                User::ROLE_ADMIN
             ]);
             $profile->andWhere([
                 'or',
                 [
                     '>=',
                     'exit_date',
-                    date('Y-m', strtotime($date))
+                    date('Y-m', strtotime($date)) . '-01'
                 ],
                 [
 
@@ -866,7 +874,6 @@ class RecordController extends TController
         }
 
         foreach ($profile->each() as $user) {
-            $bank_account = '';
             $result['user_id'] = $user->id != null ? $user->id : "";
             $result['emp_code'] = $user != null ? $user->emp_code : "";
             $result['full_name'] = $user->user->full_name;
@@ -881,16 +888,9 @@ class RecordController extends TController
             }
             $number = cal_days_in_month(CAL_GREGORIAN, $month, $year);
             for ($i = 1; $i <= $number; $i ++) {
-
-                $mark = null;
-                $state = $user->user->getAttandanceState($i, $month, $year, $user->id);
-                if ($state == "P") {
-                    $attendance = $user->user->getAttendanceModel($i, $month, $year);
-                    if ($attendance != null && $attendance->isDelayed()) {
-                        $mark = $attendance->getTotalWorkHours();
-                    }
-                }
-                $result[$i] = $state . $mark;
+                $date = sprintf("%s-%s-%02d", $year, $month, $i);
+                $dayName = date('D', strtotime($date));
+                $result[$i . '-' . $dayName] = Record::getAttandanceStateLetter($date, $user);
             }
 
             $result['Present'] = $user->user->getPresentDays($month, $year);
@@ -898,28 +898,27 @@ class RecordController extends TController
             $result['OfficialOff'] = $user->user->getOfficialOff($month, $year);
             $result['Leaves'] = $user->user->getTotalLeaves($month, $year);
             $result['ExtraPayable'] = $user->user->getExtraPayable($month, $year);
-            //$result['ExtraNotPayable'] = $user->user->getExtraNotPayable($month, $year);
+            // $result['ExtraNotPayable'] = $user->user->getExtraNotPayable($month, $year);
             $result['Total Days Of Month'] = $user->user->getTotalDays($month, $year);
             $salary = $user->user->lastSalary();
             $result['Salary'] = $salary != null ? $salary->in_hand : "";
-            $result['Bank Account'] = "";
-            if ($user != null) {
-                $result['Bank Account'] = isset($user->banks) ? $user->banks->account : '';
-            }
+
             $result['CTC'] = $salary != null ? $salary->ctc : "";
             $data[] = $result;
         }
-        $searchModel = [];
-        $this->updateMenuItems('export');
+        $dataProvider = new ArrayDataProvider([
+            'allModels' => $data
+        ]);
         return $this->render('export', [
-            'items' => $data,
-            'searchModel' => $searchModel
+            'dataProvider' => $dataProvider
         ]);
     }
 
     public function actionSyncAttendence($date)
     {
-        $query = Record::find()->alias('a')->joinwith('user as u')->where([
+        $query = Record::find()->alias('a')
+            ->joinwith('user as u')
+            ->where([
             'day' => $date
         ]);
 

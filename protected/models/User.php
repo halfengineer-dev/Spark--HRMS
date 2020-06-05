@@ -1966,14 +1966,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
     }
 
-    public function getAttendanceModel($day, $month, $year)
+    public  function getAttendanceRecord( $date)
     {
-        $date = date('Y-m-d', strtotime($year . '-' . $month . '-' . $day));
-        $model = Record::findOne([
+        return Record::findOne([
             'user_id' => $this->id,
             'day' => $date
         ]);
-        return $model;
     }
 
     public function getPresentDays($month, $year)
