@@ -248,20 +248,16 @@ class RecordController extends TConsoleController
             $ym = date('Y-m');
         }
         self::log(__FUNCTION__ . ' UnLocking month Attendance' . $ym);
+        Record::lockUnlockMonth($ym, Record::IS_NOT_VERIFED);
+    }
 
-        $records = Record::find()->where([
-            'is_verified' => Record::IS_VERIFIED
-        ])->andWhere([
-            'like',
-            'day',
-            $ym
-        ]);
-        foreach ($records->each() as $record) {
-
-            self::log('unlocking  Record for user ' . $record->user . " for " . $record->day);
-            $record->is_verified = Record::IS_NOT_VERIFED;
-            $record->save();
+    public function actionLockMonth($ym = null)
+    {
+        if ($ym == null) {
+            $ym = date('Y-m');
         }
+        self::log(__FUNCTION__ . ' UnLocking month Attendance' . $ym);
+        Record::lockUnlockMonth($ym, Record::IS_VERIFIED);
     }
 
     /**
@@ -272,7 +268,7 @@ class RecordController extends TConsoleController
     public function actionVerify()
     {
         self::log(__FUNCTION__ . 'Locking Attendance');
-        $date = date('Y-m-d', strtotime('-3 day'));
+        $date = date('Y-m-d', strtotime('-30 day'));
 
         $records = Record::find()->where([
             'is_verified' => Record::IS_NOT_VERIFED
