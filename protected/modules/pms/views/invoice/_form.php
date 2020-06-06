@@ -14,10 +14,10 @@ use yii\helpers\Html;
 
     <?php
     $form = TActiveForm::begin([
-       'id' => 'invoice-form',
-        'options'=>[
-             'class'=>'row'
-         ]
+        'id' => 'invoice-form',
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
     ?>
     <div class="col-md-12">
@@ -25,7 +25,7 @@ use yii\helpers\Html;
     echo $form->errorSummary($model);
     ?>
 </div>
-<div class="col-md-9">
+	<div class="col-md-9">
 
 		<div class="row">
 			<div class="col-sm-6">
@@ -37,7 +37,7 @@ use yii\helpers\Html;
 		</div>
 
 		<div class="row">
-    			<div class="col-sm-6">
+			<div class="col-sm-6">
                     <?php
                     echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
                         // 'dateFormat' => 'php:Y-m-d',
@@ -51,20 +51,20 @@ use yii\helpers\Html;
                         ]
                     ])?>
     		  </div>
-        		<div class="col-sm-6">
+			<div class="col-sm-6">
         		 	  <?php
 
-                        echo $form->field($model, 'paid_on')->widget(yii\jui\DatePicker::class, [
-                            // 'dateFormat' => 'php:Y-m-d',
-                            'options' => [
-                                'class' => 'form-control'
-                            ],
-                            'clientOptions' => [
-                                'minDate' => date('Y-m-d'),
-                                'changeMonth' => true,
-                                'changeYear' => true
-                            ]
-                        ])?>
+            echo $form->field($model, 'paid_on')->widget(yii\jui\DatePicker::class, [
+                // 'dateFormat' => 'php:Y-m-d',
+                'options' => [
+                    'class' => 'form-control'
+                ],
+                'clientOptions' => [
+                    'minDate' => date('Y-m-d'),
+                    'changeMonth' => true,
+                    'changeYear' => true
+                ]
+            ])?>
         		</div>
 		</div>
 
@@ -86,7 +86,7 @@ use yii\helpers\Html;
 
 		 <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions(), ['prompt' => '---SELECT---'])  ?>
 
-		 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---']) ?>
+		 <?php //echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---']) ?>
 
 		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '---SELECT---']) ?>
 	 			</div>
