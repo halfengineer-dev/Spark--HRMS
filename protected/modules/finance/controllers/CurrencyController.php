@@ -182,7 +182,7 @@ class CurrencyController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Currency::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';

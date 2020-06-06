@@ -684,6 +684,18 @@ class Record extends \app\components\TActiveRecord
         });
     }
 
+    public function isWeekendSaturday()
+    {
+        $dayname = $this->dayName();
+        return ($dayname == 'Saturday');
+    }
+
+    public function isWeekendSunday()
+    {
+        $dayname = $this->dayName();
+        return ($dayname == 'Sunday');
+    }
+
     public function isWeekend()
     {
         $dayname = $this->dayName();
@@ -756,28 +768,30 @@ class Record extends \app\components\TActiveRecord
             } else {
 
                 $attendence->state_id = $attendence->updateAttendanceState();
+
+                // Lets mark weekend absent
+                // Disabled for now
+                if (0 && $attendence->state_id == Record::STATE_ABSENT) {
+
+                    $count = 0;
+                    do {
+
+                        $count ++;
+                        $previous = $attendence->getPrevious($count);
+                        if ($previous == null) {
+                            break;
+                        }
+                        self::log($previous . " :previous Attandance : " . $previous->getState());
+
+                        if ($previous->state_id == Record::STATE_WEEKLY_OFF) {
+                            // update
+                            $previous->state_id = Record::STATE_ABSENT;
+                            $previous->save();
+                        }
+                    } while ($previous->state_id != Record::STATE_PRESENT && $count <= 5);
+                }
+                $attendence->save();
             }
-            // Lets mark weekend absent
-            if ($attendence->state_id == Record::STATE_ABSENT) {
-
-                $count = 0;
-                do {
-
-                    $count ++;
-                    $previous = $attendence->getPrevious($count);
-                    if ($previous == null) {
-                        break;
-                    }
-                    self::log($previous . " :previous Attandance : " . $previous->getState());
-
-                    if ($previous->state_id == Record::STATE_WEEKLY_OFF) {
-                        // update
-                        $previous->state_id = Record::STATE_ABSENT;
-                        $previous->save();
-                    }
-                } while ($previous->state_id != Record::STATE_PRESENT && $count <= 5);
-            }
-            $attendence->save();
         }
 
         self::log($attendence . "Checking Attandance : " . $attendence->getState());
@@ -889,10 +903,20 @@ class Record extends \app\components\TActiveRecord
         }
         $roaster = $this->getRoaster();
 
-        if ($this->isWeekend()) {
+        $offinWeekMore = $this->getWeekLeaves() > 3 ? true : false;
 
-            if ($roaster->no_saturday_working == 0) {
-                $state_id = Record::STATE_WEEKLY_OFF;
+        if ($this->isWeekendSunday() && ! $offinWeekMore) {
+            $state_id = Record::STATE_WEEKLY_OFF;
+        }
+        if ($this->isWeekendSaturday()) {
+
+            if (! ($roaster->no_saturday_working > 0 && $this->getMonthPresentSaturday() < $roaster->no_saturday_working)) {
+                // Only if saturdayoff allowed
+                $state_id = $offinWeekMore ? self::STATE_ABSENT : Record::STATE_WEEKLY_OFF;
+            }
+            if ($this->getPrevious(1)->state_id == self::STATE_ABSENT) {
+                self::log('Friday Absent');
+                $state_id = self::STATE_ABSENT;
             }
         }
 
@@ -911,7 +935,9 @@ class Record extends \app\components\TActiveRecord
             $state_id = $leave->is_halfday ? self::STATE_HALFDAY : self::STATE_LEAVE;
         }
 
-        if ($this->total_time == 0) {
+        $total_time = (int) $this->total_time;
+
+        if ($total_time == 0) {
             // if absent , just return
             return $state_id;
         }
@@ -929,11 +955,8 @@ class Record extends \app\components\TActiveRecord
             // when weekend off or officialoff or leave
             $extra_payable = true;
         }
-        if ($this->isWeekend() && $roaster->is_payable) {
-            $extra_payable = true;
-        }
         // // mark short leave in moring hour are less than 7:30 hours
-        if ($this->total_time >= 18900 && $this->total_time < 27000) {
+        if ($total_time >= 18900 && $total_time < 27000) {
             if ($leave) {
                 $state_id = self::STATE_HALFDAY;
             } else {
@@ -943,16 +966,20 @@ class Record extends \app\components\TActiveRecord
         }
 
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
-        if ($this->total_time >= 27000 && $this->total_time < 34200 && $this->getAverageTime(true) < 34200) {
+        if ($total_time >= 27000 && $total_time < 34200) {
+
             $state_id = $extra_payable ? self::STATE_EPSL : self::STATE_SHORTLEAVE;
+            if ($this->getAverageTime(true) > 34200) {
+                $total_time = 34200;
+            }
         }
         // / if total time is equal or greater than 9:30 hours
-        if ($this->total_time >= 34200) {
+        if ($total_time >= 34200) {
             $state_id = $extra_payable ? self::STATE_EXTRA_PAYABLE : self::STATE_PRESENT;
         }
 
         // / mark absent in moring hour are less than 5:15 hours
-        if ($this->total_time < 18900 && $extra_payable == false) {
+        if ($total_time < 18900 && $extra_payable == false) {
             $state_id = self::STATE_ABSENT;
         }
 
@@ -1052,6 +1079,7 @@ class Record extends \app\components\TActiveRecord
 
     public function getWeekLeaves()
     {
+        $dateFrom = date('Y-m-d', strtotime('-5 days' . $this->day));
         $query = self::find()->where([
             'user_id' => $this->user_id
         ])
@@ -1064,12 +1092,32 @@ class Record extends \app\components\TActiveRecord
             ]
         ])
             ->andWhere([
-            '>=',
+            'between',
             'day',
-            date('Y-m-d', strtotime('-5 days' . $this->day))
+            $dateFrom,
+            $this->day
         ]);
 
-        return $query->count();
+        $queryHD = self::find()->where([
+            'user_id' => $this->user_id
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                self::STATE_HALFDAY,
+                self::STATE_UNAPPROVED_HD
+            ]
+        ])
+            ->andWhere([
+            'between',
+            'day',
+            $dateFrom,
+            $this->day
+        ]);
+        $offdays = $query->count() + $queryHD->count() / 2;
+        self::log('Offdays = ' . $offdays);
+        return $offdays;
     }
 
     public function getRecordInTimeOptions()

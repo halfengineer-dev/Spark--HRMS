@@ -21,13 +21,13 @@ use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use app\modules\finance\models\Expense;
 use app\modules\finance\models\ExpenseType;
-use app\modules\finance\models\search\Expense as ExpenseSearch;
+use app\modules\finance\models\Vendor;
 use app\modules\finance\models\VendorForm;
+use app\modules\finance\models\search\Expense as ExpenseSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
-use app\modules\finance\models\Vendor;
 
 /**
  * ExpenseController implements the CRUD actions for Expense model.
