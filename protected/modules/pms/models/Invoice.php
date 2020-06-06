@@ -66,10 +66,6 @@ class Invoice extends \app\components\TActiveRecord
         return self::listData($this->project->milestones);
     }
 
-    public static function getClientOptions()
-    {
-        return self::listData(Client::findActive()->all());
-    }
 
     public static function getCompanyOptions()
     {

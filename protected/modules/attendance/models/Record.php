@@ -666,6 +666,15 @@ class Record extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getNext($days = 1)
+    {
+        $nextDate = date('Y-m-d', strtotime('+' . $days . ' days', strtotime($this->day)));
+        return Record::findOne([
+            'day' => $nextDate,
+            'user_id' => $this->user_id
+        ]);
+    }
+
     public function isHoliday()
     {
         $is_holiday = Holiday::find()->cache()
@@ -909,15 +918,23 @@ class Record extends \app\components\TActiveRecord
             $state_id = Record::STATE_WEEKLY_OFF;
         }
         if ($this->isWeekendSaturday()) {
-
-            if (! ($roaster->no_saturday_working > 0 && $this->getMonthPresentSaturday() < $roaster->no_saturday_working)) {
-                // Only if saturdayoff allowed
-                $state_id = $offinWeekMore ? self::STATE_ABSENT : Record::STATE_WEEKLY_OFF;
+            $state_id = Record::STATE_WEEKLY_OFF;
+            if ($roaster->no_saturday_working > 0) {
+                $workedSaturdays = $this->getMonthPresentSaturday();
+                if ($roaster->no_saturday_working == 2 && $workedSaturdays < $roaster->no_saturday_working) {
+                    // alternate saturday case
+                    $lastStaturday = $this->getPrevious(7);
+                    if ($lastStaturday->state_id == Record::STATE_WEEKLY_OFF || $lastStaturday->state_id == Record::STATE_OFFICIAL_OFF) {
+                        // Only if saturdayoff allowed
+                        $state_id = self::STATE_ABSENT;
+                    }
+                }
             }
             if ($this->getPrevious(1)->state_id == self::STATE_ABSENT) {
                 self::log('Friday Absent');
                 $state_id = self::STATE_ABSENT;
             }
+            $state_id = $offinWeekMore ? self::STATE_ABSENT : $state_id;
         }
 
         $leave = LeaveRequest::find()->cache()
@@ -951,10 +968,11 @@ class Record extends \app\components\TActiveRecord
         }
 
         $extra_payable = false;
-        if ($state_id != self::STATE_ABSENT) {
+        if ($state_id != self::STATE_ABSENT && $roaster->is_payable) {
             // when weekend off or officialoff or leave
             $extra_payable = true;
         }
+
         // // mark short leave in moring hour are less than 7:30 hours
         if ($total_time >= 18900 && $total_time < 27000) {
             if ($leave) {
@@ -1143,9 +1161,10 @@ class Record extends \app\components\TActiveRecord
             'DAYNAME(day)' => 'Saturday'
         ])
             ->andWhere([
-            'like',
+            'between',
             'day',
-            date('Y-m-', strtotime($this->day))
+            date('Y-m', strtotime($this->day)) . '-01',
+            date('Y-m-d', strtotime('-1 day ', strtotime($this->day)))
         ])
             ->andWhere([
             'in',
@@ -1155,7 +1174,8 @@ class Record extends \app\components\TActiveRecord
                 self::STATE_ABSENT
             ]
         ]);
-        return $query->count();
+        self::logQuery($query);
+        return (int) $query->count();
     }
 
     public function updateHistory($comment)
