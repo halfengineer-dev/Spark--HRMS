@@ -15,20 +15,20 @@ use yii\helpers\Url;
 
     <?php
     $form = TActiveForm::begin([
-        //'layout' => 'horizontal',
+        // 'layout' => 'horizontal',
         'id' => 'package-form',
-        'options'=>[
-			 'class'=>'row'
-		   ]
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
-?>
+    ?>
 <div class="col-md-12">
 	<?php
-    echo $form->errorSummary($model);
-    ?>
+echo $form->errorSummary($model);
+?>
 </div>
 
-<div class="col-md-6">
+	<div class="col-md-6">
 		<h4 class="text-center mb-20">Earnings</h4>
  	<?php echo $form->field($model, 'basic')->textInput() ?>
  	<?php echo $form->field($model, 'hra')->textInput()  ?>
@@ -76,16 +76,16 @@ use yii\helpers\Url;
     ])?>
     	 <?php
 
-        echo $form->field($model, 'lock_date')->widget(yii\jui\DatePicker::class, [
-            // 'dateFormat' => 'php:Y-m-d',
-            'options' => [
-                'class' => 'form-control'
-            ],
-            'clientOptions' => [
-                'changeMonth' => true,
-                'changeYear' => true
-            ]
-        ])?>
+    echo $form->field($model, 'lock_date')->widget(yii\jui\DatePicker::class, [
+        // 'dateFormat' => 'php:Y-m-d',
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ])?>
 	     	 <?php
 
         echo $form->field($model, 'next_review_date')->widget(yii\jui\DatePicker::class, [
@@ -106,10 +106,10 @@ use yii\helpers\Url;
 	 			
 	 			</div>
 
-<div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-right">
  <?php if(!$model->isNewRecord){?>
         <button class="btn btn-info mb-10" name="update" type="submit"
-				href=<?=Url::toRoute(['add','id'=>$model->employee_id])?>>Update</button>
+			href=<?=Url::toRoute(['add','id'=>$model->employee_id])?>>Update</button>
       <?php }else{?>
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'package-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
 </div>

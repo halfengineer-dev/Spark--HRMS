@@ -58,7 +58,8 @@ class PackageController extends TController
                             'update',
                             'export-pdf',
                             'ajax',
-                            'view'
+                            'view',
+                            'clone'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -267,6 +268,63 @@ class PackageController extends TController
     }
 
     /**
+     * Clone an existing Package model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+
+        $model = new Package();
+        $model->loadDefaultValues();
+        $model->state_id = Package::STATE_ACTIVE;
+
+        // $model->id = $old->id;
+        $model->ctc = $old->ctc;
+        $model->basic = $old->basic;
+        $model->in_hand = $old->in_hand;
+        $model->hra = $old->hra;
+        $model->others = $old->others;
+        $model->conveyance_allowance = $old->conveyance_allowance;
+        $model->medical = $old->medical;
+        $model->gross = $old->gross;
+        $model->pf = $old->pf;
+        $model->esi = $old->esi;
+        $model->employer_pf = $old->employer_pf;
+        $model->employer_esi = $old->employer_esi;
+        $model->loyalty_bonus = $old->loyalty_bonus;
+        $model->tds = $old->tds;
+        $model->insurance = $old->insurance;
+        $model->pt = $old->pt;
+        $model->gratuity = $old->gratuity;
+        $model->designation_id = $old->designation_id;
+        $model->effective_from_date = $old->effective_from_date;
+        $model->lock_date = $old->lock_date;
+        // $model->state_id = $old->state_id;
+        // $model->next_review_date = $old->next_review_date;
+        $model->type_id = $old->type_id;
+        $model->employee_id = $old->employee_id;
+        // $model->created_on = $old->created_on;
+        // $model->created_by_id = $old->created_by_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    /**
      * Truncate an existing Package model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
      *
@@ -381,7 +439,12 @@ class PackageController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-
+                        $this->menu['clone'] = array(
+                            'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
+                            'title' => Yii::t('app', 'Clone'),
+                            'url' => $model->getUrl('clone')
+                            // 'visible' => User::isAdmin ()
+                        );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

@@ -46,9 +46,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                 }
             ],
             'start_time:time',
+            'end_time:time',
             'lunch_start_time:time',
             'lunch_end_time:time',
-            'end_time:time',
             'working_in_night_shift:boolean',
             'time_tracking_required:boolean',
             'working_hours',

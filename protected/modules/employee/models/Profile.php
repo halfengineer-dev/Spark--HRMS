@@ -614,7 +614,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
                 ->active()
                 ->one();
             if ($this->_roaster == null) {
-                Roaster::add($this->user);
+                $this->_roaster = Roaster::add($this->user);
             }
         }
         return $this->_roaster;
@@ -658,7 +658,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
         return $this->hasMany(Package::className(), [
             'employee_id' => 'id'
         ])
-            ->cache()
+            ->cache(10)
             ->orderBy('effective_from_date DESC');
     }
 
