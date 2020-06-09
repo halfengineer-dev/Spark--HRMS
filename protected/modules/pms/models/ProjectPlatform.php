@@ -452,4 +452,19 @@ class ProjectPlatform extends \app\components\TActiveRecord
         }
         return false;
     }
+
+    public function isAllowed()
+    {
+        if (User::isAdmin())
+            return true;
+
+        if ($this->project->isInTeam()) {
+            return true;
+        }
+
+        if (User::hasRankGreaterThan('9000')) {
+            return true;
+        }
+        return false;
+    }
 }
