@@ -11,7 +11,6 @@
  */
 namespace app\modules\attendance\models;
 
-use app\models\Feed;
 use app\models\User;
 use app\models\UserStatus;
 use app\modules\employee\models\Roaster;
@@ -776,7 +775,7 @@ class Record extends \app\components\TActiveRecord
 
                 // Lets mark weekend absent
                 // Disabled for now
-                if ($attendence->state_id == Record::STATE_ABSENT && $attendence->dayName() == 'Monday') {
+                if (0 && $attendence->state_id == Record::STATE_ABSENT && $attendence->dayName() == 'Monday') {
 
                     $sunday = $attendence->getPrevious(1); // 'Sunday'
                     if ($sunday != null) {
@@ -1106,7 +1105,7 @@ class Record extends \app\components\TActiveRecord
 
     public function getWeekLeaves()
     {
-        $dateFrom = date('Y-m-d', strtotime('-7 days' . $this->day));
+        $dateFrom = date('Y-m-d', strtotime('-5 days' . $this->day));
         $dateTo = date('Y-m-d', strtotime('-1 days' . $this->day));
         $query = self::find()->where([
             'user_id' => $this->user_id
@@ -1148,7 +1147,7 @@ class Record extends \app\components\TActiveRecord
 
     public function getWeekAbsent()
     {
-        $dateFrom = date('Y-m-d', strtotime('-7 days' . $this->day));
+        $dateFrom = date('Y-m-d', strtotime('-5 days' . $this->day));
         $dateTo = date('Y-m-d', strtotime('-1 days' . $this->day));
         $query = self::find()->where([
             'user_id' => $this->user_id
