@@ -1097,7 +1097,7 @@ class Record extends \app\components\TActiveRecord
 
     public function getWeekLeaves()
     {
-        $dateFrom = date('Y-m-d', strtotime('-5 days' . $this->day));
+        $dateFrom = date('Y-m-d', strtotime('-6 days' . $this->day));
         $query = self::find()->where([
             'user_id' => $this->user_id
         ])
@@ -1106,7 +1106,8 @@ class Record extends \app\components\TActiveRecord
             'state_id',
             [
                 self::STATE_ABSENT,
-                self::STATE_LEAVE
+                self::STATE_LEAVE,
+                self::STATE_WEEKLY_OFF
             ]
         ])
             ->andWhere([
