@@ -354,15 +354,6 @@ class Record extends \app\components\TActiveRecord
         return $relations;
     }
 
-    public function getFeeds()
-    {
-        return $this->hasMany(Feed::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::class
-        ]);
-    }
-
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -378,7 +369,12 @@ class Record extends \app\components\TActiveRecord
             return false;
         }
         if (\Yii::$app instanceof yii\console\Application) {
-            $this->type_id = self::TYPE_AUTO;
+            if ($insert) {
+                $this->type_id = self::TYPE_AUTO;
+            }
+            if ($this->type_id != self::TYPE_AUTO) {
+                return false;
+            }
             return true;
         }
         if ($this->is_verified && ! User::isAdmin()) {
@@ -780,24 +776,30 @@ class Record extends \app\components\TActiveRecord
 
                 // Lets mark weekend absent
                 // Disabled for now
-                if (0 && $attendence->state_id == Record::STATE_ABSENT) {
+                if ($attendence->state_id == Record::STATE_ABSENT && $attendence->dayName() == 'Monday') {
 
-                    $count = 0;
-                    do {
+                    $sunday = $attendence->getPrevious(1); // 'Sunday'
+                    if ($sunday != null) {
 
-                        $count ++;
-                        $previous = $attendence->getPrevious($count);
-                        if ($previous == null) {
-                            break;
-                        }
-                        self::log($previous . " :previous Attandance : " . $previous->getState());
+                        self::log($sunday . " :Sunday Attandance : " . $sunday->getState());
 
-                        if ($previous->state_id == Record::STATE_WEEKLY_OFF) {
+                        if ($sunday->state_id == Record::STATE_WEEKLY_OFF) {
                             // update
-                            $previous->state_id = Record::STATE_ABSENT;
-                            $previous->save();
+                            $sunday->state_id = Record::STATE_ABSENT;
+                            $sunday->save();
                         }
-                    } while ($previous->state_id != Record::STATE_PRESENT && $count <= 5);
+                    }
+                    $saturday = $attendence->getPrevious(2); // 'Saturday'
+                    if ($saturday != null) {
+
+                        self::log($saturday . " :Saturday Attandance : " . $saturday->getState());
+
+                        if ($saturday->state_id == Record::STATE_WEEKLY_OFF) {
+                            // update
+                            $saturday->state_id = Record::STATE_ABSENT;
+                            $saturday->save();
+                        }
+                    }
                 }
                 $attendence->save();
             }
@@ -912,7 +914,14 @@ class Record extends \app\components\TActiveRecord
         }
         $roaster = $this->getRoaster();
 
-        $offinWeekMore = $this->getWeekLeaves() >= 3 ? true : false;
+        $leavesinWeek = $this->getWeekLeaves();
+        $offinWeek = $this->getWeekAbsent();
+
+        $offinWeekMore = false;
+
+        if ($offinWeek >= 1 || $leavesinWeek >= 2) {
+            $offinWeekMore = true;
+        }
 
         if ($this->isWeekendSunday() && ! $offinWeekMore) {
             $state_id = Record::STATE_WEEKLY_OFF;
@@ -1106,9 +1115,7 @@ class Record extends \app\components\TActiveRecord
             'in',
             'state_id',
             [
-                self::STATE_ABSENT,
-                self::STATE_LEAVE,
-                self::STATE_WEEKLY_OFF
+                self::STATE_LEAVE
             ]
         ])
             ->andWhere([
@@ -1125,7 +1132,48 @@ class Record extends \app\components\TActiveRecord
             'in',
             'state_id',
             [
-                self::STATE_HALFDAY,
+                self::STATE_HALFDAY
+            ]
+        ])
+            ->andWhere([
+            'between',
+            'day',
+            $dateFrom,
+            $this->day
+        ]);
+        $offdays = $query->count() + $queryHD->count() / 2;
+        self::log($dateFrom . 'getWeekLeaves = ' . $offdays);
+        return $offdays;
+    }
+
+    public function getWeekAbsent()
+    {
+        $dateFrom = date('Y-m-d', strtotime('-7 days' . $this->day));
+        $dateTo = date('Y-m-d', strtotime('-1 days' . $this->day));
+        $query = self::find()->where([
+            'user_id' => $this->user_id
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                self::STATE_ABSENT
+            ]
+        ])
+            ->andWhere([
+            'between',
+            'day',
+            $dateFrom,
+            $dateTo
+        ]);
+
+        $queryHD = self::find()->where([
+            'user_id' => $this->user_id
+        ])
+            ->andWhere([
+            'in',
+            'state_id',
+            [
                 self::STATE_UNAPPROVED_HD
             ]
         ])
@@ -1136,7 +1184,7 @@ class Record extends \app\components\TActiveRecord
             $this->day
         ]);
         $offdays = $query->count() + $queryHD->count() / 2;
-        self::log($dateFrom . 'Offdays = ' . $offdays);
+        self::log($dateFrom . 'getWeekAbsent = ' . $offdays);
         return $offdays;
     }
 
