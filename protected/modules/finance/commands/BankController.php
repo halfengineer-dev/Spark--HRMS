@@ -242,14 +242,21 @@ class BankController extends TConsoleController
         ])
             ->limit($this->limit)
             ->orderBy('id asc');
+        
         self::log(__FUNCTION__ . 'Processing Transactions: ' . $query->count());
+        
         foreach ($query->each() as $model) {
+            self::log('========================================================');
             self::log($model->id . ' process ' . $model);
-            $installYesnno = \yii\helpers\BaseConsole::input("Continue ? (Y/n) ");
-            if ($installYesnno != 'Y') {
-                self::log('Cancelled');
-                self::log('====================== END ==================================');
-                return 0;
+
+            if ($this->force != true) {
+
+                $installYesnno = \yii\helpers\BaseConsole::input("Continue ? (Y/n) ");
+                if ($installYesnno != 'Y') {
+                    self::log('Cancelled');
+                    self::log('====================== END ==================================');
+                    return 0;
+                }
             }
             $bank = $model->bank;
 
