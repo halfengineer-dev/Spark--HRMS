@@ -63,7 +63,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                 $this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
                 $this->context->addPanel('Feeds', 'myFeeds', 'Feed', $model);
                 $this->context->addPanelUrl('Payslips', Url::toRoute([
-                    'payroll/payslip/my'
+                    'payroll/payslip/index',
+                    'id' => $model->id
                 ]));
                 $this->context->endPanel();
                 ?>

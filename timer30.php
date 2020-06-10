@@ -37,7 +37,7 @@ if ($hr == '09' && $min == '30') {
     cmd($application, 'attendance/record/sync');
     cmd($application, 'attendance/record/time-report');
 }
-if (($hr == '08' && $min == '30') || ($hr == '20' && $min == '00')) {
+if (($hr == '08' && $min == '30') || ($hr == '20' && $min == '30')) {
     cmd($application, 'git-access/auto-lock');
 }
 // Gitlab

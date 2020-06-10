@@ -912,7 +912,7 @@ class Record extends \app\components\TActiveRecord
         }
         $roaster = $this->getRoaster();
 
-        $offinWeekMore = $this->getWeekLeaves() > 3 ? true : false;
+        $offinWeekMore = $this->getWeekLeaves() >= 3 ? true : false;
 
         if ($this->isWeekendSunday() && ! $offinWeekMore) {
             $state_id = Record::STATE_WEEKLY_OFF;
@@ -1097,7 +1097,8 @@ class Record extends \app\components\TActiveRecord
 
     public function getWeekLeaves()
     {
-        $dateFrom = date('Y-m-d', strtotime('-6 days' . $this->day));
+        $dateFrom = date('Y-m-d', strtotime('-7 days' . $this->day));
+        $dateTo = date('Y-m-d', strtotime('-1 days' . $this->day));
         $query = self::find()->where([
             'user_id' => $this->user_id
         ])
@@ -1114,7 +1115,7 @@ class Record extends \app\components\TActiveRecord
             'between',
             'day',
             $dateFrom,
-            $this->day
+            $dateTo
         ]);
 
         $queryHD = self::find()->where([
@@ -1135,7 +1136,7 @@ class Record extends \app\components\TActiveRecord
             $this->day
         ]);
         $offdays = $query->count() + $queryHD->count() / 2;
-        self::log('Offdays = ' . $offdays);
+        self::log($dateFrom . 'Offdays = ' . $offdays);
         return $offdays;
     }
 
