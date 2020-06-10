@@ -466,10 +466,10 @@ class ProjectStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if (! User::isAdmin() && $this->created_by_id == Yii::$app->user->id)
                         return false;
-                    if ($this->getUnapprovedGitMergesCount() > 0) {
-                        $this->addError('title', 'Unmerged requests found on git');
-                        return false;
-                    }
+//                     if ($this->getUnapprovedGitMergesCount() > 0) {
+//                         $this->addError('title', 'Unmerged requests found on git');
+//                         return false;
+//                     }
                     break;
                 case self::STATE_DRAFT:
                     return false;
