@@ -150,7 +150,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                         }
                     ],
                     [
-                        'header' => '<a>Last Payment Date</a>',
+                        'header' => '<a>Last Payment </a>',
                         'value' => function ($data) {
                             $invoice = $data->getLastPaymentDate();
                             return $invoice ? $invoice->paid_on : '';

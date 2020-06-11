@@ -39,6 +39,8 @@ class TBaseDashBox extends TDashBox
     {
         foreach ($this->items as $key => &$item) {
 
+            $key = $key % count($this->color);
+            
             if (! isset($item['color'])) {
 
                 $item['color'] = $this->color[$key];
@@ -71,7 +73,7 @@ class TBaseDashBox extends TDashBox
             ?>
 	
 
-		<div class="col-lg-4 col-xl-3 col-md-6 col-sm-6 col-12">
+		<div class="col-lg-3 col-xl-3 col-md-6 col-sm-6 col-12">
 		<div class="<?php echo $item['color']?> dashboox widget-overview">
 			<div class="value-view">
 				<h3>
@@ -80,8 +82,7 @@ class TBaseDashBox extends TDashBox
 			</div>
 			<div class="content-view">
 					<?php echo $item['header']?>
-				<a href="<?php echo $item['url']?>">
-					</a>
+				<a href="<?php echo $item['url']?>"> </a>
 			</div>
 
 		</div>

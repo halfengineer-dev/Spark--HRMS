@@ -2,66 +2,59 @@
 use app\base\TBaseDashBox;
 use app\base\TDashboard;
 use app\models\User;
-use app\modules\pms\models\Task;
+use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap\Progress;
 use yii\helpers\Url;
 ?>
 <div class="card">
 	<div class="card-body">
 		<div class="row">
-			<div class="col-md-8 project-card">
                 	<?php
 
                 echo TBaseDashBox::widget([
                     'items' => [
 
                         [
-                            'url' => Url::toRoute([
-                                '/pms/task/index'
-                            ]),
+                            'url' => '#',
                             'data' => $model->getTotalTime(),
                             'header' => 'Total Hours (Project Status)'
                         ],
                         [
-                            'url' => Url::toRoute([
-                                '/pms/task/index'
-                            ]),
+                            'url' => '#',
                             'data' => $model->getTotalProjectTime(),
                             'header' => 'Total Task Hours'
                         ],
                         [
-                            'url' => Url::toRoute([
-                                '/pms/task/index'
-                            ]),
+                            'url' => '#',
                             'data' => $model->getEstimatedHours(),
                             'header' => 'Total Estimated Hours'
                         ],
                         [
-                            'url' => Url::toRoute([
-                                '/pms/task/index',
-                                'Task[project_id]' => $model->id,
-                                'Task[type_id]' => Task::TYPE_ISSUE
-                            ]),
+                            'url' => '#',
                             'data' => $model->getBugsTotalTime(),
                             'header' => 'Total Bug Hours'
                         ],
                         [
-                            'url' => Url::toRoute([
-                                '/pms/task/index',
-                                'Task[project_id]' => $model->id,
-                                'Task[state_id]' => Task::STATE_ASSIGNED
-                            ]),
+                            'url' => '#',
                             'data' => $model->getPendingTaskHours(),
                             'header' => 'Pending Tasks Hours'
                         ],
                         [
-                            'url' => Url::toRoute([
-                                '/pms/task/index',
-                                'Task[project_id]' => $model->id,
-                                'Task[type_id]' => Task::TYPE_ISSUE
-                            ]),
+                            'url' => '#',
                             'data' => $model->getTraineeTotalTime(),
                             'header' => 'Trainee  Hours'
+                        ],
+                        [
+                            'url' => '#',
+                            'data' => $model->getTotalUnbilledHours(),
+                            'header' => 'Unbilled  Hours'
+                        ],
+                        [
+                            'url' => '#',
+
+                            'data' => $model->getLastPaymentDate()->amount,
+                            'header' => 'Last Payment',
+                            'visible' => User::hasRankGreaterThan(9000)
                         ],
                         [
                             'url' => Url::toRoute([
@@ -96,8 +89,8 @@ use yii\helpers\Url;
 	
 	
 		</div>
-
-			<div class="col-md-4 project-card">
+		<div class="row">
+			<div class="col-md-6">
 
 
 
@@ -111,8 +104,9 @@ use yii\helpers\Url;
                     ]
                 ]);
                 ?>
-
-					<label class="mt-20">Performance (<?php echo $model->performance; ?>)</label>
+                </div>
+			<div class="col-md-6">
+				<label class="mt-20">Performance (<?php echo $model->performance; ?>)</label>
 				<div class="w3-light-grey">
                     	 <?php
                     echo Progress::widget([
@@ -126,6 +120,17 @@ use yii\helpers\Url;
 			</div>
 		</div>
 	</div>
+</div>
+<div class="card">
+
+<?php
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions(),
+    'visible' => User::hasRankGreaterThan(10000)
+]);
+?> 	
 </div>
 <div class="card">
 
