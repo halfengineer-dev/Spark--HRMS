@@ -52,7 +52,8 @@ use yii\helpers\Url;
                         [
                             'url' => '#',
 
-                            'data' => $model->getLastPaymentDate()->amount,
+                            'data' => $model->getLastPaymentDate() ? $model->getLastPaymentDate()->amount : '',
+
                             'header' => 'Last Payment',
                             'visible' => User::hasRankGreaterThan(9000)
                         ],

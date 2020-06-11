@@ -144,6 +144,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                         }
                     ],
                     [
+                        'class' => 'app\components\grid\TSumColumn',
                         'header' => '<a> Unbilled Hours </a>',
                         'value' => function ($data) {
                             return $data->getTotalUnbilledHours();
@@ -175,7 +176,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                     ],
                     [
                         'class' => 'app\components\grid\TSumColumn',
-                        'header' => '<a>Paid (USD)</a>',
+                        'header' => '<a>unPaid (USD)</a>',
                         'filter' => false,
                         'visible' => (! $client_id),
                         'value' => function ($data) {

@@ -61,10 +61,10 @@ class File extends \app\components\TActiveRecord
 
     public function getProject()
     {
-       return $this->hasOne(Project::class, [
+        return $this->hasOne(Project::class, [
             'id' => 'project_id'
-        ]);  
- }
+        ]);
+    }
 
     public function beforeValidate()
     {
@@ -325,7 +325,12 @@ class File extends \app\components\TActiveRecord
         $attachment->model_id = $model->id;
         $attachment->model_type = get_class($model);
         $attachment->type_id = File::TYPE_FILE;
-
+        if ($model instanceof Project) {
+            $attachment->project_id = $model->id;
+        }
+        if ($model->hasAttribute('project_id')) {
+            $attachment->project_id = $model->project_id;
+        }
         $attachment->created_by_id = self::getCurrentUser();
 
         $models = StringHelper::dirname($attachment->model_type);
@@ -340,33 +345,33 @@ class File extends \app\components\TActiveRecord
             @mkdir(UPLOAD_PATH . $dir, FILE_MODE, true);
         }
 
-            if ($data instanceof UploadedFile) {
-                $attachment->name = $data->basename . '.' . $data->extension;
-                $filename = $attachment->model_id . '_' . $attachment->name;
+        if ($data instanceof UploadedFile) {
+            $attachment->name = $data->basename . '.' . $data->extension;
+            $filename = $attachment->model_id . '_' . $attachment->name;
 
-                $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '-', $filename);
-                $filename = $dir . '/' . $filename;
-                if (is_file(UPLOAD_PATH . $filename)) {
-                    unlink(UPLOAD_PATH . $filename);
-                }
-                $data->saveAs(UPLOAD_PATH . $filename);
-            } else {
-
-                $attachment->name = basename($filename);
-                $filename = $attachment->model_id . '_' .preg_replace("/[^A-Za-z0-9\_\-\.]/", '-', $filename);
-
-                $filename = $dir . '/' . $filename;
-                if (is_file(UPLOAD_PATH . $filename)) {
-                    unlink(UPLOAD_PATH . $filename);
-                }
-                @file_put_contents(UPLOAD_PATH . $filename, $data);
+            $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '-', $filename);
+            $filename = $dir . '/' . $filename;
+            if (is_file(UPLOAD_PATH . $filename)) {
+                unlink(UPLOAD_PATH . $filename);
             }
+            $data->saveAs(UPLOAD_PATH . $filename);
+        } else {
+
+            $attachment->name = basename($filename);
+            $filename = $attachment->model_id . '_' . preg_replace("/[^A-Za-z0-9\_\-\.]/", '-', $filename);
+
+            $filename = $dir . '/' . $filename;
+            if (is_file(UPLOAD_PATH . $filename)) {
+                unlink(UPLOAD_PATH . $filename);
+            }
+            @file_put_contents(UPLOAD_PATH . $filename, $data);
+        }
 
         $attachment->size = 0;
 
         if (is_file(UPLOAD_PATH . $filename)) {
 
-        $attachment->size = @filesize(UPLOAD_PATH . $filename);
+            $attachment->size = @filesize(UPLOAD_PATH . $filename);
         }
         $attachment->key = $filename;
 
