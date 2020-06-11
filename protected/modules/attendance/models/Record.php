@@ -775,7 +775,7 @@ class Record extends \app\components\TActiveRecord
 
                 // Lets mark weekend absent
                 // Disabled for now
-                if (0 && $attendence->state_id == Record::STATE_ABSENT && $attendence->dayName() == 'Monday') {
+                if ($attendence->state_id == Record::STATE_ABSENT && $attendence->dayName() == 'Monday') {
 
                     $sunday = $attendence->getPrevious(1); // 'Sunday'
                     if ($sunday != null) {
@@ -918,7 +918,7 @@ class Record extends \app\components\TActiveRecord
 
         $offinWeekMore = false;
 
-        if ($offinWeek >= 1 || $leavesinWeek >= 2) {
+        if (($offinWeek + $leavesinWeek) >= 2) {
             $offinWeekMore = true;
         }
 
