@@ -100,7 +100,8 @@ class RecordController extends TController
                     ],
                     [
                         'actions' => [
-                            'ajax'
+                            'ajax',
+                            'user'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -128,6 +129,33 @@ class RecordController extends TController
         $this->updateMenuItems();
 
         return $this->render('companies', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all Record models.
+     *
+     * @return mixed
+     */
+    public function actionUser($id = null)
+    {
+        $searchModel = new RecordSearch();
+
+        $dataProvider = $searchModel->searchAttendance(Yii::$app->request->queryParams);
+
+        if (! (User::isAdmin() || User::hasRole('HR')) || $id == null) {
+            $id = Yii::$app->user->id;
+        }
+        $searchModel->user_id = $id;
+        $dataProvider->query->andWhere([
+            'user_id' => $id
+        ]);
+
+        $this->updateMenuItems();
+
+        return $this->render('user', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
@@ -488,6 +516,9 @@ class RecordController extends TController
                     ];
                 }
                 break;
+            case 'user':
+            case "updation-report":
+            case 'calendar':
             case 'event-list':
             case 'index':
                 {
@@ -553,19 +584,6 @@ class RecordController extends TController
                             'data-confirm' => "Are you sure to delete all items?"
                         ],
                         'visible' => User::isAdmin()
-                    ];
-                }
-                break;
-            case "updation-report":
-            case 'calendar':
-                {
-                    $this->menu['manage'] = [
-                        'label' => '<span class="glyphicon glyphicon-list"></span>',
-                        'title' => Yii::t('app', 'Manage'),
-                        'url' => [
-                            'index'
-                        ],
-                        'visible' => User::hasRankGreaterThan('1000')
                     ];
                 }
                 break;

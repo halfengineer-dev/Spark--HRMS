@@ -162,12 +162,15 @@ class Record extends RecordModel
             ]
         ]);
 
-        $users = User::find()->alias('u')
-            ->joinWith('profile as p')
-            ->andWhere([
-            'p.company_id' => $this->company_id
-        ])
-            ->andWhere([
+        $users = User::find()->alias('u')->joinWith('profile as p');
+
+        if ($this->company_id !== null) {
+
+            $users->andWhere([
+                'p.company_id' => $this->company_id
+            ]);
+        }
+        $users->andWhere([
             'not in',
             'u.role_id',
             [
