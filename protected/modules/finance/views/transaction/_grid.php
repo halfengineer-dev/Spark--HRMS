@@ -68,6 +68,7 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
+            'due_on:datetime',
             'created_on:datetime',
             'completed_on:datetime',
             /* [

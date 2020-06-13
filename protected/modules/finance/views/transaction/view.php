@@ -64,6 +64,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
             'created_on:datetime',
+                'due_on:datetime',
                 'completed_on:datetime',
                 [
                     'attribute' => 'created_by_id',
