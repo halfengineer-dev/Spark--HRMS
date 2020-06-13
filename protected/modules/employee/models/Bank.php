@@ -159,19 +159,27 @@ class Bank extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'name',
                     'account'
                 ],
                 'string',
-                'max' => 256
+                'max' => 12
             ],
             [
                 [
-                    'passbook_name',
-                    'ifsc_no'
+
+                    'name',
+                    'passbook_name'
                 ],
                 'string',
                 'max' => 255
+            ],
+
+            [
+                [
+                    'ifsc_no'
+                ],
+                'string',
+                'max' => 11
             ],
             [
                 [

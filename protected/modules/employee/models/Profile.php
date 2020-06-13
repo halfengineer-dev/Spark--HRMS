@@ -463,7 +463,6 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
         return Bank::find()->where([
             'employee_id' => $this->id
         ])
-            ->cache()
             ->active()
             ->one();
     }
