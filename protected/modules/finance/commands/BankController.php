@@ -230,13 +230,13 @@ class BankController extends TConsoleController
             'state_id' => Transaction::STATE_NEW
         ]);
 
-        if ($id !== null && is_numeric($id)) {
+        if ($id != null && is_numeric($id)) {
             $query->andWhere([
                 'id' => $id
             ]);
         }
         $query->andWhere([
-            '>=',
+            '<=',
             'due_on',
             date('Y-m-d')
         ])
