@@ -32,9 +32,9 @@ function cmd($application, $cmd)
     }
 }
 
-
 // PMS module
 cmd($application, 'pms/timer/summary');
+cmd($application, 'pms/timer/milestones');
 cmd($application, 'pms/client/update-total-paid');
 cmd($application, 'pms/meeting/update-meetings');
 cmd($application, 'pms/project/team');
@@ -53,16 +53,14 @@ cmd($application, 'attendance/record/break-report');
 cmd($application, 'attendance/record/verify');
 cmd($application, 'attendance/record/cancel-leave');
 
-
 // Finance
 cmd($application, 'finance/currency/sync');
 cmd($application, 'finance/bank/sync-all');
 cmd($application, 'payroll/process/summary');
 
 // Report
-//cmd($application, 'report/assignment/daily');
-//cmd($application, 'report/timer/summary');
-
+// cmd($application, 'report/assignment/daily');
+// cmd($application, 'report/timer/summary');
 
 // qa
 cmd($application, 'qa/request/report');
@@ -71,8 +69,6 @@ cmd($application, 'qa/request/report');
 cmd($application, 'helpdesk/timer/reminder');
 cmd($application, 'helpdesk/timer/expire-tickets');
 cmd($application, 'helpdesk/timer/expire-permissions');
-
-
 
 cmd($application, 'clear/email-queue');
 
