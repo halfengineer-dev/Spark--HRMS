@@ -1361,6 +1361,7 @@ class Project extends \app\components\TActiveRecord
             'in',
             'state_id',
             [
+                Task::STATE_NEW,
                 Task::STATE_INPROGRESS,
                 Task::STATE_ASSIGNED
             ]
@@ -2026,8 +2027,6 @@ class Project extends \app\components\TActiveRecord
                 continue;
             }
 
-
-
             $status = $team->user->getPmsLastProjectStatus();
 
             if ($team->user->isActive() && $status != null) {
@@ -2038,12 +2037,12 @@ class Project extends \app\components\TActiveRecord
                     continue;
                 }
             }
-            
+
             $teamDuplicacy = Team::find()->where([
                 'project_id' => $this->id,
                 'user_id' => $team->user_id
             ])->count();
-            
+
             self::log($teamDuplicacy . " teamDuplicacy");
             if ($team->user->isActive() && $teamDuplicacy <= 1) {
                 continue;
