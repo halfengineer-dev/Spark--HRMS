@@ -67,11 +67,8 @@ class InvoiceController extends TController
                             'report'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1',
-                            '2',
-                            '8',
-                            '9'
+                        'ranks' => [
+                            '>=10000'
                         ]
                     ]
                 ]
