@@ -55,20 +55,28 @@ class InvoiceController extends TController
                     ],
                     [
                         'actions' => [
+                            'export-pdf',
+                            'preview'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=10000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'index',
                             'add',
                             'view',
                             'update',
                             'clone',
                             'ajax',
-                            'export-pdf',
-                            'preview',
                             'transaction',
                             'report'
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=10000'
+                            '>=9000'
                         ]
                     ]
                 ]
