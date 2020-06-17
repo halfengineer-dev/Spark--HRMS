@@ -55,7 +55,7 @@ foreach ($models as $model) {
 		
 		<tr>
 			<td width="33.33%">Working Hours</td>
-			<td width="33.33%"><?php echo $model->roaster->working_hours . ' Hours ';?>
+			<td width="33.33%"><?php echo $model->currentRoaster->working_hours . ' Hours ';?>
 			</td>
 		
 		
@@ -63,12 +63,12 @@ foreach ($models as $model) {
 			<td width="33.33%">Working In Night Shift</td>
 			<td width="33.33%"><?php
 
-    if ($model->roaster->working_in_night_shift == 0) {
+    if ($model->currentRoaster->working_in_night_shift == 0) {
         echo "No";
     } else {
         echo "Yes";
     }
-    ;
+
     ?>
 		</td>
 		
@@ -79,7 +79,7 @@ foreach ($models as $model) {
 		</tr>
 		<tr>
 			<td width="33.33%">Lunch Timings</td>
-			<td width="33.33%"><?php echo Yii::$app->formatter->asTime($model->roaster->lunch_start_time);?> to <?php echo Yii::$app->formatter->asTime($model->roaster->lunch_end_time);?></td>
+			<td width="33.33%"><?php echo Yii::$app->formatter->asTime($model->currentRoaster->lunch_start_time);?> to <?php echo Yii::$app->formatter->asTime($model->roaster->lunch_end_time);?></td>
 		</tr>
 	</table>
 	<br>
@@ -87,11 +87,21 @@ foreach ($models as $model) {
 		<span style="border-bottom: 1px solid #000;">Job Description</span>
 	</h3>
 		<?= $model->job_description; ?><br>
-    <br><br><br>
-	<br><br><br>
-	<br><br><br>
-	<br><br><br>
-	<br><br><br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
+	<br>
 	<table width="100%" style="position: absolute; bottom: 10%; right: 8%;">
 
 		<tr>
