@@ -146,7 +146,7 @@ class Project extends ProjectModel
         ->andFilterWhere([
             'like',
             't.description',
-            $this->escription
+            $this->description
         ])
             ->andFilterWhere([
             'like',
