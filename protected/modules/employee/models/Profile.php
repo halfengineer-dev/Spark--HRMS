@@ -677,7 +677,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
     {
         return $this->hasMany(AccessCard::className(), [
             'user_id' => 'id'
-        ])->cache();
+        ])->cache(10);
     }
 
     public static function getHasManyRelations()

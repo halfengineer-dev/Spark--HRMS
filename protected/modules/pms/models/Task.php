@@ -1031,7 +1031,7 @@ class Task extends \app\components\TActiveRecord
                 if ($task->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
-                $html .= $task->linkify('Task -' . $task->id) . ' [' . $task->type . '] ' . ' - ' . $task->project . ' [ ' . date('Y-m-d', strtotime($task->planned_start_date)) . ' => ' . date('Y-m-d', strtotime($task->planned_end_date)) . ' ] [' . \Yii::$app->formatter->asHours($task->estimated_time) . '] ' . ' ] [' . $task->getPriority() . '] ' . $badge . $task->getStateBadge();
+                $html .= $task->linkify() . ' [' . $task->type . '] ' . ' - ' . $task->project . ' [ ' . date('Y-m-d', strtotime($task->planned_start_date)) . ' => ' . date('Y-m-d', strtotime($task->planned_end_date)) . ' ] [' . \Yii::$app->formatter->asHours($task->estimated_time) . '] ' . ' ] [' . $task->getPriority() . '] ' . $badge . $task->getStateBadge();
                 $html .= '</li>';
             }
             $html .= '</ul>';
@@ -1053,7 +1053,7 @@ class Task extends \app\components\TActiveRecord
                 if ($request->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
-                $html .= $request->linkify('Request -' . $request->id) . ' [' . $request->type . '] ' . ' - ' . $request->project . ' [ ' . date('Y-m-d', strtotime($request->planned_start_date)) . ' => ' . date('Y-m-d', strtotime($request->planned_end_date)) . ' ] [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
+                $html .= $request->linkify() . ' [' . $request->type . '] ' . ' - ' . $request->project . ' [ ' . date('Y-m-d', strtotime($request->planned_start_date)) . ' => ' . date('Y-m-d', strtotime($request->planned_end_date)) . ' ] [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
                 $html .= '</li>';
             }
             $html .= '</ul>';

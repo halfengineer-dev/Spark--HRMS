@@ -143,6 +143,11 @@ class Project extends ProjectModel
             't.title',
             $this->title
         ])
+        ->andFilterWhere([
+            'like',
+            't.escription',
+            $this->escription
+        ])
             ->andFilterWhere([
             'like',
             'c.title',

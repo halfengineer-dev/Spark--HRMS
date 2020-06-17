@@ -121,6 +121,11 @@ class Ticket extends TicketModel
         ])
             ->andFilterWhere([
             'like',
+            't.description',
+            $this->description
+        ])
+            ->andFilterWhere([
+            'like',
             'r.conclusion',
             $this->conclusion
         ])

@@ -69,8 +69,7 @@ class TeamController extends TController
                     ],
                     [
                         'actions' => [
-                            'todo-all',
-                            
+                            'todo-all'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -229,16 +228,8 @@ class TeamController extends TController
 
     public function actionMyTodo()
     {
-        $searchModel = new UserSearchModel();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
-        $dataProvider->query->andWhere([
-            'u.id' => Yii::$app->user->id
-        ]);
-
-        return $this->render('todo', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+        return $this->redirect([
+            '/pms/task/my'
         ]);
     }
 

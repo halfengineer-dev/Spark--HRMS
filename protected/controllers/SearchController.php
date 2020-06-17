@@ -20,6 +20,8 @@ use yii\helpers\StringHelper;
 use yii\helpers\VarDumper;
 use app\modules\pms\models\Task;
 use app\modules\qa\models\Request;
+use app\modules\finance\models\Vendor;
+use app\modules\helpdesk\models\Ticket;
 
 class SearchController extends TController
 {
@@ -79,6 +81,16 @@ class SearchController extends TController
                         return $this->redirect($model->getUrl());
                     }
                 }
+                if ($searchModel == 'Ticket') {
+                    if (($model = Ticket::findOne($id)) !== null) {
+                        return $this->redirect($model->getUrl());
+                    }
+                }
+                if ($searchModel == 'vendor') {
+                    if (($model = Vendor::findOne($id)) !== null) {
+                        return $this->redirect($model->getUrl());
+                    }
+                }
             }
         }
         // $this->layout = 'main';
@@ -100,6 +112,10 @@ class SearchController extends TController
                 'description'
             ],
             'app\modules\pms\models\Task' => [
+                'title',
+                'description'
+            ],
+            'app\modules\helpdesk\models\Ticket' => [
                 'title',
                 'description'
             ],
@@ -129,6 +145,11 @@ class SearchController extends TController
             'app\modules\training\models\Session' => [
                 'title',
                 'agenda'
+            ],
+            Vendor::class => [
+                'full_name',
+                'contact_no',
+                'email'
             ]
             // 'app\modules\employee\models\Designation',
             // 'app\modules\employee\models\Profile',
@@ -166,8 +187,10 @@ class SearchController extends TController
             }
             $count = $query->count();
             if ($count > 0) {
+                $getParams = [];
+                $getParams[$formKey . '[' . $attribute . ']'] = $q;
                 $item = [];
-                $item['title'] = $model::label(2) . '[' . $count . ']';
+                $item['title'] = $model::label(2) . '[' . $attribute . ']' . '[' . $count . ']';
                 $item['url'] = (new $model())->getUrl('index', $getParams);
                 $item['$count'] = $count;
                 $items[] = $item;

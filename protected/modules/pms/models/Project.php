@@ -174,7 +174,7 @@ class Project extends \app\components\TActiveRecord
 
     public static function getClientOptions()
     {
-        return self::listData(Client::findActive()->all());
+        return self::listData(Client::findActive()->orderBy('id DESC')->all());
     }
 
     public static function getTypeOptions()
