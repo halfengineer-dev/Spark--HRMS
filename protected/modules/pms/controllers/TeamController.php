@@ -228,8 +228,16 @@ class TeamController extends TController
 
     public function actionMyTodo()
     {
-        return $this->redirect([
-            '/pms/task/my'
+        $searchModel = new UserSearchModel();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andWhere([
+            'u.id' => Yii::$app->user->id
+        ]);
+
+        return $this->render('todo', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
