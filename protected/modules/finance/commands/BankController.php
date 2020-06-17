@@ -281,7 +281,7 @@ class BankController extends TConsoleController
                     'CURRENCY' => 'INR',
                     'PAYEENAME' => $model->title,
                     'REMARKS' => $model->title, // $model->remarks,
-                    'UNIQUEID' => "TOXSL" . $model->getBankUniqueID(),
+                    'UNIQUEID' => $model->getBankUniqueID(),
                     'TXNTYPE' => 'RGS'
                 ]);
 

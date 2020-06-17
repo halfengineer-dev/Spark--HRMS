@@ -330,7 +330,7 @@ class Transaction extends \app\components\TActiveRecord
 
     public function getBankUniqueID()
     {
-        return sprintf('%d%06d', $this->bank_id, $this->id);
+        return "TOXSL" . sprintf('%d%06d', $this->bank_id, $this->id);
     }
 
     public static function getHasManyRelations()
