@@ -842,6 +842,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function beforeDelete()
     {
+        $this->softDelete();
+
         if (! parent::beforeDelete()) {
             return false;
         }
@@ -1966,7 +1968,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
     }
 
-    public  function getAttendanceRecord( $date)
+    public function getAttendanceRecord($date)
     {
         return Record::findOne([
             'user_id' => $this->id,
@@ -2030,7 +2032,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 Record::STATE_OFFICIAL_OFF,
                 Record::STATE_EXTRA_PAYABLE,
                 Record::STATE_EPH,
-                Record::STATE_EPSL,
+                Record::STATE_EPSL
             ]
         ])
             ->count();
@@ -3033,7 +3035,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
             switch ($this->state_id) {
                 case self::STATE_DELETED:
-                    if ($this->profile->state_id == Profile::STATE_ACTIVE) {
+                    {
                         Yii::$app->response->redirect($this->getUrl('transfer', [
                             'id' => $this->id,
                             'softdelete' => true
@@ -3111,12 +3113,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ]);
         }
 
-        $profile = $this->profile;
+        $this->profile->softDelete();
 
-        $profile->state_id = Profile::STATE_DELETED;
-        $profile->exit_date = date('Y-m-d');
-
-        $profile->save();
+        $this->state_id = User::STATE_DELETED;
+        $this->save();
     }
 
     public function getGitCommits()

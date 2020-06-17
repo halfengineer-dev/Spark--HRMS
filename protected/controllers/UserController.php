@@ -478,8 +478,6 @@ class UserController extends TController
             }
             if ($softdelete) {
                 $user->softdelete();
-                $user->state_id = User::STATE_DELETED;
-                $user->save();
             }
             \Yii::$app->getSession()->setFlash('success', "Transfer successfull !!!!");
             return $this->redirect([

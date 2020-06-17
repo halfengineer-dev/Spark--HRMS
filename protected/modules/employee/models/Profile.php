@@ -811,6 +811,8 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
 
     public function beforeDelete()
     {
+        $this->softDelete();
+
         if (! parent::beforeDelete()) {
             return false;
         }
@@ -863,7 +865,24 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
         Package::deleteRelatedAll([
             'employee_id' => $this->id
         ]);
+        Roaster::deleteRelatedAll([
+            'employee_id' => $this->id
+        ]);
         return true;
+    }
+
+    public function softDelete()
+    {
+        foreach ($this->getRoasters()->each() as $roaster) {
+            $roaster->state_id = Roaster::STATE_DELETED;
+            $roaster->updateAttributes([
+                'state_id'
+            ]);
+        }
+        $this->state_id = Profile::STATE_DELETED;
+        $this->exit_date = date('Y-m-d');
+
+        $this->save();
     }
 
     public function beforeSave($insert)

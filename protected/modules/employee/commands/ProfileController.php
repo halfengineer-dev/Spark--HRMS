@@ -82,33 +82,12 @@ class ProfileController extends TConsoleController
         self::log('User Found: ' . $query->count());
         foreach ($query->each() as $user) {
             self::log('user: ' . $user);
-            if ($user->profile && $user->profile->state_id != Profile::STATE_DELETED) {
-                $user->profile->state_id = Profile::STATE_DELETED;
-                $user->profile->save();
+            if ($user->profile) {
+                $user->profile->softDelete();
             }
         }
 
         return true;
-    }
-
-    public function actionCorrectProfile()
-    {
-        $query = User::find();
-
-        foreach ($query->each() as $user) {
-
-            $profile = $user->profile;
-
-            if ($profile) {
-                if ($profile->full_name != $user->full_name) {
-                    self::log(" Name Not Macth User ID :" . $user->id . " Profile Id :" . $profile->id);
-                    if ($profile->id != $profile->resume_id) {
-                        self::log("Profile id" . $profile->id);
-                        self::log("Profile resume_id  " . $profile->resume_id);
-                    }
-                }
-            }
-        }
     }
 }
 

@@ -59,6 +59,7 @@ class Module extends TModule
         Designation::deleteRelatedAll([
             'created_by_id' => $user_id
         ]);
+
     }
     
 }

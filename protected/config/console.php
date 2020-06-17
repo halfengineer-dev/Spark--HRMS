@@ -33,7 +33,7 @@ $config = [
         ],
         'cache' => [
             'class' => 'yii\caching\FileCache',
-            'defaultDuration' => 60
+            'defaultDuration' => (YII_ENV == 'dev') ? 1:60
         ],
         'settings' => [
             'class' => 'app\components\Settings'
