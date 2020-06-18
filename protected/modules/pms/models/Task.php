@@ -773,7 +773,7 @@ class Task extends \app\components\TActiveRecord
                     break;
                 case self::STATE_INPROGRESS:
                     {
-                        if ($this->milestone->state_id == Milestone::STATE_NSY) {
+                        if ($this->milestone && $this->milestone->state_id == Milestone::STATE_NSY) {
                             $this->milestone->state_id == Milestone::STATE_ONGOING;
                             $this->milestone->save();
                         }
