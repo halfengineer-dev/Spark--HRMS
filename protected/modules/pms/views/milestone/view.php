@@ -110,6 +110,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
+$this->context->addPanel('Invoices', 'invoices', 'Invoice', $model);
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Task', 'task', 'Task', $model /* ,null,true */);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);

@@ -52,6 +52,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'value' => $model->getRelatedDataLink('project_id')
             ],
             [
+                'attribute' => 'milestone_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('milestone_id')
+            ],
+            [
                 'attribute' => 'client_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('client_id')

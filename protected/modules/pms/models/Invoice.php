@@ -22,20 +22,24 @@ use Yii;
  * This is the model class for table "tbl_pms_invoice".
  *
  * @property integer $id
- * @property integer $project_id
  * @property integer $amount
  * @property integer $currency_type_id
- * @property integer $service_tax
+ * @property integer $gst
  * @property string $invoiced_on
  * @property string $paid_on
  * @property string $transaction
  * @property integer $type_id
  * @property integer $state_id
  * @property string $description
+ * @property integer $project_id
+ * @property integer $milestone_id
+ * @property integer $client_id
+ * @property integer $company_id
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
+ * @property Client $client
+ * @property Company $company
  * @property User $createdBy
- * @property Currency $currency
  * @property Project $project
  */
 class Invoice extends \app\components\TActiveRecord
@@ -65,7 +69,6 @@ class Invoice extends \app\components\TActiveRecord
     {
         return self::listData($this->project->milestones);
     }
-
 
     public static function getCompanyOptions()
     {
@@ -338,6 +341,17 @@ class Invoice extends \app\components\TActiveRecord
         ])->cache();
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMilestone()
+    {
+        return $this->hasOne(Project::className(), [
+            'id' => 'milestone_id'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -371,6 +385,11 @@ class Invoice extends \app\components\TActiveRecord
         $relations['client_id'] = [
             'client',
             'Client',
+            'id'
+        ];
+        $relations['milestone_id'] = [
+            'milestone',
+            'Milestone',
             'id'
         ];
         return $relations;

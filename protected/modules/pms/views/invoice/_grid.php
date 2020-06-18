@@ -80,6 +80,14 @@ use app\modules\pms\models\Invoice;
                     return $data->getRelatedDataLink('project_id');
                 }
             ],
+            [
+                'attribute' => 'milestone_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('milestone_id');
+                },
+                'visible' => User::hasRankGreaterThan(9000)
+            ],
             /* 'milestone_id',*/
             [
                 'attribute' => 'client_id',
