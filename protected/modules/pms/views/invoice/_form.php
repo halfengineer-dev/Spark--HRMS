@@ -8,7 +8,7 @@ use yii\helpers\Html;
 /* @var $form yii\widgets\ActiveForm */
 ?>
 <header class="card-header">
-   <?php echo strtoupper(Yii::$app->controller->action->id); ?>
+   <?php echo strtoupper(Yii::$app->controller->action->id . ' ' . Yii::$app->controller->id); ?>
 </header>
 <div class="card-body">
 

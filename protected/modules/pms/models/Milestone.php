@@ -310,6 +310,17 @@ class Milestone extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getInvoices()
+    {
+        return $this->hasMany(Invoice::className(), [
+            'milestone_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getProject()
     {
         return $this->hasOne(Project::className(), [
@@ -459,8 +470,15 @@ class Milestone extends \app\components\TActiveRecord
                     if (! $this->isAllowed())
                         return false;
                     break;
-                case self::STATE_INCOMPLETE:
                 case self::STATE_COMPLETED:
+                    if ($this->getInvoices()->count() == 0) {
+                        Yii::$app->response->redirect([
+                            'pms/invoice/add',
+                            'm' => $this->id
+                        ])->send();
+                        return false;
+                    }
+                case self::STATE_INCOMPLETE:
                     $this->actual_end_date = date('Y-m-d H:i:s');
                     if (! $this->isAllowed())
                         return false;
