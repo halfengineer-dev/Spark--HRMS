@@ -2,7 +2,6 @@
 use app\components\MassAction;
 use app\components\grid\TGridView;
 use app\models\User;
-use app\modules\pms\models\Task;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
@@ -111,20 +110,10 @@ use yii\widgets\Pjax;
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'Completed Tasks Hours',
-                'format' => 'raw',
+                'format' => 'hours',
                 'value' => function ($data) {
-                    return round($data->user->getTasks()
-                        ->where([
-                        'in',
-                        'state_id',
-                        [
-                            Task::STATE_UNDERREVIEW
-                        ]
-                    ])
-                        ->andWhere([
-                        'project_id' => $data->project_id
-                    ])
-                        ->sum('estimated_time') / 3600);
+
+                    return $data->getTaskHours();
                 }
             ],
             [
@@ -138,7 +127,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'last_work_day',
                 'format' => 'date',
                 'value' => function ($data) {
-                    return isset($data->user->getPmsLastProjectStatus()->date) ? $data->user->getPmsLastProjectStatus()->date : '';
+                    return $data->getLastWorkDay();
                 }
             ],
          
