@@ -15,8 +15,8 @@ use app\components\helpers\TEmailTemplateHelper;
 use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
-use Yii;
 use app\modules\gitlab\models\Node;
+use Yii;
 
 /**
  * This is the model class for table "tbl_pms_team".
@@ -328,15 +328,18 @@ class Team extends \app\components\TActiveRecord
         }
     }
 
-    public function getWorkTime()
+    public function getProjectStatues()
     {
-        $query = ProjectStatus::find()->where([
+        return ProjectStatus::find()->where([
             'project_id' => $this->project_id,
             'state_id' => ProjectStatus::STATE_APPROVED,
             'created_by_id' => $this->user_id
         ]);
+    }
 
-        return $query->sum('work_time');
+    public function getWorkTime()
+    {
+        return $this->getProjectStatues()->sum('work_time');
     }
 
     public function getAvgRate()
@@ -349,6 +352,30 @@ class Team extends \app\components\TActiveRecord
 
         $avg_rate = $query->average('rate');
         return round($avg_rate, 2);
+    }
+
+    public function getTaskHours()
+    {
+        return $this->user->getTasks()
+            ->where([
+            'in',
+            'state_id',
+            [
+                Task::STATE_UNDERREVIEW
+            ]
+        ])
+            ->andWhere([
+            'project_id' => $this->project_id
+        ])
+            ->sum('estimated_time') / 3600;
+    }
+
+    public function getLastWorkDay()
+    {
+        $query = $this->getProjectStatues();
+        $query->orderBy('id DESC');
+        $s = $query->one();
+        return $s ? $s->date : 'never';
     }
 
     public function getTotalRate()
