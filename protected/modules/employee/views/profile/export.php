@@ -79,7 +79,7 @@ foreach ($models as $model) {
 		</tr>
 		<tr>
 			<td width="33.33%">Lunch Timings</td>
-			<td width="33.33%"><?php echo Yii::$app->formatter->asTime($model->currentRoaster->lunch_start_time);?> to <?php echo Yii::$app->formatter->asTime($model->roaster->lunch_end_time);?></td>
+			<td width="33.33%"><?php echo Yii::$app->formatter->asTime($model->currentRoaster->lunch_start_time);?> to <?php echo Yii::$app->formatter->asTime($model->currentRoaster->lunch_end_time);?></td>
 		</tr>
 	</table>
 	<br>

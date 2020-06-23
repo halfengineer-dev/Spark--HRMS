@@ -13,6 +13,7 @@ namespace app\modules\employee\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\File;
@@ -25,7 +26,6 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
-use app\components\TPdfWriter;
 
 /**
  * ProfileController implements the CRUD actions for Profile model.
@@ -390,12 +390,29 @@ class ProfileController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
+
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Add Entities',
+                            'title' => Yii::t('app', 'add'),
+
+                            'url' => [
+                                'identity/add',
+                                'id' => $model->id
+                            ]
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
+                            
+                            
+                            'url' => [
+                                'profile/update',
+                                'id' => $model->id
+                            ],
+                            
                             // 'visible' => User::isAdmin ()
                         ];
+
                         $this->menu['export'] = [
                             'label' => '<span class="glyphicon glyphicon-user"></span> Responsibility Letter',
                             'title' => Yii::t('app', 'Responsibility Letter'),
