@@ -333,7 +333,20 @@ class ProjectPlatform extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        if (\Yii::$app instanceof yii\console\Application) {
+            $comment = "Updating Platform";
+            $this->updateHistory($comment);
+            return true;
+        }
+
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_ACTIVE:
+                    $this->gitCreateProject();
+                    break;
+            }
+        }
 
         return true;
     }
