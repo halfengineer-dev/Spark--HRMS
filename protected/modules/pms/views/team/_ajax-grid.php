@@ -99,12 +99,8 @@ echo TGridView::widget([
             'attribute' => 'Pending Hours',
             'format' => 'raw',
             'value' => function ($data) {
-                $pending = $data->user->getPendingTasks()
-                    ->andWhere([
-                    'project_id' => $data->project_id
-                ])
-                    ->sum('estimated_time');
-                return round($pending / 3600);
+
+                return $data->getPendingTaskHours();
             }
         ],
 
@@ -113,30 +109,15 @@ echo TGridView::widget([
             'attribute' => 'Completed Hours',
             'format' => 'raw',
             'value' => function ($data) {
-                $done = $data->user->getTasks()
-                    ->where([
-                    'in',
-                    'state_id',
-                    [
-                        Task::STATE_UNDERREVIEW,
-                        Task::STATE_FIXED,
-                        Task::STATE_CLOSED
-                    ]
-                ])
-                    ->andWhere([
-                    'project_id' => $data->project_id
-                ])
-                    ->sum('actual_time');
-                return round($done / 3600);
+                return $data->getTaskHours();
             }
         ],
 
         [
             'attribute' => 'last_work_day',
-            'format' => 'raw',
+            'format' => 'date',
             'value' => function ($data) {
-                $status = $data->user->getPmsLastProjectStatus();
-                return isset($status) ? $status->date : 'Never';
+                return $data->getLastWorkDay();
             }
         ],
 

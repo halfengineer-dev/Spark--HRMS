@@ -99,11 +99,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'Pending Tasks Hours',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return round($data->user->getPendingTasks()
-                        ->andWhere([
-                        'project_id' => $data->project_id
-                    ])
-                        ->sum('estimated_time') / 3600);
+                    return $data->getPendingTaskHours();
                 }
             ],
 
@@ -120,7 +116,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'work_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return ($data->getWorkTime() != null) ? gmdate('H:i', $data->getWorkTime()) : "";
+                    return $data->getWorkTime();
                 }
             ],
             [
