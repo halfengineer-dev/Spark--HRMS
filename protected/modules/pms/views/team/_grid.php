@@ -106,10 +106,10 @@ use yii\widgets\Pjax;
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'Completed Tasks Hours',
-                'format' => 'hours',
+                'format' => 'raw',
                 'value' => function ($data) {
 
-                    return $data->getTaskHours();
+                    return $data->getCompletedTaskHours();
                 }
             ],
             [
@@ -121,7 +121,7 @@ use yii\widgets\Pjax;
             ],
             [
                 'attribute' => 'last_work_day',
-                'format' => 'date',
+                'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getLastWorkDay();
                 }

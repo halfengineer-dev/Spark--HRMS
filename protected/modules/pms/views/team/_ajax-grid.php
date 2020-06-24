@@ -109,13 +109,13 @@ echo TGridView::widget([
             'attribute' => 'Completed Hours',
             'format' => 'raw',
             'value' => function ($data) {
-                return $data->getTaskHours();
+                return $data->getCompletedTaskHours();
             }
         ],
 
         [
             'attribute' => 'last_work_day',
-            'format' => 'date',
+            'format' => 'raw',
             'value' => function ($data) {
                 return $data->getLastWorkDay();
             }

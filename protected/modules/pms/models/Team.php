@@ -357,8 +357,7 @@ class Team extends \app\components\TActiveRecord
     public function getPendingTaskHours()
     {
         return $this->user->getPendingTasks()
-            ->
-        andWhere([
+            ->andWhere([
             'project_id' => $this->project_id
         ])
             ->sum('estimated_time') / 3600;
