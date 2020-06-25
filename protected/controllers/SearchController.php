@@ -184,16 +184,17 @@ class SearchController extends TController
                     $q
                 ]);
                 $getParams[$formKey . '[' . $attribute . ']'] = $q;
-            }
-            $count = $query->count();
-            if ($count > 0) {
-                $getParams = [];
-                $getParams[$formKey . '[' . $attribute . ']'] = $q;
-                $item = [];
-                $item['title'] = $model::label(2) . '[' . $attribute . ']' . '[' . $count . ']';
-                $item['url'] = (new $model())->getUrl('index', $getParams);
-                $item['$count'] = $count;
-                $items[] = $item;
+
+                $count = $query->count();
+                if ($count > 0) {
+                    $getParams = [];
+                    $getParams[$formKey . '[' . $attribute . ']'] = $q;
+                    $item = [];
+                    $item['title'] = $model::label(2) . '[' . $attribute . ']' . '[' . $count . ']';
+                    $item['url'] = (new $model())->getUrl('index', $getParams);
+                    $item['$count'] = $count;
+                    $items[] = $item;
+                }
             }
         }
 
