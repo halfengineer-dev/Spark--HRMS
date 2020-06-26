@@ -15,12 +15,11 @@ use app\base\RandomColor;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\modules\attendance\models\Record;
+use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
+use app\modules\employee\models\Relieve;
 use yii2fullcalendar\models\Event;
 use yii\helpers\Url;
-use app\modules\employee\models\Relieve;
-use app\modules\employee\models\Package;
 
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
@@ -174,7 +173,7 @@ class CalendarController extends TController
             ->where([
             '>=',
             'p.next_review_date',
-            date('Y-m')
+            date('Y-m-d')
         ])
             ->andWhere([
             'in',
