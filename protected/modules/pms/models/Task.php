@@ -967,6 +967,7 @@ class Task extends \app\components\TActiveRecord
         $user = array_keys(self::getAssignToOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
+            $model->loadDefaultValues();
 
             $model->title = $faker->text(10);
 

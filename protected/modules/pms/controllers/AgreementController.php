@@ -18,12 +18,8 @@ use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Agreement;
-use app\modules\pms\models\Client;
-use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
-use app\modules\pms\models\ProjectPlatform;
 use app\modules\pms\models\search\Agreement as AgreementSearch;
-use app\modules\pms\models\search\Task;
 use Yii;
 use yii\helpers\Html;
 use yii\web\HttpException;
@@ -59,6 +55,8 @@ class AgreementController extends TController
                         'actions' => [
                             'index',
                             'add',
+                            'add-ep',
+                            'add-sla',
                             'view',
                             'update',
                             'pdf',
@@ -139,20 +137,26 @@ class AgreementController extends TController
      */
     public function actionAdd($id)
     {
-        $agreement = Agreement::find()->where([
-            'client_id' => $id
-        ])->one();
-
-        if ($agreement != null) {
-            return $this->redirect([
-                'view',
-                'id' => $agreement->id
-            ]);
-        }
         $model = new Agreement();
 
         $model->loadDefaultValues();
         $model->state_id = Agreement::STATE_INACTIVE;
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+
+            if (! $project) {
+
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            $model->project_id = $id;
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -165,6 +169,19 @@ class AgreementController extends TController
         }
         if ($model->load($post)) {
 
+            if ($model->type_id == Agreement::TYPE_SLA) {
+                return $this->redirect([
+                    'add-sla',
+                    'id' => $project->id
+                ]);
+            } else {
+
+                return $this->redirect([
+                    'add-ep',
+                    'id' => $project->id
+                ]);
+            }
+
             $model->title = Html::encode($project->title) . '_SLA';
 
             if ($model->content == null) {
@@ -174,46 +191,145 @@ class AgreementController extends TController
             return $this->redirect($model->getUrl('update', $model->id));
         }
         $this->updateMenuItems();
-        return $this->render('add', [
+        return $this->render('type-select', [
             'model' => $model
         ]);
     }
 
-    public function preview($id = null, $ret = false, $checks = null)
+    /**
+     * Creates a new Agreement model.
+     * If creation is successful, the browser will be redirected to the 'view' page.
+     *
+     * @return mixed
+     */
+    public function actionAddSla($id)
     {
-        $project = Project::findOne($id);
+        $model = new Agreement();
 
-        $client = Client::findActive()->andWhere([
-            'id' => $project->client_id
-        ])->one();
-        ;
+        $model->loadDefaultValues();
+        $model->state_id = Agreement::STATE_INACTIVE;
+        $model->type_id = 1;
 
-        $milestones = Milestone::findActive()->andWhere([
-            'project_id' => $id
-        ])->all();
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+            if (! $project) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            $model->project_id = $id;
+        }
 
-        $platforms = ProjectPlatform::findActive()->andWhere([
-            'project_id' => $id
-        ])->all();
+        $model->checkRelatedData([
+            'created_by_id' => User::class,
+            'project_id' => Project::class
+        ]);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            $model->title = Html::encode($project->title) . '_SLA';
 
-        $tasks = Task::findActive()->andWhere([
-            'project_id' => $id
-        ])->all();
+            if ($model->content == null) {
+                $model->content = $this->previewSla($model);
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl('update'));
+            }
+        }
+        $this->updateMenuItems();
+        return $this->render('add-sla', [
+            'model' => $model
+        ]);
+    }
+
+    public function actionAddEp($id)
+    {
+        $model = new Agreement();
+
+        $model->loadDefaultValues();
+        $model->state_id = Agreement::STATE_INACTIVE;
+        $model->type_id = 1;
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+
+            if (! $project) {
+
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            $model->project_id = $id;
+        }
+
+        $model->checkRelatedData([
+            'created_by_id' => User::class,
+            'project_id' => Project::class
+        ]);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+
+            $model->title = Html::encode($project->title) . '_EP';
+
+            if ($model->content == null) {
+                $model->content = $this->previewEp($model);
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl('update'));
+            }
+        }
+        $this->updateMenuItems();
+        return $this->render('add-ep', [
+            'model' => $model
+        ]);
+    }
+
+    public function previewSla($model)
+    {
+        $project = $model->project;
+        $client = $project->client;
+        $milestones = $project->getMilestones()->all();
+        $tasks = $project->getTasks()->all();
 
         $data = [
             'project' => $project,
             'client' => $client,
             'milestones' => $milestones,
             'tasks' => $tasks,
-            'platforms' => $platforms,
-            'checks' => $checks
+            'model' => $model
         ];
+        return $this->renderPartial('template_sla', $data);
+    }
 
-        $output = $this->renderPartial('template1', $data);
-
-        if ($ret)
-            return $output;
-        echo $output;
+    public function previewEp($model)
+    {
+        $project = $model->project;
+        $client = $project->client;
+        $milestones = $project->getMilestones()->all();
+        $tasks = $project->getTasks()->all();
+        $data = [
+            'project' => $project,
+            'client' => $client,
+            'tasks' => $tasks,
+            'milestones' => $milestones,
+            'model' => $model
+        ];
+        return $this->renderPartial('template_ep', $data);
     }
 
     public function actionPdf($id)
@@ -234,7 +350,6 @@ class AgreementController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -335,7 +450,7 @@ class AgreementController extends TController
 
                     if (isset($model->project_id)) {
                         $this->menu['add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),
                             'url' => [
                                 'add',
