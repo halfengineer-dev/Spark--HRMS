@@ -42,7 +42,7 @@ class TimerController extends TConsoleController
         $date = date('Y-m-d', strtotime('-1 day'));
 
         $query = Milestone::find()->alias('t')->andWhere([
-            'DATE(t.Actual End Date)' => $date
+            'DATE(t.actual_end_date)' => $date
         ]);
 
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/daily-milestones.php', [
