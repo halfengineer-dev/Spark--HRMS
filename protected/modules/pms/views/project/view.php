@@ -3,8 +3,8 @@ use app\base\BasePageHeader;
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
-use yii\helpers\Url;
 use app\modules\pms\widgets\Release;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
 
@@ -93,12 +93,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'id' => $model->id
                             ]));
 
-                            // $this->context->addPanelUrl('Agreements [' . $model->getAgreements()
-                            // ->count() . ']', Url::toRoute([
-                            // 'agreement/index',
-                            // 'id' => $model->id
-                            // ]));
-                            //
+                            $this->context->addPanelUrl('Agreements [' . $model->getAgreements()
+                                ->count() . ']', Url::toRoute([
+                                'agreement/index',
+                                'id' => $model->id
+                            ]));
+
                             $this->context->addPanelUrl('Reports [' . $model->getProjectReports()
                                 ->count() . ']', Url::toRoute([
                                 'project-report/index',

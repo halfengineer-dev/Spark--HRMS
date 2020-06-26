@@ -91,9 +91,11 @@ class Agreement extends \app\components\TActiveRecord
     }
 
     const TYPE_SLA = 0;
-    const TYPE_EXECUTION_PLAN =1;
+
+    const TYPE_EXECUTION_PLAN = 1;
+
     const TYPE_REPORT = 2;
-    
+
     public static function getTypeOptions()
     {
         return [
@@ -456,5 +458,24 @@ class Agreement extends \app\components\TActiveRecord
             $model->project_id = 1;
             $model->save();
         }
+    }
+
+    public function loadDefaultValues($skipIfSet = true)
+    {
+        parent::loadDefaultValues();
+        $this->is_scope = 1;
+        $this->is_terms = 1;
+        $this->is_confidential = 1;
+        $this->is_warranty = 1;
+        $this->is_liability = 1;
+        $this->is_parties = 1;
+        $this->is_mediation = 1;
+        $this->is_miscellaneous = 1;
+        $this->is_payment = 1;
+        $this->is_task = 1;
+        $this->is_deliverable = 1;
+        $this->state_id = 1;
+        $this->type_id = 1;
+        $this->client_id = 1;
     }
 }

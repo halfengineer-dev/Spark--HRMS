@@ -1,5 +1,3 @@
-
-
 <?php
 use app\modules\pms\models\Milestone;
 ?>
@@ -30,7 +28,7 @@ if (! empty($client->company_name)) {
 	</p>
 	<p>NOW, THEREFORE, Developer and Client agree as follows:</p>
 	<ol type="1">
-      <?php if($checks['is_scope']){?>
+      <?php if($model->is_scope){?>
       <li><b> Scope of Services</b> <br /> Developer will perform the
 			services described in requirement document, in order to develop and
 			implement the Software according to specifications and completion
@@ -38,7 +36,7 @@ if (! empty($client->company_name)) {
 			reasonable requests for information and data necessary for the
 			completion of the Work.</li>
       <?php }?>
-      <?php if($checks['is_terms']){?>
+      <?php if($model->is_terms){?>
       <li><b> Term and Termination</b> <br /> Unless terminated as
 			provided herein, this Agreement shall commence on the Effective Date
 			and will extend to and terminate upon completion of Developer's work.
@@ -48,14 +46,14 @@ if (! empty($client->company_name)) {
 			given the other party at least twenty-one (21) days written notice of
 			and the opportunity to cure the breach.</li>
       <?php }?>
-      <?php if($checks['is_confidential']){?>
+      <?php if($model->is_confidential){?>
       <li><b> Ownership of Intellectual Property</b> <br> To the extent
 			that Developer has received payment of compensation as provided in
 			this Agreement, Developer hereby assigns to Client all rights, title,
 			and interest in any intellectual property created of developed by
 			Developer for Client under this Agreement.</li>
       <?php }?>
-      <?php if($checks['is_warranty']){?>
+      <?php if($model->is_warranty){?>
       <li><b> Confidential Information</b> <br /> All information
 			relating to Client that is known to be confidential or proprietary,
 			or which is clearly marked as such, will be held in confidence by
@@ -73,7 +71,7 @@ if (! empty($client->company_name)) {
 			becomes a part of the public domain, or of which the parties gained
 			knowledge or possession free of any confidentiality obligation.</li>
       <?php }?>
-      <?php if($checks['is_liability']){?>
+      <?php if($model->is_liability){?>
       <li><b>Warranty and Disclaimer</b> <br> Developer warrants the
 			Developer's Work will be performed in a workmanlike manner and in
 			conformity with generally prevailing industry standards. THIS
@@ -85,7 +83,7 @@ if (! empty($client->company_name)) {
 		<br>
 		<br>
       <?php }?>
-      <?php if($checks['is_parties']){?>
+      <?php if($model->is_parties){?>
       <li><b>Limitation of Liability</b> <br /> NEITHER PARTY TO THIS
 			AGREEMENT SHALL BE LIABLE TO ANY OTHER PARTY FOR ANY SPECIAL,
 			INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES (INCLUDING DAMAGES FOR
@@ -99,7 +97,7 @@ if (! empty($client->company_name)) {
 			independent contractor, and nothing in this agreement will create or
 			imply an agency relationship between Developer and Client.</li>
       <?php }?>
-      <?php if($checks['is_mediation']){?>
+      <?php if($model->is_mediation){?>
       <li><b>Arbitration and Mediation</b><br /> Except as described in
 			Paragraph 2, if any dispute arises under the terms of this Agreement,
 			the parties agree to select a mutually agreeable neutral third party
@@ -111,7 +109,7 @@ if (! empty($client->company_name)) {
 			arbitration shall be shared equally by the parties. Each party shall
 			be responsible for its attorneys' fees associated with arbitration.</li>
       <?php }?>
-      <?php if($checks['is_miscellaneous']){?>
+      <?php if($model->is_miscellaneous){?>
       <li><b> Miscellaneous</b> <br /> This Agreement shall be construed
 			pursuant to the laws of the Courts in Mohali. This Agreement may not
 			be modified or amended except by written notice, which is signed by
@@ -122,7 +120,7 @@ if (! empty($client->company_name)) {
 			enforceability of the remaining provisions of this Agreement will not
 			be impaired thereby.</li>
       <?php }?>
-      <?php if($checks['is_payment']){?>
+      <?php if($model->is_payment){?>
       <li><b>Price and Payment Terms </b> <br /> Client will pay
 			Developer for the Work <b>'<?php echo Milestone::totalAmount($project->id);?>'</b>
 			for the services rendered by Developer during the term of this
@@ -135,7 +133,7 @@ if (! empty($client->company_name)) {
 			of Developer's Work performed up to the date of termination.</li>
       <?php }?>
    </ol> <br>
-	<h4> <?php //if($data['milestones']){?> Milestone Terms:</h4>
+	<h4> <?php //if($data['milestones){?> Milestone Terms:</h4>
    <?php if($milestones){?>
    <div class="table-responsive">
 		<table border="1" align="center" font-family="arial" class="table"
@@ -183,7 +181,7 @@ if (! empty($client->company_name)) {
 		</table>
       <?php }?> 
    </div> <br /> <br /> 
-   <?php if($checks['is_deliverable']){ ?>
+   <?php if($model->is_deliverable){ ?>
    <table border="1" align="center" font-family="arial" class="table"
 		width="100%">
 		<tr bgcolor="#ccc">
@@ -197,16 +195,16 @@ if (! empty($client->company_name)) {
 			<td class="subheading tbltd centertxt">S.No</td>
 			<td class="subheading tbltd centertxt">Deliverable</td>
 		</tr>
-      <?php foreach ($platforms as $key=> $platform) {?>
+      <?php //foreach ($platforms as $key=> $platform) {?>
       <tr align="center">
-			<td class="centertxt"><?php echo ++$key;?></td>
-			<td class="centertxt"><?php echo $platform->type->title.' Application';?></td>
+			<td class="centertxt"><?php //echo ++$key;?></td>
+			<td class="centertxt"><?php //echo $platform->type->title.' Application';?></td>
 		</tr>
       <?php }?>
    </table>
-   <?php }?>
+   <?php //}?>
    <br /> <br />
-   <?php if($checks['is_task']){ ?>
+   <?php if($model->is_task){ ?>
    <table border="1" align="center" font-family="arial" class="table"
 		width="100%">
 		<tr bgcolor="#ccc">
