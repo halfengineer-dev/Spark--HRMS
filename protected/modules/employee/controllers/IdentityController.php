@@ -13,6 +13,8 @@ namespace app\modules\employee\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\employee\models\Identity;
 use app\modules\employee\models\Profile;
@@ -20,8 +22,6 @@ use app\modules\employee\models\search\Identity as IdentitySearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 /**
  * IdentityController implements the CRUD actions for Identity model.
@@ -136,6 +136,19 @@ class IdentityController extends TController
         if (! $employee->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
+
+        $identity = Identity::find()->where([
+            'employee_id' => $id
+        ])->one();
+
+        if (! empty($identity)) {
+            Yii::$app->getSession()->setFlash('danger', 'The Identity of Employee already exist.');
+            return $this->redirect([
+                'update',
+                'id' => $identity->id
+            ]);
+        }
+
         $model->employee_id = $employee->id;
 
         $model->checkRelatedData([
