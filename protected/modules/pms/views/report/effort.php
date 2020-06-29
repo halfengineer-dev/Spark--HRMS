@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = [
     ]
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Project Status');
-;
+$dates = array_keys($data['a']);
 ?>
 <div class="wrapper">
 	<div class="card">
@@ -102,7 +102,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Project Status');
                         'type' => 'spline'
                     ],
                     'xAxis' => [
-                        'categories' => array_keys($data)
+                        'categories' => $dates
                     ],
                     'yAxis' => [
                         'title' => [
@@ -111,8 +111,16 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Project Status');
                     ],
                     'series' => [
                         [
-                            'name' => 'Daily',
-                            'data' => array_values($data)
+                            'name' => 'All',
+                            'data' => array_values($data['a'])
+                        ],
+                        [
+                            'name' => 'Maintanance',
+                            'data' => array_values($data['m'])
+                        ],
+                        [
+                            'name' => 'Dev',
+                            'data' => array_values($data['d'])
                         ]
                     ]
                 ]

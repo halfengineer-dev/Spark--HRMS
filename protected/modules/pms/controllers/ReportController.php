@@ -468,17 +468,21 @@ class ReportController extends TController
             $q = ProjectStatus::getDailyTimeQuery($d, $company_id);
             if (! empty($id)) {
                 $q->andWhere([
-                    'project_id' => $id
+                    's.project_id' => $id
                 ]);
             }
 
-            $data[$d] = floor($q->sum('work_time') / 3600);
+            $data['a'][$d] = floor($q->sum('work_time') / 3600);
+            $q->andWhere([
+                's.type_id' => ProjectStatus::TYPE_MAINTENANCE
+            ]);
+            $data['m'][$d] = floor($q->sum('work_time') / 3600);
+            $data['d'][$d] = $data['a'][$d] - $data['m'][$d];
         }
 
         return $this->render('effort', [
             'id' => $id,
             'data' => $data,
-            'dates' => $asc_dates,
             'duration' => $duration,
             'date' => $date,
             'company_id' => $company_id
@@ -647,7 +651,7 @@ class ReportController extends TController
             $data['completed'][$d] = (int) Milestone::getCompletedMilestoneAmount($d, $company_id);
             $data['failed'][$d] = (int) Milestone::getFailedMilestoneAmount($d, $company_id);
         }
-        
+
         $model = new Milestone();
 
         return $this->render('milestone', [
