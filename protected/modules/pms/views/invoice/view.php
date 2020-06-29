@@ -24,18 +24,18 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class="card">
 		<div class="card-body">
-            <div class="row">
-			<div class="col-md-6">
-                <div class="card-header">
-                    <h4>Description</h4>
-                </div>
-                <div class="card-body">
+			<div class="row">
+				<div class="col-md-6">
+					<div class="card-header">
+						<h4>Description</h4>
+					</div>
+					<div class="card-body">
                     <?php  echo $model->description;?>
                 </div>
-			
-			</div>
 
-			<div class="col-md-6">
+				</div>
+
+				<div class="col-md-6">
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -80,7 +80,7 @@ $this->params['breadcrumbs'][] = (string) $model;
     ])?>
 
 </div>
-</div>
+			</div>
 		</div>
 	</div>
 	<div class="panel">
@@ -97,14 +97,7 @@ echo UserAction::widget([
 
 </div>
 
-	<div class="card">
-		<div class="card-body">
 
-			<iframe src="<?php echo $model->getUrl('preview')?>" width="90%"
-				height="500px" ></iframe>
-		</div>
-
-	</div>
 
 	<div class="card">
 		<div class="card-body">
