@@ -249,7 +249,7 @@ class BankController extends TConsoleController
             self::log('========================================================');
             self::log($model->id . ' process ' . $model);
 
-            if ($this->force != true) {
+            if ($this->force != true ) {
 
                 $installYesnno = \yii\helpers\BaseConsole::input("Continue ? (Y/n) ");
                 if ($installYesnno != 'Y') {
@@ -280,7 +280,7 @@ class BankController extends TConsoleController
                     'AMOUNT' => $model->amount,
                     'CURRENCY' => 'INR',
                     'PAYEENAME' => $model->title,
-                    'REMARKS' => $model->title, // $model->remarks,
+                    'REMARKS' => $model->remarks,
                     'UNIQUEID' => $model->getBankUniqueID(),
                     'TXNTYPE' => 'RGS'
                 ]);
