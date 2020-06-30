@@ -18,6 +18,7 @@ use app\components\filters\AccessRule;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
+use Yii;
 use yii2fullcalendar\models\Event;
 use yii\helpers\Url;
 
@@ -166,22 +167,25 @@ class CalendarController extends TController
      *
      * @return mixed
      */
-    public function actionAppraisal()
+    public function actionAppraisal($y = null)
     {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
         $reviews = Package::find()->alias('p')
             ->joinWith('employee as e')
             ->where([
-            '>=',
-            'p.next_review_date',
-            date('Y-m-d')
-        ])
-            ->andWhere([
             'in',
             'e.state_id',
             [
                 Profile::STATE_ACTIVE
             ]
-        ]);
+        ])
+            ->andWhere([
+            '>',
+            'p.next_review_date',
+            $y . '-01'
+        ]);   
         $events = [];
         foreach ($reviews->each() as $model) {
             $department = isset($model->employee) ? $model->employee->user->department : '';
@@ -193,10 +197,35 @@ class CalendarController extends TController
             $event->backgroundColor = RandomColor::fromText($model);
             $events[] = $event;
         }
-
+        $this->updateMenuItems($y);
         return $this->render('_calendar', [
-            'events' => $events
+            'events' => $events,
+            'y' => $y
         ]);
+    }
+
+    protected function updateMenuItems($y = null)
+    {
+        $current = $y !== null ? strtotime($y . '-01') : time();
+
+        $prev = date('Y-m', strtotime('-1 month', $current));
+        $next = date('Y-m', strtotime('+1 month', $current));
+        $this->menu['prev'] = array(
+            'label' => '<span class="glyphicon glyphicon-chevron-left"></span>',
+            'title' => Yii::t('app', $prev),
+            'url' => Url::current([
+                'y' => $prev
+            ])
+            // 'visible' => User::isAdmin ()
+        );
+        $this->menu['next'] = array(
+            'label' => '<span class="glyphicon glyphicon-chevron-right"></span>',
+            'title' => Yii::t('app', $next),
+            'url' => Url::current([
+                'y' => $next
+            ])
+            // 'visible' => User::isAdmin ()
+        );
     }
 }
 

@@ -138,13 +138,13 @@ class AgreementController extends TController
     public function actionAdd($id)
     {
         $model = new Agreement();
-
         $model->loadDefaultValues();
         $model->state_id = Agreement::STATE_INACTIVE;
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
 
+            $model->title = Html::encode($project->title) . '_' . date('Y-m-d');
             if (! $project) {
 
                 throw new NotFoundHttpException('The requested project does not exist.');
@@ -181,8 +181,6 @@ class AgreementController extends TController
                     'id' => $project->id
                 ]);
             }
-
-            $model->title = Html::encode($project->title) . '_SLA';
 
             if ($model->content == null) {
                 $model->content = $this->preview($id, true, $post['Agreement']);
@@ -284,7 +282,7 @@ class AgreementController extends TController
         }
         if ($model->load($post)) {
 
-            $model->title = Html::encode($project->title) . '_EP';
+            $model->title = Html::encode($project->title) . '_' . date('Y-m-d');
 
             if ($model->content == null) {
                 $model->content = $this->previewEp($model);
@@ -305,7 +303,6 @@ class AgreementController extends TController
         $client = $project->client;
         $milestones = $project->getMilestones()->all();
         $tasks = $project->getTasks()->all();
-
         $data = [
             'project' => $project,
             'client' => $client,
@@ -322,10 +319,14 @@ class AgreementController extends TController
         $client = $project->client;
         $milestones = $project->getMilestones()->all();
         $tasks = $project->getTasks()->all();
+        $team = $project->getTeams();
+        $platforms = $project->getProjectPlatforms();
         $data = [
             'project' => $project,
             'client' => $client,
             'tasks' => $tasks,
+            'team' => $team,
+            'platforms' => $platforms,
             'milestones' => $milestones,
             'model' => $model
         ];

@@ -10,11 +10,11 @@ use yii\helpers\Html;
 // $this->title = 'Signup';
 ?>
 
-<div class="container-fluid">
-   <div class="row pt-50">
-    <div class="col-md-10 col-md-offset-1 py-100">
-        <div class="row">
-            <div class="col-md-6 col-sm-6 col-xs-12 pull-right">
+<div class="container-fluid py-5">
+   
+    
+        <div class="row py-5">
+            <div class="col-md-6 order-lg-2 order-1">
        
             <div class="login-box">
                <h4 id="profile-name" class="profile-name-card"> Sign Up </h4>
@@ -38,26 +38,26 @@ use yii\helpers\Html;
             </div>
          
       </div>
-      <div class="col-md-6 col-sm-6 col-xs-12  pull-left">
+      <div class="col-md-6  order-lg-1 order-2">
          <div class="login-bg signup-bg">
             <div class="content-bottom">
                <div class="content-bottom">
                   <h4>
-                     <span class="w-50"><i class="pe-icon pe-7s-network "></i></span> 
+                     <span class="mr-2"><i class="pe-icon pe-7s-network "></i></span> 
                      <span>Artificial Intelligence based Software </span>
                   </h4>
                   <p class="style"> Artificial Intelligence helps HRs to parse Projects of the candidates as per the qualifications and experience required for the vacancy. </p>
                </div>
                <div class="content-bottom">
                   <h4>
-                     <span class="w-50"><i class="pe-icon pe-7s-paperclip"></i></span><span> Automatic Attachment Download </span>
+                     <span class="mr-2"><i class="pe-icon pe-7s-paperclip"></i></span><span> Automatic Attachment Download </span>
                   </h4>
                   <p class="style"> Automatically downloads the attachment of the candidates along with Projects to save time and efforts of the HRs.
                   </p>
                </div>
                <div class="content-bottom">
                   <h4>
-                     <span class="w-50"><i class="pe-icon pe-7s-check "></i></span>  
+                     <span class="mr-2"><i class="pe-icon pe-7s-check "></i></span>  
                      <span>Advanced Applicant Tracking </span>
                   </h4>
                   <p class="style">System that keeps track of all the applicants and sorts them for you on the basis of educational qualification, training, interview and many more factors.</p>
@@ -68,6 +68,4 @@ use yii\helpers\Html;
         </div>
     
    
-   </div>
- </div>
 </div>
