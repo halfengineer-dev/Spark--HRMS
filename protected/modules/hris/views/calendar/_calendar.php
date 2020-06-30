@@ -1,6 +1,6 @@
 <?php
+use app\components\PageHeader;
 use yii2fullcalendar\yii2fullcalendar;
-use yii\helpers\Url;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -11,19 +11,28 @@ use yii\helpers\Url;
 ?>
 
 <div class="wrapper">
-		<div class="card">
-				<div class="calendar-index">
-
-					<h2><?= ucwords( Yii::$app->controller->action->id)?> Calendar</h2>
+	<div class="card">
+		<div class="calendar-index">
+			<?=PageHeader::widget(); ?>
+					
 </div>
-		</div>
-		<div class="page-head">
+	</div>
+	<div class="page-head">
 		 <?php
 echo yii2fullcalendar::widget([
     'id' => 'calendar-' . Yii::$app->controller->action->id,
+    'themeSystem' => 'bootstrap4',
     'events' => $events,
+    'clientOptions' => [
+        'defaultDate' => $y
+    ],
+    'header' => [
+        'center' => 'title',
+        'left' => null, // 'prev,next today',
+        'right' => null // 'month,agendaWeek'
+    ],
     'options' => [
-        'lang' => 'eng',
+        'lang' => 'eng'
         // 'eventClick' => new JsExpression($JSEventClick)
     ]
 ]);
@@ -31,4 +40,4 @@ echo yii2fullcalendar::widget([
 		
 	</div>
 
-	</div>
+</div>
