@@ -12,6 +12,7 @@
 namespace app\models;
 
 use app\components\helpers\TArrayHelper;
+use app\components\ldap\LdapUserTrait;
 use app\models\File as UserFiles;
 use app\modules\asset\models\Log;
 use app\modules\attendance\models\AccessCard;
@@ -62,7 +63,6 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
-use app\components\ldap\LdapUserTrait;
 
 /**
  * This is the model class for table "tbl_user".
@@ -354,6 +354,21 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 Task::STATE_ASSIGNED,
                 Task::STATE_INPROGRESS,
                 Task::STATE_NEW
+            ]
+        ])
+            ->orderBy([
+            'id' => SORT_DESC
+        ]);
+    }
+
+    public function getCompletedTasks()
+    {
+        return $this->getTasks()
+            ->onCondition([
+            'in',
+            'state_id',
+            [
+                Task::STATE_UNDERREVIEW
             ]
         ])
             ->orderBy([
@@ -1726,6 +1741,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasOne(Package::className(), [
             'employee_id' => 'id'
+        ]);
+    }
+
+    public function getEmployee()
+    {
+        return $this->hasOne(Profile::className(), [
+            'id' => 'id'
         ]);
     }
 
