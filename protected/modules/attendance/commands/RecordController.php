@@ -256,7 +256,7 @@ class RecordController extends TConsoleController
         if ($ym == null) {
             $ym = date('Y-m');
         }
-        self::log(__FUNCTION__ . ' UnLocking month Attendance' . $ym);
+        self::log(__FUNCTION__ . ' Locking month Attendance' . $ym);
         Record::lockUnlockMonth($ym, Record::IS_VERIFIED);
     }
 
@@ -268,7 +268,7 @@ class RecordController extends TConsoleController
     public function actionVerify()
     {
         self::log(__FUNCTION__ . 'Locking Attendance');
-        $date = date('Y-m-d', strtotime('-30 day'));
+        $date = date('Y-m-d', strtotime('-7 day'));
 
         $records = Record::find()->where([
             'is_verified' => Record::IS_NOT_VERIFED
@@ -277,21 +277,16 @@ class RecordController extends TConsoleController
             'day',
             $date
         ]);
-        self::log('Getting Attendance of date ' . $date);
-        $previousDate = date('l', strtotime('-1 day' . date('Y-m-d')));
-        $weeklyOffs = [
-            'Saturaday',
-            'Sunday'
-        ];
-        if (! in_array($previousDate, $weeklyOffs)) {
-            foreach ($records->each() as $record) {
-                self::log('Verify Attendance of user ' . $record->user_id . ' for date ' . $record->day);
-                $record->is_verified = Record::IS_VERIFIED;
+        
+        self::log('Getting Attendance since date ' . $date);
 
-                $record->updateAttributes([
-                    'is_verified'
-                ]);
-            }
+        foreach ($records->each() as $record) {
+            self::log('Verify Attendance of user ' . $record->user_id . ' for date ' . $record->day);
+            $record->is_verified = Record::IS_VERIFIED;
+
+            $record->updateAttributes([
+                'is_verified'
+            ]);
         }
     }
 
