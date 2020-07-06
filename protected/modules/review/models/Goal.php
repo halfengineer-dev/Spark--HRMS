@@ -632,10 +632,7 @@ class Goal extends \app\components\TActiveRecord
         ])
             ->andWhere([
             'state_id' => [
-                Record::STATE_ABSENT,
-                Record::STATE_LEAVE,
-                Record::STATE_WEEKLY_OFF,
-                Record::STATE_OFFICIAL_OFF
+                Record::STATE_PRESENT
             ]
         ]);
 
@@ -653,7 +650,8 @@ class Goal extends \app\components\TActiveRecord
             ->andWhere([
             'state_id' => [
                 Project::STATE_MAINTANCE,
-                Project::STATE_CLOSED
+                Project::STATE_DEV,
+                Project::STATE_PLAN
             ]
         ])
             ->andFilterWhere([
@@ -731,7 +729,7 @@ class Goal extends \app\components\TActiveRecord
                 }
             }
         }
- 
+
         return $leaves_count;
     }
 
