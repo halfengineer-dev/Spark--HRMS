@@ -1527,11 +1527,11 @@ pre {
 	width: 175px;
 }
 
-div.required label.control-label:after {
-	content: " *";
-	color: red;
+.required label::after{
+    content: "*";
+    color: red;
+    margin-left: 3px;
 }
-
 .input-group-btn>.btn.btn-primary, .btn-primary, .btn-primary.disabled,
 	.btn-primary[disabled], .btn-primary.disabled.active, .btn-primary.active[disabled]
 	{

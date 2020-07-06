@@ -76,9 +76,13 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function isEditAllowed()
     {
-        if (($this->state_id == self::STATE_APPROVED) && ! User::isAdmin()) {
+        if (User::isAdmin()) {
+            return true;
+        }
+        if (($this->state_id == self::STATE_APPROVED) || ! $this->isCreatedInDays(7)) {
             return false;
         }
+
         return $this->isAllowed();
     }
 
@@ -466,10 +470,10 @@ class ProjectStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if (! User::isAdmin() && $this->created_by_id == Yii::$app->user->id)
                         return false;
-                     if ($this->getUnapprovedGitMergesCount() > 0) {
-                         $this->addError('title', 'Unmerged requests found on git');
-                         return false;
-                     }
+                    if ($this->getUnapprovedGitMergesCount() > 0) {
+                        $this->addError('title', 'Unmerged requests found on git');
+                        return false;
+                    }
                     break;
                 case self::STATE_DRAFT:
                     return false;

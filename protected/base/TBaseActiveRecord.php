@@ -212,4 +212,13 @@ class TBaseActiveRecord extends ActiveRecord
         }
         return $msg;
     }
+
+    public function isCreatedInDays(int $days)
+    {
+        $time = strtotime($this->created_on) + $days * 24 * 60 * 60 * 1000;
+        if ($time > time()) {
+            return true;
+        }
+        false;
+    }
 }
