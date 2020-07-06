@@ -620,7 +620,7 @@ class Goal extends \app\components\TActiveRecord
 
     public static function getUserReviewAttendances($id, $start_date, $end_date, $count = null)
     {
-        $dataProvider = null;
+        $count = 0;
         $query = Record::find()->where([
             'user_id' => $id
         ])
@@ -638,14 +638,9 @@ class Goal extends \app\components\TActiveRecord
                 Record::STATE_OFFICIAL_OFF
             ]
         ]);
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query
-        ]);
 
-        if ($count)
-            return $dataProvider->getCount();
-        else
-            return $dataProvider;
+        $count = $query->count();
+        return $count;
     }
 
     public function getCompletedProjects($start_date, $end_date)
@@ -736,7 +731,7 @@ class Goal extends \app\components\TActiveRecord
                 }
             }
         }
-
+ 
         return $leaves_count;
     }
 
