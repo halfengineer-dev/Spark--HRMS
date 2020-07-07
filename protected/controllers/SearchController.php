@@ -115,13 +115,27 @@ class SearchController extends TController
                 'title',
                 'description'
             ],
+            // 'app\modules\pms\models\ClientFeedback' => [
+            // 'content',
+            // ],
+            'app\modules\qa\models\Issue' => [
+                'title',
+                'description'
+            ],
+            'app\modules\qa\models\Request' => [
+                'title',
+                'description'
+            ],
+
             'app\modules\helpdesk\models\Ticket' => [
                 'title',
                 'description'
             ],
-            // 'app\modules\pms\models\ClientFeedback' => [
-            // 'content',
-            // ],
+            'app\modules\helpdesk\models\Permission' => [
+                'title',
+                'description'
+            ],
+
             'app\modules\pms\models\Milestone' => [
                 'title',
                 'description'
@@ -130,18 +144,16 @@ class SearchController extends TController
             // 'title',
             // 'description'
             // ],
-            // 'app\models\Department' => [
-            // 'title',
-            // 'description'
-            // ],
+            'app\models\Department' => [
+                'title',
+            ],
             // 'app\modules\skill\models\Type' => [
             // 'title',
             // 'description'
             // ],
-            // 'app\modules\skill\models\Skill' => [
-            // 'title',
-            // 'description'
-            // ],
+            'app\modules\skill\models\Skill' => [
+                'title',
+            ],
             'app\modules\training\models\Session' => [
                 'title',
                 'agenda'
@@ -190,7 +202,7 @@ class SearchController extends TController
                     $getParams = [];
                     $getParams[$formKey . '[' . $attribute . ']'] = $q;
                     $item = [];
-                    $item['title'] = $model::label(2) . '[' . $attribute . ']' . '[' . $count . ']';
+                    $item['title'] = $model::label(2) . ' [ ' . $attribute . ' ] [ ' . $count . ' ]';
                     $item['url'] = (new $model())->getUrl('index', $getParams);
                     $item['$count'] = $count;
                     $items[] = $item;
