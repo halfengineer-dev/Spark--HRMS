@@ -93,8 +93,11 @@ class CalendarController extends TController
      *
      * @return mixed
      */
-    public function actionBirthday()
+    public function actionBirthday($y = null)
     {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
         $birthdays = Profile::findActive()->andWhere([
             'exit_date' => null
         ]);
@@ -110,9 +113,10 @@ class CalendarController extends TController
             $event->backgroundColor = RandomColor::fromText($model);
             $events[] = $event;
         }
-
+        $this->updateMenuItems($y);
         return $this->render('_calendar', [
-            'events' => $events
+            'events' => $events,
+            'y' => $y
         ]);
     }
 
@@ -121,18 +125,21 @@ class CalendarController extends TController
      *
      * @return mixed
      */
-    public function actionRelieve()
+    public function actionRelieve($y = null)
     {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
         $relieves = Relieve::find()->where([
             '>=',
             'last_working_date',
-            date('Y-m') . '-01'
+            $y . '-01'
         ]);
 
         $clearance = Relieve::find()->where([
             '>=',
             'settlement_date',
-            date('Y-m') . '-01'
+            $y . '-01'
         ]);
         $events = [];
         foreach ($relieves->each() as $model) {
@@ -156,9 +163,10 @@ class CalendarController extends TController
             $event->backgroundColor = '#f96';
             $events[] = $event;
         }
-
+        $this->updateMenuItems($y);
         return $this->render('_calendar', [
-            'events' => $events
+            'events' => $events,
+            'y' => $y
         ]);
     }
 
@@ -185,7 +193,7 @@ class CalendarController extends TController
             '>',
             'p.next_review_date',
             $y . '-01'
-        ]);   
+        ]);
         $events = [];
         foreach ($reviews->each() as $model) {
             $department = isset($model->employee) ? $model->employee->user->department : '';

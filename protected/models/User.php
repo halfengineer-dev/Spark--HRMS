@@ -3138,6 +3138,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $this->profile->softDelete();
 
         $this->state_id = User::STATE_DELETED;
+        $this->updateAttributes([
+            'state_id'
+        ]);
         $this->save();
     }
 
