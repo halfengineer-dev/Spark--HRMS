@@ -21,6 +21,8 @@ use app\modules\pms\models\search\ProjectPlatform as ProjectPlatformSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * ProjectPlatformController implements the CRUD actions for ProjectPlatform model.
