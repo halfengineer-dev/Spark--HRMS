@@ -13,8 +13,6 @@ namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Platform;
 use app\modules\pms\models\Project;
@@ -43,8 +41,7 @@ class ProjectPlatformController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass',
-                            'git'
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -53,14 +50,22 @@ class ProjectPlatformController extends TController
                     ],
                     [
                         'actions' => [
-                            'add',
-                            'update',
-                            'view',
-                            'clone'
+                            'add'
                         ],
                         'allow' => true,
                         'ranks' => [
                             '>=9000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'update',
+                            'clone',
+                            'git'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=3000'
                         ]
                     ],
                     [

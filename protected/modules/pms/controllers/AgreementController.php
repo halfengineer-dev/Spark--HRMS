@@ -63,11 +63,8 @@ class AgreementController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '1',
-                            '2',
-                            '8',
-                            '9'
+                         'ranks' => [
+                            '>=9000'
                         ]
                     ]
                 ]
