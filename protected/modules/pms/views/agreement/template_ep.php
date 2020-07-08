@@ -11,10 +11,12 @@
 <font face="arial">
 	<h2 align="center">Execution Plan</h2>
 	<p align="center">
-		<b><?php echo $project->title;?></b>
+		<b><?php
+echo $project->title;
+?></b>
 	</p>
 	<p>
-		<b>ProMIS Link: http://192.168.10.33/project/<?php echo $project->id;?>/<?php echo $project->title;?></b>
+		<b><?php echo $project->url;?></b>
 	</p>
 	<p>
 		<b>Purpose of the application: <br></b>
@@ -26,7 +28,8 @@
 		<b>Reusability:</b>
 	</p>
 	</ul> <span><b>Technology to be used :</b></span>
-	<table class="table-plan" border="1">
+	<table class="table-plan" border="1" width="100%"
+		style="border-collapse: collapse" cellpadding="8">
 		<tr>
 			<td>S.No</td>
 			<td>Platform</td>
@@ -36,7 +39,7 @@
     foreach ($platforms->each() as $key => $platform) {
         ?>
       <tr>
-			<td><?php  echo $key;  ?></td>
+			<td><?php  echo ++$key;  ?></td>
 			<td><?php  echo $platform->type->title;  ?></td>
 			<td><?php echo $platform->repo_url; ?></td>
 		</tr>
@@ -45,7 +48,8 @@
     ?>
    </table> <b>Milestone Terms:</b>
 
-	<table border="1" class="table-plan">
+	<table class="table-plan" border="1" width="100%"
+		style="border-collapse: collapse" cellpadding="8">
      <?php if($milestones){?>
 		
 			<tr>
@@ -61,7 +65,7 @@
         foreach ($milestones as $key => $milestone) {
             ?>
          <tr>
-			<td><?php echo $key;?>
+			<td><?php echo ++$key;?>
             </td>
 			<td><?php echo $milestone->title;?>
             </td>
@@ -78,21 +82,23 @@
 		</tr>
          <?php }?>
      <?php }?> 
-	</table>
+  </table>
 
 	<p>
-		<b>Total working hours-  <?php echo $project->total_time;?></b> hours
-		<br /> <br /> <b>Team Member’s Signatures:</b>
+	
+        Total Estimated Hours- <?php  echo Milestone::totalEstimatedTime($project->id);?></b>
+		hours <br /> <br />
+        Total Working Hours-  <?php echo $project->total_time;?></b>
+		hours <br /> <br /> <b>Team Member’s Signatures:</b>
 	</p>
-	<table border="1" class="table-plan">
+	<table class="table-plan" border="1" width="100%"
+		style="border-collapse: collapse" cellpadding="8">
 		<tr>
 			<td>S.No</td>
 			<td>Name</td>
 			<td>Department</td>
 			<td>Designation</td>
-			<td>Role</td>
 			<td>Pending Task</td>
-			<td>Completed Task</td>
 			<td>Signature</td>
 		</tr>
       <?php
@@ -100,13 +106,11 @@
 
         ?>
       <tr>
-			<td><?php echo $key; ?></td>
+			<td><?php echo ++$key; ?></td>
 			<td><?php echo $teams->user->full_name; ?></td>
 			<td><?php echo $teams->user->department; ?></td>
 			<td><?php echo $teams->user->employee->designation; ?></td>
-			<td><?php echo $teams->user->role->title; ?></td>
 			<td><?php echo $teams->user->getPendingTasks()->count(); ?></td>
-			<td><?php echo $teams->user->getCompletedTasks()->count(); ?></td>
 			<td></td>
 		</tr>
       <?php
