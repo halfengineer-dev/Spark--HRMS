@@ -606,6 +606,14 @@ class Milestone extends \app\components\TActiveRecord
         return self::getTotalAmount($query);
     }
 
+    public static function totalEstimatedTime($id)
+    {
+        $query = Milestone::find()->where([
+            'project_id' => $id
+        ])->cache();
+        return self::getTotalEstimatedTime($query);
+    }
+
     public static function getProjectedTotal($company_id = null, $manager_id = null)
     {
         $query = self::find()->alias('t')->cache();
@@ -637,6 +645,16 @@ class Milestone extends \app\components\TActiveRecord
         foreach ($query->each() as $result) {
 
             $total += $result->currency->getExchanged($result->amount);
+        }
+        return $total;
+    }
+
+    public static function getTotalEstimatedTime($query)
+    {
+        $total = 0;
+        foreach ($query->each() as $result) {
+
+            $total += $result->estimated_time;
         }
         return $total;
     }
@@ -731,6 +749,9 @@ class Milestone extends \app\components\TActiveRecord
     {
         return Yii::$app->formatter->asHours($this->estimated_time);
     }
+
+    public function getMilestones()
+    {}
 
     public function validateTime($attribute, $params)
     {
