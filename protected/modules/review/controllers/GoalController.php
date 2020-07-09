@@ -61,6 +61,7 @@ class GoalController extends TController
                             'edit',
                             'final-review',
                             'pending-goals',
+                            'expired-goals',
                             'all-reviews',
                             'self-feedback',
                             'manage',
@@ -377,6 +378,16 @@ class GoalController extends TController
                 Goal::STATE_INREVIEW
             ]
         ])
+            ->andWhere([
+            '<',
+            'start_date',
+            date('Y-m-d')
+        ])
+            ->andWhere([
+            '>',
+            'end_date',
+            date('Y-m-d')
+        ])
             ->distinct('user_id')
             ->column();
 
@@ -385,14 +396,40 @@ class GoalController extends TController
         $dataProvider->query->andWhere([
             'state_id' => User::STATE_ACTIVE
         ]);
-
         $dataProvider->query->andWhere([
             'not in',
             'id',
             $ids
         ]);
-
         return $this->render('pending_goals', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionExpiredGoals($days = 15)
+    {
+        $searchModel = new GoalSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $endDateBefore = date('Y-m-d', strtotime('-' . $days . ' days'));
+
+        $dataProvider->query->andWhere([
+            '<',
+            'DATE(end_date)',
+            $endDateBefore
+        ]);
+
+        $dataProvider->query->andWhere([
+            'in',
+            'g.state_id',
+            [
+                Goal::STATE_DEFINED,
+                Goal::STATE_INREVIEW
+            ]
+        ]);
+
+        return $this->render('expired-goals', [
+            'endDateBefore' => $endDateBefore,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
@@ -402,6 +439,14 @@ class GoalController extends TController
     {
         $searchModel = new GoalSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'not in',
+            'g.state_id',
+            [
+                Goal::STATE_COMPLETED,
+                Goal::STATE_DELETED
+            ]
+        ]);
         return $this->render('all_reviews', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -525,7 +570,7 @@ class GoalController extends TController
         $feedbacks = $goal->feedbacks;
         $review_data = json_decode($goal->getUpdateData(), true);
         $increment = $goal->user->profile->packages;
-    
+
         $attendances = Event::find()->where([
             'user_id' => $goal->user_id
         ])

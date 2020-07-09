@@ -34,6 +34,10 @@ echo Tabs::widget([
             'url' => $searchModel->getUrl('pending-goals')
         ],
         [
+            'label' => 'Expired Goals',
+            'url' => $searchModel->getUrl('expired-goals')
+        ],
+        [
             'label' => 'All Reviews',
             'url' => $searchModel->getUrl('all-reviews')
         ],

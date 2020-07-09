@@ -22,11 +22,11 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\TaskType;
 use app\modules\pms\models\search\Task as TaskSearch;
+use app\modules\pms\models\search\Team;
 use app\modules\qa\models\Issue;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\search\Team;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -294,7 +294,7 @@ class TaskController extends TController
         if (! $project->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
-        
+
         $oldEndDate = strtotime($model->end_date);
         $currentDate = strtotime(date('Y-m-d'));
 
@@ -407,7 +407,9 @@ class TaskController extends TController
             if ($issue == null) {
                 throw new NotFoundHttpException('The requested Issue does not exist.');
             }
-
+            if (! User::hasRankGreaterThan(10000)) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to do this'));
+            }
             if ($issue->state_id == Issue::STATE_DISCARD) {
                 throw new HttpException(403, Yii::t('app', 'Discarded bug cannot be converted to task.'));
             }

@@ -12,6 +12,8 @@
 	<h2 align="center">Execution Plan</h2>
 	<p align="center">
 		<b><?php
+use app\modules\pms\models\Milestone;
+
 echo $project->title;
 ?></b>
 	</p>

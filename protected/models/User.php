@@ -2757,7 +2757,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getReviewGoals()
     {
         return $this->hasMany(ReviewGoal::className(), [
-            'created_by_id' => 'id'
+            'user_id' => 'id'
         ]);
     }
 
