@@ -418,13 +418,6 @@ class Goal extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getReviewFeed()
-    {
-        return $this->hasOne(Feedback::className(), [
-            'goal_id' => 'id'
-        ]);
-    }
-
     /**
      *
      * @return \yii\db\ActiveQuery

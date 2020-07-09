@@ -2878,3 +2878,7 @@ div#attendance-grid-view table th, div#attendance-grid-view table td {
 .skill-table .form-group {
 	margin-bottom: 0;
 }
+#agreement-form .custom-control-label::after
+{
+	content:"" !important;
+}
