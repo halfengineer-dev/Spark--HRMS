@@ -1,16 +1,44 @@
 <?php
-use app\components\grid\TGridView;
-use yii\helpers\Html;
-use yii\helpers\Url;
-use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\models\search\User $searchModel
  */
+use app\components\grid\TGridView;
+use yii\helpers\Html;
+use yii\helpers\Url;
+use yii\widgets\Pjax;
 
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Reviews'),
+    'url' => [
+        '/review'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Goals'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Goals');
+;
 ?>
+<div class="wrapper">
+	<div class="card">
+
+		<div class="goal-index card-body">
+			<h3>
+<?php echo Yii::t('app','Pending Goals');?>
+</h3>
+		</div>
+
+	</div>
+	<div class="card ">
+		<div class="card-body">
+			<div class="content-section">
+	
 <?php  Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false .(isset($tab)?$tab:""),'id' => 'user-pjax-grid']); ?>
     <?php
 
@@ -25,24 +53,9 @@ use yii\widgets\Pjax;
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'profile.emp_code',
             'full_name',
             'email:email',
-            /* 'password',*/
-            /* 'date_of_birth:date',*/
-            /* 'gender',*/
-            /* 'about_me',*/
-            /* 'contact_no',*/
-            /* 'address',*/
-            /* 'latitude',*/
-            /* 'longitude',*/
-            /* 'city',*/
-            /* 'country',*/
-            /* 'zipcode',*/
-            /* 'language',*/
-            /* ['attribute' => 'profile_file','filter'=>$searchModel->getFileOptions(),
-			'value' => function ($data) { return $data->getFileOptions($data->profile_file);  },],*/
-            /* 'tos',*/
+
             [
                 'attribute' => 'role_id',
                 'filter' => isset($searchModel) ? $searchModel->getRoleOptions() : null,
@@ -68,24 +81,30 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('type_id');
                 }
             ],
-            'last_visit_time:datetime',
-            /* 'last_action_time:datetime',*/
-            /* 'last_password_change:datetime',*/
-            /* 'login_error_count',*/
-            /* 'activation_key',*/
-            /* 'timezone',*/
+
             'created_on:datetime',
-            /* 'updated_on:datetime',*/
-            /* [
-			'attribute' => 'created_by_id', 
-			'format'=>'raw',
-			'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },],*/
+
+            [
+                'attribute' => 'reviewCount',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getReviewGoals()->count();
+                }
+            ],
 
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>',
-                'template' => "{add}",
+                'template' => "{profile}{add}",
                 'buttons' => [
+                    'profile' => function ($url, $model, $key) {
+                        return Html::a("<span class='fa fa-user' title='profile'></span> ", Url::toRoute([
+                            '/user/view',
+                            'id' => $model->id
+                        ]), [
+                            'class' => 'btn btn-warning'
+                        ]);
+                    },
                     'add' => function ($url, $model, $key) {
                         return Html::a("<span class='fa fa-plus' title='add'></span> ", Url::toRoute([
                             '/review/goal/add',
@@ -100,4 +119,8 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
+</div>
+		</div>
+	</div>
+</div>
 

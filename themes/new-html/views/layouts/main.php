@@ -4,9 +4,9 @@ use app\components\FlashMessage;
 use app\components\TActiveForm;
 use app\modules\announcement\widgets\Announcements;
 use app\modules\attendance\widgets\Summary;
-use app\modules\favorite\widgets\QuickLinks;
 use app\modules\help\widgets\RemoteHelpWidget;
 use app\modules\shadow\components\ShadowWidget;
+use app\modules\workflow\widgets\Approval;
 use app\modules\workflow\widgets\Workflow;
 use app\widgets\TopNavbar;
 use yii\helpers\Html;
@@ -115,6 +115,7 @@ $this->beginPage()?>
 					<!--right notification start-->
 					<div class="right-notification d-flex">
 						<ul class="notification-menu mb-0">
+							<li><?php echo Approval::widget(['visible'=>true]);?></li>
 							<li class="dropdown"><span class="d-none d-xl-block"> <a href="#"
 									id="show-help" title="Help"><i class="fa fa-question-circle"></i>
 										Help</a>
@@ -138,7 +139,6 @@ $this->beginPage()?>
         ?>"> <span class="fa fa-star"></span>
 							</a></li>
 							<li><?php //echo NotificationWidget::widget();?></li>
-							<li><?php echo QuickLinks::widget(['visible'=>true]);?></li>
 							<li><a
 								href="<?php
         echo Url::toRoute([
@@ -188,9 +188,7 @@ $this->beginPage()?>
 			<section class="main_wrapper">
               
                   <?= ShadowWidget::widget ()?>
-                  <div class="workflow-wrapper">
-                      <?= Workflow::widget()?>
-                  </div>
+                 
 				<div class="wrapper pb-0">
                   <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>	

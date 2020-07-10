@@ -1,8 +1,5 @@
 <?php
 use app\components\grid\TGridView;
-use app\models\User;
-use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 
 /**
@@ -12,8 +9,33 @@ use yii\widgets\Pjax;
  * @var app\modules\review\models\search\My $searchModel
  */
 
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Reviews'),
+    'url' => [
+        '/review'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Goals'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Goals');
+;
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash mt-2','id'=>"bulk_delete_my-grid"])?>
+<div class="wrapper">
+	<div class="card">
+
+		<div class="goal-index card-body">
+			<h3>
+<?php echo Yii::t('app','Self Feedback');?>
+</h3>
+		</div>
+	</div>
+	<div class="card ">
+		<div class="card-body">
+			<div class="content-section">
 <?php Pjax::begin(['id'=>'my-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -26,12 +48,6 @@ use yii\widgets\Pjax;
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             'performance',
             'workload',
@@ -82,32 +98,8 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_my-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#my-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['my/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#my-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
+</div>
+		</div>
+	</div>
+</div>
 
