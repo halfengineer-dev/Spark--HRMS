@@ -32,6 +32,7 @@ use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
+use yii\helpers\Url;
 
 class ReportController extends TController
 {
@@ -804,6 +805,11 @@ class ReportController extends TController
 
     public function actionAssignment($minhours = 0, $maxhours = 10, $company_id = null)
     {
+        Yii::$app->getView()->registerMetaTag([
+            'content' => "60",
+            'name' => 'refresh'
+        ]);
+
         if ($minhours > $maxhours) {
             $minhours = $maxhours;
         }

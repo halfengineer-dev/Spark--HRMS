@@ -94,8 +94,9 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
+        $duration = \Yii::$app->formatter->asHours($this->estimated_time, '%02d:%02d') . '=>' . \Yii::$app->formatter->asHours($this->actual_time, '%02d:%02d');
         $milestone = empty($this->milestone) ? $this->getPriority() : 'M-' . $this->milestone->code . '][' . $this->getPriority();
-        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $milestone . '] ' . '  [' . date('Y-m-d', strtotime($this->planned_end_date)) . '] ';
+        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $milestone . '] ' . '  [' . $duration . '] ';
     }
 
     public static function getProjectOptions()
@@ -1038,7 +1039,8 @@ class Task extends \app\components\TActiveRecord
                 if ($task->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
-                $html .= $task->linkify() . ' - ' . $task->project . ' [ ' . date('Y-m-d', strtotime($task->planned_start_date)) . ' => ' . date('Y-m-d', strtotime($task->planned_end_date)) . ' ] [' . \Yii::$app->formatter->asHours($task->estimated_time) . '] ' . ' ] [' . $task->getPriority() . '] ' . $badge . $task->getStateBadge();
+                $date = date('Y-m-d', strtotime($task->planned_end_date));
+                $html .= $task->linkify() . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' . $badge . $task->getStateBadge();
                 $html .= '</li>';
             }
             $html .= '</ul>';
@@ -1060,7 +1062,7 @@ class Task extends \app\components\TActiveRecord
                 if ($request->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
-                $html .= $request->linkify() . ' - ' . $request->project . ' [ ' . date('Y-m-d', strtotime($request->planned_start_date)) . ' => ' . date('Y-m-d', strtotime($request->planned_end_date)) . ' ] [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
+                $html .= $request->linkify() . ' - ' . $request->project . ' [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
                 $html .= '</li>';
             }
             $html .= '</ul>';

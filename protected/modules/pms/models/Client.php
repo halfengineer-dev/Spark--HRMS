@@ -621,21 +621,28 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
 
         if ($rule->type_id == Rule::TYPE_COLLECT) {
 
-            $emailID = Email::cleanEmailAddress($email->from);
-            $name = Email::getName($email->from);
-
-            if (preg_match('/paypal.com$/', $emailID)) {
-
-                return self::parsePaypalEmail($email->subject, $email->content);
-            }
+            self::parseEmail($email);
             // TODO hanlding for other types.
         }
         return false;
     }
 
-    public static function parsePaypalEmail($subject, $content)
+    public static function parseEmail(Email $email)
     {
+        $emailID = Email::cleanEmailAddress($email->from);
+
+        if (preg_match('/paypal.com$/', $emailID)) {
+
+            return self::parsePaypalEmail($email);
+        }
+    }
+
+    public static function parsePaypalEmail($email)
+    {
+        $subject = $email->subject;
+        $content = $email->content;
         $client = null;
+
         if (preg_match('/paid/', $subject)) {
 
             $amount = self::getAmount($content);
@@ -665,21 +672,24 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
                     return true;
                 } else {
                     if ($client) {
-                        $invoice = $client->getInvoices()
+                        $invoiceQuery = $client->getInvoices()
                             ->andWhere([
                             'amount' => $amount,
                             'state_id' => Invoice::STATE_SUBMITTED
                         ])
-                            ->orderBy('id DESC')
-                            ->one();
+                            ->orderBy('id DESC');
 
-                        if ($invoice) {
-                            // lets update state;
-                            $invoice->state_id = Invoice::STATE_PAID;
-                            $invoice->transaction = $transactionID;
-                            $invoice->paid_on = date('Y-m-d H:i:s');
-                            // $invoice->created_by_id = self::getCurrentUser();
-                            $invoice->save();
+                        if ($invoiceQuery->count() == 1) {
+                            $invoice = $invoiceQuery->one();
+                            if ($invoice) {
+                                // lets update state;
+                                $invoice->state_id = Invoice::STATE_PAID;
+                                $invoice->transaction = $transactionID;
+                                $invoice->paid_on = date('Y-m-d H:i:s');
+                                // $invoice->created_by_id = self::getCurrentUser();
+                                $invoice->save();
+                                $invoice->updateHistory('Automatcially Marked paid');
+                            }
                         }
                     }
                     // TODO add transcation
@@ -750,11 +760,6 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
 
     public static function checkExt($file)
     {}
-
-    public static function parseEmail(Email $model)
-    {
-        return null;
-    }
 
     protected function processFeed($insert, $changedAttributes)
     {
