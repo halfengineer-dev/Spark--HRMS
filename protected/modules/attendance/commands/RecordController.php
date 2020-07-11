@@ -251,6 +251,10 @@ class RecordController extends TConsoleController
         Record::lockUnlockMonth($ym, Record::IS_NOT_VERIFED);
     }
 
+    /**
+     * Lock month attendance
+     * @param  string $ym = 2020-06
+     */
     public function actionLockMonth($ym = null)
     {
         if ($ym == null) {

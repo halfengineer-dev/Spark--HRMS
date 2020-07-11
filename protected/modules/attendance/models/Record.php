@@ -1307,11 +1307,16 @@ class Record extends \app\components\TActiveRecord
             'day',
             $ym
         ]);
+
+        self::log('updating Record for user ' . $records->count());
+
         foreach ($records->each() as $record) {
 
             self::log('updating Record for user ' . $record . " for " . $verified);
             $record->is_verified = $verified ? Record::IS_VERIFIED : Record::IS_NOT_VERIFED;
-            $record->save();
+            $record->updateAttributes([
+                'is_verified'
+            ]);
         }
     }
 }
