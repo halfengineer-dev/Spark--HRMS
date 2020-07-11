@@ -326,6 +326,7 @@ class GoalController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        $model->end_date = $model->getEndDate();
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -333,9 +334,9 @@ class GoalController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->end_date = $model->getEndDate();
-            $model->save();
-            return $this->redirect($model->getUrl());
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
