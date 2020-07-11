@@ -143,6 +143,8 @@ class Record extends \app\components\TActiveRecord
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
+        ]) . \yii\helpers\Html::tag('span', $this->is_verified ? 'Locked' : 'Unlocked', [
+            'class' => 'badge badge-' . $list[$this->is_verified]
         ]) : 'Not Defined';
     }
 
