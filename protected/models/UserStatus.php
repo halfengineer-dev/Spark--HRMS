@@ -164,6 +164,13 @@ class UserStatus extends \app\components\TActiveRecord
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
+    
+    public function getUser()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
+    }
 
     public function beforeValidate()
     {
