@@ -16,13 +16,8 @@ use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
 use app\models\UserStatus;
-use app\models\search\User as UserSearch;
 use app\models\search\UserStatus as UserStatusModel;
 use Yii;
-use yii\data\ActiveDataProvider;
-use yii\data\ArrayDataProvider;
-use app\modules\pms\models\Task;
-use app\modules\qa\models\Request;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -43,7 +38,8 @@ class UserController extends TController
                         'actions' => [
                             'employee',
                             'report',
-                            'status'
+                            'status',
+                            'wfh-employees'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -64,8 +60,6 @@ class UserController extends TController
             ]
         ];
     }
-
-
 
     public function actionEmployee()
     {
@@ -120,4 +114,36 @@ class UserController extends TController
             ]);
         }
     }
+
+    public function actionWfhEmployees($duration = null, $company_id = null, $year = null)
+    {
+        $searchModel = new UserStatusModel();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->where([
+            'in',
+            't.state_id',
+            [
+                UserStatus::STATE_SUBMITTED,
+                UserStatus::STATE_REJECTED,
+                UserStatus::STATE_APPROVED
+            ]
+        ])
+            ->andWhere([
+            '>',
+            'date',
+            date('Y-m-d', strtotime('-4 days'))
+        ])
+            ->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+
+        return $this->render('wfh-employees', [
+            'duration' => $duration,
+            'year' => $year,
+            'company_id' => $company_id,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
 }
+

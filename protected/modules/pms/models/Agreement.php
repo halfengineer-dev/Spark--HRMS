@@ -349,6 +349,18 @@ class Agreement extends \app\components\TActiveRecord
         return $relations;
     }
 
+    public function isAllowed()
+    {
+        if (User::isAdmin())
+            return true;
+
+        if (User::hasRankGreaterThan(9000)) {
+            return true;
+        }
+
+        return false;
+    }
+
     public function getFeeds()
     {
         return $this->hasMany(Feed::class, [

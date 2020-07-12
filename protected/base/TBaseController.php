@@ -213,6 +213,7 @@ abstract class TBaseController extends Controller
             self::addMenu(Yii::t('app', 'Projects Report'), '//pms/report', 'file', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Hold Report'), '//pms/report/hold', 'book', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Inhouse Report'), '//pms/report/' . Client::INHOUSE, 'table', User::hasRankGreaterThan(9000)),
+            self::addMenu(Yii::t('app', 'WFH Report'), '//report/user/wfh-employees', 'users', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Missing Payments Report'), '//pms/report/missing', 'server', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Performance Report'), '//pms/report/performance', 'file-text-o', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Project Status Report'), '//pms/report/effort', 'file-text-o', User::hasRankGreaterThan(10000)),
