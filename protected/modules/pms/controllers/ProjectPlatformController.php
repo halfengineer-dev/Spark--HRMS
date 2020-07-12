@@ -73,7 +73,8 @@ class ProjectPlatformController extends TController
                     [
                         'actions' => [
                             'index',
-                            'ajax'
+                            'ajax',
+                            'view'
                         ],
                         'allow' => true,
                         'roles' => [
