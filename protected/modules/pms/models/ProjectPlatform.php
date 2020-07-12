@@ -468,14 +468,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::isAdmin())
-            return true;
-
-        if ($this->project->isInTeam()) {
-            return true;
-        }
-
-        if (User::hasRankGreaterThan('9000')) {
+        if (User::isUser()) {
             return true;
         }
         return false;

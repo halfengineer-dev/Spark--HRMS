@@ -50,16 +50,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             ]
         ]);
         ?>
-   			<div class="col-md-3">
-							<label>Company</label>
-            <?php
-
-            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
-                'prompt' => '---Select Company---',
-                'class' => 'form-control'
-            ]);
-            ?>
-        </div>
+   			
 						<div class="col-md-3">
 							<label>Durtaion</label>
             <?php
@@ -74,26 +65,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             ?>
         </div>
 
-						<div class="col-md-3">
-							<label><?php echo ($duration == 'yearly')? 'Year':'Month'?></label>
-<?php
-echo DatePicker::widget([
-    'name' => 'year',
-    'value' => ($duration == 'yearly') ? $year . '-01-01' : $year . '-01',
-    'dateFormat' => ($duration == 'yearly') ? 'yyyy' : 'yyyy-MM',
-    'options' => [
-        'autoclose' => true,
-        'minViewMode' => '1'
-    ],
-    'clientOptions' => [
-        'maxDate' => ($duration == 'yearly') ? 'yyyy' : 'yyyy-MM',
-        'changeYear' => true,
-        'changeMonth' => ($duration == 'yearly') ? false : true
-    ]
-]);
-?>
 
-					</div>
 						<div class="col-md-2">
         <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'milestone-form-submit','class' =>  'btn btn-success mt-20' ]) ?>
     </div>

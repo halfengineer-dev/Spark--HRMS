@@ -39,7 +39,7 @@ class UserController extends TController
                             'employee',
                             'report',
                             'status',
-                            'wfh-employees'
+                            'wfh'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -115,32 +115,20 @@ class UserController extends TController
         }
     }
 
-    public function actionWfhEmployees($duration = null, $company_id = null, $year = null)
+    public function actionWfh($duration = 30)
     {
         $searchModel = new UserStatusModel();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $dataProvider->query->where([
-            'in',
-            't.state_id',
-            [
-                UserStatus::STATE_SUBMITTED,
-                UserStatus::STATE_REJECTED,
-                UserStatus::STATE_APPROVED
-            ]
-        ])
-            ->andWhere([
-            '>',
-            'date',
-            date('Y-m-d', strtotime('-4 days'))
-        ])
-            ->andWhere([
+        $dataProvider->query->groupBy('created_by_id')->andWhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
-
+        $dataProvider->query->andWhere([
+            '>',
+            'date',
+            date('Y-m-d', strtotime('-' . $duration . ' days'))
+        ]);
         return $this->render('wfh-employees', [
             'duration' => $duration,
-            'year' => $year,
-            'company_id' => $company_id,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
