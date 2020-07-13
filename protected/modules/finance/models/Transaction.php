@@ -177,6 +177,7 @@ class Transaction extends \app\components\TActiveRecord
                     'model_id',
                     'model_type',
                     'amount',
+                    'account',
                     'currency_id',
                     'bank_id',
                     'created_on',
@@ -202,7 +203,20 @@ class Transaction extends \app\components\TActiveRecord
                 ],
                 'string'
             ],
-
+            [
+                [
+                    'account'
+                ],
+                'match',
+                'pattern' => '/[0-9]+/'
+            ],
+            [
+                [
+                    'ifsc'
+                ],
+                'match',
+                'pattern' => '/[A-Z0-9]+/'
+            ],
             [
                 [
                     'remarks'
