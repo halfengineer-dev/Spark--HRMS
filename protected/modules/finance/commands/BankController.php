@@ -249,7 +249,7 @@ class BankController extends TConsoleController
             self::log('========================================================');
             self::log($model->id . ' process ' . $model);
 
-            if ($this->force != true ) {
+            if ($this->force != true) {
 
                 $installYesnno = \yii\helpers\BaseConsole::input("Continue ? (Y/n) ");
                 if ($installYesnno != 'Y') {
@@ -257,6 +257,9 @@ class BankController extends TConsoleController
                     self::log('====================== END ==================================');
                     return 0;
                 }
+            } else {
+                // sleep for 1 seconds
+                sleep(1);
             }
             $bank = $model->bank;
 

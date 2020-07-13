@@ -29,7 +29,6 @@ function cmd($application, $cmd)
     }
 }
 
-cmd($application, '/finance/bank/update-status');
 cmd($application, '/finance/bank/process');
 
 flock($fp, LOCK_UN);
