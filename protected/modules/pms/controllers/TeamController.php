@@ -79,6 +79,7 @@ class TeamController extends TController
                     [
                         'actions' => [
                             'index',
+                            'project',
                             'view',
                             'ajax',
                             'project-status',
@@ -137,6 +138,52 @@ class TeamController extends TController
                 'dataProvider' => $dataProvider
             ]);
         }
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all Team models.
+     *
+     * @return mixed
+     */
+    public function actionProject($id, $action = null, $user = null)
+    {
+        $searchModel = new TeamSearch();
+        $params = Yii::$app->request->queryParams;
+
+        $project = Project::findOne($id);
+        if (is_null($project)) {
+            throw new NotFoundHttpException('The requested project does not exist.');
+        }
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        $searchModel->project_id = $project->id;
+        $params['Team']['project_id'] = $project->id;
+
+        if (isset($action) && $action == 'add') {
+            $user = User::findOne($user);
+            if ($user && $user->isActive()) {
+                $project->addTeam($user);
+            }
+        }
+
+        if (isset($action) && $action == 'remove') {
+            $project->removeTeam($user);
+        }
+
+        $dataProvider = $searchModel->search($params);
+
+        if (Yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider
+            ]);
+        }
+        $this->updateMenuItems($searchModel);
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

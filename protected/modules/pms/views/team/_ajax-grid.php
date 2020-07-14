@@ -35,11 +35,11 @@ use yii\widgets\Pjax;
 				</div>
 			</div>
 			<div class="col-md-12">
-<?php Pjax::begin(['id'=>'project-platform-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php Pjax::begin(['id'=>'project-team-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
 
  <?php
 echo TGridView::widget([
-    'id' => 'project-platform-grid-view',
+    'id' => 'project-team-grid-view',
     'showFooter' => true,
     'footerRowOptions' => [
         'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
@@ -138,7 +138,7 @@ echo TGridView::widget([
                 'delete' => function ($url, $model, $key) {
 
                     return Html::a("<span class='fa fa-trash-o' title='Delete'></span> ", [
-                        'project/assign',
+                        'team/project',
                         'id' => $model->project_id,
                         'action' => 'remove',
                         'user' => $model->user_id

@@ -412,11 +412,17 @@ class ProjectController extends TController
             if ($user && $user->isActive()) {
                 $model->addTeam($user);
             }
-            return $this->redirect($model->getUrl());
+            return $this->redirect($model->getUrl('view', [
+                'id' => $model->id,
+                'tab' => 4
+            ]));
         }
         if (isset($action) && $action == 'remove') {
             $model->removeTeam($user);
-            return $this->redirect($model->getUrl());
+            return $this->redirect($model->getUrl('view', [
+                'id' => $model->id,
+                'tab' => 4
+            ]));
         }
         // Find Project Team
         $subQuery = Team::find()->select('user_id')->where([

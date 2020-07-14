@@ -66,7 +66,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
                         $this->context->addPanelUrl('Team [' . $model->getTeams()
                             ->count() . ']', Url::toRoute([
-                            'team/index',
+                            'team/project',
                             'id' => $model->id
                         ]));
                         $this->context->addPanelUrl('Platform [' . $model->getProjectPlatforms()
