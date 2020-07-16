@@ -227,6 +227,12 @@ class Invoice extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'transaction'
+                ],
+                'unique'
+            ],
+            [
+                [
                     'created_by_id'
                 ],
                 'exist',
