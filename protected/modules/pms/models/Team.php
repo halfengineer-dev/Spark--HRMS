@@ -330,7 +330,7 @@ class Team extends \app\components\TActiveRecord
 
     public function getProjectStatues()
     {
-        return ProjectStatus::find()->where([
+        return ProjectStatus::find()->cache(10)->where([
             'project_id' => $this->project_id,
             'state_id' => ProjectStatus::STATE_APPROVED,
             'created_by_id' => $this->user_id
@@ -365,18 +365,7 @@ class Team extends \app\components\TActiveRecord
 
     public function getCompletedTaskHours()
     {
-        return $this->user->getTasks()
-            ->where([
-            'in',
-            'state_id',
-            [
-                Task::STATE_UNDERREVIEW
-            ]
-        ])
-            ->andWhere([
-            'project_id' => $this->project_id
-        ])
-            ->sum('estimated_time') / 3600;
+        return ceil(self::getWorkTime() / 3600);
     }
 
     public function getLastWorkDay()
