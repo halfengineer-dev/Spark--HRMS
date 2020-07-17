@@ -41,12 +41,9 @@ use yii\helpers\Html;
     ?>
 	<?php echo $form->field($model, 'build_path')->textInput(['maxlength' => 255]) ?>
 	  <?php echo  $form->field($model, 'build_access')->textarea(['rows' => 6]); ?>
-	 		
-	 	</div>
-	<div class="col-md-3">
-	
-	  <?php //echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '', 'disabled' => true]) ?>
-	    <?php
+	  <div class="row">
+	  	<div class="col-md-6">
+	  	  <?php
 
     echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
         // 'dateFormat' => 'php:Y-m-d',
@@ -60,7 +57,10 @@ use yii\helpers\Html;
             'changeYear' => true
         ]
     ])?>
-	 		 <?php
+	  	</div>
+	  	<div class="col-md-6">
+	  	
+	  		 <?php
 
     echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
         // 'dateFormat' => 'php:Y-m-d',
@@ -74,6 +74,17 @@ use yii\helpers\Html;
             'changeYear' => true
         ]
     ])?>
+	  	
+	  	</div>
+	  </div>
+	   
+	 	
+	 		
+	 	</div>
+	<div class="col-md-3">
+	
+	  <?php //echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '', 'disabled' => true]) ?>
+	 
          <?php
         echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
             'options' => [

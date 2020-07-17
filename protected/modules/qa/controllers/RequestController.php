@@ -24,6 +24,7 @@ use app\modules\qa\models\TestPlan;
 use app\modules\qa\models\Type;
 use app\modules\qa\models\search\Request as RequestSearch;
 use Yii;
+use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -291,6 +292,9 @@ class RequestController extends TController
             throw new NotFoundHttpException('The requested Project does not exist.');
         }
         $project = Project::findOne($id);
+        if (User::isAdmin()) {
+            $model->title = Html::encode($project->title) . '_' . date('Y-m-d');
+        }
         if ($project == null) {
             throw new NotFoundHttpException('The requested Project does not exist.');
         }
