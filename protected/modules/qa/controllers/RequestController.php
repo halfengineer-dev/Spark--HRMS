@@ -57,7 +57,8 @@ class RequestController extends TController
                     [
                         'actions' => [
                             'update-result',
-                            'reassign'
+                            'reassign',
+                            'qa-reassign'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -472,6 +473,39 @@ class RequestController extends TController
             $response['status'] = 'OK';
         }
         return $response;
+    }
+
+    public function actionQaReassign($id, $action = null, $user = null)
+    {
+        $model = $this->findModel($id);
+        $searchModel = new \app\models\search\User();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->where([
+            'in',
+            'state_id',
+            [
+                User::STATE_ACTIVE
+            ]
+        ])->andWhere([
+            'type_id' => '9'
+        ]);
+        $project = $model->project;
+        if (is_null($project)) {
+            throw new NotFoundHttpException('The requested project does not exist.');
+        }
+        if (! $project->isActive()) {
+            throw new NotFoundHttpException('The requested Project is not in a valid state.');
+        }
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+
+        $this->updateMenuItems();
+        return $this->render('qa-reassign', [
+            'model' => $model,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
     }
 
     public function actionReassign($id, $assign_to_id = null)
