@@ -60,6 +60,11 @@ class Team extends \app\components\TActiveRecord
         return isset($list[$this->role_id]) ? $list[$this->role_id] : 'Not Defined';
     }
 
+    public static function getProjectOptions()
+    {
+        return self::listData(Project::findActive()->all());
+    }
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {

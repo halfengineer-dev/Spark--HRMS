@@ -354,6 +354,11 @@ class Milestone extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
+    public static function getProjectOptions()
+    {
+        return self::listData(Project::findActive()->all());
+    }
+
     public function getPendingTasks()
     {
         return $this->hasMany(Task::className(), [

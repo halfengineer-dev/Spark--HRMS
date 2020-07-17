@@ -306,15 +306,8 @@ $config['modules']['helpdesk'] = [
 $config['modules']['favorite'] = [
     'class' => 'app\modules\favorite\Module'
 ];
-
-$config['modules']['payroll'] = [
-    'class' => 'app\modules\payroll\Module'
-];
 $config['modules']['announcement'] = [
     'class' => 'app\modules\announcement\Module'
-];
-$config['modules']['api'] = [
-    'class' => 'app\modules\api2\Module'
 ];
 $config['modules']['todo'] = [
     'class' => 'app\modules\todo\Module'

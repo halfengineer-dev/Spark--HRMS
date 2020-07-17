@@ -113,13 +113,8 @@ class Agreement extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
+        return self::listData(Project::findActive()->all());
     }
-
     public static function getClientOptions()
     {
         return self::listData(Client::findActive()->all());
