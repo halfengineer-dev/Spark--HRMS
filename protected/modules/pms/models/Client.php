@@ -688,7 +688,7 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
                                 $invoice->paid_on = date('Y-m-d H:i:s');
                                 // $invoice->created_by_id = self::getCurrentUser();
                                 $invoice->save();
-                                $invoice->updateHistory('Automatcially Marked paid');
+                                $invoice->updateHistory('Automatcially Marked paid for email is : ' . $email->id);
                             }
                         }
                     }
