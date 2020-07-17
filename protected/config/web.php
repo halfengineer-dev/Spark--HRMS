@@ -312,5 +312,8 @@ $config['modules']['announcement'] = [
 $config['modules']['todo'] = [
     'class' => 'app\modules\todo\Module'
 ];
+$config['modules']['api'] = [
+    'class' => 'app\modules\api2\Module'
+];
 return $config;
 
