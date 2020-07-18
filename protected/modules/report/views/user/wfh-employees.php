@@ -39,39 +39,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 				<div class="task-index card-body">
 
-					<div class="mb-20 mt-20">
-							 <?php
-        $form = TActiveForm::begin([
-            'action' => Url::toRoute('/report/user/wfh-employees'),
-            'id' => 'user-form',
-            'method' => "GET",
-            'options' => [
-                'class' => 'row'
-            ]
-        ]);
-        ?>
-   			
-						<div class="col-md-3">
-							<label>Durtaion</label>
-            <?php
-
-            echo Html::dropDownList('duration', $duration, [
-                'yearly' => 'Yearly',
-                'monthly' => 'Monthly'
-            ], [
-                // 'prompt' => '---Select ---',
-                'class' => 'form-control'
-            ]);
-            ?>
-        </div>
-
-
-						<div class="col-md-2">
-        <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'milestone-form-submit','class' =>  'btn btn-success mt-20' ]) ?>
-    </div>
-
-<?php TActiveForm::end(); ?>
-
 
 
 <?php Pjax::begin(['id'=>'user-status-pjax-grid',"enablePushState"=>false,"enableReplaceState"=>false]); ?>
@@ -86,10 +53,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
         ],
         'columns' => [
             [
-                'attribute' => 'created_by_id',
+                'attribute' => 'user_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('created_by_id');
+                    return $data->getRelatedDataLink('user_id');
                 }
             ],
 
@@ -100,7 +67,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 }
             ],
 
-            'date:date',
+            // 'date:date',
             [
                 'label' => 'State',
                 'format' => 'raw',
@@ -108,7 +75,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                     return $data->user->getStateBadge();
                 }
             ],
-            'workTime',
+            // 'workTime',
             [
                 'label' => 'Current Salary',
                 'format' => 'raw',
@@ -118,7 +85,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             ],
 
             [
-                'attribute' => 'type_id',
+                'attribute' => 'is_on_site',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
@@ -135,6 +102,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
     ?>
 <?php Pjax::end(); ?>
 </div>
-				</div>
 			</div>
 		</div>
+	</div>

@@ -18,6 +18,7 @@ use app\models\User;
 use app\models\UserStatus;
 use app\models\search\UserStatus as UserStatusModel;
 use Yii;
+use app\modules\employee\models\search\Roaster;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -117,16 +118,12 @@ class UserController extends TController
 
     public function actionWfh($duration = 30)
     {
-        $searchModel = new UserStatusModel();
+        $searchModel = new Roaster();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $dataProvider->query->groupBy('created_by_id')->andWhere([
+        $dataProvider->query->andWhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
-        $dataProvider->query->andWhere([
-            '>',
-            'date',
-            date('Y-m-d', strtotime('-' . $duration . ' days'))
-        ]);
+
         return $this->render('wfh-employees', [
             'duration' => $duration,
             'searchModel' => $searchModel,

@@ -54,12 +54,18 @@ class Roaster extends \app\components\TActiveRecord
         return (string) $this->user;
     }
 
+    const TYPE_WFO = 0;
+
+    const TYPE_WFH = 1;
+
+    const TYPE_WFS = 2;
+
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "WorkFromOffice",
+            "WorkFromHome",
+            "WorkFromClientSite"
         ];
     }
 
@@ -67,6 +73,12 @@ class Roaster extends \app\components\TActiveRecord
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
+    public function getWorkType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->is_on_site]) ? $list[$this->is_on_site] : 'Not Defined';
     }
 
     const STATE_INACTIVE = 0;
