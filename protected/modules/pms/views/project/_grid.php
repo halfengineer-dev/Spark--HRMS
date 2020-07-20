@@ -64,7 +64,7 @@ use yii\widgets\Pjax;
                 'value' => function ($model) {
 
                     return Progress::widget([
-                        'percent' => $model->progress_id,
+                        'percent' => $model->progress,
                         'barOptions' => [
                             'class' => $model->getProgressContext()
                         ]

@@ -68,6 +68,8 @@ use yii\db\ActiveQuery;
 class Project extends \app\components\TActiveRecord
 {
 
+    private $_performance = null;
+
     public $files;
 
     public $platform;
@@ -1195,6 +1197,8 @@ class Project extends \app\components\TActiveRecord
             return false;
         }
 
+        $this->getProgress();
+
         if (\Yii::$app instanceof yii\console\Application) {
             $comment = "Updating Projects";
             $this->updateHistory($comment);
@@ -1397,22 +1401,28 @@ class Project extends \app\components\TActiveRecord
             $progress = ($completed / $total) * 100;
         }
         $this->progress_id = round($progress);
+
+        return $this->progress_id;
     }
 
     public function getPerformance()
     {
-        $per = 0;
-        $paid_amount = $this->getPaidInvoices();
+        if ($this->_performance == null) {
 
-        $total_hr = $this->getTotalTime();
+            $per = 0;
+            $paid_amount = $this->getPaidInvoices();
 
-        $per = 100;
-        if ($total_hr != 0) {
+            $total_hr = $this->getTotalTime();
 
-            $per = ($paid_amount / $total_hr) * 5;
+            $per = 100;
+            if ($total_hr != 0) {
+
+                $per = ($paid_amount / $total_hr) * 5;
+            }
+            $this->_performance = round($per);
         }
 
-        return round($per);
+        return $this->_performance;
     }
 
     public function getLastRelease()
@@ -1715,6 +1725,10 @@ class Project extends \app\components\TActiveRecord
                 'html' => $content
             ], true);
         }
+        $this->getProgress();
+        $this->updateAttributes([
+            'progress_id'
+        ]);
     }
 
     protected function processFeed($insert, $changedAttributes)
@@ -2153,7 +2167,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getProgressContext()
     {
-        $per = $this->progress_id;
+        $per = $this->progress;
         if ($per >= 100) {
             $context = 'progress-bar-success';
         } elseif ($per >= 40 && $per < 100) {

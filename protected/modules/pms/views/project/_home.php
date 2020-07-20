@@ -82,11 +82,11 @@ use app\modules\pms\models\Task;
                 ]);
                 ?>
 	
-					<label class="mt-20">Progress (<?php echo $model->progress_id; ?>)</label>
+					<label class="mt-20">Progress (<?php echo $model->progress; ?>)</label>
 					
                 	 <?php
                 echo Progress::widget([
-                    'percent' => $model->progress_id,
+                    'percent' => $model->progress,
                     'barOptions' => [
                         'class' => $model->getProgressContext()
                     ]

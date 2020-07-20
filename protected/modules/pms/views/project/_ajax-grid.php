@@ -66,11 +66,7 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('company_id');
                 }
             ],
-            /* 'progress_id',*/
-            /* 'avg_rate',*/
-            /* 'total_time:datetime',*/
-            /* 'lead_id',*/
-            /* 'old_project_id',*/
+
             [
                 'attribute' => 'manager_id',
                 'format' => 'raw',
