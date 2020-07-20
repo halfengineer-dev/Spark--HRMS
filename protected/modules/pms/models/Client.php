@@ -635,6 +635,7 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
 
             return self::parsePaypalEmail($email);
         }
+        return false;
     }
 
     public static function parsePaypalEmail($email)
@@ -689,6 +690,7 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
                                 // $invoice->created_by_id = self::getCurrentUser();
                                 $invoice->save();
                                 $invoice->updateHistory('Automatcially Marked paid for email is : ' . $email->id);
+                                return true;
                             }
                         }
                     }
@@ -696,6 +698,7 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
                 }
             }
         }
+        return true;
     }
 
     public static function getAmount($content)
