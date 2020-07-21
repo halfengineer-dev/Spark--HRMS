@@ -621,7 +621,7 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
 
         if ($rule->type_id == Rule::TYPE_COLLECT) {
 
-            self::parseEmail($email);
+            return self::parseEmail($email);
             // TODO hanlding for other types.
         }
         return false;
