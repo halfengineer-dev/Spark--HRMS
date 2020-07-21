@@ -164,7 +164,7 @@ class UserStatus extends \app\components\TActiveRecord
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
-    
+
     public function getUser()
     {
         return $this->hasOne(User::className(), [
@@ -755,7 +755,9 @@ class UserStatus extends \app\components\TActiveRecord
             $month = date('Y-m');
         }
         $results = self::find()->select('SUM(final_time) as totalTime')->where([
-            'date' => $month
+            'like',
+            'date',
+            $month
         ]);
         if (! empty($results))
             foreach ($results->each() as $data) {
