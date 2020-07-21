@@ -22,6 +22,7 @@ use app\modules\emailreader\models\Rule;
 use app\modules\emailreader\models\Email;
 use app\modules\finance\models\Currency;
 use app\components\helpers\TRegExHelper;
+use yii\helpers\StringHelper;
 
 /**
  * This is the model class for table "tbl_pms_client".
@@ -663,7 +664,10 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
                     if ($client == null) {
                         $client = $invoice->client;
                         $client->alternate_email = $emails[0][0];
-                        $client->address = $address;
+
+                        if (empty($client->address)) {
+                            $client->address = StringHelper::truncateWords($address, 10);
+                        }
                         $client->updateAttributes([
                             'alternate_email',
                             'address'
