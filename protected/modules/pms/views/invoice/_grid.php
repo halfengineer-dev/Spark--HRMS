@@ -13,17 +13,7 @@ use app\modules\pms\models\Invoice;
  */
 
 ?>
-    <?php
-    if (User::isAdmin()) {
-        echo MassAction::widget([
-            'url' => Url::toRoute([
-                'invoice/mass'
-            ]),
-            'grid_id' => 'invoice-grid-view',
-            'pjax_grid_id' => 'invoice-pjax-grid'
-        ]);
-    }
-    ?>
+
 <?php Pjax::begin(['id'=>'invoice-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -40,11 +30,6 @@ use app\modules\pms\models\Invoice;
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
 
             'id',
             [

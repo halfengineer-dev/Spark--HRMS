@@ -53,6 +53,7 @@ class ReportController extends TController
                             'project',
                             'task',
                             'invoice',
+                            'missing-invoices',
                             'pc',
                             'qa',
                             'effort',
@@ -448,6 +449,51 @@ class ReportController extends TController
             'dates' => $asc_dates,
             'duration' => $duration,
             'date' => $date,
+            'company_id' => $company_id
+        ]);
+    }
+
+    /**
+     * Displays a Invoices Report.
+     */
+    public function actionMissingInvoices($duration = "30", $company_id = null, $date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+
+        $searchModel = new InvoiceSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'in',
+            'i.state_id',
+            [
+                Invoice::STATE_DRAFT,
+                Invoice::STATE_SUBMITTED
+            ]
+        ]);
+
+        $dateStart = '2010-01-01';
+
+        if ($duration != 'all') {
+
+            $dateStart = date('Y-m-d', strtotime(" -$duration day", strtotime($date)));
+
+            $dataProvider->query->andFilterWhere([
+                'between',
+                'DATE(i.created_on)',
+                $dateStart,
+                $date
+            ]);
+        }
+        $dataProvider->query->orderBy('created_on ASC');
+
+        return $this->render('missing-invoices', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'duration' => $duration,
+            'date' => $date,
+            'dateStart' => $dateStart,
             'company_id' => $company_id
         ]);
     }

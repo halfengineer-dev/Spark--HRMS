@@ -1,0 +1,115 @@
+<?php
+use app\components\TActiveForm;
+use app\modules\company\models\Company;
+use app\modules\pms\models\Invoice;
+use miloschuman\highcharts\Highcharts;
+use yii\bootstrap\Html;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Url;
+use yii\jui\DatePicker;
+use yii\widgets\ListView;
+use app\models\Feed;
+
+/* @var $this yii\web\View */
+/* @var $searchModel app\modules\pms\models\search\Task */
+/* @var $dataProvider yii\data\ActiveDataProvider */
+
+/* $this->title = Yii::t('app', 'Index'); */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Report'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
+;
+?>
+<div class="wrapper">
+	<div class="card">
+		<header class="card-header"> <?php echo Yii::t('app','Invoice Report').' : '. $dateStart.' to '.  $date ;?> </header>
+		<div class="task-index card-body">
+			<div>
+	 <?php
+TActiveForm::begin([
+    'method' => "GET",
+    'action' => Url::current([
+        'duration' => $duration,
+        'company_id' => $company_id
+    ])
+]);
+?>
+        <div class="row">
+					<div class="col-sm-3">
+						<label>Company&nbsp;&nbsp;</label>
+            <?php
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
+                'class' => 'form-control'
+            ]);
+            ?>
+        </div>
+					<div class="col-sm-3">
+						<div class="">
+
+							<label>Month&nbsp;&nbsp;</label> <br>
+            <?php
+
+            echo DatePicker::widget([
+                'id' => 'picker' . time(),
+                'name' => 'date',
+                'attribute' => 'date',
+                'value' => $date,
+                // 'dateFormat' => 'yyyy-MM',
+                'options' => [
+                    'autoclose' => true,
+                    'endDate' => date("Y-m-d"),
+                    'minViewMode' => 'months'
+                ],
+                'clientOptions' => [
+                    'maxDate' => 'yyyy-MM',
+                    'changeYear' => true
+                ]
+            ]);
+            ?>
+           </div>
+					</div>
+					<div class="col-sm-2">
+                        <?php
+
+                        echo Html::submitButton(Yii::t('app', 'OK'), [
+                            'id' => 'my-submit-form-submit',
+                            'class' => 'btn btn-success mt-4'
+                        ]);
+                        ?>  
+                    </div>
+<?php TActiveForm::end(); ?>
+         <div class="col-sm-4">
+						<div class="well extended-summary pull-right">
+
+    Total Pending Amount : <?php echo Invoice::getTotalAmount($dataProvider->query); ?> ( USD ) <br>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<ul class="nav nav-tabs">
+				<li <?php if($duration == '30'){?> class="active" <?php }?>><a
+					href="<?=Url::current(['duration' => '30'])?>">Monthly</a></li>
+				<li <?php if($duration == '90'){?> class="active" <?php }?>><a
+					href="<?=Url::current([ 'duration' => '90'])?>">3 Monthly</a></li>
+				<li <?php if($duration == '180'){?> class="active" <?php }?>><a
+					href="<?=Url::current([ 'duration' => '180'])?>">6 Monthly</a></li>
+				<li <?php if($duration == '365'){?> class="active" <?php }?>><a
+					href="<?=Url::current([ 'duration' => '365'])?>">Yearly</a></li>
+				<li <?php if($duration == 'all'){?> class="active" <?php }?>><a
+					href="<?=Url::current([ 'duration' => 'all'])?>">All</a></li>
+			</ul>
+
+
+		<?php echo $this->render('/invoice/_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
+				
+			</div>
+	</div>
+
+</div>

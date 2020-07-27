@@ -73,6 +73,7 @@ class TestController extends TConsoleController
         foreach ($this->models as $model) {
             self::log("adding " . $model);
             if (method_exists($model, 'truncate')) {
+                $model::cleanup();
                 $model::truncate();
             }
         }
