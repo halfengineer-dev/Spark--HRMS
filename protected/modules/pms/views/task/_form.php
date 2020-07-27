@@ -95,8 +95,12 @@ $form = TActiveForm::begin([
                     ]
                 ]);
                 ?> 
-     
+
+  <?php if(User::isAdmin()){?> 
        <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(), ['disabled' => !User::hasRankGreaterThan(10000)]) ?>
+               <?php }?>     
+          
+          
         <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions()) ?>
 
             <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '---Select---'])  ?>
