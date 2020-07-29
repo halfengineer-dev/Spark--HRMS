@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9df0bdb0901149f1dc76a4c68b43d854",
+    "content-hash": "ac6532981348d89f8ca3c8af27c41353",
     "packages": [
         {
             "name": "2amigos/yii2-arrayquery-component",
@@ -568,6 +568,25 @@
                 "shasum": null
             },
             "type": "bower-asset"
+        },
+        {
+            "name": "bower-asset/telex",
+            "version": "2.0.4",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:sjaakp/telex.git",
+                "reference": "aecf4b5ea7aa2fee01aef144d6a50ce58e1fa10d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/sjaakp/telex/zipball/aecf4b5ea7aa2fee01aef144d6a50ce58e1fa10d",
+                "reference": "aecf4b5ea7aa2fee01aef144d6a50ce58e1fa10d",
+                "shasum": null
+            },
+            "type": "bower-asset",
+            "license": [
+                "MIT"
+            ]
         },
         {
             "name": "bower-asset/yii2-pjax",
@@ -4093,6 +4112,54 @@
                 "pdf"
             ],
             "time": "2020-04-28T12:40:35+00:00"
+        },
+        {
+            "name": "sjaakp/yii2-telex",
+            "version": "2.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sjaakp/yii2-telex.git",
+                "reference": "08dfb6945fa5986ab095446cfbd0177e4615d063"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/sjaakp/yii2-telex/zipball/08dfb6945fa5986ab095446cfbd0177e4615d063",
+                "reference": "08dfb6945fa5986ab095446cfbd0177e4615d063",
+                "shasum": ""
+            },
+            "require": {
+                "bower-asset/telex": "*",
+                "yiisoft/yii2": "*"
+            },
+            "type": "yii2-extension",
+            "autoload": {
+                "psr-4": {
+                    "sjaakp\\telex\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Sjaak Priester",
+                    "email": "sjaak@sjaakpriester.nl",
+                    "homepage": "https://sjaakpriester.nl"
+                }
+            ],
+            "description": "News scroller widget for Yii",
+            "keywords": [
+                "date",
+                "extension",
+                "news",
+                "scroller",
+                "ticker",
+                "widget",
+                "yii",
+                "yii2"
+            ],
+            "time": "2018-12-26T11:25:47+00:00"
         },
         {
             "name": "spatie/browsershot",
