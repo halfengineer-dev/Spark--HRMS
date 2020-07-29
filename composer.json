@@ -50,8 +50,7 @@
 		"kartik-v/yii2-widget-select2" : "*",
 		"zrashwani/arachnid" : "*",
 		"spatie/http-status-check" : "*",
-		"adldap2/adldap2" : "*",
-		"sjaakp/yii2-telex" : "*"
+		"adldap2/adldap2" : "*"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
