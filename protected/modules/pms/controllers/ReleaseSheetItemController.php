@@ -309,8 +309,6 @@ class ReleaseSheetItemController extends TController
 
         $model->comment = $old->comment;
 
-        $model->release_sheet_id = $old->release_sheet_id;
-
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
