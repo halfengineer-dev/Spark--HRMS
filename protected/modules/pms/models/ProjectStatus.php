@@ -79,7 +79,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (User::isAdmin()) {
             return true;
         }
-        if (($this->state_id == self::STATE_APPROVED) || ! $this->isCreatedInDays(7)) {
+        if (($this->state_id == self::STATE_APPROVED) || ! $this->isCreatedInDays(5)) {
             return false;
         }
 

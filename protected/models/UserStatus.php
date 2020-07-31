@@ -75,6 +75,9 @@ class UserStatus extends \app\components\TActiveRecord
         if (($this->state_id == self::STATE_APPROVED) && ! User::isAdmin()) {
             return false;
         }
+        if (($this->state_id == self::STATE_APPROVED) || ! $this->isCreatedInDays(5)) {
+            return false;
+        }
         return $this->isAllowed();
     }
 
