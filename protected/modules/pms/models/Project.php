@@ -1295,7 +1295,7 @@ class Project extends \app\components\TActiveRecord
     public function getContent($old_state)
     {
         $msg = ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
-        $msg .= $this->linkify();
+        $msg .= $this->linkify(null, true);
         return $msg;
     }
 

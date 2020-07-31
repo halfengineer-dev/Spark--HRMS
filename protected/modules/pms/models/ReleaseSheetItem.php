@@ -494,7 +494,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             } else {
                 $timer = null;
             }
-            $value .= '<li>' . $task->linkify() . ' (' . $task->getState($task->state_id) . ') - ' . $task->assignTo . $timer . '</li>';
+            $value .= '<li>' . $task->linkify(null, true) . ' (' . $task->getState($task->state_id) . ') - ' . $task->assignTo . $timer . '</li>';
         }
         $value .= '</ul>';
 

@@ -370,7 +370,7 @@ class Meeting extends \app\components\TActiveRecord
         if ($this->state_id == Task::STATE_NEW) {
             $msg = 'New Meeting Created : ' . $this->id . ': ' . $this->title;
         }
-        $msg .= $this->linkify();
+        $msg .= $this->linkify(null, true);
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/meeting.php', [
             'model' => $this,
             'content' => $msg

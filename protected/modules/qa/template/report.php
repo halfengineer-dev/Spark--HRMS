@@ -22,11 +22,11 @@
 			
 			<tbody>
 			<?php
-                foreach ($query->each() as $key => $request) {
-                ?>
+foreach ($query->each() as $key => $request) {
+    ?>
 			<tr>
 					<td><?php echo $key; ?></td>
-					<td><?php echo $request->linkify(); ?></td>
+					<td><?php echo $request->linkify(null, true); ?></td>
 					<td><?php echo $request->project; ?></td>
 					<td><?php echo $request->getIssues()->count();?></td>
 					<td><?php echo $request->getState();?></td>

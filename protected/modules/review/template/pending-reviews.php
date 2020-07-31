@@ -42,7 +42,7 @@
 foreach ($query->each() as $review) {
     ?>
         <tr>
-			<td><?php echo $review->linkify(); ?></td>
+			<td><?php echo $review->linkify(null, true); ?></td>
 			<td><?php echo $review->start_date;?></td>
 			<td><?php echo $review->end_date;?></td>
 			<td><?php echo $review->getType();?></td>
