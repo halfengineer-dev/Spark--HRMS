@@ -14,6 +14,7 @@ use yii\helpers\VarDumper;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
+use app\components\helpers\TFileHelper;
 
 /**
  * This is the model class for table "tbl_file".
@@ -342,7 +343,7 @@ class File extends \app\components\TActiveRecord
         $dir = $dir . '/' . StringHelper::basename($attachment->model_type);
 
         if (! is_dir(UPLOAD_PATH . $dir)) {
-            @mkdir(UPLOAD_PATH . $dir, FILE_MODE, true);
+            TFileHelper::createDirectory(UPLOAD_PATH . $dir);
         }
 
         if ($data instanceof UploadedFile) {
@@ -352,7 +353,7 @@ class File extends \app\components\TActiveRecord
             $filename = preg_replace("/[^A-Za-z0-9\_\-\.]/", '-', $filename);
             $filename = $dir . '/' . $filename;
             if (is_file(UPLOAD_PATH . $filename)) {
-                unlink(UPLOAD_PATH . $filename);
+                TFileHelper::unlink(UPLOAD_PATH . $filename);
             }
             $data->saveAs(UPLOAD_PATH . $filename);
         } else {
@@ -362,7 +363,7 @@ class File extends \app\components\TActiveRecord
 
             $filename = $dir . '/' . $filename;
             if (is_file(UPLOAD_PATH . $filename)) {
-                unlink(UPLOAD_PATH . $filename);
+                TFileHelper::unlink(UPLOAD_PATH . $filename);
             }
             @file_put_contents(UPLOAD_PATH . $filename, $data);
         }
