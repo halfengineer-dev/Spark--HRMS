@@ -53,7 +53,7 @@ if (User::isAdmin()) {
                 }
             ],
             'ip_address',
-            'message',
+            //'message',
             'unique_id',
             /*  [
                 'attribute' => 'type_id',
@@ -61,11 +61,16 @@ if (User::isAdmin()) {
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ],
+            ],*/
             [
-			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],*/
-             'created_on:datetime',
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            'created_on:datetime',
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
