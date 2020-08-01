@@ -51,7 +51,8 @@ $config = [
                     'levels' => [
                         'error',
                         'warning',
-                        'info'
+                        'info',
+                        'trace'
                     ]
                 ]
             ]

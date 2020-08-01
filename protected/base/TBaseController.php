@@ -60,8 +60,9 @@ abstract class TBaseController extends Controller
 
     public function beforeAction($action)
     {
-        if (! Yii::$app->user->isGuest) {
-            $this->layout = 'main';
+        $this->layout = 'main';
+        if (! Yii::$app->user->isGuest && YII_ENV == 'prod') {
+
             $user = Yii::$app->user->identity;
             if (! empty($user) && ! empty($user->profile)) {
                 $roaster = $user->profile->getCurrentRoaster();
@@ -222,7 +223,7 @@ abstract class TBaseController extends Controller
             self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'align-justify', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'balance-scale', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Missing Invoices'), '//pms/report/missing-invoices', 'money', User::hasRankGreaterThan(10000)),
-            
+
             self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'history', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Test Requests'), '//qa/report', 'outdent', User::hasRankGreaterThan(10000)),
