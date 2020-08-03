@@ -15,6 +15,7 @@ use app\components\TConsoleController;
 use app\components\helpers\TArrayHelper;
 use app\models\User;
 use yii\console\ExitCode;
+use app\modules\gitlab\models\Node;
 
 class GitAccessController extends TConsoleController
 {
@@ -85,7 +86,20 @@ class GitAccessController extends TConsoleController
     }
 
     /**
-     * automatically set attendance based on user status status.
+     * unblock user .
+     * php console.php git-access/unblock
+     *
+     * @return boolean
+     */
+    public function actionUnblock($id)
+    {
+        $user = User::findOne($id);
+
+        Node::blockUser($user, 0);
+    }
+
+    /**
+     * automatically set attendance based on user status.
      * php console.php git-access/auto-lock
      *
      * @return boolean

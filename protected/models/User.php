@@ -63,6 +63,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
+use app\modules\gitlab\models\Node;
 
 /**
  * This is the model class for table "tbl_user".
@@ -3141,6 +3142,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $this->updateAttributes([
             'state_id'
         ]);
+
+        Node::blockUser($this);
         $this->save();
     }
 
