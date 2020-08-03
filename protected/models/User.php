@@ -64,6 +64,7 @@ use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use app\modules\gitlab\models\Node;
+use yii\db\Expression;
 
 /**
  * This is the model class for table "tbl_user".
@@ -208,7 +209,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function getDepartmentOptions()
     {
-        return ArrayHelper::Map(Department::findActive()->cache()->all(), 'id', 'title');
+        return ArrayHelper::Map(Department::findActive()->orderBy(new Expression("FIELD([[id]],8,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19)"))
+            ->cache()
+            ->all(), 'id', 'title');
     }
 
     public function getDepartment()
