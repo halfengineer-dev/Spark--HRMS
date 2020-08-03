@@ -468,7 +468,19 @@ class Team extends \app\components\TActiveRecord
 
     public function gitRemoveUser()
     {
-        return Node::blockUser($this->user);
+        $count = 0;
+        if ($this->user->isActive()) {
+
+            $platforms = $this->project->getProjectPlatforms()
+                ->active()
+                ->all();
+            foreach ($platforms as $platform) {
+                if (Node::removeMember($platform->repo_url, $this->user)) {
+                    $count ++;
+                }
+            }
+        }
+        return $count;
     }
 
     public function afterDelete()
