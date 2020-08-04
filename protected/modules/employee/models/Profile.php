@@ -623,7 +623,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
     {
         return $this->hasOne(User::className(), [
             'id' => 'id'
-        ])->cache();
+        ])->cache(10);
     }
 
     /**
