@@ -1546,7 +1546,7 @@ class Task extends \app\components\TActiveRecord
         $query = self::find()->alias('t');
         if ($state === null) {
             $query->andWhere([
-                '=',
+                'like',
                 'DATE(t.created_on)',
                 $date
             ]);
