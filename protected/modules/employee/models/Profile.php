@@ -55,7 +55,7 @@ use app\modules\massemailer\helpers\EmailImportHelper;
  * @property Family[] $families
  * @property Fitness[] $fitnesses
  * @property HealthCard[] $healthCards
- * @property Identity $entity
+ * @property Identity $identity
  * @property Company $company
  * @property User $createdBy
  * @property Designation $designation
