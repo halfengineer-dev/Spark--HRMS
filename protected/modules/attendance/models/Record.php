@@ -934,7 +934,7 @@ class Record extends \app\components\TActiveRecord
                 if ($roaster->no_saturday_working == 2 && $workedSaturdays < $roaster->no_saturday_working) {
                     // alternate saturday case
                     $lastStaturday = $this->getPrevious(7);
-                    if ($lastStaturday->state_id == Record::STATE_WEEKLY_OFF || $lastStaturday->state_id == Record::STATE_OFFICIAL_OFF) {
+                    if ($lastStaturday && ($lastStaturday->state_id == Record::STATE_WEEKLY_OFF || $lastStaturday->state_id == Record::STATE_OFFICIAL_OFF)) {
                         // Only if saturdayoff allowed
                         $state_id = self::STATE_ABSENT;
                     }
