@@ -65,6 +65,7 @@ class FeedbackController extends TController
                             'update',
                             'clone',
                             'team-monthly-review',
+                            'low-performance',
                             'index'
                         ],
                         'allow' => true,
@@ -167,6 +168,26 @@ class FeedbackController extends TController
 
         $this->updateMenuItems();
         return $this->render('team-monthly-review', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionLowPerformance()
+    {
+        $searchModel = new FeedbackSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andWhere([
+            'goalUser.state_id' => User::STATE_ACTIVE
+        ]);
+        $dataProvider->query->andWhere([
+            '<=',
+            'f.rating',
+            Feedback::RATING_VALUE
+        ]);
+        $this->updateMenuItems();
+        return $this->render('low-performance', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);

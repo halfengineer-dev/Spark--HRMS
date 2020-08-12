@@ -54,6 +54,8 @@ class Feedback extends \app\components\TActiveRecord
     const TYPE_HALFYEARLY = 2;
 
     const TYPE_YEARLY = 3;
+    
+    const RATING_VALUE = 3;
 
     public function __toString()
     {
