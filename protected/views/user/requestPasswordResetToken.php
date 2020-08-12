@@ -31,7 +31,7 @@
                <?php endif; ?>
                <div class="row">
                   <div class="col--12">
-                     <h4 id="profile-name" class="profile-name-card">Reset Password</h4>
+                     <h4>Reset Password</h4>
                      <br>
                      <p>Please fill out your email. A link to reset password will be sent
                         there.
@@ -39,7 +39,7 @@
                      <?php $form = ActiveForm::begin(['id' => 'request-password-reset-form']); ?>
                      <?= $form->field($model, 'email') ?>
                      <div class="form-group">
-                        <?= Html::submitButton('Send', ['name'=>'send-button','class' => 'btn btn-primary btn-block btn-signin']) ?>
+                        <?= Html::submitButton('Send', ['name'=>'send-button','class' => 'btn btn-theme btn-block']) ?>
                      </div>
                   </div>
                </div>

@@ -33,26 +33,14 @@ $this->beginPage()?>
 
       <?php
     $this->head()?>
-      <meta name="viewport"
-	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<link rel="shortcut icon"
-	href="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" type="image/png">
-<!--common style-->
-<link href="<?php echo $this->theme->getUrl('css/style-admin.css')?>"
-	rel="stylesheet">
-<link
-	href="<?php echo $this->theme->getUrl('css/material-design-iconic-font.min.css')?>"
-	rel="stylesheet">
-<link
-	href="<?php echo $this->theme->getUrl('css/style-responsive.css')?>"
-	rel="stylesheet">
-
-<link href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>"
-	rel="stylesheet">
-<link href="<?php echo $this->theme->getUrl('css/all.css')?>"
-	rel="stylesheet">
-<link href="<?php echo $this->theme->getUrl('css/glyphicon.css')?>"
-	rel="stylesheet">
+      <meta name="viewport"	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+	<link rel="shortcut icon" href="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" type="image/png">
+	<link href="<?php echo $this->theme->getUrl('css/style-admin.css')?>" rel="stylesheet">
+	<link href="<?php echo $this->theme->getUrl('css/material-design-iconic-font.min.css')?>" rel="stylesheet">
+	<link href="<?php echo $this->theme->getUrl('css/style-responsive.css')?>" rel="stylesheet">
+	<link href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>" rel="stylesheet">
+	<link href="<?php echo $this->theme->getUrl('css/all.css')?>" rel="stylesheet">
+	<link href="<?php echo $this->theme->getUrl('css/glyphicon.css')?>"	rel="stylesheet">
 </head>
 <body
 	class="sticky-header <?php echo Yii::$app->session->get('is_collapsed') ?>">
@@ -62,7 +50,7 @@ $this->beginPage()?>
 		<!-- sidebar left start-->
 		<div class="sidebar-left">
 			<!--responsive view logo start-->
-			<div class="logo theme-logo-bg visible-xs-* visible-sm-*">
+			<div class="logo theme-logo-bg d-xl-none d-block">
 				<a href="<?= Url::home();?>"> ProMIS.<span>ONE</span></a>
 			</div>
 			<!--responsive view logo end-->

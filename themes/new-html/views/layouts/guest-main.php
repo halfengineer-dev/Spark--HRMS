@@ -12,83 +12,69 @@
 <!DOCTYPE html>
 <html lang="en">
    <head>
-      <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
       <?php $this->head()?>
       <meta charset="utf-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
       <?= Html::csrfMetaTags()?>
       <title><?= Html::encode($this->title); ?></title>
       <meta name="keywords" content="Promis">
       <meta name="description" content="Promis">
       <meta name="author" content="ToXSL Technologies Pvt. Ltd" />
-      <!-- Set the viewport width to device width for mobile -->
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <link rel="shortcut icon" href="<?=$this->theme->getUrl ('img/favicon.png')?>">
       <link rel="stylesheet" href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>">
       <link href="<?php echo $this->theme->getUrl('css/style.css')?>" rel="stylesheet" type="text/css">
-      <link href="<?php echo $this->theme->getUrl('css/chrome.css')?>" rel="stylesheet" type="text/chrome">
-      <link href="<?php echo $this->theme->getUrl('css/pe-icon-7-stroke.css')?>" rel="stylesheet" type="text/css">
       <script type="text/javascript" src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
       <script type="text/javascript" src="<?php echo $this->theme->getUrl('js/jquery-migrate-3.0.0.min.js')?>"></script>
    </head>
-   <body id="login-page" class="middle-layout no-nav-left no-nav-right  nav-top-fixed background-login     responsive remove-navbar front-layout   clearfix"
-      data-active="login-page " data-smooth-scrolling="1">
+   <body id="login-page" data-active="login-page " data-smooth-scrolling="1">
       <?php $this->beginBody()?>
-      <!-- Header Start -->
-<header class="header-2" id="header">
-<nav class="navbar navbar-expand-md bg-white">
-  <div class="container-fluid">
-
-    <div class="logo">
-               <a href="<?= Url::home();?>" class="navbar-brand" > ProMIS.<span>ONE</span>
-            </a>
-     </div>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse" id="collapsibleNavbar">
-      <ul class="nav navbar-nav ml-auto text-sm-center text-xs-center">
-                                    <li class=""><a href="<?= Url::home();?>" class="mega-link">
-                                       <span class="menu-text">Home</span>
-                                       </a>
-                                    </li>
-                                    <li class=""><a href="<?= Url::toRoute('/features');?>"
-                                       class="mega-link"> <span class="menu-text">Features</span></a></li>
-                                    <li class=""><a href="<?= Url::toRoute('/site/pricing');?>"
-                                       class="mega-link"> <span class="menu-text"> Pricing</span></a></li>
-                                    <li class=""><a href="<?= Url::toRoute('/blog');?>"
-                                       class="mega-link"> <span class="menu-text"> Blog</span></a></li>
-                                    <li class=""><a href="<?= Url::toRoute('/contact-us');?>"
-                                       class="mega-link"> <span class="menu-text">Contact Us</span></a></li>
-                                    <li class=""><a
-                                       href="<?= Url::toRoute(Yii::$app->user->loginUrl);?>"
-                                       class="mega-link"> <span class="menu-text login">Login</span>
-                                       </a>
-                                    </li>
-                                 </ul>
-  </div>  
-</div>
-</nav>
-
-
-
-</header>
-
-  
-      <!-- Header Ends -->
-      <!-- body content start-->
+      <!----------------- Header Start--------------------- -->
+      <header>
+         <nav class="navbar navbar-expand-md bg-white">
+            <div class="container-fluid">
+               <div class="logo">
+                  <a href="<?= Url::home();?>" class="navbar-brand" ><img src="<?php echo $this->theme->getUrl('img/logo.png')?>" class="img-fluid" alt="logo">
+                  </a>
+               </div>
+               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+               <span class="navbar-toggler-icon"></span>
+               </button>
+               <div class="collapse navbar-collapse" id="collapsibleNavbar">
+                  <ul class="nav navbar-nav ml-auto text-sm-center text-xs-center align-items-center">
+                     <li class=""><a href="<?= Url::home();?>" class="mega-link">
+                        <span class="menu-text">Home</span>
+                        </a>
+                     </li>
+                     <li class=""><a href="<?= Url::toRoute('/features');?>"
+                        class="mega-link"> <span class="menu-text">Features</span></a></li>
+                     <li class=""><a href="<?= Url::toRoute('/site/pricing');?>"
+                        class="mega-link"> <span class="menu-text"> Pricing</span></a></li>
+                     <li class=""><a href="<?= Url::toRoute('/blog');?>"
+                        class="mega-link"> <span class="menu-text"> Blog</span></a></li>
+                     <li class=""><a href="<?= Url::toRoute('/contact-us');?>"
+                        class="mega-link"> <span class="menu-text">Contact Us</span></a></li>
+                     <li class=""><a
+                        href="<?= Url::toRoute(Yii::$app->user->loginUrl);?>"
+                        class="mega-link"> <span class="menu-text login">Login</span>
+                        </a>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+         </nav>
+      </header>
+      <!---------------- Header Ends ---------------------->
+      <!----------------- body content start----------------->
       <div class="main_wrapper">
          <?= $content?>
          <?= Gdpr::widget();?>
       </div>
-      <!--body wrapper end-->
-      <!-- Footer Start -->
-      <footer class="footer-2" id="footer">
+      <!-------------body wrapper end------------------->
+      <!-------------------- Footer Start ------------------->
+      <footer>
          <div class="container">
-           
             <div class="row">
                <div class="col-sm-12">
-                  <!-- Copyright -->
                   <div class="copyright text-center">
                      <ul class="footer_bottom_ul">
                         <li><a href="<?php echo Url::toRoute(['/site/terms'])?>">
@@ -107,44 +93,38 @@
                         <li><a href="<?= Yii::$app->params['youtube']?>" target="_blank"><i
                            class="fa fa-youtube"></i></a></li>
                      </ul>
-                      <div class="row">
+                     <div class="row">
                         <div class="col-md-12 text-center">
-                     <p class="mb-0">&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
-                        href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All
-                        Rights Reserved. Powered By <a target="_blank"
-                           href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
-                     </p>
-                   </div>
-                 </div>
+                           <p class="mb-0">&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
+                              href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All
+                              Rights Reserved. Powered By <a target="_blank"
+                                 href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
+                           </p>
+                        </div>
+                     </div>
                   </div>
-                  
-                  <!--/ End Copyright -->
                </div>
             </div>
-           
          </div>
-      
       </footer>
       <!-- Footer END -->
       <!-- .vc_body END  -->
-      <a id="back-top" href="#" data-action="backtop"	class="back-top visible"> <i class="fa fa-angle-up"> </i>
+      <a id="back-top" href="#" data-action="backtop" class="back-top visible"> <i class="fa fa-angle-up"> </i>
       </a>
-      <!-- Javascript =============================================== -->
-      <script type="text/javascript" 	src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
       <script type="text/javascript">
          $(document).ready(function() {
-          
+         
           var $slider = $(".slider"),
-              $slideBGs = $(".slide__bg"),
-              diff = 0,
-              curSlide = 0,
-              numOfSlides = $(".slide").length-1,
-              animating = false,
-              animTime = 500,
-              autoSlideTimeout,
-              autoSlideDelay = 6000,
-              $pagination = $(".slider-pagi");
-          
+          $slideBGs = $(".slide__bg"),
+          diff = 0,
+          curSlide = 0,
+          numOfSlides = $(".slide").length-1,
+          animating = false,
+          animTime = 500,
+          autoSlideTimeout,
+          autoSlideDelay = 6000,
+          $pagination = $(".slider-pagi");
+         
           function createBullets() {
             for (var i = 0; i < numOfSlides+1; i++) {
               var $li = $("<li class='slider-pagi__elem'></li>");
@@ -153,15 +133,15 @@
               $pagination.append($li);
             }
           };
-          
+         
           createBullets();
-          
+         
           function manageControls() {
             $(".slider-control").removeClass("inactive");
             if (!curSlide) $(".slider-control.left").addClass("inactive");
             if (curSlide === numOfSlides) $(".slider-control.right").addClass("inactive");
           };
-          
+         
           function autoSlide() {
             autoSlideTimeout = setTimeout(function() {
               curSlide++;
@@ -169,9 +149,9 @@
               changeSlides();
             }, autoSlideDelay);
           };
-          
+         
           autoSlide();
-          
+         
           function changeSlides(instant) {
             if (!instant) {
               animating = true;
@@ -206,7 +186,7 @@
             changeSlides();
           }
          
-          
+         
           $(document).on("click", ".slider-control", function() {
             if ($(this).hasClass("left")) {
               navigateLeft();
@@ -214,90 +194,45 @@
               navigateRight();
             }
           });
-          
+         
           $(document).on("click", ".slider-pagi__elem", function() {
             curSlide = $(this).data("page");
             changeSlides();
           });
-          
+         
          });
       </script>
       <script type="text/javascript">
          $(document).ready(function() {
          
-         	$('a.btn-gallery').on('click', function(event) {
-         		event.preventDefault();
-         		
-         		var gallery = $(this).attr('href');
-             
-         		$(gallery).magnificPopup({
-               delegate: 'a',
-         			type:'image',
-         			gallery: {
-         				enabled: true
-         			}
-         		}).magnificPopup('open');
-         	});
-         	
+          $('a.btn-gallery').on('click', function(event) {
+           event.preventDefault();
+         
+           var gallery = $(this).attr('href');
+         
+           $(gallery).magnificPopup({
+             delegate: 'a',
+             type:'image',
+             gallery: {
+               enabled: true
+             }
+           }).magnificPopup('open');
+         });
+         
          });
       </script>
       <script type="text/javascript">
          $(document).ready(function() {
-         	
-         	"use strict";
-         	
-         	var options = { 
-         		type: "POST",
-         		url:  $("#contact-form-widget").attr('action'),
-         		dataType: "json",
-         		success: function(data) {
-         			if (data.response == "success") {
-         				$("#contact-form-result div").addClass('hidden');
-         				$("#contact-form-result #success").removeClass('hidden');						
-         			} else if (data.response == "error") {
-         				$("#contact-form-result div").addClass('hidden');
-         				$("#contact-form-result #error").removeClass('hidden');	
-         				$("#contact-form-result #error").append(data.message);				
-         			} else if (data.response == "empty") {
-         				$("#contact-form-result div").addClass('hidden');
-         				$("#contact-form-result #empty").removeClass('hidden');						
-         			} else if (data.response == "unexpected") {
-         				$("#contact-form-result div").addClass('hidden');
-         				$("#contact-form-result #unexpected").removeClass('hidden');						
-         			}	
-         			$("#contact-form-widget").find('#contact-form-submit #spin').remove();
-         			$("#contact-form-widget").find('#contact-form-submit').removeClass('disabled').removeAttr('disabled').blur();	 
          
-         			$("#contact-form-widget").fadeOut(500, function(){
-         				$('#contact-form-result').fadeIn(500);
-         			});										
-         		},
-         		error: function() {
-         				$("#contact-form-result div").addClass('hidden');
-         				$("#contact-form-result #unexpected").removeClass('hidden');	
-         		}
-         	}; 	
-         	
-         	$("#contact-form-widget").validate({
-         		submitHandler: function(form) {			
-         			$(form).find('#contact-form-submit').prepend('<i id="spin" class="fa fa-spinner fa-spin mgr-10"></i>').addClass('disabled').attr('disabled');			
-         			$(form).ajaxSubmit(options);			
-         		},
-         		success: function(form){	
-         		}
-         	});	
-         	
-         	
-         			
-         		function goToByScroll(dataslide) {
-         			if (dataslide=="home"){
-         				$('html,body').animate({scrollTop:0},1500, 'easeInOutQuint');	
-         			} else {
-         				$('html,body').animate({
-         				   scrollTop: $('.slide-waypoint[data-waypoint="' + dataslide + '"]').offset().top
-         				}, 1500, 'easeInOutQuint');				
-         			}
-         		}	
+         function goToByScroll(dataslide) {
+          if (dataslide=="home"){
+           $('html,body').animate({scrollTop:0},1500, 'easeInOutQuint');  
+         } else {
+           $('html,body').animate({
+            scrollTop: $('.slide-waypoint[data-waypoint="' + dataslide + '"]').offset().top
+          }, 1500, 'easeInOutQuint');       
+         }
+         }  
          
          });
          
