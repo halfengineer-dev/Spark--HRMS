@@ -41,8 +41,8 @@ use yii\helpers\Url;
 <div class="container-fluid">
    <div class="row pt-5 pb-5">
       <div class="col-md-12 col-lg-12 col-xl-10 offset-xl-1">
-          <div class="row">
-              <div class="col-md-12 col-lg-6 col-sm-12  order-lg-1 order-2">
+          <div class="row justify-content-center">
+              <div class="col-md-7 col-lg-6 col-sm-12  order-lg-1 order-2">
                   <div class="login-bg">
                   
                     <h2> <span class="login-title">Welcome To</span> <br>All-In-One Project Management Information System</h2>
@@ -71,9 +71,9 @@ use yii\helpers\Url;
                      </div>
                   </div>
                </div>
-              <div class="col-md-12 col-lg-6 col-sm-12 order-lg-2 order-1">
+              <div class="col-md-12 col-lg-6 col-sm-12 order-lg-2 order-1 mb-5 mb-lg-0">
                 <div class="login-box">
-                  <h4 id="profile-name" class="profile-name-card">Login</h4>
+                  <h4>Login</h4>
                   <br>
                   <?php
                      $form = TActiveForm::begin([
@@ -90,18 +90,18 @@ use yii\helpers\Url;
                   <?= $form->field ( $model, 'username', $fieldOptions1 )->label ( false )->textInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain username':$model->getAttributeLabel ( 'email' ) ] )?>
                   <?= $form->field ( $model, 'password', $fieldOptions2 )->label ( false )->passwordInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain password': $model->getAttributeLabel ( 'password' ) ] )?>
                   <div class="row">
-                     <div class="col-md-6 col-sm-6 col-xs-6">
+                     <div class="col-md-6 col-6">
                         <div id="remember" class="checkbox">
                            <?php echo $form->field($model, 'rememberMe')->checkbox();?>
                         </div>
                      </div>
-                     <div class="col-md-6 col-sm-6 col-xs-6 text-right">
+                     <div class="col-md-6 col-6 text-right">
                         <a class="forgot-password"
                            href="<?php echo Url::toRoute(['user/recover'])?>">Forgot
                         Password? </a>
                      </div>
                   </div>
-                  <?=Html::submitButton ( 'Login', [ 'class' => 'btn btn-block btn-signin','id' => 'login','name' => 'login-button' ] )?>
+                  <?=Html::submitButton ( 'Login', [ 'class' => 'btn btn-block btn-theme','id' => 'login','name' => 'login-button' ] )?>
                   <h4 class="text-center dont-text"></h4>
                   <?php TActiveForm::end()?>
               </div>
