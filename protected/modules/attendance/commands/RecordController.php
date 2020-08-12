@@ -70,6 +70,7 @@ class RecordController extends TConsoleController
      */
     public function actionTimeReport()
     {
+        $to = Department::findByTitle('HR')->email;
         self::log(__FUNCTION__ . 'Generating Attendance report');
         $date = date('Y-m-d', strtotime('-1 day'));
 
@@ -118,7 +119,7 @@ class RecordController extends TConsoleController
             }
         }
         if (! empty($attends)) {
-            $to = \Yii::$app->params['hr_email'];
+           
             $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/attendence-report.php', [
                 'models' => $attends,
                 'date' => $date
@@ -133,7 +134,7 @@ class RecordController extends TConsoleController
         }
 
         if (! empty($status)) {
-            $to = \Yii::$app->params['hr_email'];
+        
             $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/status-report.php', [
                 'models' => $status,
                 'date' => $date
@@ -173,7 +174,7 @@ class RecordController extends TConsoleController
                         'user_id' => $user->id
                     ])
                         ->andWhere([
-                        'between',
+                                          'between',
                         'TIME(created_on)',
                         date("13:00:00"),
                         date("14:30:00")

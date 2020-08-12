@@ -7,7 +7,7 @@ use app\modules\pms\models\Meeting;
 class MeetingController extends TConsoleController
 {
 
-    public function actionUpdateMeetings()
+    public function actionUpdate()
     {
         $query = Meeting::find()->where([
             'in',

@@ -16,7 +16,7 @@
              <p><strong>Project :</strong> <?= $model->project->title; ?></p>
                <p><strong>Title :</strong> <?=  $model->title;;?></p>
                <p><strong>Description  :</strong> <?=  $model->description;?></p>
-               <p><strong>Created by  :</strong> <?=  $model->createdBy->linkify();?></p>
+               <p><strong>Created by  :</strong> <?=  $model->createdBy->linkify(null, true);?></p>
     </td>
    </tr>
  <!--body end-->

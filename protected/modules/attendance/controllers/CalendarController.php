@@ -105,7 +105,7 @@ class CalendarController extends TController
         ]);
 
         foreach ($leaves->each() as $leave) {
-            $leavedays = explode(',', $leave);
+            $leavedays = explode(',', $leave->start_date);
             foreach ($leavedays as $leaveday) {
                 $color = '';
                 $state = '';

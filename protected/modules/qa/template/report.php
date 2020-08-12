@@ -30,7 +30,7 @@ foreach ($query->each() as $key => $request) {
 					<td><?php echo $request->project; ?></td>
 					<td><?php echo $request->getIssues()->count();?></td>
 					<td><?php echo $request->getState();?></td>
-					<td><?php echo $request->assignTo->linkify();?></td>
+					<td><?php echo $request->assignTo->linkify(null, true);?></td>
 					<td><?php echo $request->getResultBadge();?></td>
 					<td><?php echo $request->getIssues()->active() ->count(); ?></td>
 				</tr>
