@@ -9,6 +9,7 @@ use app\models\UserStatus;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
+use app\models\Department;
 
 class RecordController extends TConsoleController
 {
@@ -150,10 +151,14 @@ class RecordController extends TConsoleController
     /**
      * Send today's lunch report to hr department
      */
-    public function actionBreakReport()
+    public function actionBreakReport($date = null)
     {
-        self::log(__FUNCTION__ . 'Generating Break report');
-        $date = date("Y-m-d");
+        if ($date == null) {
+            $date = date("Y-m-d");
+        }
+
+        self::log(__FUNCTION__ . 'Generating Break report for : ' . $date);
+
         $active_users = User::findActive();
         $attends = [];
 
@@ -165,19 +170,17 @@ class RecordController extends TConsoleController
             if ($attendence != null) {
                 if (($attendence->state_id == Record::STATE_PRESENT) || $attendence->state_id == Record::STATE_EXTRA_PAYABLE) {
                     $query = Event::find()->where([
-                        'user_id' => $user->id,
-                        'type_id' => Event::TYPE_OUT
+                        'user_id' => $user->id
                     ])
                         ->andWhere([
-                        [
-                            '>',
-                            'created_on',
-                            "14:30:00"
-                        ]
+                        'between',
+                        'TIME(created_on)',
+                        date("13:00:00"),
+                        date("14:30:00")
                     ])
-                        ->orderBy('time DESC');
+                        ->orderBy('created_on DESC');
                     $events = $query->one();
-                    if ($events != null) {
+                    if ($events != null && $events->type_id == Event::TYPE_OUT) {
                         $attends[] = $events;
                     }
                 }
@@ -185,7 +188,7 @@ class RecordController extends TConsoleController
         }
 
         if (! empty($attends)) {
-            $to = \Yii::$app->params['hr_email'];
+            $to = Department::findByTitle('HR')->email;
             $sub = '[Attendance]' . "Attendance Report - " . $date;
             $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/break-report.php', [
                 'events' => $attends,
@@ -253,7 +256,9 @@ class RecordController extends TConsoleController
 
     /**
      * Lock month attendance
-     * @param  string $ym = 2020-06
+     *
+     * @param string $ym
+     *            = 2020-06
      */
     public function actionLockMonth($ym = null)
     {
@@ -281,7 +286,7 @@ class RecordController extends TConsoleController
             'day',
             $date
         ]);
-        
+
         self::log('Getting Attendance since date ' . $date);
 
         foreach ($records->each() as $record) {

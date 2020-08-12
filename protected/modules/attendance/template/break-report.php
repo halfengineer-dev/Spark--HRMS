@@ -20,7 +20,7 @@
                foreach($events as $event) {   
                ?>
             <tr>
-               <td><?php echo $event->user->full_name; ?></td>
+               <td><?php echo $event->user->linkify(); ?></td>
                <td><?php echo $event->getType(); ?></td>
                <td><?php echo date('H:i a',strtotime($event->time)); ?></td>
             </tr>
