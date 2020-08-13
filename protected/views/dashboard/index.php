@@ -30,6 +30,15 @@ $this->params['breadcrumbs'][] = [
 
 <div class="wrapper">
 	<div class="card">
+
+		<div class="card-body">
+			Welcome <strong>
+				<?php echo Yii::$app->user->identity->full_name; ?>
+							</strong>
+
+		</div>
+	</div>
+	<div class="card">
 		<div class="card-body pb-0">
             
 <?php
@@ -44,15 +53,7 @@ if (User::isAdmin()) {
   </div>
 	</div>
 
-	<div class="card">
-
-		<div class="card-body">
-			Welcome <strong>
-				<?php echo Yii::$app->user->identity->full_name; ?>
-							</strong>
-
-		</div>
-	</div>
+	
 
 <?= TodoFormListWidget::widget(['page' => 5]); ?>
 	<div class="clearfix"></div>

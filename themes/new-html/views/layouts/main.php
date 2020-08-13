@@ -33,14 +33,24 @@ $this->beginPage()?>
 
       <?php
     $this->head()?>
-      <meta name="viewport"	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-	<link rel="shortcut icon" href="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" type="image/png">
-	<link href="<?php echo $this->theme->getUrl('css/style-admin.css')?>" rel="stylesheet">
-	<link href="<?php echo $this->theme->getUrl('css/material-design-iconic-font.min.css')?>" rel="stylesheet">
-	<link href="<?php echo $this->theme->getUrl('css/style-responsive.css')?>" rel="stylesheet">
-	<link href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>" rel="stylesheet">
-	<link href="<?php echo $this->theme->getUrl('css/all.css')?>" rel="stylesheet">
-	<link href="<?php echo $this->theme->getUrl('css/glyphicon.css')?>"	rel="stylesheet">
+      <meta name="viewport"
+	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<link rel="shortcut icon"
+	href="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" type="image/png">
+<link href="<?php echo $this->theme->getUrl('css/style-admin.css')?>"
+	rel="stylesheet">
+<link
+	href="<?php echo $this->theme->getUrl('css/material-design-iconic-font.min.css')?>"
+	rel="stylesheet">
+<link
+	href="<?php echo $this->theme->getUrl('css/style-responsive.css')?>"
+	rel="stylesheet">
+<link href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>"
+	rel="stylesheet">
+<link href="<?php echo $this->theme->getUrl('css/all.css')?>"
+	rel="stylesheet">
+<link href="<?php echo $this->theme->getUrl('css/glyphicon.css')?>"
+	rel="stylesheet">
 </head>
 <body
 	class="sticky-header <?php echo Yii::$app->session->get('is_collapsed') ?>">
@@ -176,12 +186,9 @@ $this->beginPage()?>
 			<section class="main_wrapper">
               
                   <?= ShadowWidget::widget ()?>
-                 
-				<div class="wrapper pb-0">
                   <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>	
-                  </div>
-				<div class="wrapper py-0"> <?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> </div>
+     				<?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
                   <?= RemoteHelpWidget::widget();?>
              
                <!--content section start-->
