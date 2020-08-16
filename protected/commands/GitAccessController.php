@@ -127,7 +127,9 @@ class GitAccessController extends TConsoleController
 
                 $hr = (int) date('G');
 
-                if ($hr > 20 || $hr < 8) {
+                $dayName = date('l');
+
+                if ($hr > 20 || $hr < 8 || ($dayName == 'Sunday')) {
                     $user->state_id = User::STATE_BANNED;
                     self::log($user . '   User State  ' . $user->getState());
                 }
