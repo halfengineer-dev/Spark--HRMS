@@ -462,7 +462,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         }
     }
 
-    public function getProjectTasks()
+    public function getProjectTasksQuery()
     {
         $query = Task::find()->where([
             'project_id' => $this->project_id
@@ -482,6 +482,13 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
             'platform_id' => $this->platform_id
         ]);
+
+        return $query;
+    }
+
+    public function getProjectTasks()
+    {
+        $query = $this->getProjectTasksQuery();
 
         $value = '<ul>';
 
