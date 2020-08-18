@@ -79,7 +79,7 @@ AppAsset::register($this);
 	</div>
 	<div class="container-fluid">
 		<div class="row py-70">
-				<div class="col-md-4">
+				<div class="col-md-12 col-lg-4">
 					<div class="text-center service-content">
 						<div class="service-icon">
 							<img src="<?php echo $this->theme->getUrl ('img/icon1.png')?>">
@@ -95,7 +95,7 @@ AppAsset::register($this);
 
 					</div>
 				</div>
-				<div class="col-md-4">
+				<div class="col-md-12 col-lg-4">
 					<div class="text-center service-content">
 						<div class="service-icon">
 							<img src="<?php echo $this->theme->getUrl ('img/icon2.png')?>">
@@ -111,7 +111,7 @@ AppAsset::register($this);
 
 					</div>
 				</div>
-				<div class="col-md-4">
+				<div class="col-md-12 col-lg-4">
 					<div class="text-center service-content">
 						<div class="service-icon">
 							<img src="<?php echo $this->theme->getUrl ('img/icon3.png')?>">
@@ -134,7 +134,7 @@ AppAsset::register($this);
 <div class="bg-white py-70" data-waypoint="features">
 	<div class="container-fluid">
 		<div class="row">
-				<div class="col-md-5">
+				<div class="col-xl-5 col-lg-12">
 					<h2 class="h1 bottomline">
 						<strong>Why Us?</strong>
 					</h2>
@@ -150,7 +150,7 @@ AppAsset::register($this);
 					<p><a class="btn btn-theme" href="https://promis.one/user/login"> Get Started Now </a>
 					</p>
 				</div>
-				<div class="col-md-6 offset-md-1">
+				<div class="col-xl-6 offset-xl-1 col-lg-12">
 						<div class="text-center shadowbox">
 						<iframe width="100%" height="280"
 							src="https://www.youtube.com/embed/mnqcVy3S1a4" frameborder="0"
@@ -166,12 +166,12 @@ AppAsset::register($this);
 <section class="py-70">
 	<div class="container-fluid">
 		<div class="row">
-				<div class="col-md-6">
+				<div class="col-lg-6 col-md-12 mb-5 mb-lg-0">
 					<div class="text-center">
 						<img class="img-fluid" src="<?php echo $this->theme->getUrl ('img/banner/responsive-device.png' )?>" />
 					</div>
 				</div>
-				<div class="col-md-6">
+				<div class="col-lg-6 col-md-12">
 					<h2 class="h1 bottomline">
 						<strong>ProMIS.ONE </strong><span class="font-light"> is a simple
 						and innovative all-in-one </span><strong>Online ERP Software Solution</strong>
