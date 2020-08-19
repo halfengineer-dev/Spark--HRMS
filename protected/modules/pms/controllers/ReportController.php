@@ -563,18 +563,18 @@ class ReportController extends TController
             $series[$pc->id]['paid'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
 
             $q = Task::getTasksPerUsersQuery($asc_dates, null, $company_id, $pc->id);
-            $cn = $q->count();
+           // $cn = $q->count();
             $hn = floor($q->sum('estimated_time') / 3600);
 
-            $series[$pc->id]['New (Count)'] = $cn;
+          //  $series[$pc->id]['New (Count)'] = $cn;
             $series[$pc->id]['New (Hours)'] = $hn;
 
             // Completed
             $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_UNDERREVIEW, $company_id, $pc->id);
-            $cn = $q->count();
+           // $cn = $q->count();
             $hn = floor($q->sum('actual_time') / 3600);
 
-            $series[$pc->id]['Completed (Count)'] = $cn;
+           // $series[$pc->id]['Completed (Count)'] = $cn;
             $series[$pc->id]['Completed (Hours)'] = $hn;
 
             $q = ProjectStatus::getDailyTimeQuery($asc_dates, $company_id, null, $pc->id);
@@ -587,10 +587,10 @@ class ReportController extends TController
 
             // Pending
             $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_INPROGRESS, $company_id, $pc->id);
-            $cn = $q->count();
+          //  $cn = $q->count();
             $hn = floor($q->sum('estimated_time') / 3600);
 
-            $series[$pc->id]['Pending (Count)'] = $cn;
+          //  $series[$pc->id]['Pending (Count)'] = $cn;
             $series[$pc->id]['Pending (Hours)'] = $hn;
         }
         $pcInvoiceData = new ArrayDataProvider([

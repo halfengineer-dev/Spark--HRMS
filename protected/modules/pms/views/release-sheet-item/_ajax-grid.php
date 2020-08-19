@@ -56,13 +56,13 @@ use yii\helpers\Url;
                                 return $data->platform;
                             }
                         ],
-                         [
+                        [
                             'attribute' => 'Project Tasks',
                             'format' => 'raw',
                             'value' => function ($data) {
-                            return $data->getProjectTasksQuery()->count();
+                                return $data->getProjectTasksQuery()->count();
                             }
-                        ], 
+                        ],
                         [
                             'attribute' => 'type_id',
                             'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
