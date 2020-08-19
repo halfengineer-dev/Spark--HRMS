@@ -88,7 +88,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'attribute' => 'is_on_site',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getOnSiteType();
+                    return $data->getWorkType();
                 }
             ],
             'created_on:datetime',

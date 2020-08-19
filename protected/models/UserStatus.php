@@ -161,11 +161,7 @@ class UserStatus extends \app\components\TActiveRecord
             "WorkFromClientSite"
         ];
     }
-    public function getOnSiteType()
-    {
-        $list = self::getTypeOptions();
-        return isset($list[$this->is_on_site]) ? $list[$this->is_on_site] : 'Not Defined';
-    }
+
     public function getType()
     {
         $list = self::getTypeOptions();
