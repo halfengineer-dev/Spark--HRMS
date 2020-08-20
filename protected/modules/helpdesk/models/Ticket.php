@@ -472,7 +472,7 @@ class Ticket extends \app\components\TActiveRecord
             return true;
         }
 
-        return parent::isAllowed();
+        return false;
     }
 
     public static function getHasManyRelations()
@@ -614,8 +614,7 @@ class Ticket extends \app\components\TActiveRecord
     public function beforeSave($insert)
     {
         if (\Yii::$app instanceof yii\console\Application) {
-            $comment = "Ticket Mark Fixed";
-            $this->updateHistory($comment);
+          
             return true;
         }
         

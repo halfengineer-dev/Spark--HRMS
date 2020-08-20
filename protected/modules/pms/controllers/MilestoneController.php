@@ -154,7 +154,7 @@ class MilestoneController extends TController
             if (! $project->isActive()) {
                 throw new HttpException(403, Yii::t('app', 'The requested Project is not active.'));
             }
-            
+
             $model->project_id = $id;
             $model->is_extended = $project->client->getProjects()->count() > 1 ? 1 : 0;
         }
@@ -201,7 +201,9 @@ class MilestoneController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        if ($model->state_id >= Milestone::STATE_COMPLETED) {
+            throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

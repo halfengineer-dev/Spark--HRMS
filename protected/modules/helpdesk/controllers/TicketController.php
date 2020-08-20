@@ -172,7 +172,7 @@ class TicketController extends TController
             'type_id' => $model->helpdesk->type->id,
             'u.state_id' => User::STATE_ACTIVE
         ]);
-       
+
         $this->updateMenuItems();
         return $this->render('reassign', [
             'model' => $model,
@@ -343,6 +343,10 @@ class TicketController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+
+        if ($model->state_id >= Ticket::STATE_INPROGRESS) {
+            throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
+        }
 
         $model->estimated_time = $model->getEstimatedTime();
 

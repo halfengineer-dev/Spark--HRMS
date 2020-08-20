@@ -230,6 +230,9 @@ class InvoiceController extends TController
     {
         $model = $this->findModel($id);
 
+        if ($model->state_id >= Invoice::STATE_PAID) {
+            throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

@@ -25,7 +25,6 @@ use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\data\ActiveDataProvider;
 
 /**
  * PermissionController implements the CRUD actions for Permission model.
@@ -263,7 +262,9 @@ class PermissionController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        if ($model->state_id >= Permission::STATE_INPROGRESS) {
+            throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
