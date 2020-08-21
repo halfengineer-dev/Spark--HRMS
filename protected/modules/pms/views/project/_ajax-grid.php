@@ -19,7 +19,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'project-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'project-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -31,14 +31,14 @@ echo TGridView::widget([
 
             'id',
             'title',
-            /* 'description:html',*/
+            /* 'description:html',
             [
                 'attribute' => 'client_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('client_id');
                 }
-            ],
+            ],*/
             /* 'is_public',*/
             /* 'is_archived:boolean',*/
             /* 'planned_start_date:date',*/
@@ -46,11 +46,13 @@ echo TGridView::widget([
             /* 'actual_start_date:datetime',*/
             /* 'actual_end_date:datetime',*/
             /* 'conclusion:html',*/
-            /* [
-				'attribute' => 'type_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('type_id');  },
-				],*/
+             [
+                'attribute' => 'type_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('type_id');
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -71,9 +73,9 @@ echo TGridView::widget([
                 'attribute' => 'manager_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('manager_id');
+                    return $data->getRelatedDataLink('manager_id');
                 }
-                ],
+            ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
