@@ -334,8 +334,8 @@ class ProjectPlatform extends \app\components\TActiveRecord
             return false;
         }
         if (\Yii::$app instanceof yii\console\Application) {
-            $comment = "Updating Platform";
-            $this->updateHistory($comment);
+           // $comment = "Updating Platform";
+           // $this->updateHistory($comment);
             return true;
         }
 

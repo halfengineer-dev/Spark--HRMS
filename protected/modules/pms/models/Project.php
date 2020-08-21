@@ -1200,8 +1200,7 @@ class Project extends \app\components\TActiveRecord
         $this->getProgress();
 
         if (\Yii::$app instanceof yii\console\Application) {
-            $comment = "Updating Projects";
-            $this->updateHistory($comment);
+
             return true;
         }
 
@@ -1281,7 +1280,7 @@ class Project extends \app\components\TActiveRecord
             }
 
             $this->sendMailToTeam($sub, $content);
-            $this->updateHistory($sub);
+           // $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
     }

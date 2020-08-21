@@ -799,7 +799,7 @@ class Task extends \app\components\TActiveRecord
                         'html' => $content
                     ], true);
                 }
-                $this->updateHistory($sub);
+                // $this->updateHistory($sub);
             }
         }
         return parent::afterSave($insert, $changedAttributes);

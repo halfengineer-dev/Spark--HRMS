@@ -705,7 +705,7 @@ class Ticket extends \app\components\TActiveRecord
             }
 
             $this->mailSendToAssignUser($sub, $content);
-            $this->updateHistory($sub);
+            //$this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
