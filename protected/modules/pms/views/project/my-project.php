@@ -18,81 +18,22 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ;
 ?>
 <div class="wrapper">
-		<div class="card">
-            <div class="project-index">
+	<div class="card">
+		<div class="project-index">
             <?=  \app\components\PageHeader::widget(); ?>
              </div>
 
-		</div>
-		<div class="card">
-            <header class="card-header"> <?php echo Yii::t('app','Projects'); ?></header>
-			<div class="card-body">
-				<div class="content-section">
+	</div>
+	<div class="card">
+		<header class="card-header"> <?php echo Yii::t('app','Projects'); ?></header>
+		<div class="card-body">
+			<div class="content-section">
 					
-		<?php Pjax::begin(['id'=>'project-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-    <?php
-
-    echo TGridView::widget([
-        'id' => 'project-grid-view',
-        'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
-        'columns' => [
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
-            'id',
-            'title',
-            [
-                'attribute' => 'company_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('company_id');
-                }
-            ],
-            [
-                'attribute' => 'client_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('client_id');
-                }
-            ],
-            [
-                'attribute' => 'type_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('type_id');
-                }
-            ],
-
-            [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
-                'value' => function ($data) {
-                    return $data->getStateBadge();
-                }
-            ],
-            'planned_end_date:date',
-
-            [
-                'class' => 'app\components\TActionColumn',
-                'template' => '{view}',
-                'header' => '<a>Actions</a>'
-            ]
-        ]
-    ]);
-    ?>
-<?php Pjax::end(); ?>
+		<?php echo $this->render('_grid', ['dataProvider' => $dataProvider, 'searchModel' => $searchModel]); ?>
 </div>
-			</div>
 		</div>
 	</div>
+</div>
 
 
 
