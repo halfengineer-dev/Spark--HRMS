@@ -123,7 +123,7 @@ class GitAccessController extends TConsoleController
 
             $roaster = $user->profile->getCurrentRoaster();
 
-            if ($roaster != null && ! $roaster->is_on_site) {
+            if ($user->id != 587 && $roaster != null && ! $roaster->is_on_site) {
 
                 $hr = (int) date('G');
 
