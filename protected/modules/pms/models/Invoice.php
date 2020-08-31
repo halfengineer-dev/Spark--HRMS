@@ -353,7 +353,7 @@ class Invoice extends \app\components\TActiveRecord
      */
     public function getMilestone()
     {
-        return $this->hasOne(Project::className(), [
+        return $this->hasOne(Milestone::className(), [
             'id' => 'milestone_id'
         ]);
     }
