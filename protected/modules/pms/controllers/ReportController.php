@@ -498,7 +498,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionEffort($id = null, $duration = "7", $company_id = null, $date = null)
+    public function actionEffort($id = null, $duration = "7", $company_id = null, $date = null, $client = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -512,7 +512,7 @@ class ReportController extends TController
 
         $data = [];
         foreach ($asc_dates as $d) {
-            $q = ProjectStatus::getDailyTimeQuery($d, $company_id);
+            $q = ProjectStatus::getDailyTimeQuery($d, $company_id, $client);
             if (! empty($id)) {
                 $q->andWhere([
                     's.project_id' => $id
@@ -532,7 +532,8 @@ class ReportController extends TController
             'data' => $data,
             'duration' => $duration,
             'date' => $date,
-            'company_id' => $company_id
+            'company_id' => $company_id,
+            'client' => $client
         ]);
     }
 
