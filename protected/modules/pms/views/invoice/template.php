@@ -77,7 +77,7 @@ $client = $model->client;
 						<?php if(isset( $model->gst)){?><td
 							style="white-space: nowrap; text-align: center;"><?= $model->gst?></td><?php }?>
 						<?php if(isset( $model->type)){?><td
-							style="white-space: nowrap; text-align: center;"><?= $model->getType()?></td><?php }?>
+							style="white-space: nowrap; text-align: center;"><?= $model->getTransactionType()?></td><?php }?>
 						<?php if(isset( $model->transaction)){?><td
 							style="white-space: nowrap; text-align: center;"><?= $model->transaction?></td><?php }?>
 						

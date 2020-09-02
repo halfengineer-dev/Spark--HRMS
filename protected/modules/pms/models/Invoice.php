@@ -28,6 +28,7 @@ use Yii;
  * @property string $invoiced_on
  * @property string $paid_on
  * @property string $transaction
+ * @property integer $transaction_type_id
  * @property integer $type_id
  * @property integer $state_id
  * @property string $description
@@ -124,7 +125,7 @@ class Invoice extends \app\components\TActiveRecord
         ];
     }
 
-    public static function getTypeOptions()
+    public static function getTransactionTypeOptions()
     {
         return [
             "Cash",
@@ -135,6 +136,23 @@ class Invoice extends \app\components\TActiveRecord
         ];
     }
 
+    public function getTransactionType()
+    {
+        $list = self::getTransactionTypeOptions();
+        return isset($list[$this->transaction_type_id]) ? $list[$this->transaction_type_id] : 'Not Defined';
+    }
+    
+    
+    public static function getTypeOptions()
+    {
+        return [
+            "Advance",
+            "Milestone",
+            "Recovery",
+            "SEO"
+        ];
+    }
+    
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -176,7 +194,8 @@ class Invoice extends \app\components\TActiveRecord
                     'amount',
                     'invoiced_on',
                     'created_by_id',
-                    'currency_type_id'
+                    'currency_type_id',
+                    'type_id'
                 ],
                 'required'
             ],
@@ -191,8 +210,9 @@ class Invoice extends \app\components\TActiveRecord
                 [
                     'amount',
                     'currency_type_id',
-                    // 'service_tax',
                     'type_id',
+                    // 'service_tax',
+                    'transaction_type_id',
                     'state_id',
                     'created_by_id',
                     'client_id',
@@ -255,6 +275,13 @@ class Invoice extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'transaction_type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getTransactionTypeOptions())
+            ],
+            [
+                [
                     'type_id'
                 ],
                 'in',
@@ -291,6 +318,7 @@ class Invoice extends \app\components\TActiveRecord
             'invoiced_on' => Yii::t('app', 'Invoiced On'),
             'paid_on' => Yii::t('app', 'Paid On'),
             'transaction' => Yii::t('app', 'Transaction Number'),
+            'transaction_type_id' => Yii::t('app', 'Transaction Type'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'description' => Yii::t('app', 'Description'),
@@ -460,6 +488,7 @@ class Invoice extends \app\components\TActiveRecord
         $json['invoiced_on'] = $this->invoiced_on;
         $json['paid_on'] = $this->paid_on;
         $json['transaction'] = $this->transaction;
+        $json['transaction_type_id'] = $this->transaction_type_id;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['description'] = $this->description;
@@ -510,7 +539,8 @@ class Invoice extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        $types = array_keys(self::getTypeOptions());
+        $types = array_keys(self::getTransactionTypeOptions());
+        $type = array_keys(self::getTypeOptions());
         $currency = array_keys(self::getCurrencyOptions());
         $project = array_keys(self::getProjectOptions());
         $milestone = array_keys(self::getMilestoneOptions());
@@ -532,7 +562,8 @@ class Invoice extends \app\components\TActiveRecord
             $model->company_id = $types[rand(0, count($company) - 1)];
 
             $model->client_id = $types[rand(0, count($client) - 1)];
-            $model->type_id = $types[rand(0, count($types) - 1)];
+            $model->transaction_type_id = $types[rand(0, count($types) - 1)];
+            $model->type_id = $type[rand(0, count($type) - 1)];
             $model->state_id = $states[rand(0, count($states) - 1)];
 
             $model->description = $faker->text;

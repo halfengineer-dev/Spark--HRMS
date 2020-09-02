@@ -265,6 +265,8 @@ class InvoiceController extends TController
         $model->amount = $old->amount;
 
         $model->currency_type_id = $old->currency_type_id;
+        
+        $model->type_id = $old->type_id;
 
         $model->gst = $old->gst;
 
@@ -272,7 +274,7 @@ class InvoiceController extends TController
 
         $model->paid_on = $old->paid_on;
 
-        $model->type_id = $old->type_id;
+        $model->transaction_type_id = $old->transaction_type_id;
 
         $model->state_id = $old->state_id;
 

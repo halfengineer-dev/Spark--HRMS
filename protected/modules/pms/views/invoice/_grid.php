@@ -43,12 +43,19 @@ use app\modules\pms\models\Invoice;
             'invoiced_on:date',
             'paid_on:datetime',
             [
+                'attribute' => 'transaction_type_id',
+                'filter' => isset($searchModel) ? $searchModel->getTransactionTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getTransactionType();
+                }
+            ],
+            [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getType();
+                return $data->getType();
                 }
-            ],
+                ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
