@@ -181,6 +181,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_invoice` (
   `invoiced_on` date NOT NULL,
   `paid_on` datetime DEFAULT NULL,
   `transaction` varchar(255) DEFAULT NULL,
+  `transaction_type_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `description` text COLLATE utf8mb4_unicode_ci,
