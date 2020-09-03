@@ -88,6 +88,22 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
                             ],
                             [
+                                'attribute' => 'attitude',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            ],
+                            [
+                                'attribute' => 'manegerial_ability',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            ],
+                            [
+                                'attribute' => 'punctuality',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            ],
+                            [
+                                'attribute' => 'communication',
+                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            ],
+                            [
                                 'attribute' => 'hardwork',
                                 'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
                             ],

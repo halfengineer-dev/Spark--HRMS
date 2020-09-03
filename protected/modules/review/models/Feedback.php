@@ -235,6 +235,9 @@ class Feedback extends \app\components\TActiveRecord
                     'comment',
                     'skill',
                     'hardwork',
+                    'attitude',
+                    'communication',
+                    'punctuality',
                     'performance'
                 ],
                 'required'
@@ -428,7 +431,10 @@ class Feedback extends \app\components\TActiveRecord
         $skill = $this->skill;
         $hardwork = $this->hardwork;
         $performance = $this->performance;
-        $overall = intval(($skill + $hardwork + $performance) / 3);
+        $attitude = $this->attitude;
+        $communication = $this->communication;
+        $punctuality = $this->punctuality;
+        $overall = intval(($skill + $hardwork + $performance + $attitude + $communication + $punctuality) / 6);
         return $overall;
     }
 
