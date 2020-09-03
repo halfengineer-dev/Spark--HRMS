@@ -536,6 +536,7 @@ class ProjectController extends TController
             $model->state_id = Project::STATE_CLOSED;
 
             if ($model->save()) {
+                $model->updateHistory('Marked Closed');
                 return $this->redirect($model->getUrl());
             }
         }

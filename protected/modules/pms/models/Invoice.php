@@ -55,6 +55,14 @@ class Invoice extends \app\components\TActiveRecord
     const STATE_PAID = 2;
 
     const STATE_CANCELLED = 3;
+    
+    const TYPE_ADVANCE = 0;
+    
+    const TYPE_MILESTONE = 1;
+    
+    const TYPE_RECOVERY = 2;
+    
+    const TYPE_SEO = 3;
 
     public function __toString()
     {
@@ -142,14 +150,13 @@ class Invoice extends \app\components\TActiveRecord
         return isset($list[$this->transaction_type_id]) ? $list[$this->transaction_type_id] : 'Not Defined';
     }
     
-    
     public static function getTypeOptions()
     {
         return [
-            "Advance",
-            "Milestone",
-            "Recovery",
-            "SEO"
+            self::TYPE_ADVANCE => "Advance",
+            self::TYPE_MILESTONE => "Milestone",
+            self::TYPE_RECOVERY => "Recovery",
+            self::TYPE_SEO => "SEO"
         ];
     }
     

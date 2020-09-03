@@ -49,6 +49,13 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'attribute' => 'department_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->goal->user->department;
+                }
+                ],
+            [
                 'attribute' => 'overall_rating',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
