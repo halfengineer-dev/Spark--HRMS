@@ -78,7 +78,9 @@ use yii\helpers\Html;
 		 
 		 <?php echo $form->field($model, 'transaction')->textInput(['maxlength' => 255]) ?>
 		
-		  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+		  <?php echo $form->field($model, 'transaction_type_id')->dropDownList($model->getTransactionTypeOptions(), ['prompt' => '']) ?>
+		  
+		  		  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 		  	
 	<?php if(User::isAdmin()){?>	
 	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>

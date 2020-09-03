@@ -67,6 +67,10 @@ $this->params['breadcrumbs'][] = (string) $model;
             'gst',
             'transaction',
             [
+                'attribute' => 'transaction_type_id',
+                'value' => $model->getTransactionType()
+            ],
+            [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ],
