@@ -295,11 +295,11 @@ class TaskController extends TController
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
 
-        $oldEndDate = strtotime($model->end_date);
+        $oldEndDate = strtotime($model->planned_end_date);
         $currentDate = strtotime(date('Y-m-d'));
 
         if ($oldEndDate < $currentDate) {
-            $model->end_date = date('Y-m-d', strtotime('+1 day'));
+            $model->planned_end_date = date('Y-m-d', strtotime('+1 day'));
         }
         if ($assign_to_id) {
             $user = User::findOne($assign_to_id);
@@ -526,9 +526,6 @@ class TaskController extends TController
         $model = new Task();
         $model->loadDefaultValues();
         $model->state_id = Task::STATE_NEW;
-
-        $model->planned_start_date = date('Y-m-d H:i:s');
-        $model->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
 
         $model->title = $old->title;
 
@@ -773,10 +770,8 @@ class TaskController extends TController
             $model->state_id = Task::STATE_UNDERREVIEW;
             $model->actual_time = strtotime($post['Task']['actual_time']) - strtotime("TODAY");
             if ($model->save()) {
-                return $this->redirect([
-                    'view',
-                    'id' => $id
-                ]);
+                $model->updateHistory('Marked in-Review');
+                return $this->redirect($model->getUrl());
             }
         }
 

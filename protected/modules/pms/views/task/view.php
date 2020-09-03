@@ -95,18 +95,21 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
             'planned_start_date:date',
             'planned_end_date:date',
+            'start_date:datetime',
+            'end_date:datetime',
             'estimatedTime',
-            [
-                'attribute' => 'milestone_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('milestone_id')
-            ],
+
             [
                 'attribute' => 'actual_time',
                 'format' => 'raw',
                 'value' => TimerWidget::widget([
                     'model' => $model
                 ])
+            ],
+            [
+                'attribute' => 'milestone_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('milestone_id')
             ],
             [
                 'attribute' => 'priority_id',

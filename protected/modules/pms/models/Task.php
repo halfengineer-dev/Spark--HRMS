@@ -279,13 +279,6 @@ class Task extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = User::getCurrentUser();
             }
-        } else {
-            if (empty($this->planned_start_date)) {
-                $this->planned_start_date = date('Y-m-d', strtotime($this->start_date));
-            }
-            if (empty($this->planned_end_date)) {
-                $this->planned_end_date = date('Y-m-d', strtotime($this->end_date));
-            }
         }
         return parent::beforeValidate();
     }
@@ -477,8 +470,8 @@ class Task extends \app\components\TActiveRecord
             'priority_id' => Yii::t('app', 'Priority'),
             'planned_start_date' => Yii::t('app', 'Planned Start Date'),
             'planned_end_date' => Yii::t('app', 'Planned End Date'),
-            'start_date' => Yii::t('app', 'Start Date'),
-            'end_date' => Yii::t('app', 'End Date'),
+            'start_date' => Yii::t('app', 'Actual Start Date'),
+            'end_date' => Yii::t('app', 'Actual End Date'),
             'estimated_time' => Yii::t('app', 'Estimated Time'),
             'actual_time' => Yii::t('app', 'Actual Time'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -670,6 +663,11 @@ class Task extends \app\components\TActiveRecord
         $relations['platform_id'] = [
             'platform',
             'ProjectPlatform',
+            'id'
+        ];
+        $relations['milestone_id'] = [
+            'milestone',
+            'Milestone',
             'id'
         ];
         return $relations;

@@ -35,20 +35,13 @@ if (User::isAdmin()) {
         ],
 
         'rowOptions' => function ($model, $index, $widget, $grid) {
-            if (($model->isDelayed()))
-                return [
-                    'data-id' => $model->id,
-                    'style' => "cursor:pointer;",
-                    'class' => 'lesshour',
-                    'data-url' => $model->getUrl()
-                ];
-            else
-                return [
-                    'data-id' => $model->id,
-                    'style' => "cursor:pointer;",
-                    'class' => 'normal',
-                    'data-url' => $model->getUrl()
-                ];
+
+            return [
+                'data-id' => $model->id,
+                'style' => "cursor:pointer;",
+                'class' => $model->isDelayed() ? 'lesshour' : 'normal',
+                'data-url' => $model->getUrl()
+            ];
         },
         'columns' => [
             [

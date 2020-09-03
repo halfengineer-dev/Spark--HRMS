@@ -191,27 +191,7 @@ class TBaseActiveRecord extends ActiveRecord
         return (strtotime($times) - strtotime('TODAY'));
     }
 
-    public function getChangedContent($changedAttributes)
-    {
-        $msg = '';
-        foreach ($changedAttributes as $key => $change) {
-            if (! empty($change)) {
 
-                $list = $this->attributeLabels();
-
-                if ($key == 'state_id') {
-                    $change = $list[$key] . ' : ' . $this->getStateOptions()[$change] . '==>' . $this->getState();
-                } else if ($key == 'type_id') {
-                    $change = $list[$key] . ' : ' . $this->getTypeOptions()[$change] . '==>' . $this->gettype();
-                } else {
-                    $change = $list[$key] . ' : ' . $change . '==>' . $this->$key;
-                }
-
-                $msg .= $change . PHP_EOL;
-            }
-        }
-        return $msg;
-    }
 
     public function isCreatedInDays(int $days)
     {
