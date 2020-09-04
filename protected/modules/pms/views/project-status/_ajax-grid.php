@@ -22,7 +22,7 @@ if (! empty($menu))
         'class' => ' btn btn-success'
     ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 if (User::hasDepartment('HR') || User::isAdmin()) {
-    echo Html::a('Appove All', Url::toRoute([
+    echo Html::a('Approve All', Url::toRoute([
         'project-status/verify-status',
         'id' => Yii::$app->request->get('id')
     ]), [

@@ -20,7 +20,7 @@ if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
 
 if (User::hasDepartment('HR') || User::isAdmin()) {
-    echo Html::a('Appove All', Url::toRoute([
+    echo Html::a('Approve All', Url::toRoute([
         'user-status/verify-status',
         'id' => Yii::$app->request->get('id')
     ]), [

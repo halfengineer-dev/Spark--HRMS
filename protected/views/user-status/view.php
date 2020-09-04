@@ -126,6 +126,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
+$this->context->addPanel('Previous', 'previousAll', 'UserStatus', $model,null,false);
 $this->context->addPanel('Project Status', 'currentProjectStatus', 'ProjectStatus', $model, null, false);
 $this->context->addPanel('GitMerges', 'gitMerges', 'Merge', $model);
 $this->context->addPanel('GitEvents', 'gitEvents', 'Event', $model);
