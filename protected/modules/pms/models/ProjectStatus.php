@@ -349,7 +349,17 @@ class ProjectStatus extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
-
+ 
+    
+    public function getPreviousAll()
+    {
+        $query = self::find()->where([
+            'created_by_id' => $this->created_by_id
+        ]);
+        return $query;
+    }
+    
+    
     public function getGitCommits()
     {
         return Commit::find()->alias('c')
