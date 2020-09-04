@@ -173,11 +173,21 @@ class ClientController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id = null)
     {
         $model = new Client();
         $model->loadDefaultValues();
         $model->state_id = Client::STATE_ACTIVE;
+
+        if (is_numeric($id)) {
+            $url = 'http://192.168.10.26/client/json/' . $id;
+            $data_json = @file_get_contents($url);
+            $data = json_decode($data_json, true);
+            if ($data != null && $data['id'] == $id) {
+                unset($data['id']);
+                $model->setAttributes($data);
+            }
+        }
 
         $model->checkRelatedData([
             'company_id' => Company::class,
@@ -189,7 +199,7 @@ class ClientController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->country = $post['Client']['country'];
+            // $model->country = $post['Client']['country'];
             $model->save();
             return $this->redirect($model->getUrl());
         }

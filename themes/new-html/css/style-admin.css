@@ -141,7 +141,7 @@ a.btn,
 a span.glyphicon,
 a.pull-right,
 button.btn {
-    font-size: 14px;
+    font-size: 12px;
 }
 .btn-info:not (:disabled):not (.disabled):active:focus {
     box-shadow: none !important;
