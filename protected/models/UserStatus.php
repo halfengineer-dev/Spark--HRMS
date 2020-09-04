@@ -352,6 +352,14 @@ class UserStatus extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getPreviousAll()
+    {
+        $query = self::find()->where([
+            'created_by_id' => $this->created_by_id
+        ]);
+        return $query;
+    }
+    
     public function getGitCommits()
     {
         return $this->hasMany(Commit::className(), [

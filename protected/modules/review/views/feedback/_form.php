@@ -26,16 +26,41 @@ use yii\helpers\Html;
 
     echo $form->errorSummary($model);
     ?></div>
-
-	<div class="col-md-6">
-         <?php echo $form->field($model,'goal_id')->dropDownList($model->getGoalOptions(),['prompt' => '','disabled' => 'disabled'])->label('Review Goal') ?>
-         <?php echo  $form->field($model, 'training_required')->textarea(['rows' => 6]);  ?>
-         <?php echo $form->field($model, 'others')->textarea(['rows' => 6]);  ?>
-
+<div class="col-md-3">
+ <?php echo $form->field($model,'goal_id')->dropDownList($model->getGoalOptions(),['prompt' => '','disabled' => 'disabled'])->label('Review Goal') ?>
+         <?php echo $form->field($model,'manager_id')->dropDownList($model->goal->getManagerOptions(),['prompt' => '','disabled' => 'disabled'])->label('Manager') ?>
+              <?php echo $form->field($model,'department_id')->dropDownList($model->getDepartmentOptions(),['prompt' => '','disabled' => 'disabled'])->label('Department') ?>
+      
+ <?php if (User::isAdmin()) {?>
+              
+	
+	
+                 <?php if( $model->data != null ) { ?>
+                   <?php echo $model->getFormattedContent(); ?>    
+                      
+                 <?php
+    } else {
+        ?>
+                <?php
+    }
+    ?>
+ 
+    <?php
+}
+?>
+       </div>       
+	<div class="col-md-5">
         
+         <?php echo $form->field($model,'training_required')->textarea(['rows' => 6]);  ?>
+         <?php echo $form->field($model,'others')->textarea(['rows' => 6]);  ?>
+         <?php echo  $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
+  <?php if(User::isAdmin()){?>     <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+     <?php }?>
     </div>
-	<div class="col-md-6">
-     <?php echo  $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
+
+
+
+	<div class="col-md-4">
 <?php
 echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
     'options' => [
@@ -79,14 +104,73 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
                 'max' => 10
             ]
         ]);
-        ?> 
+        ?>  
+        
+         <?php
+        echo $form->field($model, 'communication')->widget(RangeInput::classname(), [
+            'options' => [
+                'placeholder' => '(0 - 10)'
+            ],
+            'html5Container' => [
+                'style' => '90%'
+            ],
+            'html5Options' => [
+                'min' => 0,
+                'max' => 10
+            ]
+        ]);
+        ?>  
+         <?php
+        echo $form->field($model, 'punctuality')->widget(RangeInput::classname(), [
+            'options' => [
+                'placeholder' => '(0 - 10)'
+            ],
+            'html5Container' => [
+                'style' => '90%'
+            ],
+            'html5Options' => [
+                'min' => 0,
+                'max' => 10
+            ]
+        ]);
+        ?>  
+        
+        <?php
+        echo $form->field($model, 'manegerial_ability')->widget(RangeInput::classname(), [
+            'options' => [
+                'placeholder' => '(0 - 10)'
+            ],
+            'html5Container' => [
+                'style' => '90%'
+            ],
+            'html5Options' => [
+                'min' => 0,
+                'max' => 10
+            ]
+        ]);
+        ?>  
+        
+        
+          <?php
+        echo $form->field($model, 'attitude')->widget(RangeInput::classname(), [
+            'options' => [
+                'placeholder' => '(0 - 10)'
+            ],
+            'html5Container' => [
+                'style' => '90%'
+            ],
+            'html5Options' => [
+                'min' => 0,
+                'max' => 10
+            ]
+        ]);
+        ?>  
     
    
-<?php if(User::isAdmin()){?>     <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-     <?php }?>
+    
+   
+
                 </div>
-
-
 
 
 	<div class="form-group col-md-12  text-right">

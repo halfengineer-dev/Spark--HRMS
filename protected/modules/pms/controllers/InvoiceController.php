@@ -197,6 +197,9 @@ class InvoiceController extends TController
             $model->company_id = $project->company_id;
             $model->currency_type_id = $milestone->currency_type_id;
         }
+
+        $model->type_id = $project->getInvoices()->count() > 0 ? Invoice::TYPE_MILESTONE : Invoice::TYPE_ADVANCE;
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'currency_type_id' => Currency::class,
@@ -265,7 +268,7 @@ class InvoiceController extends TController
         $model->amount = $old->amount;
 
         $model->currency_type_id = $old->currency_type_id;
-        
+
         $model->type_id = $old->type_id;
 
         $model->gst = $old->gst;

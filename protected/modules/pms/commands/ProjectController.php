@@ -2,9 +2,10 @@
 namespace app\modules\pms\commands;
 
 use app\components\TConsoleController;
-use app\modules\pms\models\ProjectStatus;
-use app\modules\pms\models\Project;
 use app\models\User;
+use app\modules\pms\models\Invoice;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\ProjectStatus;
 
 class ProjectController extends TConsoleController
 {
@@ -119,6 +120,35 @@ class ProjectController extends TConsoleController
             }
             $deleted = $project->deleteZeroHoursMembers();
             self::log($project . '  ==> team deleted : ' . $deleted);
+        }
+    }
+
+    public function actionInvoice()
+    {
+        self::log(__FUNCTION__ . ' Updating Projects ');
+        $query = Project::find()->where([
+            'in',
+            'state_id',
+            [
+                Project::STATE_DEV,
+                Project::STATE_MAINTANCE
+            ]
+        ]);
+          foreach ($query->each() as $project) {
+            self::log('Project : ' . $project);
+            $qInvoices = $project->getInvoices()->orderBy('id');
+            self::log($project . '::Project invoices  Found:: ' . $qInvoices->count());
+            foreach ($qInvoices->each() as $key => $invoice) {
+                 if ($key != 0) {
+                    $invoice->type_id = Invoice::TYPE_MILESTONE;
+                } else {
+                    $invoice->type_id = Invoice::TYPE_ADVANCE;
+                }
+                self::log($invoice . ':: invoice updated ' . $invoice->type);
+                $invoice->updateAttributes([
+                    'type_id'
+                ]);
+            }
         }
     }
 }

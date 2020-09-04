@@ -488,6 +488,7 @@ class TicketController extends TController
             $model->state_id = Ticket::STATE_UNDERREVIEW;
             $model->actual_time = strtotime($post['Ticket']['actual_time']) - strtotime("TODAY");
             if ($model->save()) {
+                $model->updateHistory('Marked in-Review');
                 return $this->goBack($model->getUrl());
             }
         }
