@@ -1,9 +1,8 @@
 <?php
+use app\components\grid\TGridView;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
-use app\components\Json2Table;
 use yii\data\ArrayDataProvider;
-use app\components\TGridView;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\BankSummary */
 
