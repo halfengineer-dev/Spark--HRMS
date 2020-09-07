@@ -23,6 +23,7 @@ use Yii;
  * @property string $date
  * @property integer $income
  * @property integer $expense
+ * @property integer $new_orders
  * @property integer $currency_id
  * @property integer $state_id
  * @property integer $company_id
@@ -126,6 +127,7 @@ class Projection extends \app\components\TActiveRecord
                     'date',
                     'income',
                     'expense',
+                    'new_orders',
                     'currency_id'
                 ],
                 'required'
@@ -147,6 +149,7 @@ class Projection extends \app\components\TActiveRecord
                 [
                     'income',
                     'expense',
+                    'new_orders',
                     'currency_id',
                     'state_id',
                     'company_id',
@@ -208,6 +211,7 @@ class Projection extends \app\components\TActiveRecord
             'date' => Yii::t('app', 'Date'),
             'income' => Yii::t('app', 'Income'),
             'expense' => Yii::t('app', 'Expense'),
+            'new_orders' => Yii::t('app', 'Orders'),
             'currency_id' => Yii::t('app', 'Currency'),
             'state_id' => Yii::t('app', 'State'),
             'company_id' => Yii::t('app', 'Company'),
@@ -317,6 +321,7 @@ class Projection extends \app\components\TActiveRecord
         $json['date'] = $this->date;
         $json['income'] = $this->income;
         $json['expense'] = $this->expense;
+        $json['new_orders'] = $this->new_orders;
         $json['currency_id'] = $this->currency_id;
         $json['state_id'] = $this->state_id;
         $json['company_id'] = $this->company_id;
@@ -378,6 +383,7 @@ class Projection extends \app\components\TActiveRecord
             $model->date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->income = $faker->text(10);
             $model->expense = $faker->text(10);
+            $model->new_orders = $faker->text(10);
             $model->currency_id = 1;
             $model->state_id = 0;
             $model->company_id = 1;
@@ -396,6 +402,7 @@ class Projection extends \app\components\TActiveRecord
             $model->date = isset($item['date']) ? $item['date'] : $faker->date($format = 'Y-m-d', $max = 'now');
             $model->income = isset($item['income']) ? $item['income'] : $faker->text(10);
             $model->expense = isset($item['expense']) ? $item['expense'] : $faker->text(10);
+            $model->new_orders = isset($item['new_orders']) ? $item['new_orders'] : $faker->text(10);
             $model->currency_id = isset($item['currency_id']) ? $item['currency_id'] : 1;
             $model->state_id = self::STATE_ACTIVE;
             $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
@@ -462,6 +469,7 @@ class Projection extends \app\components\TActiveRecord
             $this->date = date('Y-m-d', strtotime('+1 month', strtotime($model->date)));
             $this->income = $model->income;
             $this->expense = $model->expense;
+            $this->new_orders = $model->new_orders;
             $this->currency_id = $model->currency_id;
             $this->company_id = $model->company_id;
         }
@@ -475,15 +483,16 @@ class Projection extends \app\components\TActiveRecord
             'like',
             'date',
             $date
-        ])->cache();
+        ])->cache(10);
 
         $model = $query->one();
         if ($model != null) {
             if ($attribute == "project") {
-
-                $amount = $model->currency->getExchanged($model->expense);
-                $amount = $amount * 2;
-
+                $am = $model->new_orders;
+                if ($model->new_orders == null) {
+                    $am = $model->expense * 2;
+                }
+                $amount = $model->currency->getExchanged($am);
             } else {
                 $amount = $model->currency->getExchanged($model->$attribute);
             }

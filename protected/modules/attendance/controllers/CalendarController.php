@@ -75,8 +75,11 @@ class CalendarController extends TController
      *
      * @return mixed
      */
-    public function actionAttendance()
+    public function actionAttendance($cur_year = null)
     {
+        if ($cur_year == null) {
+            $cur_year = date('Y-m');
+        }
         $records = Record::find()->where([
             'in',
             'state_id',
@@ -84,15 +87,19 @@ class CalendarController extends TController
                 Record::STATE_ABSENT,
                 Record::STATE_LEAVE
             ]
+        ])->andWhere([
+            'like',
+            'DATE(day)',
+            $cur_year
         ]);
+        
         $events = [];
-        $cur_year = date('Y');
         foreach ($records->each() as $record) {
             $event = new Event();
             $event->id = $record->id;
             $event->title = $record->user->full_name . '[' . $record->user->department . ']';
             $event->url = $record->url;
-            $event->start = date($cur_year . '-m-d', strtotime($record->day));
+            $event->start = $record->day;
             $event->backgroundColor = ($record->state_id == Record::STATE_ABSENT) ? '#e55957' : '#1fae66';
             $events[] = $event;
         }

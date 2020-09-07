@@ -22,7 +22,7 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 
-$y = Yii::$app->request->getQueryParam('y', date('Y'));
+$y = Yii::$app->request->getQueryParam('y', date('Y-m'));
 
 $query = Invoice::find()->where([
     'in',
@@ -43,7 +43,7 @@ foreach ($query->each() as $model) {
     $event->id = $model->id;
     $event->title = ' Invoice: ' . $model->project->title;
     $event->url = $model->url;
-    $event->start = date('Y-m-d', strtotime($model->invoiced_on));
+    $event->start = $model->invoiced_on;
     $event->backgroundColor = "#DC8C8C";
     $event->borderColor = "#DC8C8C";
     $events[] = $event;
@@ -56,6 +56,11 @@ $query = ReleaseSheetItem::find()->where([
         ReleaseSheetItem::STATE_RELEASED,
         ReleaseSheetItem::STATE_PENDING
     ]
+])
+->andWhere([
+    'like',
+    'release_date',
+    $y
 ]);
 foreach ($query->each() as $model) {
 
@@ -63,7 +68,7 @@ foreach ($query->each() as $model) {
     $event->id = $model->id;
     $event->title = ' Release: ' . $model->project->title;
     $event->url = $model->url;
-    $event->start = date('Y-m-d', strtotime($model->release_date));
+    $event->start = $model->release_date;
     $event->backgroundColor = "#FF9966";
     $event->borderColor = "#FF9966";
     $events[] = $event;
@@ -85,7 +90,7 @@ foreach ($query->each() as $model) {
     $event->id = $model->id;
     $event->title = 'End: ' . 'Milestone- ' . $model;
     $event->url = $model->url;
-    $event->start = date('Y-m-d', strtotime($model->planned_end_date));
+    $event->start = $model->planned_end_date;
     $event->backgroundColor = "#FF952B";
     $event->borderColor = "#FF952B";
     $events[] = $event;
@@ -96,7 +101,7 @@ foreach ($query->each() as $model) {
     $event->id = $model->id;
     $event->title = 'Start: ' . 'Milestone- ' . $model;
     $event->url = $model->url;
-    $event->start = date('Y-m-d', strtotime($model->planned_start_date));
+    $event->start = $model->planned_start_date;
     $event->backgroundColor = "#6B8E23";
     $event->borderColor = "#6B8E23";
     $events[] = $event;
@@ -110,7 +115,7 @@ foreach ($projects->each() as $model) {
     $event->id = $model->id;
     $event->title = "End: " . $model;
     $event->url = $model->url;
-    $event->start = date('Y-m-d', strtotime($model->planned_end_date));
+    $event->start = $model->planned_end_date;
     $event->backgroundColor = "#fa5604";
     $event->borderColor = "#fa5604";
     $events[] = $event;
@@ -121,7 +126,7 @@ foreach ($projects->each() as $model) {
     $event->id = $model->id;
     $event->title = "Start: " . $model;
     $event->url = $model->url;
-    $event->start = date('Y-m-d', strtotime($model->planned_start_date));
+    $event->start = $model->planned_start_date;
     $event->backgroundColor = "#228B22";
     $event->borderColor = "#228B22";
     $events[] = $event;
@@ -167,6 +172,14 @@ foreach ($projects->each() as $model) {
 echo yii2fullcalendar::widget([
  'id' => 'project-' . Yii::$app->controller->action->id,
   'events' => $events,
+    'clientOptions' => [
+        'defaultDate' => $y
+    ],
+    'header' => [
+        'center' => 'title',
+        'left' => null, // 'prev,next today',
+        'right' => null // 'month,agendaWeek'
+    ],
     'options' => [
         'lang' => 'eng',
         'ajaxEvents' => Url::to([
@@ -175,6 +188,7 @@ echo yii2fullcalendar::widget([
         //'eventClick' => new JsExpression($JSEventClick)
     ]
 ]);
+
 ?>
 		
 	</div>
