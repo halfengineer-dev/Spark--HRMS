@@ -35,6 +35,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 echo yii2fullcalendar::widget([
     'id' => 'calendar-' . Yii::$app->controller->action->id,
     'events' => $events,
+    'clientOptions' => [
+        'defaultDate' => $y
+    ],
+    'header' => [
+        'center' => 'title',
+        'left' => null, // 'prev,next today',
+        'right' => null // 'month,agendaWeek'
+    ],
     'options' => [
         'lang' => 'eng',
         'ajaxEvents' => Url::to([

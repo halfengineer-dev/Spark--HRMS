@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_projection` (
   `date` date NOT NULL,
   `income` int(11) NOT NULL,
   `expense` int(11) NOT NULL,
+  `new_orders` int(11) NOT NULL,
   `currency_id` int(11) NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) DEFAULT NULL,

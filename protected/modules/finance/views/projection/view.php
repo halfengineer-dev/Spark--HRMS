@@ -29,6 +29,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             'date:date',
             'income',
             'expense',
+            'new_orders',
             [
 			'attribute' => 'currency_id',
 			'format'=>'raw',
