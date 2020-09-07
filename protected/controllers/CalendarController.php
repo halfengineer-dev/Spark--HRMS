@@ -29,6 +29,7 @@ use yii2fullcalendar\models\Event;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\base\RandomColor;
+use yii\helpers\Url;
 
 /**
  * CalendarController implements the CRUD actions for Calendar model.
@@ -301,13 +302,15 @@ class CalendarController extends TController
      *
      * @return mixed
      */
-    public function actionTraining()
+    public function actionTraining($y = null)
     {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
         $training = Session::findActive()->andWhere([
             'state_id' => Session::STATE_SCHEDULED
         ]);
         $events = [];
-        $cur_year = date('Y');
         foreach ($training->each() as $model) {
             $event = new Event();
             $event->id = $model->id;
@@ -317,12 +320,38 @@ class CalendarController extends TController
             $event->backgroundColor = RandomColor::fromText($model);
             $events[] = $event;
         }
-
+        $this->updateItems($y);
         return $this->render('training', [
-            'events' => $events
+            'events' => $events,
+            'y' => $y
         ]);
     }
 
+    
+    protected function updateItems($y = null)
+    {
+        $current = $y !== null ? strtotime($y . '-01') : time();
+        
+        $prev = date('Y-m', strtotime('-1 month', $current));
+        $next = date('Y-m', strtotime('+1 month', $current));
+        $this->menu['prev'] = array(
+            'label' => '<span class="glyphicon glyphicon-chevron-left"></span>',
+            'title' => Yii::t('app', $prev),
+            'url' => Url::current([
+                'y' => $prev
+            ])
+            // 'visible' => User::isAdmin ()
+        );
+        $this->menu['next'] = array(
+            'label' => '<span class="glyphicon glyphicon-chevron-right"></span>',
+            'title' => Yii::t('app', $next),
+            'url' => Url::current([
+                'y' => $next
+            ])
+            // 'visible' => User::isAdmin ()
+        );
+    }
+    
     public function getColor($id)
     {
         $colors = array(

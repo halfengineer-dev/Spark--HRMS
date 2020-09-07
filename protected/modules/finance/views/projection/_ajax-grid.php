@@ -32,6 +32,7 @@ if (! empty($menu))
             'date:date',
             'income',
             'expense',
+            'new_orders',
             [
 				'attribute' => 'currency_id',
 				'format'=>'raw',

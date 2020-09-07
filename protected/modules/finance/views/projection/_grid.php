@@ -34,6 +34,7 @@ use yii\widgets\Pjax;
             'date:date',
             'income',
             'expense',
+            'new_orders',
             [
 				'attribute' => 'currency_id',
 				'format'=>'raw',

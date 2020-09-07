@@ -13,7 +13,7 @@
 <div class="card-body">
    <?php 
       $form = TActiveForm::begin([
-      					 //'layout' => 'horizontal',
+      					 'layout' => 'horizontal',
       						'id'	=> 'projection-form',
                          'options'=>[
                         'class'=>'row'
@@ -34,6 +34,7 @@
       'changeMonth' => true,'changeYear' => true ] ]) ?>
    <?php echo $form->field($model, 'income')->textInput() ?>
    <?php echo $form->field($model, 'expense')->textInput() ?>
+      <?php echo $form->field($model, 'new_orders')->textInput() ?>
       </div>
       <div class="col-md-6">
           <?php echo $form->field($model, 'currency_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>

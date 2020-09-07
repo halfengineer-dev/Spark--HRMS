@@ -32,6 +32,7 @@ use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\Url;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -156,10 +157,26 @@ class ProjectController extends TController
      *
      * @return mixed
      */
-    public function actionCalendar()
+    public function actionCalendar($y = null)
     {
-        $projects = Project::findActive();
-
+        
+        if ($y == null) {
+            $y = date('Y-m');
+        }
+        $projects = Project::find()->where([
+            'in',
+            'state_id',
+            [
+                Project::STATE_DEV,
+                Project::STATE_PLAN,
+                Project::STATE_MAINTANCE
+            ]
+        ])->cache(10);
+        $projects->andWhere([
+            'like',
+            'DATE(planned_end_date)',
+            $y
+        ]);
         $events = [];
         foreach ($projects->each() as $model) {
 
@@ -167,17 +184,41 @@ class ProjectController extends TController
             $event->id = $model->id;
             $event->title = "Project" . $model . '[' . $model->getState() . ']';
             $event->url = $model->url;
-            $event->start = date('Y-m-d\TH:i:s\Z', strtotime($model->planned_end_date));
+            $event->start = $model->planned_end_date;
             $event->backgroundColor = RandomColor::fromText($model);
             $events[] = $event;
         }
 
-        $this->updateMenuItems();
+        $this->updateItems($y);
         return $this->render('calendar', [
-            'projects' => $events
+            'projects' => $events,
+            'y' => $y
         ]);
     }
 
+    protected function updateItems($y = null)
+    {
+        $current = $y !== null ? strtotime($y . '-01') : time();
+        
+        $prev = date('Y-m', strtotime('-1 month', $current));
+        $next = date('Y-m', strtotime('+1 month', $current));
+        $this->menu['prev'] = array(
+            'label' => '<span class="glyphicon glyphicon-chevron-left"></span>',
+            'title' => Yii::t('app', $prev),
+            'url' => Url::current([
+                'y' => $prev
+            ])
+            // 'visible' => User::isAdmin ()
+        );
+        $this->menu['next'] = array(
+            'label' => '<span class="glyphicon glyphicon-chevron-right"></span>',
+            'title' => Yii::t('app', $next),
+            'url' => Url::current([
+                'y' => $next
+            ])
+            // 'visible' => User::isAdmin ()
+        );
+    }
     /**
      * Lists all Project models.
      *
