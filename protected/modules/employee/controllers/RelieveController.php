@@ -192,11 +192,11 @@ class RelieveController extends TController
         }
 
         if ($model->load($post)) {
-
-            if ($package->lock_date >= $model->last_working_date) {
-                Yii::$app->session->setFlash('danger', 'The employee Lock Date Is Greater than Employee Last Working Date.');
-
-                return $this->redirect(Yii::$app->request->referrer);
+            if (! empty($package)) {
+                if ($package->lock_date >= $model->last_working_date) {
+                    Yii::$app->session->setFlash('danger', 'The employee Lock Date Is Greater than Employee Last Working Date.');
+                    return $this->redirect(Yii::$app->request->referrer);
+                }
             }
             if ($model->save()) {
 
