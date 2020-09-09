@@ -181,7 +181,7 @@ if (YII_ENV == 'dev') {
 }
 $config['modules']['logger'] = [
     'class' => 'app\modules\logger\Module',
-    'sendLogEmailsTo' => 'it@toxsltech.com'
+    'sendLogEmailsTo' =>'support@jiwebtech.com'
 ];
 if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = @include ('ldap.php');

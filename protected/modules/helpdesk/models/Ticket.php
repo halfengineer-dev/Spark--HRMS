@@ -463,12 +463,14 @@ class Ticket extends \app\components\TActiveRecord
         if (User::hasRankGreaterThan(10000)) {
             return true;
         }
-
+        if ($this->created_by_id == Yii::$app->user->id) {
+            return true;
+        }
         if ($this->helpdesk->manager_id == Yii::$app->user->id) {
             return true;
         }
 
-        if (User::hasDepartment('IT')) {
+        if (User::hasDepartment($this->helpdesk->title)) {
             return true;
         }
 
@@ -614,14 +616,14 @@ class Ticket extends \app\components\TActiveRecord
     public function beforeSave($insert)
     {
         if (\Yii::$app instanceof yii\console\Application) {
-          
+
             return true;
         }
-        
+
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
@@ -705,7 +707,7 @@ class Ticket extends \app\components\TActiveRecord
             }
 
             $this->mailSendToAssignUser($sub, $content);
-            //$this->updateHistory($sub);
+            // $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
