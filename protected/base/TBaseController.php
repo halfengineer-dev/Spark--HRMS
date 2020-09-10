@@ -128,7 +128,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/today', 'calendar-o', User::isUser()),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request/pending', 'calendar', User::isUser()),
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', User::isUser()),
-                self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/ticket/my', 'ticket', User::isUser())
+                self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/ticket/my', 'ticket', User::isUser()),
+                self::addMenu(Yii::t('app', 'Permissions'), '//helpdesk/permission/my', 'lock', User::isUser())
             ]),
             'Team' => self::addMenu(Yii::t('app', 'Team'), '#', 'users', User::hasRankGreaterThan(1000), [
                 self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::hasRankGreaterThan(9000)),
