@@ -179,7 +179,8 @@ class Bank extends \app\components\TActiveRecord
                     'ifsc_no'
                 ],
                 'string',
-                'max' => 11
+                'max' => 11,
+                'min' => 11
             ],
             [
                 [

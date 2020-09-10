@@ -35,8 +35,8 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
             'attributes' => [
                 'id',
-            /*'title',*/
-            'account',
+                /*'title',*/
+                'account',
                 'ifsc',
                 'mobile',
                 'model_id',

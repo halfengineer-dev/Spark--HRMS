@@ -339,7 +339,7 @@ class Transaction extends \app\components\TActiveRecord
     {
         return $this->hasOne(Bank::className(), [
             'id' => 'bank_id'
-        ]);
+        ])->cache();
     }
 
     public function getBankUniqueID()
