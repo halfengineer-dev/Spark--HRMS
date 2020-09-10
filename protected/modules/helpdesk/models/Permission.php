@@ -235,6 +235,16 @@ class Permission extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'title'
+                ],
+                'unique',
+                'targetAttribute' => [
+                    'title',
+                    'created_by_id'
+                ]
+            ],
+            [
+                [
                     'planned_start_date',
                     'planned_end_date',
                     'start_date',

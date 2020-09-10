@@ -1304,7 +1304,8 @@ class Task extends \app\components\TActiveRecord
     {
         $valid = true;
         $task = self::find()->where([
-            'title' => $this->title
+            'title' => $this->title,
+            'project_id' => $this->project_id
         ])->one();
 
         if (! empty($task)) {

@@ -20,6 +20,7 @@ use app\modules\notification\models\Notification;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
+use yii\helpers\Url;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
@@ -294,6 +295,16 @@ class Ticket extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'title'
+                ],
+                'unique',
+                'targetAttribute' => [
+                    'title',
+                    'created_by_id'
+                ]
+            ],
+            [
+                [
                     'title',
                     'conclusion'
                 ],
@@ -476,7 +487,6 @@ class Ticket extends \app\components\TActiveRecord
 
         return false;
     }
-
     public static function getHasManyRelations()
     {
         $relations = [];
