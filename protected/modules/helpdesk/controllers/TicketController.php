@@ -227,7 +227,9 @@ class TicketController extends TController
 
         foreach ($tickets->each() as $ticket) {
             $ticket->state_id = Ticket::STATE_FIXED;
-            $ticket->save();
+            $ticket->updateAttributes([
+                'state_id'
+            ]);
         }
 
         return $this->redirect([

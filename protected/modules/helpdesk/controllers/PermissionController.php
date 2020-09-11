@@ -192,7 +192,9 @@ class PermissionController extends TController
 
         foreach ($permissions->each() as $permission) {
             $permission->state_id = Permission::STATE_FIXED;
-            $permission->save();
+            $permission->updateAttributes([
+                'state_id'
+            ]);
         }
 
         return $this->redirect([
