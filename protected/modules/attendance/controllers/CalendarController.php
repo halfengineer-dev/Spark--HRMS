@@ -14,6 +14,7 @@ namespace app\modules\attendance\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
 use yii2fullcalendar\models\Event;
@@ -80,19 +81,29 @@ class CalendarController extends TController
         if ($cur_year == null) {
             $cur_year = date('Y-m');
         }
-        $records = Record::find()->where([
+        $records = Record::find()->alias('r')
+            ->joinWith('user as u')
+            ->where([
             'in',
-            'state_id',
+            'r.state_id',
             [
                 Record::STATE_ABSENT,
                 Record::STATE_LEAVE
             ]
-        ])->andWhere([
+        ])
+            ->andWhere([
+            'not in',
+            'u.state_id',
+            [
+                User::STATE_BANNED
+            ]
+        ])
+            ->andWhere([
             'like',
             'DATE(day)',
             $cur_year
         ]);
-        
+
         $events = [];
         foreach ($records->each() as $record) {
             $event = new Event();
