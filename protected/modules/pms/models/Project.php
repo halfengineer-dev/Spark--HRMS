@@ -695,7 +695,19 @@ class Project extends \app\components\TActiveRecord
         }
         return $query->cache();
     }
-
+    
+    public function getApprovedAgreements()
+    {
+        $query =  $this->getAgreements()->andWhere([
+            'in',
+            'state_id',
+            [
+                Agreement::STATE_ACTIVE
+            ]
+        ]);
+        return $query;
+    }
+    
     public function getPendingStatuses()
     {
         return $this->hasMany(ProjectStatus::className(), [
@@ -1229,6 +1241,10 @@ class Project extends \app\components\TActiveRecord
                     $this->actual_end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_DEV:
+                    if ($this->getApprovedAgreements()->count() == 0) {
+                        \Yii::$app->session->setFlash('danger', 'You cannot move project to In-Progress State.!!!');
+                        return false;
+                    }
                 case self::STATE_PLAN:
                     $this->actual_end_date = null;
                     $this->actual_start_date = date('Y-m-d H:i:s');
