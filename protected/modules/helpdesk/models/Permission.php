@@ -109,17 +109,53 @@ class Permission extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_NEW => "New",
-            self::STATE_ASSIGNED => "Assigned",
-            self::STATE_INPROGRESS => "In-Progress",
-            self::STATE_UNDERREVIEW => "In-Review",
-            self::STATE_HOLD => "Hold",
-            self::STATE_FIXED => "Fixed",
-            self::STATE_REJECTED => "Rejected"
+            self::STATE_NEW => [
+                self::STATE_ASSIGNED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_ASSIGNED => [
+                self::STATE_INPROGRESS,
+                self::STATE_HOLD,
+                self::STATE_FIXED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_INPROGRESS => [
+                self::STATE_UNDERREVIEW,
+                self::STATE_HOLD,
+                self::STATE_FIXED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_UNDERREVIEW => [
+                self::STATE_ASSIGNED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_FIXED => [
+                self::STATE_ASSIGNED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_HOLD => [
+                self::STATE_ASSIGNED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_REJECTED => [
+                self::STATE_ASSIGNED,
+                self::STATE_REJECTED
+            ]
         ];
+    }
+
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+
+        return $allowed_states;
     }
 
     public static function getPriorityOptions()
@@ -540,7 +576,7 @@ class Permission extends \app\components\TActiveRecord
                     break;
             }
             $this->mailSendToAssignUser($sub, $content);
-            //$this->updateHistory($sub);
+            // $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
@@ -757,7 +793,7 @@ class Permission extends \app\components\TActiveRecord
         ])->one();
         if ($timer != null) {
             return Html::tag('span', 'Running', [
-                'class' => 'badge badge-success'
+                'class' => 'badge badge-warning'
             ]);
         }
         return false;
@@ -812,6 +848,7 @@ class Permission extends \app\components\TActiveRecord
 
         return $html;
     }
+
     public function getPermissions()
     {
         $query = self::find()->alias('l')->where([

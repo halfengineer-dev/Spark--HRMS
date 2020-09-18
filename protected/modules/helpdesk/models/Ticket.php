@@ -487,6 +487,7 @@ class Ticket extends \app\components\TActiveRecord
 
         return false;
     }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -1052,7 +1053,7 @@ class Ticket extends \app\components\TActiveRecord
         ])->one();
         if ($timer != null) {
             return Html::tag('span', 'Running', [
-                'class' => 'badge badge-success'
+                'class' => 'badge badge-warning'
             ]);
         }
         return false;

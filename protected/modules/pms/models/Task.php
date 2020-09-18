@@ -811,7 +811,7 @@ class Task extends \app\components\TActiveRecord
         ])->one();
         if ($timer != null) {
             return Html::tag('span', 'Running', [
-                'class' => 'badge badge-success'
+                'class' => 'badge badge-warning'
             ]);
         }
         return false;
@@ -1038,7 +1038,7 @@ class Task extends \app\components\TActiveRecord
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
                 $date = date('Y-m-d', strtotime($task->planned_end_date));
-                $html .= $task->linkify() . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' . $badge . $task->getStateBadge();
+                $html .= $task->linkify() . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' .  $task->getStateBadge() .$badge ;
                 $html .= '</li>';
             }
             $html .= '</ul>';
