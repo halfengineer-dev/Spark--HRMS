@@ -153,6 +153,7 @@ class ExpenseController extends TController
         ]);
     }
 
+
     /**
      * Creates a new Expense model.
      * If creation is successful, the browser will be redirected to the 'view' page.
@@ -454,6 +455,14 @@ class ExpenseController extends TController
                             'title' => Yii::t('app', 'Transaction'),
                             'url' => $model->getUrl('transaction')
                             // 'visible' => User::isAdmin ()
+                        );
+                        $this->menu['cheque'] = array(
+                            'label' => '<span class="glyphicon glyphicon-plus">Cheque</span>',
+                            'title' => Yii::t('app', 'Cheque'),
+                            'url' => [
+                                'cheque/add',
+                                'id' => $model->id
+                            ]
                         );
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',

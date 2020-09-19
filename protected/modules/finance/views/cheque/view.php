@@ -28,17 +28,8 @@
    <div class="card">
       <div class="card-body">
          <div class="row">
-            <div class="col-md-4">
-               <?php
-                  echo Html::img($model->getImageUrl(), [
-                      'class' => 'img-fluid',
-                      'alt' => $model,
-                      'width' => '200',
-                      'height' => '200'
-                  ])?>
-               <?php  echo $model->content;?>
-            </div>
-            <div class="col-md-8">
+         
+            <div class="col-md-12">
                <?php
                   echo \app\components\TDetailView::widget([
                       'id' => 'cheque-detail-view',

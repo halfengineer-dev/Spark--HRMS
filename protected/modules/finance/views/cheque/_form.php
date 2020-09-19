@@ -34,14 +34,7 @@ use app\models\User;
 	 		
 	 		
 
-<?php
-
-echo $form->field($model, 'image_file', [
-    'enableAjaxValidation' => false,
-    'enableClientValidation' => true
-])->fileInput();
-?>
- <?php echo $form->field($model, 'expense_id')->dropDownList($model->getExpenseOptions())  ?>
+ 
 	 		
  <?php
 
@@ -57,11 +50,11 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
         'changeYear' => true
     ]
 ])?>
-	 		
+	 	
+		 <?php echo $form->field($model, 'check_no')->textInput() ?>	
 
 	</div>
 	<div class="col-md-6">
-		 <?php echo $form->field($model, 'check_no')->textInput() ?>
 	 		
 
 
@@ -69,7 +62,8 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 	 		
 
 
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
+	<?php if(User::isAdmin()){?>	 
+	<?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 
