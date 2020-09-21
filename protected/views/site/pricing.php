@@ -169,7 +169,7 @@
                                  </div>
                                  <div class="sh-pricing-top-aside">
                                     <div class="sh-pricing-price">
-                                       <span class="sh-pricing-currency">$</span> 9998  
+                                       <span class="sh-pricing-currency">$</span> 499  
                                     </div>
                                     <div class="sh-pricing-description">Per Month</div>
                                  </div>

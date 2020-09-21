@@ -45,10 +45,7 @@ class Cheque extends \app\components\TActiveRecord
         return (string) $this->issued_to;
     }
 
-    public static function getExpenseOptions()
-    {
-        return self::listData(Expense::findActive()->all());
-    }
+
 
     public static function getTypeOptions()
     {
@@ -114,7 +111,7 @@ class Cheque extends \app\components\TActiveRecord
             'PayeeName' => 'Payee Name',
             'Date' => 'Payable date',
             'Amount' => 'Payable Amount',
-            'ConvertNumberToWords' => 'Payable Amount In Words'
+            'AmountInWords' => 'Payable Amount In Words'
         ];
     }
 
@@ -133,10 +130,6 @@ class Cheque extends \app\components\TActiveRecord
         return Html::encode($this->issued_to);
     }
 
-    public function getConvertNumberToWords()
-    {
-        return Yii::$app->formatter->asSpellout($this->amount) . ' ' . 'Only';
-    }
 
     public function beforeValidate()
     {
@@ -190,8 +183,7 @@ class Cheque extends \app\components\TActiveRecord
                     'amount',
                     'date',
                     'company_id',
-                    'created_by_id',
-                    'image_file'
+                    'created_by_id'
                 ],
                 'required'
             ],
@@ -373,6 +365,11 @@ class Cheque extends \app\components\TActiveRecord
             'id'
         ];
         return $relations;
+    }
+
+    public function getAmountInWords()
+    {
+        return Yii::$app->formatter->asSpellout($this->amount) . ' ' . 'Only';
     }
 
     public function beforeDelete()

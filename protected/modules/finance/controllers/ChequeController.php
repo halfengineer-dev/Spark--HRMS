@@ -62,8 +62,7 @@ class ChequeController extends TController
                             'clone',
                             'ajax',
                             'pdf',
-                            'image',
-                            'export-pdf'
+                            'image'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -113,23 +112,22 @@ class ChequeController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/*$id*/)
+    public function actionAdd($id)
     {
         $model = new Cheque();
         $model->loadDefaultValues();
         $model->state_id = Cheque::STATE_ACTIVE;
 
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
+        if (is_numeric($id)) {
+            $expense = Expense::findOne($id);
+            if ($expense == null) {
+                throw new NotFoundHttpException('The requested post does not exist.');
+            }
+            $model->expense_id = $id;
+           // $model->check_no = $expense->check_no;
+            $model->amount = $expense->amount;
+            $model->date = date('Y-m-d');
+        }
 
         $model->checkRelatedData([
             'company_id' => Company::class,
@@ -314,35 +312,20 @@ class ChequeController extends TController
         ]);
     }
 
-    public function actionExportPdf($id)
-    {
-        $model = $this->findModel($id);
-        $content = $model->content;
-        $mpdf = new TPdfWriter([
-            'mode' => 'c',
-            'format' => 'A4',
-            'fontsize' => '11',
-            'margin_left' => 10,
-            'margin_right' => 10,
-            'margin_top' => 10,
-            'margin_bottom' => 10
-        ]);
-
-        $mpdf->WriteHTML($content);
-        $mpdf->Output($model . '.pdf', 'D');
-    }
-
     public function actionPdf($id)
     {
         $model = $this->findModel($id);
-        $tpdf = new TPdfWriter();
-        $filename = Cheque::convertToFilename($model->issued_to) . '.pdf';
 
-        $tpdf->WriteHTML($this->renderPartial('_cheque', [
+        $mpdf = new TPdfWriter([
+
+            'format' => 'A4'
+        ]);
+        $html = $this->renderPartial('_view', [
             'model' => $model
-        ]));
+        ]);
 
-        $tpdf->Output($filename, 'I');
+        $mpdf->WriteHTML($html);
+        $mpdf->Output($model . '.pdf', 'I');
     }
 
     /**
@@ -429,15 +412,7 @@ class ChequeController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['pdf'] = [
-                        'label' => '<span class="fa fa-file-pdf-o">Pdf</span>',
-                        'title' => Yii::t('app', 'pdf'),
-                        'url' => [
-                            'export-pdf',
-                            'id' => $model->id
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
+
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -447,24 +422,25 @@ class ChequeController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
-                            'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone')
-                            // 'visible' => User::isAdmin ()
-                        );
-                        $this->menu['update'] = [
-                            'label' => '<span class="glyphicon glyphicon-pencil"></span>',
-                            'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
-                        ];
                         $this->menu['print'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span>',
                             'title' => Yii::t('app', 'Print'),
                             'url' => $model->getUrl('pdf')
                             // 'visible' => User::isAdmin ()
                         ];
+
+                        $this->menu['update'] = [
+                            'label' => '<span class="glyphicon glyphicon-pencil"></span>',
+                            'title' => Yii::t('app', 'Update'),
+                            'url' => $model->getUrl('update')
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['clone'] = array(
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
+                            'title' => Yii::t('app', 'Clone'),
+                            'url' => $model->getUrl('clone')
+                            // 'visible' => User::isAdmin ()
+                        );
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
