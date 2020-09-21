@@ -233,7 +233,7 @@ class InvoiceController extends TController
     {
         $model = $this->findModel($id);
 
-        if ($model->state_id >= Invoice::STATE_PAID) {
+        if (!User::isAdmin() && $model->state_id >= Invoice::STATE_PAID) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
         $post = \yii::$app->request->post();
