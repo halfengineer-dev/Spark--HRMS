@@ -55,13 +55,13 @@ class Invoice extends \app\components\TActiveRecord
     const STATE_PAID = 2;
 
     const STATE_CANCELLED = 3;
-    
+
     const TYPE_ADVANCE = 0;
-    
+
     const TYPE_MILESTONE = 1;
-    
+
     const TYPE_RECOVERY = 2;
-    
+
     const TYPE_SEO = 3;
 
     public function __toString()
@@ -149,7 +149,7 @@ class Invoice extends \app\components\TActiveRecord
         $list = self::getTransactionTypeOptions();
         return isset($list[$this->transaction_type_id]) ? $list[$this->transaction_type_id] : 'Not Defined';
     }
-    
+
     public static function getTypeOptions()
     {
         return [
@@ -159,7 +159,7 @@ class Invoice extends \app\components\TActiveRecord
             self::TYPE_SEO => "SEO"
         ];
     }
-    
+
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -176,6 +176,7 @@ class Invoice extends \app\components\TActiveRecord
                 $this->created_by_id = User::getCurrentUser();
             }
         } else {}
+        $this->client_id = $this->project->client_id;
         return parent::beforeValidate();
     }
 
