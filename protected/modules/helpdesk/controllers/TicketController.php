@@ -305,6 +305,7 @@ class TicketController extends TController
         }
         if ($model->load($post)) {
             $model->estimated_time = strtotime($post['Ticket']['estimated_time']) - strtotime('TODAY');
+            $model->description .= 'IP : ' . Yii::$app->request->userIP . PHP_EOL;
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
