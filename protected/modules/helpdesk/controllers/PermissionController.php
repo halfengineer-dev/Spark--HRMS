@@ -245,8 +245,11 @@ class PermissionController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            $model->description .= 'IP : ' . Yii::$app->request->userIP . PHP_EOL;
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems();
         return $this->render('add', [
