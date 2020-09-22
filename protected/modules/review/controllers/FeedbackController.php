@@ -229,7 +229,7 @@ class FeedbackController extends TController
                 $model_count = $query->count();
 
                 if (! ($model_count > 0)) {
-
+                    
                     $model = new Feedback();
                     $model->setAttributes($post['Feedback']);
                     $model->goal_id = $goal->id;
@@ -239,6 +239,9 @@ class FeedbackController extends TController
                     $model->performance = 0;
                     $model->hardwork = 0;
                     $model->rating = 0;
+                    $model->attitude = 0;
+                    $model->communication = 0;
+                    $model->punctuality = 0;
                     $model->department_id = $goal->user->department->id;
                     $model->save();
                 }
