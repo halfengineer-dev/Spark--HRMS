@@ -57,8 +57,16 @@ class TicketController extends TController
                     ],
                     [
                         'actions' => [
+                           'all-tickets'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'IT'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'my',
-
                             'add',
                             'view',
                             'clone',
@@ -128,6 +136,30 @@ class TicketController extends TController
 
         $this->updateMenuItems();
         return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionAllTickets()
+    {
+        $searchModel = new TicketSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $dataProvider->query->andWhere([
+            'helpdesk_id' => 6
+        ]);
+
+        $dataProvider->query->andWhere([
+            'not in',
+            'r.state_id',
+            [
+                Ticket::STATE_FIXED
+            ]
+        ]);
+        
+        $this->updateMenuItems();
+        return $this->render('all-tickets', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);

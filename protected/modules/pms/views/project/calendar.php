@@ -88,7 +88,7 @@ $query = Milestone::find()->where([
 foreach ($query->each() as $model) {
     $event = new Event();
     $event->id = $model->id;
-    $event->title = 'End: ' . 'Milestone- ' . $model;
+    $event->title = 'End: '. $model;
     $event->url = $model->url;
     $event->start = $model->planned_end_date;
     $event->backgroundColor = "#FF952B";
@@ -99,7 +99,7 @@ foreach ($query->each() as $model) {
 foreach ($query->each() as $model) {
     $event = new Event();
     $event->id = $model->id;
-    $event->title = 'Start: ' . 'Milestone- ' . $model;
+    $event->title = 'Start: ' . $model;
     $event->url = $model->url;
     $event->start = $model->planned_start_date;
     $event->backgroundColor = "#6B8E23";
