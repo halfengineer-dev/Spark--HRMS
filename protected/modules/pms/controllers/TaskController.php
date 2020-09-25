@@ -469,7 +469,7 @@ class TaskController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        if ($model->state_id >= Task::STATE_INPROGRESS) {
+        if (!User::isAdmin() && $model->state_id >= Task::STATE_INPROGRESS) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
         $model->estimated_time = gmdate('H:i', $model->estimated_time);
