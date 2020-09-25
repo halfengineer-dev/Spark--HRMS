@@ -52,6 +52,7 @@ use yii\widgets\Pjax;
             /* 'description:html',*/
             [
                 'attribute' => 'helpdesk_id',
+                'filter' => isset($searchModel) ? $searchModel->getHelpdeskOptions() : null,
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('helpdesk_id');

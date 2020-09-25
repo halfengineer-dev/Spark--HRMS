@@ -37,11 +37,13 @@ class Module extends TModule
         return self::addMenu(\Yii::t('app', 'Helpdesk'), '#', 'question-circle ', User::hasRole('Employee'), [
             TController::addMenu(\Yii::t('app', 'Home'), '//helpdesk', 'home', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/ticket', 'ticket', User::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'All Tickets'), '//helpdesk/ticket/all-tickets', 'ticket',User::hasDepartment('IT')),
             TController::addMenu(\Yii::t('app', 'My Tickets'), '//helpdesk/ticket/my', 'ticket', User::hasRole('Employee')),
             TController::addMenu(\Yii::t('app', 'Pending Tickets'), '//helpdesk/ticket/pending', 'ticket', (User::hasDepartment('IT') || User::hasDepartment('HR'))),
             // self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
             // self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Permissions'), '//helpdesk/permission', 'lock', User::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'All Permissions'), '//helpdesk/permission/all-permissions', 'ticket',User::hasDepartment('IT')),
             TController::addMenu(\Yii::t('app', 'My Permissions'), '//helpdesk/permission/my', 'lock', User::hasRole('Employee')),
             TController::addMenu(\Yii::t('app', 'Pending Perimissions'), '//helpdesk/permission/pending', 'lock', (User::hasDepartment('IT') || User::hasDepartment('HR')))
         ]);
