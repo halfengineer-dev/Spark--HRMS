@@ -83,8 +83,10 @@ if you need to update vendor again you can use following commands
 composer update --prefer-dist --prefer-stable
 ```
 
-
-
+### Service Installation
+> Copy   promis.service to  "/etc/systemd/system/"
+systemctl enable promis.service
+systemctl start promis.service
 
 
 ## Usage
