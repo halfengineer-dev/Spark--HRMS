@@ -24,11 +24,13 @@ function cmd($application, $cmd)
     }
 }
 
-while ( 1)
+while (1)
 {
-	cmd($application, '/emailreader/email/read');
-	cmd($application, '/emailreader/email/sync');
-	cmd($application, '/emailreader/email/clean');
+		cmd($application, '/emailreader/email/read');
+		cmd($application, '/emailreader/email/sync');
+		cmd($application, '/emailreader/email/clean');
+		cmd($application, '/emailreader/email/send');
+		cmd($application, '/massemailer/campaign/process');
 
-	sleep(10);
+	sleep(1);
 }
