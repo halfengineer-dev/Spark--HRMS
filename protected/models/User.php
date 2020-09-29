@@ -221,6 +221,20 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ])->cache(10);
     }
 
+    public function getLogs()
+    {
+        $query = Log::find()->where([
+            'user_id' => $this->id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Log::STATE_ACTIVE
+            ]
+        ]);
+        return $query;
+    }
+   
     public static function getActiveUsers()
     {
         return self::listData(User::findActive()->orderBy('full_name ASC')

@@ -183,6 +183,12 @@ class Ticket extends \app\components\TActiveRecord
     {
         $query = Log::find()->where([
             'user_id' => $this->created_by_id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Log::STATE_ACTIVE
+            ]
         ]);
         return $query;
     }
