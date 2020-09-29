@@ -30,24 +30,7 @@ use yii\helpers\Html;
  <?php echo $form->field($model,'goal_id')->dropDownList($model->getGoalOptions(),['prompt' => '','disabled' => 'disabled'])->label('Review Goal') ?>
          <?php echo $form->field($model,'manager_id')->dropDownList($model->goal->getManagerOptions(),['prompt' => '','disabled' => 'disabled'])->label('Manager') ?>
               <?php echo $form->field($model,'department_id')->dropDownList($model->getDepartmentOptions(),['prompt' => '','disabled' => 'disabled'])->label('Department') ?>
-      
- <?php if (User::isAdmin()) {?>
-              
-	
-	
-                 <?php if( $model->data != null ) { ?>
-                   <?php echo $model->getFormattedContent(); ?>    
-                      
-                 <?php
-    } else {
-        ?>
-                <?php
-    }
-    ?>
- 
-    <?php
-}
-?>
+
        </div>       
 	<div class="col-md-5">
         

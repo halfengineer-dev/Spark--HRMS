@@ -45,6 +45,13 @@ use yii\widgets\Pjax;
             /* 'job_description:html',*/
             'joining_date:date',
              'emp_code',
+             [
+                 'label' => 'Account Number',
+                 'format' => 'raw',
+                 'value' => function ($data) {
+                 return  isset($data->getActiveBank()->account)? $data->getActiveBank()->account : '' ;
+                  }
+             ],
             /* 'profile_image',*/
             'contact_no',
             /* 'private_email:email',*/

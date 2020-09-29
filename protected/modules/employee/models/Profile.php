@@ -453,7 +453,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
      */
     public function getBanks()
     {
-        return $this->hasOne(Bank::className(), [
+        return $this->hasMany(Bank::className(), [
             'employee_id' => 'id'
         ])->cache();
     }
