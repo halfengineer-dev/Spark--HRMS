@@ -43,6 +43,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 if (User::isAdmin()) {
                     $this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
                     $this->context->addPanel('Skills', 'skills', 'Skill', $model);
+                    $this->context->addPanel('Assets', 'logs', 'Log', $model, null, false);
                     $this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
                     $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model);
                     $this->context->addPanel('LoginHistories', 'loginHistories', 'LoginHistory', $model);
