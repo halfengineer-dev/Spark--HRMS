@@ -31,23 +31,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 		<div class="card-body">
 
-			<div class="row">
-
-              <?php if (User::isAdmin()) {?>
-
-                 <?php if( $model->data != null ) { ?>
-                        <div class="col-md-3">
-                          <?php echo $model->getFormattedContent(); ?>    
-                        </div>
-                 <?php
-                } else {
-                    ?>
-                <div class="col-md-12"></div>
-                <?php }} ?>
-            </div>
-
-
-                       <?php
+                   <?php
 
                     echo \app\components\TDetailView::widget([
                         'id' => 'feedback-detail-view',

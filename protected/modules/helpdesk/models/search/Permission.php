@@ -27,7 +27,6 @@ class Permission extends PermissionModel
                     'id',
                     'state_id',
                     'priority_id',
-                    'helpdesk_id',
                     'type_id'
                 ],
                 'integer'
@@ -46,6 +45,7 @@ class Permission extends PermissionModel
                     'conclusion',
                     'start_date',
                     'end_date',
+                    'helpdesk_id',
                     'expired_date',
                     'created_on'
                 ],

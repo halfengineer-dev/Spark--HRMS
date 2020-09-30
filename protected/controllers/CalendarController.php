@@ -314,7 +314,7 @@ class CalendarController extends TController
         foreach ($training->each() as $model) {
             $event = new Event();
             $event->id = $model->id;
-            $event->title = "Training  [" . $model->department.' ]';
+            $event->title = "[" . $model->department.' ]'. ' [ ' . $model->trainer->full_name . ' ] ';
             $event->url = $model->url;
             $event->start = $model->date;
             $event->backgroundColor = RandomColor::fromText($model);

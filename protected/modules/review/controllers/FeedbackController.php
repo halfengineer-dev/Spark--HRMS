@@ -276,7 +276,7 @@ class FeedbackController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id,$month = null)
     {
         $model = new Feedback();
         $model->loadDefaultValues();
@@ -291,12 +291,28 @@ class FeedbackController extends TController
                 throw new HttpException(403, 'The goal state is completed.');
             }
 
+            if ($month) {
+                $start_date = date('Y-m-01');
+                $end_date = date('Y-m-d');
+            } else {
+                $start_date = $goal->start_date;
+                $end_date = $goal->end_date;
+            }
             $model->goal_id = $id;
             $model->month_year = $goal->start_date;
             $model->manager_id = $goal->manager_id;
             $model->type_id = $goal->type_id;
             $model->department_id = $goal->user->type_id;
-            $model->data = $goal->getUpdateData();
+            $model->others = 'Approved Leaves : ' . $goal->getLeaveDays($start_date, $end_date, true) . PHP_EOL;
+            $model->others .= 'Unapproved Leaves : ' . $goal->getAbsentDays($start_date, $end_date, true) . PHP_EOL;
+            $model->others .= 'Completed Tasks : ' . $goal->getCompletedTasks($start_date, $end_date, 'Task') . PHP_EOL;
+            $model->others .= 'Completed Test Requests : ' . $goal->getCompletedTasks($start_date, $end_date, 'Request') . PHP_EOL;
+            $model->others .= 'Completed Tickets: ' . $goal->getCompletedTasks($start_date, $end_date, 'Ticket') . PHP_EOL;
+            $model->others .= 'Completed Projects : ' . $goal->getCompletedProjects($start_date, $end_date) . PHP_EOL;
+            $model->others .= 'Not Sent Status : ' . $goal->getUserStatusNotSent($goal->user_id, $start_date, $end_date) . PHP_EOL;
+            $model->others .= 'Attendance : ' . $goal->getUserReviewAttendances($goal->user_id, $start_date, $end_date, true) . PHP_EOL;
+            $model->others .= 'Working Hour : ' . $goal->getReviewWorkingHours($goal->user_id, $start_date, $end_date) . PHP_EOL;
+            
         }
 
         $model->checkRelatedData([
@@ -326,7 +342,7 @@ class FeedbackController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionUpdate($id)
+    public function actionUpdate($id , $month = null)
     {
         $model = $this->findModel($id);
         $model->manager_id = $model->goal->manager_id;
@@ -336,7 +352,23 @@ class FeedbackController extends TController
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
+        }       
+        if ($month) {
+            $start_date = date('Y-m-01');
+            $end_date = date('Y-m-d');
+        } else {
+            $start_date = $model->goal->start_date;
+            $end_date = $model->goal->end_date;
         }
+        $model->others = 'Approved Leaves : ' . $model->goal->getLeaveDays($start_date, $end_date, true) . PHP_EOL;
+        $model->others .= 'Unapproved Leaves : ' . $model->goal->getAbsentDays($start_date, $end_date, true) . PHP_EOL;
+        $model->others .= 'Completed Tasks : ' . $model->goal->getCompletedTasks($start_date, $end_date, 'Task') . PHP_EOL;
+        $model->others .= 'Completed Test Requests : ' . $model->goal->getCompletedTasks($start_date, $end_date, 'Request') . PHP_EOL;
+        $model->others .= 'Completed Tickets: ' . $model->goal->getCompletedTasks($start_date, $end_date, 'Ticket') . PHP_EOL;
+        $model->others .= 'Completed Projects : ' . $model->goal->getCompletedProjects($start_date, $end_date) . PHP_EOL;
+        $model->others .= 'Not Sent Status : ' . $model->goal->getUserStatusNotSent($model->goal->user_id, $start_date, $end_date) . PHP_EOL;
+        $model->others .= 'Attendance : ' . $model->goal->getUserReviewAttendances($model->goal->user_id, $start_date, $end_date, true) . PHP_EOL;
+        $model->others .= 'Working Hour : ' . $model->goal->getReviewWorkingHours($model->goal->user_id, $start_date, $end_date) . PHP_EOL;
         if ($model->load($post)) {
             $model->state_id = Feedback::STATE_COMPLETED;
             $model->created_by_id = \Yii::$app->user->identity->id;

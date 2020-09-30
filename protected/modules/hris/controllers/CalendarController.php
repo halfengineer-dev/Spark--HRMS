@@ -107,7 +107,7 @@ class CalendarController extends TController
             $department = isset($model->user) ? $model->user->department : '';
             $event = new Event();
             $event->id = $model->id;
-            $event->title = "Birthday " . $model->full_name . '[' . $department . ']';
+            $event->title = $model->full_name . '[' . $department . ']';
             $event->url = $model->url;
             $event->start = date($cur_year . '-m-d', strtotime($model->date_of_birth));
             $event->backgroundColor = RandomColor::fromText($model);
@@ -199,7 +199,7 @@ class CalendarController extends TController
             $department = isset($model->employee) ? $model->employee->user->department : '';
             $event = new Event();
             $event->id = $model->id;
-            $event->title = "Review " . $model->employee->full_name . '[' . $department . ']';
+            $event->title = $model->employee->full_name . '[' . $department . ']';
             $event->url = $model->url;
             $event->start = date('Y-m-d', strtotime($model->next_review_date));
             $event->backgroundColor = RandomColor::fromText($model);

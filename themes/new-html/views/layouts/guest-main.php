@@ -45,6 +45,7 @@
                         <span class="menu-text">Home</span>
                         </a>
                      </li>
+                     <?php if(! defined('ENABLE_ERP')) {?>
                      <li class=""><a href="<?= Url::toRoute('/features');?>"
                         class="mega-link"> <span class="menu-text">Features</span></a></li>
                      <li class=""><a href="<?= Url::toRoute('/site/pricing');?>"
@@ -53,6 +54,7 @@
                         class="mega-link"> <span class="menu-text"> Blog</span></a></li>
                      <li class=""><a href="<?= Url::toRoute('/contact-us');?>"
                         class="mega-link"> <span class="menu-text">Contact Us</span></a></li>
+                        <?php } ?>
                      <li class=""><a
                         href="<?= Url::toRoute(Yii::$app->user->loginUrl);?>"
                         class="mega-link"> <span class="menu-text login">Login</span>

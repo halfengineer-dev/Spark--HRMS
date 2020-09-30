@@ -56,6 +56,15 @@ class PermissionController extends TController
                     ],
                     [
                         'actions' => [
+                            'all-permissions'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'IT'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'my',
 
                             'add',
@@ -152,6 +161,30 @@ class PermissionController extends TController
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
+        ]);
+    }
+    
+    public function actionAllPermissions()
+    {
+        $searchModel = new PermissionSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        
+        $dataProvider->query->andWhere([
+            'helpdesk_id' => 6
+        ]);
+        
+        $dataProvider->query->andWhere([
+            'not in',
+            't.state_id',
+            [
+                Permission::STATE_FIXED
+            ]
+        ]);
+        
+        $this->updateMenuItems();
+        return $this->render('all-permissions', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
