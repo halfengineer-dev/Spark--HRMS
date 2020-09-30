@@ -68,8 +68,7 @@ abstract class TBaseController extends Controller
                 $roaster = $user->profile->getCurrentRoaster();
                 if (! $user->hasRank(100000) && ! empty($roaster)) {
                     // check if user not local and onsite not set
-                    $ip = Yii::$app->getRequest()->getRemoteIP();
-  
+                    $ip = Yii::$app->getRequest()->getUserIP();
                     if (! StringHelper::startsWith($ip, '192.168') && ! $roaster->is_on_site) {
                         // Stopp access;
                         Yii::$app->user->logout();

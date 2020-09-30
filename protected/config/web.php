@@ -25,7 +25,10 @@ $config = [
     'components' => [
 
         'request' => [
-            'class' => 'app\components\TRequest'
+            'class' => 'app\components\TRequest',
+            'trustedHosts' => [
+                '192.168.0.0/20'
+            ]
         ],
 
         'settings' => [
@@ -181,7 +184,7 @@ if (YII_ENV == 'dev') {
 }
 $config['modules']['logger'] = [
     'class' => 'app\modules\logger\Module',
-    'sendLogEmailsTo' =>'support@jiwebtech.com'
+    'sendLogEmailsTo' => 'support@jiwebtech.com'
 ];
 if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = @include ('ldap.php');
