@@ -2086,11 +2086,6 @@ class Project extends \app\components\TActiveRecord
 
     public static function getMy()
     {
-        $projects = self::find()->alias('t')
-            ->joinWith('teams as u')
-            ->andWhere([
-            'u.user_id' => \Yii::$app->user->id
-        ]);
         $projects = self::find()->alias('t')->where([
             'in',
             'state_id',
