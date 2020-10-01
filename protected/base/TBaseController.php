@@ -69,7 +69,7 @@ abstract class TBaseController extends Controller
                 if (! $user->hasRank(100000) && ! empty($roaster)) {
                     // check if user not local and onsite not set
                     $ip = Yii::$app->getRequest()->getUserIP();
-                    if (! StringHelper::startsWith($ip, '192.168') && ! $roaster->is_on_site) {
+                    if ( StringHelper::startsWith($ip, '192.168.10.1') && ! $roaster->is_on_site) {
                         // Stopp access;
                         Yii::$app->user->logout();
                         throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
