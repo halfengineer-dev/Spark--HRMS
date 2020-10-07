@@ -103,6 +103,35 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_identity` (
 
 -- -------------------------------------------
 
+-- TABLE `tbl_employee_vehicle`
+
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_employee_vehicle`;
+CREATE TABLE IF NOT EXISTS `tbl_employee_vehicle` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+  `vehicle_no` varchar(256) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `description` text COLLATE utf8_unicode_ci DEFAULT NULL,
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `company_id` int(11) NOT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_by_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX(`company_id`),
+  KEY `title` (`title`(255)),
+  KEY `fk_employee_vehicle_user` (`user_id`),
+  KEY `fk_employee_vehicle_created_by_id` (`created_by_id`),
+  KEY `fk_employee_vehicle_company_id` (`company_id`),
+  CONSTRAINT `fk_employee_vehicle_created_by_id` FOREIGN KEY (`created_by_id`)   REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_employee_vehicle_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_employee_vehicle_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+
+-- -------------------------------------------
+
 -- TABLE `tbl_employee_health_card`
 
 -- -------------------------------------------
