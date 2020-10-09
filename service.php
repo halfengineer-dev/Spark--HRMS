@@ -31,6 +31,7 @@ while (1)
 		cmd($application, '/emailreader/email/clean');
 		cmd($application, '/emailreader/email/send');
 		cmd($application, '/massemailer/campaign/process');
+		cmd($application, '/gitlab/event');
 
 	sleep(1);
 }
