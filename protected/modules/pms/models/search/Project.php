@@ -88,16 +88,16 @@ class Project extends ProjectModel
         joinWith('type as ty')
             ->joinWith('company as c');
         // ->joinWith('manager as m');
-        if (! User::isAdmin()) {
-            $query->andWhere([
-                'not in',
-                't.type_id',
-                [
-                    5,
-                    6
-                ]
-            ]);
-        }
+//         if (! User::isAdmin()) {
+//             $query->andWhere([
+//                 'not in',
+//                 't.type_id',
+//                 [
+//                     5,
+//                     6
+//                 ]
+//             ]);
+//         }
         if (! User::hasRankGreaterThan(10000)) {
             $query->andWhere([
                 'is_archived' => self::IS_NOT_ARCHIVED
