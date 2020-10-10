@@ -16,12 +16,12 @@ use app\modules\employee\models\Vehicle;
 use app\modules\employee\models\search\Vehicle as VehicleSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
 use app\components\TPdfWriter;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * VehicleController implements the CRUD actions for Vehicle model.
@@ -41,7 +41,8 @@ class VehicleController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -50,14 +51,23 @@ class VehicleController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
-                            'export-pdf',
-                            'view',
                             'update',
-                            'clone',
+                            'clone'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'export-pdf',
                             'ajax',
-                            'mass'
+                            'view',
+                            'my'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -97,6 +107,31 @@ class VehicleController extends TController
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
+        ]);
+    }
+    public function actionMy()
+    {
+        $searchModel = new VehicleSearch();
+        $params = Yii::$app->request->queryParams;
+        
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+        
+        $dataProvider->query->andWhere([
+            'user_id' => Yii::$app->user->id
+        ]);
+        
+        $dataProvider->query->andFilterWhere([
+            'in',
+            'v.state_id',
+            [
+                Vehicle::STATE_ACTIVE
+            ]
+        ]);
+        
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -166,18 +201,17 @@ class VehicleController extends TController
             'model' => $model
         ]);
     }
+
     public function actionExportPdf()
     {
-        $model = Vehicle::findActive()
-        ->where([
+        $model = Vehicle::findActive()->where([
             'in',
             'type_id',
             [
                 Vehicle::TYPE_TWO_WHEELER
             ]
         ]);
-        $vehicle = Vehicle::findActive()
-        ->where([
+        $vehicle = Vehicle::findActive()->where([
             'in',
             'type_id',
             [

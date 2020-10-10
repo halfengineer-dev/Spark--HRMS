@@ -125,6 +125,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/pending', 'check-square', User::isUser()),
                 self::addMenu(Yii::t('app', 'Daily Status'), '//user-status/pending', 'list-alt', User::isUser()),
                 self::addMenu(Yii::t('app', 'TODO'), '//pms/team/my-todo', 'pencil', User::isUser()),
+                self::addMenu(Yii::t('app', 'Vehicles'), '//employee/vehicle/my', 'car', User::isUser()),
                 self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/today', 'calendar-o', User::isUser()),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request/pending', 'calendar', User::isUser()),
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', User::isUser()),

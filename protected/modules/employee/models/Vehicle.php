@@ -63,13 +63,13 @@ class Vehicle extends \app\components\TActiveRecord
     {
         return self::listData(Company::findActive()->all());
     }
-    
+
     public function getCompany()
     {
         $list = self::getCompanyOptions();
         return isset($list[$this->company_id]) ? $list[$this->company_id] : 'Not Defined';
     }
-    
+
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -81,9 +81,9 @@ class Vehicle extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-    
+
     const TYPE_TWO_WHEELER = 0;
-    
+
     const TYPE_FOUR_WHEELER = 1;
 
     public static function getStateOptions()
@@ -113,14 +113,13 @@ class Vehicle extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    
     public function getCompanies()
     {
         return $this->hasOne(Company::className(), [
             'id' => 'company_id'
         ]);
     }
-    
+
     public static function getActionOptions()
     {
         return [
@@ -301,7 +300,7 @@ class Vehicle extends \app\components\TActiveRecord
             'id' => 'user_id'
         ]);
     }
-    
+
     public function getUserDetail()
     {
         return $this->hasOne(User::className(), [
@@ -444,7 +443,7 @@ class Vehicle extends \app\components\TActiveRecord
             $model->vehicle_no = isset($item['vehicle_no']) ? $item['vehicle_no'] : $faker->text(10);
 
             $model->description = isset($item['description']) ? $item['description'] : $faker->text;
-            
+
             $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
@@ -457,11 +456,15 @@ class Vehicle extends \app\components\TActiveRecord
     {
         if (User::isAdmin())
             return true;
+
         if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
             return true;
         }
+        if (User::hasRankGreaterThan('100')) {
+            return true;
+        }
 
-        return User::isUser();
+        return parent::isAllowed();
     }
 
     public function afterSave($insert, $changedAttributes)

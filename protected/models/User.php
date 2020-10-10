@@ -65,6 +65,7 @@ use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use app\modules\gitlab\models\Node;
 use yii\db\Expression;
+use app\modules\employee\models\Vehicle;
 
 /**
  * This is the model class for table "tbl_user".
@@ -115,7 +116,7 @@ use yii\db\Expression;
  * @property AttendanceLeaveRequest[] $attendanceLeaveRequests
  * @property WikiDocument[] $wikiDocuments
  */
-class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper
+class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper 
 {
     use LdapUserTrait;
 
@@ -2940,7 +2941,21 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ]
         ]);
     }
-
+    
+    public function getVehicles()
+    {
+        $vehicle = Vehicle::find()->where([
+            'user_id' => $this->id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Vehicle :: STATE_ACTIVE
+            ]
+        ]);
+        return $vehicle;
+    }
+    
     /**
      *
      * @return \yii\db\ActiveQuery

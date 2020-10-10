@@ -51,6 +51,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model);
                 $this->context->addPanel('Projects', 'pmsProjects', 'Project', $model);
                 $this->context->addPanel('Tasks', 'tasks', 'Task', $model, null, false);
+                $this->context->addPanel('Vehicles', 'vehicles', 'Vehicle', $model, null, false);
                 $this->context->addPanel('Project Status', 'pmsProjectStatuses', 'ProjectStatus', $model, null, false);
                 $this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model);
                 $this->context->addPanel('Project Feedback', 'pmsClientFeedbacks', 'ClientFeedback', $model, null, false);
