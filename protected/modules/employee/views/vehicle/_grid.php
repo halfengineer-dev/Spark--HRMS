@@ -19,7 +19,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'vehicle-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'vehicle-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -34,23 +34,24 @@ echo TGridView::widget([
                 'attribute' => 'company_id',
                 'filter' => isset($searchModel) ? $searchModel->getCompanyOptions() : null,
                 'value' => function ($data) {
-                return $data->getCompany();
+                    return $data->getCompany();
                 }
-                ],
+            ],
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('user_id');
-                }
-                ],
+                    return $data->getRelatedDataLink('user_id');
+                },
+                'visible' => User::hasDepartment('HR') 
+            ],
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                return $data->getType();
+                    return $data->getType();
                 }
-                ],
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -70,7 +71,8 @@ echo TGridView::widget([
 
             [
                 'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
+                'header' => '<a>Actions</a>',
+                'visible' => User::hasDepartment('HR')
             ]
         ]
     ]);
