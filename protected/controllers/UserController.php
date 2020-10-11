@@ -425,12 +425,12 @@ class UserController extends TController
             if (\Yii::$app->request->isAjax) {
                 return true;
             }
-            \Yii::$app->getSession()->setFlash('success', \Yii::t('app', 'File Deleted Successfully.'));
+            \Yii::$app->getSession()->setFlash('success', \Yii::t('app', 'User Deleted Successfully.'));
             return $this->redirect([
                 'index'
             ]);
         }
-        return $this->render('delete', [
+        return $this->render('final-delete', [
             'model' => $model
         ]);
     }
@@ -491,20 +491,20 @@ class UserController extends TController
             'model' => $model
         ]);
     }
-
+    
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-
+        
         if (\yii::$app->request->post()) {
-
+            
             // $model->delete();
             $model->state_id = User::STATE_DELETED;
             $model->save();
             if (\Yii::$app->request->isAjax) {
                 return true;
             }
-
+            
             return $this->redirect([
                 'index'
             ]);
@@ -513,7 +513,8 @@ class UserController extends TController
             'model' => $model
         ]);
     }
-
+    
+  
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';

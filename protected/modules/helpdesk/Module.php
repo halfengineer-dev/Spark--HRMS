@@ -126,4 +126,15 @@ class Module extends TModule
         });
         return $data;
     }
+    
+    public static function beforeDelete($user_id)
+    {
+        Ticket::deleteRelatedAll([
+            'created_by_id' => $user_id
+        ]);
+        Permission::deleteRelatedAll([
+            'created_by_id' => $user_id
+        ]);
+    }
+    
 }

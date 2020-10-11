@@ -13,6 +13,7 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
 use app\models\User;
+use app\modules\pms\models\ProjectStatus;
 
 /**
  * pms module definition class
@@ -68,6 +69,10 @@ class Module extends TModule
         ]);
 
         Timer::deleteRelatedAll([
+            'created_by_id' => $user_id
+        ]);
+        
+        ProjectStatus::deleteRelatedAll([
             'created_by_id' => $user_id
         ]);
     }

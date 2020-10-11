@@ -63,6 +63,10 @@ class Module extends TModule
         Event::deleteRelatedAll([
             'user_id' => $user_id
         ]);
+        
+        AccessCard::deleteRelatedAll([
+            'user_id' => $user_id
+        ]);
     }
 
     public static function transfer($from_user_id, $to_user_id = null, $softdelete = false)

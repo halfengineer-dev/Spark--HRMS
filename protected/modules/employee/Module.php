@@ -50,14 +50,15 @@ class Module extends TModule
     }
     public static function beforeDelete($user_id)
     {
-        Profile::deleteRelatedAll([
-            'id' => $user_id
-        ]);
+
         AwardType::deleteRelatedAll([
             'created_by_id' => $user_id
         ]);
         Designation::deleteRelatedAll([
             'created_by_id' => $user_id
+        ]);
+        Profile::deleteRelatedAll([
+            'id' => $user_id
         ]);
 
     }
