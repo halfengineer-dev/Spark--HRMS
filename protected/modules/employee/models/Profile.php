@@ -866,7 +866,13 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
             'employee_id' => $this->id
         ]);
         Roaster::deleteRelatedAll([
-            'employee_id' => $this->id
+            'user_id' => $this->id
+        ]);
+        AccessCard::deleteRelatedAll([
+            'user_id' => $this->id
+        ]);
+        Vehicle::deleteRelatedAll([
+            'user_id' => $this->id
         ]);
         return true;
     }

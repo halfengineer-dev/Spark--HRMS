@@ -7,6 +7,8 @@ namespace app\modules\hris;
 use app\components\TController;
 use app\components\TModule;
 use app\models\User;
+use app\modules\hris\models\Claim;
+use app\modules\hris\models\Fine;
 /**
  * hris module definition class
  */
@@ -32,6 +34,15 @@ class Module extends TModule
         return __DIR__ . '/db/install.sql';
     }
     
+    public static function beforeDelete($user_id)
+    {
+        Claim::deleteRelatedAll([
+            'created_by_id' => $user_id
+        ]);
+        Fine::deleteRelatedAll([
+            'created_by_id' => $user_id
+        ]);
+    }
     
    /* public static function getRules()
     {

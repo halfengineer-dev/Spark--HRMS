@@ -116,7 +116,7 @@ use app\modules\employee\models\Vehicle;
  * @property AttendanceLeaveRequest[] $attendanceLeaveRequests
  * @property WikiDocument[] $wikiDocuments
  */
-class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper 
+class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper
 {
     use LdapUserTrait;
 
@@ -235,7 +235,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
         return $query;
     }
-   
+
     public static function getActiveUsers()
     {
         return self::listData(User::findActive()->orderBy('full_name ASC')
@@ -878,14 +878,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $this->softDelete();
 
-        if (! parent::beforeDelete()) {
-            return false;
-        }
         if ($this->id == \Yii::$app->user->id)
             return false;
 
         if (self::find()->count() <= 1)
             return false;
+
+        if (! parent::beforeDelete()) {
+            return false;
+        }
 
         LoginHistory::deleteRelatedAll([
             'user_id' => $this->id
@@ -899,20 +900,24 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'created_by_id' => $this->id
         ]);
 
+        \app\modules\announcement\Module::beforeDelete($this->id);
+        \app\modules\favorite\Module::beforeDelete($this->id);
+        \app\modules\helpdesk\Module::beforeDelete($this->id);
+        \app\modules\pms\Module::beforeDelete($this->id);
+        \app\modules\hris\Module::beforeDelete($this->id);
+         \app\modules\poll\Module::beforeDelete($this->id);
+        \app\modules\review\Module::beforeDelete($this->id);
+        
+        \app\modules\training\Module::beforeDelete($this->id);
+        // \app\modules\company\Module::beforeDelete($this->id);
+
+        \app\modules\attendance\Module::beforeDelete($this->id);
         \app\modules\wiki\Module::beforeDelete($this->id);
         \app\modules\comment\Module::beforeDelete($this->id);
         \app\modules\help\Module::beforeDelete($this->id);
         \app\modules\massemailer\Module::beforeDelete($this->id);
         \app\modules\emailreader\Module::beforeDelete($this->id);
         \app\modules\employee\Module::beforeDelete($this->id);
-        \app\modules\attendance\Module::beforeDelete($this->id);
-        \app\modules\announcement\Module::beforeDelete($this->id);
-        \app\modules\favorite\Module::beforeDelete($this->id);
-        \app\modules\helpdesk\Module::beforeDelete($this->id);
-        \app\modules\pms\Module::beforeDelete($this->id);
-        // \app\modules\poll\Module::beforeDelete($this->id);
-        \app\modules\review\Module::beforeDelete($this->id);
-        // \app\modules\company\Module::beforeDelete($this->id);
 
         return true;
     }
@@ -2941,7 +2946,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ]
         ]);
     }
-    
+
     public function getVehicles()
     {
         $vehicle = Vehicle::find()->where([
@@ -2950,12 +2955,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'in',
             'state_id',
             [
-                Vehicle :: STATE_ACTIVE
+                Vehicle::STATE_ACTIVE
             ]
         ]);
         return $vehicle;
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -3167,8 +3172,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'state_id'
             ]);
         }
-
-        $this->profile->softDelete();
+        if ($this->profile) {
+            $this->profile->softDelete();
+        }
 
         $this->state_id = User::STATE_DELETED;
         $this->updateAttributes([
