@@ -35,6 +35,8 @@ use app\modules\asset\models\Log;
  * @property integer $state_id
  * @property string $conclusion
  * @property integer $priority_id
+ * @property string $planned_start_date
+ * @property string $planned_end_date
  * @property string $start_date
  * @property string $end_date
  * @property integer $estimated_time

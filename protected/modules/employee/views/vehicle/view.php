@@ -1,6 +1,7 @@
 <?php
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Vehicle */
 $this->params['breadcrumbs'][] = [
@@ -67,10 +68,11 @@ echo \app\components\TDetailView::widget([
          <?php  echo $model->description;?>
          <?php
 
-echo UserAction::widget([
+             echo UserAction::widget([
             'model' => $model,
             'attribute' => 'state_id',
-            'states' => $model->getStateOptions()
+            'states' => $model->getStateOptions(),
+            'visible' => User::isAdmin() || User::hasDepartment("HR")
         ]);
         ?>
       </div>
