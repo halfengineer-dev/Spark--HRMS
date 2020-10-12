@@ -31,6 +31,8 @@ use yii\helpers\Html;
  * @property integer $state_id
  * @property string $conclusion
  * @property integer $priority_id
+ * @property string $planned_start_date
+ * @property string $planned_end_date
  * @property string $start_date
  * @property string $end_date
  * @property string $expired_date
@@ -47,7 +49,7 @@ class Permission extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) 'Permission-' . $this->id . ':' . $this->title . ' [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
+        return (string) 'Permission-' . $this->id . ':' . $this->title . ' [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->planned_end_date)) . '] ';
     }
 
     public static function getHelpdeskOptions()
