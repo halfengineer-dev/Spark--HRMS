@@ -59,8 +59,8 @@ cmd($application, 'finance/bank/sync-all');
 cmd($application, 'payroll/process/summary');
 
 // Report
- cmd($application, 'report/assignment/daily');
- cmd($application, 'report/timer/summary');
+cmd($application, 'report/assignment/daily');
+cmd($application, 'report/timer/summary');
 
 // qa
 cmd($application, 'qa/request/report');
@@ -74,3 +74,6 @@ cmd($application, 'helpdesk/timer/expire-tickets');
 cmd($application, 'helpdesk/timer/expire-permissions');
 
 cmd($application, 'backup/timer');
+
+// clear cache and runtime
+cmd($application, 'clear/index');
