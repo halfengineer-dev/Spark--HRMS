@@ -105,13 +105,12 @@ class LoginForm extends Model
                 return false;
             }
             if (defined('ENABLE_LDAP')) {
-                return $user->ldapValidatePassowrd($this->password);
+                $user->ldapValidatePassowrd($this);
             } else if (! $user->validatePassword($this->password)) {
                 $this->addError($attribute, 'Incorrect email or password.');
             }
-
-            return ! $this->hasErrors();
         }
+        return ! $this->hasErrors();
     }
 
     /**
