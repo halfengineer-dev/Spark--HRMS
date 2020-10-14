@@ -59,21 +59,18 @@ cmd($application, 'finance/bank/sync-all');
 cmd($application, 'payroll/process/summary');
 
 // Report
-// cmd($application, 'report/assignment/daily');
-// cmd($application, 'report/timer/summary');
+ cmd($application, 'report/assignment/daily');
+ cmd($application, 'report/timer/summary');
 
 // qa
 cmd($application, 'qa/request/report');
 
 // review
-
 cmd($application, 'review/timer/pending-reviews');
 
 // Helpdesk
 cmd($application, 'helpdesk/timer/reminder');
 cmd($application, 'helpdesk/timer/expire-tickets');
 cmd($application, 'helpdesk/timer/expire-permissions');
-
-cmd($application, 'clear/email-queue');
 
 cmd($application, 'backup/timer');
