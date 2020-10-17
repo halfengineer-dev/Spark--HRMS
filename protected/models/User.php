@@ -905,9 +905,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         \app\modules\helpdesk\Module::beforeDelete($this->id);
         \app\modules\pms\Module::beforeDelete($this->id);
         \app\modules\hris\Module::beforeDelete($this->id);
-         \app\modules\poll\Module::beforeDelete($this->id);
+        \app\modules\poll\Module::beforeDelete($this->id);
         \app\modules\review\Module::beforeDelete($this->id);
-        
+
         \app\modules\training\Module::beforeDelete($this->id);
         // \app\modules\company\Module::beforeDelete($this->id);
 
@@ -1308,8 +1308,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public static function findByUsername($username)
     {
-        if (! strstr($username, '@')) {
-            $username = $username . '@' . ENABLE_LDAP;
+        if (defined('ENABLE_LDAP')) {
+            if (! strstr($username, '@')) {
+                $username = $username . '@' . ENABLE_LDAP;
+            }
         }
         return static::findByEmail($username);
     }
