@@ -1,5 +1,4 @@
 <?php
-
 require 'common.php';
 
 $config = require (DB_CONFIG_PATH . '/console.php');
@@ -24,13 +23,20 @@ function cmd($application, $cmd)
     }
 }
 
-while (1)
-{
-		cmd($application, '/emailreader/email/read');
-		cmd($application, '/emailreader/email/sync');
-		cmd($application, '/emailreader/email/clean');
-		cmd($application, '/emailreader/email/send');
-		cmd($application, '/massemailer/campaign/process');
-
-	sleep(1);
+while (1) {
+    if (Yii::$app->hasModule('emailreader')) {
+        cmd($application, '/emailreader/email/read');
+        cmd($application, '/emailreader/email/sync');
+        cmd($application, '/emailreader/email/clean');
+        cmd($application, '/emailreader/email/send');
+        cmd($application, '/massemailer/campaign/process');
+    }
+    else {
+        cmd($application, '/email/send');
+    }
+    if (Yii::$app->hasModule('massemailer')) {
+      
+        cmd($application, '/massemailer/campaign/process');
+    }
+    sleep(1);
 }
