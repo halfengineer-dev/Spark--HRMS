@@ -61,7 +61,7 @@ abstract class TBaseController extends Controller
     public function beforeAction($action)
     {
         $this->layout = 'main';
-        if (! Yii::$app->user->isGuest && YII_ENV == 'prod') {
+        if (YII_ENV == 'prod' && defined('ENABLE_LDAP') && ! Yii::$app->user->isGuest) {
 
             $user = Yii::$app->user->identity;
             if (! empty($user) && ! empty($user->profile)) {
@@ -69,7 +69,7 @@ abstract class TBaseController extends Controller
                 if (! $user->hasRank(100000) && ! empty($roaster)) {
                     // check if user not local and onsite not set
                     $ip = Yii::$app->getRequest()->getUserIP();
-                    if ( StringHelper::startsWith($ip, '192.168.10.1') && ! $roaster->is_on_site) {
+                    if (StringHelper::startsWith($ip, '192.168.10.1') && ! $roaster->is_on_site) {
                         // Stopp access;
                         Yii::$app->user->logout();
                         throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
@@ -179,10 +179,10 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Categories'), '//todo/category', 'lock', User::isAdmin())
             ])
         ];
-        if (yii::$app->hasModule('company')) {
+        if (Yii::$app->hasModule('company')) {
             $nav_left['company'] = \app\modules\company\Module::subNav();
         }
-        if (yii::$app->hasModule('pms')) {
+        if (Yii::$app->hasModule('pms')) {
             $nav_left['pms'] = self::addMenu(Yii::t('app', 'PMS'), '#', 'bars ', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Home'), '//pms', 'home', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project', 'th', User::hasRankGreaterThan(9000)),
@@ -304,8 +304,8 @@ abstract class TBaseController extends Controller
             $nav_left['training'] = \app\modules\training\Module::subNav();
         if (yii::$app->hasModule('wiki'))
             $nav_left['wiki'] = \app\modules\wiki\Module::subNav();
-        // if (yii::$app->hasModule('fileshare'))
-        // $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
+        if (yii::$app->hasModule('fileshare'))
+            $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
 
         if (yii::$app->hasModule('help')) {
             $nav_left['help'] = self::addMenu(\Yii::t('app', 'Help'), '#', 'key ', User::isUser(), [

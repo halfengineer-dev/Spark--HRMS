@@ -56,8 +56,10 @@ cmd($application, 'attendance/record/cancel-leave');
 // Finance
 cmd($application, 'finance/currency/sync');
 cmd($application, 'finance/bank/sync-all');
-cmd($application, 'payroll/process/summary');
 
+if (Yii::$app->hasModule('payroll')) {
+    cmd($application, 'payroll/process/summary');
+}
 // Report
 cmd($application, 'report/assignment/daily');
 cmd($application, 'report/timer/summary');
