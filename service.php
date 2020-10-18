@@ -38,5 +38,5 @@ while (1) {
       
         cmd($application, '/massemailer/campaign/process');
     }
-    sleep(1);
+    sleep(30);
 }
