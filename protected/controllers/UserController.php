@@ -645,7 +645,7 @@ class UserController extends TController
             $model->last_password_change = date('Y-m-d h:i:s');
             $model->generateAuthKey();
             if ($model->save()) {
-
+                $msg = 'Password changed.';
                 if (defined('ENABLE_LDAP')) {
                     $msg = $model->ldapChangePassword($newModel->oldPassword, $newModel->newPassword);
                 }

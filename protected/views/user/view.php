@@ -64,10 +64,14 @@ $this->params['breadcrumbs'][] = (string) $model;
                 $this->context->addPanel('Skills', 'skills', 'Skill', $model);
                 $this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
                 $this->context->addPanel('Feeds', 'myFeeds', 'Feed', $model);
-                $this->context->addPanelUrl('Payslips', Url::toRoute([
-                    'payroll/payslip/index',
-                    'id' => $model->id
-                ]));
+
+                if (Yii::$app->hasModule('payroll')) {
+                    $this->context->addPanelUrl('Payslips', Url::toRoute([
+                        'payroll/payslip/index',
+                        'id' => $model->id
+                    ]));
+                }
+
                 $this->context->endPanel();
                 ?>
                </div>

@@ -33,6 +33,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
 use yii\helpers\Url;
+use yii\web\NotFoundHttpException;
 
 class ReportController extends TController
 {
@@ -550,7 +551,11 @@ class ReportController extends TController
         $asc_dates[] = $date;
         // $asc_dates = array_unique($asc_dates);
 
-        $pcs = Department::findByTitle('PC')->getUsers();
+        $dep = Department::findByTitle('PC');
+        if ($dep == null) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
+        $pcs = $dep->getUsers();
 
         $series = [];
 
@@ -564,18 +569,18 @@ class ReportController extends TController
             $series[$pc->id]['paid'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
 
             $q = Task::getTasksPerUsersQuery($asc_dates, null, $company_id, $pc->id);
-           // $cn = $q->count();
+            // $cn = $q->count();
             $hn = floor($q->sum('estimated_time') / 3600);
 
-          //  $series[$pc->id]['New (Count)'] = $cn;
+            // $series[$pc->id]['New (Count)'] = $cn;
             $series[$pc->id]['New (Hours)'] = $hn;
 
             // Completed
             $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_UNDERREVIEW, $company_id, $pc->id);
-           // $cn = $q->count();
+            // $cn = $q->count();
             $hn = floor($q->sum('actual_time') / 3600);
 
-           // $series[$pc->id]['Completed (Count)'] = $cn;
+            // $series[$pc->id]['Completed (Count)'] = $cn;
             $series[$pc->id]['Completed (Hours)'] = $hn;
 
             $q = ProjectStatus::getDailyTimeQuery($asc_dates, $company_id, null, $pc->id);
@@ -588,10 +593,10 @@ class ReportController extends TController
 
             // Pending
             $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_INPROGRESS, $company_id, $pc->id);
-          //  $cn = $q->count();
+            // $cn = $q->count();
             $hn = floor($q->sum('estimated_time') / 3600);
 
-          //  $series[$pc->id]['Pending (Count)'] = $cn;
+            // $series[$pc->id]['Pending (Count)'] = $cn;
             $series[$pc->id]['Pending (Hours)'] = $hn;
         }
         $pcInvoiceData = new ArrayDataProvider([
