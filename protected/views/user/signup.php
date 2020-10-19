@@ -32,7 +32,7 @@ use yii\helpers\Html;
                <?=$form->field ( $model, 'email', [ 'template' => '{input}{error}' ] )->textInput ( [ 'maxlength' => true,'placeholder' => 'Email' ] )->label ( false )?>
                <?=$form->field ( $model, 'password', [ 'template' => '{input}{error}' ] )->passwordInput ( [ 'maxlength' => true,'placeholder' => 'Password' ] )->label ( false )?>
                <?=$form->field ( $model, 'confirm_password', [ 'template' => '{input}{error}' ] )->passwordInput ( [ 'maxlength' => true,'placeholder' => 'Confirm Password' ] )->label ( false )?>
-               <?=Html::submitButton ( 'Signup', [ 'class' => 'btn btn-lg btn-primary btn-block btn-signin','name' => 'signup-button' ] )?>
+               <?=Html::submitButton ( 'Signup', [ 'class' => 'btn btn-block btn-theme','name' => 'signup-button' ] )?>
                <!-- /form -->
                <?php TActiveForm::end(); ?>
             </div>
@@ -43,21 +43,21 @@ use yii\helpers\Html;
             <div class="content-bottom">
                <div class="content-bottom">
                   <h4>
-                     <span class="mr-2"><i class="pe-icon pe-7s-network "></i></span> 
+                     <span class="mr-2"><i class="fa fa-users"></i></span> 
                      <span>Artificial Intelligence based Software </span>
                   </h4>
                   <p class="style"> Artificial Intelligence helps HRs to parse Projects of the candidates as per the qualifications and experience required for the vacancy. </p>
                </div>
                <div class="content-bottom">
                   <h4>
-                     <span class="mr-2"><i class="pe-icon pe-7s-paperclip"></i></span><span> Automatic Attachment Download </span>
+                     <span class="mr-2"><i class="fa fa-download"></i></span><span> Automatic Attachment Download </span>
                   </h4>
                   <p class="style"> Automatically downloads the attachment of the candidates along with Projects to save time and efforts of the HRs.
                   </p>
                </div>
                <div class="content-bottom">
                   <h4>
-                     <span class="mr-2"><i class="pe-icon pe-7s-check "></i></span>  
+                     <span class="mr-2"><i class="fa fa-list"></i></span>  
                      <span>Advanced Applicant Tracking </span>
                   </h4>
                   <p class="style">System that keeps track of all the applicants and sorts them for you on the basis of educational qualification, training, interview and many more factors.</p>
