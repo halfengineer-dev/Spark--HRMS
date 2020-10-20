@@ -164,7 +164,7 @@ class TDefaultData
         User::addData([
             [
                 'full_name' => 'admin',
-                'email' => 'admin@toxsltech.com',
+                'email' => 'admin@promis.one',
                 'role_id' => User::ROLE_ADMIN,
                 'password' => 'admin@123'
             ]
@@ -417,32 +417,14 @@ class TDefaultData
         ]);
         Company::addData([
             [
-                'title' => 'ToXSL',
-                'legal_name' => 'ToXSL Technologies Private Limited',
+                'title' => 'jiWebTech',
+                'legal_name' => 'jiWebTech Technologies LLP',
                 'address' => 'C-127, 2nd Floor, Phase 8 Industrial Area, Mohali, Punjab 160071',
                 'country' => 'India',
                 
             ]
         ]);
-        Machine::addData([
-            [
-                'title' => "Gate 1",
-                'gate_no' => 1,
-                'company_id' => 1,
-                'ip_address' => '192.168.10.115',
-                'unique_id' => '192.168.10.115',
-                'message' => "No one in the brief history of computing has ever written a piece of perfect software. It\'s unlikely that you\'ll be the first."
-            ],
-            [
-                'title' => "Gate 2",
-                'gate_no' => 2,
-                'company_id' => 1,
-                'ip_address' => '192.168.10.116',
-                'unique_id' => '192.168.10.116',
-                'message' => "Every great developer you know got there by solving problems they were unqualified to solve until they actually did it."
-            ]
-        ]);
-
+        
         User::log(__FUNCTION__ . "End");
     }
 }
