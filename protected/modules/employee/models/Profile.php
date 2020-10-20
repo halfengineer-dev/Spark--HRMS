@@ -663,7 +663,9 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
 
     public function getCurrentPackage()
     {
-        return $this->getPackages()->one();
+        return $this->getPackages()
+            ->active()
+            ->one();
     }
 
     public function getProfileImage()
