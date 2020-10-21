@@ -94,6 +94,7 @@ class UserController extends TController
                             'signup',
                             'recover',
                             'resetpassword',
+                            'login-user',
                             'profileImage',
                             'download',
                             'add-admin',
@@ -275,15 +276,14 @@ class UserController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load(Yii::$app->request->post())) {
-            // $model->state_id = User::STATE_ACTIVE;
             $model->saveUploadedFileModel($model, 'profile_file');
 
             if ($model->validate() && $model->ldapAddUser()) {
                 $model->generatePasswordResetToken();
-                $model->sendRegistrationMailtoAdmin();
-                $model->sendRegistrationMailtoUser();
                 $model->setPassword($model->password);
                 if ($model->save()) {
+                     $model->sendRegistrationMailtoAdmin();
+                    $model->sendRegistrationMailtoUser();
                     Yii::$app->getSession()->setFlash('success', ' User Added Successfully.');
                     return $this->redirect($model->getUrl());
                 }
@@ -369,7 +369,25 @@ class UserController extends TController
             'model' => $newModel
         ]);
     }
-
+    
+    public function actionLoginUser($id)
+    {
+        $user = User::find()->where([
+            'activation_key' => $id
+        ])->one();
+        if (! empty($user)) {
+            $user->state_id = User::STATE_ACTIVE;
+            if ($user->save()) {
+                \Yii::$app->user->login($user, 3600 * 24 * 30);
+                return $this->redirect([
+                    '/dashboard'
+                ]);
+            }
+        } else {
+            \Yii::$app->getSession()->setFlash('expired', 'Token is Expired Please Resend Again');
+        }
+    }
+    
     /**
      * Updates an existing User model.
      * If update is successful, the browser will be redirected to the 'view' page.
