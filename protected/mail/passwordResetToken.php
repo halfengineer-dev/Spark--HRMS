@@ -10,11 +10,20 @@ use yii\helpers\Html;
 
 $resetLink = $user->getResetUrl ();
 ?>
+<?= $this->render ( 'header.php' );?>
 
-<tr>
-	<td style="padding: 20px 40px;">
-		 <h3 style="margin: 0; font-weight: 700; font-size: 20px; margin-bottom: 20px;" class="name">Hello <?php echo  Html::encode($user->full_name) ?>,</h3>
-		 <p>Follow the link below to reset your password:</p>
-		<p><?= Html::a(Html::encode($resetLink), $resetLink) ?></p>
-	</td>
-</tr>
+  <tr>
+                  <td style="padding: 20px 40px">
+                    <p style="text-align: left;">Hello <?php echo  Html::encode($user->full_name) ?>,</p>
+                    <p style="text-align: left;">We've received a request to reset your password. Click on the button below to reset it.</p>
+                    <p style="margin: 20px 0px">
+                    <a href="<?= $resetLink?>" style="display: inline-block;padding:10px 20px; font-size: 17px;color: #fff;background:#1473a0;border-radius: 5px;text-decoration: none"> Reset Password</a>
+                  </p>
+                    <p>If the above link does not work, click on the below link.</p>
+                    <p><?= Html::a(Html::encode($resetLink), $resetLink) ?></a></p>
+                 </td>
+              </tr>
+
+<?= $this->render ( 'footer.php' );?>
+
+
