@@ -1352,16 +1352,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     
     public function getVerified()
     {
-        if ($this->activation_key == null) {
-            $this->generateAuthKey();
-            $this->updateAttributes([
-                'activation_key'
-            ]);
-        }
-        
         return Yii::$app->urlManager->createAbsoluteUrl([
             'user/login-user',
-            'id' => $this->activation_key
+            'token' => $this->activation_key
         ]);
     }
 
@@ -1590,8 +1583,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $email = $this->email;
         $sub = "Welcome! Your new account is ready " . \Yii::$app->name;
         $message = TEmailTemplateHelper::renderFile('@app/mail/sendPassword.php', [
-            'user' => $this,
-            'pass' => $this->password
+            'user' => $this
         ]);
         EmailQueue::add([
             'to' => $email,
