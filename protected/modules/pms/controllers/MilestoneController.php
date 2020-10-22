@@ -54,17 +54,18 @@ class MilestoneController extends TController
                         'actions' => [
                             'add',
                             'update',
-                            'clone',
-                            'index'
+                            'clone'
                         ],
                         'allow' => true,
                         'ranks' => [
                             '>=9000'
                         ]
                     ],
+                   
                     [
                         'actions' => [
-                            'view'
+                            'view',
+                            'index'
                         ],
                         'allow' => true,
                         'roles' => [
