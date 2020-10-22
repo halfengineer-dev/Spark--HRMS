@@ -18,7 +18,6 @@ use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\EmailQueue;
 use app\models\LoginForm;
-use app\models\User;
 use app\models\UserRole;
 use app\models\UserTransferForm;
 use app\models\search\User as UserSearch;
@@ -27,6 +26,7 @@ use yii\imagine\Image;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
+use app\models\User;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -370,23 +370,32 @@ class UserController extends TController
         ]);
     }
     
-    public function actionLoginUser($id)
+    public function actionLoginUser($token)
     {
-        $user = User::find()->where([
-            'activation_key' => $id
-        ])->one();
-        if (! empty($user)) {
-            $user->state_id = User::STATE_ACTIVE;
-            if ($user->save()) {
-                \Yii::$app->user->login($user, 3600 * 24 * 30);
-                return $this->redirect([
-                    '/dashboard'
-                ]);
-            }
+        $this->layout = 'guest-main';
+        $model = User::findByPasswordResetToken($token);
+        if (! ($model)) {
+            \Yii::$app->session->setFlash('error', 'This URL is expired.');
         } else {
-            \Yii::$app->getSession()->setFlash('expired', 'Token is Expired Please Resend Again');
+            
+            $model->removePasswordResetToken();
+            $model->generateAuthKey();
+            
+            if ($model->save()) {
+                \Yii::$app->session->setFlash('success', 'Login successfully.');
+                \Yii::$app->user->login($model, 3600 * 24 * 30);
+                return $this->redirect([
+                    'changepassword'
+                ]);
+            } else {
+                \Yii::$app->session->setFlash('error', 'Error while saving  .');
+            }
         }
+        return $this->redirect([
+            'login'
+        ]);
     }
+    
     
     /**
      * Updates an existing User model.
@@ -644,8 +653,11 @@ class UserController extends TController
         return Yii::$app->response->sendFile($file);
     }
 
-    public function actionChangepassword($id)
+    public function actionChangepassword($id = null )
     {
+        if ($id == null) {
+            $id = Yii::$app->user->id;
+        }
         $this->layout = 'main';
         $model = $this->findModel($id);
         if (! ($model->isAllowed()))
