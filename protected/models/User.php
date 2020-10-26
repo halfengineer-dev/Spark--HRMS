@@ -67,6 +67,7 @@ use app\modules\gitlab\models\Node;
 use yii\db\Expression;
 use app\modules\employee\models\Vehicle;
 use app\components\helpers\TEmailTemplateHelper;
+use app\modules\comment\models\Comment;
 
 /**
  * This is the model class for table "tbl_user".
@@ -893,6 +894,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'user_id' => $this->id
         ]);
 
+        Comment::deleteRelatedAll([
+            'created_by_id' => $this->id
+        ]);
+
+        File::deleteRelatedAll([
+            'created_by_id' => $this->id
+        ]);
+        
         Feed::deleteRelatedAll([
             'created_by_id' => $this->id
         ]);
@@ -901,10 +910,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'created_by_id' => $this->id
         ]);
 
+        \app\modules\pms\Module::beforeDelete($this->id);
+
         \app\modules\announcement\Module::beforeDelete($this->id);
         \app\modules\favorite\Module::beforeDelete($this->id);
         \app\modules\helpdesk\Module::beforeDelete($this->id);
-        \app\modules\pms\Module::beforeDelete($this->id);
         \app\modules\hris\Module::beforeDelete($this->id);
         \app\modules\poll\Module::beforeDelete($this->id);
         \app\modules\review\Module::beforeDelete($this->id);
@@ -1349,7 +1359,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'token' => $this->activation_key
         ]);
     }
-    
+
     public function getVerified()
     {
         return Yii::$app->urlManager->createAbsoluteUrl([
@@ -1592,6 +1602,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'html' => $message
         ], true);
     }
+
     public function getLoginUrl()
     {
         return Yii::$app->urlManager->createAbsoluteUrl([
