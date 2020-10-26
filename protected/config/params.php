@@ -5,7 +5,7 @@
  */
 return [
     'company' => 'jiWeb Technologies LLP',
-    'adminEmail' => 'promis@jiwebtech.com',
+    'adminEmail' => 'alerts@promis.one',
     'companyUrl' => 'https://www.jiwebtech.com',
     'companyAddress' => 'C-127, 4th floor, Phase 8, Industrial Area, Sector 72, Mohali, Punjab',
     'facebook' => 'https://www.facebook.com/promis.one/',
@@ -15,8 +15,6 @@ return [
     'user.passwordResetTokenExpire' => 3600,
     'user.passwordchangeExpireDays' => 180, // days
     //'domain' => 'promis.one',
-    'extBaseUrl' => 'http://192.168.10.33/',
+    //'extBaseUrl' => 'http://192.168.10.33/',
     'bug-report-link' => 'http://192.168.10.33/helpdesk/ticket/category/6',
-    'bsVersion' => '4.3.1',
-    'bsDependencyEnabled' => false,  
 ];
