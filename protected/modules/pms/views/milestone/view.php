@@ -58,11 +58,6 @@ $this->params['breadcrumbs'][] = (string) $model;
             /*'description:html',*/
             [
                 'attribute' => 'amount',
-                'value' => $model->amountCurrency,
-                'visible' => User::hasRankGreaterThan(9000)
-            ],
-            [
-                'attribute' => 'amount',
                 'format' => 'raw',
                 'visible' => User::hasRankGreaterThan(10000),
                 'value' => $model->amountCurrency

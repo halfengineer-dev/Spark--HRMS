@@ -192,7 +192,8 @@ select {
 {
 	padding:0 !important;
 }
-.required label::after ,.field-information-verifycode label::after{
+.required label::after ,.field-information-verifycode label::after,
+#changepassword-form .field-user-password label::after , #request-password-reset-form .field-user-email label::after{
     content: "*";
     color: red;
     margin-left: 3px;

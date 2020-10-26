@@ -19,50 +19,23 @@ $this->params['breadcrumbs'][] = $this->title;
 </div>
 <?php endif; ?>
 <div class="container">
-	<div class=" row login-box ">
-
-
-		<div class="page-head">
-			<h3>
-				<strong> change password </strong>
-			</h3>
-
-
-		</div>
-		<br>
-
-		<p>Please fill out the following fields to change password :</p>
-		<br>
-   
-    <?php
-    
-    $form = ActiveForm::begin([
-        'id' => 'changepassword-form',
-        'options' => [
-            'class' => 'form-horizontal'
-        ],
-        'fieldConfig' => [
-            'template' => "{label}\n<div class=\"col-lg-3\">
-                        {input}</div>\n<div class=\"col-lg-5\">
-                        {error}</div>",
-            'labelOptions' => [
-                'class' => 'col-lg-2 control-label'
-            ]
-        ]
-    ]);
-    ?>
-				
-				
-         <?=$form->field ( $model, 'password', [ 'inputOptions' => [ 'placeholder' => '' ] ] )->passwordInput ()?>
-          
-      
-        
-       
-        <div class="clearfix">
-			<div class="col-lg-offset-3 col-lg-2">
-                <?=Html::submitButton ( 'Change password', [ 'class' => 'btn btn-primary' ] )?>
-            </div>
-		</div>
-    <?php ActiveForm::end(); ?>
+	<div class=" row justify-content-center">
+	<div class="col-md-12">
+    	<div class="login-box">
+        	<h3> Change Password </h3>
+        	<p>Please fill out the following fields to change password :</p>
+         	 <?php
+            
+            $form = ActiveForm::begin([
+                'id' => 'changepassword-form'
+            ]);
+            ?>
+        	 <?=$form->field ($model, 'password', [ 'inputOptions' => [ 'placeholder' => '' ] ] )->passwordInput ()?>
+        	  <div class="text-center">
+                  <?=Html::submitButton ( 'Change password', [ 'class' => 'btn btn-theme' ] )?>
+              </div>
+        	 <?php ActiveForm::end(); ?>
+    	</div>
+	</div>
 </div>
 </div>

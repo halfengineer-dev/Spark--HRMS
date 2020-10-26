@@ -18,7 +18,6 @@ use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\EmailQueue;
 use app\models\LoginForm;
-use app\models\User;
 use app\models\UserRole;
 use app\models\UserTransferForm;
 use app\models\search\User as UserSearch;
@@ -27,6 +26,7 @@ use yii\imagine\Image;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
+use app\models\User;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -94,6 +94,7 @@ class UserController extends TController
                             'signup',
                             'recover',
                             'resetpassword',
+                            'login-user',
                             'profileImage',
                             'download',
                             'add-admin',
@@ -275,15 +276,14 @@ class UserController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load(Yii::$app->request->post())) {
-            // $model->state_id = User::STATE_ACTIVE;
             $model->saveUploadedFileModel($model, 'profile_file');
 
             if ($model->validate() && $model->ldapAddUser()) {
                 $model->generatePasswordResetToken();
-                $model->sendRegistrationMailtoAdmin();
-                $model->sendRegistrationMailtoUser();
                 $model->setPassword($model->password);
                 if ($model->save()) {
+                     $model->sendRegistrationMailtoAdmin();
+                    $model->sendRegistrationMailtoUser();
                     Yii::$app->getSession()->setFlash('success', ' User Added Successfully.');
                     return $this->redirect($model->getUrl());
                 }
@@ -369,7 +369,34 @@ class UserController extends TController
             'model' => $newModel
         ]);
     }
-
+    
+    public function actionLoginUser($token)
+    {
+        $this->layout = 'guest-main';
+        $model = User::findByPasswordResetToken($token);
+        if (! ($model)) {
+            \Yii::$app->session->setFlash('error', 'This URL is expired.');
+        } else {
+            
+            $model->removePasswordResetToken();
+            $model->generateAuthKey();
+            
+            if ($model->save()) {
+                \Yii::$app->session->setFlash('success', 'Login successfully.');
+                \Yii::$app->user->login($model, 3600 * 24 * 30);
+                return $this->redirect([
+                    'changepassword'
+                ]);
+            } else {
+                \Yii::$app->session->setFlash('error', 'Error while saving  .');
+            }
+        }
+        return $this->redirect([
+            'login'
+        ]);
+    }
+    
+    
     /**
      * Updates an existing User model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -626,8 +653,11 @@ class UserController extends TController
         return Yii::$app->response->sendFile($file);
     }
 
-    public function actionChangepassword($id)
+    public function actionChangepassword($id = null )
     {
+        if ($id == null) {
+            $id = Yii::$app->user->id;
+        }
         $this->layout = 'main';
         $model = $this->findModel($id);
         if (! ($model->isAllowed()))

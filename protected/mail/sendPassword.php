@@ -7,19 +7,26 @@ use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $user common\models\User */
-
-$Link = $user->getResetUrl();
+$resetLink = $user->getVerified();
 ?>
-<?= $this->render ( 'header.php' );?>
+
+<!-------------------body start---------------------------->
 <tr>
 	<td style="padding: 20px 40px">
-		 <h3 style="margin: 0; font-weight: 700; font-size: 20px;">Hello <?php echo  Html::encode($user->full_name) ?> ,</h3>
-         <p style="text-align: left;">Your login Credentials are </p>
-         <p><strong>Email:</strong> <?php echo $user->email;?> </p>
-         <p>Follow the link for set your password:</p>
-         <p><?= Html::a(Html::encode($Link), $Link) ?></p>
+		<p style="text-align: left;">
+			Welcome <?php echo  Html::encode($user->full_name) ?> !!!!</p> 
+			<p> You are now part of team. You can login and reset your password.</p>
+		<p style="margin: 20px 0px">
+			<a href="<?= $resetLink?>"
+				style="display: inline-block; padding: 10px 20px; font-size: 17px; color: #fff; background: #1473a0; border-radius: 5px; text-decoration: none">Login</a>
+		</p>
+		<p>If the above link does not work, click on the below link.</p>
+		<p><?= Html::a(Html::encode($resetLink), $resetLink) ?></a>
+		</p>
+	</td>
 	</td>
 </tr>
-<?= $this->render ( 'footer.php' );?>
+<!-------------------body end---------------------------->
+
 
 

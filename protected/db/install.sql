@@ -58,6 +58,7 @@ CREATE TABLE IF NOT EXISTS `tbl_feed` (
   INDEX(`user_ip`),
   INDEX(`state_id`),
   INDEX(`created_on`),
+  INDEX(`project_id`),
   KEY `fk_feed_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_feed_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -83,7 +84,8 @@ CREATE TABLE IF NOT EXISTS `tbl_file` (
   INDEX(`model_type`),
   INDEX(`model_id`),
   INDEX(`project_id`),
-  INDEX(`created_on`)
+  INDEX(`created_on`),
+  INDEX(`created_by_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------

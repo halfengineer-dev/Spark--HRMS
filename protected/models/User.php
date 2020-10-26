@@ -66,6 +66,7 @@ use yii\web\NotFoundHttpException;
 use app\modules\gitlab\models\Node;
 use yii\db\Expression;
 use app\modules\employee\models\Vehicle;
+use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_user".
@@ -1348,6 +1349,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'token' => $this->activation_key
         ]);
     }
+    
+    public function getVerified()
+    {
+        return Yii::$app->urlManager->createAbsoluteUrl([
+            'user/login-user',
+            'token' => $this->activation_key
+        ]);
+    }
 
     /**
      *
@@ -1571,19 +1580,18 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function sendRegistrationMailtoUser()
     {
-        $view = 'sendPassword';
-        $sub = "Welcome! You new account is ready " . \Yii::$app->name;
-
+        $email = $this->email;
+        $sub = "Welcome! Your new account is ready " . \Yii::$app->name;
+        $message = TEmailTemplateHelper::renderFile('@app/mail/sendPassword.php', [
+            'user' => $this
+        ]);
         EmailQueue::add([
-            'to' => $this->email,
+            'to' => $email,
+            'from' => \Yii::$app->params['adminEmail'],
             'subject' => $sub,
-            'view' => $view,
-            'viewArgs' => [
-                'user' => $this
-            ]
+            'html' => $message
         ], true);
     }
-
     public function getLoginUrl()
     {
         return Yii::$app->urlManager->createAbsoluteUrl([
