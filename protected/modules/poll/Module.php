@@ -50,7 +50,7 @@ class Module extends TModule
             'user_id' => $user_id
         ]);
         Post::deleteRelatedAll([
-            'manager_id' => $user_id
+            'created_by_id' => $user_id
         ]);
     }
 }
