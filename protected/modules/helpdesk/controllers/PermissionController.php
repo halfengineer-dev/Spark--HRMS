@@ -452,6 +452,10 @@ class PermissionController extends TController
                 $model->state_id = Permission::STATE_ASSIGNED;
             }
             if ($model->save()) {
+                $model->state_id = Permission::STATE_ASSIGNED;
+                $model->updateAttributes([
+                    'state_id'
+                ]);
                 return $this->redirect($model->getUrl());
             }
         }
