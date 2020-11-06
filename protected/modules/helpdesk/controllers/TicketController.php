@@ -191,7 +191,11 @@ class TicketController extends TController
             if ($model->state_id == Ticket::STATE_REJECTED) {
                 $model->state_id = Ticket::STATE_ASSIGNED;
             }
-            if ($model->save()) {
+            if ($model->save()) { 
+                $model->state_id = Ticket::STATE_ASSIGNED;
+                $model->updateAttributes([
+                    'state_id'
+                ]);
                 return $this->redirect($model->getUrl());
             }
         }

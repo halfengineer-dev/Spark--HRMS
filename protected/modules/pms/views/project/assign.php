@@ -48,7 +48,20 @@ use app\base\BasePageHeader;
             ],
             'id',
             'full_name',
-
+            [
+                'attribute' => 'skills',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->userSkills;
+                }
+            ],
+            [
+                'header' => '<a>Assigned Tasks</a>',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getPendingTasks()->count();
+                }
+                ],
             [
                 'attribute' => 'type_id',
                 'label' => 'Department',
@@ -66,13 +79,6 @@ use app\base\BasePageHeader;
                     return $data->getStateBadge();
                 }
             ],
-            [
-                'header' => '<a>Assigned Tasks</a>',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getPendingTasks()->count();
-                }
-            ]
         ]
     ]);
     ?>

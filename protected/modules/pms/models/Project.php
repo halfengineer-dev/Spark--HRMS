@@ -595,8 +595,7 @@ class Project extends \app\components\TActiveRecord
             'in',
             'state_id',
             [
-                Milestone::STATE_ONGOING,
-                Milestone::STATE_NSY
+                Milestone::STATE_ONGOING
             ]
         ]);
     }
@@ -1725,7 +1724,7 @@ class Project extends \app\components\TActiveRecord
 
         return self::listData($users);
     }
-
+    
     public function sendMailToTeam($sub, $content, $model = null, $view = null)
     {
         if ($view) {
