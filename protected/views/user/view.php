@@ -33,7 +33,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                   <?php
                 $this->context->startPanel();
 
-                if (User::isAdmin()) {
+                if (User::isAdmin() || User::hasRankGreaterThan(9000))
+                {
                     $this->context->addPanelUrl('Performance ', Url::toRoute([
                         'user/summary',
                         'id' => $model->id

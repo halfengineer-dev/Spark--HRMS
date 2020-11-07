@@ -237,6 +237,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
         return $query;
     }
+    
+    public function getEperience()
+    {
+        $duration = date_diff(date_create($this->profile->joining_date),date_create(date('Y-m-d')));
+        return $duration->format("%Y years %M months");
+    }
 
     public static function getActiveUsers()
     {
@@ -2467,7 +2473,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return $task;
         }
     }
-
+    
     public function getTickets($start_date = null, $end_date = null)
     {
         if (! empty($start_date) && ! empty($end_date)) {

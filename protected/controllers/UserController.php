@@ -27,6 +27,7 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use app\models\User;
+use app\modules\pms\models\Project;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -66,8 +67,7 @@ class UserController extends TController
                             'shadow',
                             'final-delete',
                             'delete',
-                            'clear',
-                            'summary'
+                            'clear'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -85,6 +85,15 @@ class UserController extends TController
                         'groups' => [
                             'HR',
                             'Directors'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                           'summary'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'PC'
                         ]
                     ],
 
@@ -164,6 +173,9 @@ class UserController extends TController
     {
         $models = [
             'Absent' => 'Absent Days',
+            'Projects' => 'Projects',
+            'Experience' => 'Experience',
+            'Skills' => 'Skills',
             'Leaves' => 'Approved Leaves',
             'Hours' => 'Total Working Hours',
             'Salary' => 'Current Salary',
@@ -191,6 +203,15 @@ class UserController extends TController
                 case 'Absent':
                     $columns['Overall'] = $user->getAbsentDays($new, $year, true);
                     $columns['30 Days'] = $user->getAbsentDays($month, $year, true);
+                    break;
+                case 'Projects':
+                    $columns['Overall'] = Project::getMy()->count();
+                    break;
+                case 'Experience':
+                    $columns['Overall'] = $user->getEperience() . ' [ ' . $user->profile->company->legal_name . ' ]' ;
+                    break;
+                case 'Skills':
+                    $columns['Overall'] = $user->userSkills;
                     break;
                 case 'Leaves':
                     $columns['Overall'] = $user->getApprovedLeaves($new, $year)->count();

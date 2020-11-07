@@ -108,4 +108,3 @@ $('#bulk_delete_project-grid').click(function(e) {
 });
 
 </script>
-
