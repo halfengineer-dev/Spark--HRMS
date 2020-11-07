@@ -647,7 +647,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
             'employee_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery

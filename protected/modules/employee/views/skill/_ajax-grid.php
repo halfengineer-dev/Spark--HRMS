@@ -3,6 +3,7 @@
 use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\grid\GridView;
+use yii\bootstrap\Progress;
 use yii\widgets\Pjax;
 /**
  * @var yii\web\View $this
@@ -39,7 +40,20 @@ if (! empty($menu))
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('skill_id');  },
 				],
-            'level_id',
+            [
+                'attribute' => 'level_id',
+                'format' => 'raw',
+                'value' => function ($model) {
+                
+                return Progress::widget([
+                    'percent' => $model->level_id,
+                    'label' => $model->level_id,
+                    'barOptions' => [
+                        'class' => $model->getProgressContext()
+                    ]
+                ]);
+                }
+                ],
             'created_on:datetime',
 
             ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],

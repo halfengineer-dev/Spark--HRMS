@@ -221,6 +221,7 @@ class Skill extends \app\components\TActiveRecord
         return $request;
     }
 
+    
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -233,6 +234,19 @@ class Skill extends \app\components\TActiveRecord
         return $relations;
     }
 
+    public function getProgressContext()
+    {
+        $per = $this->level_id;
+        if ($per > 7 && $per <=10) {
+            $context = 'progress-bar-success';
+        } elseif ($per < 5) {
+            $context = 'progress-bar-warning';
+        } else {
+            $context = 'progress-bar-danger';
+        }
+        return $context;
+    }
+     
     public static function getHasOneRelations()
     {
         $relations = [];

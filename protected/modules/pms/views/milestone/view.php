@@ -47,6 +47,12 @@ $this->params['breadcrumbs'][] = (string) $model;
             'estimated_time',
             // 'title',
             [
+                'label' => 'Actual Time',
+                'format' => 'raw',
+                'visible' => User::hasRankGreaterThan(9000),
+                'value' => $model->getTask()->sum('actual_time')
+            ],
+            [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('project_id', true)
@@ -59,7 +65,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'amount',
                 'format' => 'raw',
-                'visible' => User::hasRankGreaterThan(10000),
+                'visible' => User::hasRankGreaterThan(9000),
                 'value' => $model->amountCurrency
             ],
             'planned_start_date:date',

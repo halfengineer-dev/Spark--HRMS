@@ -1,6 +1,7 @@
 <?php
 use app\components\grid\TGridView;
 use yii\helpers\Html;
+use app\models\search\UserStatus as UserStatusSearch;
 use yii\helpers\Url;
 
 /**
@@ -38,15 +39,19 @@ td .level-list a.btn {
 <div class="wrapper">
 	<div class="card ">
 		<div class="card-header">
+		
          <?php echo strtoupper('User Skills'); ?>
       </div>
 		<div class="card-body">
 
 			<div class="row">
-                      <?php
+				<div class="col-lg-8">
+				
+					 <?php
                     echo TGridView::widget([
                         'id' => 'skill-list-grid-view',
                         'dataProvider' => $dataProvider,
+                        'summary' => false,
                         'filterModel' => $searchModel,
                         'enableRowClick' => false,
                         'tableOptions' => [
@@ -90,7 +95,7 @@ td .level-list a.btn {
                                             if ($level > 7) {
                                                 $class = ' btn btn-success';
                                             }
-                                            $button .= Html::a('Level ' . $level, Url::toRoute([
+                                            $button .= Html::a($level, Url::toRoute([
                                                 '/employee/skill/add',
                                                 'id' => $employee->employee_id,
                                                 'sid' => $model->id,
@@ -134,8 +139,23 @@ td .level-list a.btn {
                         ]
                     ]);
                     ?>
-
-			</div>
+				</div>
+				<div class="col-lg-4">
+		 <?php
+        $searchModel = new UserStatusSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            't.created_by_id' => \Yii::$app->user->id
+        ]);
+        ?>
+        <?php
+        echo $this->render('@app/views/user-status/learn_today', [
+            'dataProvider' => $dataProvider,
+            'searchModel' => $searchModel
+        ]);
+        ?>
+				</div>	
+				</div>
 		</div>
 	</div>
 </div>
