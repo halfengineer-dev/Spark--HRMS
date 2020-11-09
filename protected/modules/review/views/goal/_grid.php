@@ -15,6 +15,7 @@ use yii\widgets\Pjax;
     echo TGridView::widget([
         'id' => 'goal-grid-view' . (isset($tab) ? $tab : ""),
         'dataProvider' => $dataProvider,
+        'exportable' => true,
         'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'

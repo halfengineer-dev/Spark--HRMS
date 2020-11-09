@@ -17,7 +17,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');;
 				<div
 					class="feedback-index">
 
-<?=  \app\components\PageHeader::widget(); ?>
+<?=  \app\components\PageHeader::widget(['title' => 'Team Feedbacks']); ?>
 
 
   </div>

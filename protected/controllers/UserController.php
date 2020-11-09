@@ -176,6 +176,8 @@ class UserController extends TController
             'Projects' => 'Projects',
             'Experience' => 'Experience',
             'Skills' => 'Skills',
+            'Awards' => 'Awards',
+            'Warnings' => 'Warnings',
             'Leaves' => 'Approved Leaves',
             'Hours' => 'Total Working Hours',
             'Salary' => 'Current Salary',
@@ -208,10 +210,16 @@ class UserController extends TController
                     $columns['Overall'] = Project::getMy()->count();
                     break;
                 case 'Experience':
-                    $columns['Overall'] = $user->getEperience() . ' [ ' . $user->profile->company->legal_name . ' ]' ;
+                    $columns['Overall'] = $user->getExperience() . ' [ ' . $user->profile->company->legal_name . ' ]' ;
                     break;
                 case 'Skills':
                     $columns['Overall'] = $user->userSkills;
+                    break;
+                case 'Awards':
+                    $columns['Overall'] = $user->profile->getAwards()->count();
+                    break;
+                case 'Warnings':
+                    $columns['Overall'] = $user->profile->getWarnings()->count();
                     break;
                 case 'Leaves':
                     $columns['Overall'] = $user->getApprovedLeaves($new, $year)->count();
@@ -222,8 +230,9 @@ class UserController extends TController
                     $columns['30 Days'] = $user->getTotalWorkingHours($week_start, $month) != null ? $user->getTotalWorkingHours($week_start, $month) : 0;
                     break;
                 case 'Salary':
+                    if(User::isAdmin()){
                     $columns['Overall'] = $user->lastSalary($new, $year);
-                    $columns['30 Days'] = $user->lastSalary($week_start, $month);
+                    $columns['30 Days'] = $user->lastSalary($week_start, $month);}
                     break;
                 case 'Tasks':
                     $columns['Overall'] = $user->getTask($new, $year)->count();

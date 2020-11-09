@@ -26,6 +26,7 @@ use app\modules\review\models\search\My as MySearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\models\search\UserStatus;
 
 /**
  * GoalController implements the CRUD actions for Goal model.
@@ -569,9 +570,9 @@ class GoalController extends TController
     {
         $goal = Goal::findOne($id);
         $feedbacks = $goal->feedbacks;
+        $status = $goal->userStatus;
         $review_data = json_decode($goal->getUpdateData(), true);
         $increment = $goal->user->profile->packages;
-
         $attendances = Event::find()->where([
             'user_id' => $goal->user_id
         ])
@@ -603,6 +604,7 @@ class GoalController extends TController
         $data = array(
             'goal' => $goal,
             'feedbacks' => $feedbacks,
+            'status' => $status,
             'review_data' => $review_data,
             'avg' => $avg,
             'increment' => $increment
