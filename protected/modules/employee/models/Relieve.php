@@ -13,6 +13,7 @@ namespace app\modules\employee\models;
 
 use app\models\User;
 use Yii;
+use yii\httpclient\Client;
 
 /**
  * This is the model class for table "tbl_employee_relieve".
@@ -504,12 +505,52 @@ class Relieve extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
             return true;
         }
         return parent::isAllowed();
+    }
+
+    public function feedback()
+    {
+        $host = YII_DEBUG ? 'http://localhost/employee-past-web-770' : 'http://employeepast.com';
+        $client = new Client();
+        $response = $client->createRequest()
+            ->setMethod('POST')
+            ->setUrl($host . '/api/feedback/add')
+            ->setHeaders([
+            'Authorization' => 'Bearer CokwRtAX4Te-WlWSu_-ynbycu-oeOv8Q'
+        ])
+            ->setFormat(Client::FORMAT_URLENCODED)
+            ->setData([
+            'email' => $this->employee->private_email,
+            'adhaar_number' => $this->employee->identity->adhaar_number,
+            'pan_number' => $this->employee->identity->pan_number,
+            'profile' => [
+                'full_name' => $this->employee->full_name,
+                'joining_date' => $this->employee->joining_date,
+                'exit_date' => $this->employee->exit_date,
+                'date_of_birth' => $this->employee->date_of_birth,
+                'company' => $this->employee->company->legal_name
+            ],
+            'Feedback' => [
+                'comment' => $this->conclusion,
+                'title' => $this->reason,
+                'comment' => $this->conclusion
+            ]
+        ])
+            ->send();
+        if ($response->isOk) {
+            echo $host;
+            echo $response->content;
+            exit();
+        } else {
+            echo $host;
+            echo $response->content;
+            exit();
+        }
     }
 }

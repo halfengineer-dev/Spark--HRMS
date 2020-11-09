@@ -25,6 +25,7 @@ use app\modules\employee\models\search\Relieve as RelieveSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\httpclient\Client;
 
 /**
  * RelieveController implements the CRUD actions for Relieve model.
@@ -60,7 +61,8 @@ class RelieveController extends TController
                             'export-pdf',
                             'update',
                             'ajax',
-                            'view'
+                            'view',
+                            'feedback'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -257,6 +259,25 @@ class RelieveController extends TController
     }
 
     /**
+     * ep feedback a single Relieve model.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionFeedback($id)
+    {
+        $model = $this->findModel($id);
+
+        $model->feedback();
+
+        $this->updateMenuItems($model);
+
+        return $this->render('view', [
+            'model' => $model
+        ]);
+    }
+
+    /**
      * Truncate an existing Relieve model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
      *
@@ -373,6 +394,12 @@ class RelieveController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['feedback'] = [
+                            'label' => '<span class="glyphicon glyphicon-star"></span>',
+                            'title' => Yii::t('app', 'employeepast feedback'),
+                            'url' => $model->getUrl('feedback')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),

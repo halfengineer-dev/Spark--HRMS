@@ -7,6 +7,7 @@ use app\models\EmailQueue;
 use app\models\User;
 use app\modules\announcement\models\Post as AnnouncementPost;
 use app\modules\employee\models\Profile;
+use app\modules\employee\models\Relieve;
 
 class ProfileController extends TConsoleController
 {
@@ -85,6 +86,26 @@ class ProfileController extends TConsoleController
             if ($user->profile) {
                 $user->profile->softDelete();
             }
+        }
+
+        return true;
+    }
+
+    public function actionExitFeedback()
+    {
+        $query = Relieve::find()->where([
+            'not in',
+            'state_id',
+            [
+                Relieve::STATE_CANCELLED
+            ]
+        ]);
+
+        self::log('Relieve Found: ' . $query->count());
+        foreach ($query->each() as $user) {
+            self::log('user: ' . $user->profile);
+
+            $user->feedback();
         }
 
         return true;
