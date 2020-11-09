@@ -417,7 +417,20 @@ class Goal extends \app\components\TActiveRecord
             'goal_id' => 'id'
         ]);
     }
-
+    
+    public function getUserStatus()
+    {
+        return $this->hasMany(UserStatus::className(), [
+            'created_by_id'  => 'user_id'
+        ])
+        ->andFilterWhere([
+            'between',
+            'DATE(date)',
+            $this->start_date,
+            $this->end_date
+        ]);
+    }
+    
     /**
      *
      * @return \yii\db\ActiveQuery

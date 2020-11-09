@@ -238,7 +238,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $query;
     }
     
-    public function getEperience()
+    public function getExperience()
     {
         $duration = date_diff(date_create($this->profile->joining_date),date_create(date('Y-m-d')));
         return $duration->format("%Y years %M months");
