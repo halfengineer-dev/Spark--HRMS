@@ -1,12 +1,12 @@
 <?php
+use app\models\search\UserStatus as UserStatusSearch;
 ?>
-<div>
-	<div>
-		<div>
+
+
 			<h4 class="text-center" align="center">
 				<strong><u>Review Summary</u></strong>
 			</h4>
-		</div>
+		
 		<div class="clearfix"></div>
 		<table width="100%" border="1" cellspacing="0" cellpadding="10"
 			class="table-bordered" style="border-collapse: collapse;"
@@ -95,6 +95,9 @@
 						<th><b> Skill </b></th>
 						<th><b> Performance </b></th>
 						<th><b> HardWork </b></th>
+						<th><b> Communication </b></th>
+						<th><b> Punctuality </b></th>
+						<th><b> Attitude </b></th>
 						<th><b> Rating</b></th>
 						<th><b> Created By </b></th>
 					</tr>
@@ -104,7 +107,10 @@
 						<td><?php echo $feedback->skill ?></td>
 						<td><?php echo $feedback->performance ?></td>
 						<td><?php echo $feedback->hardwork ?></td>
-						<td><?php echo $feedback->rating ?></td>
+						<td><?php echo $feedback->communication ?></td>
+						<td><?php echo $feedback->punctuality ?></td>
+						<td><?php echo $feedback->attitude ?></td>
+						<td><?php echo $feedback->getOverAllRate() ?></td>
 						<td><?php echo $feedback->createdBy->full_name ?></td>
 					</tr>
                <?php }?>
@@ -142,7 +148,24 @@
 					</tr>
                <?php }?>
             </table>
-				<br> <br> <br>
+            
+                      
+            <br><br>	
+            <table width="100%" cellpadding="10px" cellspacing="0" border="1"
+					bordercolor="#999" style="border-collapse: collapse;">
+					<tr>
+						<th><b> What I Learn Today</b></th>
+						<th><b> Date </b></th>
+					</tr>
+               <?php foreach ($status as $statuss){?>
+               <tr>
+						<td><?php echo $statuss->work_pending; ?></td>
+						<td><?php echo $statuss->date; ?></td>
+					</tr>
+               <?php }?>
+            </table>
+            
+            <br> <br> <br>
 				<table width="100%">
 					<tr>
 						<td width="10%"><b>Signature(HR)</b></td>
@@ -153,5 +176,4 @@
 				</table>
 			</div>
 		</div>
-	</div>
-</div>
+
