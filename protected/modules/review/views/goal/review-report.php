@@ -149,22 +149,6 @@ use app\models\search\UserStatus as UserStatusSearch;
                <?php }?>
             </table>
             
-                      
-            <br><br>	
-            <table width="100%" cellpadding="10px" cellspacing="0" border="1"
-					bordercolor="#999" style="border-collapse: collapse;">
-					<tr>
-						<th><b> What I Learn Today</b></th>
-						<th><b> Date </b></th>
-					</tr>
-               <?php foreach ($status as $statuss){?>
-               <tr>
-						<td><?php echo $statuss->work_pending; ?></td>
-						<td><?php echo $statuss->date; ?></td>
-					</tr>
-               <?php }?>
-            </table>
-            
             <br> <br> <br>
 				<table width="100%">
 					<tr>

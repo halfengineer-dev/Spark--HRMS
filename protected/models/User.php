@@ -1895,7 +1895,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->getMyTests()->count();
     }
-
+    
+    public function getPresent()
+    {
+        if ($this->isPresentToday() == "Present") {
+            return  $html = " <span class='badge badge-success'> Present </span>";
+        }
+        else {
+        return  $html = " <span class='badge badge-danger'> Absent </span>";
+        }
+    }
+    
     public function getTimer()
     {
         $timer = Timer::findOne([
@@ -1908,7 +1918,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return null;
         }
     }
-
+    
     public function getTodayTimer()
     {
         return $this->hasOne(Timer::className(), [
