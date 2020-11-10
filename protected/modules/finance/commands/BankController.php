@@ -297,7 +297,7 @@ class BankController extends TConsoleController
                         if (isset($out['UTRNUMBER'])) {
                             $model->transaction = $out['UTRNUMBER'];
                         }
-                        $model->response = $out['REQID'];
+                        $model->response = json_encode($out);
                     }
                     if ($api->isFailure()) {
                         $model->state_id = Transaction::STATE_FAILED;
@@ -359,7 +359,7 @@ class BankController extends TConsoleController
                         if (isset($out['UTRNUMBER'])) {
                             $model->transaction = $out['UTRNUMBER'];
                         }
-                        $model->response = $out['REQID'];
+                        $model->response = json_encode($out);
                     }
                     if ($api->isFailure()) {
                         $model->state_id = Transaction::STATE_FAILED;

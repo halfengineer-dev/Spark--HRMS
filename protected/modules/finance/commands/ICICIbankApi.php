@@ -172,9 +172,9 @@ class ICICIbankApi extends Component
         openssl_public_encrypt($text, $crypttext, $this->getBankPublicKey());
         // self::log('crypttext:' . $crypttext);
         $enc = base64_encode($crypttext);
-        //self::log('Encoded:' . $enc);
+        // self::log('Encoded:' . $enc);
         $final_request = json_encode($enc);
-        //self::log('final_request:' . $final_request);
+        // self::log('final_request:' . $final_request);
         $curl = curl_init();
         curl_setopt_array($curl, array(
             CURLOPT_PORT => "8443",
@@ -202,8 +202,8 @@ class ICICIbankApi extends Component
         curl_close($curl);
 
         self::log('HTTP:' . $httpcode);
-       // self::log($response);
-       // self::log('Error' . $err);
+        // self::log($response);
+        // self::log('Error' . $err);
 
         $this->last_call['http_code'] = $httpcode;
 
@@ -237,7 +237,7 @@ class ICICIbankApi extends Component
 
     public function isFailure()
     {
-        return $this->last_call['response']['RESPONSE'] == 'FAILURE';
+        return $this->last_call['response']['RESPONSE'] == 'FAILURE' && $this->last_call['response']['STATUS'] == 'FAILURE';
     }
 
     private function statementData2($response)
@@ -249,7 +249,7 @@ class ICICIbankApi extends Component
         $key = $this->decryptData($resp->encryptedKey);
         $data = openssl_decrypt($data, 'aes-128-cbc', $key, OPENSSL_RAW_DATA, $iv);
         $response = substr($data, 16);
-        //self::log('response out :' . $response);
+        // self::log('response out :' . $response);
         $response = json_decode($response);
         var_dump($response);
         return $response;
