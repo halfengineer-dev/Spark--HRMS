@@ -570,7 +570,6 @@ class GoalController extends TController
     {
         $goal = Goal::findOne($id);
         $feedbacks = $goal->feedbacks;
-        $status = $goal->userStatus;
         $review_data = json_decode($goal->getUpdateData(), true);
         $increment = $goal->user->profile->packages;
         $attendances = Event::find()->where([
@@ -604,7 +603,6 @@ class GoalController extends TController
         $data = array(
             'goal' => $goal,
             'feedbacks' => $feedbacks,
-            'status' => $status,
             'review_data' => $review_data,
             'avg' => $avg,
             'increment' => $increment

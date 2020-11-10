@@ -561,7 +561,7 @@ class ReportController extends TController
 
         foreach ($pcs->each() as $pc) {
             $series[$pc->id]['id'] = $pc->id;
-            $series[$pc->id]['name'] = $pc->linkify() . $pc->getIsPresent();
+            $series[$pc->id]['name'] = $pc->linkify() . $pc->getPresent();
             $series[$pc->id]['projects'] = $pc->getProjectsManaged()->count();
             $series[$pc->id]['releases'] = $pc->myReleases($asc_dates)->count();
             $series[$pc->id]['TR'] = Request::getManaged($pc->id, $asc_dates)->count();

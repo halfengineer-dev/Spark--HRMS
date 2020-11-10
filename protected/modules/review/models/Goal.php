@@ -418,18 +418,6 @@ class Goal extends \app\components\TActiveRecord
         ]);
     }
     
-    public function getUserStatus()
-    {
-        return $this->hasMany(UserStatus::className(), [
-            'created_by_id'  => 'user_id'
-        ])
-        ->andFilterWhere([
-            'between',
-            'DATE(date)',
-            $this->start_date,
-            $this->end_date
-        ]);
-    }
     
     /**
      *
@@ -738,7 +726,7 @@ class Goal extends \app\components\TActiveRecord
 
         return $leaves_count;
     }
-
+    
     public function getAbsentDays($month, $year, $range = false)
     {
         $absent_count = 0;
