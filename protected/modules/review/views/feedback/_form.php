@@ -1,6 +1,7 @@
 <?php
 use app\components\TActiveForm;
 use app\models\User;
+use app\models\search\UserStatus as UserStatusSearch;
 use kartik\range\RangeInput;
 use yii\helpers\Html;
 
@@ -31,6 +32,7 @@ use yii\helpers\Html;
          <?php echo $form->field($model,'manager_id')->dropDownList($model->goal->getManagerOptions(),['prompt' => '','disabled' => 'disabled'])->label('Manager') ?>
               <?php echo $form->field($model,'department_id')->dropDownList($model->getDepartmentOptions(),['prompt' => '','disabled' => 'disabled'])->label('Department') ?>
 
+				
        </div>       
 	<div class="col-md-5">
         
@@ -148,17 +150,35 @@ echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
             ]
         ]);
         ?>  
-    
-   
-    
-   
-
-                </div>
-
+       </div>
+            <div class="col-lg-12">
+		 <?php
+        $searchModel = new UserStatusSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            't.created_by_id' => $model->goal->user->id
+        ]);
+        $dataProvider->query->andFilterWhere([
+            'between',
+            'DATE(t.date)',
+            $model->goal->start_date,
+            $model->goal->end_date
+        ]); 
+        
+        ?>
+        <?php
+        echo $this->render('@app/views/user-status/learn_today', [
+            'dataProvider' => $dataProvider,
+            'searchModel' => $searchModel
+        ]);
+        ?>
+				</div>	
+				
 
 	<div class="form-group col-md-12  text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
+ 
     <?php TActiveForm::end(); ?>
 
 </div>

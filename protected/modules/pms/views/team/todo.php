@@ -47,7 +47,7 @@ use yii\helpers\Url;
                 'header' => '<a>User</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data . $data->getIsPresent();
+                return $data . $data->getPresent();
                 }
             ],
             [
