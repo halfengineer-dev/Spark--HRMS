@@ -40,7 +40,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         'id' => $model->id
                     ]));
                 }
-                $this->context->addPanelPage('Profile', $model, 'userProfile');
+                $this->context->addPanelPage('Detail', $model, 'userProfile');
                 if (User::isAdmin()) {
                     $this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
                     $this->context->addPanel('Skills', 'skills', 'Skill', $model);

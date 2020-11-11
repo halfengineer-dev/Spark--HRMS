@@ -89,7 +89,7 @@ class UserController extends TController
                     ],
                     [
                         'actions' => [
-                           'summary'
+                            'summary'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -164,7 +164,14 @@ class UserController extends TController
         $model = $this->findModel($id);
 
         $this->updateMenuItems($model);
-        return $this->render('view', [
+
+        if ($model->isSelf() || User::hasDepartment('HR') || User::hasRole('GeneralManager')) {
+
+            return $this->render('view', [
+                'model' => $model
+            ]);
+        }
+        return $this->render('view-mini', [
             'model' => $model
         ]);
     }
@@ -210,7 +217,7 @@ class UserController extends TController
                     $columns['Overall'] = Project::getMy()->count();
                     break;
                 case 'Experience':
-                    $columns['Overall'] = $user->getExperience() . ' [ ' . $user->profile->company->legal_name . ' ]' ;
+                    $columns['Overall'] = $user->getExperience() . ' [ ' . $user->profile->company->legal_name . ' ]';
                     break;
                 case 'Skills':
                     $columns['Overall'] = $user->userSkills;
@@ -230,9 +237,10 @@ class UserController extends TController
                     $columns['30 Days'] = $user->getTotalWorkingHours($week_start, $month) != null ? $user->getTotalWorkingHours($week_start, $month) : 0;
                     break;
                 case 'Salary':
-                    if(User::isAdmin()){
-                    $columns['Overall'] = $user->lastSalary($new, $year);
-                    $columns['30 Days'] = $user->lastSalary($week_start, $month);}
+                    if (User::isAdmin()) {
+                        $columns['Overall'] = $user->lastSalary($new, $year);
+                        $columns['30 Days'] = $user->lastSalary($week_start, $month);
+                    }
                     break;
                 case 'Tasks':
                     $columns['Overall'] = $user->getTask($new, $year)->count();
@@ -312,7 +320,7 @@ class UserController extends TController
                 $model->generatePasswordResetToken();
                 $model->setPassword($model->password);
                 if ($model->save()) {
-                     $model->sendRegistrationMailtoAdmin();
+                    $model->sendRegistrationMailtoAdmin();
                     $model->sendRegistrationMailtoUser();
                     Yii::$app->getSession()->setFlash('success', ' User Added Successfully.');
                     return $this->redirect($model->getUrl());
@@ -399,7 +407,7 @@ class UserController extends TController
             'model' => $newModel
         ]);
     }
-    
+
     public function actionLoginUser($token)
     {
         $this->layout = 'guest-main';
@@ -407,10 +415,10 @@ class UserController extends TController
         if (! ($model)) {
             \Yii::$app->session->setFlash('error', 'This URL is expired.');
         } else {
-            
+
             $model->removePasswordResetToken();
             $model->generateAuthKey();
-            
+
             if ($model->save()) {
                 \Yii::$app->session->setFlash('success', 'Login successfully.');
                 \Yii::$app->user->login($model, 3600 * 24 * 30);
@@ -425,8 +433,7 @@ class UserController extends TController
             'login'
         ]);
     }
-    
-    
+
     /**
      * Updates an existing User model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -548,20 +555,20 @@ class UserController extends TController
             'model' => $model
         ]);
     }
-    
+
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
-            
+
             // $model->delete();
             $model->state_id = User::STATE_DELETED;
             $model->save();
             if (\Yii::$app->request->isAjax) {
                 return true;
             }
-            
+
             return $this->redirect([
                 'index'
             ]);
@@ -570,8 +577,7 @@ class UserController extends TController
             'model' => $model
         ]);
     }
-    
-  
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
@@ -683,7 +689,7 @@ class UserController extends TController
         return Yii::$app->response->sendFile($file);
     }
 
-    public function actionChangepassword($id = null )
+    public function actionChangepassword($id = null)
     {
         if ($id == null) {
             $id = Yii::$app->user->id;

@@ -1,11 +1,11 @@
 <?php
-
 use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\bootstrap\Progress;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\employee\models\search\Skill $searchModel
@@ -21,13 +21,17 @@ if (! empty($menu))
 
 
 <?php Pjax::begin(['id'=>'skill-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'skill-ajax-grid-view',
+    <?php
+
+echo TGridView::widget([
+        'id' => 'skill-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
            /*  [
@@ -36,28 +40,35 @@ if (! empty($menu))
 				'value' => function ($data) { return $data->getRelatedDataLink('employee_id');  },
 				], */
             [
-				'attribute' => 'skill_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('skill_id');  },
-				],
+                'attribute' => 'skill_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('skill_id');
+                }
+            ],
             [
                 'attribute' => 'level_id',
                 'format' => 'raw',
                 'value' => function ($model) {
-                
-                return Progress::widget([
-                    'percent' => $model->level_id,
-                    'label' => $model->level_id,
-                    'barOptions' => [
-                        'class' => $model->getProgressContext()
-                    ]
-                ]);
+
+                    return Progress::widget([
+                        'percent' => $model->level_id,
+                        'label' => $model->level_id,
+                        'barOptions' => [
+                            'class' => $model->getProgressContext()
+                        ]
+                    ]);
                 }
-                ],
+            ],
             'created_on:datetime',
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\grid\TSmartActionColumn',
+                'header' => '<a>Actions</a>',
+                'enableDelete' => true
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 
