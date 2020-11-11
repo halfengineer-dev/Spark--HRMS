@@ -43,7 +43,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('project_id');
+                    return $data->getRelatedDataLink('project_id' , true);
                 }
             ],
             [
@@ -66,7 +66,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'assign_to_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('assign_to_id');
+                    return $data->getRelatedDataLink('assign_to_id' , true);
                 }
             ],
             [
