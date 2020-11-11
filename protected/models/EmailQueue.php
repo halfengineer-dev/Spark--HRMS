@@ -56,6 +56,9 @@ class EmailQueue extends \app\components\TEmailQueue
         if ($found1 || $found2) {
             return true;
         }
+        if (! strstr($to_email, ENABLE_LDAP)) {
+            return true;
+        }
         $this->state_id = self::STATE_DELETED;
         self::log($to_email . ' Unsubscribed and so email Discarded');
         $this->updateAttributes([
