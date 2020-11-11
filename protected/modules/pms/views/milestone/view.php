@@ -50,7 +50,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'label' => 'Actual Time',
                 'format' => 'raw',
                 'visible' => User::hasRankGreaterThan(9000),
-                'value' => $model->getTask()->sum('actual_time')
+                'value' => \Yii::$app->formatter->asHours($model->getTask()->sum('actual_time'))
             ],
             [
                 'attribute' => 'project_id',
