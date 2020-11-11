@@ -36,12 +36,12 @@ echo \app\components\TDetailView::widget([
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id')
+                'value' => $model->getRelatedDataLink('project_id' , true)
             ],
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('user_id')
+                'value' => $model->getRelatedDataLink('user_id' , true)
             ],
             'role_id',
             'created_on:datetime',
