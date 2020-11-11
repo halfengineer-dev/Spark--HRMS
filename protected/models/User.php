@@ -3066,7 +3066,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function isAllowed($manager = false)
     {
-        if (User::isAdmin()) {
+        if (User::isUser()) {
             return true;
         }
         if (User::hasDepartment('HR') || User::hasRole('GeneralManager')) {

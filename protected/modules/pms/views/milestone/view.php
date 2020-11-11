@@ -44,14 +44,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             'code',
-            'estimated_time',
-            // 'title',
-            [
-                'label' => 'Actual Time',
-                'format' => 'raw',
-                'visible' => User::hasRankGreaterThan(9000),
-                'value' => \Yii::$app->formatter->asHours($model->getTask()->sum('actual_time'))
-            ],
+         
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
@@ -68,11 +61,20 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'visible' => User::hasRankGreaterThan(9000),
                 'value' => $model->amountCurrency
             ],
+            
+            'is_extended:boolean',
             'planned_start_date:date',
             'planned_end_date:date',
             'actual_start_date:datetime',
             'actual_end_date:datetime',
-            'is_extended:boolean',
+            'estimated_time',
+            // 'title',
+            [
+                'label' => 'Actual Time',
+                'format' => 'raw',
+                'visible' => User::hasRankGreaterThan(9000),
+                'value' => \Yii::$app->formatter->asHours($model->getTask()->sum('actual_time'))
+            ],
             /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
@@ -111,11 +113,10 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Invoices', 'invoices', 'Invoice', $model);
-$this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Task', 'task', 'Task', $model /* ,null,true */);
+$this->context->addPanel('Files', 'files', 'File', $model);
+$this->context->addPanel('Invoices', 'invoices', 'Invoice', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-
 $this->context->endPanel();
 ?>
 				</div>

@@ -109,7 +109,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('milestone_id')
+                'value' => $model->getRelatedDataLink('milestone_id' , true)
             ],
             [
                 'attribute' => 'priority_id',
@@ -119,7 +119,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'assign_to_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('assign_to_id')
+                'value' => $model->getRelatedDataLink('assign_to_id', true)
             ],
             'created_on:datetime',
             [
@@ -130,7 +130,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'test_request_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('test_request_id')
+                'value' => $model->getRelatedDataLink('test_request_id' , true)
             ],
             'duplicate_id'
             // 'conclusion',
