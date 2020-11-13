@@ -11,6 +11,10 @@ use yii\helpers\Url;
         $this->context->addPanelUrl('My', Url::toRoute([
             'calendar/my'
         ]));
+        
+        $this->context->addPanelUrl('My Attendance', Url::toRoute([
+            'attendance/calendar/my-attendance'
+        ]));
 
         if (User::hasRankGreaterThan(9000)) {
             $this->context->addPanelUrl('Project Calendar', Url::toRoute([
