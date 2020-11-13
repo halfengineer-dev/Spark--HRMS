@@ -45,7 +45,16 @@ class CalendarController extends TController
                             'HR',
                             'Directors'
                         ]
-                    ]
+                    ],
+                    [
+                        'actions' => [
+                            'my-attendance'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
+                    ],
                 ]
             ]
         ];
@@ -161,6 +170,33 @@ class CalendarController extends TController
             'events' => $events
         ]);
     }
+
+    public function actionMyAttendance($y = null)
+    {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
+        
+        $records = Record::find()->where([
+            'user_id' => \Yii::$app->user->id
+        ]);
+        
+        $events = [];
+        foreach ($records->each() as $record) {
+            $event = new Event();
+            $event->id = $record->id;
+            $event->title = $record->user->full_name . '.' . '[' . $record->user->department . ']' . '.' . '[' . $record->getState(). ']';
+            $event->url = $record->url;
+            $event->start = $record->day;
+            $event->backgroundColor = ($record->state_id == Record::STATE_ABSENT || $record->state_id == Record::STATE_WEEKLY_OFF || $record->state_id == Record::STATE_OFFICIAL_OFF || $record->state_id == Record::STATE_LEAVE || $record->state_id == Record::STATE_UNAPPROVED_HD) ? '#e55957' : '#1fae66';
+            $events[] = $event;
+        }
+        
+        return $this->render('_my_attendance', [
+            'events' => $events
+        ]);
+    }
+    
 }
 
 ?>
