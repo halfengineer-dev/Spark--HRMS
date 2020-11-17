@@ -31,6 +31,7 @@ use app\modules\pms\models\Task;
 	<thead>
 		<tr>
 			<th>Full Name</th>
+			<th>Pending Tasks</th>
 			<th>Details</th>
 		</tr>
 	</thead>
@@ -44,7 +45,10 @@ foreach ($query->each() as $user) {
 			<tr>
 			<td><?php echo $user->linkify(); ?></td>
 			<td><?php echo Yii::$app->formatter->asHours($taskTime);?></td>
+			<td></td>
 		</tr>
   			<?php
 }
 ?>
+</tbody>
+</table>
