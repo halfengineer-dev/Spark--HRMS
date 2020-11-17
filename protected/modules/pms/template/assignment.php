@@ -39,14 +39,12 @@ use app\modules\pms\models\Task;
 foreach ($query->each() as $user) {
     $taskCount = Task::getMy($user->id)->count();
     $taskTime = Task::getMy($user->id)->sum('estimated_time');
-    if ($taskCount < 4 || $taskTime < (8 * 3600)) {
 
-        ?>
-			<tr class="<?php echo $taskTime < (8 * 3600) ? 'less' : '' ?> ">
-			<td><?php echo $user->full_name; ?></td>
-			<td><?php echo Task::getMyTasksFormatted($user->id);?></td>
+    ?>
+			<tr>
+			<td><?php echo $user->linkify(); ?></td>
+			<td><?php echo Yii::$app->formatter->asHours($taskTime);?></td>
 		</tr>
   			<?php
-    }
 }
 ?>

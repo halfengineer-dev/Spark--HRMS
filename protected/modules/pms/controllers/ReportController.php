@@ -96,6 +96,18 @@ class ReportController extends TController
         ];
     }
 
+    public function beforeAction($action)
+    {
+        if (parent::beforeAction($action)) {
+            Yii::$app->getView()->registerMetaTag([
+                'content' => "60",
+                'name' => 'refresh'
+            ]);
+            return true;
+        }
+        return false;
+    }
+
     /**
      * Lists all Project Summary.
      */
@@ -857,11 +869,6 @@ class ReportController extends TController
 
     public function actionAssignment($minhours = 0, $maxhours = 10, $company_id = null)
     {
-        Yii::$app->getView()->registerMetaTag([
-            'content' => "60",
-            'name' => 'refresh'
-        ]);
-
         if ($minhours > $maxhours) {
             $minhours = $maxhours;
         }
@@ -885,6 +892,10 @@ class ReportController extends TController
                 Task::STATE_NEW
             ]
         ]);
+        $dataProvider->query->orWhere([
+            't.id' => null
+        ]);
+
         $dataProvider->query->groupBy('u.id');
         $dataProvider->query->select([
             'u.*',

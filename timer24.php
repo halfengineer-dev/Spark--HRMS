@@ -39,6 +39,7 @@ cmd($application, 'pms/client/update-total-paid');
 cmd($application, 'pms/meeting/update');
 cmd($application, 'pms/project/team');
 cmd($application, 'pms/task/assigned-to');
+cmd($application, 'pms/report/assignment');
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');
@@ -61,7 +62,6 @@ if (Yii::$app->hasModule('payroll')) {
     cmd($application, 'payroll/process/summary');
 }
 // Report
-cmd($application, 'report/assignment/daily');
 cmd($application, 'report/timer/summary');
 
 // qa
