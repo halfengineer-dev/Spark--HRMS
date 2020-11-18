@@ -36,20 +36,20 @@ echo TGridView::widget([
 
 
  <?php
- $searchModel = new ProjectSearch();
- $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
- $dataProvider->query->andWhere([
-     'in',
-     't.id',
-     Team::myProjects()
- ]);
- ?>
+$searchModel = new ProjectSearch();
+$dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+$dataProvider->query->andWhere([
+    'in',
+    't.id',
+    Team::myProjects($user->id)
+]);
+?>
  <?php
- echo $this->render('@app/modules/pms/views/project/projects', [
-     'dataProvider' => $dataProvider,
-     'searchModel' => $searchModel
- ]);
- ?>
+echo $this->render('@app/modules/pms/views/project/projects', [
+    'dataProvider' => $dataProvider,
+    'searchModel' => $searchModel
+]);
+?>
  
 
 </div>

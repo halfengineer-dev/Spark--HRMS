@@ -1,6 +1,7 @@
 <?php
 use app\components\grid\TGridView;
 use yii\widgets\Pjax;
+use yii\bootstrap\Progress;
 /**
  *
  * @var yii\web\View $this
@@ -26,7 +27,38 @@ use yii\widgets\Pjax;
                 'value' => function ($data) {
                     return $data->id . ':' . $data->getRelatedDataLink('title');
                 }
-            ]
+            ],
+
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            [
+                'attribute' => 'manager_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('manager_id');
+                }
+            ],
+            [
+                'attribute' => 'progress_id',
+                'format' => 'raw',
+                'value' => function ($model) {
+                
+                return Progress::widget([
+                    'percent' => $model->progress,
+                    'barOptions' => [
+                        'class' => $model->getProgressContext()
+                    ]
+                ]);
+                }
+                ],
+            'planned_end_date:date'
         ]
     ]);
     ?>

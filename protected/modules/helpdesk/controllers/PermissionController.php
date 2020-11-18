@@ -445,21 +445,18 @@ class PermissionController extends TController
     public function actionReassign($id, $assign_to_id = null)
     {
         $model = $this->findModel($id);
-
+        
         if ($assign_to_id) {
             $model->assign_to_id = $assign_to_id;
-            if ($model->state_id == Permission::STATE_REJECTED) {
-                $model->state_id = Permission::STATE_ASSIGNED;
-            }
+            $model->state_id = Permission::STATE_ASSIGNED;
+            $model->updateAttributes([
+                'state_id'
+            ]);
             if ($model->save()) {
-                $model->state_id = Permission::STATE_ASSIGNED;
-                $model->updateAttributes([
-                    'state_id'
-                ]);
                 return $this->redirect($model->getUrl());
             }
         }
-
+        
         $model->assign_to_id = $model->assign_to_id;
         $searchModel = new \app\models\search\User();
         $params = Yii::$app->request->queryParams;
