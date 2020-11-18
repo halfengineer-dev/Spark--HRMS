@@ -136,8 +136,11 @@ class SkillController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id, $sid = null, $level = null, $action = 'add')
+    public function actionAdd($id = null, $sid = null, $level = null, $action = 'add')
     {
+        if ($id == null) {
+            $id = \Yii::$app->user->id;
+        }
         if (! User::hasDepartment('HR')) {
             if (\Yii::$app->user->identity->id != $id) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
