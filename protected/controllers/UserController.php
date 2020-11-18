@@ -28,6 +28,7 @@ use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use app\models\User;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\Team;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -214,7 +215,7 @@ class UserController extends TController
                     $columns['30 Days'] = $user->getAbsentDays($month, $year, true);
                     break;
                 case 'Projects':
-                    $columns['Overall'] = Project::getMy()->count();
+                    $columns['Overall'] =  Team::myProjects($id)->count();
                     break;
                 case 'Experience':
                     $columns['Overall'] = $user->getExperience() . ' [ ' . $user->profile->company->legal_name . ' ]';

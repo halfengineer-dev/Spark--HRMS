@@ -293,10 +293,13 @@ class Team extends \app\components\TActiveRecord
         }
     }
 
-    public static function myProjects()
+    public static function myProjects($id = null)
     {
+        if ($id == null) {
+            $id = Yii::$app->user->id;
+        }
         $query = self::find()->select('project_id')->andWhere([
-            'user_id' => Yii::$app->user->id
+            'user_id' => $id
         ]);
         return $query;
     }

@@ -188,18 +188,15 @@ class TicketController extends TController
 
         if ($assign_to_id) {
             $model->assign_to_id = $assign_to_id;
-            if ($model->state_id == Ticket::STATE_REJECTED) {
-                $model->state_id = Ticket::STATE_ASSIGNED;
-            }
-            if ($model->save()) { 
-                $model->state_id = Ticket::STATE_ASSIGNED;
-                $model->updateAttributes([
-                    'state_id'
-                ]);
+            $model->state_id = Ticket::STATE_ASSIGNED;
+            $model->updateAttributes([
+                'state_id'
+            ]);
+            if ($model->save()) {
+                
                 return $this->redirect($model->getUrl());
             }
         }
-
         $model->assign_to_id = $model->assign_to_id;
         $searchModel = new \app\models\search\User();
         $params = Yii::$app->request->queryParams;
