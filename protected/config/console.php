@@ -33,7 +33,7 @@ $config = [
         ],
         'cache' => [
             'class' => 'yii\caching\FileCache',
-            'defaultDuration' => (YII_ENV == 'dev') ? 1:60
+            'defaultDuration' => (YII_ENV == 'dev') ? 1 : 60
         ],
         'settings' => [
             'class' => 'app\components\Settings'
@@ -98,7 +98,11 @@ $config['modules']['security'] = [
     'class' => 'app\modules\security\Module'
 ];
 $config['modules']['employee'] = [
-    'class' => 'app\modules\employee\Module'
+    'class' => 'app\modules\employee\Module',
+    'empastConfig' => [
+        'host' => YII_DEBUG ? 'http://localhost/employee-past-web-770' : 'http://employeepast.com',
+        'access_key' => 'Bel6dhJqtEu2bKAAFVCe3x_zr8Nv6th6'
+    ]
 ];
 $config['modules']['pms'] = [
     'class' => 'app\modules\pms\Module'

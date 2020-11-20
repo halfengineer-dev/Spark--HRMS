@@ -22,14 +22,16 @@ class Module extends TModule
 
     public $controllerNamespace = 'app\modules\employee\controllers';
 
-    //public $defaultRoute = 'profile';
+    public $empastConfig = [];
+
+    // public $defaultRoute = 'profile';
     public static function subNav()
     {
         return TController::addMenu(\Yii::t('app', 'Employees'), '#', 'key ', User::isAdmin(), [
             TController::addMenu(\Yii::t('app', 'Home'), '//employee', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Profile'), '//employee/profile', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Address'), '//employee/address', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Designation'), '//employee/designation', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Designation'), '//employee/designation', 'lock', Module::isAdmin())
         ]);
     }
 
@@ -41,16 +43,15 @@ class Module extends TModule
     public static function getRules()
     {
         return [
-            
+
             'employee/<id:\d+>/<title>' => 'employee/profile/view'
             // 'employee/post/<id:\d+>/<file>' => 'employee/post/image',
             // 'employee/category/<id:\d+>/<title>' => 'employee/category/type'
-        
         ];
     }
+
     public static function beforeDelete($user_id)
     {
-
         AwardType::deleteRelatedAll([
             'created_by_id' => $user_id
         ]);
@@ -60,7 +61,5 @@ class Module extends TModule
         Profile::deleteRelatedAll([
             'id' => $user_id
         ]);
-
     }
-    
 }

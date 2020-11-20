@@ -912,10 +912,6 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
         $json['job_description'] = $this->job_description;
         $json['joining_date'] = $this->joining_date;
         $json['emp_code'] = $this->emp_code;
-        if (isset($this->profile_image))
-            $json['profile_image'] = \Yii::$app->createAbsoluteUrl('profile/download', array(
-                'file' => $this->profile_image
-            ));
         $json['contact_no'] = $this->contact_no;
         $json['private_email'] = $this->private_email;
         $json['date_of_birth'] = $this->date_of_birth;
@@ -1043,16 +1039,16 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
                 $json['healthCards'] = $list;
             }
             // entities
-            $list = $this->entities;
+            $list = $this->identity;
 
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
                     $relationData[] = $item->asJson();
                 }
-                $json['entities'] = $relationData;
+                $json['identity'] = $relationData;
             } else {
-                $json['entities'] = $list;
+                $json['identity'] = $list;
             }
             // company
             $list = $this->company;
