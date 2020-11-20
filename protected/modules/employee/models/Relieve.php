@@ -12,6 +12,7 @@
 namespace app\modules\employee\models;
 
 use app\models\User;
+use app\modules\employee\Module;
 use Yii;
 use yii\httpclient\Client;
 
@@ -516,30 +517,27 @@ class Relieve extends \app\components\TActiveRecord
 
     public function feedback()
     {
-        $host = YII_DEBUG ? 'http://localhost/employee-past-web-770' : 'http://employeepast.com';
+        if (empty(Module::self()->empastConfig)) {
+            throw new \InvalidArgumentException('empastConfig not set ptoperly');
+        }
+
+        $host = Module::self()->empastConfig['host'];
         $client = new Client();
         $response = $client->createRequest()
             ->setMethod('POST')
             ->setUrl($host . '/api/feedback/add')
             ->setHeaders([
-            'Authorization' => 'Bearer CokwRtAX4Te-WlWSu_-ynbycu-oeOv8Q'
+            'Authorization' => 'Bearer ' . Module::self()->empastConfig['access_key']
         ])
             ->setFormat(Client::FORMAT_URLENCODED)
             ->setData([
             'email' => $this->employee->private_email,
             'adhaar_number' => $this->employee->identity->adhaar_number,
             'pan_number' => $this->employee->identity->pan_number,
-            'profile' => [
-                'full_name' => $this->employee->full_name,
-                'joining_date' => $this->employee->joining_date,
-                'exit_date' => $this->employee->exit_date,
-                'date_of_birth' => $this->employee->date_of_birth,
-                'company' => $this->employee->company->legal_name
-            ],
+            'Profile' => $this->employee->asJson(true),
             'Feedback' => [
                 'comment' => $this->conclusion,
-                'title' => $this->reason,
-                'comment' => $this->conclusion
+                'title' => $this->reason
             ]
         ])
             ->send();
