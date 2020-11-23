@@ -39,7 +39,6 @@ cmd($application, 'pms/client/update-total-paid');
 cmd($application, 'pms/meeting/update');
 cmd($application, 'pms/project/team');
 cmd($application, 'pms/task/assigned-to');
-cmd($application, 'pms/report/assignment');
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');
