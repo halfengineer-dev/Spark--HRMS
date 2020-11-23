@@ -103,7 +103,7 @@ class ProfileController extends TConsoleController
 
         self::log('Relieve Found: ' . $query->count());
         foreach ($query->each() as $user) {
-            self::log('user: ' . $user->profile);
+            self::log('user: ' . $user->employee);
 
             $user->feedback();
         }
