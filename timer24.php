@@ -31,7 +31,13 @@ function cmd($application, $cmd)
         dlog($ex->getTraceAsString());
     }
 }
+$dayName = date('l');
 
+if ($dayName == 'Sunday') 
+{
+    dlog('Non working  hours:');
+    exit();
+}
 // PMS module
 cmd($application, 'pms/timer/summary');
 cmd($application, 'pms/timer/milestones');

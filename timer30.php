@@ -38,8 +38,16 @@ if ($hr == '09' && $min == '30') {
     cmd($application, 'attendance/record/time-report');
 }
 
+$hr = (int) date('G');
+
+$dayName = date('l');
+
+if ($hr < 20 || $hr > 8 && ($dayName != 'Sunday')) {
+    dlog(' working  hours:');
+    cmd($application, 'pms/report/assignment');
+}
+
 cmd($application, '/gitlab/event');
 cmd($application, 'status/auto-status-attendance');
 cmd($application, 'status/user-status');
 cmd($application, 'pms/project/update-status');
-cmd($application, 'pms/report/assignment');
