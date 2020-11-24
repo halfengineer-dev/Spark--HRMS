@@ -47,15 +47,63 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Goals');
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
             'id',
-            'performance',
-            'workload',
-            'training_ability',
-            'attitude',
-            'communication',
-            'punctuality',
-            'manegerial_ability',
+            [
+                'attribute' => 'performance',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPerformanceOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPerformance();
+                }
+            ],
+            [
+                'attribute' => 'workload',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getWorkLoadOptions() : null,
+                'value' => function ($data) {
+                return $data->getWorkLoad();
+                }
+                ],
+            [
+                'attribute' => 'training_ability',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getTrainingAbilityOptions() : null,
+                'value' => function ($data) {
+                return $data->getTrainingAbility();
+                }
+                ],
+            [
+                'attribute' => 'attitude',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getAttitudeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getAttitude();
+                }
+            ],
+            [
+                'attribute' => 'communication',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getCommunicationOptions() : null,
+                'value' => function ($data) {
+                    return $data->getCommunication();
+                }
+            ],
+            [
+                'attribute' => 'punctuality',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPunctualityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPunctuality();
+                }
+            ],
+            [
+                'attribute' => 'manegerial_ability',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getManegerialAbilityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getManegerialAbility();
+                }
+            ],
             /* 'others:html',*/
             /* 'training_required:html',*/
             /* 'data:html',*/

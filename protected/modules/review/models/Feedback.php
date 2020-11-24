@@ -54,7 +54,7 @@ class Feedback extends \app\components\TActiveRecord
     const TYPE_HALFYEARLY = 2;
 
     const TYPE_YEARLY = 3;
-    
+
     const RATING_VALUE = 3;
 
     public function __toString()
@@ -151,6 +151,127 @@ class Feedback extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
+    public static function getPerformanceOptions()
+    {
+        return [
+            0 => "Not Acceptable",
+            3 => "Very Poor",
+            4 => "Poor",
+            5 => "Average",
+            7 => "Good",
+            10 => "Excellent"
+        ];
+    }
+
+    public function getPerformance()
+    {
+        $list = self::getPerformanceOptions();
+        return isset($list[$this->performance]) ? $list[$this->performance] : 'Not Defined';
+    }
+
+    
+    public static function getSkillOptions()
+    {
+        return [
+            0 => "Unsatisfactory",
+            3 => "Needs Improvement",
+            5 => "Satisfactory",
+            7 => "Commendable",
+            10 => "Outstanding"
+        ];
+    }
+    
+    public function getSkills()
+    {
+        $list = self::getSkillOptions();
+        return isset($list[$this->skill]) ? $list[$this->skill] : 'Not Defined';
+    }
+    
+    public static function getHardWorkOptions()
+    {
+        return [
+            0 => "Unsatisfactory",
+            3 => "Needs Improvement",
+            5 => "Satisfactory",
+            7 => "Commendable",
+            10 => "Outstanding"
+        ];
+    }
+    
+    public function getHardwork()
+    {
+        $list = self::getHardWorkOptions();
+        return isset($list[$this->hardwork]) ? $list[$this->hardwork] : 'Not Defined';
+    }
+    
+    public static function getCommunicationOptions()
+    {
+        return [
+            0 => "Unsatisfactory",
+            3 => "Needs Improvement",
+            5 => "Satisfactory",
+            7 => "Commendable",
+            10 => "Outstanding"
+        ];
+    }
+    
+    public function getCommunication()
+    {
+        $list = self::getCommunicationOptions();
+        return isset($list[$this->communication]) ? $list[$this->communication] : 'Not Defined';
+    }
+    
+    public static function getPunctualityOptions()
+    {
+        return [
+            0 => "Unsatisfactory",
+            3 => "Needs Improvement",
+            5 => "Satisfactory",
+            7 => "Commendable",
+            10 => "Outstanding"
+        ];
+    }
+    
+    public function getPunctuality()
+    {
+        $list = self::getPunctualityOptions();
+        return isset($list[$this->punctuality]) ? $list[$this->punctuality] : 'Not Defined';
+    }
+    
+    public static function getManegerialAbilityOptions()
+    {
+        return [
+            0 => "Unsatisfactory",
+            3 => "Needs Improvement",
+            5 => "Satisfactory",
+            7 => "Commendable",
+            10 => "Outstanding"
+        ];
+    }
+    
+    public function getManegerialAbility()
+    {
+        $list = self::getManegerialAbilityOptions();
+        return isset($list[$this->manegerial_ability]) ? $list[$this->manegerial_ability] : 'Not Defined';
+    }
+    
+    public static function getAttitudeOptions()
+    {
+        return [
+            0 => "Unsatisfactory",
+            3 => "Needs Improvement",
+            5 => "Satisfactory",
+            7 => "Commendable",
+            10 => "Outstanding"
+        ];
+    }
+    
+    public function getAttitude()
+    {
+        $list = self::getAttitudeOptions();
+        return isset($list[$this->attitude]) ? $list[$this->attitude] : 'Not Defined';
+    }
+    
     public function getStateBadge()
     {
         $list = [
