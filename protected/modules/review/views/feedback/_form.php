@@ -16,169 +16,92 @@ use yii\helpers\Html;
 
     <?php
     $form = TActiveForm::begin([
-        'id' => 'feedback-form',
-        'options' => [
-            'class' => 'row'
-        ]
+        'id' => 'feedback-form'
     ]);
     ?>
-    <div class="col-md-12">
-    <?php
+    <div class="row">
+		<div class="col-md-12">
+    <?php  echo $form->errorSummary($model);?>
+    </div>
+	</div>
+	<div class="row">
+		<div class="col-lg-3">
+    		 <?php echo $form->field($model,'goal_id')->dropDownList($model->getGoalOptions(),['prompt' => '','disabled' => 'disabled'])->label('Review Goal') ?>
+    	</div>
+		<div class="col-lg-3">
+    		 <?php echo $form->field($model,'manager_id')->dropDownList($model->goal->getManagerOptions(),['prompt' => '','disabled' => 'disabled'])->label('Manager') ?>
+    	</div>
+		<div class="col-lg-3">
+    		<?php echo $form->field($model,'department_id')->dropDownList($model->getDepartmentOptions(),['prompt' => '','disabled' => 'disabled'])->label('Department') ?>
+    	</div>
+		<div class="col-lg-3">
+    		  <?php if(User::isAdmin()){?>     <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+    		  <?php }?>	
+    	</div>
+	</div>
+	<div class="row mt-4">
 
-    echo $form->errorSummary($model);
-    ?></div>
-<div class="col-md-3">
- <?php echo $form->field($model,'goal_id')->dropDownList($model->getGoalOptions(),['prompt' => '','disabled' => 'disabled'])->label('Review Goal') ?>
-         <?php echo $form->field($model,'manager_id')->dropDownList($model->goal->getManagerOptions(),['prompt' => '','disabled' => 'disabled'])->label('Manager') ?>
-              <?php echo $form->field($model,'department_id')->dropDownList($model->getDepartmentOptions(),['prompt' => '','disabled' => 'disabled'])->label('Department') ?>
-
-				
-       </div>       
-	<div class="col-md-5">
+		<div class="col-md-8">
         
-         <?php echo $form->field($model,'training_required')->textarea(['rows' => 6]);  ?>
-         <?php echo $form->field($model,'others')->textarea(['rows' => 6]);  ?>
-         <?php echo  $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
-  <?php if(User::isAdmin()){?>     <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-     <?php }?>
+  <?php echo  $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
+                      
+                     
+  <?php echo $form->field($model,'others')->textarea(['rows' => 6]);  ?>
+         
+  <?php echo $form->field($model,'training_required')->textarea(['rows' => 6]);  ?>
+    
+
     </div>
 
+		<div class="col-md-4">
+				
+		<?php echo $form->field($model,'performance')->dropDownList($model->getPerformanceOptions(), ['prompt' => '']) ?>
+			
+	   <?php echo $form->field($model,'skill')->dropDownList($model->getSkillOptions(), ['prompt' => '']) ?>
+			
+	   <?php echo $form->field($model,'hardwork')->dropDownList($model->getHardWorkOptions(), ['prompt' => '']) ?>
+			
+	   <?php echo $form->field($model,'communication')->dropDownList($model->getCommunicationOptions(), ['prompt' => '']) ?>
+			
+      <?php echo $form->field($model,'punctuality')->dropDownList($model->getPunctualityOptions(), ['prompt' => '']) ?>
+			
+	  <?php echo $form->field($model,'manegerial_ability')->dropDownList($model->getManegerialAbilityOptions(), ['prompt' => '']) ?>
+		
+	 <?php echo $form->field($model,'attitude')->dropDownList($model->getAttitudeOptions(), ['prompt' => '']) ?>
+			
+	</div>
 
 
-	<div class="col-md-4">
-<?php
-echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
-    'options' => [
-        'placeholder' => '(0 - 10)'
-    ],
-    'html5Container' => [
-        'style' => '90%'
-    ],
-    'html5Options' => [
-        'min' => 0,
-        'max' => 10
-    ]
-]);
-?>
-            
-       <?php
-    echo $form->field($model, 'skill')->widget(RangeInput::classname(), [
-        'options' => [
-            'placeholder' => '(0 - 10)'
-        ],
-        'html5Container' => [
-            'style' => '90%'
-        ],
-        'html5Options' => [
-            'min' => 0,
-            'max' => 10
-        ]
-    ]);
-    ?> 
-            
-         <?php
-        echo $form->field($model, 'hardwork')->widget(RangeInput::classname(), [
-            'options' => [
-                'placeholder' => '(0 - 10)'
-            ],
-            'html5Container' => [
-                'style' => '90%'
-            ],
-            'html5Options' => [
-                'min' => 0,
-                'max' => 10
-            ]
-        ]);
-        ?>  
-        
-         <?php
-        echo $form->field($model, 'communication')->widget(RangeInput::classname(), [
-            'options' => [
-                'placeholder' => '(0 - 10)'
-            ],
-            'html5Container' => [
-                'style' => '90%'
-            ],
-            'html5Options' => [
-                'min' => 0,
-                'max' => 10
-            ]
-        ]);
-        ?>  
-         <?php
-        echo $form->field($model, 'punctuality')->widget(RangeInput::classname(), [
-            'options' => [
-                'placeholder' => '(0 - 10)'
-            ],
-            'html5Container' => [
-                'style' => '90%'
-            ],
-            'html5Options' => [
-                'min' => 0,
-                'max' => 10
-            ]
-        ]);
-        ?>  
-        
-        <?php
-        echo $form->field($model, 'manegerial_ability')->widget(RangeInput::classname(), [
-            'options' => [
-                'placeholder' => '(0 - 10)'
-            ],
-            'html5Container' => [
-                'style' => '90%'
-            ],
-            'html5Options' => [
-                'min' => 0,
-                'max' => 10
-            ]
-        ]);
-        ?>  
-        
-        
-          <?php
-        echo $form->field($model, 'attitude')->widget(RangeInput::classname(), [
-            'options' => [
-                'placeholder' => '(0 - 10)'
-            ],
-            'html5Container' => [
-                'style' => '90%'
-            ],
-            'html5Options' => [
-                'min' => 0,
-                'max' => 10
-            ]
-        ]);
-        ?>  
-       </div>
-            <div class="col-lg-12">
+	</div>
+	<div class="row">
+		<div class="col-lg-12">
 		 <?php
-        $searchModel = new UserStatusSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $dataProvider->query->andWhere([
-            't.created_by_id' => $model->goal->user->id
-        ]);
-        $dataProvider->query->andFilterWhere([
-            'between',
-            'DATE(t.date)',
-            $model->goal->start_date,
-            $model->goal->end_date
-        ]); 
-        
-        ?>
+$searchModel = new UserStatusSearch();
+$dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+$dataProvider->query->andWhere([
+    't.created_by_id' => $model->goal->user->id
+]);
+$dataProvider->query->andFilterWhere([
+    'between',
+    'DATE(t.date)',
+    $model->goal->start_date,
+    $model->goal->end_date
+]);
+
+?>
         <?php
         echo $this->render('@app/views/user-status/learn_today', [
             'dataProvider' => $dataProvider,
             'searchModel' => $searchModel
         ]);
         ?>
-				</div>	
-				
+				</div>
 
-	<div class="form-group col-md-12  text-right">
+
+		<div class="form-group col-lg-12  text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
- 
+	</div>
     <?php TActiveForm::end(); ?>
 
 </div>

@@ -21,7 +21,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'my-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'my-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -32,11 +32,46 @@ echo TGridView::widget([
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'performance',
-            'workload',
-            'training_ability',
-            'attitude',
-            'communication',
+            [
+                'attribute' => 'performance',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPerformanceOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPerformance();
+                }
+            ],
+            [
+                'attribute' => 'workload',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getWorkLoadOptions() : null,
+                'value' => function ($data) {
+                    return $data->getWorkLoad();
+                }
+            ],
+            [
+                'attribute' => 'training_ability',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getTrainingAbilityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getTrainingAbility();
+                }
+            ],
+            [
+                'attribute' => 'attitude',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getAttitudeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getAttitude();
+                }
+            ],
+            [
+                'attribute' => 'communication',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getCommunicationOptions() : null,
+                'value' => function ($data) {
+                    return $data->getCommunication();
+                }
+            ],
             /* 'punctuality',*/
             /* 'manegerial_ability',*/
             /* 'others:html',*/

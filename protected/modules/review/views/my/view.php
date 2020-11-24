@@ -44,13 +44,41 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
-            'performance',
-            'workload',
-            'training_ability',
-            'attitude',
-            'communication',
-            'punctuality',
-            'manegerial_ability',
+            [
+                'attribute' => 'performance',
+                'format' => 'raw',
+                'value' => $model->getPerformance()
+            ],
+            [
+                'attribute' => 'workload',
+                'format' => 'raw',
+                'value' => $model->getWorkLoad()
+            ],
+            [
+                'attribute' => 'training_ability',
+                'format' => 'raw',
+                'value' => $model->getTrainingAbility()
+            ],
+            [
+                'attribute' => 'attitude',
+                'format' => 'raw',
+                'value' => $model->getAttitude()
+            ],
+            [
+                'attribute' => 'communication',
+                'format' => 'raw',
+                'value' => $model->getCommunication()
+            ],
+            [
+                'attribute' => 'punctuality',
+                'format' => 'raw',
+                'value' => $model->getPunctuality()
+            ],
+            [
+                'attribute' => 'manegerial_ability',
+                'format' => 'raw',
+                'value' => $model->getManegerialAbility()
+            ],
             'others:html',
             'training_required:html',
             'data:html',

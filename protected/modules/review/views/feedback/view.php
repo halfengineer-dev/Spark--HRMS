@@ -33,24 +33,24 @@ $this->params['breadcrumbs'][] = (string) $model;
 
                    <?php
 
-                    echo \app\components\TDetailView::widget([
-                        'id' => 'feedback-detail-view',
-                        'model' => $model,
-                        'options' => [
-                            'class' => 'table table-bordered'
-                        ],
-                        'attributes' => [
-                            'id',
-                            // [
-                            // 'attribute' => 'month_year',
-                            // 'value' => $model->getMonthYear()
-                            // ],
+                echo \app\components\TDetailView::widget([
+                    'id' => 'feedback-detail-view',
+                    'model' => $model,
+                    'options' => [
+                        'class' => 'table table-bordered'
+                    ],
+                    'attributes' => [
+                        'id',
+                        // [
+                        // 'attribute' => 'month_year',
+                        // 'value' => $model->getMonthYear()
+                        // ],
 
-                            [
-                                'attribute' => 'goal_id',
-                                'format' => 'raw',
-                                'value' => $model->getRelatedDataLink('goal_id')
-                            ],
+                        [
+                            'attribute' => 'goal_id',
+                            'format' => 'raw',
+                            'value' => $model->getRelatedDataLink('goal_id')
+                        ],
 /*
                             [
                                 'attribute' => 'start_date',
@@ -64,83 +64,97 @@ $this->params['breadcrumbs'][] = (string) $model;
                             ],
                             */
                             [
-                                'attribute' => 'performance',
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-                            ],
-                            [
-                                'attribute' => 'skill',
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-                            ],
-                            [
-                                'attribute' => 'attitude',
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-                            ],
-                            [
-                                'attribute' => 'manegerial_ability',
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-                            ],
-                            [
-                                'attribute' => 'punctuality',
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-                            ],
-                            [
-                                'attribute' => 'communication',
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-                            ],
-                            [
-                                'attribute' => 'hardwork',
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-                            ],
-                            [
-                                'attribute' => 'rating',
-                                'format' => 'raw',
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin(),
-                                'value' => function ($data) {
-                                    return $data->getOverallRate();
-                                }
-                            ],
-                            // 'performance',
-                            // 'skill',
-                            // 'hardwork',
+                            'attribute' => 'performance',
+                            'format' => 'raw',
+                            'value' => $model->getPerformance(),
+                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                        ],
+                        [
+                            'attribute' => 'skill',
+                            'format' => 'raw',
+                            'value' => $model->getSkills(),
+                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                        ],
+                        [
+                            'attribute' => 'hardwork',
+                            'format' => 'raw',
+                            'value' => $model->getHardwork(),
+                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                        ],
+                        [
+                            'attribute' => 'communication',
+                            'format' => 'raw',
+                            'value' => $model->getCommunication(),
+                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                        ],
+                        [
+                            'attribute' => 'punctuality',
+                            'format' => 'raw',
+                            'value' => $model->getPunctuality(),
+                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                        ],
+                        [
+                            'attribute' => 'manegerial_ability',
+                            'format' => 'raw',
+                            'value' => $model->getManegerialAbility(),
+                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                        ],
+                        [
+                            'attribute' => 'attitude',
+                            'format' => 'raw',
+                            'value' => $model->getAttitude(),
+                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                        ],
+                        [
+                            'attribute' => 'rating',
+                            'format' => 'raw',
+                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin(),
+                            'value' => function ($data) {
+                                return $data->getOverallRate();
+                            }
+                        ],
+                        // 'performance',
+                        // 'skill',
+                        // 'hardwork',
 
-                            [
-                                'attribute' => 'type',
-                                'value' => $model->goal->type
-                            ],
+                        [
+                            'attribute' => 'type',
+                            'value' => $model->goal->type
+                        ],
 
-                            [
-                                'attribute' => 'others',
-                                'type' => 'html',
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-                            ],
-                            [
-                                'attribute' => 'comment',
-                                'type' => 'html',
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-                            ],
-                            [
-                                'attribute' => 'training_required',
-                                'type' => 'html',
-                                'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
-                            ],
+                        [
+                            'attribute' => 'others',
+                            'type' => 'html',
+                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                        ],
+                        [
+                            'attribute' => 'comment',
+                            'type' => 'html',
+                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                        ],
+                        [
+                            'attribute' => 'training_required',
+                            'type' => 'html',
+                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                        ],
 
-                            [
-                                'attribute' => 'manager_id',
-                                'format' => 'raw',
-                                'value' => $model->getRelatedDataLink('manager_id')
-                            ],
-                            [
-                                'attribute' => 'department_id',
-                                'value' => $model->goal->user->department
-                            ],
-                            [
-                                'attribute' => 'created_by_id',
-                                'format' => 'raw',
-                                'value' => $model->getRelatedDataLink('created_by_id')
-                            ],
-                            'created_on:datetime'
-                        ]
-                    ])?>
+                        [
+                            'attribute' => 'manager_id',
+                            'format' => 'raw',
+                            'value' => $model->getRelatedDataLink('manager_id')
+                        ],
+                        [
+                            'attribute' => 'department_id',
+                            'value' => $model->goal->user->department
+                        ],
+                        [
+                            'attribute' => 'created_by_id',
+                            'format' => 'raw',
+                            'value' => $model->getRelatedDataLink('created_by_id')
+                        ],
+                        'created_on:datetime'
+                    ]
+                ])?>
                 </div>
 	</div>   
         

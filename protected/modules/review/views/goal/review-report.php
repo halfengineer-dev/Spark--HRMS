@@ -104,12 +104,12 @@ use app\models\search\UserStatus as UserStatusSearch;
                <?php foreach ($feedbacks as $feedback){?>
                <tr>
 						<td><?php echo $feedback->month_year ?></td>
-						<td><?php echo $feedback->skill ?></td>
-						<td><?php echo $feedback->performance ?></td>
-						<td><?php echo $feedback->hardwork ?></td>
-						<td><?php echo $feedback->communication ?></td>
-						<td><?php echo $feedback->punctuality ?></td>
-						<td><?php echo $feedback->attitude ?></td>
+						<td><?php echo $feedback->getSkills() ?></td>
+						<td><?php echo $feedback->getPerformance() ?></td>
+						<td><?php echo $feedback->getHardWork() ?></td>
+						<td><?php echo $feedback->getCommunication() ?></td>
+						<td><?php echo $feedback->getPunctuality() ?></td>
+						<td><?php echo $feedback->getAttitude() ?></td>
 						<td><?php echo $feedback->getOverAllRate() ?></td>
 						<td><?php echo $feedback->createdBy->full_name ?></td>
 					</tr>

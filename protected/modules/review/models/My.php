@@ -45,7 +45,7 @@ class My extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->performance;
+        return (string) $this->getPerformance();
     }
 
     const STATE_PENDING = 0;
@@ -105,6 +105,126 @@ class My extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
+    public static function getPerformanceOptions()
+    {
+        return [
+            0 => "Not Acceptable",
+            3 => "Very Poor",
+            4 =>  "Poor",
+            5 => "Average",
+            7 => "Good",
+            10 => "Excellent"
+        ];
+    }
+    
+    public function getPerformance()
+    {
+        $list = self::getPerformanceOptions();
+        return isset($list[$this->performance]) ? $list[$this->performance] : 'Not Defined';
+    }
+    
+    public static function getCommunicationOptions()
+    {
+        return [
+            0 => "Unsatisfactory",
+            3 => "Needs Improvement",
+            5 => "Satisfactory",
+            7 => "Commendable",
+            10 => "Outstanding"
+        ];
+    }
+    
+    public function getCommunication()
+    {
+        $list = self::getCommunicationOptions();
+        return isset($list[$this->communication]) ? $list[$this->communication] : 'Not Defined';
+    }
+    
+    public static function getManegerialAbilityOptions()
+    {
+        return [
+            0 => "Unsatisfactory",
+            3 => "Needs Improvement",
+            5 => "Satisfactory",
+            7 => "Commendable",
+            10 => "Outstanding"
+        ];
+    }
+    
+    public function getManegerialAbility()
+    {
+        $list = self::getManegerialAbilityOptions();
+        return isset($list[$this->manegerial_ability]) ? $list[$this->manegerial_ability] : 'Not Defined';
+    }
+    
+    public static function getTrainingAbilityOptions()
+    {
+        return [
+            0 => "Unsatisfactory",
+            3 => "Needs Improvement",
+            5 => "Satisfactory",
+            7 => "Commendable",
+            10 => "Outstanding"
+        ];
+    }
+    
+    public function getTrainingAbility()
+    {
+        $list = self::getTrainingAbilityOptions();
+        return isset($list[$this->training_ability]) ? $list[$this->training_ability] : 'Not Defined';
+    }
+    
+    public static function getWorkLoadOptions()
+    {
+        return [
+            0 => "Incredibly Heavy",
+            3 => "Heavy",
+            5 => "Not Heavy",
+            7 => "Normal",
+            10 => "Easy"
+        ];
+    }
+    
+    public function getWorkLoad()
+    {
+        $list = self::getWorkLoadOptions();
+        return isset($list[$this->workload]) ? $list[$this->workload] : 'Not Defined';
+    }
+    
+    public static function getPunctualityOptions()
+    {
+        return [
+            0 => "Unsatisfactory",
+            3 => "Needs Improvement",
+            5 => "Satisfactory",
+            7 => "Commendable",
+            10 => "Outstanding"
+        ];
+    }
+    
+    public function getPunctuality()
+    {
+        $list = self::getPunctualityOptions();
+        return isset($list[$this->punctuality]) ? $list[$this->punctuality] : 'Not Defined';
+    }
+    
+    public static function getAttitudeOptions()
+    {
+        return [
+            0 => "Unsatisfactory",
+            3 => "Needs Improvement",
+            5 => "Satisfactory",
+            7 => "Commendable",
+            10 => "Outstanding"
+        ];
+    }
+    
+    public function getAttitude()
+    {
+        $list = self::getAttitudeOptions();
+        return isset($list[$this->attitude]) ? $list[$this->attitude] : 'Not Defined';
+    }
+    
     public static function getGoalOptions()
     {
         return [
