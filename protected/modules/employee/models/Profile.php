@@ -16,8 +16,10 @@ use app\models\File;
 use app\models\User;
 use app\modules\attendance\models\AccessCard;
 use app\modules\company\models\Company;
-use Yii;
 use app\modules\massemailer\helpers\EmailImportHelper;
+use app\modules\review\models\Feedback;
+use app\modules\review\models\Goal;
+use Yii;
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -647,7 +649,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
             'employee_id' => 'id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -680,6 +682,20 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
         return $this->hasMany(AccessCard::className(), [
             'user_id' => 'id'
         ])->cache(10);
+    }
+
+    public function getLastReview()
+    {
+        $goal = Goal::find()->where([
+            'user_id' => $this->id
+        ])
+            ->orderBy('created_on DESC')
+            ->one();
+        return Feedback::find()->where([
+            'goal_id' => $goal->id
+        ])
+            ->orderBy('created_on DESC')
+            ->one();
     }
 
     public static function getHasManyRelations()
@@ -929,7 +945,9 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
         $json['created_on'] = $this->created_on;
         $json['company_id'] = $this->company_id;
         $json['created_by_id'] = $this->created_by_id;
+
         if ($with_relations) {
+
             // addresses
             $list = $this->addresses;
 
@@ -979,6 +997,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
                 $json['banks'] = $list;
             }
             // documents
+
             $list = $this->documents;
 
             if (is_array($list)) {
@@ -990,6 +1009,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
             } else {
                 $json['documents'] = $list;
             }
+
             // educations
             $list = $this->educations;
 
@@ -1146,6 +1166,7 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
             } else {
                 $json['workHistories'] = $list;
             }
+            $json['Feedbacks'] = $this->getLastReview()->asJson();
         }
         return $json;
     }

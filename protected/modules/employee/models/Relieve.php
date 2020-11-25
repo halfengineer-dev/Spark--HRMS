@@ -534,11 +534,7 @@ class Relieve extends \app\components\TActiveRecord
             'email' => $this->employee->private_email,
             'adhaar_number' => $this->employee->identity->adhaar_number,
             'pan_number' => $this->employee->identity->pan_number,
-            'Profile' => $this->employee->asJson(true),
-            'Feedback' => [
-                'comment' => $this->conclusion,
-                'title' => $this->reason
-            ]
+            'Profile' => $this->employee->asJson(true)
         ])
             ->send();
         if ($response->isOk) {
