@@ -42,12 +42,13 @@ $hr = (int) date('G');
 
 $dayName = date('l');
 
-if ($hr < 20 || $hr > 8 && ($dayName != 'Sunday')) {
+if ( $hr > 8 && $hr < 20  && ($dayName != 'Sunday')) {
     dlog(' working  hours:');
     cmd($application, 'pms/report/assignment');
+    
+    cmd($application, '/gitlab/event');
 }
 
-cmd($application, '/gitlab/event');
 cmd($application, 'status/auto-status-attendance');
 cmd($application, 'status/user-status');
 cmd($application, 'pms/project/update-status');
