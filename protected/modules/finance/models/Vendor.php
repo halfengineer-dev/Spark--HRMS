@@ -293,10 +293,25 @@ class Vendor extends \app\components\TActiveRecord implements EmailImportHelper
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTranscations()
+    {
+        return $this->hasMany(Transaction::className(), [
+            'account' => 'bank_account'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        $relations['Transcations'] = [
+            'transcations',
+            'Transcation',
+            'model_id'
+        ];
         $relations['feeds'] = [
             'feeds',
             'Feed',
