@@ -76,7 +76,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="vendor-panel">
             <?php
             $this->context->startPanel();
-            $this->context->addPanel('Transcations', 'transcations', 'Transcation', $model /* ,null,true */);
+            $this->context->addPanel('Transactions', 'transactions', 'Transaction', $model /* ,null,true */);
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>

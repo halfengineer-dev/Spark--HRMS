@@ -7,9 +7,11 @@ define('PROJECT_NAME', 'ProMIS.ONE');
 define('ENABLE_ERP', true);
 define('ENABLE_LDAP', 'toxsltech.com');
 
-// defined ( 'DRYRUN' ) or define ( 'DRYRUN', true );
-// defined('YII_ENV') or define('YII_ENV', 'prod');
-defined('YII_ENV') or define('YII_ENV', 'dev');
+if (is_file('.dev')) {
+    defined('YII_ENV') or define('YII_ENV', 'dev');
+} else {
+    defined('YII_ENV') or define('YII_ENV', 'prod');
+}
 
 if (YII_ENV == 'dev') {
     error_reporting(E_ALL);

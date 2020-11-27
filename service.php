@@ -23,20 +23,18 @@ function cmd($application, $cmd)
     }
 }
 
-while (1) {
-    if (Yii::$app->hasModule('emailreader')) {
-        cmd($application, '/emailreader/email/read');
-        cmd($application, '/emailreader/email/sync');
-        cmd($application, '/emailreader/email/clean');
-        cmd($application, '/emailreader/email/send');
-        cmd($application, '/massemailer/campaign/process');
-    }
-    else {
-        cmd($application, '/email/send');
-    }
-    if (Yii::$app->hasModule('massemailer')) {
-      
-        cmd($application, '/massemailer/campaign/process');
-    }
-    sleep(30);
+if (Yii::$app->hasModule('emailreader')) {
+    cmd($application, '/emailreader/email/read');
+    cmd($application, '/emailreader/email/sync');
+    cmd($application, '/emailreader/email/clean');
+    cmd($application, '/emailreader/email/send');
+    cmd($application, '/massemailer/campaign/process');
+} else {
+    cmd($application, '/email/send');
 }
+if (Yii::$app->hasModule('massemailer')) {
+
+    cmd($application, '/massemailer/campaign/process');
+}
+sleep(30);
+

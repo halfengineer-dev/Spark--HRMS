@@ -650,6 +650,18 @@ class Request extends \app\components\TActiveRecord
                     break;
                 case self::STATE_INREVIEW:
                     $this->end_date = date('Y-m-d');
+
+                    $tasksCount = $this->project->getTasks()
+                        ->andWhere([
+                        'state_id' => Task::STATE_UNDERREVIEW
+                    ])
+                        ->count();
+
+                    if ($tasksCount > 0) {
+                        $this->addError('title', 'Underreview tasks not cleared');
+                        return false;
+                    }
+
                     break;
                 case self::STATE_HOLD:
                     // $this->start_date = date("Y-m-d");
@@ -661,6 +673,7 @@ class Request extends \app\components\TActiveRecord
                     if ($this->getIssues()
                         ->active()
                         ->count() > 0) {
+                        $this->addError('title', 'Reported Issues not cleared');
                         return false;
                     }
                     break;

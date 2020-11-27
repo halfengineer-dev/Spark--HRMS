@@ -41,19 +41,27 @@ class TransactionController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete',
-                            'index',
-                            'add',
-                            'view',
-                            'update',
-                            'clone',
-                            'ajax',
-                            'mass'
+                            'delete'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
                             return User::isAdmin();
                         }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            // 'add',
+                            'view',
+                            'update',
+                            'clone',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
                     ]
                 ]
             ]
@@ -173,7 +181,6 @@ class TransactionController extends TController
         $model->loadDefaultValues();
         $model->state_id = Transaction::STATE_NEW;
 
-
         $model->title = $old->title;
 
         $model->account = $old->account;
@@ -182,9 +189,9 @@ class TransactionController extends TController
 
         $model->mobile = $old->mobile;
 
-        //$model->model_id = $old->model_id;
+        // $model->model_id = $old->model_id;
 
-        //$model->model_type = $old->model_type;
+        // $model->model_type = $old->model_type;
 
         $model->amount = $old->amount;
 
