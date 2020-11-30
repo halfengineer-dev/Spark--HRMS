@@ -16,12 +16,12 @@ use app\modules\finance\models\Transaction;
 use app\modules\finance\models\search\Transaction as TransactionSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
 use app\modules\finance\models\Currency;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * TransactionController implements the CRUD actions for Transaction model.
