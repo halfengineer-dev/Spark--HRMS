@@ -166,8 +166,7 @@ if (YII_ENV == 'dev') {
         'class' => 'yii\debug\Module',
         'allowedIPs' => [
             '127.0.0.1',
-            '::1',
-            '136.232.161.118'
+            '::1'
         ]
     ];
     $config['modules']['tugii'] = [

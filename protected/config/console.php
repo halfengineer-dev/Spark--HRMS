@@ -100,8 +100,8 @@ $config['modules']['security'] = [
 $config['modules']['employee'] = [
     'class' => 'app\modules\employee\Module',
     'empastConfig' => [
-        'host' => YII_DEBUG ? 'http://localhost/employee-past-web-770' : 'http://employeepast.com',
-        'access_key' => 'Bel6dhJqtEu2bKAAFVCe3x_zr8Nv6th6'
+        'host' => 'http://employeepast.com',
+        'access_key' => 'pFdv8yHCdTtaZtUB90WJI4gWj-XJQXym'
     ]
 ];
 $config['modules']['pms'] = [
