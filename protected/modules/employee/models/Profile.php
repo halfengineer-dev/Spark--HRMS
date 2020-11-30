@@ -691,11 +691,14 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
         ])
             ->orderBy('created_on DESC')
             ->one();
-        return Feedback::find()->where([
-            'goal_id' => $goal->id
-        ])
-            ->orderBy('created_on DESC')
-            ->one();
+        if ($goal) {
+            return Feedback::find()->where([
+                'goal_id' => $goal->id
+            ])
+                ->orderBy('created_on DESC')
+                ->one();
+        }
+        return null;
     }
 
     public static function getHasManyRelations()
@@ -1166,7 +1169,10 @@ class Profile extends \app\components\TActiveRecord implements EmailImportHelper
             } else {
                 $json['workHistories'] = $list;
             }
-            $json['Feedbacks'] = $this->getLastReview()->asJson();
+            $review = $this->getLastReview();
+            if ($review) {
+                $json['Feedbacks'] = $review->asJson();
+            }
         }
         return $json;
     }
