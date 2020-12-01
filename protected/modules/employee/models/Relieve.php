@@ -523,7 +523,10 @@ class Relieve extends \app\components\TActiveRecord
 
         $host = Module::self()->empastConfig['host'];
         $client = new Client();
-        $response = $client->createRequest()
+        $request = $client->createRequest()
+            ->setOptions([
+            'followLocation' => true
+        ])
             ->setMethod('POST')
             ->setUrl($host . '/api/feedback/add')
             ->setHeaders([
@@ -532,19 +535,16 @@ class Relieve extends \app\components\TActiveRecord
             ->setFormat(Client::FORMAT_URLENCODED)
             ->setData([
             'email' => $this->employee->private_email,
-            'adhaar_number' => $this->employee->identity->adhaar_number,
-            'pan_number' => $this->employee->identity->pan_number,
+            'adhaar_number' => isset($this->employee->identity->adhaar_number) ?? null,
+            'pan_number' => isset($this->employee->identity->pan_number) ?? null,
             'Profile' => $this->employee->asJson(true)
-        ])
-            ->send();
-        if ($response->isOk) {
-            echo $host;
-            echo $response->content;
-         // exit();
-        } else {
-            echo $host;
-            echo $response->content;
-         // exit();
+        ]);
+
+        $response = $request->send();
+
+        if (! $response->isOk) {
+            return false;
         }
+        return true;
     }
 }

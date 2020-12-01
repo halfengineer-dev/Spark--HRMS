@@ -242,7 +242,11 @@ $config['modules']['fileshare'] = [
     'class' => 'app\modules\fileshare\Module'
 ];
 $config['modules']['employee'] = [
-    'class' => 'app\modules\employee\Module'
+    'class' => 'app\modules\employee\Module',
+    'empastConfig' => [
+        'host' => 'https://employeepast.com',
+        'access_key' => 'pFdv8yHCdTtaZtUB90WJI4gWj-XJQXym'
+    ]
 ];
 $config['modules']['pms'] = [
     'class' => 'app\modules\pms\Module'

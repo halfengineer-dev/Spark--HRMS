@@ -100,7 +100,7 @@ $config['modules']['security'] = [
 $config['modules']['employee'] = [
     'class' => 'app\modules\employee\Module',
     'empastConfig' => [
-        'host' => 'http://employeepast.com',
+        'host' => 'https://employeepast.com',
         'access_key' => 'pFdv8yHCdTtaZtUB90WJI4gWj-XJQXym'
     ]
 ];

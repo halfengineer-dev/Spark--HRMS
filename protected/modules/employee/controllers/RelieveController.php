@@ -268,13 +268,13 @@ class RelieveController extends TController
     {
         $model = $this->findModel($id);
 
-        $model->feedback();
-
+        $feedback = $model->feedback();
+        if (! $feedback) {
+            \Yii::$app->session->setFlash('warning', 'Data not moved!!!');
+        }
         $this->updateMenuItems($model);
 
-        return $this->render('view', [
-            'model' => $model
-        ]);
+        return $this->redirect($model->getUrl());
     }
 
     /**
