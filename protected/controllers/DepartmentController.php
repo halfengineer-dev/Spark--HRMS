@@ -76,6 +76,7 @@ class DepartmentController extends TController
     {
         $searchModel = new DepartmentSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->pagination = false;
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
