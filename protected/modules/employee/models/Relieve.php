@@ -540,11 +540,11 @@ class Relieve extends \app\components\TActiveRecord
         if ($response->isOk) {
             echo $host;
             echo $response->content;
-            exit();
+         // exit();
         } else {
             echo $host;
             echo $response->content;
-            exit();
+         // exit();
         }
     }
 }
