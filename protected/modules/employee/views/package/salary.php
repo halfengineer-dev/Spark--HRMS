@@ -61,8 +61,7 @@ foreach ($models as $model) {
 		</tr>
 
 	</table>
-
-	<br>
+    <br>
 	<br>
 	<table width="100%" style="border-collapse: collapse" border="1"
 		cellpadding="3">
@@ -90,6 +89,21 @@ foreach ($models as $model) {
 			<td>Other</td>
 			<td> <?php echo $model->others;?></td>
 			<td> <?php echo $model->others * 12;?></td>
+		</tr>
+		<tr>
+			<td>Conveyance Allowance</td>
+			<td> <?php echo $model->conveyance_allowance;?></td>
+			<td> <?php echo $model->conveyance_allowance * 12;?></td>
+		</tr>
+		<tr>
+			<td>Medical</td>
+			<td> <?php echo $model->medical;?></td>
+			<td> <?php echo $model->medical * 12;?></td>
+		</tr>
+		<tr>
+			<td>Gratuity</td>
+			<td> <?php echo $model->gratuity;?></td>
+			<td> <?php echo $model->gratuity * 12;?></td>
 		</tr>
 		<tr>
 			<td>Gross</td>
