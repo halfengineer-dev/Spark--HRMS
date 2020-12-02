@@ -31,16 +31,7 @@ use yii\helpers\Url;
                             'attribute' => 'project_id',
                             'format' => 'raw',
                             'value' => function ($data) {
-                                return $data->getRelatedDataLink('project_id');
-                            }
-                        ],
-
-                        [
-                            'attribute' => 'milestone_id',
-                            'format' => 'raw',
-                            // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
-                            'value' => function ($data) {
-                                return isset($data->milestone) ? $data->milestone : '';
+                                return $data->getRelatedDataLink('project_id',true);
                             }
                         ],
                         [
@@ -79,6 +70,12 @@ use yii\helpers\Url;
                             }
                         ],
                         [
+                            'label' => 'Total Tasks',
+                            'value' => function ($data) {
+                            return $data->getProjectTotalTasks()->count();
+                            }
+                            ],
+                        [
                             'attribute' => 'testing_count',
                             'value' => function ($data) {
                                 return $data->testingcount;
@@ -99,7 +96,6 @@ use yii\helpers\Url;
                                 return $data->getRelatedDataLink('created_by_id');
                             }
                         ],
-
                         [
                             'class' => 'app\components\TActionColumn',
                             'header' => '<a>Actions</a>'
