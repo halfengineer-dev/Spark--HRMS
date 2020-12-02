@@ -417,6 +417,22 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         }
         return $json;
     }
+    
+    public function getProjectTotalTasks()
+    {
+        $query = Task::find()->where([
+            'project_id' => $this->project_id
+        ]);
+        $query->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS
+            ]
+        ]);
+        return $query;
+    }
 
     public function getControllerID()
     {
@@ -479,10 +495,9 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $query->orderBy('priority_id  DESC');
 
         $query->andWhere([
-
-            'platform_id' => $this->platform_id
+             'platform_id' => $this->platform_id
         ]);
-
+        
         return $query;
     }
 
