@@ -61,6 +61,10 @@ abstract class TBaseController extends Controller
     public function beforeAction($action)
     {
         $this->layout = 'main';
+        if (Yii::$app->user->isGuest) {
+            $this->layout = 'guest-main';
+        }
+
         if (YII_ENV == 'prod' && defined('ENABLE_LDAP') && ! Yii::$app->user->isGuest) {
 
             $user = Yii::$app->user->identity;
