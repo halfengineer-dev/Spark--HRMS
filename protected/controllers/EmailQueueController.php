@@ -62,7 +62,6 @@ class EmailQueueController extends TController
                         'actions' => [
                             'unsubscribe',
                             'subscribe',
-                            'show',
                             'image'
                         ],
                         'allow' => true,
@@ -161,8 +160,6 @@ class EmailQueueController extends TController
             'model' => $model
         ]);
     }
-
-
 
     /**
      * Deletes an existing EmailQueue model.
