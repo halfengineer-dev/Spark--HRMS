@@ -13,7 +13,7 @@ After=network.target
 [Service]
 User=www-data
 Group=www-data
-ExecStart=/bin/bash /var/www/deployer/service-root.sh
+ExecStart=/bin/bash /var/www/html/service-root.sh
 Restart=on-failure
 
 [Install]
