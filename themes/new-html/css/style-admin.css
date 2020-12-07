@@ -121,6 +121,10 @@ textarea.form-control {
 .page-head h1 {
     margin: 0 !important;
 }
+.page-head .state-information .btn-success
+{
+	margin-bottom:0;
+}
 .breadcrumb {
     background-color: #fff !important;
     border-radius: 0px;
@@ -142,9 +146,6 @@ a span.glyphicon,
 a.pull-right,
 button.btn {
     font-size: 12px;
-}
-.btn-info:not (:disabled):not (.disabled):active:focus {
-    box-shadow: none !important;
 }
 .pagination>li>a,
 .pagination>li>span {
