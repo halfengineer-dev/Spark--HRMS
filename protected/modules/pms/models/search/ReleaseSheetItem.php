@@ -25,7 +25,6 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
             [
                 [
                     'id',
-                    'platform_id',
                     'type_id',
                     'state_id',
                 ],
@@ -47,7 +46,8 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
             ],
             [
                 [
-                    'comment'
+                    'comment',
+                    'platform_id'
                 ],
                 'safe'
             ]
@@ -98,6 +98,7 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
         $query->andFilterWhere([
             'r.type_id' => $this->type_id,
             'r.state_id' => $this->state_id,
+            'r.platform_id' => $this->platform_id
         ]);
 
         $query->andFilterWhere([

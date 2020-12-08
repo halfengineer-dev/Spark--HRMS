@@ -45,11 +45,11 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return (string) $this->release_date . ' : ' . $this->platform;
     }
 
-    public function getPlatformOptions()
+    public static function getPlatformOptions()
     {
-        return $this->project->getPlatformsOptions();
+        return self::listData(Platform::find()->all());
     }
-
+    
     public static function getTypeOptions()
     {
         return [
