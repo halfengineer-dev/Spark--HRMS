@@ -266,6 +266,19 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getReleases()
+    {
+        return self::find()->where([
+            'project_id' => $this->project_id
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+    }
+    
     public function getPlatform()
     {
         return $this->hasOne(Platform::className(), [
