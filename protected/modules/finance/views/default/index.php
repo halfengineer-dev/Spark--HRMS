@@ -9,6 +9,7 @@ use app\modules\finance\models\Income;
 use app\modules\finance\models\Projection;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
+use app\modules\finance\models\Transaction;
 
 /* @var $this yii\web\View */
 $this->params['breadcrumbs'][] = [
@@ -28,17 +29,28 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/finance/expense/index'
             ]),
-
-            'data' => Expense::find()->count(),
-            'header' => Expense::label(2)
+            'data' => Expense::find()->where([
+                'in',
+                'state_id',
+                [
+                    Expense::STATE_UNPAID
+                ]
+            ])->sum('amount'),
+            'header' => 'Pending Expenses'
         ],
         [
             'url' => Url::toRoute([
-                '/finance/income/index'
+                '/finance/transaction/index'
             ]),
-
-            'data' => Income::find()->count(),
-            'header' => Income::label(2)
+            'data' => Transaction::find()->where([
+                'in',
+                'state_id',
+                [
+                    Transaction::STATE_NEW,
+                    Transaction::STATE_PENDING
+                ]
+            ])->sum('amount'),
+            'header' => 'Pending Transactions'
         ],
         [
             'url' => Url::toRoute([
@@ -71,7 +83,7 @@ echo TBaseDashBox::widget([
 
 
 			<div class="row">
-                <div class="col-md-12">
+				<div class="col-md-12">
 						<?php
 
     $expense = Expense::monthly();
@@ -122,11 +134,11 @@ echo TBaseDashBox::widget([
     ]);
     ?>
 	</div>
-</div>
+			</div>
 		</div>
 
 	</div>
-<div class="card">
+	<div class="card">
 		<div class="card-body">
 				<?php
     $searchModel = new \app\modules\company\models\search\Company();

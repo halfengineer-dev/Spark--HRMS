@@ -91,10 +91,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->addPanel('Tasks', 'tasks', 'Task', $model, null, false);
+$this->context->addPanel('Previous', 'releases', 'Release-sheet-item', $model, null, false);
 $this->context->addPanel('Test Requests', 'testRequests', 'Request', $model, null, false);
-
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
 				</div>
