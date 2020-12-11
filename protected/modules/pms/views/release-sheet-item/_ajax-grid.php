@@ -92,7 +92,7 @@ use yii\helpers\Url;
                         [
                             'attribute' => 'Last Release',
                             'value' => function ($data) {
-                                return $data->previous()->one() ?? '';
+                                return $data->getReleases()->one() ?? '';
                             }
                         ],
                         'comment:html',
