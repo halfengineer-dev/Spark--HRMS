@@ -23,6 +23,7 @@ use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
+use app\modules\gitlab\models\Merge;
 
 /**
  * This is the model class for table "tbl_pms_project".
@@ -694,10 +695,10 @@ class Project extends \app\components\TActiveRecord
         }
         return $query->cache();
     }
-    
+
     public function getApprovedAgreements()
     {
-        $query =  $this->getAgreements()->andWhere([
+        $query = $this->getAgreements()->andWhere([
             'in',
             'state_id',
             [
@@ -706,7 +707,7 @@ class Project extends \app\components\TActiveRecord
         ]);
         return $query;
     }
-    
+
     public function getPendingStatuses()
     {
         return $this->hasMany(ProjectStatus::className(), [
@@ -817,6 +818,30 @@ class Project extends \app\components\TActiveRecord
         return $this->hasMany(Event::className(), [
             'project_id' => 'id'
         ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getGitMerges()
+    {
+        return $this->hasMany(Merge::className(), [
+            'git_project_id' => 'id'
+        ]);
+    }
+
+    public function getUnapprovedGitMergesCount()
+    {
+        return $this->getGitMerges()
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                Merge::STATE_NEW
+            ]
+        ])
+            ->count();
     }
 
     /**
@@ -1295,7 +1320,7 @@ class Project extends \app\components\TActiveRecord
             }
 
             $this->sendMailToTeam($sub, $content);
-           // $this->updateHistory($sub);
+            // $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
@@ -1724,7 +1749,7 @@ class Project extends \app\components\TActiveRecord
 
         return self::listData($users);
     }
-    
+
     public function sendMailToTeam($sub, $content, $model = null, $view = null)
     {
         if ($view) {

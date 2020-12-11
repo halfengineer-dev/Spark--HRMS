@@ -27,11 +27,12 @@ use yii\helpers\Url;
                         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
                         'id',
+                        'release_date:date',
                         [
                             'attribute' => 'project_id',
                             'format' => 'raw',
                             'value' => function ($data) {
-                                return $data->getRelatedDataLink('project_id',true);
+                                return $data->getRelatedDataLink('project_id', true);
                             }
                         ],
                         [
@@ -45,9 +46,9 @@ use yii\helpers\Url;
                             'format' => 'raw',
                             'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
                             'value' => function ($data) {
-                            return $data->getRelatedDataLink('platform_id');
+                                return $data->getRelatedDataLink('platform_id');
                             }
-                            ],
+                        ],
                         [
                             'attribute' => 'Project Tasks',
                             'format' => 'raw',
@@ -73,23 +74,29 @@ use yii\helpers\Url;
                         [
                             'label' => 'Total Tasks',
                             'value' => function ($data) {
-                            return $data->getProjectTotalTasks()->count();
+                                return $data->getProjectTotalTasks()->count();
                             }
-                            ],
+                        ],
                         [
                             'attribute' => 'testing_count',
                             'value' => function ($data) {
                                 return $data->testingcount;
                             }
                         ],
-                        'comment:html',
-                       /*  [
-                            'attribute' => 'release_sheet_id',
-                            'format' => 'raw',
+                        [
+                            'attribute' => 'mergeCount',
                             'value' => function ($data) {
-                                return $data->getRelatedDataLink('release_sheet_id');
+                                return $data->project->getUnapprovedGitMergesCount();
                             }
-                        ], */
+                        ],
+                        [
+                            'attribute' => 'Last Release',
+                            'value' => function ($data) {
+                                return $data->previous()->one() ?? '';
+                            }
+                        ],
+                        'comment:html',
+
                         [
                             'attribute' => 'created_by_id',
                             'format' => 'raw',
