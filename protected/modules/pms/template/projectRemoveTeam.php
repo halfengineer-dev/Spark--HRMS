@@ -1,7 +1,6 @@
 <?php
 
 /* @var $this yii\web\View */
-/* @var $user common\models\User */
 ?>
 <tr>
 	<td style="padding:20px 20px 0px 40px">

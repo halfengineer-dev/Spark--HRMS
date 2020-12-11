@@ -49,7 +49,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     {
         return self::listData(Platform::find()->all());
     }
-    
+
     public static function getTypeOptions()
     {
         return [
@@ -270,15 +270,17 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     {
         return self::find()->where([
             'project_id' => $this->project_id
-        ])->andWhere([
+        ])
+            ->andWhere([
             'not in',
             'id',
             [
                 $this->id
             ]
-        ]);
+        ])
+            ->orderBy('release_date DESC');
     }
-    
+
     public function getPlatform()
     {
         return $this->hasOne(Platform::className(), [
@@ -430,7 +432,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         }
         return $json;
     }
-    
+
     public function getProjectTotalTasks()
     {
         $query = Task::find()->where([
@@ -508,9 +510,9 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $query->orderBy('priority_id  DESC');
 
         $query->andWhere([
-             'platform_id' => $this->platform_id
+            'platform_id' => $this->platform_id
         ]);
-        
+
         return $query;
     }
 
