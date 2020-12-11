@@ -444,13 +444,12 @@ class Timer extends \app\components\TActiveRecord
         }
     }
 
-    public function getTasks()
+    public function getTask()
     {
-        return $this->hasMany(Task::className(), [
-            'project_id' => 'id'
+        return $this->hasMany(Request::className(), [
+            'request_id' => 'id'
         ]);
     }
-
     public static function getTotalWorkTime($model)
     {
         $work_time = 0;
