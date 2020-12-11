@@ -55,9 +55,8 @@ echo TGridView::widget([
 
             'attribute' => 'user_id',
             'format' => 'raw',
-
             'value' => function ($data) {
-                return $data->getRelatedDataLink('user_id');
+                return $data->getRelatedDataLink('user_id') . $data->user->getPresent();
             }
         ],
         [
