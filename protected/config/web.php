@@ -159,6 +159,15 @@ if (file_exists(DB_CONFIG_FILE_PATH)) {
         ]
     ];
 }
+
+$config['modules']['logger'] = [
+    'class' => 'app\modules\logger\Module',
+    'sendLogEmailsTo' => 'support@jiwebtech.com'
+];
+$config['components']['errorHandler'] = [
+    'class' => 'app\modules\logger\components\TErrorHandler'
+];
+
 if (YII_ENV == 'dev') {
     // configuration adjustments for 'dev' environment
     $config['bootstrap'][] = 'debug';
@@ -175,16 +184,7 @@ if (YII_ENV == 'dev') {
     $config['components']['errorHandler'] = [
         'errorAction' => 'site/error'
     ];
-} else {
-
-    $config['components']['errorHandler'] = [
-        'errorAction' => 'logger/log/custom-error'
-    ];
 }
-$config['modules']['logger'] = [
-    'class' => 'app\modules\logger\Module',
-    'sendLogEmailsTo' => 'support@jiwebtech.com'
-];
 if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = @include ('ldap.php');
 }

@@ -83,28 +83,11 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
+            
             [
                 'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>',
-                'template' => '{view} {delete}',
-                'buttons' => [
-                    'view' => function ($url, $model, $key) {
-                        return Html::a("<span class='fa fa-eye' title='View'></span> ", [
-                            'release-sheet-item/view/' . $model->id
-                        ], [
-                            'class' => 'btn btn-success'
-                        ]);
-                    },
-                    'delete' => function ($url, $model, $key) {
-                        return Html::a("<span class='fa fa-trash-o' title='Delete'></span> ", [
-                            'release-sheet-item/delete/' . $model->id
-                        ], [
-                            'class' => 'btn btn-danger',
-                            'data-confirm' => Yii::t('yii', 'Are you sure you want to delete this item?'),
-                            'data-method' => 'post'
-                        ]);
-                    }
-                ]
+                'template' => "{view} {delete}",
+                'header' => '<a>Actions</a>'
             ]
         ]
     ]);

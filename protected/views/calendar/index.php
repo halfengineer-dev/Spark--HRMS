@@ -8,25 +8,25 @@ use yii\helpers\Url;
 		<div class="card-body">
         		<?php
         $this->context->startPanel();
-        $this->context->addPanelUrl('My', Url::toRoute([
-            'calendar/my'
+
+        $this->context->addPanelUrl('Release', Url::toRoute([
+            'pms/calendar/my'
         ]));
-        
-        $this->context->addPanelUrl('My Attendance', Url::toRoute([
-            'attendance/calendar/my-attendance'
+        $this->context->addPanelUrl('Attendance', Url::toRoute([
+            'attendance/calendar/my'
         ]));
 
-        if (User::hasRankGreaterThan(9000)) {
-            $this->context->addPanelUrl('Project Calendar', Url::toRoute([
+        if (User::hasRankGreaterThan(1000)) {
+            $this->context->addPanelUrl('All Release', Url::toRoute([
                 'pms/project/calendar'
             ]));
         }
         $this->context->addPanelUrl('Trainings', Url::toRoute([
-            'calendar/training'
+            'training/calendar/training'
         ]));
 
         if (User::hasDepartment('HR')) {
-            $this->context->addPanelUrl('Attendance', Url::toRoute([
+            $this->context->addPanelUrl('All Attendance', Url::toRoute([
                 'attendance/calendar/attendance'
             ]));
             $this->context->addPanelUrl('Birthday', Url::toRoute([

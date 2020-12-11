@@ -48,7 +48,7 @@ class CalendarController extends TController
                     ],
                     [
                         'actions' => [
-                            'my-attendance'
+                            'my'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -85,6 +85,7 @@ class CalendarController extends TController
      *
      * @return mixed
      */
+    
     public function actionAttendance($cur_year = null)
     {
         if ($cur_year == null) {
@@ -171,7 +172,7 @@ class CalendarController extends TController
         ]);
     }
 
-    public function actionMyAttendance($y = null)
+    public function actionMy($y = null)
     {
         if ($y == null) {
             $y = date('Y-m');
@@ -192,9 +193,35 @@ class CalendarController extends TController
             $events[] = $event;
         }
         
-        return $this->render('_my_attendance', [
-            'events' => $events
+        $this->updateItems($y);
+        return $this->render('my', [
+            'events' => $events,
+            'y' => $y
         ]);
+    }
+    
+    protected function updateItems($y = null)
+    {
+        $current = $y !== null ? strtotime($y . '-01') : time();
+        
+        $prev = date('Y-m', strtotime('-1 month', $current));
+        $next = date('Y-m', strtotime('+1 month', $current));
+        $this->menu['prev'] = array(
+            'label' => '<span class="glyphicon glyphicon-chevron-left"></span>',
+            'title' => \Yii::t('app', $prev),
+            'url' => Url::current([
+                'y' => $prev
+            ])
+            // 'visible' => User::isAdmin ()
+        );
+        $this->menu['next'] = array(
+            'label' => '<span class="glyphicon glyphicon-chevron-right"></span>',
+            'title' => \Yii::t('app', $next),
+            'url' => Url::current([
+                'y' => $next
+            ])
+            // 'visible' => User::isAdmin ()
+        );
     }
     
 }

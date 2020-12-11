@@ -22,28 +22,35 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <div class="wrapper">
 		<div class="card">
 			<div class="calendar-index">
-				<?=  TPageHeader::widget(); ?>
+				<?=  TPageHeader::widget(['title' => 'Release']); ?>
 			</div>
 		</div>
 		<div class="card">
 			<div class="card-body">
 				<div class="content-section">
 						    
-						    
-							<?php
-							
-							echo yii2fullcalendar::widget([
-							    'id' => 'calendar-' . Yii::$app->controller->action->id,
-							    'events' => $events,
-							    'options' => [
-							        'lang' => 'eng',
-							        'ajaxEvents' => Url::to([
-							            '/timetrack/default/jsoncalendar'
-							        ]),
-							    ]
-							]);
-						?>
 
+								 <?php
+
+echo yii2fullcalendar::widget([
+    'id' => 'calendar-' . Yii::$app->controller->action->id,
+    'events' => $events,
+    'clientOptions' => [
+        'defaultDate' => $y
+    ],
+    'header' => [
+        'center' => 'title',
+        'left' => null, // 'prev,next today',
+        'right' => null // 'month,agendaWeek'
+    ],
+    'options' => [
+        'lang' => 'eng',
+        'ajaxEvents' => Url::to([
+            '/timetrack/default/jsoncalendar'
+        ]),
+    ]
+]);
+?>
 					</div>
 				</div>
 		</div>
