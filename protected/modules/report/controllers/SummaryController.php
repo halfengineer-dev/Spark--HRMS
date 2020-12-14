@@ -316,13 +316,13 @@ class SummaryController extends TController
 
     public function actionYearly($year = null)
     {
-        if (! isset($year)) {
+        if ($year == null) {
             $year = date('Y');
         }
         $models = [
             'Project' => 'Project',
             'User' => 'User',
-            'Status' => 'Work Time',
+           // 'Status' => 'Work Time',
             'Invoice' => 'Invoices',
             'Expense' => 'Expenses',
             'Task' => 'Task',

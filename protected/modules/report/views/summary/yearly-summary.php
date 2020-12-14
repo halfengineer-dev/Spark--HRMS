@@ -22,21 +22,24 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 			<header class="card-header"> <?php echo Yii::t('app','Summary Report');?> </header>
 			<div class="task-index card-body">
 				<ul class="nav nav-tabs">
-						<li><a href="<?php echo Url::toRoute(['index'])?>">Daily Summary</a></li>
-						<li><a class="" href="<?php echo Url::toRoute(['weekly'])?>">Weekly
-								Summary</a></li>
-						<li><a class="" href="<?php echo Url::toRoute(['monthly'])?>">Monthly
-								Summary</a></li>
-						<li class="active"><a class=""
-							href="<?php echo Url::toRoute(['yearly'])?>">Yearly Summary</a></li>
-					</ul>
+					<li><a href="<?php echo Url::toRoute(['index'])?>">Daily Summary</a></li>
+					<li><a class="" href="<?php echo Url::toRoute(['weekly'])?>">Weekly
+							Summary</a></li>
+					<li><a class="" href="<?php echo Url::toRoute(['monthly'])?>">Monthly
+							Summary</a></li>
+					<li class="active"><a class=""
+						href="<?php echo Url::toRoute(['yearly'])?>">Yearly Summary</a></li>
+				</ul>
 				<div class="mb-20 mt-20">
 									 <?php
         $form = TActiveForm::begin([
             'id' => 'summary-form',
+            'action' => Url::toRoute([
+                'yearly'
+            ]),
             'method' => "GET",
-            'options'=>[
-                'class'=>'row'
+            'options' => [
+                'class' => 'row'
             ]
         ]);
 
@@ -45,7 +48,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 			 <?php
     echo DatePicker::widget([
         'name' => 'date',
-        'value' => date('Y-m-d'),
+        'value' => $year . '-01-01',
         'dateFormat' => 'yyyy',
         'options' => [
             'autoclose' => true,
@@ -67,11 +70,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
  <?php TActiveForm::end(); ?>
 
 
-		</div>
+	</div>
 				<div class="row">
 					<div class="col-md-12">
 						<strong>
-							<p>Data from  : <?php echo $year.'-01-01 to : '.$year.'-12-31'; ?></p>
+							Data from  : <?php echo $year.'-01-01 to : '.$year.'-12-31'; ?>
 						</strong>
 					</div>
 				</div>
@@ -79,7 +82,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 
     echo TGridView::widget([
         'id' => 'export-grid-view',
-        'enableRowClick' =>false,
+        'enableRowClick' => false,
         'dataProvider' => new ArrayDataProvider([
             'allModels' => $items
         ])
