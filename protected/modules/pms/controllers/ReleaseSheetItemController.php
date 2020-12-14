@@ -70,7 +70,8 @@ class ReleaseSheetItemController extends TController
                             'index',
                             'view',
                             'ajax',
-                            'today'
+                            'today',
+                            'report'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -204,6 +205,48 @@ class ReleaseSheetItemController extends TController
             'dataProvider' => $dataProvider,
             'menu' => isset($this->menu['add']) ? $this->menu['add'] : null
         ]);
+    }
+
+    public function actionReport($date = null, $send = false)
+    {
+        $searchModel = new ReleaseSheetItemSearch();
+        $params = Yii::$app->request->queryParams;
+
+        if (is_null($date)) {
+            $date = date('Y-m-d');
+        }
+
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'release_date' => $date
+        ])->andWhere([
+            'not in',
+            'p.state_id',
+            [
+                Project::STATE_HOLD,
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED
+            ]
+        ]);
+        $dataProvider->query->orderBy('project_id ASC');
+
+        $this->updateMenuItems($searchModel);
+
+        if ($send) {
+
+            $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/release-sheet-report.php', [
+                'query' => $dataProvider->query
+            ]);
+            $subject = "[Report] Release Plan";
+            EmailQueue::add([
+                'from' => Yii::$app->user->identity->email,
+                'to' => 'pc@toxsltech.com',
+                'subject' => $subject,
+                'html' => $message
+            ], true);
+        }
+        Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Release Sheet has been sent successfully.');
+        return $this->redirect('today');
     }
 
     /**

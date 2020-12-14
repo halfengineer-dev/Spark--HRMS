@@ -26,8 +26,14 @@ use yii\helpers\Url;
                     'columns' => [
                         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
-                        'id',
+                        // 'id',
                         'release_date:date',
+                        [
+                            'attribute' => 'Manager',
+                            'value' => function ($data) {
+                                return $data->project->manager;
+                            }
+                        ],
                         [
                             'attribute' => 'project_id',
                             'format' => 'raw',
@@ -36,24 +42,19 @@ use yii\helpers\Url;
                             }
                         ],
                         [
-                            'attribute' => 'Manager',
+                            'attribute' => 'Project State',
+                            'format' => 'raw',
                             'value' => function ($data) {
-                                return $data->project->manager;
+                                return $data->project->state;
                             }
                         ],
+
                         [
                             'attribute' => 'platform_id',
                             'format' => 'raw',
                             'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('platform_id');
-                            }
-                        ],
-                        [
-                            'attribute' => 'Project Tasks',
-                            'format' => 'raw',
-                            'value' => function ($data) {
-                                return $data->getProjectTasksQuery()->count();
                             }
                         ],
                         [
@@ -72,15 +73,17 @@ use yii\helpers\Url;
                             }
                         ],
                         [
-                            'label' => 'Total Tasks',
-                            'value' => function ($data) {
-                                return $data->getProjectTotalTasks()->count();
-                            }
-                        ],
-                        [
                             'attribute' => 'testing_count',
                             'value' => function ($data) {
                                 return $data->testingcount;
+                            }
+                        ],
+
+                        [
+                            'attribute' => 'Project Tasks',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getProjectTasksQuery()->count();
                             }
                         ],
                         [
@@ -89,12 +92,7 @@ use yii\helpers\Url;
                                 return $data->project->getUnapprovedGitMergesCount();
                             }
                         ],
-                        [
-                            'attribute' => 'Last Release',
-                            'value' => function ($data) {
-                                return $data->getReleases()->one() ?? '';
-                            }
-                        ],
+
                         'comment:html',
 
                         [
@@ -105,6 +103,12 @@ use yii\helpers\Url;
                             }
                         ],
                         [
+                            'attribute' => 'Last Release',
+                            'value' => function ($data) {
+                                return $data->getReleases()->one() ?? '';
+                            }
+                        ],
+                        [
                             'class' => 'app\components\TActionColumn',
                             'header' => '<a>Actions</a>'
                         ]
@@ -112,19 +116,6 @@ use yii\helpers\Url;
                 ]);
                 ?>
             <?php Pjax::end(); ?>
-
-<div class="col-12">
-	<?php
-if (User::hasRankGreaterThan('9000') || User::isAdmin()) {
-    echo Html::a('Save', Url::toRoute([
-        'today',
-        'send' => true
-    ]), [
-        'class' => 'btn btn-success'
-    ]);
-}
-?>
-	</div>
 
 
 
