@@ -45,7 +45,6 @@ foreach ($query->each() as $model) {
     $event->url = $model->url;
     $event->start = $model->invoiced_on;
     $event->backgroundColor = "#DC8C8C";
-    $event->borderColor = "#DC8C8C";
     $events[] = $event;
 }
 
@@ -69,8 +68,7 @@ foreach ($query->each() as $model) {
     $event->title = ' Release: ' . $model->project->title;
     $event->url = $model->url;
     $event->start = $model->release_date;
-    $event->backgroundColor = "#FF9966";
-    $event->borderColor = "#FF9966";
+    $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ? "#fa5604" : "#008000";
     $events[] = $event;
 }
 $query = Milestone::find()->where([
@@ -92,7 +90,6 @@ foreach ($query->each() as $model) {
     $event->url = $model->url;
     $event->start = $model->planned_end_date;
     $event->backgroundColor = "#FF952B";
-    $event->borderColor = "#FF952B";
     $events[] = $event;
 }
 
@@ -103,7 +100,6 @@ foreach ($query->each() as $model) {
     $event->url = $model->url;
     $event->start = $model->planned_start_date;
     $event->backgroundColor = "#6B8E23";
-    $event->borderColor = "#6B8E23";
     $events[] = $event;
 }
 
@@ -117,7 +113,6 @@ foreach ($projects->each() as $model) {
     $event->url = $model->url;
     $event->start = $model->planned_end_date;
     $event->backgroundColor = "#fa5604";
-    $event->borderColor = "#fa5604";
     $events[] = $event;
 }
 foreach ($projects->each() as $model) {
@@ -128,7 +123,6 @@ foreach ($projects->each() as $model) {
     $event->url = $model->url;
     $event->start = $model->planned_start_date;
     $event->backgroundColor = "#228B22";
-    $event->borderColor = "#228B22";
     $events[] = $event;
 }
 
@@ -142,15 +136,6 @@ foreach ($projects->each() as $model) {
 
 <?=  \app\components\PageHeader::widget(); ?>
 
-    <?php
-    // echo $this->render('_search', ['model' => $searchModel]);
-    // $url = Url::toRoute(['/interview/view']);
-   // $JSEventClick = <<<EOF
-   // function(calEvent, jsEvent, view) {
-   //  window.location.href = calEvent.url;
-   // }
-   // EOF;
-    ?>
 </div>
 		</div>
 		<div class="page-head">

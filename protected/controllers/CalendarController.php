@@ -83,19 +83,6 @@ class CalendarController extends TController
      *
      * @return mixed
      */
-    public function getColor($id)
-    {
-        $colors = array(
-            LeaveRequest::STATE_PENDING => "#33a2ff",
-            LeaveRequest::STATE_APPROVED => "#00C957",
-            LeaveRequest::STATE_CANCELLED => "#808080",
-            LeaveRequest::STATE_REJECTED => "#FF7F00"
-        );
-
-        $values = array_values($colors);
-        return $values[$id % count($values)];
-    }
-
     public function actionView($id)
     {
         $model = $this->findModel($id);
