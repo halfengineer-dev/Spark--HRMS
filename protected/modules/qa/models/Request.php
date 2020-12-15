@@ -48,7 +48,7 @@ use yii\helpers\Html;
  * @property string $update_time
  * @property integer $assign_to_id
  * @property integer $created_by_id === Related data ===
- * @property User $createdByhttp://192.168.10.21/yii2/promis-one-1066/merge_requests/400
+ * @property User $createdBy
  * @property TestPlan $testPlan
  * @property Type $type
  * @property Project $project
