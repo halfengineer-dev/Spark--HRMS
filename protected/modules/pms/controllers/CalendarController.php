@@ -51,7 +51,7 @@ class CalendarController extends TController
                         'roles' => [
                             '@'
                         ]
-                    ],
+                    ]
                 ]
             ],
             'verbs' => [
@@ -104,10 +104,10 @@ class CalendarController extends TController
         foreach ($releaseQuery->each() as $model) {
             $event = new Event();
             $event->id = $model->project->id;
-            $event->title = "Release: " . $model->project;
-            $event->url = $model->project->url;
+            $event->title = $model->platform . ' : ' . $model->project;
+            $event->url = $model->project->url .'?tab=15';
             $event->start = date('Y-m-d', strtotime($model->release_date));
-            $event->backgroundColor = "#fa5604";
+            $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ? "#fa5604" : "#00ff55";
             $event->borderColor = "#fa5604";
             $events[] = $event;
         }
@@ -301,11 +301,11 @@ class CalendarController extends TController
             'y' => $y
         ]);
     }
-    
+
     protected function updateItems($y = null)
     {
         $current = $y !== null ? strtotime($y . '-01') : time();
-        
+
         $prev = date('Y-m', strtotime('-1 month', $current));
         $next = date('Y-m', strtotime('+1 month', $current));
         $this->menu['prev'] = array(
