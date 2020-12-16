@@ -691,7 +691,7 @@ class Request extends \app\components\TActiveRecord
 
         if ($insert || $old_state != $this->state_id) {
             $sub = $this->getSubject();
-            $content = $this->getContent($old_state);
+            $content = $this->getBodyContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_REJECTED:
                     $sub = 'New Test Request : ' . $this->id . $this->title;
@@ -721,7 +721,7 @@ class Request extends \app\components\TActiveRecord
         return $subject;
     }
 
-    public function getContent($old_state)
+    public function getBodyContent($old_state)
     {
         $msg = ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         $msg .= $this->linkify();
