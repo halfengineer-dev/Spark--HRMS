@@ -73,11 +73,10 @@ if (! empty($menu))
                 }
             ],
             'created_on:datetime',
-
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TSmartActionColumn',
                 'header' => '<a>Actions</a>',
-                'visible' => User::hasDepartment('HR')
+                'enableDelete' => true
             ]
         ]
     ]);

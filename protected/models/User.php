@@ -2988,12 +2988,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $vehicle = Vehicle::find()->where([
             'user_id' => $this->id
-        ])->andWhere([
-            'in',
-            'state_id',
-            [
-                Vehicle::STATE_ACTIVE
-            ]
         ]);
         return $vehicle;
     }
