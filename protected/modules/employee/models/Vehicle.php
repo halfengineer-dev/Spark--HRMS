@@ -43,12 +43,7 @@ class Vehicle extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-        // return self::listData ( User::findActive ()->all () );
+         return self::listData (User::findActive ()->all());
     }
 
     public static function getTypeOptions()

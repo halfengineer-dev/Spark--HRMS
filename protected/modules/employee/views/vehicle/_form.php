@@ -26,27 +26,9 @@ echo $form->errorSummary($model);
                               <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?>
                               </div>
 	<div class="col-md-3">
-                              
-                  <?php
-                $data = User::listData(User::findActive()->andWhere([
-                    '!=',
-                    'role_id',
-                    User::ROLE_ADMIN
-                ])
-                    ->orderBy('full_name ASC')
-                    ->all());
-                echo $form->field($model, 'user_id')->widget(Select2::classname(), [
-                    'data' => $data,
-                    'options' => [
-                        'placeholder' => 'Select User ...'
-                    ],
-                    'pluginOptions' => [
-                        'allowClear' => true
-                    ]
-                ]);
-
-                ?>	
+	
                   
+                   <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(),['prompt' => '' , 'disabled' => true])  ?>
                               <?php echo $form->field($model, 'vehicle_no')->textInput(['maxlength' => 256])  ?>
                               
     <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => ''])  ?>

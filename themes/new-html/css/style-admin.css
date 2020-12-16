@@ -68,7 +68,8 @@ button {
 .text-right a {
     font-size: 14px;
 }
-.fade:not ( .show) {
+.fade:not(.show) 
+{
     opacity: 1;
 }
 .mb-10 {
@@ -2425,4 +2426,22 @@ div#attendance-grid-view table td {
 }
 #agreement-form .custom-control-label::after {
     content: "" !important;
+}
+#tool-btn-lock
+{
+	background-color: #1fae66;
+    border-color: #1fae66;
+}
+#tool-btn-lock:hover
+{
+	background-color: #3dcc84;
+    border-color: #3dcc84;
+}
+#tool-btn-unlock{
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+#tool-btn-unlock:hover{
+    background-color: #f55867;
+    border-color: #f55867;
 }
