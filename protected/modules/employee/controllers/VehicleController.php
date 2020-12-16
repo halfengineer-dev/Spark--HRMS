@@ -51,9 +51,9 @@ class VehicleController extends TController
                     ],
                     [
                         'actions' => [
-                            'add',
-                            'update',
-                            'clone'
+                            'clone',
+                            'lock',
+                            'un-lock'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -67,7 +67,9 @@ class VehicleController extends TController
                             'export-pdf',
                             'ajax',
                             'view',
-                            'my'
+                            'my',
+                            'add',
+                            'update'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -109,24 +111,17 @@ class VehicleController extends TController
             'model' => $model
         ]);
     }
+
     public function actionMy()
     {
         $searchModel = new VehicleSearch();
         $params = Yii::$app->request->queryParams;
-        
+
         $dataProvider = $searchModel->search($params);
         $this->updateMenuItems($searchModel);
-        
+
         $dataProvider->query->andWhere([
             'user_id' => Yii::$app->user->id
-        ]);
-        
-        $dataProvider->query->andFilterWhere([
-            'in',
-            'v.state_id',
-            [
-                Vehicle::STATE_ACTIVE
-            ]
         ]);
         
         return $this->render('index', [
@@ -141,23 +136,20 @@ class VehicleController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
         $model = new Vehicle();
         $model->loadDefaultValues();
-        $model->state_id = Vehicle::STATE_ACTIVE;
+        $model->state_id = Vehicle::STATE_INACTIVE;
 
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
+        if (is_numeric($id)) {
+            $user = User::findOne($id);
+            if ($user == null) {
+                throw new NotFoundHttpException('The requested post does not exist.');
+            }
+            $model->id = $id;
+            $model->user_id = $id;
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -187,7 +179,9 @@ class VehicleController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        if (! (User::isAdmin()|| User::hasDepartment("HR")) && $model->state_id == Vehicle::STATE_ACTIVE) {
+            throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -202,6 +196,40 @@ class VehicleController extends TController
         ]);
     }
 
+    public function actionLock()
+    {
+        $vehicles = Vehicle::find()->where([
+            'state_id' => Vehicle::STATE_INACTIVE
+        ]);
+        
+        foreach ($vehicles->each() as $vehicle) {
+            $vehicle->state_id = Vehicle::STATE_ACTIVE;
+            $vehicle->updateAttributes([
+                'state_id'
+            ]);
+        }
+        return $this->redirect([
+            'index'
+        ]);
+    }
+    
+    public function actionUnLock()
+    {
+        $vehicles = Vehicle::find()->where([
+            'state_id' => Vehicle::STATE_ACTIVE
+        ]);
+        
+        foreach ($vehicles->each() as $vehicle) {
+            $vehicle->state_id = Vehicle::STATE_INACTIVE;
+            $vehicle->updateAttributes([
+                'state_id'
+            ]);
+        }
+        return $this->redirect([
+            'index'
+        ]);
+    }
+    
     public function actionExportPdf()
     {
         $model = Vehicle::findActive()->where([
@@ -346,20 +374,28 @@ class VehicleController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin() || User::hasDepartment("HR")
                     ];
                 }
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
+                    $this->menu['lock'] = [
+                        'label' => '<span class="glyphicon glyphicon-lock"></span> Lock',
+                        'title' => Yii::t('app', 'Lock'),
                         'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                            'lock'
+                        ],
+                        'visible' => User::isAdmin() || User::hasDepartment("HR")
+                    ];
+                    $this->menu['unlock'] = [
+                        'label' => '<span class="fa fa-unlock"></span> Unlock',
+                        'title' => Yii::t('app', 'Unlock'),
+                        'url' => [
+                            'un-lock'
+                        ],
+                        'visible' => User::isAdmin() || User::hasDepartment("HR")
                     ];
                     $this->menu['export'] = [
                         'label' => '<span class="fa fa-file-pdf-o"></span> Export',
@@ -384,21 +420,13 @@ class VehicleController extends TController
                 break;
             case 'update':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
                     $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin() || User::hasDepartment("HR")
                     ];
                 }
                 break;
@@ -431,7 +459,7 @@ class VehicleController extends TController
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete'),
-                            'visible' => User::isAdmin ()
+                            'visible' => User::isAdmin()
                         ];
                     }
                 }
