@@ -506,7 +506,7 @@ class Milestone extends \app\components\TActiveRecord
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             $subject = $this->getSubject();
-            $content = $this->getContent($old_state);
+            $content = $this->getBodyContent($old_state);
             switch ($this->state_id) {
                 case self::STATE_NSY:
                     $subject = 'New Milestone : ' . $this->id . $this->title;
@@ -536,7 +536,7 @@ class Milestone extends \app\components\TActiveRecord
         return $this . ' :State Changed to ' . $this->getState();
     }
 
-    public function getContent($old_state)
+    public function getBodyContent($old_state)
     {
         $msg = 'Milestone: [' . $this->id . ']' . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         $msg .= $this->linkify(null, true);

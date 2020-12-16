@@ -364,7 +364,7 @@ class Meeting extends \app\components\TActiveRecord
         return true;
     }
 
-    public function getContent($old_state)
+    public function getBodyContent($old_state)
     {
         $msg = ' State Changed from : ' . $this->getStateOptions()[$old_state] . ' to : ' . $this->getStateOptions()[$this->state_id];
         if ($this->state_id == Task::STATE_NEW) {
@@ -391,7 +391,7 @@ class Meeting extends \app\components\TActiveRecord
 
         if (! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
             $sub = $this->getSubject();
-            $content = $this->getContent($old_state);
+            $content = $this->getBodyContent($old_state);
 
             foreach ($this->project->getTeamListQuery()->each() as $user) {
                 EmailQueue::add([
