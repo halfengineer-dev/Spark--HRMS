@@ -570,4 +570,52 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
         return false;
     }
+
+    public function getReleaseTime($company_id = null, $client = null)
+    {
+        $last_release = $this->getReleases()->one();
+        $start_date = $last_release ? date('Y-m-d', strtotime($last_release->date) ): date('Y-m-d', strtotime('-30 days'));
+        $end_date = date('Y-m-d');
+
+        $query = ProjectStatus::find()->cache();
+
+        $query->joinWith('project as p');
+
+        $query->where([
+            '>=',
+            'DATE(`date`)',
+            $start_date
+        ])->andWhere([
+            '<=',
+            'DATE(`date`)',
+            $end_date
+        ]);
+
+        if ($company_id !== null) {
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        if ($client !== null) {
+            if ($client == 1) {
+                $query->andWhere([
+                    'in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            } else {
+                $query->andWhere([
+                    'not in',
+                    'p.client_id',
+                    [
+                        '1'
+                    ]
+                ]);
+            }
+        }
+        return floor($query->sum('work_time') / 3600);
+    }
+    
 }
