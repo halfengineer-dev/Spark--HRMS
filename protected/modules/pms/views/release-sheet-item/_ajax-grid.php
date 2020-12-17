@@ -103,9 +103,15 @@ use yii\helpers\Url;
                             }
                         ],
                         [
-                            'attribute' => 'Last Release',
+                            'label' => 'Last Release',
                             'value' => function ($data) {
                                 return $data->getReleases()->one() ?? '';
+                            }
+                        ],
+                        [
+                            'label' => 'Work Done (Hr)',
+                            'value' => function ($data) {
+                                return $data->getReleaseTime();
                             }
                         ],
                         [

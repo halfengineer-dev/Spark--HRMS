@@ -23,6 +23,7 @@
 						<th width="10%">Project State</th>
 						<th width="10%">Task Count</th>
 						<th width="20%">Last Release</th>
+						<th width="20%">Work Done</th>
 						<th width="50%">Comment</th>
 						<th width="50%">Extra</th>
 					</tr>
@@ -52,6 +53,10 @@
         ?></td>
             <td style="vertical-align: top"><?php
             echo $item->getReleases()->one() ?? '';
+
+        ?></td>
+         <td style="vertical-align: top"><?php
+         echo $item->getReleaseTime();
 
         ?></td>
 					
