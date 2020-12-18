@@ -573,24 +573,30 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public function getReleaseTime($company_id = null, $client = null)
     {
-        $last_release = $this->getReleases()->one();
-        $start_date = $last_release ? date('Y-m-d', strtotime($last_release->date) ): date('Y-m-d', strtotime('-30 days'));
-        $end_date = date('Y-m-d');
+        $last_release = $this->getReleases()
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                ReleaseSheetItem::STATE_RELEASED
+            ]
+        ])
+            ->one();
+
+        $start_date = $last_release ? date('Y-m-d', strtotime($last_release->release_date)) : date('Y-m-d', strtotime('-30 days'));
 
         $query = ProjectStatus::find()->cache();
 
         $query->joinWith('project as p');
 
         $query->where([
-            '>=',
-            'DATE(`date`)',
+            '>',
+            'date',
             $start_date
-        ])->andWhere([
-            '<=',
-            'DATE(`date`)',
-            $end_date
         ]);
-
+        $query->andWhere([
+            'project_id' => $this->project_id
+        ]);
         if ($company_id !== null) {
             $query->andWhere([
                 'p.company_id' => $company_id
@@ -615,7 +621,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 ]);
             }
         }
-        return floor($query->sum('work_time') / 3600);
+        $hours = floor($query->sum('work_time'));
+
+        return \Yii::$app->formatter->asHours($hours);
     }
-    
 }
