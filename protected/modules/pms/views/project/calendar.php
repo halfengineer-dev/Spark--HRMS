@@ -68,7 +68,7 @@ foreach ($query->each() as $model) {
     $event->title = ' Release: ' . $model->project->title;
     $event->url = $model->url;
     $event->start = $model->release_date;
-    $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ? "#fa5604" : "#008000";
+    $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ?  "#008000" : "#fa5604" ;
     $events[] = $event;
 }
 $query = Milestone::find()->where([
