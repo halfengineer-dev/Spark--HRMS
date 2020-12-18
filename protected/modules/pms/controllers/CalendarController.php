@@ -107,7 +107,7 @@ class CalendarController extends TController
             $event->title = $model->platform . ' : ' . $model->project;
             $event->url = $model->project->url .'?tab=15';
             $event->start = date('Y-m-d', strtotime($model->release_date));
-            $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ? "#fa5604" : "#00ff55";
+            $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ?  "#008000" : "#fa5604";
             $event->borderColor = "#fa5604";
             $events[] = $event;
         }
