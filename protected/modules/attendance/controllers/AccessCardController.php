@@ -242,7 +242,7 @@ class AccessCardController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -270,7 +270,7 @@ class AccessCardController extends TController
                 break;
             case 'update':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -284,7 +284,7 @@ class AccessCardController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [

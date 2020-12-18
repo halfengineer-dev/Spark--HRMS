@@ -768,7 +768,7 @@ class UserController extends TController
             case 'transfer':
             case 'add':
                 {
-                    $this->menu['manage'] = array(
+                    $this->menu['index'] = array(
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -783,18 +783,17 @@ class UserController extends TController
 
                 if ($model != null) {
                     if (User::isAdmin())
-                        $this->menu['shadow'] = array(
+                        $this->menu['shadow/session/login'] = array(
                             'label' => '<span class="glyphicon glyphicon-refresh "></span> Shadow',
                             'title' => Yii::t('app', 'Login as ' . $model),
                             'url' => [
                                 '/shadow/session/login',
                                 'id' => $model->id
                             ],
-                    /* 'htmlOptions'=>[], */
                     'visible' => User::isManager()
                         );
 
-                    $this->menu['transfer-user'] = array(
+                    $this->menu['transfer'] = array(
                         'label' => 'Work Transfer',
                         'title' => Yii::t('app', 'Work Transfer'),
                         'url' => [
@@ -822,7 +821,7 @@ class UserController extends TController
                     // ],
                     // 'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan('1000')
                     // );
-                    $this->menu['employee-profile'] = array(
+                    $this->menu['employee/profile/view'] = array(
                         'label' => '<span class="glyphicon glyphicon-eye-open"></span> Profile',
                         'title' => Yii::t('app', 'View Profile'),
                         'url' => [
@@ -857,7 +856,7 @@ class UserController extends TController
                         'visible' => User::isAdmin()
                     );
                 }
-                $this->menu['manage'] = array(
+                $this->menu['index'] = array(
                     'label' => '<span class="glyphicon glyphicon-list"></span>',
                     'title' => Yii::t('app', 'Manage'),
                     'url' => [

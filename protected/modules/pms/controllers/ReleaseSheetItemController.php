@@ -238,12 +238,17 @@ class ReleaseSheetItemController extends TController
                 'query' => $dataProvider->query
             ]);
             $subject = "[Report] Release Plan";
-            EmailQueue::add([
-                'from' => Yii::$app->user->identity->email,
-                'to' => 'pc@toxsltech.com',
-                'subject' => $subject,
-                'html' => $message
-            ], true);
+            foreach ([
+                'pc@toxsltech.com',
+                'shiv@toxsltech.com'
+            ] as $emailid) {
+                EmailQueue::add([
+                    'from' => Yii::$app->user->identity->email,
+                    'to' => $emailid,
+                    'subject' => $subject,
+                    'html' => $message
+                ], true);
+            }
         }
         Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Release Sheet has been sent successfully.');
         return $this->redirect('today');

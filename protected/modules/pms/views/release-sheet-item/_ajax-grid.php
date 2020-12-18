@@ -20,6 +20,7 @@ use yii\helpers\Url;
                     'id' => 'release-sheet-item-ajax-grid-view',
                     'dataProvider' => $dataProvider,
                     'filterModel' => $searchModel,
+                    'showFooter' => true,
                     'tableOptions' => [
                         'class' => 'table table-bordered'
                     ],
@@ -80,6 +81,7 @@ use yii\helpers\Url;
                         ],
 
                         [
+                            'class' => 'app\components\grid\TSumColumn',
                             'attribute' => 'Project Tasks',
                             'format' => 'raw',
                             'value' => function ($data) {
@@ -109,6 +111,7 @@ use yii\helpers\Url;
                             }
                         ],
                         [
+                            'class' => 'app\components\grid\TSumColumn',
                             'label' => 'Work Done (Hr)',
                             'value' => function ($data) {
                                 return $data->getReleaseTime();
