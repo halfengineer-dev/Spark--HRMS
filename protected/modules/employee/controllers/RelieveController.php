@@ -326,7 +326,7 @@ class RelieveController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -371,7 +371,7 @@ class RelieveController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -385,7 +385,7 @@ class RelieveController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -415,7 +415,7 @@ class RelieveController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['ticket'] = [
+                        $this->menu['helpdesk/ticket/add'] = [
                             'label' => '<span class="fas fa-ticket-alt"></span>',
                             'title' => Yii::t('app', 'Ticket For CleanUp'),
                             'url' => [
@@ -424,7 +424,7 @@ class RelieveController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['export'] = [
+                        $this->menu['export-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-user"></span> User Exit Checklist',
                             'title' => Yii::t('app', 'User Exit Checklist'),
                             'url' => [
