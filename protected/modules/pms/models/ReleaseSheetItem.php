@@ -281,6 +281,19 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             ->orderBy('release_date DESC');
     }
 
+    public function getLastRelease()
+    {
+        return $this->getReleases()
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                ReleaseSheetItem::STATE_RELEASED
+            ]
+        ])
+            ->one();
+    }
+
     public function getPlatform()
     {
         return $this->hasOne(Platform::className(), [
@@ -573,15 +586,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public function getReleaseTime($company_id = null, $client = null)
     {
-        $last_release = $this->getReleases()
-            ->andWhere([
-            'in',
-            'state_id',
-            [
-                ReleaseSheetItem::STATE_RELEASED
-            ]
-        ])
-            ->one();
+        $last_release = $this->getLastRelease();
 
         $start_date = $last_release ? date('Y-m-d', strtotime($last_release->release_date)) : date('Y-m-d', strtotime('-30 days'));
 
@@ -621,7 +626,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 ]);
             }
         }
-        $hours = floor($query->sum('work_time') /3600);
+        $hours = floor($query->sum('work_time') / 3600);
 
         return $hours;
     }

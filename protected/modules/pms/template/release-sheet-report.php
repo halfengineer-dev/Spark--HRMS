@@ -58,7 +58,7 @@
         ?></td>
 
 						<td style="vertical-align: top"><?php
-        echo $item->getReleases()->one() ?? '';
+        echo $item->getLastRelease();
 
         ?></td>
 						<td style="vertical-align: top"><?php
