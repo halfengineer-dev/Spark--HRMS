@@ -159,9 +159,8 @@ class ProjectController extends TController
      */
     public function actionCalendar($y = null)
     {
-        
         if ($y == null) {
-            $y = date('Y-m');
+            $y = date('Y-m-d');
         }
         $projects = Project::find()->where([
             'in',
@@ -173,7 +172,7 @@ class ProjectController extends TController
             ]
         ])->cache(10);
         $projects->andWhere([
-            'like',
+            '>',
             'DATE(planned_end_date)',
             $y
         ]);
@@ -199,7 +198,7 @@ class ProjectController extends TController
     protected function updateItems($y = null)
     {
         $current = $y !== null ? strtotime($y . '-01') : time();
-        
+
         $prev = date('Y-m', strtotime('-1 month', $current));
         $next = date('Y-m', strtotime('+1 month', $current));
         $this->menu['prev'] = array(
@@ -219,6 +218,7 @@ class ProjectController extends TController
             // 'visible' => User::isAdmin ()
         );
     }
+
     /**
      * Lists all Project models.
      *
@@ -769,7 +769,7 @@ class ProjectController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -820,7 +820,7 @@ class ProjectController extends TController
                         ],
                         'visible' => User::hasRole("Project Coordinator")
                     ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -832,7 +832,7 @@ class ProjectController extends TController
                 break;
             case 'clone':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -847,7 +847,7 @@ class ProjectController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [

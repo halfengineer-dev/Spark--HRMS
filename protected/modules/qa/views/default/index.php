@@ -26,14 +26,6 @@ echo TBaseDashBox::widget([
     'items' => [
         [
             'url' => Url::toRoute([
-                '/qa/request/index'
-            ]),
-
-            'data' => Request::find()->count(),
-            'header' => Request::label(2)
-        ],
-        [
-            'url' => Url::toRoute([
                 '/qa/request/my'
             ]),
             'data' => Request::getMy()->count(),
@@ -73,64 +65,43 @@ echo TBaseDashBox::widget([
 	<div class="card">
 
 	<?php
-if (User::isAdmin()) {
-    $data = Request::monthly();
-    echo Highcharts::widget([
-        'options' => [
-            'credits' => array(
-                'enabled' => false
-            ),
+$data = Request::monthly();
+echo Highcharts::widget([
+    'options' => [
+        'credits' => array(
+            'enabled' => false
+        ),
 
+        'title' => [
+            'text' => 'Monthly Request'
+        ],
+        'chart' => [
+            'type' => 'spline'
+        ],
+        'xAxis' => [
+            'categories' => array_keys($data)
+        ],
+        'yAxis' => [
             'title' => [
-                'text' => 'Monthly Request'
-            ],
-            'chart' => [
-                'type' => 'spline'
-            ],
-            'xAxis' => [
-                'categories' => array_keys($data)
-            ],
-            'yAxis' => [
-                'title' => [
-                    'text' => 'Count'
-                ]
-            ],
-            'series' => [
-                [
-                    'name' => 'Request',
-                    'data' => array_values($data)
-                ]
+                'text' => 'Count'
+            ]
+        ],
+        'series' => [
+            [
+                'name' => 'Request',
+                'data' => array_values($data)
             ]
         ]
-    ]);
-}
+    ]
+]);
+
 ?>
 	
 
 	</div>
 	<div class="clearfix"></div>
 
-	<div class="card">
-		<div class="card-body">
-				<?php
-    $searchModel = new \app\modules\qa\models\search\Request();
-    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-    // $dataProvider->pagination->pageSize = 5;
-    ?>
-				<?php
 
-    echo $this->render('/request/_grid', [
-        'dataProvider' => $dataProvider,
-        'searchModel' => $searchModel
-    ]);
-
-    ?>
-
-
-
-	</div>
-
-	</div>
 
 </div>
 

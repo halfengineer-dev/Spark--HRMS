@@ -271,7 +271,7 @@ class EmailQueueController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = array(
+                    $this->menu['index'] = array(
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [

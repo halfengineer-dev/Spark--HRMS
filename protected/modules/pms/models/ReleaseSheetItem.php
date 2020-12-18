@@ -621,8 +621,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 ]);
             }
         }
-        $hours = floor($query->sum('work_time'));
+        $hours = floor($query->sum('work_time') /3600);
 
-        return \Yii::$app->formatter->asHours($hours);
+        return $hours;
     }
 }

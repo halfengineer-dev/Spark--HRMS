@@ -37,7 +37,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id' , true)
+                'value' => $model->getRelatedDataLink('project_id', true)
             ],
 
             [
@@ -56,16 +56,37 @@ $this->params['breadcrumbs'][] = (string) $model;
                     return $data->getRelatedDataLink('platform_id');
                 }
             ],
+
+            [
+                'label' => 'Last Release',
+                'value' => $model->getReleases()->one() ?? ''
+            ],
+            'release_date:date',
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ],
+            [
+                'label' => 'Project Task',
+                'value' => $model->getProjectTasksQuery()->count()
+            ],
+            [
+                'label' => 'Testing Count',
+                'value' => $model->project->getUnapprovedGitMergesCount()
+            ],
+            [
+                'label' => 'Work Done',
+                'value' => $model->getReleaseTime()
+            ],
+            [
+                'label' => 'Merge Count',
+                'value' => $model->getReleaseTime()
+                ],
             /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),], */
             'comment:html',
-            'release_date:date',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

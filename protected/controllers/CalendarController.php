@@ -192,7 +192,7 @@ class CalendarController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = array(
+                    $this->menu['index'] = array(
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -226,7 +226,7 @@ class CalendarController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     );
-                    $this->menu['manage'] = array(
+                    $this->menu['index'] = array(
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -239,7 +239,7 @@ class CalendarController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = array(
+                    $this->menu['index'] = array(
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [

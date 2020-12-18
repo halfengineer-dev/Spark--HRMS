@@ -8,7 +8,7 @@ use yii\helpers\Url;
                 <hr style="border-top:1px solid #d4dfef !important;border:0">
                   <p style="font-size:16px;margin-top: 10px;text-align:left;">Regards,
                     <br>
-                  jiWebTech Team</p>
+                  <?php echo \yii::$app->name?> Team</p>
                </td>
                <tr>
                   <td style="border-radius: 4px;border-top-left-radius: 0px;border-top-right-radius: 0px;" align="center" bgcolor="#1fae66">

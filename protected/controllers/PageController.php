@@ -233,7 +233,7 @@ class PageController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = array(
+                    $this->menu['index'] = array(
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -265,7 +265,7 @@ class PageController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     );
-                    $this->menu['manage'] = array(
+                    $this->menu['index'] = array(
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -279,7 +279,7 @@ class PageController extends TController
             case 'view':
                 {
                     if ($model != null) {
-                        $this->menu['manage'] = array(
+                        $this->menu['index'] = array(
                             'label' => '<span class="glyphicon glyphicon-list"></span>',
                             'title' => Yii::t('app', 'Manage'),
                             'url' => [

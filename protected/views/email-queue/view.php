@@ -71,8 +71,8 @@ echo UserAction::widget([
 	<div class="card">
 		<div class="card-body">
 
-			<iframe src="<?php echo $model->getUrl('show')?>" width="80%"
-				height="500px" ></iframe>
+			<iframe src="<?php echo $model->getUrl('show')?>" width="100%"
+				height="600px" ></iframe>
 		</div>
 
 	</div>
