@@ -107,7 +107,7 @@ use yii\helpers\Url;
                         [
                             'label' => 'Last Release',
                             'value' => function ($data) {
-                                return $data->getReleases()->one() ?? '';
+                                return $data->getLastRelease();
                             }
                         ],
                         [
