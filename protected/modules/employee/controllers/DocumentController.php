@@ -343,7 +343,7 @@ class DocumentController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -388,7 +388,7 @@ class DocumentController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -400,7 +400,7 @@ class DocumentController extends TController
                 break;
             case 'clone':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -414,7 +414,7 @@ class DocumentController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -423,7 +423,7 @@ class DocumentController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['pdf'] = [
+                        $this->menu['export-pdf'] = [
                             'label' => '<span class="fa fa-file-pdf-o">Pdf</span>',
                             'title' => Yii::t('app', 'pdf'),
                             'url' => [
@@ -432,7 +432,7 @@ class DocumentController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['document'] = [
+                        $this->menu['export-document'] = [
                             'label' => '<span class="fa fa-file-pdf-o">Document</span>',
                             'title' => Yii::t('app', 'Download Document'),
                             'url' => [
