@@ -322,7 +322,7 @@ class SummaryController extends TController
         $models = [
             'Project' => 'Project',
             'User' => 'User',
-           // 'Status' => 'Work Time',
+            // 'Status' => 'Work Time',
             'Invoice' => 'Invoices',
             'Expense' => 'Expenses',
             'Task' => 'Task',
@@ -392,10 +392,13 @@ class SummaryController extends TController
         ]);
     }
 
-    public static function getLast12Months()
+    public static function getLast12Months($years = 0)
     {
         $date = new \DateTime(date('Y-m'));
-        $date->modify('-1 year');
+
+        $years += 1;
+        $date->modify('-' . $years . 'years');
+
         $months = [];
         for ($i = 0; $i < 12; $i ++) {
             $date->modify('+1 months');
@@ -404,9 +407,9 @@ class SummaryController extends TController
         return $months;
     }
 
-    public function actionBalanceSheet($company_id = null)
+    public function actionBalanceSheet($company_id = null, $years = 0)
     {
-        $asc_months = self::getLast12Months();
+        $asc_months = self::getLast12Months($years);
         $dataArray = [];
         $columns = [];
         $new_project = [];
@@ -451,7 +454,9 @@ class SummaryController extends TController
             'projected_projects' => $projected_projects,
             'projected_income' => $projected_income,
             'projected_expenses' => $projected_expenses,
-            'company_id' => $company_id
+            'company_id' => $company_id,
+            'years' => $years,
+            'months' => $asc_months
         ]);
     }
 }

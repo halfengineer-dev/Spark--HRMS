@@ -49,7 +49,25 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Projects');
             ]);
             ?>
         </div>
-		
+					<div class="col-sm-2">
+						<label>Years</label>
+            <?php
+
+            echo Html::dropDownList('years', Html::encode($years), [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ], [
+                'prompt' => '---Select Company---',
+
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
 <?php TActiveForm::end(); ?>
         
 </div>

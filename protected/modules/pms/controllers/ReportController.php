@@ -302,14 +302,14 @@ class ReportController extends TController
     /**
      * Displays a Projects Report.
      */
-    public function actionProject($company_id = null)
+    public function actionProject($company_id = null, $years = 0)
     {
         $searchModel = new ProjectSearch();
 
-        $projects = Project::monthlyReport(null, 'created_on', $company_id);
-        $completedProjects = Project::monthlyReport(Project::STATE_CLOSED, 'actual_end_date', $company_id);
-        $failedProjects = Project::monthlyReport(Project::STATE_FAILED, 'actual_end_date', $company_id);
-        $inprogressProjects = Project::monthlyInprogress($company_id);
+        $projects = Project::monthlyReport(null, 'created_on', $company_id, $years);
+        $completedProjects = Project::monthlyReport(Project::STATE_CLOSED, 'actual_end_date', $company_id, $years);
+        $failedProjects = Project::monthlyReport(Project::STATE_FAILED, 'actual_end_date', $company_id, $years);
+        $inprogressProjects = Project::monthlyInprogress($company_id, $years);
 
         return $this->render('project', [
             'projects' => $projects,
@@ -317,7 +317,8 @@ class ReportController extends TController
             'failedProjects' => $failedProjects,
             'completedProjects' => $completedProjects,
             'searchModel' => $searchModel,
-            'company_id' => $company_id
+            'company_id' => $company_id,
+            'years' => $years
         ]);
     }
 

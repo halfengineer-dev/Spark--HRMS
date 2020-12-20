@@ -1612,11 +1612,12 @@ class Project extends \app\components\TActiveRecord
         ])->count();
     }
 
-    public static function monthlyReport($state = null, $dateAttribute = 'created_on', $company_id = null)
+    public static function monthlyReport($state = null, $dateAttribute = 'created_on', $company_id = null, $years = 0)
     {
         $date = new \DateTime(date('Y-m'));
 
-        $date->modify('-1 year');
+        $years += 1;
+        $date->modify('-' . $years . 'years');
 
         $count = [];
         $query = self::find();
@@ -1649,11 +1650,12 @@ class Project extends \app\components\TActiveRecord
         return $count;
     }
 
-    public static function monthlyInprogress($company_id = null)
+    public static function monthlyInprogress($company_id = null, $years = 0)
     {
         $date = new \DateTime(date('Y-m'));
 
-        $date->modify('-1 year');
+        $years += 1;
+        $date->modify('-' . $years . 'years');
 
         $count = [];
         $query = self::find();

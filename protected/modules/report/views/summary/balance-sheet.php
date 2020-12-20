@@ -4,6 +4,7 @@ use app\modules\company\models\Company;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\jui\Tabs;
+use yii\helpers\Url;
 
 ?>
 <?php
@@ -25,8 +26,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Balance Sheet');
 							 <?php
         $form = TActiveForm::begin([
             'method' => "GET",
-            'options'=>[
-                'class'=>'row'
+            'action' => Url::toRoute([
+                '/report/summary/balance-sheet'
+            ]),
+            'options' => [
+                'class' => 'row'
             ]
         ]);
         ?>
@@ -42,7 +46,25 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Balance Sheet');
             ]);
             ?>
         </div>
-		
+					<div class="col-sm-2">
+						<label>Years</label>
+            <?php
+
+            echo Html::dropDownList('years', Html::encode($years), [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ], [
+                'prompt' => '---Select Company---',
+
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
 <?php TActiveForm::end(); ?>
 
 
@@ -55,6 +77,7 @@ echo Tabs::widget([
         [
             'label' => 'Chart',
             'content' => $this->render('_chart', [
+                'months' => $months,
                 'new_project' => $new_project,
                 'gross_income' => $gross_income,
                 'income' => $income,

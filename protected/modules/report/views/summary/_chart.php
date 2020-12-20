@@ -8,7 +8,6 @@ use miloschuman\highcharts\Highcharts;
 		<div class="card">
 			<div class="card-body">
 <?php
-$data = Project::monthly();
 echo Highcharts::widget([
     'options' => [
         'credits' => array(
@@ -22,7 +21,7 @@ echo Highcharts::widget([
             'type' => 'spline'
         ],
         'xAxis' => [
-            'categories' => array_keys($data)
+            'categories' => $months
         ],
         'yAxis' => [
             'title' => [
@@ -34,42 +33,41 @@ echo Highcharts::widget([
                 'name' => 'Projected Projects',
                 'data' => array_values($projected_projects),
                 'dashStyle' => 'Dot',
-                'color' =>'blue'
+                'color' => 'blue'
             ],
             [
                 'name' => 'Projected Income',
                 'data' => array_values($projected_income),
                 'dashStyle' => 'Dot',
-                'color' =>'orange'
+                'color' => 'orange'
             ],
             [
                 'name' => 'Projected Expenses',
                 'data' => array_values($projected_expenses),
                 'dashStyle' => 'Dot',
-                'color' =>'red'
+                'color' => 'red'
             ],
             [
                 'name' => 'Projects',
                 'data' => array_values($new_project),
-                'color' =>'blue'
+                'color' => 'blue'
             ],
 
             [
                 'name' => 'Total Invoiced',
                 'data' => array_values($gross_income),
-                'color' =>'orange'
+                'color' => 'orange'
             ],
             [
                 'name' => 'Income',
                 'data' => array_values($income),
-                'color' =>'green'
+                'color' => 'green'
             ],
             [
                 'name' => 'Expense',
                 'data' => array_values($expense),
-                'color' =>'red'
-            ],
-
+                'color' => 'red'
+            ]
         ]
     ]
 ]);

@@ -47,7 +47,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 			<div class="col-md-3">
 			 <?php
     echo DatePicker::widget([
-        'name' => 'date',
+        'name' => 'year',
         'value' => $year . '-01-01',
         'dateFormat' => 'yyyy',
         'options' => [
