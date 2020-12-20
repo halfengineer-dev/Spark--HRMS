@@ -629,7 +629,7 @@ class GoalController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -676,7 +676,7 @@ class GoalController extends TController
                      * // 'visible' => User::isAdmin ()
                      * ];
                      */
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -688,7 +688,7 @@ class GoalController extends TController
                 break;
             case 'target':
                 {
-                    $this->menu[] = [
+                    $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -700,7 +700,7 @@ class GoalController extends TController
                 break;
             case 'my':
                 {
-                    $this->menu[] = [
+                    $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -711,7 +711,7 @@ class GoalController extends TController
                 break;
             case 'edit':
                 {
-                    $this->menu[] = [
+                    $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -722,7 +722,7 @@ class GoalController extends TController
                 break;
             case 'final-review':
                 {
-                    $this->menu[] = [
+                    $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -734,7 +734,7 @@ class GoalController extends TController
                 break;
             case 'manage':
                 {
-                    $this->menu[] = [
+                    $this->menu['manage'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -751,7 +751,7 @@ class GoalController extends TController
                      * ]
                      * ];
                      */
-                    $this->menu[] = [
+                    $this->menu['feedback/team-monthly-review'] = [
                         'label' => Yii::t('app', 'Monthly Feedback'),
                         'url' => [
                             'feedback/team-monthly-review'
@@ -763,7 +763,7 @@ class GoalController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -793,7 +793,7 @@ class GoalController extends TController
                                 Goal::STATE_COMPLETED
                             ])
                         ];
-                        $this->menu[] = [
+                        $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-comment"></span> Add New Goal',
                             'title' => Yii::t('app', 'Add New Goal'),
                             'url' => [
@@ -803,7 +803,7 @@ class GoalController extends TController
                             ],
                             'visible' => User::hasDepartment("HR") && $model->state_id == Goal::STATE_COMPLETED
                         ];
-                        $this->menu[] = [
+                        $this->menu['target'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span> Target',
                             'title' => Yii::t('app', 'Target'),
                             'url' => [
@@ -812,7 +812,7 @@ class GoalController extends TController
                             ],
                             'visible' => User::isAdmin() || User::hasDepartment('HR')
                         ];
-                        $this->menu[] = [
+                        $this->menu['feedback/add'] = [
                             'label' => '<span class="glyphicon glyphicon-comment"></span> Feedback',
                             'title' => Yii::t('app', 'Feedback'),
                             'url' => [
@@ -824,7 +824,7 @@ class GoalController extends TController
                                 Goal::STATE_INREVIEW
                             ])
                         ];
-                        $this->menu[] = [
+                        $this->menu['final-review'] = [
                             'label' => '<span class="glyphicon glyphicon-comment"></span> Final Review',
                             'title' => Yii::t('app', 'Final Review'),
                             'url' => [

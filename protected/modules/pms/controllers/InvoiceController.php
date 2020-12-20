@@ -544,7 +544,7 @@ class InvoiceController extends TController
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
                         ];
-                        $this->menu['print'] = [
+                        $this->menu['export-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span>',
                             'title' => Yii::t('app', 'Print'),
                             'url' => $model->getUrl('export-pdf', $model->id)

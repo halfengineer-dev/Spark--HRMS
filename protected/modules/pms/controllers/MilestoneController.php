@@ -437,7 +437,7 @@ class MilestoneController extends TController
                                 'id' => $model->id
                             ]
                         ];
-                        $this->menu['release'] = [
+                        $this->menu['pms/release-sheet-item/add'] = [
                             'label' => '<span class="glyphicon glyphicon-th"></span>',
                             'title' => Yii::t('app', 'Release Sheet'),
                             'url' => [
@@ -446,7 +446,7 @@ class MilestoneController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['invoice'] = [
+                        $this->menu['pms/invoice/add'] = [
                             'label' => '<span class="glyphicon glyphicon-move">Add Invoice</span>',
                             'title' => Yii::t('app', 'Invoices'),
                             'url' => [

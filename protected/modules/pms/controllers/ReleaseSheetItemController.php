@@ -454,7 +454,7 @@ class ReleaseSheetItemController extends TController
             case 'today':
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -468,7 +468,7 @@ class ReleaseSheetItemController extends TController
             case 'index':
                 {
                     if (isset($model->project_id)) {
-                        $this->menu['add'] = [
+                        $this->menu['release-sheet-item/add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
                             'title' => Yii::t('app', 'Add'),
                             'url' => [
@@ -501,7 +501,7 @@ class ReleaseSheetItemController extends TController
                     // ],
                     // 'visible' => User::isAdmin ()
                     // ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -515,7 +515,7 @@ class ReleaseSheetItemController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [

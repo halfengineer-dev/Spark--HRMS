@@ -501,7 +501,7 @@ class PermissionController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -515,7 +515,7 @@ class PermissionController extends TController
             case 'pending':
             case 'index':
                 {
-                    $this->menu['add'] = [
+                    $this->menu['ticket/select'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
@@ -523,7 +523,7 @@ class PermissionController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['close-all'] = [
+                    $this->menu['fix-permission'] = [
                         'label' => 'Close All',
                         'title' => Yii::t('app', 'Close Under-review'),
                         'url' => [
@@ -557,7 +557,7 @@ class PermissionController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -571,7 +571,7 @@ class PermissionController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -593,7 +593,7 @@ class PermissionController extends TController
                             'url' => $model->getUrl('convert')
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['add'] = [
+                        $this->menu['pms/task/add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span> Add to Task',
                             'title' => Yii::t('app', 'Add to Task'),
                             'url' => Url::toRoute([
