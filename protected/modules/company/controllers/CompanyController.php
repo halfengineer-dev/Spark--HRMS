@@ -382,7 +382,7 @@ class CompanyController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -425,7 +425,7 @@ class CompanyController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -439,7 +439,7 @@ class CompanyController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -463,7 +463,7 @@ class CompanyController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['move-user'] = [
+                        $this->menu['move'] = [
                             'label' => '<span class="glyphicon glyphicon-move"></span> Move Users',
                             'title' => Yii::t('app', 'Move Users'),
                             'url' => $model->getUrl('move')

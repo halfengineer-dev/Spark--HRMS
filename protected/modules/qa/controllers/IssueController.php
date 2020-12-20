@@ -303,7 +303,7 @@ class IssueController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -348,7 +348,7 @@ class IssueController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -362,7 +362,7 @@ class IssueController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -383,7 +383,7 @@ class IssueController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['task'] = [
+                        $this->menu['pms/task/add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span> Convert to Task',
                             'title' => Yii::t('app', 'Convert to task'),
                             'url' => Url::toRoute([

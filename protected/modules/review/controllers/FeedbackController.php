@@ -514,7 +514,7 @@ class FeedbackController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -565,7 +565,7 @@ class FeedbackController extends TController
             case 'team-monthly-review':
                 {
 
-                    $this->menu[''] = [
+                    $this->menu['monthly-feedback'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span> Create Monthly Feedback',
                         'title' => Yii::t('app', 'Create Monthly Feedback'),
                         'url' => [
@@ -578,7 +578,7 @@ class FeedbackController extends TController
             case 'monthly-feedback':
                 {
 
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [

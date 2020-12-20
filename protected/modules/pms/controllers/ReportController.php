@@ -1001,7 +1001,7 @@ class ReportController extends TController
 
             case 'timer':
                 {
-                    $this->menu['calendar'] = [
+                    $this->menu['reminder'] = [
                         'label' => '<span class="glyphicon glyphicon-send"></span>',
                         'title' => Yii::t('app', 'Send Reminder'),
                         'url' => [
@@ -1009,7 +1009,7 @@ class ReportController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['clear'] = [
+                    $this->menu['stop-all'] = [
                         'label' => '<span class="glyphicon glyphicon-stop"></span>',
                         'title' => Yii::t('app', 'Stop All'),
                         'url' => [
@@ -1023,7 +1023,7 @@ class ReportController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
