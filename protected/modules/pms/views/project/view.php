@@ -53,7 +53,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         <?php
                         $this->context->startPanel();
 
-                        if (User::isAdmin()) {
+                        if (User::hasRankGreaterThan(9000)) {
                             $this->context->addPanelPage('Performance', $model, '_performance');
                         }
 
