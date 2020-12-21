@@ -124,7 +124,7 @@ class ReleaseSheetItemController extends TController
         return $this->render('_release', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'menu' => $this->menu['add']
+            'menu' => $this->menu['release-sheet-item/add']
         ]);
     }
 
