@@ -101,7 +101,7 @@ use yii\helpers\Url;
                             'attribute' => 'created_by_id',
                             'format' => 'raw',
                             'value' => function ($data) {
-                                return $data->getRelatedDataLink('created_by_id');
+                            return $data->getRelatedDataLink('created_by_id')  . $data->project->manager->getPresent();
                             }
                         ],
                         [
