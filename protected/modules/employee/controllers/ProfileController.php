@@ -413,7 +413,7 @@ class ProfileController extends TController
                             // 'visible' => User::isAdmin ()
                         ];
 
-                        $this->menu['export'] = [
+                        $this->menu['export-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-user"></span> Responsibility Letter',
                             'title' => Yii::t('app', 'Responsibility Letter'),
                             'url' => [
