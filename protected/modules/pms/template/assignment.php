@@ -43,7 +43,7 @@ foreach ($query->each() as $user) {
 
     ?>
 			<tr>
-			<td><?php echo $user->linkify(); ?></td>
+			<td><?php echo $user->linkify() . ' [' . $user->getPresent() . ']'; ?></td>
 			<td><?php echo Yii::$app->formatter->asHours($taskTime);?></td>
 			<td></td>
 		</tr>

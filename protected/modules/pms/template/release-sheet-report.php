@@ -42,7 +42,7 @@
         ?>
 			<tr <?php echo $class; ?>>
 						<td style="vertical-align: top"><?php echo $item->project->linkify(); ?></td>
-						<td style="vertical-align: top"><?php echo $item->project->manager->linkify();?></td>
+						<td style="vertical-align: top"><?php echo $item->project->manager->linkify() . '[' .$item->createdBy->getPresent() . ']';?></td>
 
 						<td style="word-break: break-all; vertical-align: top"><?php echo $item->platform;?></td>
 						<td style="word-break: break-all; vertical-align: top"><?php echo $item->project->state;?></td>
