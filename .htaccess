@@ -42,5 +42,3 @@ ExpiresByType text/css "access 1 month"
 # Javascript
 ExpiresByType application/javascript "access plus 1 year"
 </IfModule>
-
-

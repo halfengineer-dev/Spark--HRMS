@@ -68,7 +68,7 @@ class TBaseActiveRecord extends ActiveRecord
         if (isset(Yii::$app->params['extBaseUrl'])) {
             return Yii::$app->params['extBaseUrl'];
         }
-        return Url::home(true);
+        return Yii::$app->urlManager->baseUrl;
     }
 
     public static function getExtUrl($url)

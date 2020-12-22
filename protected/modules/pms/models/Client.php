@@ -11,17 +11,19 @@
  */
 namespace app\modules\pms\models;
 
+use app\components\World;
+use app\components\helpers\TRegExHelper;
 use app\models\User;
 use app\modules\company\models\Company;
+use app\modules\emailreader\helpers\RuleActionHelper;
+use app\modules\emailreader\models\Email;
+use app\modules\emailreader\models\Rule;
+use app\modules\finance\models\Currency;
+use app\modules\mailer\helpers\CampaignHelper;
+use app\modules\mailer\models\Contact;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\components\World;
-use app\modules\massemailer\helpers\EmailImportHelper;
-use app\modules\emailreader\helpers\RuleActionHelper;
-use app\modules\emailreader\models\Rule;
-use app\modules\emailreader\models\Email;
-use app\modules\finance\models\Currency;
-use app\components\helpers\TRegExHelper;
+use yii\db\Expression;
 use yii\helpers\StringHelper;
 
 /**
@@ -46,7 +48,7 @@ use yii\helpers\StringHelper;
  * @property Invoice[] $invoices
  * @property Project[] $projects
  */
-class Client extends \app\components\TActiveRecord implements EmailImportHelper, RuleActionHelper
+class Client extends \app\components\TActiveRecord implements CampaignHelper, RuleActionHelper
 {
 
     public $count = 0;
@@ -335,6 +337,21 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
         return $this->hasMany(Project::className(), [
             'client_id' => 'id'
         ])->cache();
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCompletedProjects()
+    {
+        return $this->getProjects()->andWhere([
+            'in',
+            'state_id',
+            [
+                Project::STATE_CLOSED
+            ]
+        ]);
     }
 
     public static function getHasManyRelations()
@@ -780,5 +797,49 @@ class Client extends \app\components\TActiveRecord implements EmailImportHelper,
         if ($this->hasAttribute('id')) {
             $this->updateFeeds($msg);
         }
+    }
+
+    public static function findContact($onlyActive = true, $random = true)
+    {
+        $query = Client::find();
+
+        if ($onlyActive) {
+            $query->where([
+                'in',
+                'state_id',
+                [
+                    Client::STATE_ACTIVE
+                ]
+            ]);
+        }
+        if ($random) {
+            $query->orderBy(new Expression('rand()'));
+        }
+
+        self::log("Reading : " . $query->count());
+
+        $client = $query->one();
+
+        if ($client) {
+            $contact = new Contact();
+            $contact->loadDefaultValues();
+            $contact->email = $client->email;
+            $contact->name = $client->name;
+            return $contact;
+        }
+        return null;
+    }
+
+    public static function getTamplateKeys()
+    {
+        return [
+            'name' => 'Name',
+            'date' => 'Today\'s date',
+            'projects' => 'Projects',
+            'completedProjects' => 'completed Projects',
+            'his' => 'his/her',
+            'joinCallLink' => 'Video Call URL',
+            'actions' => 'Actions links such as a Yes/No'
+        ];
     }
 }

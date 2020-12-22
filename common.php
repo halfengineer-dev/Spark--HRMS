@@ -6,6 +6,7 @@ define('PROJECT_NAME', 'ProMIS.ONE');
 
 define('ENABLE_ERP', true);
 define('ENABLE_LDAP', 'toxsltech.com');
+define('DRY_RUN', 'toxsltech.com');
 
 if (is_file('.dev')) {
     defined('YII_ENV') or define('YII_ENV', 'dev');
@@ -47,7 +48,7 @@ if (! is_dir(DB_CONFIG_PATH))
 if (! is_dir(DB_BACKUP_FILE_PATH))
     @mkdir(DB_BACKUP_FILE_PATH);
 if (! is_dir(RUNTIME_PATH))
-    @mkdir(RUNTIME_PATH);
+    @mkdir(RUNTIME_PATH, FILE_MODE, true);
 if (! is_dir(__DIR__ . '/assets'))
     @mkdir(__DIR__ . '/assets', FILE_MODE, true);
 if (is_dir(RUNTIME_PATH))

@@ -13,7 +13,7 @@ $params = require (__DIR__ . '/params.php');
 $config = [
     'id' => PROJECT_ID,
     'name' => PROJECT_NAME,
-    'basePath' => dirname(__DIR__),
+    'basePath' => PROTECTED_PATH,
     'runtimePath' => RUNTIME_PATH,
     'bootstrap' => [
         'log'
@@ -83,11 +83,13 @@ $config['modules']['installer'] = [
         DB_BACKUP_FILE_PATH . '/install.sql'
     ]
 ];
-$config['modules']['massemailer'] = [
-    'class' => 'app\modules\massemailer\Module',
-    'emailImportHelper' => [
+$config['modules']['mailer'] = [
+    'class' => 'app\modules\mailer\Module',
+    'models' => [
         'app\models\User',
-        'app\modules\pms\models\Client'
+        'app\modules\pms\models\Client',
+        'app\modules\employee\models\Profile',
+        'app\modules\finance\models\Vendor'
     ]
 ];
 $config['modules']['emailreader'] = [
@@ -160,5 +162,8 @@ $config['modules']['announcement'] = [
 ];
 $config['modules']['todo'] = [
     'class' => 'app\modules\todo\Module'
+];
+$config['modules']['deployer'] = [
+    'class' => 'app\modules\deployer\Module'
 ];
 return $config;

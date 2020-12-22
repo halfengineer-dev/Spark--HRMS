@@ -22,6 +22,7 @@ $config = [
     ],
     'vendorPath' => VENDOR_PATH,
     'timeZone' => date_default_timezone_get(),
+    'language' => 'en',
     'components' => [
 
         'request' => [
@@ -79,7 +80,10 @@ $config = [
             'class' => 'app\components\TUrlManager',
 
             'rules' => [
-
+                [
+                    'pattern' => '/',
+                    'route' => 'site/index'
+                ],
                 [
                     'pattern' => 'contact-us',
                     'route' => '/site/contact'
@@ -194,9 +198,9 @@ if (defined('ENABLE_ERP')) {
 $config['modules']['backup'] = [
     'class' => 'app\modules\backup\Module'
 ];
-$config['modules']['massemailer'] = [
-    'class' => 'app\modules\massemailer\Module',
-    'emailImportHelper' => [
+$config['modules']['mailer'] = [
+    'class' => 'app\modules\mailer\Module',
+    'models' => [
         'app\models\User',
         'app\modules\pms\models\Client',
         'app\modules\employee\models\Profile',
@@ -322,5 +326,7 @@ $config['modules']['todo'] = [
 $config['modules']['api'] = [
     'class' => 'app\modules\api2\Module'
 ];
+$config['modules']['deployer'] = [
+    'class' => 'app\modules\deployer\Module'
+];
 return $config;
-

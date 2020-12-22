@@ -328,14 +328,17 @@ abstract class TBaseController extends Controller
         if (User::isAdmin()) {
             if (yii::$app->hasModule('seo'))
                 $nav_left['seo'] = \app\modules\seo\Module::subNav();
-            if (yii::$app->hasModule('massemailer'))
-                $nav_left['massemailer'] = \app\modules\massemailer\Module::subNav();
+            if (yii::$app->hasModule('mailer'))
+                $nav_left['mailer'] = \app\modules\mailer\Module::subNav();
             if (yii::$app->hasModule('emailreader'))
                 $nav_left['emailreader'] = \app\modules\emailreader\Module::subNav();
             if (yii::$app->hasModule('rbac'))
                 $nav_left['rbac'] = \app\modules\rbac\Module::subNav();
             if (yii::$app->hasModule('workflow'))
                 $nav_left['workflow'] = \app\modules\workflow\Module::subNav();
+            if (yii::$app->hasModule('deployer')) {
+                $nav_left['deployer'] = \app\modules\deployer\Module::subNav();
+            }
         }
 
         // if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {

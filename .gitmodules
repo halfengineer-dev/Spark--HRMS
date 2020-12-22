@@ -16,6 +16,9 @@
 [submodule "protected/modules/emailreader"]
 	path = protected/modules/emailreader
 	url = http://192.168.10.21/yii2/modules/emailreader.git
+[submodule "protected/modules/mailer"]
+	path = protected/modules/mailer
+	url = http://192.168.10.21/yii2/modules/mailer.git	
 [submodule "protected/modules/massemailer"]
 	path = protected/modules/massemailer
 	url = http://192.168.10.21/yii2/modules/massemailer.git
@@ -85,3 +88,6 @@
 [submodule "protected/modules/favorite"]
 	path = protected/modules/favorite
 	url = http://192.168.10.21/yii2/modules/favorite.git
+[submodule "protected/modules/deployer"]
+	path = protected/modules/deployer
+	url = http://192.168.10.21/yii2/modules/deployer.git

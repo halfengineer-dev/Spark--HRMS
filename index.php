@@ -1,5 +1,4 @@
 <?php
-
 require 'common.php';
 
 $config = require (DB_CONFIG_PATH . '/web.php');

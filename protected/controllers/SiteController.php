@@ -43,6 +43,15 @@ class SiteController extends TController
                             '?',
                             '@'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'info'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
                     ]
                 ]
             ]
@@ -119,13 +128,35 @@ class SiteController extends TController
         return $this->render('terms');
     }
 
+    public function actionInfo()
+    {
+        $this->layout = 'main';
+        $info['Generic'] = [
+            'App Name' => Yii::$app->name,
+            'App ID' => PROJECT_ID,
+            // 'App Version' => VERSION,
+            'Environment' => YII_ENV,
+            'Company Name' => \Yii::$app->params['company']
+            // 'Domain' => Yii::$app->params['domain']
+        ];
+        ob_start();
+        phpinfo();
+        $pinfo = ob_get_contents();
+        ob_end_clean();
+        
+        $info['Technical'] = $pinfo;
+        return $this->render('info', [
+            'model' => $info
+        ]);
+    }
+
     protected function updateMenuItems($model = null)
     {
         // create static model if model is null
         switch ($this->action->id) {
             case 'add':
                 {
-                    $this->menu[] = array(
+                    $this->menu['index'] = array(
                         'label' => Yii::t('app', 'Manage'),
                         'url' => array(
                             'index'
@@ -137,7 +168,7 @@ class SiteController extends TController
             default:
             case 'view':
                 {
-                    $this->menu[] = array(
+                    $this->menu['index'] = array(
                         'label' => '<span class="glyphicon glyphicon-list"></span>Manage',
                         'title' => 'Manage',
                         'url' => array(
@@ -146,15 +177,7 @@ class SiteController extends TController
                         'visible' => User::isAdmin()
                     );
 
-                    if ($model != null)
-                        $this->menu[] = array(
-                            'label' => Yii::t('app', 'Update'),
-                            'url' => array(
-                                'update',
-                                'id' => $model->id
-                            ),
-                            'visible' => ! User::isAdmin()
-                        );
+                    
                 }
                 break;
         }

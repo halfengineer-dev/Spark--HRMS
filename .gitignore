@@ -1,3 +1,4 @@
+.dev
 .settings
 .project
 /assets/
@@ -5,6 +6,10 @@
 .buildpath
 /protected/runtime/
 /protected/components
+/protected/modules/tugii/
+/protected/modules/backup/
+/protected/modules/install/
+/protected/modules/sitemap/
 /protected/uploads/
 /tests/_output/*
 /protected/db/db_backup*

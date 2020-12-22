@@ -28,13 +28,21 @@ if (Yii::$app->hasModule('emailreader')) {
     cmd($application, '/emailreader/email/sync');
     cmd($application, '/emailreader/email/clean');
     cmd($application, '/emailreader/email/send');
-    cmd($application, '/massemailer/campaign/process');
 } else {
     cmd($application, '/email/send');
 }
-if (Yii::$app->hasModule('massemailer')) {
-
-    cmd($application, '/massemailer/campaign/process');
+if (Yii::$app->hasModule('mailer')) {
+    cmd($application, '/mailer/campaign/process');
 }
+
+if (Yii::$app->hasModule('deployer')) {
+
+cmd($application, '/deployer/project');
+cmd($application, '/deployer/command');
+cmd($application, '/deployer/cron');
+cmd($application, '/deployer/checklist');
+
+}
+
 sleep(30);
 
