@@ -16,6 +16,7 @@
 				class="release_sheet">
 				<thead>
 					<tr>
+						<th>S.No.</th>
 						<th width="20%">Projects</th>
 						<th width="10%">Manager</th>
 						<th width="10%">Platform</th>
@@ -30,8 +31,9 @@
 				</thead>
 				<tbody>
 		    <?php
-
-    foreach ($query->each() as $item) {
+    $total = 0;
+    foreach ($query->each() as $key => $item) {
+        $total += $item->getReleaseTime();
         if ($item->type_id == 0) {
             $class = null;
             $type = "Medium";
@@ -41,6 +43,7 @@
         }
         ?>
 			<tr <?php echo $class; ?>>
+						<td style="vertical-align: top"><?php echo ($key+1); ?></td>
 						<td style="vertical-align: top"><?php echo $item->project->linkify(); ?></td>
 						<td style="vertical-align: top"><?php echo $item->project->manager->linkify() . '[' .$item->createdBy->getPresent() . ']';?></td>
 
@@ -53,7 +56,7 @@
         ?></td>
 
 						<td style="vertical-align: top"><?php
-        echo $item->getReleaseTime();
+        echo $item->project->getUnapprovedGitMergesCount();
 
         ?></td>
 
@@ -75,6 +78,7 @@
 					<?php }?>
 				</tbody>
 			</table>
+			Total work : <?php echo $total; ?>
 		</div>
 	</td>
 </tr>
