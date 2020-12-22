@@ -86,7 +86,6 @@ $form = TActiveForm::begin([
                   echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
                     'options' => [
                         'placeholder' => 'Enter estimated time...',
-                        'readOnly' => (!User::isAdmin())
                     ],
                     'pluginOptions' => [
                         'format' => 'HH:ii',
