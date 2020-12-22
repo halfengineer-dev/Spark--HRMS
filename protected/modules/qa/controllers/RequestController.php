@@ -59,7 +59,8 @@ class RequestController extends TController
                         'actions' => [
                             'update-result',
                             'reassign',
-                            'qa-reassign'
+                            'qa-reassign',
+                            'index'
                         ],
                         'allow' => true,
                         'ranks' => [
