@@ -58,7 +58,7 @@ class ReleaseSheetItemController extends TController
                             'add',
                             'update',
                             'clone',
-                            'project'
+                          
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -66,7 +66,8 @@ class ReleaseSheetItemController extends TController
                         ]
                     ],
                     [
-                        'actions' => [
+                        'actions' => [ 
+                            'project',
                             'index',
                             'view',
                             'ajax',
