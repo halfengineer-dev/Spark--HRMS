@@ -212,7 +212,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_issue` (
   `type_id` int(11) NOT NULL DEFAULT '0',
   `frequency` int(11) NOT NULL DEFAULT '0',
   `url` varchar(255) DEFAULT NULL,
-  `steps_to_reproduce` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `steps_to_reproduce` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `state_id` int(11) NOT NULL,
   `test_request_id` int(11) NOT NULL,
   `created_by_id` int(11) DEFAULT NULL,
