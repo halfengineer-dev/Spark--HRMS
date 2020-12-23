@@ -207,8 +207,8 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('qa')) {
             $nav_left['qa'] = self::addMenu(Yii::t('app', 'QA'), '#', 'check ', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Home'), '//qa', 'check', User::isUser()),
-                self::addMenu(Yii::t('app', 'All Requests'), '//qa/request/', 'align-left', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Requests'), '//qa/request/my', 'align-right', User::isUser()),
+                self::addMenu(Yii::t('app', 'All Requests'), '//qa/request/', 'align-left', User::isUser()),
+                self::addMenu(Yii::t('app', 'My'), '//qa/request/my', 'align-right', User::isUser()),
                 self::addMenu(Yii::t('app', 'Bugs'), '//qa/issue', 'bug', User::isUser())
             ]);
         }

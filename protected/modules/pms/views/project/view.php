@@ -53,10 +53,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                         <?php
                         $this->context->startPanel();
 
-                        if (User::hasRankGreaterThan(9000)) {
-                            $this->context->addPanelPage('Performance', $model, '_performance');
-                        }
-
                         $this->context->addPanelPage('Activities', $model, '_home');
                         $this->context->addPanelPage('Details', $model, '_detail');
                         $this->context->addPanelUrl('Tasks [' . $model->getTasksCount() . ']', Url::toRoute([
@@ -149,6 +145,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'id' => $model->id
                         ]));
 
+                        if (User::hasRankGreaterThan(9000)) {
+                            $this->context->addPanelPage('Performance', $model, '_performance');
+                        }
                         $this->context->endPanel();
                         ?>
 			</div>

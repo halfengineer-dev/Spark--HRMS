@@ -99,9 +99,9 @@ class ClientFeedbackController extends TController
             if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
-            if (! $project->isActive()) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            }
+            // if (! $project->isActive()) {
+            // throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            // }
             $searchModel->project_id = $project->id;
             $params['ClientFeedback']['project_id'] = $project->id;
         }
