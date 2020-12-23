@@ -84,7 +84,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<div class="card profile-panel1">
 					<div class="card-body">
                   <?php
-                echo Html::img($model->getImageUrl(), [
+                echo Html::img($model->getImageUrl(250), [
                     'class' => 'img-fluid',
                     'alt' => $model,
                     'width' => '100%'

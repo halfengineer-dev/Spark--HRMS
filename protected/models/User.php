@@ -237,10 +237,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
         return $query;
     }
-    
+
     public function getExperience()
     {
-        $duration = date_diff(date_create($this->profile->joining_date),date_create(date('Y-m-d')));
+        $duration = date_diff(date_create($this->profile->joining_date), date_create(date('Y-m-d')));
         return $duration->format("%Y years %M months");
     }
 
@@ -907,7 +907,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         File::deleteRelatedAll([
             'created_by_id' => $this->id
         ]);
-        
+
         Feed::deleteRelatedAll([
             'created_by_id' => $this->id
         ]);
@@ -1379,21 +1379,20 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      * @param boolean $thumbnail
      * @return string
      */
-    /*
-     * public function getImageUrl($thumbnail = false)
-     * {
-     * $params = [
-     * $this->getControllerID() . '/image'
-     * ];
-     * $params['id'] = $this->id;
-     *
-     * $params['file'] = $this->profile_file;
-     * if ($thumbnail)
-     * $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
-     *
-     * return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
-     * }
-     */
+    public function getImageUrl($thumbnail = false)
+    {
+        $params = [
+            $this->getControllerID() . '/image'
+        ];
+        $params['id'] = $this->id;
+
+        $params['file'] = $this->profile_file;
+        if ($thumbnail)
+            $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
+
+        return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
+    }
+
     public static function isPasswordResetTokenValid($token)
     {
         if (empty($token)) {
@@ -1768,19 +1767,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
     }
 
-    public function getImageUrl($thumbnail = false)
-    {
-        $params = [
-            $this->getControllerID() . '/image'
-        ];
-        $params['id'] = $this->id;
-
-        if ($thumbnail)
-            $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
-
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
-    }
-
     public function getProfile()
     {
         return $this->hasOne(Profile::className(), [
@@ -1895,17 +1881,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->getMyTests()->count();
     }
-    
+
     public function getPresent()
     {
         if ($this->isPresentToday() == "Present") {
-            return  $html = " <span class='badge badge-success'> Present </span>";
-        }
-        else {
-        return  $html = " <span class='badge badge-danger'> Absent </span>";
+            return $html = " <span class='badge badge-success'> Present </span>";
+        } else {
+            return $html = " <span class='badge badge-danger'> Absent </span>";
         }
     }
-    
+
     public function getTimer()
     {
         $timer = Timer::findOne([
@@ -1918,7 +1903,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return null;
         }
     }
-    
+
     public function getTodayTimer()
     {
         return $this->hasOne(Timer::className(), [
@@ -2483,7 +2468,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return $task;
         }
     }
-    
+
     public function getTickets($start_date = null, $end_date = null)
     {
         if (! empty($start_date) && ! empty($end_date)) {
