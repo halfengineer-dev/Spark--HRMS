@@ -2066,6 +2066,8 @@ class Project extends \app\components\TActiveRecord
 
         $teamQuery = $this->getTeams();
 
+        $time15Days = strtotime('-15 days');
+
         foreach ($teamQuery->each() as $team) {
 
             if ($team->user->isActive() && $team->user->role->rank_id >= 9000) {
@@ -2084,11 +2086,11 @@ class Project extends \app\components\TActiveRecord
 
             $status = $team->user->getPmsLastProjectStatus();
 
-            if ($team->user->isActive() && $status != null) {
+            if ($status != null) {
 
                 self::log('Last Worked on ' . $status->date);
 
-                if (strtotime($status->date) > strtotime('-15 days')) {
+                if (strtotime($status->date) > $time15Days) {
                     continue;
                 }
             }
