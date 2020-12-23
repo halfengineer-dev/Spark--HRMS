@@ -1389,7 +1389,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($thumbnail)
             $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
 
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
+        return Yii::$app->getUrlManager()->createUrl($params);
     }
 
     public static function isPasswordResetTokenValid($token)
