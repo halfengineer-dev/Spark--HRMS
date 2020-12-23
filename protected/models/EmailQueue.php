@@ -6,6 +6,9 @@
  */
 namespace app\models;
 
+use app\modules\emailreader\models\OutgoingServer;
+use Yii;
+
 /**
  * This is the model class for table "tbl_email_queue".
  *
@@ -65,5 +68,66 @@ class EmailQueue extends \app\components\TEmailQueue
             'state_id'
         ]);
         return false;
+    }
+
+    public function getMailer()
+    {
+        $mailer = Yii::$app->cache->get($this->from_email);
+        if ($mailer) {
+            return $mailer;
+        }
+
+        $mailer = \Yii::$app->mailer;
+
+        if (isset($this->email_account_id)) {
+            $emailAccount = OutgoingServer::findActive()->cache(10)
+                ->andWhere([
+                'id' => $this->email_account_id
+            ])
+                ->one();
+        } else {
+            $emailAccount = OutgoingServer::findByEmail($this->from_email);
+        }
+        if (isset($emailAccount)) {
+
+            $mailer = $emailAccount->getMailer();
+            Yii::$app->cache->set($this->from_email, $mailer);
+        }
+        return $mailer;
+    }
+
+    public function handleArgs($args = [])
+    {
+        if (isset($args['email_account_id'])) {
+            $account = OutgoingServer::findOne($args['email_account_id']);
+        } else {
+            $to_email = isset($args['from']) ? self::cleanEmailAddress($args['from']) : null;
+            $account = OutgoingServer::findByEmail($to_email);
+        }
+        if (isset($account)) {
+            $this->email_account_id = $account->id;
+        }
+    }
+
+    public static function clearSent($days = 90)
+    {
+        $query = self::find()->where([
+            'in',
+            'state_id',
+            [
+                EmailQueue::STATE_SENT,
+                EmailQueue::STATE_DELETED
+            ]
+        ]);
+
+        if (! empty($days)) {
+            $query->andWhere([
+                '<',
+                'DATE(date_sent)',
+                date('Y-m-d', strtotime('-' . $days . ' days'))
+            ]);
+        }
+
+        self::deleteRelatedAll($query);
     }
 }
