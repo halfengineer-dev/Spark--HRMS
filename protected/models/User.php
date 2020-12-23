@@ -12,6 +12,7 @@
 namespace app\models;
 
 use app\components\helpers\TArrayHelper;
+use app\components\helpers\TEmailTemplateHelper;
 use app\components\ldap\LdapUserTrait;
 use app\models\File as UserFiles;
 use app\modules\asset\models\Log;
@@ -21,17 +22,19 @@ use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\LeaveRequest as AttendanceLeaveRequest;
 use app\modules\attendance\models\Record;
 use app\modules\attendance\models\Record as AttendanceRecord;
+use app\modules\comment\models\Comment;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\modules\employee\models\Skill;
+use app\modules\employee\models\Vehicle;
 use app\modules\gitlab\models\Commit as GitCommit;
 use app\modules\gitlab\models\Merge as GitMerge;
+use app\modules\gitlab\models\Node;
 use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Permission as HelpdeskPermission;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Ticket as HelpdeskTicket;
-use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\pms\models\Agreement as PmsAgreement;
 use app\modules\pms\models\Client as PmsClient;
 use app\modules\pms\models\ClientFeedback as PmsClientFeedback;
@@ -61,13 +64,9 @@ use app\modules\review\models\My as ReviewMy;
 use app\modules\wiki\models\Document as WikiDocument;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\db\Expression;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
-use app\modules\gitlab\models\Node;
-use yii\db\Expression;
-use app\modules\employee\models\Vehicle;
-use app\components\helpers\TEmailTemplateHelper;
-use app\modules\comment\models\Comment;
 
 /**
  * This is the model class for table "tbl_user".
@@ -118,7 +117,7 @@ use app\modules\comment\models\Comment;
  * @property AttendanceLeaveRequest[] $attendanceLeaveRequests
  * @property WikiDocument[] $wikiDocuments
  */
-class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface, EmailImportHelper
+class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface
 {
     use LdapUserTrait;
 
@@ -932,7 +931,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         \app\modules\wiki\Module::beforeDelete($this->id);
         \app\modules\comment\Module::beforeDelete($this->id);
         \app\modules\help\Module::beforeDelete($this->id);
-        \app\modules\massemailer\Module::beforeDelete($this->id);
+        \app\modules\mailer\Module::beforeDelete($this->id);
         \app\modules\emailreader\Module::beforeDelete($this->id);
         \app\modules\employee\Module::beforeDelete($this->id);
 

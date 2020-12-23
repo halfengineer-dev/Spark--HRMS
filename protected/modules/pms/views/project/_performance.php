@@ -144,7 +144,7 @@ echo TDashboard::widget([
             'url' => Url::toRoute([
                 'report/effort',
                 'id' => $model->id
-            ], true)
+            ])
         ]
     ]
 ]);
