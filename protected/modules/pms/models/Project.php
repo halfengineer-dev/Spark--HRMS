@@ -2070,6 +2070,8 @@ class Project extends \app\components\TActiveRecord
 
         foreach ($teamQuery->each() as $team) {
 
+            self::log('Checking User ' . $team->user);
+            
             if ($team->user->isActive() && $team->user->role->rank_id >= 9000) {
                 continue;
             }
@@ -2081,6 +2083,7 @@ class Project extends \app\components\TActiveRecord
                 ->sum('estimated_time');
 
             if ($team->user->isActive() && $projectTaskTime > 0) {
+                self::log('Pending Work ' . $projectTaskTime);
                 continue;
             }
 
@@ -2104,7 +2107,7 @@ class Project extends \app\components\TActiveRecord
             if ($team->user->isActive() && $teamDuplicacy <= 1) {
                 continue;
             }
-            self::log($team->user_id . " user will be deleted");
+            self::log($team->user . " user will be deleted");
             $count ++;
             $team->delete();
         }
