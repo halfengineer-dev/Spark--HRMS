@@ -272,6 +272,40 @@ class UserController extends TController
         ]);
     }
 
+    public function actionImage($id, $file = null, $thumbnail = false)
+    {
+        $model = $this->findModel($id, false);
+        
+        if ($model->profile == null) {
+            throw new \yii\web\HttpException(404, Yii::t('app', 'Missing user profile page'));
+        }
+        
+        $image = $model->profile->profileImage;
+        
+        if ($image != null) {
+            $file = $image->getFullPath();
+        }
+        
+        if (! is_file($file)) {
+            $images = $model->profile->profileImage;
+            if (! empty($images)) {
+                $file = $images[0]->getFullPath();
+            }
+            if (! is_file($file)) {
+                $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
+            }
+        }
+        if ($thumbnail) {
+            $h = is_numeric($thumbnail) ? $thumbnail : 100;
+            
+            $thumb_path = UPLOAD_PATH . 'thumbnail_' . basename($file);
+            $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
+            $img->save($thumb_path);
+            $file = $thumb_path;
+        }
+        return Yii::$app->response->sendFile($file);
+    }
+    
     public function actionAddAdmin()
     {
         $this->layout = "guest-main";
