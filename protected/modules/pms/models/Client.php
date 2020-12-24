@@ -799,21 +799,27 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         }
     }
 
-    public static function findContact($onlyActive = true, $random = true)
+    public static function findContact($criteria = null, $onlyActive = true, $last = null)
     {
-        $query = Client::find();
+        $query = self::find();
 
         if ($onlyActive) {
             $query->where([
                 'in',
                 'state_id',
                 [
-                    Client::STATE_ACTIVE
+                    self::STATE_ACTIVE
                 ]
             ]);
         }
-        if ($random) {
+        if ($last == null) {
             $query->orderBy(new Expression('rand()'));
+        } else {
+            $query->andWhere([
+                '>',
+                'id',
+                $last
+            ]);
         }
 
         self::log("Reading : " . $query->count());
