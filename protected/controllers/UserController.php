@@ -128,22 +128,11 @@ class UserController extends TController
             ]
         ];
     }
-    public function actions()
-    {
-        return [
-
-            'image' => [
-                'class' => 'app\components\actions\ImageAction',
-                'modelClass' => User::class,
-                'attribute' => 'profile_file'
-            ]
-        ];
-    }
+    
     public function actionClear()
     {
         $runtime = Yii::getAlias('@runtime');
         $this->cleanRuntimeDir($runtime);
-
         $this->cleanAssetsDir();
         return $this->goBack();
     }
