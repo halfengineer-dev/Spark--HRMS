@@ -17,7 +17,7 @@
                 foreach ($ticketsQuery->each() as $task) {
                     ?>
                <tr align="center">
-				<td><?php echo $task->linkify() . '&nbsp' . '[' . $task->getState() . ']';?></td>
+				<td><?php echo $task->linkify(null, true) . '&nbsp' . '[' . $task->getState() . ']';?></td>
 				<td><?php echo $task->created_on;?></td>
 				<td><?php echo $task->createdBy;?></td>
 				<td><?php echo $task->assignTo;?></td>
