@@ -45,13 +45,13 @@ use app\modules\pms\models\Invoice;
 foreach ($query->each() as $invoice) {
     ?>
 			<tr>
-			<td><?php echo $invoice->linkify(); ?></td>
+			<td><?php echo $invoice->linkify(null, true); ?></td>
 			<td><?php echo $invoice->getState();?></td>
 			<td><?php echo $invoice->currency;?></td>
 			<td><?php echo $invoice->amount;?></td>
 			<td><?php echo $invoice->transaction;?></td>
 			<td><?php echo $invoice->getType();?></td>
-			<td><?php echo $invoice->project->manager->linkify();?></td>
+			<td><?php echo $invoice->project->manager->linkify(null, true);?></td>
 		</tr>
   			<?php } ?>
 

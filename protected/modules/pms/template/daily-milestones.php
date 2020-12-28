@@ -45,12 +45,12 @@ use app\modules\pms\models\Milestone;
 foreach ($query->each() as $milestone) {
     ?>
 			<tr>
-			<td><?php echo $milestone->linkify(); ?></td>
+			<td><?php echo $milestone->linkify(null, true); ?></td>
 			<td><?php echo $milestone->getState();?></td>
 			<td><?php echo $milestone->currency;?></td>
 			<td><?php echo $milestone->amount;?></td>
 			<td><?php echo $milestone->is_extended?'Extened':'New';?></td>
-			<td><?php echo $milestone->project->manager->linkify();?></td>
+			<td><?php echo $milestone->project->manager->linkify(null, true);?></td>
 		</tr>
   			<?php } ?>
 

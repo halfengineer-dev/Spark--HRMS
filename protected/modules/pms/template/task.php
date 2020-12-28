@@ -14,10 +14,10 @@
             ?>
             </p>
              <p><strong>Project :</strong> <?= $model->project->title; ?></p>
-               <p><strong>Task :</strong> <?=  $model->linkify();?></p>
-               <p><strong>Assigned To  :</strong> <?=  $model->assignTo->linkify();?></p>
-               <p><strong>Created by  :</strong> <?=  $model->createdBy->linkify();?></p>
-               <p><strong>Managed by  :</strong> <?=  Yii::$app->user->identity->linkify();?></p>
+               <p><strong>Task :</strong> <?=  $model->linkify(null, true);?></p>
+               <p><strong>Assigned To  :</strong> <?=  $model->assignTo->linkify(null, true);?></p>
+               <p><strong>Created by  :</strong> <?=  $model->createdBy->linkify(null, true);?></p>
+               <p><strong>Managed by  :</strong> <?=  Yii::$app->user->identity->linkify(null, true);?></p>
                
          </td>
    </tr>
