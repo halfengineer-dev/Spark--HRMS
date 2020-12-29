@@ -1638,7 +1638,7 @@ class Task extends \app\components\TActiveRecord
 
     public function onComment()
     {
-        $message = TEmailTemplateHelper::renderFile('@app/modules/comment/template/newComment.php', [
+        $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/newComment.php', [
             'user' => $this->assignTo,
             'model' => $this
         ]);
