@@ -749,6 +749,14 @@ class Milestone extends \app\components\TActiveRecord
         }
         return false;
     }
+    
+    public function getReleases()
+    {
+        return ReleaseSheetItem::find()->where([
+            'milestone_id' => $this->id
+        ])
+        ->orderBy('release_date DESC');
+    }
 
     public function getEstimatedTime()
     {
