@@ -406,7 +406,7 @@ class TaskController extends TController
             if ($issue == null) {
                 throw new NotFoundHttpException('The requested Issue does not exist.');
             }
-            if (! User::hasRankGreaterThan(10000)) {
+            if (! User::hasRankGreaterThan(1000)) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to do this'));
             }
             if ($issue->state_id == Issue::STATE_DISCARD) {
