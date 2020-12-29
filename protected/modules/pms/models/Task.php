@@ -143,7 +143,8 @@ class Task extends \app\components\TActiveRecord
                 self::STATE_CLOSED
             ],
             self::STATE_FIXED => [
-                self::STATE_CLOSED
+                self::STATE_CLOSED,
+                self::STATE_ASSIGNED
             ],
             self::STATE_HOLD => [
                 self::STATE_ASSIGNED,
@@ -163,7 +164,6 @@ class Task extends \app\components\TActiveRecord
         foreach (self::getStateWorkflow()[$this->state_id] as $id) {
             $allowed_states[$id] = $states[$id];
         }
-
         return $allowed_states;
     }
 
