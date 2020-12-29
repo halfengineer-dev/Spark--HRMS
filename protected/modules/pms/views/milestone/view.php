@@ -116,6 +116,7 @@ $this->context->startPanel();
 $this->context->addPanel('Task', 'task', 'Task', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model);
+$this->context->addPanel('Releases', 'releases', 'Release-sheet-item', $model, null, false);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
