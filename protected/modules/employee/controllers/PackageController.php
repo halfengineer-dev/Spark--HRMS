@@ -451,7 +451,7 @@ class PackageController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['export'] = [
+                        $this->menu['export-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-user"></span>Salary Sheet',
                             'title' => Yii::t('app', 'Salary Sheet'),
                             'url' => [
