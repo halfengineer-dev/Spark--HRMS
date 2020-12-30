@@ -57,8 +57,7 @@ class ReleaseSheetItemController extends TController
                         'actions' => [
                             'add',
                             'update',
-                            'clone',
-                          
+                            'clone'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -66,7 +65,7 @@ class ReleaseSheetItemController extends TController
                         ]
                     ],
                     [
-                        'actions' => [ 
+                        'actions' => [
                             'project',
                             'index',
                             'view',
@@ -94,7 +93,7 @@ class ReleaseSheetItemController extends TController
         $searchModel = new ReleaseSheetItemSearch();
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
-
+        $dataProvider->pagination = false;
         $this->updateMenuItems($searchModel);
         return $this->render('index', [
             'searchModel' => $searchModel,
