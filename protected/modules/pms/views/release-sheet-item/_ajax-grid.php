@@ -31,8 +31,9 @@ use yii\helpers\Url;
                         'release_date:date',
                         [
                             'attribute' => 'Manager',
+                            'format' => 'html',
                             'value' => function ($data) {
-                                return $data->project->manager;
+                            return $data->project->manager . $data->project->manager->getPresent();
                             }
                         ],
                         [
@@ -97,13 +98,6 @@ use yii\helpers\Url;
 
                         'comment:html',
 
-                        [
-                            'attribute' => 'created_by_id',
-                            'format' => 'raw',
-                            'value' => function ($data) {
-                            return $data->getRelatedDataLink('created_by_id')  . $data->project->manager->getPresent();
-                            }
-                        ],
                         [
                             'label' => 'Last Release',
                             'value' => function ($data) {
