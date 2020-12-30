@@ -590,18 +590,23 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
         $start_date = $last_release ? date('Y-m-d', strtotime($last_release->release_date)) : date('Y-m-d', strtotime('-30 days'));
 
-        $query = ProjectStatus::find()->cache();
+        $query = Task::find()->cache();
 
         $query->joinWith('project as p');
 
         $query->where([
             '>',
-            'date',
+            'end_date',
             $start_date
         ]);
         $query->andWhere([
             'project_id' => $this->project_id
         ]);
+        if ($this->platform_id !== null) {
+            $query->andWhere([
+                'platform_id' => $this->platform_id
+            ]);
+        }
         if ($company_id !== null) {
             $query->andWhere([
                 'p.company_id' => $company_id
@@ -626,7 +631,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 ]);
             }
         }
-        $hours = floor($query->sum('work_time') / 3600);
+        $hours = floor($query->sum('actual_time') / 3600);
 
         return $hours;
     }
