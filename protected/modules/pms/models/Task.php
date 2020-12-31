@@ -96,7 +96,7 @@ class Task extends \app\components\TActiveRecord
     {
         $duration = \Yii::$app->formatter->asHours($this->estimated_time, '%02d:%02d') . '=>' . \Yii::$app->formatter->asHours($this->actual_time, '%02d:%02d');
         $milestone = empty($this->milestone) ? $this->getPriority() : 'M-' . $this->milestone->code . '][' . $this->getPriority();
-        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $milestone . '] ' . '  [' . $duration . '] ';
+        return 'Task-' . $this->id . ': ' . $this->title . '  [' . $milestone . '] ' . '  [' . $this->platform . '] ' . '  [' . $duration . '] ';
     }
 
     public static function getProjectOptions()
@@ -1056,11 +1056,12 @@ class Task extends \app\components\TActiveRecord
             $html .= '<ul>';
             foreach ($request->each() as $request) {
                 $badge = $request->getTimerStatus();
+                $date = date('Y-m-d', strtotime($request->planned_end_date));
                 $html .= '<li title="' . $request->title . '">';
                 if ($request->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
-                $html .= $request->linkify() . ' - ' . $request->project . ' [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
+                $html .= $request->linkify() . ' - ' . $request->project . ' [' . $date . '] ' . ' ] '. ' [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
                 $html .= '</li>';
             }
             $html .= '</ul>';
