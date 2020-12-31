@@ -389,7 +389,8 @@ class IssueController extends TController
                             'url' => Url::toRoute([
                                 '/pms/task/add',
                                 'id' => null,
-                                'bug' => $model->id
+                                'bug' => $model->id,
+                                'type' => $model->type_id
                             ]),
                             'visible' => User::hasRankGreaterThan(1000)
                         ];

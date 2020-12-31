@@ -421,7 +421,7 @@ class TaskController extends TController
                 }
             $model->test_request_id = $issue->test_request_id;
             $model->project_id = $issue->testRequest->project->id;
-
+            $model->type_id = 0;
             $issue->state_id = Issue::STATE_ACCEPTED;
             $issue->save();
         }
