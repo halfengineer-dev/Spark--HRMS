@@ -106,7 +106,9 @@ class ProjectPlatform extends \app\components\TActiveRecord
                 $project_path = $this->type . '/' . $project_path . '-' . $this->type . '-' . $this->project_id;
                 $project_path = strtolower($project_path);
                 $project_path = str_replace('--', '-', $project_path);
-                $this->repo_url = $this->node->getUri() . '/' . $project_path;
+                if (! empty($this->node)) {
+                    $this->repo_url = $this->node->getUri() . '/' . $project_path;
+                }
             }
         } else {}
         return parent::beforeValidate();
@@ -334,8 +336,8 @@ class ProjectPlatform extends \app\components\TActiveRecord
             return false;
         }
         if (\Yii::$app instanceof yii\console\Application) {
-           // $comment = "Updating Platform";
-           // $this->updateHistory($comment);
+            // $comment = "Updating Platform";
+            // $this->updateHistory($comment);
             return true;
         }
 
