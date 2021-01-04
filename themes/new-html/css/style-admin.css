@@ -1022,7 +1022,7 @@ a.dropdown-toggle.user-drop {
 .state-overview section.green,
 .state-overview section.red,
 .state-overview section.bg-primary,
-.state-overview section.orange {
+.state-overview section.orange,.state-overview section.bg-info, .state-overview section.yellow {
     padding: 15px 20px;
 }
 .state-overview section.red .value h3 {
