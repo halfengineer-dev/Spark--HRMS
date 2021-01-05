@@ -14,7 +14,7 @@ class TimerController extends TConsoleController
 
     public function actionSummary()
     {
-        self::log( __FUNCTION__. ' Send Summary  of ticket ,request , premission,task');
+        self::log(__FUNCTION__ . ' Send Summary  of ticket ,request , premission,task');
         $date = date('Y-m-d', strtotime('-1 day'));
         $models = [
             'app\modules\pms\models\Task' => [
@@ -56,16 +56,23 @@ class TimerController extends TConsoleController
             $data[$modelClass::label(2)]['count'] = $query->count();
             $data[$modelClass::label(2)]['actual_time'] = \Yii::$app->formatter->asHours($query->sum('actual_time'));
         }
-        
+
         $html = TEmailTemplateHelper::renderFile('@app/modules/report/template/summary.php', [
             'data' => $data
         ]);
-        $to = \Yii::$app->params['pc_email'];
+        $toEmails = [
+            'pc@toxsltech.com',
+            'qa@toxsltech.com',
+            'shiv@toxsltech.com'
+        ];
         $sub = '[Report]' . " Daily Summary ";
-        EmailQueue::add([
-            'to' => $to,
-            'subject' => $sub,
-            'html' => $html
-        ], true);
+
+        foreach ($toEmails as $to) {
+            EmailQueue::add([
+                'to' => $to,
+                'subject' => $sub,
+                'html' => $html
+            ]);
+        }
     }
 }
