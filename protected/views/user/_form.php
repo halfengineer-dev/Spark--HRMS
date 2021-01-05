@@ -54,7 +54,7 @@ use yii\helpers\Html;
 </div>
 	<div class="col-md-6">
 <?php //echo $form->field($model, 'language')->textInput(['maxlength' => 255]) ?>
- <?php echo $form->field($model, 'profile_file')->fileInput() ?>
+ <?php //echo $form->field($model, 'profile_file')->fileInput() ?>
  <?php //echo $form->field($model, 'tos')->textInput() ?>
  <?php //echo $form->field($model, 'role_id')->textInput() ?>
 	 <?php if (User::isManager()){?>
