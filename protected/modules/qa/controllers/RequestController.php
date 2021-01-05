@@ -64,7 +64,7 @@ class RequestController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=9000'
+                            '>=1000'
                         ]
                     ],
                     [
