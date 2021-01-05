@@ -49,7 +49,7 @@ class TimerController extends TConsoleController
         if ($itPermission->count() > 0) {
 
             $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticketList.php', [
-                'tickets' => $itPermission
+                'ticketsQuery' => $itPermission
             ]);
 
             $sub = '[Permission] :' . ' Expiring Soon:' . $query->count();
@@ -68,7 +68,7 @@ class TimerController extends TConsoleController
         if ($hrPermission->count() > 0) {
 
             $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticketList.php', [
-                'tickets' => $hrPermission
+                'ticketsQuery' => $hrPermission
             ]);
 
             $sub = '[Permission] :' . ' Expiring Soon:' . $query->count();
