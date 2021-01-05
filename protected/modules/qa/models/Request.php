@@ -58,7 +58,8 @@ class Request extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'TR-' . $this->id . ':' . $this->title . ' [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ';
+        $duration = \Yii::$app->formatter->asHours($this->estimated_time, '%02d:%02d') . '=>' . \Yii::$app->formatter->asHours($this->actual_time, '%02d:%02d');
+        return 'TR-' . $this->id . ':' . $this->title . ' [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] '. '  [' . $duration . '] ';
     }
 
     public function getPlatformOptions()
