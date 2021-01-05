@@ -308,7 +308,7 @@ class CalendarController extends TController
 
         $prev = date('Y-m', strtotime('-1 month', $current));
         $next = date('Y-m', strtotime('+1 month', $current));
-        $this->menu['prev'] = array(
+        $this->menu['prev/'] = array(
             'label' => '<span class="glyphicon glyphicon-chevron-left"></span>',
             'title' => \Yii::t('app', $prev),
             'url' => Url::current([
@@ -316,7 +316,7 @@ class CalendarController extends TController
             ])
             // 'visible' => User::isAdmin ()
         );
-        $this->menu['next'] = array(
+        $this->menu['next/'] = array(
             'label' => '<span class="glyphicon glyphicon-chevron-right"></span>',
             'title' => \Yii::t('app', $next),
             'url' => Url::current([
