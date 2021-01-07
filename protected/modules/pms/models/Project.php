@@ -168,7 +168,7 @@ class Project extends \app\components\TActiveRecord
         ])) {
             return false;
         }
-        if (User::hasRankGreaterThan(9000)) {
+        if (User::hasRankGreaterThan(5000)) {
             return true;
         }
 
