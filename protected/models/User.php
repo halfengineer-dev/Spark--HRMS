@@ -1486,6 +1486,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $this->activation_key = null;
     }
 
+    public function isUserTechnical()
+    {
+        return $this->department->type_id == Department::TYPE_TECHNICAL;
+    }
+
     public static function isUser()
     {
         $user = Yii::$app->user->identity;

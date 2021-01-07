@@ -301,6 +301,16 @@ class Team extends \app\components\TActiveRecord
         $query = self::find()->select('project_id')->andWhere([
             'user_id' => $id
         ]);
+        $user = User::findOne($id);
+        if ($user->isUserTechnical() && $user->hasRank(5000)) {
+            $query = Project::find()->select('id')->andWhere([
+                'in',
+                'type_id',
+                [
+                    '1'
+                ]
+            ]);
+        }
         return $query;
     }
 
