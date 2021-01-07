@@ -17,16 +17,17 @@
 				<thead>
 					<tr>
 						<th>S.No.</th>
-						<th width="20%">Projects</th>
-						<th width="10%">Manager</th>
-						<th width="10%">Platform</th>
-						<th width="10%">Project State</th>
-						<th width="10%">Task Count</th>
-						<th width="10%">Merge Count</th>
-						<th width="20%">Last Release</th>
-						<th width="20%">Work Done</th>
-						<th width="50%">Comment</th>
-						<th width="50%">Extra</th>
+						<th>Projects</th>
+						<th>Manager</th>
+						<th>Platform</th>
+						<th>Project State</th>
+						<th>Task Count</th>
+						<th>Merge Count</th>
+						<th>Last Release</th>
+						<th>Work Done</th>
+						<th>State</th>
+						<th>Comment</th>
+						<th>Extra</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -68,7 +69,10 @@
         echo $item->getReleaseTime();
 
         ?></td>
+						<td style="vertical-align: top"><?php
+        echo $item->state;
 
+        ?></td>
 						<td style="vertical-align: top"><?php
         echo $item->comment;
 
