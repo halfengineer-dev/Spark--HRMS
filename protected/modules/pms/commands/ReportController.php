@@ -107,6 +107,9 @@ class ReportController extends TConsoleController
                 'p.company_id' => $company_id
             ]);
         }
+        if ($query->count() == 0) {
+            return 0;
+        }
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/assignment.php', [
             'query' => $query
         ]);
