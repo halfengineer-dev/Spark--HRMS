@@ -868,7 +868,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionAssignment($minhours = 0, $maxhours = 10, $company_id = null)
+    public function actionAssignment($minhours = 0, $maxhours = 8, $company_id = null)
     {
         if ($minhours > $maxhours) {
             $minhours = $maxhours;

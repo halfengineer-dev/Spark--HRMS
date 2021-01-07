@@ -6,6 +6,7 @@ use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
 use app\modules\pms\models\Task;
+use app\models\Department;
 
 class ReportController extends TConsoleController
 {
@@ -31,12 +32,27 @@ class ReportController extends TConsoleController
     /**
      * User To Generate Daily User Assignment Report
      */
-    public function actionAssignment($company_id = 0)
+    public function actionAssignment()
     {
         self::log(__FUNCTION__ . ' Send Assignment report');
+        $department = Department::findActive()->where([
+            'type_id' => Department::TYPE_TECHNICAL
+        ]);
+        foreach ($department->each() as $department) {
+            self::assignment($department);
+        }
+        self::assignment();
+    }
+
+    /**
+     * User To Generate Daily User Assignment Report
+     */
+    public static function assignment($department = null, $company_id = 0)
+    {
+        self::log(__FUNCTION__ . ' Send Assignment report ' . $department);
 
         $minhours = 0;
-        $maxhours = 10;
+        $maxhours = 8;
 
         if ($minhours > $maxhours) {
             $minhours = $maxhours;
@@ -81,23 +97,27 @@ class ReportController extends TConsoleController
             'u.state_id' => User::STATE_ACTIVE
         ]);
 
+        if (! empty($department)) {
+            $query->andWhere([
+                'u.type_id' => $department->id
+            ]);
+        }
         if (! empty($company_id)) {
             $query->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
-
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/assignment.php', [
             'query' => $query
         ]);
 
-        $to = 'pc@toxsltech.com';
-        $sub = '[Report]' . " User Assignment ";
+        $to = $department ? $department->email : 'pc@toxsltech.com';
+        $sub = '[Report]' . " User Assignment " . $department;
         EmailQueue::add([
             'to' => $to,
             'subject' => $sub,
             'html' => $html
-        ], true);
+        ]);
     }
 }
 
