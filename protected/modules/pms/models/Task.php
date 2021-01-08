@@ -783,6 +783,7 @@ class Task extends \app\components\TActiveRecord
                     $sendEmail = false;
                     break;
                 case self::STATE_FIXED:
+                    $sendEmail = false;
                     break;
                 case self::STATE_HOLD:
                     break;
