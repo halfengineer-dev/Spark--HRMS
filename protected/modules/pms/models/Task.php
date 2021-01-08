@@ -771,6 +771,7 @@ class Task extends \app\components\TActiveRecord
                     $this->assignTaskMail($sub);
                     break;
                 case self::STATE_INPROGRESS:
+                    $sendEmail = false;
                     {
                         if ($this->milestone && $this->milestone->state_id == Milestone::STATE_NSY) {
                             $this->milestone->state_id == Milestone::STATE_ONGOING;
@@ -779,6 +780,7 @@ class Task extends \app\components\TActiveRecord
                     }
                     break;
                 case self::STATE_UNDERREVIEW:
+                    $sendEmail = false;
                     break;
                 case self::STATE_FIXED:
                     break;
