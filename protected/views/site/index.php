@@ -190,11 +190,3 @@ AppAsset::register($this);
 	</div>
 </section>
 <!----------------------- solution end--------------->
-
-
-
-
-
-
-
-

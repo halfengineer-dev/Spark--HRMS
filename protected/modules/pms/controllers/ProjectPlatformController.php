@@ -52,7 +52,8 @@ class ProjectPlatformController extends TController
                     ],
                     [
                         'actions' => [
-                            'add'
+                            'add',
+                            'update'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -61,7 +62,6 @@ class ProjectPlatformController extends TController
                     ],
                     [
                         'actions' => [
-                            'update',
                             'clone',
                             'git'
                         ],

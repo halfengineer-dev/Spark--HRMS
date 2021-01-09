@@ -1521,8 +1521,7 @@ textarea {
 }
 .multiple-delete:hover,
 .multiple-delete,
-.multiple-delete.btn:focus,
-.multiple-delete.btn-info:not (:disabled):not (.disabled):active {
+.multiple-delete.btn:focus {
     background: #dc3545;
     border-color: inherit;
     color: #fff !important;
@@ -2242,7 +2241,7 @@ div#team-grid-view ul li a {
 .bg-orange {
     background-color: #f85d2c !important;
 }
-}
+
 @media screen and (max-width: 400px) and (min-width: 320px) {
     .head-content {
         position: relative;
@@ -2385,6 +2384,10 @@ div#attendance-grid-view table td {
     white-space: inherit;
     padding: 5px;
 }
+ div#attendance-grid-view table td:last-child
+ {
+ 	white-space:nowrap !important;
+ }
 .alert.fade.show {
     opacity: 1;
     margin-bottom: 0;

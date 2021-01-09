@@ -322,16 +322,7 @@ class FileController extends TController
                 }
                 break;
             case 'index':
-                {
-                    $this->menu['add'] = array(
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    );
-                }
+                {}
                 break;
             case 'update':
                 {
