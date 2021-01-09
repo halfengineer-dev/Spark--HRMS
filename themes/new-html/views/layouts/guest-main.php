@@ -71,11 +71,8 @@ AppAsset::register($this);
 	<!---------------- Header Ends ---------------------->
 	<!----------------- body content start----------------->
 	<div class="main_wrapper">
-		<div class="container-fluid">
          <?= $content?>
-         </div>
-
-                  <?= Gdpr::widget();?>
+        <?= Gdpr::widget();?>
 	</div>
 	<!-------------body wrapper end------------------->
 	<!-------------------- Footer Start ------------------->
