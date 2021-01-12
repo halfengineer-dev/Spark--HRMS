@@ -199,8 +199,8 @@ class ProjectController extends TController
     {
         $current = $y !== null ? strtotime($y . '-01') : time();
 
-        $prev = date('Y-m', strtotime('-1 month', $current));
-        $next = date('Y-m', strtotime('+1 month', $current));
+        $prev = date('Y-m-d', strtotime('-1 month', $current));
+        $next = date('Y-m-d', strtotime('+1 month', $current));
         $this->menu['prev/'] = array(
             'label' => '<span class="glyphicon glyphicon-chevron-left"></span>',
             'title' => Yii::t('app', $prev),
