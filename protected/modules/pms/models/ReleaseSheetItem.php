@@ -268,7 +268,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public function getReleases()
     {
-        return self::find()->where([
+        $query = self::find()->where([
             'project_id' => $this->project_id
         ])
             ->andWhere([
@@ -279,6 +279,13 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             ]
         ])
             ->orderBy('release_date DESC');
+
+        if ($this->platform_id) {
+            $query->andWhere([
+                'platform_id' => $this->platform_id
+            ]);
+        }
+        return $query;
     }
 
     public function getLastRelease()
