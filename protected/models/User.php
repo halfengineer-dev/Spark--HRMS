@@ -2927,9 +2927,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsProjects()
     {
-        return $this->hasMany(PmsProject::className(), [
-            'created_by_id' => 'id'
-        ]);
+        return Project::getMy();
     }
 
     /**

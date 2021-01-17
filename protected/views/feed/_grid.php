@@ -76,42 +76,4 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script>
 
-$('#bulk-delete').click(function(e){
-	
-	e.preventDefault();
-	 var keys = $('#feed-grid-view').yiiGridView('getSelectedRows');
-	 //console.log('keys '+keys);
-
-	 if ( keys != '' ){
-
-		 alert("Do you really want to delete these items?");
-		
-		 var url = '<?php echo Url::toRoute(['feed/mass','action'=>'delete']);?>';
-			
-
-	     $.ajax({
-			url  : url,
-			type : "POST",
-			data : {"ids" : keys},
-			success : function( response ){
-				if ( response.status == "OK" ){
-					 $("#error_flash").show();
-					 
-					 $.pjax.reload({container: '#p0'});
-				}else{ 
-					 $("#error_flash").hide();
-				}
-			}
-	     });
-
-		 
-	 }else{
-		
-		alert('Please select items to delete');
-	 }
-	 
-});
-
-</script>

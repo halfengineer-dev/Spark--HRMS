@@ -28,7 +28,7 @@ echo TGridView::widget([
     'dataProvider' => new ArrayDataProvider([
         'allModels' => $items,
         'pagination' => [
-            'pageSize' => 10
+            'pageSize' => 20
         ]
     ])
 ]);
