@@ -896,17 +896,21 @@ class ReportController extends TController
         $dataProvider->query->orWhere([
             't.id' => null
         ]);
-
+        
         $dataProvider->query->groupBy('u.id');
         $dataProvider->query->select([
             'u.*',
+            'COUNT(t.id) as task_count',
             'SUM(t.estimated_time) as work_time'
         ]);
-        $dataProvider->query->orderBy('work_time ASC');
+        $dataProvider->query->orderBy('`work_time` ASC');
+        $dataProvider->query->having([
+            'task_count' => 0
+        ]);
         if (! empty($minhours)) {
-            $dataProvider->query->having('work_time >= ' . (3600 * $minhours));
+            $dataProvider->query->orHaving('`work_time` >= ' . (3600 * $minhours));
         } elseif (! empty($maxhours)) {
-            $dataProvider->query->having('work_time < ' . (3600 * $maxhours));
+            $dataProvider->query->orHaving('`work_time` < ' . (3600 * $maxhours));
         }
         $dataProvider->query->andWhere([
             'u.state_id' => User::STATE_ACTIVE
@@ -919,6 +923,10 @@ class ReportController extends TController
         }
 
         $dataProvider->pagination->pageSize = 50;
+
+        //User::logQuery($dataProvider->query);
+        //exit();
+
         return $this->render('assignment', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,

@@ -83,15 +83,19 @@ class ReportController extends TConsoleController
         $query->groupBy('u.id');
         $query->select([
             'u.*',
+            'COUNT(t.id) as task_count',
             'SUM(t.estimated_time) as work_time'
         ]);
 
         $query->orderBy('work_time ASC');
 
+        $query->having([
+            'task_count' => 0
+        ]);
         if (! empty($minhours)) {
-            $query->having('work_time >= ' . (3600 * $minhours));
+            $query->orHaving('`work_time` >= ' . (3600 * $minhours));
         } elseif (! empty($maxhours)) {
-            $query->having('work_time < ' . (3600 * $maxhours));
+            $query->orHaving('`work_time` < ' . (3600 * $maxhours));
         }
         $query->andWhere([
             'u.state_id' => User::STATE_ACTIVE
