@@ -30,6 +30,7 @@ use app\modules\pms\models\Task;
 <table width="100%" class="table" style="margin-top: 20px;" border="1">
 	<thead>
 		<tr>
+		    <th>S.No.</th>
 			<th>Full Name</th>
 			<th>Pending Tasks</th>
 			<th>Details</th>
@@ -37,12 +38,13 @@ use app\modules\pms\models\Task;
 	</thead>
 	<tbody>
 	<?php
-foreach ($query->each() as $user) {
+foreach ($query->each() as $key => $user) {
     $taskCount = Task::getMy($user->id)->count();
     $taskTime = Task::getMy($user->id)->sum('estimated_time');
 
     ?>
 			<tr>
+			<td><?php echo ($key+1) ?></td>
 			<td><?php echo $user->linkify(null, true) . ' [' . $user->getPresent() . ']'; ?></td>
 			<td><?php echo Yii::$app->formatter->asHours($taskTime);?></td>
 			<td></td>
