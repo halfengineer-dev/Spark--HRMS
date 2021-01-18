@@ -2071,7 +2071,7 @@ class Project extends \app\components\TActiveRecord
         foreach ($teamQuery->each() as $team) {
 
             self::log('Checking User ' . $team->user);
-            
+
             if ($team->user->isActive() && $team->user->role->rank_id >= 9000) {
                 continue;
             }
@@ -2115,7 +2115,7 @@ class Project extends \app\components\TActiveRecord
         return $count;
     }
 
-    public static function getMy()
+    public static function getMy($user_id = null)
     {
         $projects = self::find()->alias('t')->where([
             'in',
@@ -2129,7 +2129,7 @@ class Project extends \app\components\TActiveRecord
         $projects->andWhere([
             'in',
             't.id',
-            Team::myProjects()
+            Team::myProjects($user_id)
         ]);
 
         return $projects;
