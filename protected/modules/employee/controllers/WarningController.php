@@ -368,7 +368,7 @@ class WarningController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
-                        $this->menu['pdf'] = [
+                        $this->menu['export-pdf'] = [
                             'label' => '<span class="fa fa-file-pdf-o">Pdf</span>',
                             'title' => Yii::t('app', 'pdf'),
                             'url' => [
