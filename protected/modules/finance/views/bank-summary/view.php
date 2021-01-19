@@ -73,37 +73,36 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <?php
 $data = json_decode($model->content, true);
-$dataProvider = new ArrayDataProvider([
-    'allModels' => $data['Record']
-]);
+if ($data) {
+    $dataProvider = new ArrayDataProvider([
+        'allModels' => $data['Record']
+    ]);
 
-?>
- <?php
+    echo TGridView::widget([
+        'id' => 'bank-summary-grid-view',
+        'dataProvider' => $dataProvider,
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
+        'rowOptions' => function ($model, $index, $widget, $grid) {
+            return [
+                // 'data-id' => $model->id,
+                'style' => "cursor:pointer;",
+                'class' => $model['TYPE'] == 'CR' ? 'normal' : 'lesshour'
+                // 'data-url' => $model->getUrl()
+            ];
+        },
+        'columns' => [
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
-echo TGridView::widget([
-    'id' => 'bank-summary-grid-view',
-    'dataProvider' => $dataProvider,
-    'tableOptions' => [
-        'class' => 'table table-bordered'
-    ],
-    'rowOptions' => function ($model, $index, $widget, $grid) {
-        return [
-            // 'data-id' => $model->id,
-            'style' => "cursor:pointer;",
-            'class' => $model['TYPE'] == 'CR' ? 'normal' : 'lesshour'
-            // 'data-url' => $model->getUrl()
-        ];
-    },
-    'columns' => [
-        // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-
-        'TXNDATE',
-        'REMARKS',
-        'AMOUNT',
-        'TYPE',
-        'BALANCE'
-    ]
-]);
+            'TXNDATE',
+            'REMARKS',
+            'AMOUNT',
+            'TYPE',
+            'BALANCE'
+        ]
+    ]);
+}
 ?>
 </div>
 	</div>
