@@ -55,7 +55,7 @@ echo TGridView::widget([
             'label' => 'Users',
             'format' => 'raw',
             'value' => function ($data) {
-            return $data . " " . $data->getIsPresent(true);
+            return $data . " " . $data->getPresent();
             }
         ],
         [

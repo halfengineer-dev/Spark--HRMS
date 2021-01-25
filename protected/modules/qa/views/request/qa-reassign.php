@@ -45,8 +45,13 @@ use app\base\BasePageHeader;
                 'visible' => User::hasRankGreaterThan('1000')
             ],
             'id',
-            'full_name',
-
+            [
+                'label' => 'Full Name',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->full_name . '  [' . $data->department . '] ' . $data->getPresent();
+                }
+            ],
             [
                 'attribute' => 'type_id',
                 'label' => 'Department',
@@ -70,20 +75,20 @@ use app\base\BasePageHeader;
                 'template' => '{reassign}',
                 'buttons' => [
                     'reassign' => function ($url, $model, $key) {
-                    $options = [
-                        'title' => Yii::t('yii', 'View'),
-                        'aria-label' => Yii::t('yii', 'View'),
-                        'data-pjax' => '0',
-                        'class' => 'btn btn-success'
-                    ];
-                    return Html::a('<span class="glyphicon glyphicon-share-alt"></span> Reassign', Url::toRoute([
-                        'request/reassign',
-                        'id' => Yii::$app->request->get('id'),
-                        'assign_to_id' => $model->id
-                    ]), $options);
+                        $options = [
+                            'title' => Yii::t('yii', 'View'),
+                            'aria-label' => Yii::t('yii', 'View'),
+                            'data-pjax' => '0',
+                            'class' => 'btn btn-success'
+                        ];
+                        return Html::a('<span class="glyphicon glyphicon-share-alt"></span> Reassign', Url::toRoute([
+                            'request/reassign',
+                            'id' => Yii::$app->request->get('id'),
+                            'assign_to_id' => $model->id
+                        ]), $options);
                     }
-                    ]
-                    ]
+                ]
+            ]
         ]
     ]);
     ?>
