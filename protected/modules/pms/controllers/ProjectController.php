@@ -71,7 +71,6 @@ class ProjectController extends TController
                             'ajax',
                             'tasks',
                             'clone',
-                            'message',
                             'conclusion',
                             'git-sync'
                         ],
@@ -83,7 +82,8 @@ class ProjectController extends TController
                     [
                         'actions' => [
                             'assign',
-                            'delete-user'
+                            'delete-user',
+                            'message'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -600,13 +600,9 @@ class ProjectController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->validate()) {
-
-            $content = Yii::$app->view->renderFile('@app/modules/pms/template/projectMeeting.php', [
-                'model' => $this
-            ]);
-            $view = 'projectMeeting.php';
+            $view = "@app/modules/pms/template/project-meeting.php";
             $subject = $id . '-' . $project_title . ': ' . $post['Project']['title'];
-            $model->sendMailToTeam($subject, $content, $model, $view);
+            $model->teamMail($subject, $model, $view);
             Yii::$app->session->setFlash('success', 'Your Message has been sent!');
             return $this->redirect($model->getUrl());
         }

@@ -17,29 +17,28 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 <div class="wrapper">
 	<div class="card">
-		<div class="project-create">
-			<?=  \app\components\PageHeader::widget(['title' =>'Send Message to Project Team ']); ?>
+		<div class="message-create card-body pt-0 pl-0">
+			<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 		</div>
 
 	</div>
-
 	<div class="content-section clearfix card">
 
 		<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
-       'id' => 'project-form',
-       'options'=>[
-       	'class'=>'row'
-       ]
+        'id' => 'project-form',
+        'options' => [
+            'class' => 'row justify-content-center'
+        ]
     ]);
-?>
+    ?>
 <div class="col-md-12">
 <?php
-    echo $form->errorSummary($model);
-    ?></div>
-<div class="col-md-12">
+echo $form->errorSummary($model);
+?></div>
+			<div class="col-md-6">
 
 	
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 128])->label("Subject") ?>
@@ -47,12 +46,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
  		
       
 	</div>
-			<div class="form-group">
-				<div
-					class="col-md-12  bottom-admin-button btn-space-bottom text-right">
+			<div
+				class="col-md-12  bottom-admin-button btn-space-bottom text-center">
         <?= Html::submitButton(Yii::t('app', 'Save') , ['id'=> 'project-form-submit','class' =>  'btn btn-success']) ?>
     </div>
-			</div>
+		
 
     <?php TActiveForm::end(); ?>
 
