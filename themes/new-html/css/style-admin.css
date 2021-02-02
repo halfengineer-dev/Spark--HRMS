@@ -2448,3 +2448,7 @@ div#attendance-grid-view table td {
     background-color: #f55867;
     border-color: #f55867;
 }
+.message-create .page-head
+{
+	position:inherit;
+}

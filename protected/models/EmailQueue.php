@@ -8,6 +8,7 @@ namespace app\models;
 
 use app\modules\emailreader\models\OutgoingServer;
 use Yii;
+use app\modules\pms\models\Client;
 
 /**
  * This is the model class for table "tbl_email_queue".
@@ -56,7 +57,8 @@ class EmailQueue extends \app\components\TEmailQueue
     {
         $found1 = User::findByEmail($to_email);
         $found2 = Department::findByEmail($to_email);
-        if ($found1 || $found2) {
+        $found3 = Client::findByEmail($to_email);
+        if ($found1 || $found2 || $found3) {
             return true;
         }
         if (! strstr($to_email, ENABLE_LDAP)) {

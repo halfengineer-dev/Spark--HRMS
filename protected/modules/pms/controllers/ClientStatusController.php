@@ -22,6 +22,7 @@ use app\modules\pms\models\search\ClientStatus as ClientStatusSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\Html;
 
 /**
  * ClientStatusController implements the CRUD actions for ClientStatus model.
@@ -56,7 +57,8 @@ class ClientStatusController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax'
+                            'ajax',
+                            'message'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -87,8 +89,7 @@ class ClientStatusController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
-            if (!$project->isAllowed())
-            {
+            if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $searchModel->project_id = $project->id;
@@ -215,6 +216,15 @@ class ClientStatusController extends TController
         return $this->render('update', [
             'model' => $model
         ]);
+    }
+
+    public function actionMessage($id)
+    {
+        $model = $this->findModel($id);
+        $subject = " Client Status " . '[' . $model->project->id . '-' . Html::encode($model->project->title) . ']';
+        $model->sendMailToClient($subject, $model);
+        Yii::$app->session->setFlash('success', 'Your Message has been sent!');
+        return $this->redirect($model->getUrl());
     }
 
     /**

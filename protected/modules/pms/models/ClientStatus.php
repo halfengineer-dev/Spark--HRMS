@@ -14,6 +14,8 @@ namespace app\modules\pms\models;
 use app\models\Feed;
 use app\models\User;
 use Yii;
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\EmailQueue;
 
 /**
  * This is the model class for table "tbl_pms_client_status".
@@ -274,6 +276,18 @@ class ClientStatus extends \app\components\TActiveRecord
             'id'
         ];
         return $relations;
+    }
+
+    public function sendMailToClient($sub)
+    {
+        $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/client.php', [
+            'model' => $this
+        ]);
+        EmailQueue::add([
+            'to' => $this->project->client->email,
+            'subject' => $sub,
+            'html' => $message
+        ]);
     }
 
     public function getFeeds()

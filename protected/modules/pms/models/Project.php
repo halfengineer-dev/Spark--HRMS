@@ -1689,6 +1689,21 @@ class Project extends \app\components\TActiveRecord
         return $count;
     }
 
+    public function teamMail($sub, $model = null, $view = null)
+    {
+        foreach ($this->getTeamListQuery()->each() as $user) {
+            $content = TEmailTemplateHelper::renderFile($view, [
+                'model' => $this,
+                'user' => $user
+            ]);
+            EmailQueue::add([
+                'to' => $user->email,
+                'subject' => $sub,
+                'html' => $content
+            ]);
+        }
+    }
+
     public static function projectData($company_id = null, $new = false, $late = false, $onTime = false, $fail = false)
     {
         $query = self::find()->alias('t');

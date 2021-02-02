@@ -31,6 +31,8 @@ use yii\widgets\Pjax;
 					</li>
 						<li><?php echo Html::a('<i class="glyphicon glyphicon-trash"></i> Delete Users',Url::toRoute(['project/delete-user','id' => $searchModel->project_id]),['class'=>'btn btn-warning'])?>
 					</li>
+						<li><?php echo Html::a('<i class="glyphicon glyphicon-send"></i> Send Message',Url::toRoute(['project/message','id' => $searchModel->project_id]),['class'=>'btn btn-success'])?>
+					</li>
 					</ul>
 				</div>
 			</div>
