@@ -396,6 +396,25 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
+        if (\Yii::$app instanceof yii\console\Application) {
+
+            return true;
+        }
+
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_NOT_RELEASED:
+
+                    break;
+                case self::STATE_RELEASED:
+
+                    break;
+
+                case self::STATE_PENDING:
+                    break;
+            }
+        }
 
         return true;
     }

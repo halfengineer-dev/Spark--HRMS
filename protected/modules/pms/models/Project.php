@@ -1383,7 +1383,8 @@ class Project extends \app\components\TActiveRecord
     {
         $query = $this->getReleaseSheetItems();
         foreach ($query->each() as $model) {
-            $model->delete();
+            $model->state_id = ReleaseSheetItem::STATE_NOT_RELEASED;
+            $model->save();
         }
     }
 

@@ -6,6 +6,7 @@ use app\models\User;
 use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectStatus;
+use app\modules\pms\models\ReleaseSheetItem;
 
 class ProjectController extends TConsoleController
 {
@@ -134,12 +135,12 @@ class ProjectController extends TConsoleController
                 Project::STATE_MAINTANCE
             ]
         ]);
-          foreach ($query->each() as $project) {
+        foreach ($query->each() as $project) {
             self::log('Project : ' . $project);
             $qInvoices = $project->getInvoices()->orderBy('id');
             self::log($project . '::Project invoices  Found:: ' . $qInvoices->count());
             foreach ($qInvoices->each() as $key => $invoice) {
-                 if ($key != 0) {
+                if ($key != 0) {
                     $invoice->type_id = Invoice::TYPE_MILESTONE;
                 } else {
                     $invoice->type_id = Invoice::TYPE_ADVANCE;
@@ -149,6 +150,28 @@ class ProjectController extends TConsoleController
                     'type_id'
                 ]);
             }
+        }
+    }
+
+    public function actionRelease()
+    {
+        self::log(__FUNCTION__);
+        $query = ReleaseSheetItem::find()->where([
+            'state_id' => ReleaseSheetItem::STATE_PENDING
+        ])->andWhere([
+            '<',
+            'date',
+            date('Y-m-d')
+        ]);
+
+        self::log('Release Sheet Item: ' . $query->count());
+
+        foreach ($query->each() as $projectRelease) {
+            self::log('Project Release: ' . $projectRelease);
+
+            $projectRelease->state_id = ReleaseSheetItem::STATE_NOT_RELEASED;
+            $projectRelease->updateHistory('AI approved');
+            $projectRelease->save();
         }
     }
 }

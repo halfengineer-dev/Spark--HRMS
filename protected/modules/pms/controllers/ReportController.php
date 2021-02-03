@@ -34,6 +34,7 @@ use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
 use yii\helpers\Url;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\ReleaseSheetItem;
 
 class ReportController extends TController
 {
@@ -72,6 +73,7 @@ class ReportController extends TController
                     ],
                     [
                         'actions' => [
+                            'missing-release',
                             'timer'
                         ],
                         'allow' => true,
@@ -896,7 +898,7 @@ class ReportController extends TController
         $dataProvider->query->orWhere([
             't.id' => null
         ]);
-        
+
         $dataProvider->query->groupBy('u.id');
         $dataProvider->query->select([
             'u.*',
@@ -924,8 +926,8 @@ class ReportController extends TController
 
         $dataProvider->pagination->pageSize = 50;
 
-        //User::logQuery($dataProvider->query);
-        //exit();
+        // User::logQuery($dataProvider->query);
+        // exit();
 
         return $this->render('assignment', [
             'searchModel' => $searchModel,
@@ -998,6 +1000,66 @@ class ReportController extends TController
     {
         return $this->render('client', [
             'company_id' => $company_id
+        ]);
+    }
+
+    /**
+     * Lists all Project Summary.
+     */
+    public function actionMissingRelease($platform_id = null)
+    {
+        $query = ReleaseSheetItem::find()->alias('r')
+            ->select('r.project_id')
+            ->distinct();
+        $query->where([
+            'r.state_id' => ReleaseSheetItem::STATE_PENDING
+        ])->andWhere([
+            '>=',
+            'r.release_date',
+            date('Y-m-d')
+        ]);
+        if ($platform_id != null) {
+            $query->andWhere([
+                'r.platform_id' => $platform_id
+            ]);
+        }
+        $searchModel = new ProjectSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'not in',
+            't.state_id',
+            [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED,
+                Project::STATE_HOLD
+                // Project::STATE_MAINTANCE
+            ]
+        ]);
+        $dataProvider->query->andWhere([
+            'not in',
+            't.id',
+            $query
+        ]);
+        $dataProvider->query->andWhere([
+            'not in',
+            't.client_id',
+            [
+                '1'
+            ]
+        ]);
+        $dataProvider->sort = [
+            'defaultOrder' => [
+                'state_id' => SORT_ASC,
+                'id' => SORT_DESC
+            ]
+        ];
+
+        $dataProvider->pagination->pageSize = 100;
+
+        return $this->render('missing-release', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'platform_id' => $platform_id
         ]);
     }
 
