@@ -376,6 +376,15 @@ class ClientStatusController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
+                        $this->menu['message'] = array(
+                            'label' => '<span class="glyphicon glyphicon-send"></span> Send Message To Client',
+                            'title' => Yii::t('app', 'Message'),
+                            'url' => [
+                                'message',
+                                'id' => $model->id
+                            ],
+                            'visible' => $model->state_id == ClientStatus::STATE_APPROVED
+                        );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
