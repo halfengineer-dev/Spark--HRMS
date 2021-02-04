@@ -160,7 +160,7 @@ class ProjectController extends TConsoleController
             'state_id' => ReleaseSheetItem::STATE_PENDING
         ])->andWhere([
             '<',
-            'date',
+            'release_date',
             date('Y-m-d')
         ]);
 
