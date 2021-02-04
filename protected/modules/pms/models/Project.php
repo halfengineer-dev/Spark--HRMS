@@ -2247,7 +2247,20 @@ class Project extends \app\components\TActiveRecord
         }
         return $context;
     }
-
+    public static function getActiveQuery()
+    {
+        $query = self::find()->alias('t')->where([
+            'in',
+            'state_id',
+            [
+                self::STATE_MAINTANCE,
+                self::STATE_PLAN,
+                self::STATE_DEV
+            ]
+        ]);
+        
+        return $query;
+    }
     public function isActive()
     {
         return in_array($this->state_id, [

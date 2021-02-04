@@ -28,7 +28,7 @@ echo TBaseDashBox::widget([
                 '/pms/client/index'
             ]),
 
-            'data' => Client::find()->count(),
+            'data' => Client::findActive()->count(),
             'header' => Client::label(2)
         ],
         [
@@ -36,7 +36,7 @@ echo TBaseDashBox::widget([
                 '/pms/project/index'
             ]),
 
-            'data' => Project::find()->count(),
+            'data' => Project::getActiveQuery()->count(),
             'header' => Project::label(2)
         ],
         [
@@ -99,7 +99,7 @@ echo Highcharts::widget([
         ],
         'series' => [
             [
-                'name' => 'Tasks',
+                'name' => 'Projects',
                 'data' => array_values($data)
             ]
         ]
