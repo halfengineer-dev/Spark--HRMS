@@ -231,7 +231,7 @@ class Transaction extends \app\components\TActiveRecord
                 ],
                 'safe'
             ],
-
+            ['ifsc', 'filter', 'filter'=>'strtoupper'],
             [
                 [
                     'title',
