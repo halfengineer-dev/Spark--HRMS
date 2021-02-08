@@ -668,7 +668,7 @@ class Request extends \app\components\TActiveRecord
                     // $this->start_date = date("Y-m-d");
                     break;
                 case self::STATE_COMPLETED:
-                    if (! User::hasRankGreaterThan(9000)) {
+                    if (! User::hasRankGreaterThan(5000)) {
                         return false;
                     }
                     if ($this->getIssues()
