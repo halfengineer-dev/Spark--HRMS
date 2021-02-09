@@ -59,6 +59,10 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
+        if (User::isAdmin()) {
+            return true;
+        }
+
         if (User::hasRankGreaterThan(5000) && $this->createdBy->department->type_id == Yii::$app->user->identity->department->type_id)
             return true;
 
