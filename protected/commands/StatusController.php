@@ -11,6 +11,8 @@ use app\models\User;
 use app\models\UserStatus;
 use app\modules\attendance\models\search\Record;
 use app\models\Department;
+use app\modules\asset\models\Log;
+use app\modules\asset\models\Device;
 
 class StatusController extends TConsoleController
 {
@@ -167,6 +169,19 @@ class StatusController extends TConsoleController
                 $department->save();
             }
             self::log($department . ' old :' . $old . '  :new manager : ' . $department->manager);
+        }
+    }
+
+    public function actionDevices()
+    {
+        $query = Log::find()->where([
+            'state_id' => Log::STATE_ACTIVE
+        ])->orderBy('id DESC');
+        foreach ($query->each() as $device) {
+            if ($device->device->state_id == Device::STATE_NEW) {
+                $device->state_id = Device::STATE_INUSE;
+                $device->save();
+            }
         }
     }
 }
