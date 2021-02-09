@@ -225,7 +225,7 @@ abstract class TBaseController extends Controller
             self::addMenu(Yii::t('app', 'Performance Report'), '//pms/report/performance', 'file-text-o', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Project Status Report'), '//pms/report/effort', 'file-text-o', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'PC Team'), '//pms/report/pc', 'group', User::hasRankGreaterThan(10000)),
-            self::addMenu(Yii::t('app', 'QA Team'), '//pms/report/qa', 'group', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'QA Team'), '//pms/report/qa', 'group', User::hasRankGreaterThan(5000)),
             self::addMenu(Yii::t('app', 'Work Summary'), '//pms/report/work', 'briefcase', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'align-justify', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'balance-scale', User::isAdmin()),

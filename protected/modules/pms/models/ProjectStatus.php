@@ -59,7 +59,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasRankGreaterThan(9000))
+        if (User::hasRankGreaterThan(5000) && $this->createdBy->department->type_id == Yii::$app->user->identity->department->type_id)
             return true;
 
         if (User::hasRankGreaterThan(1000) && $this->createdBy->type_id == Yii::$app->user->identity->type_id)
@@ -349,8 +349,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
- 
-    
+
     public function getPreviousAll()
     {
         $query = self::find()->where([
@@ -358,8 +357,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         ]);
         return $query;
     }
-    
-    
+
     public function getGitCommits()
     {
         return Commit::find()->alias('c')
