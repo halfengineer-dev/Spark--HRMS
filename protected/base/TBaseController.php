@@ -217,7 +217,7 @@ abstract class TBaseController extends Controller
             $nav_left['asset'] = \app\modules\asset\Module::subNav();
         }
 
-        $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'table ', User::hasRankGreaterThan(9000), [
+        $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'table ', User::hasRankGreaterThan(5000), [
             self::addMenu(Yii::t('app', 'Projects Report'), '//pms/report', 'file', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Hold Report'), '//pms/report/hold', 'book', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Inhouse Report'), '//pms/report/' . Client::INHOUSE, 'table', User::hasRankGreaterThan(9000)),
@@ -241,7 +241,7 @@ abstract class TBaseController extends Controller
             self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Tasks'), '//pms/report/task', 'tasks', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Clients'), '//pms/report/client', 'users', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Assignments'), '//pms/report/assignment', 'list', User::hasRankGreaterThan(9000)),
+            self::addMenu(Yii::t('app', 'Assignments'), '//pms/report/assignment', 'list', User::hasRankGreaterThan(5000)),
             self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/report/ticket', 'ticket', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Assets'), '//asset/report/', 'folder', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'folder-open', User::isAdmin())
