@@ -4,32 +4,9 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Visitor Detail</title>
-<link type="text/css" media="print" rel="stylesheet" href="css.css">
-<style type="text/css">
-.pull-right {
-	text-align: right;
-}
-
-.bold {
-	font-weight: 900;
-}
-
-.tg-amwm {
-	text-align: center;
-	vertical-align: top
-}
-
-.tg-yw4l {
-	vertical-align: top;
-	text-align: center;
-	font-size: 20px;
-}
-.
-</style>
 </head>
 <body>
-	<h3 class="tg-amwm">Responsibility Letter</h3>
+	<h3 style="text-align: center">Responsibility Letter</h3>
 	  <?php
 foreach ($models as $model) {
     ?>
@@ -71,8 +48,6 @@ foreach ($models as $model) {
 
     ?>
 		</td>
-		
-		
 		<tr>
 			<td width="33.33%">Reporting Manager</td>
 			<td width="33.33%"><?= $model->user->department->manager; ?></td>
@@ -96,13 +71,7 @@ foreach ($models as $model) {
 	<br>
 	<br>
 	<br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<table width="100%" style="position: absolute; bottom: 10%; right: 8%;">
+	<table width="100%">
 
 		<tr>
 			<td>Place :</td>
@@ -116,7 +85,6 @@ foreach ($models as $model) {
 <?php
 }
 ?>
-	<br>
 
 </body>
 </html>
