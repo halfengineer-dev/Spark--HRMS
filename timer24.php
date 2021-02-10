@@ -86,4 +86,3 @@ cmd($application, 'device/update');
 cmd($application, 'backup/timer');
 // clear cache and runtime
 cmd($application, 'clear/index');
-
