@@ -171,18 +171,5 @@ class StatusController extends TConsoleController
             self::log($department . ' old :' . $old . '  :new manager : ' . $department->manager);
         }
     }
-
-    public function actionDevices()
-    {
-        $query = Log::find()->where([
-            'state_id' => Log::STATE_ACTIVE
-        ])->orderBy('id DESC');
-        foreach ($query->each() as $device) {
-            if ($device->device->state_id == Device::STATE_NEW) {
-                $device->state_id = Device::STATE_INUSE;
-                $device->save();
-            }
-        }
-    }
 }
 
