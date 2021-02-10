@@ -33,8 +33,7 @@ function cmd($application, $cmd)
 }
 $dayName = date('l');
 
-if ($dayName == 'Sunday') 
-{
+if ($dayName == 'Sunday') {
     dlog('Non working  hours:');
     exit();
 }
@@ -80,7 +79,11 @@ cmd($application, 'helpdesk/timer/reminder');
 cmd($application, 'helpdesk/timer/expire-tickets');
 cmd($application, 'helpdesk/timer/expire-permissions');
 
-cmd($application, 'backup/timer');
+// asset
+cmd($application, 'device/update');
 
+
+cmd($application, 'backup/timer');
 // clear cache and runtime
 cmd($application, 'clear/index');
+

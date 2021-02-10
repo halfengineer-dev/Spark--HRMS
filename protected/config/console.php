@@ -24,7 +24,8 @@ $config = [
     'controllerMap' => [
         'clear' => 'app\components\commands\ClearController',
         'module' => 'app\components\commands\ModuleController',
-        'user' => 'app\components\commands\UserController'
+        'user' => 'app\components\commands\UserController',
+        'device' => 'app\modules\asset\commands\DeviceController'
     ],
     'components' => [
         'urlManager' => [
