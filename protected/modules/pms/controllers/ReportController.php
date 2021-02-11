@@ -57,7 +57,6 @@ class ReportController extends TController
                             'invoice',
                             'missing-invoices',
                             'pc',
-                            'qa',
                             'effort',
                             'milestone',
                             'missing',
@@ -74,7 +73,8 @@ class ReportController extends TController
                     [
                         'actions' => [
                             'missing-release',
-                            'timer'
+                            'timer',
+                            'qa'
                         ],
                         'allow' => true,
                         'ranks' => [
