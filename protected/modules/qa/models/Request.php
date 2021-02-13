@@ -702,6 +702,7 @@ class Request extends \app\components\TActiveRecord
                 case self::STATE_ASSIGNED:
                     $sub = 'New Test Request : ' . $this->id . $this->title;
                     $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assignTo;
+                    $this->updateHistory('New Test Request Assigned to: ' . $this->assign_to_id);
                     $this->assignTaskMail($sub);
                     break;
                 case self::STATE_COMPLETED:

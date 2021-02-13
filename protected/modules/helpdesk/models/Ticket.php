@@ -1126,4 +1126,30 @@ class Ticket extends \app\components\TActiveRecord
 
         return $html;
     }
+    
+    protected function processFeed($insert, $changedAttributes)
+    {
+        if ($insert)
+            $msg = 'Create new ' . $this->label();
+            else {
+                $msg = 'Modified ' . $this->label();
+                
+                foreach ($changedAttributes as $key => $change) {
+                    if (! empty($change)) {
+                        if ($key == 'state_id') {
+                            $change = $this->getState();
+                        }
+                        if ($key == 'type_id') {
+                            $change = $this->type;
+                        }
+                        $list = self::attributeLabels();
+                        $msg .= " " . $list[$key] . " : $change ,";
+                    }
+                }
+            }
+            
+            if ($this->hasAttribute('id')) {
+                $this->updateFeeds($msg);
+            }
+    }
 }
