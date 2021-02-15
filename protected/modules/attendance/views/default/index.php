@@ -27,8 +27,7 @@ echo TBaseDashBox::widget([
         [
             'url' => Url::toRoute([
                 '/attendance/record/index',
-                'state' => Record::STATE_PRESENT,
-                'day' => $today
+                'Record[day]' => $today
             ]),
 
             'data' => Record::getPresent(null)->count(),
@@ -38,7 +37,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/attendance/record/index',
                 'state' => Record::STATE_PRESENT,
-                'day' => $today
+                'Record[day]' => $today
             ]),
 
             'data' => Record::getPresent(Record::STATE_PRESENT)->count(),
@@ -48,7 +47,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/attendance/record/index',
                 'state' => Record::STATE_ABSENT,
-                'day' => $today
+                'Record[day]' => $today
             ]),
 
             'data' => Record::getPresent(Record::STATE_ABSENT)->count(),
@@ -58,7 +57,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/attendance/record/index',
                 'state' => Record::STATE_LEAVE,
-                'day' => $today
+                'Record[day]' => $today
             ]),
 
             'data' => Record::getPresent(Record::STATE_LEAVE)->count(),
