@@ -764,6 +764,7 @@ class RecordController extends TController
         ]));
         $filename = 'Atendance Sheet' . date('Y-m-d') . '.pdf';
         $mpdf->Output($filename, 'D');
+        exit();
     }
 
     public function actionToday($company_id = null, $email = null)

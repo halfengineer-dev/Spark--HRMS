@@ -209,6 +209,7 @@ class DocumentController extends TController
 
         $mpdf->WriteHTML($content);
         $mpdf->Output($model . '.pdf', 'D');
+        exit();
     }
 
     public function actionExportDocument($id)
@@ -216,7 +217,7 @@ class DocumentController extends TController
         $model = $this->findModel($id);
         $content = $model->content;
 
-        $path = UPLOAD_PATH . str_replace(' ', '_', $model) . ".odt";
+        $path = RUNTIME_PATH . str_replace(' ', '_', $model) . ".odt";
         if (is_file($path)) {
             unlink($path);
         }
