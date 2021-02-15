@@ -524,14 +524,19 @@ class Record extends \app\components\TActiveRecord
         return $this->total_time;
     }
 
-    public static function getPresentEmployees()
+    public static function getPresent($state_id = Record::STATE_PRESENT)
     {
-        $present = Record::find()->andWhere([
-            'day' => date('Y-m-d'),
-            'state_id' => Record::STATE_PRESENT
-        ])->all();
+        $query = Record::find()->andWhere([
+            'day' => date('Y-m-d')
+        ]);
 
-        return $present;
+        if ($state_id !== null) {
+            $query->andWhere([
+                'state_id' => $state_id
+            ]);
+        }
+
+        return $query;
     }
 
     public static function markFromFeeds($date, $user)

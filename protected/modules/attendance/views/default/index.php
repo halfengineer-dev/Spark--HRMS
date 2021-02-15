@@ -11,30 +11,37 @@ $this->params['breadcrumbs'][] = [
         'index'
     ]
 ];
+
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
-;
-;
+
 ?>
 
 <div class="wrapper">
-<div class="card">
+	<div class="card">
 		<div class="card-body pb-0">
 <?php
 $today = date('Y-m-d');
 
 echo TBaseDashBox::widget([
     'items' => [
-        
         [
             'url' => Url::toRoute([
                 '/attendance/record/index',
                 'state' => Record::STATE_PRESENT,
                 'day' => $today
             ]),
-            
-            'data' => Record::findActive(Record::STATE_PRESENT)->andWhere([
+
+            'data' => Record::getPresent(null)->count(),
+            'header' => "Today  Users"
+        ],
+        [
+            'url' => Url::toRoute([
+                '/attendance/record/index',
+                'state' => Record::STATE_PRESENT,
                 'day' => $today
-            ])->count(),
+            ]),
+
+            'data' => Record::getPresent(Record::STATE_PRESENT)->count(),
             'header' => "Today Present User"
         ],
         [
@@ -43,10 +50,8 @@ echo TBaseDashBox::widget([
                 'state' => Record::STATE_ABSENT,
                 'day' => $today
             ]),
-            
-            'data' => Record::findActive(Record::STATE_ABSENT)->andWhere([
-                'day' => $today
-            ])->count(),
+
+            'data' => Record::getPresent(Record::STATE_ABSENT)->count(),
             'header' => "Today Absent User"
         ],
         [
@@ -55,32 +60,30 @@ echo TBaseDashBox::widget([
                 'state' => Record::STATE_LEAVE,
                 'day' => $today
             ]),
-            
-            'data' => Record::findActive(Record::STATE_LEAVE)->andWhere([
-                'day' => $today
-            ])->count(),
+
+            'data' => Record::getPresent(Record::STATE_LEAVE)->count(),
             'header' => "Today On Leave"
         ]
     ]
 ]);
 ?>
 </div>
-</div>
+	</div>
 
-<div class="card">
+	<div class="card">
 		<div class="card-body">
 			Welcome <strong>
                     <?php echo Yii::$app->user->identity->full_name; ?>
 							</strong>
-        </div>
+		</div>
 	</div>
 
 
 	<div class="card">
 
 		<div class="card-body">
-            <div class="row">
-			<div class="col-md-6">
+			<div class="row">
+				<div class="col-md-6">
 
 <?php
 $present = Record::monthly(Record::STATE_PRESENT, null, 'day');
@@ -91,7 +94,7 @@ echo Highcharts::widget([
         'credits' => array(
             'enabled' => false
         ),
-        
+
         'title' => [
             'text' => 'Monthly  '
         ],
@@ -128,7 +131,7 @@ echo Highcharts::widget([
 ?>
 
 </div>
-<div class="col-md-6">
+				<div class="col-md-6">
 
 <?php
 
@@ -159,7 +162,7 @@ $final[] = $record;
 foreach ($final as $key => $record) {
     $result[] = [
         'name' => $record['name'],
-        'y' => (int)$record['y'],
+        'y' => (int) $record['y'],
         'colorByPoint' => true
     ];
 }
@@ -183,7 +186,7 @@ echo Highcharts::widget([
         'highcharts-3d',
         'modules/exporting'
     ],
-    
+
     'options' => [
         'credits' => array(
             'enabled' => false
@@ -211,7 +214,7 @@ echo Highcharts::widget([
                 'showInLegend' => true
             ]
         ],
-        
+
         'htmlOptions' => [
             'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
         ],
@@ -227,7 +230,7 @@ echo Highcharts::widget([
 
 ?>
 </div>
-</div>
+			</div>
 		</div>
 
 	</div>

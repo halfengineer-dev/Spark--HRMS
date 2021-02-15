@@ -962,9 +962,9 @@ class ReportController extends TController
                 Yii::$app->session->setFlash('success', 'Reminder sent successfully.');
             }
         } else {
-            $presents = Record::getPresentEmployees();
-            if ($presents != null) {
-                foreach ($presents as $present) {
+            $presentQuery = Record::getPresent();
+            if ($presentQuery->count() > 0) {
+                foreach ($presentQuery->each() as $present) {
                     if ($present->user != null && $present->user->state_id == User::STATE_ACTIVE) {
                         if ($present->user->profile != null && $present->user->todayTimer == null) {
 
