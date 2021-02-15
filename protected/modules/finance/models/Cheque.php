@@ -45,8 +45,6 @@ class Cheque extends \app\components\TActiveRecord
         return (string) $this->issued_to;
     }
 
-
-
     public static function getTypeOptions()
     {
         return self::listData(ChequeTemplate::findActive()->all());
@@ -129,7 +127,6 @@ class Cheque extends \app\components\TActiveRecord
     {
         return Html::encode($this->issued_to);
     }
-
 
     public function beforeValidate()
     {
@@ -508,21 +505,9 @@ class Cheque extends \app\components\TActiveRecord
         }
     }
 
-    public function getUrl($action = 'view', $id = null)
+    public function getControllerID()
     {
-        $params = [
-            "finance/" . $this->getControllerID() . '/' . $action
-        ];
-        if ($id != null) {
-            if (is_array($id))
-                $params = array_merge($params, $id);
-            else
-                $params['id'] = $id;
-        } elseif ($this->hasAttribute('id')) {
-            $params['id'] = $this->id;
-        }
-        $params['title'] = (string) $this;
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params, true);
+        return '/finance/' . parent::getControllerID();
     }
 
     public function getImageUrl($thumbnail = false)

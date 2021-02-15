@@ -56,7 +56,8 @@ class BankController extends TController
                             'view',
                             'update',
                             'ajax',
-                            'view'
+                            'view',
+                            'clone'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -111,6 +112,46 @@ class BankController extends TController
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
         return $this->render('view', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Clone an existing Bank model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionClone($id)
+    {
+        $old = $this->findModel($id);
+
+        $model = new Bank();
+        $model->loadDefaultValues();
+        $model->state_id = Bank::STATE_ACTIVE;
+
+        // $model->id = $old->id;
+        $model->name = $old->name;
+        $model->account = $old->account;
+        $model->passbook_name = $old->passbook_name;
+        $model->ifsc_no = $old->ifsc_no;
+        $model->type_id = $old->type_id;
+        // $model->state_id = $old->state_id;
+        // $model->created_on = $old->created_on;
+        // $model->created_by_id = $old->created_by_id;
+        $model->employee_id = $old->employee_id;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
             'model' => $model
         ]);
     }
@@ -252,7 +293,7 @@ class BankController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -297,7 +338,7 @@ class BankController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -311,7 +352,7 @@ class BankController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -320,7 +361,7 @@ class BankController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
+                        $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
@@ -328,7 +369,7 @@ class BankController extends TController
                                 'id' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()
-                        );
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

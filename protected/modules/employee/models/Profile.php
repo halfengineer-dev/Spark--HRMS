@@ -16,7 +16,6 @@ use app\models\File;
 use app\models\User;
 use app\modules\attendance\models\AccessCard;
 use app\modules\company\models\Company;
-use app\modules\massemailer\helpers\EmailImportHelper;
 use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
 use Yii;
@@ -67,7 +66,7 @@ use Yii;
  * @property Warning[] $warnings
  * @property WorkHistory[] $workHistories
  */
-class Profile extends \app\components\TActiveRecord implements EmailImportHelper
+class Profile extends \app\components\TActiveRecord
 {
 
     public $email;

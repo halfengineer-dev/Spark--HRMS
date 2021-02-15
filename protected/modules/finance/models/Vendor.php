@@ -13,7 +13,6 @@ namespace app\modules\finance\models;
 
 use app\models\User;
 use Yii;
-use app\modules\massemailer\helpers\EmailImportHelper;
 
 /**
  * This is the model class for table "tbl_finance_vendor".
@@ -34,7 +33,7 @@ use app\modules\massemailer\helpers\EmailImportHelper;
  * @property User $createdBy
  * @property VendorType $type
  */
-class Vendor extends \app\components\TActiveRecord implements EmailImportHelper
+class Vendor extends \app\components\TActiveRecord
 {
 
     public function __toString()
