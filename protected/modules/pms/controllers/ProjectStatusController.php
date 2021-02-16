@@ -329,9 +329,9 @@ class ProjectStatusController extends TController
             }
             if ($minute == 0 || $model->work_time == '00:00') {
                 $model->addError('work_time', 'Work Time Should Not Be 00:00');
-            } elseif ($minute < $work_time) {
+            } /* elseif ($minute < $work_time) {
                 $model->addError('work_time', 'Work Time Should Not Be more than' . $work_time);
-            } elseif ($minute - $work_time > 30) {
+            }  */elseif ($minute - $work_time > 30) {
                 // allow only 30 minutes extention
                 $model->addError('work_time', 'Work Time cannot be greater than task time');
             } else {
