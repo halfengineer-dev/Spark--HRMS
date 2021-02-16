@@ -209,16 +209,15 @@ class ProjectStatusController extends TController
             'DATE(paid_on)',
             $startDate
         ]);
-        
+
         $amount = Invoice::getTotalAmount($invoiceQuery);
-        
+
         $hours = $project->getTotalTime();
-        if ( $hours <= 0)
-        {
+        if ($hours <= 0) {
             $hours = 1;
         }
-        
-        $rate = (float)$amount / $hours;
+
+        $rate = (float) $amount / $hours;
 
         $dataProvider->query->groupBy([
             't.created_by_id'
@@ -231,7 +230,7 @@ class ProjectStatusController extends TController
         return $this->render('performance', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'rate' => $rate,
+            'rate' => $rate
         ]);
     }
 
@@ -330,6 +329,11 @@ class ProjectStatusController extends TController
             }
             if ($minute == 0 || $model->work_time == '00:00') {
                 $model->addError('work_time', 'Work Time Should Not Be 00:00');
+            } elseif ($minute < $work_time) {
+                $model->addError('work_time', 'Work Time Should Not Be more than' . $work_time);
+            } elseif ($minute - $work_time > 30) {
+                // allow only 30 minutes extention
+                $model->addError('work_time', 'Work Time cannot be greater than task time');
             } else {
                 $model->work_time = $minute;
             }
