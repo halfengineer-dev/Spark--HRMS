@@ -580,10 +580,31 @@ class Permission extends \app\components\TActiveRecord
                 case self::STATE_REJECTED:
                     break;
             }
+            $this->mailSendToAssignedUser($sub, $content);
             $this->mailSendToAssignUser($sub, $content);
             // $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function mailSendToAssignedUser($sub, $content)
+    {
+        $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/user.php', [
+            'model' => $this
+        ]);
+        if (! empty($message)) {
+            $email = User::find()->where([
+                'id' => $this->assign_to_id
+            ])->one();
+
+            $to_mail = $email->email;
+            EmailQueue::add([
+                'from' => yii::$app->user->identity->email,
+                'to' => $to_mail,
+                'subject' => $sub,
+                'html' => $message
+            ], true);
+        }
     }
 
     public function userMail($sub)
@@ -863,30 +884,30 @@ class Permission extends \app\components\TActiveRecord
         ]);
         return $query;
     }
-    
+
     protected function processFeed($insert, $changedAttributes)
     {
         if ($insert)
             $msg = 'Create new ' . $this->label();
-            else {
-                $msg = 'Modified ' . $this->label();
-                
-                foreach ($changedAttributes as $key => $change) {
-                    if (! empty($change)) {
-                        if ($key == 'state_id') {
-                            $change = $this->getState();
-                        }
-                        if ($key == 'type_id') {
-                            $change = $this->type;
-                        }
-                        $list = self::attributeLabels();
-                        $msg .= " " . $list[$key] . " : $change ,";
+        else {
+            $msg = 'Modified ' . $this->label();
+
+            foreach ($changedAttributes as $key => $change) {
+                if (! empty($change)) {
+                    if ($key == 'state_id') {
+                        $change = $this->getState();
                     }
+                    if ($key == 'type_id') {
+                        $change = $this->type;
+                    }
+                    $list = self::attributeLabels();
+                    $msg .= " " . $list[$key] . " : $change ,";
                 }
             }
-            
-            if ($this->hasAttribute('id')) {
-                $this->updateFeeds($msg);
-            }
+        }
+
+        if ($this->hasAttribute('id')) {
+            $this->updateFeeds($msg);
+        }
     }
 }
