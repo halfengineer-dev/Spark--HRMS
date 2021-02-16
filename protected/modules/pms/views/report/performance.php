@@ -3,8 +3,6 @@ use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use app\models\User;
 use app\modules\company\models\Company;
-use app\modules\finance\models\Currency;
-use dosamigos\datepicker\DatePicker;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;

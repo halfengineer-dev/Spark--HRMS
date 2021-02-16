@@ -51,10 +51,13 @@ $dates = array_keys($data['a']);
             ]);
             ?>
             </div>
-            <div class="col-sm-3">
+			<div class="col-sm-3">
 				<label>Client&nbsp;&nbsp;</label>
                <?php
-               echo Html::dropDownList('client', Html::encode($client), ['0' => 'Not Inhouse', '1' => 'Inhouse'], [
+            echo Html::dropDownList('client', Html::encode($client), [
+                '0' => 'Not Inhouse',
+                '1' => 'Inhouse'
+            ], [
                 'prompt' => '---Select Client---',
                 'class' => 'form-control'
             ]);
@@ -97,6 +100,18 @@ $dates = array_keys($data['a']);
 					href="<?=Url::to(['effort', 'id'=>$id,  'duration' => '365','company_id'=> $company_id])?>">Yearly</a></li>
 
 			</ul>
+
+			<div class='row'>
+				<div class="col-sm-3">
+			All : <?php echo array_sum($data['a'])?>
+			</div>
+				<div class="col-sm-3">
+			Maintanance : <?php echo array_sum($data['m'])?>
+			</div>
+				<div class="col-sm-3">
+			Dev : <?php echo array_sum($data['d'])?>
+			</div>
+			</div>
             <?php
             echo Highcharts::widget([
                 'id' => 'effort-chart',
