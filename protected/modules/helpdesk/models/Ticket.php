@@ -721,6 +721,8 @@ class Ticket extends \app\components\TActiveRecord
 
             switch ($this->state_id) {
                 case self::STATE_NEW:
+                    $this->mailSendToAssignedUser($sub, $content);
+                    $this->mailSendToAssignUser($sub, $content);
                     break;
                 case self::STATE_ASSIGNED:
                     $this->userMail($sub);
@@ -734,10 +736,9 @@ class Ticket extends \app\components\TActiveRecord
                 case self::STATE_FIXED:
                     break;
                 case self::STATE_REJECTED:
+                    $this->rejectedTicketMailToUser($sub, $content);
                     break;
             }
-            $this->mailSendToAssignedUser($sub, $content);
-            $this->mailSendToAssignUser($sub, $content);
             // $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
@@ -763,6 +764,26 @@ class Ticket extends \app\components\TActiveRecord
         }
     }
 
+    public function rejectedTicketMailToUser($sub, $content)
+    {
+        $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/rejected.php', [
+            'model' => $this
+        ]);
+        if (! empty($message)) {
+            $email = User::find()->where([
+                'id' => $this->created_by_id
+            ])->one();
+            
+            $to_mail = $email->email;
+            EmailQueue::add([
+                'from' => yii::$app->user->identity->email,
+                'to' => $to_mail,
+                'subject' => $sub,
+                'html' => $message
+            ], true);
+        }
+    }
+    
     public function userMail($sub)
     {
         $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticket.php', [
