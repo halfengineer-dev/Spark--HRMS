@@ -98,6 +98,7 @@ $form = TActiveForm::begin([
 
   <?php if(User::isAdmin()){?> 
        <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(), ['disabled' => !User::hasRankGreaterThan(10000)]) ?>
+        <?php echo  $form->field($model, 'conclusion')->textarea(['rows' => '6']);?>
                <?php }?>     
           
           
