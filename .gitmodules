@@ -91,3 +91,6 @@
 [submodule "protected/modules/deployer"]
 	path = protected/modules/deployer
 	url = http://192.168.10.21/yii2/modules/deployer.git
+[submodule "protected/modules/target"]
+	path = protected/modules/target
+	url = http://192.168.10.21/yii2/modules/target.git

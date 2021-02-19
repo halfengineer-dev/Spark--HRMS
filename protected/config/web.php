@@ -326,6 +326,9 @@ $config['modules']['todo'] = [
 $config['modules']['api'] = [
     'class' => 'app\modules\api2\Module'
 ];
+$config['modules']['target'] = [
+    'class' => 'app\modules\target\Module'
+];
 $config['modules']['deployer'] = [
     'class' => 'app\modules\deployer\Module'
 ];
