@@ -151,7 +151,7 @@ class ReleaseSheetItemController extends TController
             ]
         ]);
         $dataProvider->query->orderBy('project_id ASC');
-
+        $dataProvider->pagination = false;
         $this->updateMenuItems($searchModel);
 
         if ($send) {
