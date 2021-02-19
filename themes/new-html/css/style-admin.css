@@ -2452,3 +2452,15 @@ div#attendance-grid-view table td {
 {
 	position:inherit;
 }
+.state-overview .col-sm-6:nth-child(1) a  section.green
+{
+	background-color:#f25022 !important;
+}
+.state-overview .col-sm-6:nth-child(2) a section.green
+{
+	background-color:#337ab7 !important;
+}
+.state-overview .col-sm-6:nth-child(3) a section.green
+{
+	background-color:#1fae66 !important;
+}
