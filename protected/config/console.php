@@ -164,6 +164,9 @@ $config['modules']['announcement'] = [
 $config['modules']['todo'] = [
     'class' => 'app\modules\todo\Module'
 ];
+$config['modules']['target'] = [
+    'class' => 'app\modules\target\Module'
+];
 $config['modules']['deployer'] = [
     'class' => 'app\modules\deployer\Module'
 ];

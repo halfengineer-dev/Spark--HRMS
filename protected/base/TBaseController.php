@@ -303,6 +303,18 @@ abstract class TBaseController extends Controller
 
         if (yii::$app->hasModule('review'))
             $nav_left['review'] = \app\modules\review\Module::subNav();
+
+        if (yii::$app->hasModule('target')) {
+            $nav_left['target'] = self::addMenu(\Yii::t('app', 'Targets'), '#', 'key ', User::hasRankGreaterThan(9000), [
+                self::addMenu(\Yii::t('app', 'Home'), '//target', 'tachometer',  User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Types'), '//target/type', 'envelope-o',  User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Goals'), '//target/goal', 'tasks', User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Records'), '//target/record', 'money', User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Summary'), '//target/report/summary', 'tasks', User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'All Reports'), '//target/goal/report-all', 'tasks', User::hasRankGreaterThan(9000))
+            ]);
+        }
+
         if (yii::$app->hasModule('payroll'))
             $nav_left['payroll'] = \app\modules\payroll\Module::subNav();
         if (yii::$app->hasModule('training'))
