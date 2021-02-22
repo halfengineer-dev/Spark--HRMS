@@ -30,7 +30,7 @@ foreach ($models as $attendance) {
     ?>
 			<tr>
 					<td><?php echo $attendance->user->id; ?></td>
-					<td><?php echo $attendance->user->linkify() ." [ ".$attendance->user->department." ] "; ?></td>
+					<td><?php echo $attendance->user->linkify(null,true) ." [ ".$attendance->user->department." ] "; ?></td>
 					<td><?php echo Yii::$app->formatter->asTime($attendance->in_time) ;?></td>
 					<td><?php echo Yii::$app->formatter->asTime($attendance->out_time) ;?></td>
 					<td><?php echo $attendance->getTotalWorkHours(); ?></td>
