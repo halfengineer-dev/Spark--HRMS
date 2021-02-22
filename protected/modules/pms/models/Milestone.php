@@ -526,14 +526,14 @@ class Milestone extends \app\components\TActiveRecord
         }
         EmailQueue::sendEmailToAdmins([
             'subject' => $insert ? 'Created: ' . $this : 'Modified: ' . $this,
-            'html' => $this->getChangedContent($changedAttributes) . $this->linkify(null, true)
+            'html' => $this->getChangedContent($changedAttributes) . '<br>' . $this->linkify(null, true)
         ]);
         return parent::afterSave($insert, $changedAttributes);
     }
 
     public function getSubject()
     {
-        return $this . ' :State Changed to ' . $this->getState();
+        return $this . ' :State Changed to :' . $this->getState();
     }
 
     public function getBodyContent($old_state)
@@ -749,13 +749,12 @@ class Milestone extends \app\components\TActiveRecord
         }
         return false;
     }
-    
+
     public function getReleases()
     {
         return ReleaseSheetItem::find()->where([
             'milestone_id' => $this->id
-        ])
-        ->orderBy('release_date DESC');
+        ])->orderBy('release_date DESC');
     }
 
     public function getEstimatedTime()
@@ -788,7 +787,7 @@ class Milestone extends \app\components\TActiveRecord
         else {
             $msg = 'Modified ' . $this->label();
 
-            $msg .= $this->getChangedContent($changedAttributes);
+            $msg .= ' ' . $this->getChangedContent($changedAttributes);
         }
 
         if ($this->hasAttribute('id')) {

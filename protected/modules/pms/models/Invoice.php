@@ -830,7 +830,7 @@ class Invoice extends \app\components\TActiveRecord
         }
         EmailQueue::sendEmailToAdmins([
             'subject' => $insert ? 'Created:' . $this : 'Modified:' . $this,
-            'html' => $content . $this->linkify(null, true)
+            'html' => $content . '<br/>' . $this->linkify(null, true)
         ]);
         return parent::afterSave($insert, $changedAttributes);
     }
@@ -859,7 +859,7 @@ class Invoice extends \app\components\TActiveRecord
             $msg = 'Create new ' . $this->label();
         else {
             $msg = 'Modified ' . $this->label();
-            $msg .= $this->getChangedContent($changedAttributes);
+            $msg .= ' ' . $this->getChangedContent($changedAttributes);
         }
 
         if ($this->hasAttribute('id')) {
