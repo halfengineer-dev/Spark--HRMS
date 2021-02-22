@@ -474,7 +474,9 @@ class Type extends \app\components\TActiveRecord
 
     public function remindTickets()
     {
-        $query = Ticket::find()->where([
+        $query = $this->getTickets();
+
+        $query->andWhere([
             'in',
             'state_id',
             [
@@ -482,9 +484,6 @@ class Type extends \app\components\TActiveRecord
                 Ticket::STATE_ASSIGNED,
                 Ticket::STATE_INPROGRESS
             ]
-        ]);
-        $query->andWhere([
-            'helpdesk_id' => $this->id
         ]);
 
         $query->andWhere([
@@ -509,7 +508,9 @@ class Type extends \app\components\TActiveRecord
 
     public function remindPermissions()
     {
-        $query = Permission::find()->where([
+        $query = $this->getPermissions();
+
+        $query->andWhere([
             'in',
             'state_id',
             [
@@ -517,9 +518,6 @@ class Type extends \app\components\TActiveRecord
                 Ticket::STATE_ASSIGNED,
                 Ticket::STATE_INPROGRESS
             ]
-        ]);
-        $query->andWhere([
-            'helpdesk_id' => $this->id
         ]);
 
         $query->andWhere([

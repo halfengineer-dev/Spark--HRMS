@@ -53,3 +53,6 @@ cmd($application, 'status/auto-status-attendance');
 cmd($application, 'status/user-status');
 cmd($application, 'pms/project/update-status');
 cmd($application, 'pms/project/release');
+
+// Helpdesk
+cmd($application, 'helpdesk/timer/reminder');

@@ -65,6 +65,7 @@ cmd($application, 'finance/bank/sync-all');
 if (Yii::$app->hasModule('payroll')) {
     cmd($application, 'payroll/process/summary');
 }
+
 // Report
 cmd($application, 'report/timer/summary');
 
@@ -75,7 +76,6 @@ cmd($application, 'qa/request/report');
 cmd($application, 'review/timer/pending-reviews');
 
 // Helpdesk
-cmd($application, 'helpdesk/timer/reminder');
 cmd($application, 'helpdesk/timer/expire-tickets');
 cmd($application, 'helpdesk/timer/expire-permissions');
 
