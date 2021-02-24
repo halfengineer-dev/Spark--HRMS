@@ -19,6 +19,8 @@ use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
 use yii2fullcalendar\models\Event;
 use yii\helpers\Url;
+use app\modules\attendance\models\Holiday;
+use app\base\RandomColor;
 
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
@@ -48,13 +50,14 @@ class CalendarController extends TController
                     ],
                     [
                         'actions' => [
-                            'my'
+                            'my',
+                            'holiday'
                         ],
                         'allow' => true,
                         'roles' => [
                             '@'
                         ]
-                    ],
+                    ]
                 ]
             ]
         ];
@@ -73,6 +76,12 @@ class CalendarController extends TController
                 'url' => Url::toRoute([
                     '/attendance/calendar/attendance'
                 ])
+            ],
+            [
+                'label' => 'Holiday',
+                'url' => Url::toRoute([
+                    '/attendance/calendar/holiday'
+                ])
             ]
         ];
         return $this->render('index', [
@@ -85,7 +94,6 @@ class CalendarController extends TController
      *
      * @return mixed
      */
-    
     public function actionAttendance($cur_year = null)
     {
         if ($cur_year == null) {
@@ -172,38 +180,61 @@ class CalendarController extends TController
         ]);
     }
 
+    public function actionHoliday($y = null)
+    {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
+        $holidays = Holiday::findActive();
+        $events = [];
+        foreach ($holidays->each() as $model) {
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = $model->title;
+            $event->url = $model->url;
+            $event->start = date('Y-m-d', strtotime($model->day));
+            $event->backgroundColor = $model->is_working == Holiday::IS_WORKING ? "#FF0000" : "#008000";
+            $events[] = $event;
+        }
+        $this->updateMenuItems($y);
+        return $this->render('holiday_calendar', [
+            'events' => $events,
+            'y' => $y
+        ]);
+    }
+
     public function actionMy($y = null)
     {
         if ($y == null) {
             $y = date('Y-m');
         }
-        
+
         $records = Record::find()->where([
             'user_id' => \Yii::$app->user->id
         ]);
-        
+
         $events = [];
         foreach ($records->each() as $record) {
             $event = new Event();
             $event->id = $record->id;
-            $event->title = $record->user->full_name . '.' . '[' . $record->user->department . ']' . '.' . '[' . $record->getState(). ']';
+            $event->title = $record->user->full_name . '.' . '[' . $record->user->department . ']' . '.' . '[' . $record->getState() . ']';
             $event->url = $record->url;
             $event->start = $record->day;
             $event->backgroundColor = ($record->state_id == Record::STATE_ABSENT || $record->state_id == Record::STATE_WEEKLY_OFF || $record->state_id == Record::STATE_OFFICIAL_OFF || $record->state_id == Record::STATE_LEAVE || $record->state_id == Record::STATE_UNAPPROVED_HD) ? '#e55957' : '#1fae66';
             $events[] = $event;
         }
-        
+
         $this->updateItems($y);
         return $this->render('my', [
             'events' => $events,
             'y' => $y
         ]);
     }
-    
+
     protected function updateItems($y = null)
     {
         $current = $y !== null ? strtotime($y . '-01') : time();
-        
+
         $prev = date('Y-m', strtotime('-1 month', $current));
         $next = date('Y-m', strtotime('+1 month', $current));
         $this->menu['prev/'] = array(
@@ -223,7 +254,6 @@ class CalendarController extends TController
             // 'visible' => User::isAdmin ()
         );
     }
-    
 }
 
 ?>
