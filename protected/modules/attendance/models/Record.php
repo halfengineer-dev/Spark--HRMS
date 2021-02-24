@@ -17,6 +17,9 @@ use app\modules\employee\models\Roaster;
 use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\data\ActiveDataProvider;
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\EmailQueue;
+use app\models\Department;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -907,6 +910,39 @@ class Record extends \app\components\TActiveRecord
         $model->is_verified = self::IS_VERIFIED;
         $model->type_id = self::TYPE_AUTO;
         $model->save();
+
+        if ($event->type_id == Event::TYPE_IN) {
+
+            $query = Event::find()->where([
+                'user_id' => $event->user_id,
+                'type_id' => Event::TYPE_OUT
+            ])->andWhere([
+                '>=',
+                'created_on',
+                date("Y-m-d H:i:s", strtotime('-45 minutes'))
+            ]);
+
+            if ($query->count() == 0) {
+                // out for longer time than 45 minutes
+                $to = $event->user->email;
+                $sub = '[Attendance]' . "Longer break - " . $event->user;
+                $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/break-report.php', [
+                    'model' => $event,
+                    'msg' => $sub
+                ]);
+                EmailQueue::add([
+                    'to' => $to,
+                    'subject' => $sub,
+                    'html' => $message
+                ]);
+                EmailQueue::add([
+                    'to' => Department::findByTitle('HR')->email,
+                    'subject' => $sub,
+                    'html' => $message
+                ]);
+            }
+        }
+
         return $model;
     }
 

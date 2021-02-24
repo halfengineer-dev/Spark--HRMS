@@ -104,14 +104,8 @@ class EventController extends ApiTxController
             $response['status'] = '400';
         }
 
-        $query = Event::find()->where([
-            'user_id' => $model->user_id,
-            'type_id' => $model->type_id
-        ])->andWhere([
-            '>=',
-            'created_on',
-            date("Y-m-d H:i:s", strtotime("-60 seconds"))
-        ]);
+        $query = $model->lastEvent(); // last 1 minute
+
         $prev = $query->one();
         $response['msg'] = 'Welcome';
         if (! empty($prev)) {

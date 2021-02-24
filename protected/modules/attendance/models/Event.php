@@ -410,4 +410,16 @@ class Event extends \app\components\TActiveRecord
     {
         // Skipp for now
     }
+
+    public function lastEvent($m = 1)
+    {
+        return Event::find()->where([
+            'user_id' => $this->user_id,
+            'type_id' => $this->type_id
+        ])->andWhere([
+            '>=',
+            'created_on',
+            date("Y-m-d H:i:s", strtotime("-" . $m . ' minutes'))
+        ]);
+    }
 }
