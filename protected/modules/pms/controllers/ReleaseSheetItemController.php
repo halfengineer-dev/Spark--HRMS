@@ -26,6 +26,7 @@ use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use yii\data\ActiveDataProvider;
 use app\models\User;
+use app\modules\pms\models\Team;
 
 /**
  * ReleaseSheetItemController implements the CRUD actions for ReleaseSheetItem model.
@@ -62,6 +63,15 @@ class ReleaseSheetItemController extends TController
                         'allow' => true,
                         'ranks' => [
                             '>=5000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'my'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=1000'
                         ]
                     ],
                     [
@@ -128,6 +138,43 @@ class ReleaseSheetItemController extends TController
         ]);
     }
 
+    public function actionMy($date = null)
+    {
+        $searchModel = new ReleaseSheetItemSearch();
+        $params = Yii::$app->request->queryParams;
+
+        if (is_null($date)) {
+            $date = date('Y-m-d');
+        }
+
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'release_date' => $date
+        ])->andWhere([
+            'not in',
+            'p.state_id',
+            [
+                Project::STATE_HOLD,
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED
+            ]
+        ]);
+
+        $dataProvider->query->andWhere([
+            'in',
+            'project_id',
+            Team::myProjects()
+        ]);
+        $dataProvider->query->orderBy('project_id ASC');
+        $dataProvider->pagination = false;
+
+        return $this->render('today', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'menu' => isset($this->menu['add']) ? $this->menu['add'] : null
+        ]);
+    }
+
     public function actionToday($date = null, $send = false)
     {
         $searchModel = new ReleaseSheetItemSearch();
@@ -150,6 +197,7 @@ class ReleaseSheetItemController extends TController
                 Project::STATE_FAILED
             ]
         ]);
+
         $dataProvider->query->orderBy('project_id ASC');
         $dataProvider->pagination = false;
         $this->updateMenuItems($searchModel);
