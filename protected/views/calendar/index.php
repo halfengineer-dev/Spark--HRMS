@@ -15,6 +15,9 @@ use yii\helpers\Url;
         $this->context->addPanelUrl('Attendance', Url::toRoute([
             'attendance/calendar/my'
         ]));
+        $this->context->addPanelUrl('Holidays', Url::toRoute([
+            'attendance/calendar/holiday'
+        ]));
 
         if (User::hasRankGreaterThan(1000)) {
             $this->context->addPanelUrl('All Release', Url::toRoute([
