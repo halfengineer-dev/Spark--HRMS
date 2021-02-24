@@ -76,13 +76,19 @@ class DashboardController extends TController
                     'duration' => 1
                 ])
             ];
-            /*
-             * $items['balance-sheet'] = [
-             * 'label' => 'balance-sheet',
-             * 'url' => Url::toRoute('/report/summary/balance-sheet')
-             * ];
-             */
+            $items['releases'] = [
+                'label' => 'My Releases',
+                'url' => Url::toRoute('/pms/release-sheet-item/today')
+            ];
+//             $items['balance-sheet'] = [
+//                 'label' => 'balance-sheet',
+//                 'url' => Url::toRoute('/report/summary/balance-sheet')
+//            ];
         }
+        $items['releases'] = [
+            'label' => 'My Releases',
+            'url' => Url::toRoute('/pms/release-sheet-item/my')
+        ];
 
         $items['todo'] = [
             'label' => 'TODO',
