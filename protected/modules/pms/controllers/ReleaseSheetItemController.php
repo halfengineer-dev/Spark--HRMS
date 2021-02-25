@@ -393,7 +393,8 @@ class ReleaseSheetItemController extends TController
 
         $model = new ReleaseSheetItem();
         $model->loadDefaultValues();
-        $model->state_id = ReleaseSheetItem::STATE_RELEASED;
+        
+        $model->state_id = ReleaseSheetItem::STATE_PENDING;
 
         $model->project_id = $old->project_id;
 
