@@ -78,7 +78,7 @@ class CalendarController extends TController
                 ])
             ],
             [
-                'label' => 'Holiday',
+                'label' => 'Holidays',
                 'url' => Url::toRoute([
                     '/attendance/calendar/holiday'
                 ])
@@ -185,7 +185,9 @@ class CalendarController extends TController
         if ($y == null) {
             $y = date('Y-m');
         }
-        $holidays = Holiday::findActive();
+        $holidays = Holiday::findActive()->where([
+            'is_working' => Holiday::IS_NOT_WORKING
+        ]);
         $events = [];
         foreach ($holidays->each() as $model) {
             $event = new Event();
@@ -193,7 +195,7 @@ class CalendarController extends TController
             $event->title = $model->title;
             $event->url = $model->url;
             $event->start = date('Y-m-d', strtotime($model->day));
-            $event->backgroundColor = $model->is_working == Holiday::IS_WORKING ? "#FF0000" : "#008000";
+            $event->backgroundColor = RandomColor::fromText($model);
             $events[] = $event;
         }
         $this->updateMenuItems($y);
