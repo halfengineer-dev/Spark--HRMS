@@ -232,6 +232,7 @@ class PackageController extends TController
         ]));
         $filename = 'Salary Sheet' . date('Y-m-d') . '.pdf';
         $mpdf->Output($filename, 'D');
+        exit();
     }
 
     public function actionMass($action = 'delete')
