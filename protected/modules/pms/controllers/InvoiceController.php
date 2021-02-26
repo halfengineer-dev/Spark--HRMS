@@ -233,7 +233,7 @@ class InvoiceController extends TController
     {
         $model = $this->findModel($id);
 
-        if (!User::isAdmin() && $model->state_id >= Invoice::STATE_PAID) {
+        if (! User::isAdmin() && $model->state_id >= Invoice::STATE_PAID) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
         $post = \yii::$app->request->post();
@@ -364,6 +364,7 @@ class InvoiceController extends TController
         $mpdf->WriteHTML($html);
 
         $mpdf->Output($project . '-invoices.pdf', 'D');
+        exit();
     }
 
     public function actionExportPdf($id)
@@ -379,6 +380,7 @@ class InvoiceController extends TController
         $mpdf->WriteHTML($html);
 
         $mpdf->Output($model . '.pdf', 'D');
+        exit();
     }
 
     /**
