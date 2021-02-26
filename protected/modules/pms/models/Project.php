@@ -1298,6 +1298,8 @@ class Project extends \app\components\TActiveRecord
                     $this->closeMilestones();
                     $this->closeInvoices();
                     $this->closeReleaseSheetItems();
+                    $this->closeTestRequests();
+                    $this->cancelMeetings();
                     $this->updateStatus();
                     break;
 
@@ -1313,6 +1315,8 @@ class Project extends \app\components\TActiveRecord
                     $this->closeMilestones();
                     $this->closeInvoices();
                     $this->closeReleaseSheetItems();
+                    $this->closeTestRequests();
+                    $this->cancelMeetings();
                     break;
 
                 case self::STATE_PLAN:
@@ -1386,6 +1390,35 @@ class Project extends \app\components\TActiveRecord
         $query = $this->getReleaseSheetItems();
         foreach ($query->each() as $model) {
             $model->state_id = ReleaseSheetItem::STATE_NOT_RELEASED;
+            $model->save();
+        }
+    }
+
+    public function closeTestRequests()
+    {
+        $query = $this->getTestRequests()->andWhere([
+            'not in',
+            'state_id',
+            [
+                Request::STATE_INREVIEW,
+                Request::STATE_COMPLETED
+            ]
+        ]);
+        foreach ($query->each() as $model) {
+            $model->state_id = Request::STATE_REJECTED;
+            $model->save();
+        }
+    }
+
+    public function cancelMeetings()
+    {
+        $query = $this->getMeetings()->andWhere([
+            '!=',
+            'state_id',
+            Meeting::STATE_COMPLETED
+        ]);
+        foreach ($query->each() as $model) {
+            $model->state_id = Meeting::STATE_CANCELLED;
             $model->save();
         }
     }
@@ -2249,6 +2282,7 @@ class Project extends \app\components\TActiveRecord
         }
         return $context;
     }
+
     public static function getActiveQuery()
     {
         $query = self::find()->alias('t')->where([
@@ -2260,9 +2294,10 @@ class Project extends \app\components\TActiveRecord
                 self::STATE_DEV
             ]
         ]);
-        
+
         return $query;
     }
+
     public function isActive()
     {
         return in_array($this->state_id, [
