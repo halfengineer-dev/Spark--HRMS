@@ -6,6 +6,7 @@ use app\modules\workflow\models\Approval;
 use app\modules\workflow\models\Lock;
 use Yii;
 use yii\base\InvalidConfigException;
+use app\modules\pms\models\Project;
 
 class Release extends TBaseWidget
 {
@@ -37,12 +38,14 @@ class Release extends TBaseWidget
     public function renderHtml()
     {
         ?>
-
+<?php
+        if ($this->project->state_id != Project::STATE_CLOSED && $this->project->state_id != Project::STATE_FAILED) {
+            ?>
 <div class="alert alert-danger" style="text-align: center; color: red;">
 	<h3>In Release TODAY</h3>
 	<p>Please contact project manager for more details.</p>
 </div>
-
+<?php }?>
 <?php
     }
 
