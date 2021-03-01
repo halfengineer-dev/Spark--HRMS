@@ -134,6 +134,12 @@ class CalendarController extends TController
             '>=',
             'last_working_date',
             $y . '-01'
+        ])->andWhere([
+            'not in',
+            'state_id',
+            [
+                Relieve::STATE_CANCELLED
+            ]
         ]);
 
         $clearance = Relieve::find()->where([
