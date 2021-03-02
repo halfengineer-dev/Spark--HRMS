@@ -49,6 +49,8 @@ class Milestone extends \app\components\TActiveRecord
 
     const STATE_ONGOING = 3;
 
+    const STATE_CANCELLED = 4;
+
     public $sum;
 
     public function __toString()
@@ -62,7 +64,8 @@ class Milestone extends \app\components\TActiveRecord
             self::STATE_NSY => "NotStartedYet",
             self::STATE_ONGOING => "OnGoing",
             self::STATE_COMPLETED => "Completed",
-            self::STATE_INCOMPLETE => "Failed"
+            self::STATE_INCOMPLETE => "Failed",
+            self::STATE_CANCELLED => "Cancelled"
         ];
     }
 
@@ -91,7 +94,8 @@ class Milestone extends \app\components\TActiveRecord
             self::STATE_NSY => "NotStartedYet",
             self::STATE_ONGOING => "Start",
             self::STATE_COMPLETED => "Complete",
-            self::STATE_INCOMPLETE => "Fail"
+            self::STATE_INCOMPLETE => "Fail",
+            self::STATE_CANCELLED => "Cancel"
         ];
     }
 

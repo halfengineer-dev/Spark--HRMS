@@ -1367,7 +1367,7 @@ class Project extends \app\components\TActiveRecord
         ]);
 
         foreach ($query->each() as $model) {
-            $model->state_id = Milestone::STATE_INCOMPLETE;
+            $model->state_id = Milestone::STATE_CANCELLED;
             $model->save();
         }
     }
@@ -1524,7 +1524,8 @@ class Project extends \app\components\TActiveRecord
         return $this->getMilestonesAmountWithStates([
             Milestone::STATE_NSY,
             Milestone::STATE_ONGOING,
-            Milestone::STATE_COMPLETED
+            Milestone::STATE_COMPLETED,
+            Milestone::STATE_FAIL
         ]);
     }
 
