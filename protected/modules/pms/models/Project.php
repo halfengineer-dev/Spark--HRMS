@@ -1525,7 +1525,7 @@ class Project extends \app\components\TActiveRecord
             Milestone::STATE_NSY,
             Milestone::STATE_ONGOING,
             Milestone::STATE_COMPLETED,
-            Milestone::STATE_FAIL
+            Milestone::STATE_INCOMPLETE
         ]);
     }
 
