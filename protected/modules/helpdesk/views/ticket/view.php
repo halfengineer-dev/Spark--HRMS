@@ -137,11 +137,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 $this->context->startPanel();
 if (User::isAdmin() || User::hasDepartment("HR") || User::hasDepartment("IT")) {
     $this->context->addPanel('Tickets', 'tickets', 'Ticket', $model, null, false);
+    $this->context->addPanel('Similar', 'similarTickets', 'Ticket', $model, null, false);
     $this->context->addPanel('Assets', 'logs', 'Log', $model, null, false);
 }
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
 $this->context->endPanel();
 ?>

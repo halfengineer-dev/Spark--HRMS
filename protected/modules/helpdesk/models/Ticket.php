@@ -773,7 +773,7 @@ class Ticket extends \app\components\TActiveRecord
             $email = User::find()->where([
                 'id' => $this->created_by_id
             ])->one();
-            
+
             $to_mail = $email->email;
             EmailQueue::add([
                 'from' => yii::$app->user->identity->email,
@@ -783,7 +783,7 @@ class Ticket extends \app\components\TActiveRecord
             ], true);
         }
     }
-    
+
     public function userMail($sub)
     {
         $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticket.php', [
@@ -803,6 +803,22 @@ class Ticket extends \app\components\TActiveRecord
         $query = self::find()->alias('l')->where([
             'created_by_id' => $this->created_by_id,
             'helpdesk_id' => $this->helpdesk_id
+        ]);
+        return $query;
+    }
+
+    public function getSimilarTickets()
+    {
+        $query = self::find()->where([
+            'like',
+            'title',
+            $this->title
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
         ]);
         return $query;
     }

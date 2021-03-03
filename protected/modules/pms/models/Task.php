@@ -245,6 +245,22 @@ class Task extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getSimilarTasks()
+    {
+        $query = self::find()->where([
+            'like',
+            'title',
+            $this->title
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+        return $query;
+    }
+
     public static function getPriorityOptions()
     {
         return [
@@ -1042,7 +1058,7 @@ class Task extends \app\components\TActiveRecord
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
                 $date = date('Y-m-d', strtotime($task->planned_end_date));
-                $html .= $task->linkify() . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' .  $task->getStateBadge() .$badge ;
+                $html .= $task->linkify() . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' . $task->getStateBadge() . $badge;
                 $html .= '</li>';
             }
             $html .= '</ul>';
@@ -1065,7 +1081,7 @@ class Task extends \app\components\TActiveRecord
                 if ($request->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
-                $html .= $request->linkify() . ' - ' . $request->project . ' [' . $date . '] ' . ' ] '. ' [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
+                $html .= $request->linkify() . ' - ' . $request->project . ' [' . $date . '] ' . ' ] ' . ' [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
                 $html .= '</li>';
             }
             $html .= '</ul>';
@@ -1266,15 +1282,15 @@ class Task extends \app\components\TActiveRecord
     {
         if ($insert)
             $msg = 'Create new ' . $this->label();
-            else {
-                $msg = 'Modified ' . $this->label();
-                
-                $msg .= ' ' . $this->getChangedContent($changedAttributes);
-            }
-            
-            if ($this->hasAttribute('id')) {
-                $this->updateFeeds($msg);
-            }
+        else {
+            $msg = 'Modified ' . $this->label();
+
+            $msg .= ' ' . $this->getChangedContent($changedAttributes);
+        }
+
+        if ($this->hasAttribute('id')) {
+            $this->updateFeeds($msg);
+        }
     }
 
     public function validateTime($attribute, $params)

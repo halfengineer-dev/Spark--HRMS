@@ -906,6 +906,22 @@ class Permission extends \app\components\TActiveRecord
         return $query;
     }
 
+    public function getSimilarPermissions()
+    {
+        $query = self::find()->where([
+            'like',
+            'title',
+            $this->title
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+        return $query;
+    }
+
     protected function processFeed($insert, $changedAttributes)
     {
         if ($insert)

@@ -117,6 +117,7 @@ echo UserAction::widget([
 $this->context->startPanel();
 if (User::isAdmin() || User::hasDepartment("HR") || User::hasDepartment("IT")) {
     $this->context->addPanel('Permissions', 'permissions', 'Permission', $model, null, false);
+    $this->context->addPanel('Similar', 'similarPermissions', 'Permission', $model, null, false);
 }
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
