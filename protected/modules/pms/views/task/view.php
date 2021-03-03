@@ -7,6 +7,7 @@ use app\modules\pms\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
+use app\models\User;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -109,7 +110,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('milestone_id' , true)
+                'value' => $model->getRelatedDataLink('milestone_id', true)
             ],
             [
                 'attribute' => 'priority_id',
@@ -130,7 +131,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'test_request_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('test_request_id' , true)
+                'value' => $model->getRelatedDataLink('test_request_id', true)
             ],
             'duplicate_id'
             // 'conclusion',
@@ -155,6 +156,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
+if (User::isAdmin() || User::hasRankGreaterThan(9000)) {
+    $this->context->addPanel('Similar', 'similarTasks', 'Task', $model, null, false);
+}
 $this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */);
 $this->context->addPanel('Commits', 'commits', 'Commit', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model);

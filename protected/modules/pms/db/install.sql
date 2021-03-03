@@ -502,6 +502,27 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_meeting` (
   CONSTRAINT `fk_pms_meeting_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+
+-- -------------------------------------------
+-- TABLE `tbl_pms_project_room`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_pms_project_room`;
+CREATE TABLE IF NOT EXISTS `tbl_pms_project_room` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `project_id` int(11) NOT NULL,
+  `room_id` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_pms_project_room_project` (`project_id`),
+  KEY `fk_pms_project_room_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_pms_project_room_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_pms_project_room_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
 COMMIT;

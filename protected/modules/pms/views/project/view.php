@@ -144,6 +144,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                             '/pms/meeting/project/',
                             'id' => $model->id
                         ]));
+                        if (User::isAdmin() || User::hasRankGreaterThan(9000)) {
+                            $this->context->addPanelUrl('Rooms', Url::toRoute([
+                                '/pms/project-room/room/',
+                                'id' => $model->id
+                            ]));
+                        }
 
                         if (User::hasRankGreaterThan(9000)) {
                             $this->context->addPanelPage('Performance', $model, '_performance');
