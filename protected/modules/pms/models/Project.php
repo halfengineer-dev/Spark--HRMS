@@ -1308,8 +1308,8 @@ class Project extends \app\components\TActiveRecord
 
                 case self::STATE_HOLD:
                     $this->getProgressTasks();
+                    $this->closeReleaseSheetItems();
                     break;
-
                 case self::STATE_FAILED:
                     $this->closeTasks();
                     $this->closeMilestones();
