@@ -442,11 +442,13 @@ class ReportController extends TController
 
         $searchModel = new InvoiceSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
         $dataProvider->query->andFilterWhere([
             'in',
             'DATE(i.paid_on)',
             $dates
+        ]);
+        $dataProvider->query->andFilterWhere([
+            'i.company_id' => $company_id
         ]);
         $dataProvider->query->orderBy('paid_on DESC');
 
@@ -502,6 +504,9 @@ class ReportController extends TController
                 $date
             ]);
         }
+        $dataProvider->query->andFilterWhere([
+            'i.company_id' => $company_id
+        ]);
         $dataProvider->query->orderBy('created_on ASC');
 
         return $this->render('missing-invoices', [
@@ -711,7 +716,9 @@ class ReportController extends TController
             'DATE(m.created_on)',
             $dates
         ]);
-
+        $dataProvider->query->andFilterWhere([
+            'm.company_id' => $company_id
+        ]);
         $data = [];
         foreach ($asc_dates as $d) {
             $data['new'][$d] = (int) Milestone::getNewMilestones($d, $company_id, 0);
@@ -774,11 +781,10 @@ class ReportController extends TController
 
         $query->orderBy('t.state_id ASC');
 
-        if ($company_id != null) {
-            $query->andWhere([
-                't.company_id' => $company_id
-            ]);
-        }
+        $query->andFilterWhere([
+            't.company_id' => $company_id
+        ]);
+
         if ($id != null) {
             $query->andWhere([
                 'in',
