@@ -216,7 +216,7 @@ class LoginHistory extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'code' => Yii::t('app', 'Code'),
-            'created_on' => Yii::t('app', 'Create Time')
+            'created_on' => Yii::t('app', 'Created On')
         ];
     }
 

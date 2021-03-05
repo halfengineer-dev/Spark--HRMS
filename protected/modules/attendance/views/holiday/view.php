@@ -40,16 +40,8 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             'day:date',
-            /*'title',*/
+            'title',
             'is_working:boolean',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
-            [
-                'attribute' => 'type_id',
-                'value' => $model->getType()
-            ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
@@ -74,9 +66,6 @@ echo UserAction::widget([
 
 		</div>
 	</div>
-
-
-
 	<div class="card">
 		<div class="card-body">
 			<div class="holiday-panel">
@@ -84,7 +73,6 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-
 $this->context->endPanel();
 ?>
 				</div>

@@ -12,11 +12,9 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_access-card-grid"])?>
 <?php Pjax::begin(['id'=>'access-card-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
-
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'access-card-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -24,13 +22,6 @@ echo TGridView::widget([
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'user_id',
@@ -57,7 +48,7 @@ echo TGridView::widget([
                     return $data->getType();
                 }
             ], */
-            /* 'created_on:datetime',*/
+             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -65,7 +56,6 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
@@ -74,32 +64,4 @@ echo TGridView::widget([
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_access-card-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#access-card-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['access-card/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#access-card-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 

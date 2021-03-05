@@ -12,17 +12,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php
-if (User::isAdmin()) {
-    echo MassAction::widget([
-        'url' => Url::toRoute([
-            'leave-request/mass'
-        ]),
-        'grid_id' => 'leave-request-grid-view',
-        'pjax_grid_id' => 'leave-request-pjax-grid'
-    ]);
-}
-?>
 <?php Pjax::begin(['id'=>'leave-request-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -34,13 +23,6 @@ if (User::isAdmin()) {
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'created_by_id',
@@ -56,7 +38,7 @@ if (User::isAdmin()) {
                     return str_replace(',', ', ', $data->start_date);
                 }
             ],
-           // 'start_date:html',
+            // 'start_date:html',
 
             [
                 'header' => "<a> No. of Days </a>",
