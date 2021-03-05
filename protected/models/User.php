@@ -1647,6 +1647,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return ArrayHelper::Map(Department::findActive()->all(), 'id', 'title');
     }
 
+    public function getType()
+    {
+        return $this->department;
+    }
+
     public static function getChartData()
     {
         $departmentArray = [];
