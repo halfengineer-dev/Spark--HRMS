@@ -32,8 +32,7 @@ class Holiday extends HolidayModel
                 [
                     'id',
                     'state_id',
-                    'type_id',
-                    'created_by_id'
+                    'type_id'
                 ],
                 'integer'
             ],
@@ -42,7 +41,8 @@ class Holiday extends HolidayModel
                     'day',
                     'title',
                     'is_working',
-                    'created_on'
+                    'created_on',
+                    'created_by_id'
                 ],
                 'safe'
             ]
@@ -73,7 +73,7 @@ class Holiday extends HolidayModel
      */
     public function search($params)
     {
-        $query = HolidayModel::find();
+        $query = HolidayModel::find()->alias('h')->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -89,34 +89,34 @@ class Holiday extends HolidayModel
         }
 
         $query->andFilterWhere([
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'created_by_id' => $this->created_by_id
+            'h.id' => $this->id,
+            'h.state_id' => $this->state_id,
+            'h.type_id' => $this->type_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
-            $this->id
-        ])
-            ->andFilterWhere([
-            'like',
-            'day',
+            'h.day',
             $this->day
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'h.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'is_working',
+            'h.is_working',
             $this->is_working
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'h.created_on',
             $this->created_on
         ]);
 

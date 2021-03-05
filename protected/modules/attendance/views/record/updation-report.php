@@ -48,12 +48,6 @@ echo TGridView::widget([
         'class' => 'table table-bordered'
     ],
     'columns' => [
-        // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a />'],
-        [
-            'name' => 'check',
-            'class' => 'yii\grid\CheckboxColumn',
-            'visible' => User::isAdmin()
-        ],
         'id',
         [
             'attribute' => 'user_id',

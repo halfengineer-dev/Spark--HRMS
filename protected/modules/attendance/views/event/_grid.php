@@ -12,17 +12,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php
-if (User::isAdmin()) {
-    echo MassAction::widget([
-        'url' => Url::toRoute([
-            'event/mass'
-        ]),
-        'grid_id' => 'event-grid-view',
-        'pjax_grid_id' => 'event-pjax-grid'
-    ]);
-}
-?>
 <?php Pjax::begin(['id'=>'event-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -34,13 +23,6 @@ if (User::isAdmin()) {
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'type_id',
@@ -55,7 +37,7 @@ if (User::isAdmin()) {
                 'attribute' => 'machine_event_id',
                 'filter' => isset($searchModel) ? $searchModel->getMachineEventOptions() : null,
                 'value' => function ($data) {
-                return $data->machineEvent;
+                    return $data->machineEvent;
                 }
             ],
             [
@@ -75,12 +57,13 @@ if (User::isAdmin()) {
                 }
             ],
             'created_on:datetime',
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
-
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

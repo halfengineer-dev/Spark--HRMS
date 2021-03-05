@@ -49,10 +49,6 @@ echo \app\components\TDetailView::widget([
             'ip_address',
             'message',
             'unique_id',
-            [
-                'attribute' => 'type_id',
-                'value' => $model->getType()
-            ],
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
