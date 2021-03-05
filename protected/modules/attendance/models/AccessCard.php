@@ -230,8 +230,8 @@ class AccessCard extends \app\components\TActiveRecord
             'valid_till' => Yii::t('app', 'Valid Till'),
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
-            'created_on' => Yii::t('app', 'Create Time'),
-            'created_by_id' => Yii::t('app', 'Create User')
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
 

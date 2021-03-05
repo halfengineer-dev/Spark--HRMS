@@ -13,17 +13,6 @@ use app\components\MassAction;
  */
 
 ?>
-<?php
-if (User::isAdmin()) {
-    echo MassAction::widget([
-        'url' => Url::toRoute([
-            'machine/mass'
-        ]),
-        'grid_id' => 'machine-grid-view',
-        'pjax_grid_id' => 'machine-pjax-grid'
-    ]);
-}
-?>
 <?php Pjax::begin(['id'=>'machine-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -35,13 +24,6 @@ if (User::isAdmin()) {
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             'title',
             'gate_no',
@@ -53,7 +35,7 @@ if (User::isAdmin()) {
                 }
             ],
             'ip_address',
-            //'message',
+            // 'message',
             'unique_id',
             /*  [
                 'attribute' => 'type_id',

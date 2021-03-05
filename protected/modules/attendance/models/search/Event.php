@@ -35,8 +35,7 @@ class Event extends EventModel
                     'type_id',
                     'machine_event_id',
                     'state_id',
-                    'user_id',
-                    'created_by_id'
+                    'user_id'
                 ],
                 'integer'
             ],
@@ -44,7 +43,8 @@ class Event extends EventModel
                 [
                     'date',
                     'time',
-                    'created_on'
+                    'created_on',
+                    'created_by_id'
                 ],
                 'safe'
             ]
@@ -75,7 +75,7 @@ class Event extends EventModel
      */
     public function search($params)
     {
-        $query = EventModel::find();
+        $query = EventModel::find()->alias('e')->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -91,27 +91,27 @@ class Event extends EventModel
         }
 
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'time' => $this->time,
-            'machine_event_id' => $this->machine_event_id,
-            'state_id' => $this->state_id,
-            'user_id' => $this->user_id,
-            'created_by_id' => $this->created_by_id
+            'e.id' => $this->id,
+            'e.type_id' => $this->type_id,
+            'e.time' => $this->time,
+            'e.machine_event_id' => $this->machine_event_id,
+            'e.state_id' => $this->state_id,
+            'e.user_id' => $this->user_id
         ]);
 
         $query->andFilterWhere([
-            'like',
-            'id',
-            $this->id
-        ])
-            ->andFilterWhere([
             'like',
             'date',
             $this->date
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'e.created_on',
             $this->created_on
         ]);
 
