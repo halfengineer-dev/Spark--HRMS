@@ -47,7 +47,7 @@ cmd($application, 'pms/task/assigned-to');
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');
-
+cmd($application, 'employee/profile/user-confirmation');
 cmd($application, 'announcement/post/check-emails');
 cmd($application, 'training/session/reminder');
 

@@ -8,6 +8,7 @@ use app\models\User;
 use app\modules\announcement\models\Post as AnnouncementPost;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
+use app\models\Department;
 
 class ProfileController extends TConsoleController
 {
@@ -89,6 +90,37 @@ class ProfileController extends TConsoleController
         }
 
         return true;
+    }
+
+    public function actionUserConfirmation()
+    {
+        self::log(__FUNCTION__ . 'Sending Users Pending For Confirmation Letter');
+
+        $query = User::find()->alias('u')
+            ->joinWith('profile as p')
+            ->andWhere([
+            'in',
+            'u.state_id',
+            [
+                User::STATE_ACTIVE
+            ]
+        ])
+            ->andWhere([
+            '=',
+            'DATE(p.joining_date)',
+            date('Y-m-d', strtotime("-3 months"))
+        ]);
+
+        $title = "Users Pending For Confirmation Letter" . ' !';
+        $message = TEmailTemplateHelper::renderFile('@app/modules/employee/template/confirmation.php', [
+            'users' => $query
+        ]);
+        $to = Department::findByTitle('HR')->email;
+        EmailQueue::add([
+            'to' => $to,
+            'subject' => $title,
+            'html' => $message
+        ], true);
     }
 
     public function actionExitFeedback()
