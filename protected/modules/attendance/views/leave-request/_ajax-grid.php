@@ -70,7 +70,7 @@ if (! empty($menu))
                 }
             ],
             'is_halfday:boolean',
-            'is_shortleave',
+            'is_shortleave:boolean',
             'created_on:datetime',
             [
                 'class' => 'app\components\TActionColumn',

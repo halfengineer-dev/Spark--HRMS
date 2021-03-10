@@ -94,10 +94,10 @@ class CalendarController extends TController
      *
      * @return mixed
      */
-    public function actionAttendance($cur_year = null)
+    public function actionAttendance($y = null)
     {
-        if ($cur_year == null) {
-            $cur_year = date('Y-m');
+        if ($y == null) {
+            $y = date('Y-m');
         }
         $records = Record::find()->alias('r')
             ->joinWith('user as u')
@@ -119,7 +119,7 @@ class CalendarController extends TController
             ->andWhere([
             'like',
             'DATE(day)',
-            $cur_year
+            $y
         ]);
 
         $events = [];
@@ -174,9 +174,10 @@ class CalendarController extends TController
                 $events[] = $event;
             }
         }
-
+        $this->updateItems($y);
         return $this->render('_calendar', [
-            'events' => $events
+            'events' => $events,
+            'y' => $y
         ]);
     }
 
@@ -198,7 +199,7 @@ class CalendarController extends TController
             $event->backgroundColor = RandomColor::fromText($model);
             $events[] = $event;
         }
-        $this->updateMenuItems($y);
+        $this->updateItems($y);
         return $this->render('holiday_calendar', [
             'events' => $events,
             'y' => $y

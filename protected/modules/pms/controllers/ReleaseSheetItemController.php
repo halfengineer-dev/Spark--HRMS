@@ -27,6 +27,7 @@ use app\models\EmailQueue;
 use yii\data\ActiveDataProvider;
 use app\models\User;
 use app\modules\pms\models\Team;
+use app\modules\attendance\models\Holiday;
 
 /**
  * ReleaseSheetItemController implements the CRUD actions for ReleaseSheetItem model.
@@ -353,8 +354,24 @@ class ReleaseSheetItemController extends TController
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->project->getUrl());
+
+        if ($model->load($post)) {
+            $holiday = Holiday::find()->where([
+                'day' => $model->release_date
+            ])
+                ->andWhere([
+                'is_working' => Holiday::IS_NOT_WORKING
+            ])
+                ->one();
+            if ($holiday) {
+                Yii::$app->session->setFlash('error', "There exist Holiday for the date: $model->release_date");
+                return $this->render('add', [
+                    'model' => $model
+                ]);
+            }
+            if ($model->save()) {
+                return $this->redirect($model->project->getUrl());
+            }
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -378,8 +395,21 @@ class ReleaseSheetItemController extends TController
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            $holiday = Holiday::find()->where([
+                'day' => $model->release_date
+            ])->andWhere([
+                'is_working' => Holiday::IS_NOT_WORKING
+            ])->one();
+            if ($holiday) {
+                Yii::$app->session->setFlash('error', "There exist Holiday for the date: $model->release_date");
+                return $this->render('update', [
+                    'model' => $model
+                ]);
+            }
+            if ($model->save()) {
+                return $this->redirect($model->project->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
@@ -393,7 +423,7 @@ class ReleaseSheetItemController extends TController
 
         $model = new ReleaseSheetItem();
         $model->loadDefaultValues();
-        
+
         $model->state_id = ReleaseSheetItem::STATE_PENDING;
 
         $model->project_id = $old->project_id;
