@@ -24,6 +24,7 @@ use Yii;
 use yii\helpers\ArrayHelper;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\attendance\models\Holiday;
 
 /**
  * LeaveRequestController implements the CRUD actions for LeaveRequest model.
@@ -295,6 +296,7 @@ class LeaveRequestController extends TController
         if ($model->load($post)) {
             $new_date = $post['LeaveRequest']['start_date'];
             $is_halfday = $post['LeaveRequest']['is_halfday'];
+
             $dates = explode(",", $new_date);
             $count = count($dates);
             foreach ($dates as $key => $date) {
@@ -317,6 +319,19 @@ class LeaveRequestController extends TController
                             ]);
                         }
                     }
+                }
+                $holiday = Holiday::find()->where([
+                    'day' => $date
+                ])
+                    ->andWhere([
+                    'is_working' => Holiday::IS_NOT_WORKING
+                ])
+                    ->one();
+                if ($holiday) {
+                    Yii::$app->session->setFlash('error', "Holiday for the date: $date already exist");
+                    return $this->render('add', [
+                        'model' => $model
+                    ]);
                 }
             }
             $end_date = ArrayHelper::getValue($dates, ($count - 1));
@@ -378,7 +393,23 @@ class LeaveRequestController extends TController
             $is_halfday = $post['LeaveRequest']['is_halfday'];
             $dates = explode(",", $new_date);
             $count = count($dates);
+            foreach ($dates as $date) {
+                $holiday = Holiday::find()->where([
+                    'day' => $date
+                ])
+                    ->andWhere([
+                    'is_working' => Holiday::IS_NOT_WORKING
+                ])
+                    ->one();
+                if ($holiday) {
+                    Yii::$app->session->setFlash('error', "Holiday for the date: $date already exist");
+                    return $this->render('update', [
+                        'model' => $model
+                    ]);
+                }
+            }
             $end_date = ArrayHelper::getValue($dates, ($count - 1));
+
             if (! ($is_halfday)) {
                 $havetoapplyon = date('Y-m-d', strtotime($dates[0] . ' - 3 day'));
                 $model->start_date = $new_date;

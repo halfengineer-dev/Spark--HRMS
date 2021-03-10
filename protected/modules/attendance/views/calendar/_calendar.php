@@ -1,6 +1,7 @@
 <?php
 use yii2fullcalendar\yii2fullcalendar;
 use yii\helpers\Url;
+use app\base\TPageHeader;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -12,29 +13,32 @@ use yii\helpers\Url;
 
 <div class="wrapper">
 		<div class="card">
-			<div class=" card-body">
-				<div class="calendar-index">
-
-					<h2><?= ucwords( Yii::$app->controller->action->id)?> Calendar</h2>
-
-
-
-				</div>
+		<div class=" card-body">
+			<div class="calendar-index">
+			<?=  TPageHeader::widget(['title' => 'Attendance Calendar']); ?>
 			</div>
 		</div>
+	</div>
 		<div class="page-head">
-		 <?php
+
+ <?php
 echo yii2fullcalendar::widget([
-    'id' => 'calendar-' . Yii::$app->controller->action->id,
+    'id' => Yii::$app->controller->module->id . Yii::$app->controller->action->id,
     'events' => $events,
+    'clientOptions' => [
+        'defaultDate' => $y
+    ],
+    'header' => [
+        'center' => 'title',
+        'left' => null, // 'prev,next today',
+        'right' => null // 'month,agendaWeek'
+    ],
     'options' => [
         'lang' => 'eng'
     ]
 ]);
 ?>
-		
 	</div>
-
 	</div>
 
 
