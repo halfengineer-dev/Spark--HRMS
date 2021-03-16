@@ -3128,8 +3128,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                     }
                     break;
                 case self::STATE_ACTIVE:
-                    if (! User::isAdmin()) {
-                        return false;
+                    if (User::isAdmin() || User::hasDepartment('HR')) {
+                        return true;
                     }
                     break;
             }
