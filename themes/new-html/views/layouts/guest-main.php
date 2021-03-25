@@ -56,7 +56,7 @@ AppAsset::register($this);
 							class="mega-link"> <span class="menu-text"> Pricing</span></a></li>
 						<li class=""><a href="<?= Url::toRoute('/blog');?>"
 							class="mega-link"> <span class="menu-text"> Blog</span></a></li>
-						<li class=""><a href="<?= Url::toRoute('/contact-us');?>"
+						<li class=""><a href="<?= Url::toRoute('/site/contact');?>"
 							class="mega-link"> <span class="menu-text">Contact Us</span></a></li>
                         <?php } ?>
                      <li class=""><a

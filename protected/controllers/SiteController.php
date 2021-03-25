@@ -61,11 +61,9 @@ class SiteController extends TController
     public function actions()
     {
         return [
-
             'error' => [
                 'class' => 'yii\web\ErrorAction'
             ],
-
             'captcha' => [
                 'class' => 'yii\captcha\CaptchaAction'
             ]
@@ -95,6 +93,7 @@ class SiteController extends TController
 
     public function actionContact()
     {
+        $this->layout = 'guest-main';
         return $this->render('contact');
     }
 
@@ -143,7 +142,7 @@ class SiteController extends TController
         phpinfo();
         $pinfo = ob_get_contents();
         ob_end_clean();
-        
+
         $info['Technical'] = $pinfo;
         return $this->render('info', [
             'model' => $info
@@ -176,8 +175,6 @@ class SiteController extends TController
                         ),
                         'visible' => User::isAdmin()
                     );
-
-                    
                 }
                 break;
         }
