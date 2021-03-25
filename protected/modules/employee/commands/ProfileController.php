@@ -110,17 +110,18 @@ class ProfileController extends TConsoleController
             'DATE(p.joining_date)',
             date('Y-m-d', strtotime("-3 months"))
         ]);
-
-        $title = "Users Pending For Confirmation Letter" . ' !';
-        $message = TEmailTemplateHelper::renderFile('@app/modules/employee/template/confirmation.php', [
-            'users' => $query
-        ]);
-        $to = Department::findByTitle('HR')->email;
-        EmailQueue::add([
-            'to' => $to,
-            'subject' => $title,
-            'html' => $message
-        ], true);
+        if ($query->count() > 0) {
+            $title = "Users Pending For Confirmation Letter" . ' !';
+            $message = TEmailTemplateHelper::renderFile('@app/modules/employee/template/confirmation.php', [
+                'users' => $query
+            ]);
+            $to = Department::findByTitle('HR')->email;
+            EmailQueue::add([
+                'to' => $to,
+                'subject' => $title,
+                'html' => $message
+            ], true);
+        }
     }
 
     public function actionExitFeedback()
