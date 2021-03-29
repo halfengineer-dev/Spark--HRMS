@@ -229,6 +229,9 @@ class ProjectPlatformController extends TController
     {
         $model = $this->findModel($id);
 
+        if (! User::isAdmin() && $model->state_id == ProjectPlatform::STATE_ACTIVE) {
+            throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
