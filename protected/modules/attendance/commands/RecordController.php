@@ -320,6 +320,7 @@ class RecordController extends TConsoleController
 
         foreach ($leaves->each() as $leave) {
             $leave->state_id = LeaveRequest::STATE_REJECTED;
+            $leave->updateHistory('AI rejected');
             $leave->save();
         }
     }
