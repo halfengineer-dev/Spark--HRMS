@@ -82,9 +82,15 @@ class EventController extends ApiTxController
         ])->one();
 
         if (empty($gate)) {
-            $response['msg'] = 'Not Allowed, Gate is not active or Invalid.';
-            $response['status'] = '400';
-            return $response;
+
+            if (YII_ENV == 'prod') {
+                $response['msg'] = 'Not Allowed, Gate is not active or Invalid.';
+                $response['status'] = '400';
+                return $response;
+            } else {
+                // testing perpose only
+                $gate = Machine::findActive()->one();
+            }
         }
         $model->machine_event_id = $gate->id;
 
@@ -113,25 +119,25 @@ class EventController extends ApiTxController
         } else {
             $model->time = date('H:i:s');
             $model->date = date("Y-m-d");
-            $firstPunch = Event::find()->where([
-                'user_id' => $model->user_id,
-                'date' => date("Y-m-d")
-            ])->one();
 
             if (! $model->save()) {
                 $response['error'] = 'This operation is not allowed';
                 $response['status'] = '400';
             }
+            $firstPunch = Event::find()->where([
+                'user_id' => $model->user_id,
+                'date' => date("Y-m-d")
+            ])->one();
             if (empty($firstPunch)) {
                 $today = date('Y-m-d') . " " . '09:30';
-                $lateDuration = strtotime(date('Y-m-d H:i')) - strtotime($today);
+                $lateDuration = time() - strtotime($today);
                 if ($lateDuration > 0) {
                     $late = \Yii::$app->formatter->asDuration($lateDuration);
                     $response['msg'] = 'You are ' . $late . " late";
                 }
-
-                $response['record'] = Record::updateAttendance($model);
             }
+
+            $response['record'] = Record::updateAttendance($model);
             $response['event'] = $model;
         }
         return $response;

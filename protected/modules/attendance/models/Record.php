@@ -890,27 +890,6 @@ class Record extends \app\components\TActiveRecord
 
     public static function updateAttendance($event)
     {
-        $record = Record::find()->where([
-            'user_id' => $event->user_id,
-            'day' => $event->date
-        ])->one();
-
-        if (! empty($record)) {
-            $record->state_id = self::STATE_PRESENT;
-            $record->in_time = strtotime($event->created_on);
-            $record->save();
-            return $record;
-        }
-
-        $model = new Record();
-        $model->day = $event->date;
-        $model->user_id = $event->user_id;
-        $model->state_id = self::STATE_PRESENT;
-        $model->in_time = strtotime($event->created_on);
-        $model->is_verified = self::IS_VERIFIED;
-        $model->type_id = self::TYPE_AUTO;
-        $model->save();
-
         if ($event->type_id == Event::TYPE_IN) {
 
             $query = Event::find()->where([
@@ -942,6 +921,25 @@ class Record extends \app\components\TActiveRecord
                 ]);
             }
         }
+        $record = Record::find()->where([
+            'user_id' => $event->user_id,
+            'day' => $event->date
+        ])->one();
+        if (! empty($record)) {
+            $record->state_id = self::STATE_PRESENT;
+            $record->in_time = strtotime($event->created_on);
+            $record->save();
+            return $record;
+        }
+
+        $model = new Record();
+        $model->day = $event->date;
+        $model->user_id = $event->user_id;
+        $model->state_id = self::STATE_PRESENT;
+        $model->in_time = strtotime($event->created_on);
+        $model->is_verified = self::IS_VERIFIED;
+        $model->type_id = self::TYPE_AUTO;
+        $model->save();
 
         return $model;
     }
