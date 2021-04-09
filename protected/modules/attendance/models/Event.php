@@ -422,4 +422,18 @@ class Event extends \app\components\TActiveRecord
             date("Y-m-d H:i:s", strtotime("-" . $m . ' minutes'))
         ]);
     }
+
+    public function getPreviousEvents()
+    {
+        $query = self::find()->where([
+            'user_id' => $this->user_id
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+        return $query;
+    }
 }
