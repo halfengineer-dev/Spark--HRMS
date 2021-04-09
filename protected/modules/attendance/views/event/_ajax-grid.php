@@ -1,9 +1,9 @@
 <?php
-
 use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\attendance\models\search\Event $searchModel
@@ -19,28 +19,50 @@ if (! empty($menu))
 
 
 <?php Pjax::begin(['id'=>'event-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'event-ajax-grid-view',
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'event-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],
+            [
+                'attribute' => 'type_id',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
             'date:date',
             'time:time',
-            'machine_event_id',
             [
-			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
+                'attribute' => 'machine_event_id',
+                'filter' => isset($searchModel) ? $searchModel->getMachineEventOptions() : null,
+                'value' => function ($data) {
+                    return $data->machineEvent;
+                }
+            ],
             [
-				'attribute' => 'user_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('user_id');  },
-				],
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            [
+                'attribute' => 'user_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('user_id');
+                }
+            ],
             'created_on:datetime',
             /* [
 				'attribute' => 'created_by_id',
@@ -48,8 +70,12 @@ if (! empty($menu))
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
 				],*/
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 
