@@ -24,6 +24,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use app\modules\gitlab\models\Merge;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_project".
@@ -209,6 +210,15 @@ class Project extends \app\components\TActiveRecord
             'p.project_id' => $this->id
         ])
             ->all());
+    }
+
+    public function getProjectPlatformsList()
+    {
+        $html = '';
+        foreach ($this->projectPlatforms as $pl) {
+            $html .= $pl->type->getTitleBadge();
+        }
+        return $html;
     }
 
     public static function getStateOptions()

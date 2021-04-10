@@ -67,6 +67,21 @@ class Platform extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
+    public function getTitleBadge()
+    {
+        $list = [
+            "secondary",
+            "success",
+            "primary",
+            "info",
+            "warning",
+            "danger"
+        ];
+        return \yii\helpers\Html::tag('span', $this->title, [
+            'class' => 'badge badge-' . $list[$this->id % count($list)]
+        ]);
+    }
+
     public static function getActionOptions()
     {
         return [
@@ -90,24 +105,28 @@ class Platform extends \app\components\TActiveRecord
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
+
     public function getProject()
     {
         return $this->hasOne(ProjectPlatform::className(), [
             'type_id' => 'id'
         ]);
     }
+
     public function getProjects()
     {
-        return Project::find()->joinWith('projectPlatforms as pl')->where( [
+        return Project::find()->joinWith('projectPlatforms as pl')->where([
             'pl.type_id' => $this->id
         ]);
     }
+
     public function getTasks()
     {
         return $this->hasMany(Task::className(), [
             'platform_id' => 'id'
         ]);
     }
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {

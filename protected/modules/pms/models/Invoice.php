@@ -136,11 +136,11 @@ class Invoice extends \app\components\TActiveRecord
     public static function getTransactionTypeOptions()
     {
         return [
-            "Cash",
-            "Online",
-            "PayPal",
-            "Wire Transfer",
-            "Western Union"
+            "Cash/Cheque",
+            "Online(upwork)",
+            "PayPal/Payoneer",
+            "WireTransfer/ACH/NEFT",
+            "WesternUnion"
         ];
     }
 

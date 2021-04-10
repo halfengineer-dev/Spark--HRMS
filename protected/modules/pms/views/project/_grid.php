@@ -41,6 +41,14 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('manager_id');
                 }
             ],
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                // 'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
+                'value' => function ($data) {
+                    return $data->getProjectPlatformsList();
+                }
+            ],
             'created_on:datetime',
             'planned_end_date:date',
             [

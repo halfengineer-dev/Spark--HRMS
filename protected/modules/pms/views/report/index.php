@@ -8,6 +8,7 @@ use yii\helpers\Html;
 use yii\widgets\Pjax;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheetItem;
+use app\modules\pms\models\Platform;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Project */
@@ -54,7 +55,16 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
-		
+				<div class="col-sm-6">
+					<label>Platform</label>
+            <?php
+            echo Html::dropDownList('platform_id', Html::encode($platform_id), ArrayHelper::map(Platform::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Platform---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
 <?php TActiveForm::end(); ?>
   
 </div>
@@ -104,14 +114,14 @@ $form = TActiveForm::begin([
                     return $data->getRelatedDataLink('manager_id');
                 }
             ],
-          /*   [
-                'attribute' => 'type_id',
+            [
+                'attribute' => 'platform_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
+                // 'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('type_id');
+                    return $data->getProjectPlatformsList();
                 }
-            ], */
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -160,11 +170,11 @@ $form = TActiveForm::begin([
                     return $data->getPendingProjectStatuses();
                 }
             ],
-//             [
-//                 'attribute' => 'planned_end_date',
-//                 // 'type' => 'timeago',
-//                 'filter' => false
-//             ],
+            // [
+            // 'attribute' => 'planned_end_date',
+            // // 'type' => 'timeago',
+            // 'filter' => false
+            // ],
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>All($)</a>',

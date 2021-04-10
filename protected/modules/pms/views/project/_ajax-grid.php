@@ -46,11 +46,12 @@ if (! empty($menu))
             /* 'actual_start_date:datetime',*/
             /* 'actual_end_date:datetime',*/
             /* 'conclusion:html',*/
-             [
-                'attribute' => 'type_id',
+            [
+                'attribute' => 'platform_id',
                 'format' => 'raw',
+                // 'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('type_id');
+                    return $data->getProjectPlatformsList();
                 }
             ],
             [
