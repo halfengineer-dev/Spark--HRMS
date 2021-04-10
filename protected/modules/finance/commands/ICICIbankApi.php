@@ -202,8 +202,8 @@ class ICICIbankApi extends Component
         curl_close($curl);
 
         self::log('HTTP:' . $httpcode);
-        // self::log($response);
-        // self::log('Error' . $err);
+        self::log($response);
+        self::log('Error' . $err);
 
         $this->last_call['http_code'] = $httpcode;
 
@@ -219,7 +219,6 @@ class ICICIbankApi extends Component
 
             $this->last_call['response'] = $out;
 
-            if ($out['RESPONSE'] == 'SUCCESS') {}
             return $out;
         }
         return null;
