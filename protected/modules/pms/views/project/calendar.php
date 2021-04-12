@@ -65,7 +65,7 @@ foreach ($query->each() as $model) {
 
     $event = new Event();
     $event->id = $model->id;
-    $event->title = ' Release: ' . $model->project->title;
+    $event->title = $model->platform . ' : ' . $model->project->title;
     $event->url = $model->url;
     $event->start = $model->release_date;
     $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ?  "#008000" : "#fa5604" ;
