@@ -9,6 +9,7 @@ use yii\widgets\Pjax;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\Platform;
+use yii\helpers\Url;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Project */
@@ -35,7 +36,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 		<?php
 $form = TActiveForm::begin([
     'action' => [
-        '/pms/report/index',
+        '/' . Yii::$app->controller->route,
         'id' => $client_id
     ],
     'method' => "GET",
