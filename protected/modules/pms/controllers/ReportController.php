@@ -167,11 +167,11 @@ class ReportController extends TController
             'dataProvider' => $dataProvider,
             'company_id' => $company_id,
             'client_id' => $id,
-            'platform_id' =>$platform_id
+            'platform_id' => $platform_id
         ]);
     }
 
-    public function actionHold($company_id = null, $id = null)
+    public function actionHold($company_id = null, $id = null, $platform_id = null)
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -197,11 +197,15 @@ class ReportController extends TController
 
         $dataProvider->pagination->pageSize = 100;
 
-        if ($company_id != null) {
-            $dataProvider->query->andWhere([
-                't.company_id' => $company_id
-            ]);
-        }
+        $dataProvider->query->joinWith('projectPlatforms as pl');
+        $dataProvider->query->andFilterWhere([
+            'pl.type_id' => $platform_id
+        ]);
+
+        $dataProvider->query->andFilterWhere([
+            't.company_id' => $company_id
+        ]);
+
         if ($id != null) {
             $dataProvider->query->andWhere([
                 'in',
@@ -223,14 +227,15 @@ class ReportController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'company_id' => $company_id,
-            'client_id' => $id
+            'client_id' => $id,
+            'platform_id' => $platform_id
         ]);
     }
 
     /**
      * Lists all Project Summary.
      */
-    public function actionMissing($duration = "30", $company_id = null, $id = null)
+    public function actionMissing($duration = "30", $company_id = null, $id = null, $platform_id = null)
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
