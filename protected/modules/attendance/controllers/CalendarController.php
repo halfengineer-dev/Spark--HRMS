@@ -217,13 +217,23 @@ class CalendarController extends TController
         ]);
 
         $events = [];
+
         foreach ($records->each() as $record) {
+            if ($record->state_id == Record::STATE_ABSENT || $record->state_id == Record::STATE_OFFICIAL_OFF || $record->state_id == Record::STATE_WEEKLY_OFF) {
+                $color = '#e55957';
+            } elseif ($record->state_id == Record::STATE_LEAVE || $record->state_id == Record::STATE_HALFDAY || $record->state_id == Record::STATE_UNAPPROVED_HD || $record->state_id == Record::STATE_EPSL) {
+                $color = '#f0ad4e';
+            } elseif ($record->state_id == Record::STATE_PRESENT || $record->state_id == Record::STATE_SHORTLEAVE || $record->state_id == Record::STATE_EXTRA_PAYABLE || $record->state_id == Record::STATE_EPH) {
+                $color = '#1fae66';
+            } else {
+                $color = '#e55957';
+            }
             $event = new Event();
             $event->id = $record->id;
             $event->title = $record->user->full_name . '.' . '[' . $record->user->department . ']' . '.' . '[' . $record->getState() . ']';
             $event->url = $record->url;
             $event->start = $record->day;
-            $event->backgroundColor = ($record->state_id == Record::STATE_ABSENT || $record->state_id == Record::STATE_WEEKLY_OFF || $record->state_id == Record::STATE_OFFICIAL_OFF || $record->state_id == Record::STATE_LEAVE || $record->state_id == Record::STATE_UNAPPROVED_HD) ? '#e55957' : '#1fae66';
+            $event->backgroundColor = $color;
             $events[] = $event;
         }
 
