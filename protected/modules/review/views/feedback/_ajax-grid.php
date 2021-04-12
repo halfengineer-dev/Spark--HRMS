@@ -69,7 +69,8 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('created_by_id');
-                }
+                }, 
+                'visible' => User::hasDepartment('HR') || User::hasRankGreaterThan(9000)
             ],
             'created_on:datetime',
 

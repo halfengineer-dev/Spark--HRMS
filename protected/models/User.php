@@ -67,6 +67,8 @@ use yii\data\ActiveDataProvider;
 use yii\db\Expression;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
+use app\modules\review\models\Feedback;
+use app\modules\review\models\Goal;
 
 /**
  * This is the model class for table "tbl_user".
@@ -2803,6 +2805,19 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $this->hasMany(ReviewFeedback::className(), [
             'created_by_id' => 'id'
         ]);
+    }
+
+    public function getFeedbacks()
+    {
+        $goal = Goal::find()->where([
+            'user_id' => $this->id
+        ])
+          ->orderBy('id DESC')
+          ->one();
+        $feedbacks = Feedback::find()->Where([
+            'goal_id' => $goal->id
+        ]);
+        return $feedbacks;
     }
 
     /**

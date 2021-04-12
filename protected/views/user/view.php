@@ -43,7 +43,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                 $this->context->addPanelPage('Detail', $model, 'userProfile');
                 if (User::isAdmin()) {
                     $this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
-                    $this->context->addPanel('Skills', 'skills', 'Skill', $model);
                     $this->context->addPanel('Assets', 'logs', 'Log', $model, null, false);
                     $this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
                     $this->context->addPanel('LoginHistories', 'loginHistories', 'LoginHistory', $model);
@@ -63,7 +62,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 $this->context->addPanel('Files', 'userFiles', 'File', $model);
                 $this->context->addPanel('Tickets', 'helpdeskTickets', 'Ticket', $model);
                 $this->context->addPanel('Permissions', 'helpdeskPermissions', 'Permission', $model);
-                $this->context->addPanel('User Feedback', 'reviewFeedbacks', 'Feedback', $model);
+                $this->context->addPanel('Monthly Feedbacks', 'feedbacks', 'Feedback', $model);
                 $this->context->addPanel('Skills', 'skills', 'Skill', $model);
                 $this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
                 $this->context->addPanel('Feeds', 'myFeeds', 'Feed', $model);
