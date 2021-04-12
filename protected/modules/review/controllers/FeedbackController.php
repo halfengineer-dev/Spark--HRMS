@@ -51,12 +51,20 @@ class FeedbackController extends TController
                     ],
                     [
                         'actions' => [
-                            'view',
                             'update'
                         ],
                         'allow' => false,
                         'ranks' => [
                             '=50000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'view'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=100'
                         ]
                     ],
                     [
@@ -229,7 +237,7 @@ class FeedbackController extends TController
                 $model_count = $query->count();
 
                 if (! ($model_count > 0)) {
-                    
+
                     $model = new Feedback();
                     $model->setAttributes($post['Feedback']);
                     $model->goal_id = $goal->id;
@@ -276,7 +284,7 @@ class FeedbackController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id,$month = null)
+    public function actionAdd($id, $month = null)
     {
         $model = new Feedback();
         $model->loadDefaultValues();
@@ -312,7 +320,6 @@ class FeedbackController extends TController
             $model->others .= 'Not Sent Status : ' . $goal->getUserStatusNotSent($goal->user_id, $start_date, $end_date) . PHP_EOL;
             $model->others .= 'Attendance : ' . $goal->getUserReviewAttendances($goal->user_id, $start_date, $end_date, true) . PHP_EOL;
             $model->others .= 'Working Hour : ' . $goal->getReviewWorkingHours($goal->user_id, $start_date, $end_date) . PHP_EOL;
-            
         }
 
         $model->checkRelatedData([
@@ -342,17 +349,20 @@ class FeedbackController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionUpdate($id , $month = null)
+    public function actionUpdate($id, $month = null)
     {
         $model = $this->findModel($id);
         $model->manager_id = $model->goal->manager_id;
         $model->department_id = $model->goal->user->type_id;
-
+        if($model->goal->user_id == Yii::$app->user->id)
+        {
+            throw new HttpException(403, Yii::t('app', 'You cannot update your feedback.'));
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
-        }       
+        }
         if ($month) {
             $start_date = date('Y-m-01');
             $end_date = date('Y-m-d');
@@ -613,8 +623,8 @@ class FeedbackController extends TController
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::hasDepartment('HR') || User::hasRankGreaterThan(1000)
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

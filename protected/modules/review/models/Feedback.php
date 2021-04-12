@@ -64,13 +64,13 @@ class Feedback extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if ($this->goal->user_id == Yii::$app->user->identity->id) {
-            return false;
-        }
         if (User::hasDepartment('HR') && User::hasRankGreaterThan(1000)) {
             return true;
         }
         if (User::hasRole('GeneralManager')) {
+            return true;
+        }
+        if (User::hasRankGreaterThan(100)) {
             return true;
         }
 
@@ -169,7 +169,6 @@ class Feedback extends \app\components\TActiveRecord
         return isset($list[$this->performance]) ? $list[$this->performance] : 'Not Defined';
     }
 
-    
     public static function getSkillOptions()
     {
         return [
@@ -180,13 +179,13 @@ class Feedback extends \app\components\TActiveRecord
             10 => "Outstanding"
         ];
     }
-    
+
     public function getSkills()
     {
         $list = self::getSkillOptions();
         return isset($list[$this->skill]) ? $list[$this->skill] : 'Not Defined';
     }
-    
+
     public static function getHardWorkOptions()
     {
         return [
@@ -197,13 +196,13 @@ class Feedback extends \app\components\TActiveRecord
             10 => "Outstanding"
         ];
     }
-    
+
     public function getHardwork()
     {
         $list = self::getHardWorkOptions();
         return isset($list[$this->hardwork]) ? $list[$this->hardwork] : 'Not Defined';
     }
-    
+
     public static function getCommunicationOptions()
     {
         return [
@@ -214,13 +213,13 @@ class Feedback extends \app\components\TActiveRecord
             10 => "Outstanding"
         ];
     }
-    
+
     public function getCommunication()
     {
         $list = self::getCommunicationOptions();
         return isset($list[$this->communication]) ? $list[$this->communication] : 'Not Defined';
     }
-    
+
     public static function getPunctualityOptions()
     {
         return [
@@ -231,13 +230,13 @@ class Feedback extends \app\components\TActiveRecord
             10 => "Outstanding"
         ];
     }
-    
+
     public function getPunctuality()
     {
         $list = self::getPunctualityOptions();
         return isset($list[$this->punctuality]) ? $list[$this->punctuality] : 'Not Defined';
     }
-    
+
     public static function getManegerialAbilityOptions()
     {
         return [
@@ -248,13 +247,13 @@ class Feedback extends \app\components\TActiveRecord
             10 => "Outstanding"
         ];
     }
-    
+
     public function getManegerialAbility()
     {
         $list = self::getManegerialAbilityOptions();
         return isset($list[$this->manegerial_ability]) ? $list[$this->manegerial_ability] : 'Not Defined';
     }
-    
+
     public static function getAttitudeOptions()
     {
         return [
@@ -265,13 +264,13 @@ class Feedback extends \app\components\TActiveRecord
             10 => "Outstanding"
         ];
     }
-    
+
     public function getAttitude()
     {
         $list = self::getAttitudeOptions();
         return isset($list[$this->attitude]) ? $list[$this->attitude] : 'Not Defined';
     }
-    
+
     public function getStateBadge()
     {
         $list = [

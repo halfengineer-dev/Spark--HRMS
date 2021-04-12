@@ -66,49 +66,41 @@ $this->params['breadcrumbs'][] = (string) $model;
                             [
                             'attribute' => 'performance',
                             'format' => 'raw',
-                            'value' => $model->getPerformance(),
-                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            'value' => $model->getPerformance()
                         ],
                         [
                             'attribute' => 'skill',
                             'format' => 'raw',
-                            'value' => $model->getSkills(),
-                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            'value' => $model->getSkills()
                         ],
                         [
                             'attribute' => 'hardwork',
                             'format' => 'raw',
-                            'value' => $model->getHardwork(),
-                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            'value' => $model->getHardwork()
                         ],
                         [
                             'attribute' => 'communication',
                             'format' => 'raw',
-                            'value' => $model->getCommunication(),
-                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            'value' => $model->getCommunication()
                         ],
                         [
                             'attribute' => 'punctuality',
                             'format' => 'raw',
-                            'value' => $model->getPunctuality(),
-                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            'value' => $model->getPunctuality()
                         ],
                         [
                             'attribute' => 'manegerial_ability',
                             'format' => 'raw',
-                            'value' => $model->getManegerialAbility(),
-                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            'value' => $model->getManegerialAbility()
                         ],
                         [
                             'attribute' => 'attitude',
                             'format' => 'raw',
-                            'value' => $model->getAttitude(),
-                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            'value' => $model->getAttitude()
                         ],
                         [
                             'attribute' => 'rating',
                             'format' => 'raw',
-                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin(),
                             'value' => function ($data) {
                                 return $data->getOverallRate();
                             }
@@ -124,18 +116,15 @@ $this->params['breadcrumbs'][] = (string) $model;
 
                         [
                             'attribute' => 'others',
-                            'type' => 'html',
-                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            'type' => 'html'
                         ],
                         [
                             'attribute' => 'comment',
-                            'type' => 'html',
-                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            'type' => 'html'
                         ],
                         [
                             'attribute' => 'training_required',
-                            'type' => 'html',
-                            'visible' => $model->goal->user_id != Yii::$app->user->id && User::isAdmin()
+                            'type' => 'html'
                         ],
 
                         [
@@ -150,7 +139,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                         [
                             'attribute' => 'created_by_id',
                             'format' => 'raw',
-                            'value' => $model->getRelatedDataLink('created_by_id')
+                            'value' => $model->getRelatedDataLink('created_by_id'),
+                            'visible' => User::hasDepartment('HR') || User::hasRankGreaterThan(9000)
                         ],
                         'created_on:datetime'
                     ]
@@ -172,24 +162,23 @@ $this->params['breadcrumbs'][] = (string) $model;
 
     ?>
 
-     
-
+     <?php if( User::isAdmin() || User::hasDepartment('HR')) { ?>
       <div class="card">
 		<div class="card-body">
 			<div class="feedback-panel">
 
                 <?php
-                $this->context->startPanel();
-                $this->context->addPanel('Project Status', 'projectStatuses', 'ProjectStatus', $model, null, false);
-                $this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model, null, false);
-                $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model, null, false);
-                $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-                $this->context->endPanel();
-                ?>
+        $this->context->startPanel();
+        $this->context->addPanel('Project Status', 'projectStatuses', 'ProjectStatus', $model, null, false);
+        $this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model, null, false);
+        $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model, null, false);
+        $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+        $this->context->endPanel();
+        ?>
         </div>
 		</div>
 	</div>
-
+<?php }?>
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
     </div>

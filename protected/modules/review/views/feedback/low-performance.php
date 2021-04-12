@@ -30,6 +30,7 @@ use yii\widgets\Pjax;
         'id' => 'feedback-grid-view',
         'dataProvider' => $dataProvider,
         'exportable' => (User::isAdmin() || User::hasDepartment('HR')) ? true : false,
+        'emptyCell' => '',
         'filterModel' => $searchModel,
         'tableOptions' => [
             'class' => 'table table-bordered'
