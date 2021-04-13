@@ -67,8 +67,8 @@ use yii\data\ActiveDataProvider;
 use yii\db\Expression;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
-use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
+use app\modules\review\models\Feedback;
 
 /**
  * This is the model class for table "tbl_user".
@@ -2812,14 +2812,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $goal = Goal::find()->where([
             'user_id' => $this->id
         ])
-          ->orderBy('id DESC')
-          ->one();
-        $feedbacks = Feedback::find()->Where([
-            'goal_id' => $goal->id
-        ]);
-        return $feedbacks;
+        ->orderBy('id DESC')
+        ->one();
+        if ($goal) {
+            $feedbacks = Feedback::find()->Where([
+                'goal_id' => $goal->id
+            ]);
+            return $feedbacks;
+        }
+        return null;
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
