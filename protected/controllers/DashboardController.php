@@ -76,7 +76,7 @@ class DashboardController extends TController
                     'duration' => 1
                 ])
             ];
-            $items['releases'] = [
+            $items['releases-today'] = [
                 'label' => 'My Releases',
                 'url' => Url::toRoute('/pms/release-sheet-item/today')
             ];

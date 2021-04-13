@@ -53,9 +53,7 @@ if (defined('ENABLE_LDAP') && User::isAdmin()) {
   </div>
 	</div>
 
-	
 
-<?= TodoFormListWidget::widget(['page' => 5]); ?>
 	<div class="clearfix"></div>
 <?php
 echo TDashboard::widget([

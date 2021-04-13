@@ -2163,7 +2163,7 @@ class Project extends \app\components\TActiveRecord
                 continue;
             }
 
-            $status = $team->user->getPmsLastProjectStatus();
+            $status = $team->getLastWorkDay();
 
             if ($status != null) {
 
