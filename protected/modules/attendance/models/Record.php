@@ -905,8 +905,8 @@ class Record extends \app\components\TActiveRecord
                 // out for longer time than 45 minutes
                 $to = $event->user->email;
                 $sub = '[Attendance]' . "Longer break - " . $event->user;
-                $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/break-report.php', [
-                    'event' => $event,
+                $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/break-over.php', [
+                    'events' => $event->previousEvents
                 ]);
                 EmailQueue::add([
                     'to' => $to,
