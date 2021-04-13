@@ -1,6 +1,5 @@
 <?php
    /* @var $this yii\web\View */
-   /* @var $user common\models\User */
    ?>
 <?php $date = date("Y-m-d");?>
 <tr>
@@ -16,15 +15,13 @@
             </tr>
          </thead>
          <tbody>
-            <?php 
-               foreach($events as $event) {   
-               ?>
+  
             <tr>
                <td><?php echo $event->user->linkify(null,true); ?></td>
                <td><?php echo $event->getType(); ?></td>
                <td><?php echo date('H:i a',strtotime($event->time)); ?></td>
             </tr>
-            <?php } ?>
+
          </tbody>
       </table>
    </td>
