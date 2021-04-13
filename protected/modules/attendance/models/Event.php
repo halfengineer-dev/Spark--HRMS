@@ -426,7 +426,8 @@ class Event extends \app\components\TActiveRecord
     public function getPreviousEvents()
     {
         $query = self::find()->where([
-            'user_id' => $this->user_id
+            'user_id' => $this->user_id,
+            'date' => $this->date
         ])->andWhere([
             'not in',
             'id',
