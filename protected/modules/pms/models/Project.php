@@ -1464,11 +1464,24 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
-    public function getOpenTasksCount()
+    public function getOpenTasks()
     {
         $query = $this->getTasks()->andWhere([
-            'state_id' => Task::STATE_INPROGRESS
+            'in',
+            'state_id',
+            [
+                Task::STATE_NEW,
+                Task::STATE_INPROGRESS,
+                Task::STATE_ASSIGNED
+            ]
         ]);
+
+        return $query;
+    }
+
+    public function getOpenTasksCount()
+    {
+        $query = $this->getOpenTasks();
 
         return $query->count();
     }
@@ -2139,7 +2152,7 @@ class Project extends \app\components\TActiveRecord
                 continue;
             }
 
-            $projectTaskTime = $this->getTasks()
+            $projectTaskTime = $this->getOpenTasks()
                 ->andWhere([
                 'assign_to_id' => $team->user_id
             ])
