@@ -219,8 +219,11 @@ class CalendarController extends TController
         $events = [];
 
         foreach ($records->each() as $record) {
-            if ($record->state_id == Record::STATE_ABSENT || $record->state_id == Record::STATE_OFFICIAL_OFF || $record->state_id == Record::STATE_WEEKLY_OFF) {
+            if ($record->state_id == Record::STATE_ABSENT ) {
                 $color = '#e55957';
+            } 
+            elseif ( $record->state_id == Record::STATE_OFFICIAL_OFF || $record->state_id == Record::STATE_WEEKLY_OFF) {
+                $color = '#0033ee';
             } elseif ($record->state_id == Record::STATE_LEAVE || $record->state_id == Record::STATE_HALFDAY || $record->state_id == Record::STATE_UNAPPROVED_HD || $record->state_id == Record::STATE_EPSL) {
                 $color = '#f0ad4e';
             } elseif ($record->state_id == Record::STATE_PRESENT || $record->state_id == Record::STATE_SHORTLEAVE || $record->state_id == Record::STATE_EXTRA_PAYABLE || $record->state_id == Record::STATE_EPH) {
