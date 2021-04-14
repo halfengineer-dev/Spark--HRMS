@@ -498,12 +498,14 @@ class Team extends \app\components\TActiveRecord
 
     public function afterDelete()
     {
+        parent::afterDelete();
+
         $platforms = $this->project->getProjectPlatforms()
             ->active()
             ->all();
         foreach ($platforms as $platform) {
             Node::removeMember($platform->repo_url, $this->user);
         }
-        return parent::afterDelete();
+        return true;
     }
 }
