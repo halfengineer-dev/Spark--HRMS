@@ -2165,11 +2165,11 @@ class Project extends \app\components\TActiveRecord
 
             $status = $team->getLastWorkDay();
 
-            if ($status != null) {
+            if ($status != 'never') {
 
-                self::log('Last Worked on ' . $status->date);
+                self::log('Last Worked on ' . $status);
 
-                if (strtotime($status->date) > $time15Days) {
+                if (strtotime($status) > $time15Days) {
                     continue;
                 }
             }
