@@ -43,7 +43,7 @@ class Event extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->getType();
+        return (string) $this->user . ':' . $this->getType() . ':' . date('Y-m-d', strtotime($this->date)) . ' ' . date('H:i a', strtotime($this->time));
     }
 
     public static function getTypeOptions()
