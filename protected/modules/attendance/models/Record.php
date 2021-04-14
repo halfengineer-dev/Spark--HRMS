@@ -907,7 +907,7 @@ class Record extends \app\components\TActiveRecord
                 $to = $event->user->email;
                 $sub = '[Attendance]' . "Longer break - " . $event->user;
                 $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/break-over.php', [
-                    'events' => ArrayHelper::merge($event, $event->previousEvents)
+                    'events' => array_merge($event, $event->previousEvents)
                 ]);
                 EmailQueue::add([
                     'to' => $to,

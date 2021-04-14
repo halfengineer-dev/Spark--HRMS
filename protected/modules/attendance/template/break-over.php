@@ -9,6 +9,7 @@
        <table  cellspacing="0" cellpadding="0" border="1" class="release_sheet">
          <thead>
             <tr>
+               <th>Event</th>
                <th>User</th>
                <th>Event Type</th>
                <th>Event Time</th>
@@ -19,6 +20,7 @@
                foreach($events as $event) {   
                ?>
             <tr>
+            <td><?php echo $event->linkify(null,true); ?></td>
                <td><?php echo $event->user->linkify(null,true); ?></td>
                <td><?php echo $event->getType(); ?></td>
                <td><?php echo date('H:i a',strtotime($event->time)); ?></td>
