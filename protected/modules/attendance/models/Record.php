@@ -20,6 +20,7 @@ use yii\data\ActiveDataProvider;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\Department;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -906,7 +907,7 @@ class Record extends \app\components\TActiveRecord
                 $to = $event->user->email;
                 $sub = '[Attendance]' . "Longer break - " . $event->user;
                 $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/break-over.php', [
-                    'events' => $event->previousEvents
+                    'events' => ArrayHelper::merge($event, $event->previousEvents)
                 ]);
                 EmailQueue::add([
                     'to' => $to,
