@@ -310,8 +310,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Types'), '//target/type', 'envelope-o', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Goals'), '//target/goal', 'tasks', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Records'), '//target/record', 'money', User::hasRankGreaterThan(9000)),
-                self::addMenu(\Yii::t('app', 'Summary'), '//target/report/summary', 'tasks', User::hasRankGreaterThan(9000)),
-                self::addMenu(\Yii::t('app', 'All Reports'), '//target/goal/report-all', 'tasks', User::hasRankGreaterThan(9000))
+                self::addMenu(\Yii::t('app', 'Summary'), '//target/report/summary', 'tasks', User::hasRankGreaterThan(9000))
             ]);
         }
 
