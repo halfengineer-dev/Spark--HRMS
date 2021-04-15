@@ -895,14 +895,22 @@ class Record extends \app\components\TActiveRecord
 
             $query = Event::find()->where([
                 'user_id' => $event->user_id,
+                'date' => date('Y-m-d')
+            ]);
+
+            $firstEvent = $query->count() <= 1 ? true : false;
+
+            $query->andWhere([
                 'type_id' => Event::TYPE_OUT
-            ])->andWhere([
+            ]);
+
+            $query->andWhere([
                 '>=',
                 'created_on',
                 date("Y-m-d H:i:s", strtotime('-45 minutes'))
             ]);
 
-            if ($query->count() == 0) {
+            if (! $firstEvent && $query->count() == 0) {
                 // out for longer time than 45 minutes
                 $to = $event->user->email;
                 $sub = '[Attendance]' . "Longer break - " . $event->user;
