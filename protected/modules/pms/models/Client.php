@@ -126,9 +126,9 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             if (empty($this->created_by_id)) {
                 $this->created_by_id = User::getCurrentUser();
             }
-            if (empty($this->created_on)) {
-                $this->created_on = date('Y-m-d H:i:s');
-            }
+            // if (empty($this->created_on)) {
+            $this->created_on = date('Y-m-d H:i:s');
+            // }
         } else {}
         return parent::beforeValidate();
     }
