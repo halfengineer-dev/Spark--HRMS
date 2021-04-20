@@ -206,7 +206,7 @@ class ClaimController extends TController
 
         $model = new Claim();
         $model->loadDefaultValues();
-        $model->state_id = Claim::STATE_ACTIVE;
+        $model->state_id = Claim::STATE_SUBMITTED;
 
         $model->title = $old->title;
 
