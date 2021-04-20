@@ -374,7 +374,7 @@ class PackageController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -417,7 +417,7 @@ class PackageController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -431,7 +431,7 @@ class PackageController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [

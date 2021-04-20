@@ -12,11 +12,10 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_benefit-grid"])?>
 <?php Pjax::begin(['id'=>'benefit-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'benefit-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -24,13 +23,6 @@ echo TGridView::widget([
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             'title',
             /* 'description:html',*/
@@ -45,13 +37,13 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-//             [
-//                 'attribute' => 'type_id',
-//                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
-//                 'value' => function ($data) {
-//                     return $data->getType();
-//                 }
-//             ],
+            // [
+            // 'attribute' => 'type_id',
+            // 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+            // 'value' => function ($data) {
+            // return $data->getType();
+            // }
+            // ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
@@ -60,43 +52,12 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-
-
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>',
-                'template' => '{view}',
-               ]
-        ] 
+                'template' => '{view}'
+            ]
+        ]
     ]);
-?>
+    ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_benefit-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#benefit-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['benefit/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#benefit-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
-

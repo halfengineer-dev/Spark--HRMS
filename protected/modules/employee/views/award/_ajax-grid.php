@@ -31,11 +31,11 @@ if (! empty($menu))
             'id',
             'title',
             /* 'content:html',*/
-            /*[
+            [
 				'attribute' => 'employee_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('employee_id');  },
-				],*/
+				],
             [
 				'attribute' => 'type_id',
 				'format'=>'raw',

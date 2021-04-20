@@ -178,7 +178,7 @@ class FineController extends TController
 
         $model = new Fine();
         $model->loadDefaultValues();
-        $model->state_id = Fine::STATE_ACTIVE;
+        $model->state_id = Fine::STATE_PENDING;
 
         $model->title = $old->title;
 
@@ -277,7 +277,7 @@ class FineController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -320,7 +320,7 @@ class FineController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -334,7 +334,7 @@ class FineController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [

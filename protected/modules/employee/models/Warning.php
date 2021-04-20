@@ -485,4 +485,18 @@ class Warning extends \app\components\TActiveRecord
         }
         return parent::isAllowed();
     }
+    
+    public function getSimilar()
+    {
+        $query = self::find()->where([
+            'type_id' => $this->type_id
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+        return $query;
+    }
 }

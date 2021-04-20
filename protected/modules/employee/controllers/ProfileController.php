@@ -313,7 +313,7 @@ class ProfileController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -358,7 +358,7 @@ class ProfileController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -372,7 +372,7 @@ class ProfileController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -391,7 +391,7 @@ class ProfileController extends TController
                             // 'visible' => User::isAdmin ()
                         );
 
-                        $this->menu['add'] = [
+                        $this->menu['identity/add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span> Add Entities',
                             'title' => Yii::t('app', 'add'),
 
@@ -400,7 +400,7 @@ class ProfileController extends TController
                                 'id' => $model->id
                             ]
                         ];
-                        $this->menu['update'] = [
+                        $this->menu['profile/update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             

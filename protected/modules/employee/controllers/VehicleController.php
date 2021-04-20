@@ -281,6 +281,7 @@ class VehicleController extends TController
         $model->state_id = Vehicle::STATE_ACTIVE;
         $model->title = $old->title;
         $model->vehicle_no = $old->vehicle_no;
+        $model->user_id = $old->user_id;
         $model->description = $old->description;
         $model->type_id = $old->type_id;
         $model->company_id = $old->company_id;
@@ -369,7 +370,7 @@ class VehicleController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -389,7 +390,7 @@ class VehicleController extends TController
                         ],
                         'visible' => User::isAdmin() || User::hasDepartment("HR")
                     ];
-                    $this->menu['unlock'] = [
+                    $this->menu['un-lock'] = [
                         'label' => '<span class="fa fa-unlock"></span> Unlock',
                         'title' => Yii::t('app', 'Unlock'),
                         'url' => [
@@ -397,7 +398,7 @@ class VehicleController extends TController
                         ],
                         'visible' => User::isAdmin() || User::hasDepartment("HR")
                     ];
-                    $this->menu['export'] = [
+                    $this->menu['export-pdf'] = [
                         'label' => '<span class="fa fa-file-pdf-o"></span> Export',
                         'title' => Yii::t('app', 'Pdf'),
                         'url' => [
@@ -420,7 +421,7 @@ class VehicleController extends TController
                 break;
             case 'update':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -434,7 +435,7 @@ class VehicleController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
