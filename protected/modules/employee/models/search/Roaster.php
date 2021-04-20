@@ -83,7 +83,7 @@ class Roaster extends RoasterModel
      */
     public function search($params)
     {
-        $query = RoasterModel::find()->alias('r')->joinWith('user as u');
+        $query = RoasterModel::find()->alias('r')->joinWith('user as u')->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -108,8 +108,7 @@ class Roaster extends RoasterModel
             'r.no_saturday_working' => $this->no_saturday_working,
             'r.type_id' => $this->type_id,
             'r.state_id' => $this->state_id,
-            'r.manager_id' => $this->manager_id,
-            'r.created_by_id' => $this->created_by_id
+            'r.manager_id' => $this->manager_id
         ]);
 
         $query->andFilterWhere([
@@ -153,6 +152,11 @@ class Roaster extends RoasterModel
             'like',
             'r.is_on_site',
             $this->is_on_site
+        ])
+        ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
         ])
             ->andFilterWhere([
             'like',

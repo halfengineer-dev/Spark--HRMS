@@ -32,17 +32,15 @@ if (! empty($menu))
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-           // 'title',
+            // 'title',
             /* 'content:html', */
-            /*
-             * [
-             * 'attribute' => 'employee_id',
-             * 'format' => 'raw',
-             * 'value' => function ($data) {
-             * return $data->getRelatedDataLink('employee_id');
-             * }
-             * ],
-             */
+            [
+                'attribute' => 'employee_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('employee_id');
+                }
+            ],
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,

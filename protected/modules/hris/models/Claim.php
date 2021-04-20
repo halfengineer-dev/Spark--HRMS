@@ -512,4 +512,17 @@ class Claim extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    public function getSimilar()
+    {
+        $query = self::find()->where([
+            'benefit_id' => $this->benefit_id
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+        return $query;
+    }
 }

@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
          <?php
 
-echo \app\components\TDetailView::widget([
+        echo \app\components\TDetailView::widget([
             'id' => 'vehicle-detail-view',
             'model' => $model,
             'options' => [
@@ -66,17 +66,17 @@ echo \app\components\TDetailView::widget([
             ]
         ])?>
          <?php  echo $model->description;?>
-         <?php
-
-             echo UserAction::widget([
-            'model' => $model,
-            'attribute' => 'state_id',
-            'states' => $model->getStateOptions(),
-            'visible' => User::isAdmin() || User::hasDepartment("HR")
-        ]);
-        ?>
       </div>
 	</div>
+	 <?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions(),
+    'visible' => User::isAdmin() || User::hasDepartment("HR")
+]);
+?>
 	<div class="card">
 		<div class="card-body">
 			<div class="vehicle-panel">
