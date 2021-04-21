@@ -42,7 +42,8 @@ class BankController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -56,8 +57,7 @@ class BankController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
-                            'mass'
+                            'ajax'
                         ],
                         'allow' => true,
                         'groups' => [

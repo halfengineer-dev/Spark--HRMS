@@ -302,6 +302,11 @@ class Post extends \app\components\TActiveRecord
             'User',
             'id'
         ];
+        $relations['company_id'] = [
+            'companies',
+            'Company',
+            'id'
+        ];
         $relations['type_id'] = [
             'type',
             'Category',

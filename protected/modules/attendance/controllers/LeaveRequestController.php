@@ -664,6 +664,14 @@ class LeaveRequestController extends TController
                         'visible' => User::isAdmin()
                     ];
                     if ($model != null) {
+                            $this->menu['cancel'] = array(
+                                'label' => 'Cancel Leave',
+                                'title' => Yii::t('app', 'Cancel Leave'),
+                                'url' => $model->getUrl('cancel'),
+                                'class' => 'btn btn-danger',
+                                'visible' => $model->state_id == LeaveRequest::STATE_PENDING
+                            );
+                        
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),

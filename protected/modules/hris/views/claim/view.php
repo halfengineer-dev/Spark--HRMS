@@ -2,6 +2,7 @@
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use function GuzzleHttp\default_user_agent;
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\Claim */
 
@@ -92,11 +93,15 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="claim-panel">
 
 <?php
+if (User::isAdmin() || User::hasDepartment('HR')) {
+    $this->context->startPanel();
+    $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+    $this->context->addPanel('Files', 'files', 'files', $model /* ,null,true */);
+    $this->context->endPanel();
+}
 $this->context->startPanel();
-$this->context->addPanel('Similar', 'similar', 'Claim', $model, null, false);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'files', $model /* ,null,true */);
-
 $this->context->endPanel();
 ?>
 				</div>

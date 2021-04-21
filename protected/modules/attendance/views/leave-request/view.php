@@ -68,14 +68,6 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
-    
-    <?php
-    if ($model->state_id == LeaveRequest::STATE_PENDING) {
-        echo Html::a('Cancel Leave', $model->getUrl('cancel'), [
-            'class' => 'btn btn-danger pull-right'
-        ]);
-    }
-    ?>
 </div>
 			</div>
 		</div>
