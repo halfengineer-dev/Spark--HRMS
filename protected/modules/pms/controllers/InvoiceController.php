@@ -265,8 +265,6 @@ class InvoiceController extends TController
         $model->loadDefaultValues();
         $model->state_id = Invoice::STATE_DRAFT;
 
-        $model->amount = $old->amount;
-
         $model->currency_type_id = $old->currency_type_id;
 
         $model->type_id = $old->type_id;

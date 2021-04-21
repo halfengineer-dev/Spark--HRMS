@@ -13,7 +13,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_company-grid"])?>
 <?php Pjax::begin(['id'=>'company-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -29,13 +28,6 @@ use yii\widgets\Pjax;
             'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'logo_file',
@@ -102,32 +94,3 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_company-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#company-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['company/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#company-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
-

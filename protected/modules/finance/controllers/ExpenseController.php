@@ -384,7 +384,7 @@ class ExpenseController extends TController
 
             case 'add':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -427,7 +427,7 @@ class ExpenseController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -441,7 +441,7 @@ class ExpenseController extends TController
             default:
             case 'view':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -456,7 +456,7 @@ class ExpenseController extends TController
                             'url' => $model->getUrl('transaction')
                             // 'visible' => User::isAdmin ()
                         );
-                        $this->menu['cheque'] = array(
+                        $this->menu['cheque/add'] = array(
                             'label' => '<span class="glyphicon glyphicon-plus">Cheque</span>',
                             'title' => Yii::t('app', 'Cheque'),
                             'url' => [

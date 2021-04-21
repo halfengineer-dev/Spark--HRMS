@@ -264,7 +264,7 @@ class SettingController extends TController
         switch (\Yii::$app->controller->action->id) {
             case 'index':
                 {
-                    $this->menu['add'] = array(
+                    $this->menu['updateconfig'] = array(
                         'label' => '<span class="fa fa-download"></span>',
                         'title' => Yii::t('app', 'Update'),
                         'url' => [

@@ -222,7 +222,7 @@ class LoginHistoryController extends TController
                 break;
             default:
                 {
-                    $this->menu['rule'] = array(
+                    $this->menu['security/rule/add-history'] = array(
                         'label' => '<span class=" glyphicon glyphicon-cog"></span>',
                         'title' => Yii::t('app', 'Add Rule'),
                         'url' => [

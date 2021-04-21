@@ -257,7 +257,7 @@ class SearchController extends TController
         switch ($this->action->id) {
             case 'add':
                 {
-                    $this->menu[] = array(
+                    $this->menu['index'] = array(
                         'label' => Yii::t('app', 'Manage'),
                         'url' => array(
                             'index'
@@ -269,7 +269,7 @@ class SearchController extends TController
             default:
             case 'view':
                 {
-                    $this->menu[] = array(
+                    $this->menu['index'] = array(
                         'label' => '<span class="glyphicon glyphicon-list"></span>Manage',
                         'title' => 'Manage',
                         'url' => array(
@@ -279,7 +279,7 @@ class SearchController extends TController
                     );
 
                     if ($model != null)
-                        $this->menu[] = array(
+                        $this->menu['update'] = array(
                             'label' => Yii::t('app', 'Update'),
                             'url' => array(
                                 'update',

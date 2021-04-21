@@ -400,7 +400,7 @@ class RelieveController extends TController
                             'url' => $model->getUrl('feedback')
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['clone'] = array(
+                        $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
@@ -408,7 +408,7 @@ class RelieveController extends TController
                                 'id' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()
-                        );
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

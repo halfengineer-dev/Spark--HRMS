@@ -609,7 +609,7 @@ class RecordController extends TController
                 break;
             case 'export':
                 {
-                    $this->menu['index'] = [
+                    $this->menu['export'] = [
                         'label' => '<i class="fa fa-print"></i> ' . Yii::t('app', 'Export'),
                         'title' => 'Export',
                         'url' => [
