@@ -361,7 +361,7 @@ ul.pagination {
     color: #fff;
     border-radius: 0;
     display: block;
-    padding: 6px 15px;
+    padding: 6px 15px !important;
 }
 .side-navigation>li>a:hover,
 .side-navigation>li>a:active {
@@ -2463,4 +2463,8 @@ div#attendance-grid-view table td {
 .state-overview .col-sm-6:nth-child(3) a section.green
 {
 	background-color:#1fae66 !important;
+}
+.nav-stacked > li + li {
+    margin-top: 0 !important;
+    margin-left: 0;
 }

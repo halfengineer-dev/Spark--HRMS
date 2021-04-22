@@ -60,6 +60,7 @@ class ProfileController extends TController
                             'view',
                             'update',
                             'export-pdf',
+                            'user-confirmation',
                             'ajax'
                         ],
                         'allow' => true,
@@ -141,6 +142,30 @@ class ProfileController extends TController
         $mpdf->WriteHTML($html);
         $mpdf->Output($title . '.pdf', 'I');
         exit();
+    }
+
+    public function actionUserConfirmation()
+    {
+        $searchModel = new ProfileSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->joinWith('user as u')
+            ->where([
+            '=',
+            'DATE(joining_date)',
+            date('Y-m-d', strtotime("-3 months"))
+        ])
+            ->andWhere([
+            'in',
+            'u.state_id',
+            [
+                User::STATE_ACTIVE
+            ]
+        ]);
+        $this->updateMenuItems();
+        return $this->render('user-confirmation', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
     }
 
     /**
@@ -403,13 +428,12 @@ class ProfileController extends TController
                         $this->menu['profile/update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            
-                            
+
                             'url' => [
                                 'profile/update',
                                 'id' => $model->id
-                            ],
-                            
+                            ]
+
                             // 'visible' => User::isAdmin ()
                         ];
 
