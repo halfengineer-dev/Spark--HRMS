@@ -54,7 +54,6 @@ class SkillController extends TController
                             'index',
                             'add',
                             'view',
-                            'update',
                             'view'
                         ],
                         'allow' => true,
@@ -67,6 +66,7 @@ class SkillController extends TController
                         'actions' => [
                             'my',
                             'add',
+                            'update',
                             'ajax'
                         ],
                         'allow' => true,

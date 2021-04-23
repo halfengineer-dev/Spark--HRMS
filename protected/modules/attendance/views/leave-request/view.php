@@ -93,7 +93,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php
 if (User::hasRankGreaterThan(500)) {
     $this->context->startPanel();
-    $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
     $this->context->addPanelUrl('Leaves - Last 30 days', Url::toRoute([
         'leave-request/monthwise-leave',
         'id' => $model->id,
@@ -115,6 +114,7 @@ if (User::hasRankGreaterThan(500)) {
         "month" => 12
     ]));
     $this->context->addPanel('Team Leaves', 'teamLeaves', 'LeaveRequest', $model, null, false);
+    $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
     $this->context->endPanel();
 }
 ?>

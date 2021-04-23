@@ -45,13 +45,16 @@ class Post extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
+    
+    const STATE_COMPLETED = 3;
 
     public static function getStateOptions()
     {
         return [
             self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DELETED => "Deleted",
+            self::STATE_COMPLETED => "Completed"
         ];
     }
 
@@ -66,7 +69,8 @@ class Post extends \app\components\TActiveRecord
         $list = [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DELETED => "danger",
+            self::STATE_COMPLETED => "success",
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -78,7 +82,8 @@ class Post extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DELETED => "Deleted",
+            self::STATE_COMPLETED => "Completed"
         ];
     }
 

@@ -13,7 +13,6 @@ use yii\widgets\Pjax;
 
 ?>
 <?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'feed-pjax-grid']); ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk-delete"])?>
     <?php
 
     echo TGridView::widget([
@@ -24,12 +23,6 @@ use yii\widgets\Pjax;
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
             'id',
             'content:html',
             'user_ip',

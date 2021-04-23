@@ -23,7 +23,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'skill-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'skill-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -52,7 +52,7 @@ echo TGridView::widget([
                 'value' => function ($model) {
 
                     return Progress::widget([
-                        'percent' => $model->level_id,
+                        'percent' => ($model->level_id) * 10,
                         'label' => $model->level_id,
                         'barOptions' => [
                             'class' => $model->getProgressContext()
@@ -61,7 +61,13 @@ echo TGridView::widget([
                 }
             ],
             'created_on:datetime',
-
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
             [
                 'class' => 'app\components\grid\TSmartActionColumn',
                 'header' => '<a>Actions</a>',
