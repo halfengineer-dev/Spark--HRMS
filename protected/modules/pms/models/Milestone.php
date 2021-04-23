@@ -480,6 +480,20 @@ class Milestone extends \app\components\TActiveRecord
                         return false;
                     break;
                 case self::STATE_COMPLETED:
+                    $tasksCount = $this->getTask()
+                        ->andWhere([
+                        'in',
+                        'state_id',
+                        [
+                            Task::STATE_ASSIGNED,
+                            Task::STATE_INPROGRESS
+                        ]
+                    ])
+                        ->count();
+                    if ($tasksCount > 0) {
+                        $this->addError('title', 'You cannot mark the milestone completed as there is Assigned/In-progress tasks there');
+                        return false;
+                    }
                     if ($this->getInvoices()->count() == 0) {
                         Yii::$app->response->redirect([
                             'pms/invoice/add',
