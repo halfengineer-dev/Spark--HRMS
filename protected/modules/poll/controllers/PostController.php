@@ -75,7 +75,8 @@ class PostController extends TController
                         'actions' => [
                             'response',
                             'view',
-                            'thankyou'
+                            'thankyou',
+                            'quit-responses'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -542,6 +543,7 @@ class PostController extends TController
 
     public function actionResponse($id)
     {
+        $question = $this->findModel($id);
         $response = Response::findOne([
             'question_id' => $id,
             'created_by_id' => \Yii::$app->user->id
@@ -553,7 +555,11 @@ class PostController extends TController
             $model = new Response();
             $model->state_id = Response::STATE_ACTIVE;
         }
-
+        if ($question->state_id == Post::STATE_COMPLETED) {
+            return $this->redirect([
+                'quit-responses'
+            ]);
+        }
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'question_id' => Post::class
@@ -586,6 +592,11 @@ class PostController extends TController
     public function actionThankyou()
     {
         return $this->render('thankyou');
+    }
+
+    public function actionQuitResponses()
+    {
+        return $this->render('response');
     }
 }
 

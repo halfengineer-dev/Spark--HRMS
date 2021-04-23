@@ -50,11 +50,6 @@ echo \app\components\TDetailView::widget([
 			'value' => $model->getType(),
 			],*/
             [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'value' => $model->getStateBadge()
-            ],
-            [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('created_by_id')

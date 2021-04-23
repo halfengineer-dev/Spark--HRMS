@@ -36,19 +36,9 @@ echo \app\components\TDetailView::widget([
             'id',
             'title',
             'rank_id',
-            [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'value' => $model->getStateBadge()
-            ],
             'created_on:datetime'
         ]
     ])?>
-
-
-<?php  ?>
-
-
 
 		</div>
 	</div>

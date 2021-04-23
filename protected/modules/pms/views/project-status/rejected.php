@@ -31,7 +31,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 	<div class="card">
 		<div class="card-body">
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_project-status-grid"])?>
 <?php Pjax::begin(['id'=>'project-status-pjax-grid']); ?>
     <?php
 
@@ -43,13 +42,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'project_id',
@@ -96,34 +88,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_project-status-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#project-status-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['project-status/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#project-status-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 		</div>
 	</div>
 </div>

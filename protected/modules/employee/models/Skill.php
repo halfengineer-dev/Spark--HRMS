@@ -246,6 +246,13 @@ class Skill extends \app\components\TActiveRecord
         }
         return $context;
     }
+    
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), [
+             'id' => 'created_by_id'
+        ]);
+    }
      
     public static function getHasOneRelations()
     {
@@ -253,6 +260,11 @@ class Skill extends \app\components\TActiveRecord
         $relations['employee_id'] = [
             'employee',
             'Profile',
+            'id'
+        ];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
             'id'
         ];
         $relations['skill_id'] = [
@@ -359,7 +371,7 @@ class Skill extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
+        if (User::hasDepartment('HR') || User::hasRankGreaterThan('1000')) {
             return true;
         }
         return parent::isAllowed();

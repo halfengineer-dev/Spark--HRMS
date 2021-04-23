@@ -431,7 +431,9 @@ class VehicleController extends TController
                     ];
                 }
                 break;
-
+            case 'my':
+                {}
+                break;
             default:
             case 'view':
                 {
