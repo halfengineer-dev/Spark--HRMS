@@ -12,17 +12,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php
-if (User::isAdmin()) {
-    echo MassAction::widget([
-        'url' => Url::toRoute([
-            'project-platform/mass'
-        ]),
-        'grid_id' => 'project-platform-grid-view',
-        'pjax_grid_id' => 'project-platform-pjax-grid'
-    ]);
-}
-?>
 <?php Pjax::begin(['id'=>'project-platform-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -34,13 +23,6 @@ if (User::isAdmin()) {
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'type_id',

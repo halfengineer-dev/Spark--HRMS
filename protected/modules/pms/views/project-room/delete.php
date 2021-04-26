@@ -47,7 +47,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             			],
          ],
          ]) ?>
-         <?php  ?>
+        
          <?php          $form = TActiveForm::begin([
          'id'	=> 'project-room-form',
          'options'=>[

@@ -180,7 +180,8 @@ class Skill extends \app\components\TActiveRecord
             'employee_id' => Yii::t('app', 'Employee'),
             'skill_id' => Yii::t('app', 'Skill'),
             'level_id' => Yii::t('app', 'Level'),
-            'created_on' => Yii::t('app', 'Created On')
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
 

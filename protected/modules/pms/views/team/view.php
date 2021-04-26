@@ -43,9 +43,17 @@ echo \app\components\TDetailView::widget([
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('user_id' , true)
             ],
-            'role_id',
+            [
+                'attribute' => 'role_id',
+                'format' => 'raw',
+                'value' => $model->user->role->title
+            ],
             'created_on:datetime',
-            'created_by_id'
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ],
         ]
     ])?>
 <?php

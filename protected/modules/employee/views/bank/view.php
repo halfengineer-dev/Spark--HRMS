@@ -46,7 +46,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             			],
          ],
          ]) ?>
-         <?php  ?>
+        
          <?php         echo UserAction::widget ( [
          'model' => $model,
          'attribute' => 'state_id',

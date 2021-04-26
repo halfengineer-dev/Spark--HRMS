@@ -33,7 +33,8 @@ class Skill extends SkillModel
             [
                 [
                     'created_on',
-                    'skill_id'
+                    'skill_id',
+                    'created_by_id'
                 ],
                 'safe'
             ]
@@ -64,7 +65,9 @@ class Skill extends SkillModel
      */
     public function search($params)
     {
-        $query = SkillModel::find();
+        $query = SkillModel::find()->alias('s')
+            ->joinWith('createdBy as cb')
+            ->joinWith('skill as sk');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -80,18 +83,28 @@ class Skill extends SkillModel
         }
 
         $query->andFilterWhere([
-            'employee_id' => $this->employee_id,
-            'skill_id' => $this->skill_id,
-            'level_id' => $this->level_id
+            's.employee_id' => $this->employee_id,
+            's.level_id' => $this->level_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            's.id',
             $this->id
-        ])->andFilterWhere([
+        ])
+            ->andFilterWhere([
             'like',
-            'created_on',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'sk.title',
+            $this->skill_id
+        ])
+            ->andFilterWhere([
+            'like',
+            's.created_on',
             $this->created_on
         ]);
 

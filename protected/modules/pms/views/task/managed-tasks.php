@@ -52,12 +52,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 ];
         },
         'columns' => [
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             'title',
             [

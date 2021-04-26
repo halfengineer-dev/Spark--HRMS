@@ -113,7 +113,7 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
         ])
             ->andFilterWhere([
             'like',
-            'cb.created_by_id',
+            'cb.full_name',
             $this->created_by_id
         ])
             ->andFilterWhere([

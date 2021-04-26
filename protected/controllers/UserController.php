@@ -756,27 +756,27 @@ class UserController extends TController
         switch (\Yii::$app->controller->action->id) {
             case 'index':
                 {
-                    $this->menu['add'] = array(
+                    $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
                         ],
                         'visible' => User::isAdmin() || User::hasDepartment('HR')
-                    );
+                    ];
                 }
                 break;
             case 'transfer':
             case 'add':
                 {
-                    $this->menu['index'] = array(
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
                         ],
                         'visible' => User::isAdmin()
-                    );
+                    ];
                 }
                 break;
             default:
@@ -784,7 +784,7 @@ class UserController extends TController
 
                 if ($model != null) {
                     if (User::isAdmin())
-                        $this->menu['shadow/session/login'] = array(
+                        $this->menu['shadow/session/login'] = [
                             'label' => '<span class="glyphicon glyphicon-refresh "></span> Shadow',
                             'title' => Yii::t('app', 'Login as ' . $model),
                             'url' => [
@@ -792,9 +792,9 @@ class UserController extends TController
                                 'id' => $model->id
                             ],
                     'visible' => User::isManager()
-                        );
+                        ];
 
-                    $this->menu['transfer'] = array(
+                    $this->menu['transfer'] = [
                         'label' => 'Work Transfer',
                         'title' => Yii::t('app', 'Work Transfer'),
                         'url' => [
@@ -803,7 +803,7 @@ class UserController extends TController
                             'softdelete' => true
                         ],
                         'visible' => User::isManager()
-                    );
+                    ];
                     // $this->menu['add-access-card'] = array(
                     // 'label' => '<span class="glyphicon glyphicon-plus"></span> Access Card',
                     // 'title' => Yii::t('app', 'Add Access Card'),
@@ -822,16 +822,16 @@ class UserController extends TController
                     // ],
                     // 'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan('1000')
                     // );
-                    $this->menu['employee/profile/view'] = array(
+                    $this->menu['employee/profile/view'] = [
                         'label' => '<span class="glyphicon glyphicon-eye-open"></span> Profile',
                         'title' => Yii::t('app', 'View Profile'),
                         'url' => [
                             '/employee/profile/view',
                             'id' => $model->id
-                        ]
-                        // 'visible' => User::isManager()
-                    );
-                    $this->menu['changepassword'] = array(
+                        ],
+                        'visible' => User::isAdmin() || User::hasDepartment('HR')
+                    ];
+                    $this->menu['changepassword'] = [
                         'label' => '<span class="glyphicon glyphicon-paste"></span>',
                         'title' => Yii::t('app', 'changepassword'),
                         'url' => [
@@ -840,31 +840,31 @@ class UserController extends TController
                         ],
 
                         'visible' => User::isManager()
-                    );
-                    $this->menu['update'] = array(
+                    ];
+                    $this->menu['update'] = [
                         'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                         'title' => Yii::t('app', 'Update'),
                         'url' => $model->getUrl('update'),
 
                         'visible' => User::isManager()
-                    );
+                    ];
 
-                    $this->menu['final-delete'] = array(
+                    $this->menu['final-delete'] = [
                         'label' => '<span class="glyphicon glyphicon-trash"></span>',
                         'title' => Yii::t('app', 'Final Delete'),
                         'url' => $model->getUrl('final-delete'),
 
                         'visible' => User::isAdmin()
-                    );
+                    ];
                 }
-                $this->menu['index'] = array(
+                $this->menu['index'] = [
                     'label' => '<span class="glyphicon glyphicon-list"></span>',
                     'title' => Yii::t('app', 'Manage'),
                     'url' => [
                         'index'
                     ],
                     'visible' => User::isManager()
-                );
+                ];
         }
     }
 }

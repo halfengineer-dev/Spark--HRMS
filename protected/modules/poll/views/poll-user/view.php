@@ -1,13 +1,22 @@
 <?php
-
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
 /* @var $model app\modules\poll\models\PollUser */
 
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Polls'), 'url' => ['/poll']];
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Poll Users'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = (string)$model;
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Polls'),
+    'url' => [
+        '/poll'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Poll Users'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
 ?>
 
 <div class="wrapper">
@@ -23,69 +32,71 @@ $this->params['breadcrumbs'][] = (string)$model;
 
 	<div class="card">
 		<div class="card-body">
-    <?php echo \app\components\TDetailView::widget([
-    	'id'	=> 'poll-user-detail-view',
+    <?php
+
+echo \app\components\TDetailView::widget([
+        'id' => 'poll-user-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
         'attributes' => [
             'id',
             [
-			'attribute' => 'poll_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('poll_id'),
-			],
+                'attribute' => 'poll_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('poll_id')
+            ],
             [
-			'attribute' => 'user_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('user_id'),
-			],
+                'attribute' => 'user_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('user_id')
+            ],
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
             [
-			'attribute' => 'type_id',
-			'value' => $model->getType(),
-			],
+                'attribute' => 'type_id',
+                'value' => $model->getType()
+            ],
             'created_on:datetime',
             [
-			'attribute' => 'created_by_id',
-			'format'=>'raw',
-			'value' => $model->getRelatedDataLink('created_by_id'),
-			],
-        ],
-    ]) ?>
-
-
-<?php  ?>
-
-
-		<?php				echo UserAction::widget ( [
-						'model' => $model,
-						'attribute' => 'state_id',
-						'states' => $model->getStateOptions ()
-				] );
-				?>
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ]
+        ]
+    ])?>
 
 		</div>
-</div>
- 
+	</div>
+
+
+		<?php
+
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
+
 
 
 	<div class="card">
-				<div class="card-body">
-					<div
-						class="poll-user-panel">
+		<div class="card-body">
+			<div class="poll-user-panel">
 
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
 				</div>
-				</div>
-			</div>
+		</div>
+	</div>
 
 
 

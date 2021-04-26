@@ -53,7 +53,6 @@ class SkillController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'view',
                             'view'
                         ],
                         'allow' => true,

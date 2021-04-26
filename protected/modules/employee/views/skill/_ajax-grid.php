@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\bootstrap\Progress;
 use yii\widgets\Pjax;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -66,7 +67,8 @@ if (! empty($menu))
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('created_by_id');
-                }
+                },
+                'visible' => User::isAdmin() || User::hasDepartment("HR")
             ],
             [
                 'class' => 'app\components\grid\TSmartActionColumn',

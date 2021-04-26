@@ -12,7 +12,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk-delete"])?>
 
 <?php
 
@@ -29,13 +28,6 @@ echo TGridView::widget([
         'class' => 'table table-bordered'
     ],
     'columns' => [
-        [
-            'name' => 'check',
-            'class' => 'yii\grid\CheckboxColumn',
-            'visible' => User::isAdmin()
-        ],
-        // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-        
         'id',
         [
             'attribute' => 'user_id',

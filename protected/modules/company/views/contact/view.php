@@ -48,7 +48,7 @@
             ],
                ],
             ]) ?>
-         <?php  ?>
+        
       </div>
    </div>
    <?php echo UserAction::widget ( [
