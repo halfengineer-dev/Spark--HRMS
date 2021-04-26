@@ -83,6 +83,13 @@ use app\models\User;
                 }
             ],
             [
+                'label' => 'Rating',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getLatestRating() ? $data->getLatestRating() : 0;
+                }
+            ],
+            [
                 'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'expense',
                 'format' => 'raw',

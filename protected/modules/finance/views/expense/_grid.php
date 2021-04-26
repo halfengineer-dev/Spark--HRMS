@@ -13,7 +13,6 @@ use app\modules\finance\models\Expense;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_expense-grid"])?>
 <?php Pjax::begin(['id'=>'expense-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -27,13 +26,6 @@ use app\modules\finance\models\Expense;
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             'title',
             [
@@ -100,32 +92,3 @@ use app\modules\finance\models\Expense;
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_expense-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#expense-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['expense/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#expense-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
-

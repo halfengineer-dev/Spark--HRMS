@@ -149,8 +149,6 @@ echo Highcharts::widget([
 ]);
 ?></div>
 </div>
-<?php  ?>
-
 </div>
 	</div>
 
@@ -172,7 +170,6 @@ $this->context->startPanel();
 $this->context->addPanel('Responses', 'responses', 'Response', $model /* ,null,true */);
 $this->context->addPanel('Users', 'users', 'PollUser', $model /* ,null,true */);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-
 $this->context->endPanel();
 ?>
 				</div>

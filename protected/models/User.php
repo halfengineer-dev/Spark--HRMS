@@ -2812,8 +2812,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $goal = Goal::find()->where([
             'user_id' => $this->id
         ])
-        ->orderBy('id DESC')
-        ->one();
+            ->orderBy('id DESC')
+            ->one();
         if ($goal) {
             $feedbacks = Feedback::find()->Where([
                 'goal_id' => $goal->id
@@ -2822,7 +2822,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return null;
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -3238,5 +3238,26 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $this->hasMany(GitMerge::className(), [
             'created_by_id' => 'id'
         ]);
+    }
+
+    public function getLatestRating()
+    {
+        $goal = Goal::find()->where([
+            'user_id' => $this->id
+        ])
+            ->orderBy('id DESC')
+            ->one();
+        if ($goal) {
+            $feedback = Feedback::find()->Where([
+                'goal_id' => $goal->id
+            ])
+                ->orderBy('id DESC')
+                ->one();
+            if ($feedback) {
+                $overall = intval(($feedback->skill + $feedback->hardwork + $feedback->performance + $feedback->attitude + $feedback->communication + $feedback->punctuality) / 6);
+                return $overall;
+            }
+        }
+        return null;
     }
 }

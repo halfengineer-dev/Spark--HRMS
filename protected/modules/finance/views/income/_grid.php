@@ -12,7 +12,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_income-grid"])?>
 <?php Pjax::begin(['id'=>'income-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -24,13 +23,6 @@ echo TGridView::widget([
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             'title',
             [
@@ -80,32 +72,3 @@ echo TGridView::widget([
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_income-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#income-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['income/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#income-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
-

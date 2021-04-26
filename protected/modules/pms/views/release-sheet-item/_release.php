@@ -42,13 +42,6 @@ use yii\widgets\Pjax;
         ],
         'enableRowClick' => false,
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             'release_date:date',
             'comment:html',

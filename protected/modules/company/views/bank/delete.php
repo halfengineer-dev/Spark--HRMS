@@ -52,7 +52,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             			],
          ],
          ]) ?>
-         <?php  ?>
+        
          <?php          $form = TActiveForm::begin([
          'id'	=> 'bank-form',
          'options'=>[

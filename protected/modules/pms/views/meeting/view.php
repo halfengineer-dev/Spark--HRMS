@@ -78,6 +78,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <?php  echo $model->description;?>
 
+		</div>
+	</div>
+	
 	<?php
 
 echo UserAction::widget([
@@ -88,9 +91,7 @@ echo UserAction::widget([
 ]);
 
 ?>
-
-		</div>
-	</div>
+	
 	<div class="card">
 		<div class="card-body">
 			<div class="meeting-panel">

@@ -60,7 +60,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'created_by_id',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('created_by_id')
+                    'value' => $model->getRelatedDataLink('created_by_id'),
+                    'visible' => User::isAdmin() || User::hasDepartment("HR")
                 ],
                 'created_on:datetime'
             ]

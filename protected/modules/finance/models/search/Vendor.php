@@ -33,8 +33,7 @@ class Vendor extends VendorModel
                 [
                     'id',
                     'type_id',
-                    'state_id',
-                    'created_by_id'
+                    'state_id'
                 ],
                 'integer'
             ],
@@ -48,7 +47,8 @@ class Vendor extends VendorModel
                     'bank_account',
                     'bank_ifsc',
                     'bank_name',
-                    'created_on'
+                    'created_on',
+                    'created_by_id'
                 ],
                 'safe'
             ]

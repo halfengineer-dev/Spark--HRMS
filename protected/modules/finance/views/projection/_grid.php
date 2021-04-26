@@ -15,7 +15,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_projection-grid"])?>
 <?php Pjax::begin(['id'=>'projection-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php echo TGridView::widget([
     	'id' => 'projection-grid-view',
@@ -23,13 +22,6 @@ use yii\widgets\Pjax;
         'filterModel' => $searchModel,
         'tableOptions'=>['class'=>'table table-bordered'],
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-           [ 
-								'name' => 'check',
-								'class' => 'yii\grid\CheckboxColumn',
-								'visible' => User::isAdmin () 
-						],
-
             'id',
             'date:date',
             'income',
@@ -59,32 +51,3 @@ use yii\widgets\Pjax;
         ],
     ]); ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_projection-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#projection-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['projection/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#projection-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
-

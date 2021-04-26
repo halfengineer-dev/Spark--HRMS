@@ -21,18 +21,47 @@ use app\modules\finance\models\Transaction as TransactionModel;
  */
 class Transaction extends TransactionModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'model_id', 'currency_id', 'type_id', 'state_id', 'created_by_id'], 'integer'],
-            [['title', 'account', 'ifsc', 'mobile', 'model_type', 'amount', 'remarks', 'response', 'transaction', 'created_on', 'completed_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'model_id',
+                    'currency_id',
+                    'type_id',
+                    'state_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'title',
+                    'account',
+                    'ifsc',
+                    'mobile',
+                    'model_type',
+                    'bank_id',
+                    'amount',
+                    'remarks',
+                    'response',
+                    'transaction',
+                    'created_on',
+                    'completed_on',
+                    'created_by_id'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -40,9 +69,12 @@ class Transaction extends TransactionModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -52,41 +84,94 @@ class Transaction extends TransactionModel
      */
     public function search($params)
     {
-        $query = TransactionModel::find();
+        $query = TransactionModel::find()->alias('t')->joinWith('createdBy as cb');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'model_id' => $this->model_id,
-            'currency_id' => $this->currency_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            't.model_id' => $this->model_id,
+            't.currency_id' => $this->currency_id,
+            't.type_id' => $this->type_id,
+            't.state_id' => $this->state_id,
+            't.bank_id' => $this->bank_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'account', $this->account])
-            ->andFilterWhere(['like', 'ifsc', $this->ifsc])
-            ->andFilterWhere(['like', 'mobile', $this->mobile])
-            ->andFilterWhere(['like', 'model_type', $this->model_type])
-            ->andFilterWhere(['like', 'amount', $this->amount])
-            ->andFilterWhere(['like', 'remarks', $this->remarks])
-            ->andFilterWhere(['like', 'response', $this->response])
-            ->andFilterWhere(['like', 'transaction', $this->transaction])
-            ->andFilterWhere(['like', 'created_on', $this->created_on])
-            ->andFilterWhere(['like', 'completed_on', $this->completed_on]);
+        $query->andFilterWhere([
+            'like',
+            't.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            't.title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            't.account',
+            $this->account
+        ])
+            ->andFilterWhere([
+            'like',
+            't.ifsc',
+            $this->ifsc
+        ])
+            ->andFilterWhere([
+            'like',
+            't.mobile',
+            $this->mobile
+        ])
+            ->andFilterWhere([
+            'like',
+            't.model_type',
+            $this->model_type
+        ])
+            ->andFilterWhere([
+            'like',
+            't.amount',
+            $this->amount
+        ])
+        ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            't.remarks',
+            $this->remarks
+        ])
+            ->andFilterWhere([
+            'like',
+            't.response',
+            $this->response
+        ])
+            ->andFilterWhere([
+            'like',
+            't.transaction',
+            $this->transaction
+        ])
+            ->andFilterWhere([
+            'like',
+            't.created_on',
+            $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            't.completed_on',
+            $this->completed_on
+        ]);
 
         return $dataProvider;
     }

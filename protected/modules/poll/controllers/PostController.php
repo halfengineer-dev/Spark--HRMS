@@ -74,7 +74,6 @@ class PostController extends TController
                     [
                         'actions' => [
                             'response',
-                            'view',
                             'thankyou',
                             'quit-responses'
                         ],
@@ -506,7 +505,7 @@ class PostController extends TController
                     if ($model != null) {
 
                         $this->menu['response'] = [
-                            'label' => '<span class="glyphicon glyphicon-pencil"> Response</span>',
+                            'label' => '<span class="glyphicon glyphicon-pencil">Response</span>',
                             'title' => Yii::t('app', 'Response'),
                             'url' => $model->getUrl('response')
                         ];

@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Skill */
 
@@ -31,7 +32,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'skill-detail-view',
         'model' => $model,
         'options' => [
@@ -55,7 +56,8 @@ echo \app\components\TDetailView::widget([
     ])?>
 
 
-<?php  ?>
+		</div>
+	</div>
 
 
 		<?php
@@ -67,19 +69,20 @@ echo UserAction::widget([
 ]);
 ?>
 
-		</div>
-	</div>
-
-
 
 	<div class="card">
 		<div class="card-body">
 			<div class="skill-panel">
 
 <?php
+if (User::isAdmin() || User::hasDepartment('HR')) {
+    $this->context->startPanel();
+    $this->context->addPanel('Profiles', 'profile', 'Profile', $model, null, false);
+    $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+    $this->context->endPanel();
+}
 $this->context->startPanel();
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-$this->context->addPanel('Profiles', 'profile', 'Profile', $model, null, false);
 $this->context->endPanel();
 ?>
 				</div>

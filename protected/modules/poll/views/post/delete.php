@@ -49,7 +49,6 @@
             ],
                ],
             ]) ?>
-         <?php  ?>
          <?php 
             $form = TActiveForm::begin([
             					
