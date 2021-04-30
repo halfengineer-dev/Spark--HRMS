@@ -369,13 +369,19 @@ class Document extends \app\components\TActiveRecord
             'department' => 'User Department',
             'smallHis' => 'his/her',
             'himself' => 'herself/himself',
-            'ReferenceNumber' => 'Reference Code'
+            'ReferenceNumber' => 'Reference Code',
+            'AdhaarCard' => 'Adhaar Card Number'
         ];
     }
 
     public function getReferenceNumber()
     {
         return "Ref:HR/" . date('Y') . "/" . $this->id;
+    }
+    
+    public function getAdhaarCard()
+    {
+        return $this->employee->identity->adhaar_number;
     }
 
     public function getfull_name()
