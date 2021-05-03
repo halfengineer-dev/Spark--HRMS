@@ -87,14 +87,13 @@ echo UserAction::widget([
 	<div class="card">
 		<div class="card-body">
 			<div class="transaction-panel">
-			<?php  echo Json2Table::formatContent($this->response)?>
+			<?php  echo Json2Table::formatContent($model->response)?>
 			</div>
 		</div>
 	</div>
 	<div class="card">
 		<div class="card-body">
 			<div class="transaction-panel">
-			<?php  echo Json2Table::formatContent($this->response)?>
 			
             <?php
             $this->context->startPanel();
