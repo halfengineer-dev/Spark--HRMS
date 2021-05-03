@@ -93,7 +93,7 @@ class Transaction extends \app\components\TActiveRecord
 
     const STATE_FAILED = 4;
 
-    const STATE_PENDING_ON_BANK = 5;
+    const STATE_PENDING = 5;
 
     public static function getStateOptions()
     {
