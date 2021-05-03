@@ -1335,4 +1335,60 @@ class Profile extends \app\components\TActiveRecord
         }
         return $query;
     }
+
+    /**
+     * returns attributes to be exported
+     *
+     * @return string[]|string[][]|NULL[][]
+     */
+    public static function getExportColumn()
+    {
+        return [
+            'id',
+            'full_name',
+            [
+                'attribute' => 'designation_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getDesignationOptions() : null,
+                'value' => function ($data) {
+                    return isset($data->currentPackage) ? $data->currentPackage->designation : '';
+                }
+            ],
+            'joining_date:date',
+            'emp_code',
+            [
+                'attribute' => 'adhaar_number',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return isset($data->identity) ? $data->identity->adhaar_number : '';
+                }
+            ],
+            'contact_no',
+            'private_email:email',
+            [
+                'attribute' => 'age',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return isset($data->date_of_birth) ? (date("Y") - date("Y", strtotime($data->date_of_birth))) : '';
+                }
+            ],
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            'created_on:datetime',
+            [
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getCompanyOptions() : null,
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('company_id');
+                }
+            ]
+        ];
+    }
 }
