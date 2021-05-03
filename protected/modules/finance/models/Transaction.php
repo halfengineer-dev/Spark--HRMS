@@ -85,7 +85,7 @@ class Transaction extends \app\components\TActiveRecord
 
     const STATE_NEW = 0;
 
-    const STATE_PENDING = 1;
+    const STATE_APPROVED = 1;
 
     const STATE_COMPLETED = 2;
 
@@ -93,14 +93,17 @@ class Transaction extends \app\components\TActiveRecord
 
     const STATE_FAILED = 4;
 
+    const STATE_PENDING_ON_BANK = 5;
+
     public static function getStateOptions()
     {
         return [
             self::STATE_NEW => "New",
-            self::STATE_PENDING => "Pending",
+            self::STATE_APPROVED => "Approved",
             self::STATE_COMPLETED => "Completed",
             self::STATE_CANCELLED => "Cancelled",
-            self::STATE_FAILED => "Failed"
+            self::STATE_FAILED => "Failed",
+            self::STATE_PENDING => "Pending On Bank"
         ];
     }
 
@@ -114,10 +117,12 @@ class Transaction extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_NEW => "primary",
-            self::STATE_PENDING => "warning",
+            self::STATE_APPROVED => "warning",
             self::STATE_COMPLETED => "success",
             self::STATE_CANCELLED => "secondary",
-            self::STATE_FAILED => "danger"
+            self::STATE_FAILED => "danger",
+
+            self::STATE_PENDING => "warning"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -231,7 +236,11 @@ class Transaction extends \app\components\TActiveRecord
                 ],
                 'safe'
             ],
-            ['ifsc', 'filter', 'filter'=>'strtoupper'],
+            [
+                'ifsc',
+                'filter',
+                'filter' => 'strtoupper'
+            ],
             [
                 [
                     'title',
@@ -394,10 +403,20 @@ class Transaction extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+
+        if (\Yii::$app instanceof yii\console\Application) {
+            return true;
+        }
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
 
-        if ($old_state == self::STATE_COMPLETED && ! User::isAdmin()) {
-            $this->addError('amount', 'Cannot be upodated in paid state.');
+        if ($this->state_id == self::STATE_APPROVED && ! User::isAdmin()) {
+            $this->addError('amount', 'You are not allowed to  approve :' . $this->state);
+            return false;
+        }
+
+        if ($old_state != self::STATE_NEW && ! User::isAdmin()) {
+            $this->addError('amount', 'Cannot be updated in state:' . $this->state);
             return false;
         }
         return true;

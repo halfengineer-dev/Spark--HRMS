@@ -13,14 +13,23 @@ function dlog($str)
     echo $str . PHP_EOL;
 }
 
-function cmd($application, $cmd)
+function cmd($application, $cmd, $params = [])
 {
     try {
-        $application->runAction($cmd);
+        $application->runAction($cmd, $params);
     } catch (\Exception $ex) {
         dlog($ex->getMessage());
         dlog($ex->getTraceAsString());
     }
+}
+
+if (Yii::$app->hasModule('finance')) {
+
+    cmd($application, '/finance/bank/process', [
+        'force' => true,
+        'limit' => 10
+    ]);
+    cmd($application, '/finance/bank/update-status');
 }
 
 if (Yii::$app->hasModule('emailreader')) {
@@ -36,11 +45,10 @@ if (Yii::$app->hasModule('mailer')) {
 
 if (Yii::$app->hasModule('deployer')) {
 
-cmd($application, '/deployer/project');
-cmd($application, '/deployer/command');
-cmd($application, '/deployer/cron');
-cmd($application, '/deployer/checklist');
-
+    cmd($application, '/deployer/project');
+    cmd($application, '/deployer/command');
+    cmd($application, '/deployer/cron');
+    cmd($application, '/deployer/checklist');
 }
 
 sleep(30);
