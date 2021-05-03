@@ -4,6 +4,7 @@ use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
+use app\modules\employee\models\Profile;
 /**
  *
  * @var yii\web\View $this
@@ -19,31 +20,32 @@ use yii\widgets\Pjax;
         'id' => 'profile-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => true,
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
+        'exportColumns' => Profile::getExportColumn(),
         'columns' => [
             'id',
             'full_name',
             [
                 'attribute' => 'designation_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel)?$searchModel->getDesignationOptions():null,
+                'filter' => isset($searchModel) ? $searchModel->getDesignationOptions() : null,
                 'value' => function ($data) {
-                return  isset($data->currentPackage)? $data->currentPackage->designation : '';
-                
+                    return isset($data->currentPackage) ? $data->currentPackage->designation : '';
                 }
             ],
             /* 'job_description:html',*/
             'joining_date:date',
-             'emp_code',
-             [
-                 'label' => 'Account Number',
-                 'format' => 'raw',
-                 'value' => function ($data) {
-                 return  isset($data->getActiveBank()->account)? $data->getActiveBank()->account : '' ;
-                  }
-             ],
+            'emp_code',
+            [
+                'label' => 'Account Number',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return isset($data->getActiveBank()->account) ? $data->getActiveBank()->account : '';
+                }
+            ],
             /* 'profile_image',*/
             'contact_no',
             /* 'private_email:email',*/
@@ -62,8 +64,10 @@ use yii\widgets\Pjax;
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
              [
-			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) {
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
                     return $data->getStateBadge();
                 }
             ],
@@ -73,7 +77,7 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getCompanyOptions() : null,
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('company_id');
+                    return $data->getRelatedDataLink('company_id');
                 }
             ],
             /* [
