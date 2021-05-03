@@ -52,8 +52,8 @@ class Module extends TModule
                   // 'finance/category/<id:\d+>/<title>' => 'finance/category/type'
         ];
     }
-
-    public static function transferAll($from_user_id, $to_user_id = null, $softdelete = false)
+        
+    public static function transferAll($from_user_id, $to_user_id = null,$softdelete)
     {
         $data = [];
 
