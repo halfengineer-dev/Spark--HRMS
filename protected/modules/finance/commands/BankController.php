@@ -227,7 +227,7 @@ class BankController extends TConsoleController
         $query = Transaction::find();
 
         $query->where([
-            'state_id' => Transaction::STATE_NEW
+            'state_id' => Transaction::STATE_APPROVED
         ]);
 
         if ($id != null && is_numeric($id)) {
@@ -293,15 +293,16 @@ class BankController extends TConsoleController
                 if ($api->isHttpOk()) {
                     $model->state_id = Transaction::STATE_PENDING;
                     if ($api->isSuceess()) {
-                        $model->state_id = Transaction::STATE_COMPLETED;
                         if (isset($out['UTRNUMBER'])) {
                             $model->transaction = $out['UTRNUMBER'];
+                            $model->state_id = Transaction::STATE_COMPLETED;
                         }
-                        $model->response = json_encode($out);
                     }
                     if ($api->isFailure()) {
                         $model->state_id = Transaction::STATE_FAILED;
                     }
+
+                    $model->response = json_encode($out);
                     $model->save();
                 }
             } catch (Exception $e) {
@@ -355,15 +356,16 @@ class BankController extends TConsoleController
 
                 if ($api->isHttpOk()) {
                     if ($api->isSuceess()) {
-                        $model->state_id = Transaction::STATE_COMPLETED;
                         if (isset($out['UTRNUMBER'])) {
                             $model->transaction = $out['UTRNUMBER'];
+                            $model->state_id = Transaction::STATE_COMPLETED;
                         }
-                        $model->response = json_encode($out);
                     }
                     if ($api->isFailure()) {
                         $model->state_id = Transaction::STATE_FAILED;
                     }
+
+                    $model->response = json_encode($out);
                     $model->save();
                 }
             } catch (Exception $e) {
