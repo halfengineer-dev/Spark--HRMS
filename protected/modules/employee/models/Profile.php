@@ -1349,7 +1349,6 @@ class Profile extends \app\components\TActiveRecord
             [
                 'attribute' => 'designation_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getDesignationOptions() : null,
                 'value' => function ($data) {
                     return isset($data->currentPackage) ? $data->currentPackage->designation : '';
                 }
@@ -1375,7 +1374,6 @@ class Profile extends \app\components\TActiveRecord
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
                     return $data->getStateBadge();
                 }
@@ -1384,7 +1382,6 @@ class Profile extends \app\components\TActiveRecord
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getCompanyOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('company_id');
                 }
