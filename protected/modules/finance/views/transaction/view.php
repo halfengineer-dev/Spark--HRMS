@@ -1,6 +1,7 @@
 <?php
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\components\Json2Table;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Transaction */
 $this->params['breadcrumbs'][] = [
@@ -53,7 +54,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'value' => $model->getRelatedDataLink('bank_id')
                 ],
                 'remarks',
-                'response:html',
+                // 'response:html',
                 'transaction',
                 [
                     'attribute' => 'type_id',
@@ -77,15 +78,24 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
 	 <?php
 
-        echo UserAction::widget([
-            'model' => $model,
-            'attribute' => 'state_id',
-            'states' => $model->getStateOptions()
-        ]);
-        ?>
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 	<div class="card">
 		<div class="card-body">
 			<div class="transaction-panel">
+			<?php  echo Json2Table::formatContent($this->response)?>
+			</div>
+		</div>
+	</div>
+	<div class="card">
+		<div class="card-body">
+			<div class="transaction-panel">
+			<?php  echo Json2Table::formatContent($this->response)?>
+			
             <?php
             $this->context->startPanel();
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
