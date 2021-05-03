@@ -133,10 +133,11 @@ class Transaction extends \app\components\TActiveRecord
     {
         return [
             self::STATE_NEW => "New",
-            self::STATE_PENDING => "Pending",
+            self::STATE_APPROVED => "Approve",
             self::STATE_COMPLETED => "Complete",
             self::STATE_CANCELLED => "Cancel",
-            self::STATE_FAILED => "Fail"
+            self::STATE_FAILED => "Fail",
+            self::STATE_PENDING => "Pending On Bank"
         ];
     }
 
