@@ -125,7 +125,7 @@ class WfhRequestController extends TController
      *
      * @return mixed
      */
-    public function actionAdd()
+    public function actionAdd($id = null)
     {
         $model = new WfhRequest();
         $model->loadDefaultValues();
@@ -134,10 +134,10 @@ class WfhRequestController extends TController
             'created_by_id' => User::class,
             'type_id' => Type::class
         ]);
-        if (! \Yii::$app->user->identity->hasRank(1000)) {
-            $model->user_id = \Yii::$app->user->identity->id;
+        if ($id) {
+            $model->user_id = $id;
             $assets = Log::find()->where([
-                'user_id' => $model->user_id
+                'user_id' => $id
             ])->andWhere([
                 'state_id' => Log::STATE_ACTIVE
             ]);
@@ -426,7 +426,8 @@ class WfhRequestController extends TController
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
-                            'add'
+                            'add',
+                            'id' => \Yii::$app->user->identity->id
                         ]
                     ];
                 }

@@ -35,7 +35,7 @@ echo $form->field($model, 'user_id')->widget(Select2::classname(), [
     'options' => [
         'placeholder' => 'Select User ...',
         'id' => 'user-id',
-        'disabled' =>  (! \Yii::$app->user->identity->hasRank(1000)) ? true : false
+        'disabled' =>  (isset(\Yii::$app->request->queryParams['id'])) ? true : false
     ],
     'pluginOptions' => [
         'allowClear' => true
