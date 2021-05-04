@@ -110,7 +110,7 @@ class ProjectController extends TConsoleController
                 Project::STATE_DEV,
                 Project::STATE_MAINTANCE
             ]
-        ]);
+        ])->orderBy('id DESC');
 
         self::log('Projects  Found: ' . $query->count());
 
