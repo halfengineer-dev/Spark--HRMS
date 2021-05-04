@@ -178,7 +178,7 @@ class WfhRequestController extends TController
         if ($assets->count() > 0) {
             $response['abc'] = null;
             foreach ($assets->each() as $asset) {
-                $response['description'][$asset->id] = $asset->device->title;
+                $response['description'][$asset->id] = $asset->device;
                 $response['abc'] = $response['abc'] . '<br>' . $response['description'][$asset->id];
             }
         }
