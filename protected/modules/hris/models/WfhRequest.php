@@ -27,6 +27,8 @@ use Yii;
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
+ * @property string $approved_on
+ * @property string $completed_on
  * @property integer $created_by_id
  * @property User $createdBy
  * @property Type $type
@@ -58,29 +60,32 @@ class WfhRequest extends \app\components\TActiveRecord
     {
         return [
             self::TYPE_NOT_REQUIRED => "I have my own PC and Internet. No Asset Required",
-            self::TYPE_REQUIRED => "Need Assets",
+            self::TYPE_REQUIRED => "Need Assets"
         ];
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_NEW = 0;
 
-    const STATE_SUBMITTED = 1;
+    const STATE_APPROVED = 1;
 
     const STATE_ISSUED = 2;
 
     const STATE_CLOSED = 3;
-    
+
+    const STATE_CANCEL = 4;
+
     const TYPE_NOT_REQUIRED = 0;
-    
+
     const TYPE_REQUIRED = 1;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "Draft",
-            self::STATE_SUBMITTED => "Submitted",
+            self::STATE_NEW => "New",
+            self::STATE_APPROVED => "Approved",
             self::STATE_ISSUED => "Issued",
-            self::STATE_CLOSED => "Closed"
+            self::STATE_CLOSED => "Closed",
+            self::STATE_CANCEL => "Cancel"
         ];
     }
 
@@ -89,7 +94,7 @@ class WfhRequest extends \app\components\TActiveRecord
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-    
+
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -99,10 +104,11 @@ class WfhRequest extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "secondary",
-            self::STATE_SUBMITTED => "success",
-            self::STATE_ISSUED => "primary",
-            self::STATE_CLOSED => "danger"
+            self::STATE_NEW => "secondary",
+            self::STATE_APPROVED => "success",
+            self::STATE_ISSUED => "success",
+            self::STATE_CLOSED => "danger",
+            self::STATE_CANCEL => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -112,10 +118,11 @@ class WfhRequest extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Draft",
-            self::STATE_SUBMITTED => "Submitted",
+            self::STATE_NEW => "New",
+            self::STATE_APPROVED => "Approved",
             self::STATE_ISSUED => "Issued",
-            self::STATE_CLOSED => "Closed"
+            self::STATE_CLOSED => "Closed",
+            self::STATE_CANCEL => "Cancel"
         ];
     }
 
@@ -184,7 +191,8 @@ class WfhRequest extends \app\components\TActiveRecord
             [
                 [
                     'created_on',
-
+                    'approved_on',
+                    'completed_on',
                     'type_id'
                 ],
                 'safe'
@@ -262,6 +270,8 @@ class WfhRequest extends \app\components\TActiveRecord
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
+            'approved_on' => Yii::t('app', 'Approved On'),
+            'completed_on' => Yii::t('app', 'Completed On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
@@ -320,23 +330,31 @@ class WfhRequest extends \app\components\TActiveRecord
             return false;
         }
 
-        if (\Yii::$app instanceof yii\console\Application)
+        if (\Yii::$app instanceof yii\console\Application) {
             return true;
+        }
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+
+        if ($this->state_id == self::STATE_APPROVED && ! User::isAdmin()) {
+            $this->addError('description', 'You are not allowed to  update in this state.');
+            return false;
+        }
+
         if ($old_state != $this->state_id) {
+            
             switch ($this->state_id) {
-                case self::STATE_INACTIVE:
+                case self::STATE_NEW:
                     break;
-                case self::STATE_SUBMITTED:
+                case self::STATE_APPROVED:
                     break;
                 case self::STATE_ISSUED:
-                    if (! User::isAdmin())
-                        return false;
+                    $this->approved_on = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_CLOSED:
                     Yii::$app->response->redirect($this->getUrl('conclusion'))
                         ->send();
+                    $this->completed_on = date('Y-m-d H:i:s');
                     return true;
                     break;
             }

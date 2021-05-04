@@ -76,7 +76,8 @@ class WfhRequestController extends TController
                         'actions' => [
                             'my',
                             'add',
-                            'view'
+                            'view',
+                            'update'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -129,7 +130,7 @@ class WfhRequestController extends TController
     {
         $model = new WfhRequest();
         $model->loadDefaultValues();
-        $model->state_id = WfhRequest::STATE_SUBMITTED;
+        $model->state_id = WfhRequest::STATE_NEW;
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'type_id' => Type::class
@@ -229,7 +230,16 @@ class WfhRequestController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        
+        if(! User::hasRankGreaterThan(5000)){
+            if($model->state_id != WfhRequest::STATE_NEW){
+                \Yii::$app->session->setFlash('danger', 'You are not allowed to update in this state!!!');
+                return $this->redirect([
+                    'index'
+                ]);
+            }
+        }
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -276,7 +286,7 @@ class WfhRequestController extends TController
 
         $model = new WfhRequest();
         $model->loadDefaultValues();
-        $model->state_id = WfhRequest::STATE_SUBMITTED;
+        $model->state_id = WfhRequest::STATE_NEW;
         $model->description = $old->description;
         $model->conclusion = $old->conclusion;
         $model->alternate_contact = $old->alternate_contact;
@@ -466,7 +476,7 @@ class WfhRequestController extends TController
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone'),
-                            'visible' => User::hasDepartment("HR") && User::hasRankGreaterThan(1000)
+                            'visible' => User::hasRankGreaterThan(5000)
                         ];
                         $this->menu['export-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-file"></span> PDF',
@@ -475,7 +485,7 @@ class WfhRequestController extends TController
                                 'export-pdf',
                                 'id' => $model->id
                             ],
-                            'visible' => User::hasDepartment("HR") && User::hasRankGreaterThan(1000)
+                            'visible' => User::hasRankGreaterThan(5000)
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
@@ -487,7 +497,7 @@ class WfhRequestController extends TController
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete'),
-                            'visible' => User::hasDepartment("HR") && User::hasRankGreaterThan(1000)
+                            'visible' => User::hasRankGreaterThan(5000)
                         ];
                     }
                 }
