@@ -12,8 +12,8 @@
 namespace app\modules\hris\models;
 
 use app\models\User;
-use app\modules\asset\models\Type;
 use Yii;
+use app\modules\asset\models\Log;
 
 /**
  * This is the model class for table "tbl_hris_wfh_request".
@@ -94,6 +94,7 @@ class WfhRequest extends \app\components\TActiveRecord
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
+
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -144,7 +145,14 @@ class WfhRequest extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+            if (empty($this->description)) {
+                $this->getActiveDevices();
+            }
+        } else {
+            if (empty($this->description)) {
+                $this->getActiveDevices();
+            }
+        }
         return parent::beforeValidate();
     }
 
@@ -173,6 +181,7 @@ class WfhRequest extends \app\components\TActiveRecord
             [
                 [
                     'user_id',
+                    'type_id',
                     'created_on',
                     'created_by_id'
                 ],
@@ -341,7 +350,7 @@ class WfhRequest extends \app\components\TActiveRecord
         }
 
         if ($old_state != $this->state_id) {
-            
+
             switch ($this->state_id) {
                 case self::STATE_NEW:
                     break;
@@ -472,5 +481,22 @@ class WfhRequest extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    /**
+     * Sets the description field with active devices list
+     */
+    public function getActiveDevices()
+    {
+        $assets = Log::find()->where([
+            'user_id' => $this->user_id
+        ])->andWhere([
+            'state_id' => Log::STATE_ACTIVE
+        ]);
+        if ($assets->count() > 0) {
+            foreach ($assets->each() as $asset) {
+                $this->description = $this->description . '<br>' . $asset->device;
+            }
+        }
     }
 }

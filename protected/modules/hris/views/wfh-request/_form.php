@@ -35,7 +35,7 @@ echo $form->field($model, 'user_id')->widget(Select2::classname(), [
     'options' => [
         'placeholder' => 'Select User ...',
         'id' => 'user-id',
-        'disabled' =>  (isset(\Yii::$app->request->queryParams['id'])) ? true : false
+        'disabled' => (isset(\Yii::$app->request->queryParams['id'])) ? true : false
     ],
     'pluginOptions' => [
         'allowClear' => true
@@ -44,25 +44,18 @@ echo $form->field($model, 'user_id')->widget(Select2::classname(), [
 ?>	
 </div>
 
-			<div class="col-md-6">
-</div>
 
 		</div>	
-<?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => ['id' => 'user-desc', 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?> 		
+		<?php echo $form->field($model, 'alternate_contact')->textInput(['maxlength' => 20]) ?>
+		 <?php echo $form->field($model, 'address')->textInput(['maxlength' => 255]) ?>
+ 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['id' => 'assets-required']) ?>
+  		 <?php if(User::isAdmin()){?>    
+			 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+    	  <?php }?>
 </div>
 
 	<div class="col-md-6">
-	 		
-     <?php echo $form->field($model, 'alternate_contact')->textInput(['maxlength' => 20]) ?>
-     
- <?php echo $form->field($model, 'address')->textInput(['maxlength' => 255]) ?>
-  
-  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '','id' => 'assets-required']) ?>
-	     
-    <?php if(User::isAdmin()){?>    
- <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-      <?php }?>      
-	 		
+	     <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => ['id' => 'user-desc', 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?> 		
 </div>
 
 	<div class="form-group col-md-12 text-right">
