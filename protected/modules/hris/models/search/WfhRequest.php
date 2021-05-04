@@ -44,8 +44,7 @@ class WfhRequest extends WfhRequestModel
                     'user_id',
                     'created_by_id',
                     'address',
-                    'created_on',
-                    'is_required'
+                    'created_on'
                 ],
                 'safe'
             ]
@@ -95,8 +94,7 @@ class WfhRequest extends WfhRequestModel
 
         $query->andFilterWhere([
             'w.type_id' => $this->type_id,
-            'w.state_id' => $this->state_id,
-            'w.is_required' => $this->is_required
+            'w.state_id' => $this->state_id
         ]);
         $query->andFilterWhere([
             'like',

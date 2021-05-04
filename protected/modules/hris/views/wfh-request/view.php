@@ -37,6 +37,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'attributes' => [
                 'id',
             /*'description:html',*/
+
                 [
                     'attribute' => 'user_id',
                     'format' => 'raw',
@@ -48,18 +49,17 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'value' => $model->conclusion,
                     'visible' => ! empty(($model->conclusion))
                 ],
+                [
+                    'attribute' => 'contact_no',
+                    'format' => 'raw',
+                    'value' => ($model->assignTo->profile) ? $model->assignTo->profile->contact_no : ''
+                ],
                 'alternate_contact',
                 'address',
                 [
                     'attribute' => 'type_id',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('type_id', true),
-                    'visible' => ! empty(($model->type_id))
-                ],
-                [
-                    'attribute' => 'is_required',
-                    'format' => 'boolean',
-                    'value' => $model->is_required
+                    'value' => $model->getType()
                 ],
                 'created_on:datetime',
                 [
@@ -74,7 +74,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
 	
          <?php
-        if (User::hasDepartment("HR") && User::hasRankGreaterThan(1000)) {
+        if (User::hasRankGreaterThan(5000)) {
             echo UserAction::widget([
                 'model' => $model,
                 'attribute' => 'state_id',

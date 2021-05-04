@@ -25,7 +25,6 @@ use Yii;
  * @property string $alternate_contact
  * @property string $address
  * @property integer $type_id
- * @property boolean $is_required
  * @property integer $state_id
  * @property string $created_on
  * @property integer $created_by_id
@@ -57,7 +56,10 @@ class WfhRequest extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return self::listData(Type::findActive()->all());
+        return [
+            self::TYPE_NOT_REQUIRED => "I have my own PC and Internet. No Asset Required",
+            self::TYPE_REQUIRED => "Need Assets",
+        ];
     }
 
     const STATE_INACTIVE = 0;
@@ -67,6 +69,10 @@ class WfhRequest extends \app\components\TActiveRecord
     const STATE_ISSUED = 2;
 
     const STATE_CLOSED = 3;
+    
+    const TYPE_NOT_REQUIRED = 0;
+    
+    const TYPE_REQUIRED = 1;
 
     public static function getStateOptions()
     {
@@ -82,6 +88,12 @@ class WfhRequest extends \app\components\TActiveRecord
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+    
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
     public function getStateBadge()
@@ -172,7 +184,7 @@ class WfhRequest extends \app\components\TActiveRecord
             [
                 [
                     'created_on',
-                    'is_required',
+
                     'type_id'
                 ],
                 'safe'
@@ -207,17 +219,6 @@ class WfhRequest extends \app\components\TActiveRecord
                 'targetClass' => User::className(),
                 'targetAttribute' => [
                     'created_by_id' => 'id'
-                ]
-            ],
-            [
-                [
-                    'type_id'
-                ],
-                'exist',
-                'skipOnError' => true,
-                'targetClass' => Type::className(),
-                'targetAttribute' => [
-                    'type_id' => 'id'
                 ]
             ],
             [
@@ -259,7 +260,6 @@ class WfhRequest extends \app\components\TActiveRecord
             'alternate_contact' => Yii::t('app', 'Alternate Contact'),
             'address' => Yii::t('app', 'Address'),
             'type_id' => Yii::t('app', 'Type'),
-            'is_required' => Yii::t('app', 'Assets Required'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
@@ -274,17 +274,6 @@ class WfhRequest extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getType()
-    {
-        return $this->hasOne(Type::className(), [
-            'id' => 'type_id'
         ]);
     }
 
@@ -342,6 +331,8 @@ class WfhRequest extends \app\components\TActiveRecord
                 case self::STATE_SUBMITTED:
                     break;
                 case self::STATE_ISSUED:
+                    if (! User::isAdmin())
+                        return false;
                     break;
                 case self::STATE_CLOSED:
                     Yii::$app->response->redirect($this->getUrl('conclusion'))
@@ -364,7 +355,6 @@ class WfhRequest extends \app\components\TActiveRecord
         $json['alternate_contact'] = $this->alternate_contact;
         $json['address'] = $this->address;
         $json['type_id'] = $this->type_id;
-        $json['is_required'] = $this->is_required;
         $json['state_id'] = $this->state_id;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
@@ -415,7 +405,6 @@ class WfhRequest extends \app\components\TActiveRecord
             $model->alternate_contact = $faker->text(10);
             $model->address = $faker->text(10);
             $model->type_id = 0;
-            $model->is_required = 1;
             $model->state_id = $states[rand(0, count($states))];
             $model->save();
         }
@@ -443,7 +432,6 @@ class WfhRequest extends \app\components\TActiveRecord
             $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-            $model->is_required = isset($item['is_required']) ? $item['is_required'] : 1;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
         }

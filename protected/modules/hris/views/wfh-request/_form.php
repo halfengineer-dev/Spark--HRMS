@@ -58,7 +58,6 @@ echo $form->field($model, 'user_id')->widget(Select2::classname(), [
  <?php echo $form->field($model, 'address')->textInput(['maxlength' => 255]) ?>
   
   <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-  <?php echo $form->field($model, 'is_required')->checkbox(['id' => 'assets-required'])->label('Are assets required?');?>
 	     
     <?php if(User::isAdmin()){?>    
  <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
@@ -80,30 +79,13 @@ $( "#user-id" ).change(function() {
    
 	$.ajax({
 				url  : '<?php echo Url::toRoute(['wfh-request/user?id='])?>'+user, 
-				type: 'GET',
-				dataType: 'json', // added data type
-			    success: function(response) {
-        		$('#user-desc').val(response.abc);
+				 type: 'GET',
+				     dataType: 'json', // added data type
+			        success: function(response) {
+			        console.log(response.abc);
+        $('#user-desc').val(response.abc);
           }
-		     });
-	});
-
-	$('#assets-required').click(function() {
-        if (! $(this).prop("checked")) {
-            $("#user-desc").val('');
-        } else {
-     	  var user = $( "#user-id option:selected" ).val();
-	$.ajax({
-				url  : '<?php echo Url::toRoute(['wfh-request/user?id='])?>'+user, 
-				type: 'GET',
-				dataType: 'json', // added data type
-			    success: function(response) {
-        		$('#user-desc').val(response.abc);
-        		descp = response.abc;
-          }
-		     });
-        }
-    });
+		     });});
 </script>
 
 
