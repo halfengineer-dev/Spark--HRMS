@@ -1,7 +1,9 @@
 
 
 <?php
-   use app\modules\hris\models\WfhRequest;
+   use app\modules\asset\models\Log;
+   use app\modules\pms\models\Task;
+use app\modules\hris\models\WfhRequest;
    ?>
 <!DOCTYPE html>
 <html>
@@ -54,20 +56,20 @@
                      <td style="font-size: 14px;" width="100%" colspan="2">
                         <table width="100%" style="border-collapse: collapse">
                            <tbody>
-                           <?php if($model->type_id == WfhRequest::TYPE_REQUIRED){?>
+                             <?php if($model->type_id == WfhRequest::TYPE_REQUIRED){?>
                               <tr>
-                                 <td style="font-size: 14px;border-right:1px solid #000;padding:10px" width="30%">Office Assets
+                                 <td style="font-size: 14px;border-right:1px solid #000;padding:10px;border-bottom:1px solid #000;" width="30%">Office Assets
                                  </td>
-                                 <td style="font-size: 14px;border-right:1px solid #000;padding:10px" width="50%">
+                                 <td style="font-size: 14px;border-right:1px solid #000;padding:10px;border-bottom:1px solid #000;" width="50%">
                                     <?php echo $model->description;?>
                                  </td>
-                                 <td width="20%" style="padding:10px"></td>
+                                 <td width="20%" style="padding:10px;border-bottom:1px solid #000"></td>
                               </tr>
                               <?php } ?>
                               <tr>
-                                 <td style="font-size: 14px;border-right:1px solid #000;border-top:1px solid #000;padding:10px" width="30%">IT Clearance</td>
-                                 <td style="font-size: 14px;border-right:1px solid #000;border-top:1px solid #000;padding:10px" width="50%"><?= $dept_it->manager;?></td>
-                                 <td style="font-size: 14px;padding:10px;border-top:1px solid #000" width="20%"></td>
+                                 <td style="font-size: 14px;border-right:1px solid #000;padding:10px" width="30%">IT Clearance</td>
+                                 <td style="font-size: 14px;border-right:1px solid #000;padding:10px" width="50%"><?= $dept_it->manager;?></td>
+                                 <td style="font-size: 14px;padding:10px;" width="20%"></td>
                               </tr>
                               <tr>
                                  <td style="font-size: 14px;border-right:1px solid #000;border-top:1px solid #000;padding:10px" width="30%">HR Clearance</td>
@@ -107,7 +109,7 @@
                                  <ul>
                                     <li>Unless repugnant to the context or if to the contrary is provided in this Remote Agreement, all company policies, timing requirements, duties and obligations of the Employee shall continue to remain in full force and effect, and shall be adhered to by the Employee under all circumstances. This Remote Agreement is in addition to and a supplement original employee agreement 1 entered with the Employee on his / her joining.</li>
                                     <li>The Employee agrees that while working remotely he / she shall remain available at all times during the remote work schedule, discuss issues with the manager when required, be available for video conferencing when required, stay available to physically attend scheduled work meetings when requested by the manager and take breaks in accordance with the applicable company policies.</li>
-                                    <li>The Parties agree that that this Remote Agreement shall be closely evaluated during the first month to ensure that the Employee&rsquo;s work quality, efficiency, and productivity are not compromised by the work from home arrangement under this Remote Agreement.</li>
+                                    <li>The Parties agree that that this Remote Agreement shall be closely evaluated during the first month to ensure that the Employee's work quality, efficiency, and productivity are not compromised by the work from home arrangement under this Remote Agreement.</li>
                                     <li>The Employee agrees that if the manager 2 deems that the remote work arrangement described in this Remote Agreement is not working effectively or as intended, the Employer may amend the Remote Agreement to ensure better efficiency and productivity.</li>
                                     <li>Employer may at any time in its sole discretion terminate this Remote Agreement and require the Employee to attend and work from the regular office premises.</li>
                                  </ul>
@@ -128,8 +130,8 @@
                            <tr>
                               <td>
                                  <ul>
-                                    <li>The Employee agrees to procure and ensure a robust working internet / broadband connection with sufficient bandwidth and data allowance at the Employees remote work site at the Employee&rsquo;s own cost and expense to enable him / her to carry out his / her duties efficiently and effectively.</li>
-                                    <li>The Employer shall not be responsible for any internet connectivity issues whatsoever at the Employee&rsquo;s remote work site, and the Employee shall assume all accountability and responsibility for the same 3 .</li>
+                                    <li>The Employee agrees to procure and ensure a robust working internet / broadband connection with sufficient bandwidth and data allowance at the Employees remote work site at the Employee's own cost and expense to enable him / her to carry out his / her duties efficiently and effectively.</li>
+                                    <li>The Employer shall not be responsible for any internet connectivity issues whatsoever at the Employee's remote work site, and the Employee shall assume all accountability and responsibility for the same 3 .</li>
                                  </ul>
                               </td>
                            </tr>
@@ -269,7 +271,7 @@
                             <tr>
                               <td>
                                  <ul>
-                              <li>I agree to adhere to the Company&#39;s policies and procedures is unaffected by the fact that I will be working from home.</li>
+                              <li>I agree to adhere to the Company's policies and procedures is unaffected by the fact that I will be working from home.</li>
                               <li>I agree to allow access, by prior arrangement, to my manager, IT staff, portable appliance testing staff and any other Council employee who requires access to perform their duties;</li>
                               <li>I understand that I may be required to attend a company office from time to time during my home working hours (e.g. to attend a team meeting);</li>
                               <li>I understand the provision for the home working agreement to be cancelled by myself</li>
