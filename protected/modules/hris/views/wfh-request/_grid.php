@@ -38,6 +38,13 @@ use yii\widgets\Pjax;
             /* 'conclusion',*/
              'alternate_contact',
             [
+                'attribute' => 'is_required',
+                'format' => 'boolean',
+                'value' => function ($data) {
+                    return $data->is_required;
+                }
+            ],
+            [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,

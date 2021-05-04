@@ -90,6 +90,7 @@ CREATE TABLE IF NOT EXISTS `tbl_hris_wfh_request` (
   `alternate_contact` varchar(20) COLLATE utf8_unicode_ci DEFAULT NULL,
   `address` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
   `type_id` int(11) DEFAULT NULL,
+  `is_required` tinyint(1) NOT NULL DEFAULT '1',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
