@@ -36,7 +36,14 @@ use yii\widgets\Pjax;
                 }
             ],
             /* 'conclusion',*/
-             'alternate_contact',
+            [
+                'attribute' => 'contact_no',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return isset($data->assignTo->profile) ? $data->assignTo->profile->contact_no : '';
+                }
+            ],
+            'alternate_contact',
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,

@@ -37,6 +37,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'attributes' => [
                 'id',
             /*'description:html',*/
+
                 [
                     'attribute' => 'user_id',
                     'format' => 'raw',
@@ -48,13 +49,17 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'value' => $model->conclusion,
                     'visible' => ! empty(($model->conclusion))
                 ],
+                [
+                    'attribute' => 'contact_no',
+                    'format' => 'raw',
+                    'value' => ($model->assignTo->profile) ? $model->assignTo->profile->contact_no : ''
+                ],
                 'alternate_contact',
                 'address',
                 [
                     'attribute' => 'type_id',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('type_id', true),
-                    'visible' => ! empty(($model->type_id))
+                    'value' => $model->getType()
                 ],
                 'created_on:datetime',
                 [

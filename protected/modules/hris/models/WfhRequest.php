@@ -56,7 +56,10 @@ class WfhRequest extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return self::listData(Type::findActive()->all());
+        return [
+            self::TYPE_NOT_REQUIRED => "I have my own PC and Internet. No Asset Required",
+            self::TYPE_REQUIRED => "Need Assets",
+        ];
     }
 
     const STATE_INACTIVE = 0;
@@ -66,6 +69,10 @@ class WfhRequest extends \app\components\TActiveRecord
     const STATE_ISSUED = 2;
 
     const STATE_CLOSED = 3;
+    
+    const TYPE_NOT_REQUIRED = 0;
+    
+    const TYPE_REQUIRED = 1;
 
     public static function getStateOptions()
     {
@@ -81,6 +88,12 @@ class WfhRequest extends \app\components\TActiveRecord
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+    
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
     public function getStateBadge()
@@ -210,17 +223,6 @@ class WfhRequest extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'type_id'
-                ],
-                'exist',
-                'skipOnError' => true,
-                'targetClass' => Type::className(),
-                'targetAttribute' => [
-                    'type_id' => 'id'
-                ]
-            ],
-            [
-                [
                     'conclusion',
                     'alternate_contact',
                     'address'
@@ -272,17 +274,6 @@ class WfhRequest extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getType()
-    {
-        return $this->hasOne(Type::className(), [
-            'id' => 'type_id'
         ]);
     }
 

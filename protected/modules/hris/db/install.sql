@@ -92,11 +92,11 @@ CREATE TABLE IF NOT EXISTS `tbl_hris_wfh_request` (
   `type_id` int(11) DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,
+  `approved_on` datetime DEFAULT NULL,
+  `completed_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_hris_wfh_request_type_id` (`type_id`),	
+  PRIMARY KEY (`id`),	
   KEY `fk_hris_wfh_request_created_by` (`created_by_id`),
-  CONSTRAINT `fk_hris_wfh_request_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_asset_type` (`id`),
   CONSTRAINT `fk_hris_wfh_request_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 

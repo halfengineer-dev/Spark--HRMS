@@ -14,7 +14,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 <div class="wrapper">
 	<div class="card">
 		<div class="wfh-request-create">
-			<?=  \app\components\PageHeader::widget(); ?>
+			<?=  \app\components\PageHeader::widget(['title' => 'WFH Requests']); ?>
 		</div>
 	</div>
 
