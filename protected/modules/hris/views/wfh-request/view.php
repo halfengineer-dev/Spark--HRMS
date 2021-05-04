@@ -66,7 +66,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'attribute' => 'created_by_id',
                     'format' => 'raw',
                     'value' => $model->getRelatedDataLink('created_by_id')
-                ]
+                ],
+                'approved_on:datetime',
+                'completed_on:datetime',
             ]
         ])?>
          <?php  echo $model->description;?>

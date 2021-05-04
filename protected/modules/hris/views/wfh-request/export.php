@@ -81,6 +81,10 @@ use app\modules\hris\models\WfhRequest;
                                  <td style="font-size: 14px;border-right:1px solid #000;border-top:1px solid #000;padding:10px;" width="50%"></td>
                                  <td style="font-size: 14px;padding:10px;border-top:1px solid #000;" width="20%"></td>
                               </tr>
+                               <tr>
+                                 <td style="font-size: 14px;border-right:1px solid #000;border-top:1px solid #000;padding:10px;width:50%">Approved On</td>
+                                 <td colspan="2" style="font-size: 14px;border-top:1px solid #000;padding:10px;width:50%">Completed On</td>
+                              </tr>
                            </tbody>
                         </table>
                      </td>
@@ -88,6 +92,35 @@ use app\modules\hris\models\WfhRequest;
                </table>
             </td>
          </tr>
+         <tr>
+         <td>
+         <table border="0" cellpadding="6" cellspacing="0" style="width:100%">
+	<tbody>
+	<tr>
+	 <td> 
+	 <br>
+	 <br>
+	 I have been issued these assets for work from home. 
+	 <br>
+	 <br>
+	  <br>
+	 </td>
+	 </tr>
+		<tr>
+			<td colspan="2">Date:
+			</td>
+			</tr>
+			<tr>
+			<td>
+				Place :
+			</td>
+			<td style="text-align:right;">Employee&rsquo;s Signature</td>
+		</tr>
+	</tbody>
+</table>
+         </td>
+         </tr>
+         
          <tr>
             <td>
                <table width="100%">
