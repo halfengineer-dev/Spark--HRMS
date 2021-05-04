@@ -57,7 +57,7 @@ echo $form->field($model, 'user_id')->widget(Select2::classname(), [
      
  <?php echo $form->field($model, 'address')->textInput(['maxlength' => 255]) ?>
   
-  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '','id' => 'assets-required']) ?>
 	     
     <?php if(User::isAdmin()){?>    
  <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
@@ -82,10 +82,27 @@ $( "#user-id" ).change(function() {
 				 type: 'GET',
 				     dataType: 'json', // added data type
 			        success: function(response) {
-			        console.log(response.abc);
-        $('#user-desc').val(response.abc);
+       				 $('#user-desc').val(response.abc);
           }
 		     });});
+		     
+		     $( "#assets-required" ).change(function() {
+  			var value = $( "#assets-required option:selected" ).val();
+ 			 if(value == 0){
+  			  $('#user-desc').val('');
+  			 }else if(value == 1){
+  				 var user = $( "#user-id option:selected" ).val();
+   
+				$.ajax({
+				url  : '<?php echo Url::toRoute(['wfh-request/user?id='])?>'+user, 
+				 type: 'GET',
+				     dataType: 'json', // added data type
+			        success: function(response) {
+       				 $('#user-desc').val(response.abc);
+          }
+		     });
+   }
+});
 </script>
 
 

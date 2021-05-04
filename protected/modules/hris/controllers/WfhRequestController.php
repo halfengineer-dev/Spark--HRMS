@@ -187,9 +187,7 @@ class WfhRequestController extends TController
 
     public function actionExportPdf($id)
     {
-        $model = WfhRequest::find()->where([
-            'id' => $id
-        ])->all();
+        $model = $this->findModel($id);
 
         $it = Department::find()->where([
             'title' => 'IT'
@@ -200,19 +198,18 @@ class WfhRequestController extends TController
         ])->one();
 
         $html = $this->renderPartial('export', [
-            'models' => $model,
+            'model' => $model,
             'dept_it' => $it,
             'dept_hr' => $hr
         ]);
-
         $title = "Wfh Requests";
         $mpdf = new TPdfWriter([
             'mode' => 'utf-8',
             'format' => 'A4-P',
-            'margin_left' => 20,
-            'margin_right' => 20,
-            'margin_top' => 25,
-            'margin_bottom' => 25,
+            'margin_left' => 10,
+            'margin_right' => 10,
+            'margin_top' => 10,
+            'margin_bottom' => 10,
             'margin_header' => 0,
             'margin_footer' => 0
         ]);
@@ -472,7 +469,7 @@ class WfhRequestController extends TController
                             'visible' => User::hasDepartment("HR") && User::hasRankGreaterThan(1000)
                         ];
                         $this->menu['export-pdf'] = [
-                            'label' => '<span class="glyphicon glyphicon-file"></span> Assets',
+                            'label' => '<span class="glyphicon glyphicon-file"></span> PDF',
                             'title' => Yii::t('app', 'Assets Allocation'),
                             'url' => [
                                 'export-pdf',
