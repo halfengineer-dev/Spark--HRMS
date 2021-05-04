@@ -19,11 +19,19 @@ class m210504_090549_alter_tbl_hris_wfh_request_add_is_required_tinyint extends 
 
     public function safeUp()
     {
-        $this->execute("ALTER TABLE `tbl_hris_wfh_request` ADD `is_required` tinyint(1) NOT NULL DEFAULT '1' AFTER `type_id`;");
+        $table = Yii::$app->db->schema->getTableSchema('{{%hris_wfh_request}}');
+
+        if (! isset($table->columns['is_required'])) {
+            $this->execute("ALTER TABLE `tbl_hris_wfh_request` ADD `is_required` tinyint(1) NOT NULL DEFAULT '1' AFTER `type_id`;");
+        }
     }
 
     public function safeDown()
     {
-        echo "m210504_090549_alter_tbl_hris_wfh_request_add_is_required_tinyint migrating down by doing nothing....\n";
+        $table = Yii::$app->db->schema->getTableSchema('{{%hris_wfh_request}}');
+
+        if (isset($table->columns['is_required'])) {
+            $this->dropColumn('tbl_hris_wfh_request', 'is_required');
+        }
     }
 }
