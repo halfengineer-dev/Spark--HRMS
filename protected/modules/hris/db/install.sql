@@ -78,6 +78,28 @@ START TRANSACTION;
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 
+-- -------------------------------------------
+-- TABLE `tbl_hris_wfh_request`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_hris_wfh_request`;
+CREATE TABLE IF NOT EXISTS `tbl_hris_wfh_request` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `description` text COLLATE utf8_unicode_ci DEFAULT NULL,
+  `user_id`  int(11) NOT NULL,
+  `conclusion` varchar(256) COLLATE utf8mb4_unicode_ci,
+  `alternate_contact` varchar(20) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `address` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `type_id` int(11) DEFAULT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_hris_wfh_request_type_id` (`type_id`),	
+  KEY `fk_hris_wfh_request_created_by` (`created_by_id`),
+  CONSTRAINT `fk_hris_wfh_request_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_asset_type` (`id`),
+  CONSTRAINT `fk_hris_wfh_request_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
 COMMIT;
 -- -------------------------------------------
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
