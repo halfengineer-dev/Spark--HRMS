@@ -94,7 +94,6 @@ class WfhRequest extends \app\components\TActiveRecord
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -350,6 +349,7 @@ class WfhRequest extends \app\components\TActiveRecord
                     break;
                 case self::STATE_ISSUED:
                     $this->approved_on = date('Y-m-d H:i:s');
+
                     break;
                 case self::STATE_CLOSED:
                     Yii::$app->response->redirect($this->getUrl('conclusion'))
