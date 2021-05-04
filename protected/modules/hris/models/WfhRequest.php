@@ -340,6 +340,8 @@ class WfhRequest extends \app\components\TActiveRecord
                 case self::STATE_SUBMITTED:
                     break;
                 case self::STATE_ISSUED:
+                    if (! User::isAdmin())
+                        return false;
                     break;
                 case self::STATE_CLOSED:
                     Yii::$app->response->redirect($this->getUrl('conclusion'))

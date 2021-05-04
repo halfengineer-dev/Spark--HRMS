@@ -56,7 +56,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'value' => $model->getRelatedDataLink('type_id', true),
                     'visible' => ! empty(($model->type_id))
                 ],
-            'created_on:datetime',
+                'created_on:datetime',
                 [
                     'attribute' => 'created_by_id',
                     'format' => 'raw',
@@ -69,13 +69,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
 	
          <?php
-         if(User::hasDepartment("HR") && User::hasRankGreaterThan(1000)){
-        echo UserAction::widget([
-            'model' => $model,
-            'attribute' => 'state_id',
-            'states' => $model->getStateOptions()
-        ]);
-         } ?>
+        if (User::hasRankGreaterThan(5000)) {
+            echo UserAction::widget([
+                'model' => $model,
+                'attribute' => 'state_id',
+                'states' => $model->getStateOptions()
+            ]);
+        }
+        ?>
 	<div class="card">
 		<div class="card-body">
 			<div class="wfh-request-panel">
