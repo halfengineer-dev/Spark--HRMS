@@ -76,13 +76,13 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
 	
          <?php
-        if (User::hasRankGreaterThan(5000)) {
-            echo UserAction::widget([
-                'model' => $model,
-                'attribute' => 'state_id',
-                'states' => $model->getStateOptions()
-            ]);
-        }
+
+        echo UserAction::widget([
+            'model' => $model,
+            'attribute' => 'state_id',
+            'states' => $model->getStateOptions()
+        ]);
+
         ?>
 	<div class="card">
 		<div class="card-body">
