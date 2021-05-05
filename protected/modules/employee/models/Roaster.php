@@ -581,12 +581,10 @@ class Roaster extends \app\components\TActiveRecord
 
     public static function add($user)
     {
-        if (! $user->isActive()) {
-            return null;
-        }
         $model = new self();
         $model->loadDefaultValues();
         $model->user_id = $user->id;
+        $model->state_id = $user->isActive() ? Roaster::STATE_ACTIVE: Roaster::STATE_DELETED;
         $model->manager_id = $user->department->manager_id;
         $model->save();
         return $model;
