@@ -5,7 +5,7 @@ use yii\helpers\Html;
 use app\components\TActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\WfhRequest */
-$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Assets'), 'url' => ['/asset']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'HRIS'), 'url' => ['/hris']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Wfh Requests'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = (string)$model;
 ?>

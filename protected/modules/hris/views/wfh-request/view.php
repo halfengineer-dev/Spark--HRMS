@@ -6,7 +6,7 @@ use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\WfhRequest */
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Assets'),
+    'label' => Yii::t('app', 'HRIS'),
     'url' => [
         '/asset'
     ]
