@@ -656,7 +656,7 @@ class Record extends \app\components\TActiveRecord
     public function getRoaster()
     {
         $roaster = $this->user->profile->getCurrentRoaster();
-        if (empty($roaster)) {
+        if (empty($roaster)  && $this->user->isActive()) {
 
             $roaster = Roaster::add($this->user);
         }
