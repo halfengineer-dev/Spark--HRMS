@@ -83,7 +83,7 @@ class WfhRequest extends \app\components\TActiveRecord
         return [
             self::STATE_NEW => "New",
             self::STATE_APPROVED => "Approved",
-            self::STATE_ISSUED => "Issued",
+            self::STATE_ISSUED => "Issued/Working",
             self::STATE_CLOSED => "Closed",
             self::STATE_CANCEL => "Cancel"
         ];
@@ -498,6 +498,19 @@ class WfhRequest extends \app\components\TActiveRecord
                 case self::STATE_ISSUED:
                     break;
                 case self::STATE_CLOSED:
+                case self::STATE_CANCEL:
+                    $user = $this->user;
+                    if (! empty($user) && ! empty($user->profile)) {
+                        $roaster = $user->profile->getCurrentRoaster();
+
+                        if (! $roaster->is_on_site) {
+                            // Stopp access;
+                            $roaster->is_on_site = 0;
+                            $roaster->updateAttributes([
+                                'is_on_site'
+                            ]);
+                        }
+                    }
                     break;
             }
         }
