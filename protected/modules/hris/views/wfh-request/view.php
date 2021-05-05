@@ -1,7 +1,7 @@
 <?php
-use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use app\models\User;
+use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\WfhRequest */
 $this->params['breadcrumbs'][] = [
@@ -68,7 +68,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'value' => $model->getRelatedDataLink('created_by_id')
                 ],
                 'approved_on:datetime',
-                'completed_on:datetime',
+                'completed_on:datetime'
             ]
         ])?>
          <?php  echo $model->description;?>
