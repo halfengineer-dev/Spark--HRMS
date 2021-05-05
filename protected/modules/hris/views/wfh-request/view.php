@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\models\User;
+use yii\helpers\Url;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\WfhRequest */
@@ -37,6 +38,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'attributes' => [
                 'id',
             /*'description:html',*/
+
 
                 [
                     'attribute' => 'user_id',
@@ -87,10 +89,19 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 		<div class="card-body">
 			<div class="wfh-request-panel">
+
             <?php
             $this->context->startPanel();
+            if (User::hasRankGreaterThan(5000)) {
+                $this->context->addPanelUrl('Devices', Url::toRoute([
+                    '/asset/log/user-logs',
+                    'id' => $model->user_id,
+                    "state" => true
+                ]));
+            }
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
+
             ?>
          </div>
 		</div>

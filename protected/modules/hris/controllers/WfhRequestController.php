@@ -77,7 +77,8 @@ class WfhRequestController extends TController
                             'my',
                             'add',
                             'view',
-                            'update'
+                            'update',
+                            'user'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -137,16 +138,6 @@ class WfhRequestController extends TController
         ]);
         if ($id) {
             $model->user_id = $id;
-            $assets = Log::find()->where([
-                'user_id' => $id
-            ])->andWhere([
-                'state_id' => Log::STATE_ACTIVE
-            ]);
-            if ($assets->count() > 0) {
-                foreach ($assets->each() as $asset) {
-                    $model->description = $model->description . '<br>' . $asset->device->title;
-                }
-            }
         }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
