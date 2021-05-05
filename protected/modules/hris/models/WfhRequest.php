@@ -94,6 +94,7 @@ class WfhRequest extends \app\components\TActiveRecord
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
+
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -341,7 +342,7 @@ class WfhRequest extends \app\components\TActiveRecord
         }
 
         if ($old_state != $this->state_id) {
-            
+
             switch ($this->state_id) {
                 case self::STATE_NEW:
                     break;
@@ -471,6 +472,34 @@ class WfhRequest extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        return parent::afterSave($insert, $changedAttributes);
+        parent::afterSave($insert, $changedAttributes);
+
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+
+        if ($old_state != $this->state_id) {
+
+            switch ($this->state_id) {
+                case self::STATE_NEW:
+                    break;
+                case self::STATE_APPROVED:
+                    $user = $this->user;
+                    if (! empty($user) && ! empty($user->profile)) {
+                        $roaster = $user->profile->getCurrentRoaster();
+
+                        if (! $roaster->is_on_site) {
+                            // Stopp access;
+                            $roaster->is_on_site = 1;
+                            $roaster->updateAttributes([
+                                'is_on_site'
+                            ]);
+                        }
+                    }
+                    break;
+                case self::STATE_ISSUED:
+                    break;
+                case self::STATE_CLOSED:
+                    break;
+            }
+        }
     }
 }
