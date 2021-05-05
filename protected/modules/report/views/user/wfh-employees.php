@@ -80,7 +80,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 'label' => 'Current Salary',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->user->lastSalary()->gross;
+                    $salary = $data->user->lastSalary();
+                    return $salary ? $salary->gross : 0;
                 }
             ],
 
