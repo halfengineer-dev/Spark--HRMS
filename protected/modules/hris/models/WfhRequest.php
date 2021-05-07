@@ -271,7 +271,7 @@ class WfhRequest extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'description' => Yii::t('app', 'Description'),
-            'user_id' => Yii::t('app', 'User'),
+            'user_id' => Yii::t('app', 'AssignedTo'),
             'conclusion' => Yii::t('app', 'Conclusion'),
             'alternate_contact' => Yii::t('app', 'Alternate Contact'),
             'address' => Yii::t('app', 'Address'),
@@ -539,5 +539,17 @@ class WfhRequest extends \app\components\TActiveRecord
                 $this->description = $this->description . '<br>' . $asset->device;
             }
         }
+    }
+    public function getPreviousAll()
+    {
+        return self::find()->where([
+            'employee_id' => $this->employee_id
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
     }
 }
