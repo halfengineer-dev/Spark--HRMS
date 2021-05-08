@@ -540,10 +540,11 @@ class WfhRequest extends \app\components\TActiveRecord
             }
         }
     }
+
     public function getPreviousAll()
     {
         return self::find()->where([
-            'employee_id' => $this->employee_id
+            'user_id' => $this->user_id
         ])->andWhere([
             'not in',
             'id',
