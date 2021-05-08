@@ -92,14 +92,15 @@ $this->params['breadcrumbs'][] = (string) $model;
 
             <?php
             $this->context->startPanel();
-            if (User::hasRankGreaterThan(5000)) {
-                $this->context->addPanelUrl('Devices', Url::toRoute([
-                    '/asset/log/user-logs',
-                    'id' => $model->user_id,
-                    "state" => true
-                ]));
-            }
+
             $this->context->addPanel('Previous', 'previousAll', 'WfhRequest', $model /* ,null,true */);
+
+            $this->context->addPanelUrl('Devices', Url::toRoute([
+                '/asset/log/user-logs',
+                'id' => $model->user_id,
+                "state" => true
+            ]));
+
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
 
