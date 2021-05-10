@@ -41,7 +41,8 @@ class TransactionController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'approve-all'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -259,6 +260,24 @@ class TransactionController extends TController
         ]);
     }
 
+    public function actionApproveAll()
+    {
+        $query = Transaction::find();
+
+        $query->andWhere([
+            'state_id' => Transaction::STATE_NEW
+        ]);
+
+        foreach ($query->each() as $model) {
+            $model->state_id = Transaction::STATE_APPROVED;
+            $model->save();
+        }
+        \Yii::$app->session->setFlash('success', 'Transactions Approved : ' . $query->count());
+        return $this->redirect([
+            'index'
+        ]);
+    }
+
     /**
      * Finds the Transaction model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -303,6 +322,14 @@ class TransactionController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['approve-all'] = [
+                        'label' => '<span class="glyphicon glyphicon-check"></span>',
+                        'title' => Yii::t('app', 'Approve All'),
+                        'url' => [
+                            'approve-all'
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
