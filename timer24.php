@@ -53,8 +53,8 @@ cmd($application, 'announcement/post/check-emails');
 cmd($application, 'training/session/reminder');
 
 // Attendance
-// cmd($application, 'attendance/record/sync-attendence');
-// cmd($application, 'attendance/record/time-report');
+cmd($application, 'attendance/record/sync');
+cmd($application, 'attendance/record/time-report');
 cmd($application, 'attendance/record/break-report');
 cmd($application, 'attendance/record/verify');
 cmd($application, 'attendance/record/cancel-leave');

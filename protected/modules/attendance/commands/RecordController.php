@@ -35,15 +35,15 @@ class RecordController extends TConsoleController
     }
 
     /**
-     * Sync attendance using date: php console.php attendance/record/sync-attendence -d=2019-06-26
+     * Sync attendance 
      *
      * @param
      *            -d
-     * @example php console.php attendance/record/sync-attendence -d=2019-06-26
+     * @example php console.php attendance/record/sync -d=2019-06-26
      *         
      * @return mixed
      */
-    public function actionSync($user = null)
+    public function actionSync()
     {
         $date = $this->date != null ? $this->date : date('Y-m-d');
 
