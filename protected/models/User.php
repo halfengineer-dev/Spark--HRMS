@@ -3169,6 +3169,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         if ($this->state_id == User::STATE_ACTIVE) {
             $this->generateAuthKey();
+        } else {
+            $profile = $this->profile;
+            if ($profile) {
+                $profile->deleteActiveRoasters();
+            }
         }
 
         return true;

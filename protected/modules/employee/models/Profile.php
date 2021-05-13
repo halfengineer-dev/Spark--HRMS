@@ -607,17 +607,26 @@ class Profile extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getCurrentRoaster()
+    public function getCurrentRoaster($autoAdd = true)
     {
         if ($this->_roaster == null) {
             $this->_roaster = $this->getRoasters()
                 ->active()
                 ->one();
-            if ($this->_roaster == null) {
+            if ($this->_roaster == null && $autoAdd) {
                 $this->_roaster = Roaster::add($this->user);
             }
         }
         return $this->_roaster;
+    }
+
+    public function deleteActiveRoasters()
+    {
+        $roasters = $this->getRoasters()->active();
+        foreach ($roasters->each() as $roaster) {
+            $roaster->state_id = Roaster::STATE_DELETED;
+            $roaster->save();
+        }
     }
 
     public function getUser()
