@@ -57,6 +57,7 @@ use app\modules\pms\models\Team;
 use app\modules\pms\models\Team as PmsTeam;
 use app\modules\pms\models\Timer;
 use app\modules\pms\models\Timer as PmsTimer;
+use app\modules\hris\models\WfhRequest as HrisWfhRequest;
 use app\modules\qa\models\Request;
 use app\modules\review\models\Feedback as ReviewFeedback;
 use app\modules\review\models\Goal as ReviewGoal;
@@ -3065,6 +3066,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(PmsTimer::className(), [
             'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getHrisWfhRequests()
+    {
+        return $this->hasMany(HrisWfhRequest::className(), [
+            'user_id' => 'id'
         ]);
     }
 

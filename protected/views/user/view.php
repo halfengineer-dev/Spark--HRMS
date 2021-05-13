@@ -65,7 +65,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                 $this->context->addPanel('Monthly Feedbacks', 'feedbacks', 'Feedback', $model);
                 $this->context->addPanel('Skills', 'skills', 'Skill', $model);
                 $this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
-                $this->context->addPanel('Feeds', 'myFeeds', 'Feed', $model);
 
                 if (Yii::$app->hasModule('payroll')) {
                     $this->context->addPanelUrl('Payslips', Url::toRoute([
@@ -73,7 +72,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                         'id' => $model->id
                     ]));
                 }
-
+                $this->context->addPanel('WFH', 'hrisWfhRequests', 'WfhRequest', $model);
+                $this->context->addPanel('Feeds', 'myFeeds', 'Feed', $model);
                 $this->context->endPanel();
                 ?>
                </div>
