@@ -3277,4 +3277,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return null;
     }
+
+    public function getWFHStatus()
+    {
+        $profile = $this->profile;
+        if ($profile) {
+            return $profile->getWFHStatus();
+        }
+        return false;
+    }
 }

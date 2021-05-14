@@ -33,8 +33,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                   <?php
                 $this->context->startPanel();
 
-                if (User::isAdmin() || User::hasRankGreaterThan(9000))
-                {
+                if (User::isAdmin() || User::hasRankGreaterThan(9000)) {
                     $this->context->addPanelUrl('Performance ', Url::toRoute([
                         'user/summary',
                         'id' => $model->id
@@ -48,7 +47,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     $this->context->addPanel('LoginHistories', 'loginHistories', 'LoginHistory', $model);
                 }
                 if (User::isAdmin() || User::hasDepartment("HR")) {
-                    $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model,null,false);
+                    $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model, null, false);
                 }
                 $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model);
                 $this->context->addPanel('Projects', 'pmsProjects', 'Project', $model);
@@ -94,19 +93,20 @@ $this->params['breadcrumbs'][] = (string) $model;
                   <?php
                 echo \app\components\TDetailView::widget([
                     'model' => $model,
-
+                    'columns' => 1,
                     'options' => [
                         'class' => 'table border-0 table-striped'
                     ],
                     'attributes' => [
                         // 'id',
-                        // 'full_name',
+                        'full_name',
                         // 'email:email',
                         /*
                          * 'password',
                          * 'date_of_birth:date',
-                         * 'gender',
-                         * 'about_me',
+                         */
+                        'gender',
+                       /*   * 'about_me',
                          * 'contact_no',
                          * 'address',
                          * 'latitude',
@@ -118,18 +118,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                          * 'profile_file',
                          * 'tos:boolean',
                          */
-                        [
-                            'attribute' => 'state_id',
-                            'label' => 'Attendance',
-                            'format' => 'raw',
-                            'value' => $model->getAttendanceBadge()
-                        ],
-                        [
-                            'attribute' => 'state_id',
-                            'label' => 'Currently',
-                            'format' => 'raw',
-                            'value' => $model->getCurrentlyStatus()
-                        ],
+
                         [
                             'attribute' => 'role_id',
                             'format' => 'raw',
@@ -146,6 +135,30 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'label' => 'Department',
                             'format' => 'raw',
                             'value' => $model->getRelatedDataLink('type_id')
+                        ],
+                        [
+                            'attribute' => 'state_id',
+                            'label' => 'Attendance',
+                            'format' => 'raw',
+                            'value' => $model->getAttendanceBadge()
+                        ],
+                        [
+                            'attribute' => 'state_id',
+                            'label' => 'Currently',
+                            'format' => 'raw',
+                            'value' => $model->getCurrentlyStatus()
+                        ],
+                        [
+                            'attribute' => 'isWFH',
+                            'label' => 'WFH Status',
+                            'format' => 'raw',
+                            'value' => $model->getWFHStatus() ? 'Work From Home' : 'Work From Office'
+                        ],
+                        [
+                            'attribute' => 'rating',
+                            'label' => 'Last Rating',
+                            'format' => 'text',
+                            'value' => $model->getLatestRating()
                         ],
                         // 'last_visit_time:datetime',
                         // 'last_action_time:datetime',

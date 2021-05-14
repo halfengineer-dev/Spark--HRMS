@@ -629,6 +629,15 @@ class Profile extends \app\components\TActiveRecord
         }
     }
 
+    public function getWFHStatus()
+    {
+        $roaster = $this->getCurrentRoaster(false);
+        if ($roaster) {
+            return $roaster->is_on_site;
+        }
+        return false;
+    }
+
     public function getUser()
     {
         return $this->hasOne(User::className(), [
