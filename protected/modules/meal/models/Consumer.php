@@ -1,0 +1,433 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
+ */
+namespace app\modules\meal\models;
+
+use Yii;
+use app\models\Feed;
+use app\models\User;
+use yii\helpers\ArrayHelper;
+
+/**
+ * This is the model class for table "tbl_meal_consumer".
+ *
+ * @property integer $id
+ * @property integer $record_id
+ * @property integer $user_id
+ * @property integer $type_id
+ * @property integer $state_id
+ * @property string $in_time
+ * @property string $out_time
+ * @property integer $is_verified
+ * @property string $created_on
+ * @property integer $created_by_id
+ * @property User $createdBy
+ * @property Record $record
+ * @property User $user
+ */
+class Consumer extends \app\components\TActiveRecord
+{
+
+    public function __toString()
+    {
+        return (string) $this->record_id;
+    }
+
+    public static function getTypeOptions()
+    {
+        return [
+            "Employee",
+            "Helpers/Security",
+            "Guest"
+        ];
+    }
+
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
+    const STATE_INACTIVE = 0;
+
+    const STATE_ACTIVE = 1;
+
+    const STATE_DELETED = 2;
+
+    public static function getStateOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "New",
+            self::STATE_ACTIVE => "Active",
+            self::STATE_DELETED => "Deleted"
+        ];
+    }
+
+    public function getState()
+    {
+        $list = self::getStateOptions();
+        return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
+    }
+
+    public function getStateBadge()
+    {
+        $list = [
+            self::STATE_INACTIVE => "secondary",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
+            'class' => 'badge badge-' . $list[$this->state_id]
+        ]) : 'Not Defined';
+    }
+
+    public static function getActionOptions()
+    {
+        return [
+            self::STATE_INACTIVE => "Deactivate",
+            self::STATE_ACTIVE => "Activate",
+            self::STATE_DELETED => "Delete"
+        ];
+    }
+
+    public function beforeValidate()
+    {
+        if ($this->isNewRecord) {
+            if (empty($this->user_id)) {
+                $this->user_id = self::getCurrentUser();
+            }
+            if (empty($this->created_on)) {
+                $this->created_on = \date('Y-m-d H:i:s');
+            }
+            if (empty($this->created_by_id)) {
+                $this->created_by_id = self::getCurrentUser();
+            }
+        } else {}
+        return parent::beforeValidate();
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public static function tableName()
+    {
+        return '{{%meal_consumer}}';
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'record_id',
+                    'user_id',
+                    'type_id',
+                    'state_id',
+                    'is_verified',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'in_time',
+                    'out_time',
+                    'created_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'created_on'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'created_by_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'record_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Record::className(),
+                'targetAttribute' => [
+                    'record_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'user_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::className(),
+                'targetAttribute' => [
+                    'user_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'type_id'
+                ],
+                'in',
+                'range' => array_keys(self::getTypeOptions())
+            ],
+            [
+                [
+                    'state_id'
+                ],
+                'in',
+                'range' => array_keys(self::getStateOptions())
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => Yii::t('app', 'ID'),
+            'record_id' => Yii::t('app', 'Record'),
+            'user_id' => Yii::t('app', 'User'),
+            'type_id' => Yii::t('app', 'Type'),
+            'state_id' => Yii::t('app', 'State'),
+            'in_time' => Yii::t('app', 'In Time'),
+            'out_time' => Yii::t('app', 'Out Time'),
+            'is_verified' => Yii::t('app', 'Is Verified'),
+            'created_on' => Yii::t('app', 'Created On'),
+            'created_by_id' => Yii::t('app', 'Created By')
+        ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCreatedBy()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'created_by_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getRecord()
+    {
+        return $this->hasOne(Record::className(), [
+            'id' => 'record_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUser()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'user_id'
+        ]);
+    }
+
+    public static function getHasManyRelations()
+    {
+        $relations = [];
+
+        $relations['feeds'] = [
+            'feeds',
+            'Feed',
+            'model_id'
+        ];
+        return $relations;
+    }
+
+    public static function getHasOneRelations()
+    {
+        $relations = [];
+        $relations['created_by_id'] = [
+            'createdBy',
+            'User',
+            'id'
+        ];
+        $relations['record_id'] = [
+            'record',
+            'Record',
+            'id'
+        ];
+        $relations['user_id'] = [
+            'user',
+            'User',
+            'id'
+        ];
+        return $relations;
+    }
+
+    public function beforeDelete()
+    {
+        if (! parent::beforeDelete()) {
+            return false;
+        }
+        // TODO : start here
+
+        return true;
+    }
+
+    public function beforeSave($insert)
+    {
+        if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        // TODO : start here
+
+        return true;
+    }
+
+    public function asJson($with_relations = false)
+    {
+        $json = [];
+        $json['id'] = $this->id;
+        $json['record_id'] = $this->record_id;
+        $json['user_id'] = $this->user_id;
+        $json['type_id'] = $this->type_id;
+        $json['state_id'] = $this->state_id;
+        $json['in_time'] = $this->in_time;
+        $json['out_time'] = $this->out_time;
+        $json['is_verified'] = $this->is_verified;
+        $json['created_on'] = $this->created_on;
+        $json['created_by_id'] = $this->created_by_id;
+        if ($with_relations) {
+            // createdBy
+            $list = $this->createdBy;
+
+            if (is_array($list)) {
+                $relationData = array_map(function ($item) {
+                    return $item->asJson();
+                }, $list);
+
+                $json['createdBy'] = $relationData;
+            } else {
+                $json['createdBy'] = $list;
+            }
+            // record
+            $list = $this->record;
+
+            if (is_array($list)) {
+                $relationData = array_map(function ($item) {
+                    return $item->asJson();
+                }, $list);
+
+                $json['record'] = $relationData;
+            } else {
+                $json['record'] = $list;
+            }
+            // user
+            $list = $this->user;
+
+            if (is_array($list)) {
+                $relationData = array_map(function ($item) {
+                    return $item->asJson();
+                }, $list);
+
+                $json['user'] = $relationData;
+            } else {
+                $json['user'] = $list;
+            }
+        }
+        return $json;
+    }
+
+    public function getControllerID()
+    {
+        return '/meal/' . parent::getControllerID();
+    }
+
+    public static function addTestData($count = 1)
+    {
+        $faker = \Faker\Factory::create();
+        $states = array_keys(self::getStateOptions());
+        for ($i = 0; $i < $count; $i ++) {
+            $model = new self();
+            $model->loadDefaultValues();
+            $model->record_id = 1;
+            $model->user_id = 1;
+            $model->type_id = 0;
+            $model->state_id = $states[rand(0, count($states))];
+            $model->in_time = \date('Y-m-d H:i:s');
+            $model->out_time = \date('Y-m-d H:i:s');
+            $model->is_verified = $faker->text(10);
+            $model->save();
+        }
+    }
+
+    public static function addData($data)
+    {
+        if (self::find()->count() != 0) {
+            return;
+        }
+
+        $faker = \Faker\Factory::create();
+        foreach ($data as $item) {
+            $model = new self();
+            $model->loadDefaultValues();
+
+            $model->record_id = isset($item['record_id']) ? $item['record_id'] : 1;
+
+            $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
+
+            $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
+            $model->state_id = self::STATE_ACTIVE;
+
+            $model->in_time = isset($item['in_time']) ? $item['in_time'] : \date('Y-m-d H:i:s');
+
+            $model->out_time = isset($item['out_time']) ? $item['out_time'] : \date('Y-m-d H:i:s');
+
+            $model->is_verified = isset($item['is_verified']) ? $item['is_verified'] : $faker->text(10);
+            $model->save();
+        }
+    }
+
+    public function isAllowed()
+    {
+        if (User::isAdmin())
+            return true;
+        if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        return User::isUser();
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        return parent::afterSave($insert, $changedAttributes);
+    }
+}

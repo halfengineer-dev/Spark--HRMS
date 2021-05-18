@@ -44,8 +44,7 @@ $dayName = date('l');
 
 if ($hr > 8 && $hr < 20 && ($dayName != 'Sunday')) {
     dlog(' working  hours:');
-    //cmd($application, 'pms/report/assignment');
-
+    cmd($application, 'pms/report/assignment');
     cmd($application, '/gitlab/event');
 }
 

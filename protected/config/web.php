@@ -332,4 +332,7 @@ $config['modules']['target'] = [
 $config['modules']['deployer'] = [
     'class' => 'app\modules\deployer\Module'
 ];
+$config['modules']['meal'] = [
+    'class' => 'app\modules\meal\Module'
+];
 return $config;
