@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_record` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `day` date DEFAULT NULL,
   `user_id` int(11) DEFAULT NULL,
+  `work_type_id` int(11) DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `in_time` int(11) DEFAULT NULL ,

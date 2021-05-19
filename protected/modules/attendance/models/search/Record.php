@@ -31,6 +31,7 @@ class Record extends RecordModel
                     'id',
                     'user_id',
                     'type_id',
+                    'work_type_id',
                     'state_id',
                     'is_verified',
                     'created_by_id'
@@ -103,6 +104,7 @@ class Record extends RecordModel
 
         $query->andFilterWhere([
             'a.type_id' => $this->type_id,
+            'a.work_type_id' => $this->work_type_id,
             'a.state_id' => $this->state_id,
             'a.is_verified' => $this->is_verified
         ]);
