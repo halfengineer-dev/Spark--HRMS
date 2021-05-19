@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'user_id',
                     'format' => 'raw',
-                    'value' => $model->assignTo
+                    'value' => $model->linkify()
                 ],
                 [
                     'label' => 'Conclusion',
@@ -93,7 +93,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             <?php
             $this->context->startPanel();
 
-            $this->context->addPanel('Previous', 'previousAll', 'WfhRequest', $model /* ,null,true */);
+            $this->context->addPanel('Previous', 'previousAll', 'WfhRequest', $model ,null,false );
 
             $this->context->addPanelUrl('Devices', Url::toRoute([
                 '/asset/log/user-logs',

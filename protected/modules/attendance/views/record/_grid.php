@@ -138,6 +138,13 @@ $form = TActiveForm::begin([
                 }
             ],
             [
+                'attribute' => 'work_type_id',
+                'filter' => isset($searchModel) ? $searchModel->getWorkTypeOptions() : null,
+                'value' => function ($data) {
+                return $data->getWorkType();
+                }
+                ],
+            [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {

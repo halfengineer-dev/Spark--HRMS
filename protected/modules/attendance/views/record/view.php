@@ -58,6 +58,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                 }
             ],
             [
+                'attribute' => 'work_type_id',
+                'value' => $model->getWorkType()
+            ],
+            [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ],

@@ -28,6 +28,7 @@ use yii\helpers\ArrayHelper;
  * @property integer $id
  * @property string $day
  * @property integer $user_id
+ * @property integer $work_type_id
  * @property integer $type_id
  * @property integer $state_id
  * @property string $in_time
@@ -75,6 +76,12 @@ class Record extends \app\components\TActiveRecord
     const IS_NOT_VERIFED = 0;
 
     const IS_VERIFIED = 1;
+    
+    const TYPE_WFO = 0;
+    
+    const TYPE_WFH = 1;
+    
+    const TYPE_WFS = 2;
 
     public function __toString()
     {
@@ -93,11 +100,26 @@ class Record extends \app\components\TActiveRecord
             self::TYPE_MANUAL => "Manual"
         ];
     }
-
+    
     public function getType()
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+    
+    public static function getWorkTypeOptions()
+    {
+        return [
+            self::TYPE_WFO  => "WorkFromOffice",
+            self::TYPE_WFH => "WorkFromHome",
+            self::TYPE_WFS => "WorkFromClientSite",
+        ];
+    }
+    
+    public function getWorkType()
+    {
+        $list = self::getWorkTypeOptions();
+        return isset($list[$this->work_type_id]) ? $list[$this->work_type_id] : 'Not Defined';
     }
 
     public static function getStateOptions()
@@ -220,6 +242,7 @@ class Record extends \app\components\TActiveRecord
                     // 'user_id',
                     'id',
                     'type_id',
+                    'work_type_id',
                     'state_id',
                     'total_time',
                     'is_verified',
@@ -299,6 +322,7 @@ class Record extends \app\components\TActiveRecord
             'day' => Yii::t('app', 'Day'),
             'user_id' => Yii::t('app', 'User'),
             'type_id' => Yii::t('app', 'Type'),
+            'work_type_id' => Yii::t('app', 'Work Type'),
             'state_id' => Yii::t('app', 'State'),
             'in_time' => Yii::t('app', 'In Time'),
             'out_time' => Yii::t('app', 'Out Time'),
@@ -395,6 +419,7 @@ class Record extends \app\components\TActiveRecord
         $json['id'] = $this->id;
         $json['day'] = $this->day;
         $json['user_id'] = $this->user_id;
+        $json['work_type_id'] = $this->work_type_id;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['in_time'] = $this->in_time;
@@ -445,6 +470,7 @@ class Record extends \app\components\TActiveRecord
 
             $model->day = date("Y-m-d 08:00:00");
             $model->user_id = 1;
+            $model->work_type_id = 0;
             $model->type_id = 0;
             $model->state_id = 0;
             $model->in_time = $faker->text(10);
@@ -656,7 +682,7 @@ class Record extends \app\components\TActiveRecord
     public function getRoaster()
     {
         $roaster = $this->user->profile->getCurrentRoaster();
-        if (empty($roaster)  && $this->user->isActive()) {
+        if (empty($roaster) && $this->user->isActive()) {
 
             $roaster = Roaster::add($this->user);
         }
