@@ -17,6 +17,7 @@ use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Machine;
 use app\models\User;
 use app\modules\attendance\models\Record;
+use app\modules\meal\models\search\Consumer;
 
 /**
  * UserController implements the API actions for User model.
@@ -129,7 +130,7 @@ class EventController extends ApiTxController
                 'date' => date("Y-m-d")
             ])->one();
             if (empty($firstPunch)) {
-                $today = date('Y-m-d') . " " . '09:30';
+                $today = date('Y-m-d') . " " . '08:30';
                 $lateDuration = time() - strtotime($today);
                 if ($lateDuration > 0) {
                     $late = \Yii::$app->formatter->asDuration($lateDuration);
@@ -138,6 +139,13 @@ class EventController extends ApiTxController
             }
 
             $response['record'] = Record::updateAttendance($model);
+            if (\Yii::$app->hasModule('meal')  && $model->machine_event_id == 3) {
+                $out = Consumer::handleEvent($model);
+
+                if (! empty($out)) {
+                    $response['msg'] = $out;
+                }
+            }
             $response['event'] = $model;
         }
         return $response;

@@ -430,4 +430,34 @@ class Consumer extends \app\components\TActiveRecord
     {
         return parent::afterSave($insert, $changedAttributes);
     }
+
+    public function handleEvent($event)
+    {
+        // check if Meal record is active
+        // check if duplicate event.
+        $record = Record::find()->where([
+            'day' => $event->date
+        ])->one();
+
+        if (! empty($record) || ! $record->isActive()) {
+
+            return null;
+        }
+
+        $model = Consumer::find()->where([
+            'user_id' => $event->user_id,
+            'day' => $event->date
+        ])->one();
+
+        if ($model == null) {
+            $model = new Consumer();
+            $model->day = $event->date;
+            $model->user_id = $event->user_id;
+            $model->state_id = self::STATE_PRESENT;
+            $model->in_time = strtotime($event->created_on);
+            $model->is_verified = self::IS_VERIFIED;
+            $model->type_id = self::TYPE_AUTO;
+        }
+        $model->save();
+    }
 }
