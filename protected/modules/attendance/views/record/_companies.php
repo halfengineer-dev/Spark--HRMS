@@ -183,6 +183,13 @@ $form = TActiveForm::begin([
                 }
             ],
             [
+                'attribute' => 'work_type_id',
+                'filter' => isset($searchModel) ? $searchModel->getWorkTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getWorkType();
+                }
+            ],
+            [
                 'attribute' => 'events',
                 'value' => function ($data) {
                     return $data->getEvents()->count();

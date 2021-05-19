@@ -38,6 +38,7 @@ echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class, [
 ])?>
 	 <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '']) ?>
 	  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+	 <?php echo $form->field($model, 'work_type_id')->dropDownList($model->getWorkTypeOptions(), ['prompt' => '']) ?>
 	   <?php echo $form->field($model, 'is_verified')->checkbox() ?>
 </div>
 	<div class="col-md-6">
