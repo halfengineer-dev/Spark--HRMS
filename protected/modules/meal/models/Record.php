@@ -233,6 +233,29 @@ class Record extends \app\components\TActiveRecord
         ]);
     }
 
+    public static function getConsumer($state_id)
+    {
+        $record = Record::find()->where([
+            'state_id' => Record::STATE_ACTIVE,
+            'day' => date('Y-m-d')
+        ])->one();
+        if ($record) {
+            if ($state_id == Consumer::STATE_IN) {
+                $consumers = $record->getConsumers()->andWhere([
+                    'state_id' => Consumer::STATE_IN
+                ]);
+
+                return $consumers->count();
+            } else {
+                $consumers = $record->getConsumers()->andWhere([
+                    'state_id' => Consumer::STATE_OUT
+                ]);
+
+                return $consumers->count();
+            }
+        }
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];

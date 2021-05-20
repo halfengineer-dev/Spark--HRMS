@@ -46,9 +46,8 @@ use yii\widgets\Pjax;
             ],
             [
                 'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getType();
+                return $data->user->role->title;
                 }
             ],
             [
@@ -59,15 +58,17 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
-             'in_time:datetime',
-             'out_time:datetime',
+            'in_time:datetime',
+            'out_time:datetime',
             'is_verified:boolean',
             'created_on:datetime',
-             [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
 
             [
                 'class' => 'app\components\TActionColumn',

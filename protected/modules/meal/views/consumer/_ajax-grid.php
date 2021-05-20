@@ -49,9 +49,8 @@ if (! empty($menu))
             ],
             [
                 'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getType();
+                    return $data->user->role->title;
                 }
             ],
             [

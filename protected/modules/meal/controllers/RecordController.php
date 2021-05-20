@@ -16,11 +16,11 @@ use app\modules\meal\models\Record;
 use app\modules\meal\models\search\Record as RecordSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -40,7 +40,8 @@ class RecordController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -54,12 +55,13 @@ class RecordController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
-                            'mass'
+                            'consumer',
+                            'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'groups' => [
+                            'HR',
+                            'Directors'
                         ]
                     ]
                 ]
@@ -80,6 +82,23 @@ class RecordController extends TController
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionConsumer()
+    {
+        $model = Record::find()->where([
+            'state_id' => Record::STATE_ACTIVE,
+            'day' => date('Y-m-d')
+        ])->one();
+        if ($model) {
+            return $this->redirect([
+                'view',
+                'id' => $model->id
+            ]);
+        }
+        return $this->redirect([
+            '/meal'
         ]);
     }
 
