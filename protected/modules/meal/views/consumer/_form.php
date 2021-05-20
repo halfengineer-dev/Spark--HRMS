@@ -23,7 +23,7 @@ echo $form->errorSummary($model);
 			<div class="col-md-6">
                   <?php /*echo $form->field($model, 'record_id')->dropDownList($model->getRecordOptions(), ['prompt' => '']) */ ?>
                               <?php echo $form->field($model, 'user_id')->dropDownList(User::getActiveUsers(), ['prompt' => ''])  ?>
-                              <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+                              <?php /*echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => ''])*/ ?>
                         
       </div>
       

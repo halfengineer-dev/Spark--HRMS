@@ -33,7 +33,6 @@ class Consumer extends ConsumerModel
                 [
                     'id',
                     'record_id',
-                    'type_id',
                     'state_id',
                     'is_verified'
                 ],
@@ -43,6 +42,7 @@ class Consumer extends ConsumerModel
                 [
                     'in_time',
                     'out_time',
+                    'type_id',
                     'user_id',
                     'created_by_id',
                     'created_on'
@@ -78,6 +78,7 @@ class Consumer extends ConsumerModel
     {
         $query = ConsumerModel::find()->alias('c')
             ->joinWith('user as u')
+            ->joinWith('user.role as r')
             ->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
@@ -95,7 +96,6 @@ class Consumer extends ConsumerModel
 
         $query->andFilterWhere([
             'c.record_id' => $this->record_id,
-            'c.type_id' => $this->type_id,
             'c.state_id' => $this->state_id,
             'c.is_verified' => $this->is_verified
         ]);
@@ -114,6 +114,11 @@ class Consumer extends ConsumerModel
             'like',
             'u.full_name',
             $this->user_id
+        ])
+        ->andFilterWhere([
+            'like',
+            'r.title',
+            $this->type_id
         ])
             ->andFilterWhere([
             'like',

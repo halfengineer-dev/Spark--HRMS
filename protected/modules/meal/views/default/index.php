@@ -14,17 +14,19 @@ use app\modules\meal\models\Record;
             'items' => [
                 [
                     'url' => Url::toRoute([
-                        '/meal/record/index'
+                        '/meal/record/consumer'
                     ]),
-                    'data' => Record::find()->count(),
-                    'header' => 'Meal Days'
+                    'data' => Record::getConsumer(Consumer::STATE_IN) ? Record::getConsumer(Consumer::STATE_IN) : 0,
+                    'header' => 'Consuming Meal',
+                    'color' => 'red'
                 ],
                 [
                     'url' => Url::toRoute([
-                        '/meal/consumer/index'
+                        '/meal/record/index'
                     ]),
-                    'data' => Consumer::find()->count(),
-                    'header' => 'Consumed Meals'
+                    'data' => Record::getConsumer(Consumer::STATE_OUT) ? Record::getConsumer(Consumer::STATE_OUT) : 0,
+                    'header' => 'Consumed Meal',
+                    'color' => 'green'
                 ]
             ]
         ]);
@@ -112,9 +114,15 @@ use app\modules\meal\models\Record;
                             'colorByPoint' => true,
                             'data' => [
                                 [
-                                    'name' => 'Employees',
-                                    'color' => '#0096ff',
-                                    'y' => $data,
+                                    'name' => 'Consuming Meals',
+                                    'color' => '#f25022',
+                                    'y' => (int) Record::getConsumer(Consumer::STATE_IN),
+                                    'selected' => true
+                                ],
+                                [
+                                    'name' => 'Consumed Meals',
+                                    'color' => '#337ab7',
+                                    'y' => (int) Record::getConsumer(Consumer::STATE_OUT),
                                     'selected' => true
                                 ]
                             ]
@@ -142,3 +150,4 @@ use app\modules\meal\models\Record;
       </div>
 	</div>
 </div>
+

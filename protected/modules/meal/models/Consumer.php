@@ -42,35 +42,17 @@ class Consumer extends \app\components\TActiveRecord
         return (string) $this->user;
     }
 
-    public static function getTypeOptions()
-    {
-        return [
-            "Employee",
-            "Helpers/Security",
-            "Guest"
-        ];
-    }
+    const STATE_IN = 0;
 
-    public function getType()
-    {
-        $list = self::getTypeOptions();
-        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
-    }
-
-    const STATE_INACTIVE = 0;
-
-    const STATE_ACTIVE = 1;
-
-    const STATE_DELETED = 2;
+    const STATE_OUT = 1;
 
     const IS_VERIFIED = 1;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_IN => "In",
+            self::STATE_OUT => "Out"
         ];
     }
 
@@ -83,9 +65,8 @@ class Consumer extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "secondary",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_IN => "success",
+            self::STATE_OUT => "primary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -95,9 +76,8 @@ class Consumer extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_IN => "In",
+            self::STATE_OUT => "Out"
         ];
     }
 
@@ -160,6 +140,16 @@ class Consumer extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'record_id'
+                ],
+                'unique',
+                'targetAttribute' => [
+                    'record_id',
+                    'user_id'
+                ]
+            ],
+            [
+                [
                     'created_by_id'
                 ],
                 'exist',
@@ -190,13 +180,6 @@ class Consumer extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'user_id' => 'id'
                 ]
-            ],
-            [
-                [
-                    'type_id'
-                ],
-                'in',
-                'range' => array_keys(self::getTypeOptions())
             ],
             [
                 [
@@ -297,16 +280,11 @@ class Consumer extends \app\components\TActiveRecord
     public static function getStateWorkflow()
     {
         return [
-            self::STATE_ACTIVE => [
-                self::STATE_INACTIVE,
-                self::STATE_DELETED
+            self::STATE_IN => [
+                self::STATE_OUT
             ],
-            self::STATE_DELETED => [
-                self::STATE_INACTIVE
-            ],
-            self::STATE_INACTIVE => [
-                self::STATE_ACTIVE,
-                self::STATE_DELETED
+            self::STATE_OUT => [
+                self::STATE_IN
             ]
         ];
     }
@@ -464,31 +442,26 @@ class Consumer extends \app\components\TActiveRecord
         $model = Consumer::find()->where([
             'user_id' => $event->user_id,
             'record_id' => $record->id,
-            'type_id' => Event::TYPE_IN
+            'state_id' => Consumer::STATE_IN
         ])->one();
-        if ($tid == Event::TYPE_IN) {
-            if ($model == null) {
-                $model = new Consumer();
-                $model->record_id = $record->id;
-                $model->user_id = $event->user_id;
-                $model->state_id = self::STATE_ACTIVE;
-                $model->in_time = \date('Y-m-d H:i:s');
-                $model->is_verified = self::IS_VERIFIED;
-                $model->type_id = Event::TYPE_IN;
-                $model->save();
-                $response['msg'] = 'Enjoy Your Meal';
-            } else {
-                $response['msg'] = 'You are not allowed to do this';
-            }
-        } else {
-            if ($model) {
-                $model->out_time = \date('Y-m-d H:i:s');
-                $model->save();
-                $response['msg'] = 'Thankyou';
-            } else {
-                $response['msg'] = 'Not Allowed';
-            }
+
+        if ($model == null) {
+            $model = new Consumer();
+            $model->record_id = $record->id;
+            $model->user_id = $event->user_id;
+            $model->state_id = self::STATE_IN;
+            $model->in_time = \date('Y-m-d H:i:s');
+            $model->type_id = $event->user->role_id;
+            $model->save();
+            return 'Enjoy Your Meal';
         }
-        return $response;
+
+        if ($model && $tid == Event::TYPE_OUT) {
+
+            $model->state_id = Consumer::STATE_OUT;
+            $model->out_time = \date('Y-m-d H:i:s');
+            $model->save();
+            return 'Thank you';
+        }
     }
 }

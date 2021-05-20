@@ -47,7 +47,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ],
                 [
                     'attribute' => 'type_id',
-                    'value' => $model->getType()
+                    'value' => $model->user->role->title
                 ],
             /*[
 			'attribute' => 'state_id',
