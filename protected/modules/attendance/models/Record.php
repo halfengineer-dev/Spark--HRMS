@@ -585,8 +585,8 @@ class Record extends \app\components\TActiveRecord
             $attendance->total_time = 0;
 
             $attendance->state_id = Record::STATE_PRESENT;
-
-            return $attendance->save();
+            $attendance->work_type_id =  TYPE_WFH;
+            $attendance->save();
         }
 
         if ($attendance->state_id == Record::STATE_ABSENT) {
@@ -964,6 +964,7 @@ class Record extends \app\components\TActiveRecord
         ])->one();
         if (! empty($record)) {
             $record->state_id = self::STATE_PRESENT;
+            $record->work_type_id =  TYPE_WFO;
             $record->in_time = strtotime($event->created_on);
             $record->save();
             return $record;
@@ -976,6 +977,7 @@ class Record extends \app\components\TActiveRecord
         $model->in_time = strtotime($event->created_on);
         $model->is_verified = self::IS_VERIFIED;
         $model->type_id = self::TYPE_AUTO;
+        $model->work_type_id =  TYPE_WFO;
         $model->save();
 
         return $model;
