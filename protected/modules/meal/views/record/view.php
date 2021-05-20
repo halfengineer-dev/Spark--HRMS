@@ -1,6 +1,7 @@
 <?php
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\meal\models\Record */
 $this->params['breadcrumbs'][] = [
@@ -28,39 +29,38 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
          <?php
 
-echo \app\components\TDetailView::widget([
-    'id' => 'record-detail-view',
-    'model' => $model,
-    'options' => [
-        'class' => 'table table-bordered'
-    ],
-    'attributes' => [
-        'id',
-        'day:date',
-        [
-            'attribute' => 'type_id',
-            'value' => $model->getType()
-        ],
+        echo \app\components\TDetailView::widget([
+            'id' => 'record-detail-view',
+            'model' => $model,
+            'options' => [
+                'class' => 'table table-bordered'
+            ],
+            'attributes' => [
+                'id',
+                'day:date',
+                [
+                    'attribute' => 'type_id',
+                    'value' => $model->getType()
+                ],
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
             'start_time:datetime',
-        'end_time:datetime',
-            /*'description:html',*/
-            'created_on:datetime',
-        [
-            'attribute' => 'created_by_id',
-            'format' => 'raw',
-            'value' => $model->getRelatedDataLink('created_by_id')
-        ]
-    ]
-])?>
+                'end_time:datetime',
+                'created_on:datetime',
+                [
+                    'attribute' => 'created_by_id',
+                    'format' => 'raw',
+                    'value' => $model->getRelatedDataLink('created_by_id')
+                ]
+            ]
+        ])?>
          <?php
 
-echo $model->description;
+        echo $model->description;
 
-?>
+        ?>
    
       </div>
 	</div>
@@ -77,20 +77,22 @@ echo $model->description;
 			<div class="record-panel">
             <?php
 
-$this->context->startPanel();
-$this->context->addPanel('Consumers', 'consumers', 'Consumer', $model /* ,null,true */
-);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */
-);
-$this->context->endPanel();
-?>
+            $this->context->startPanel();
+            $this->context->addPanelUrl('Consumers [' . $model->getConsumers()
+                ->count() . ']', Url::toRoute([
+                'consumer/list',
+                'id' => $model->id
+            ]));
+            $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+            $this->context->endPanel();
+            ?>
          </div>
 		</div>
 	</div>
       <?php
 
-echo CommentsWidget::widget([
-    'model' => $model
-]);
-?>
+    echo CommentsWidget::widget([
+        'model' => $model
+    ]);
+    ?>
 </div>
