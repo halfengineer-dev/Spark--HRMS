@@ -64,7 +64,7 @@ class Record extends \app\components\TActiveRecord
     {
         return [
             self::STATE_INACTIVE => "Draft",
-            self::STATE_ACTIVE => "Active/inprogress",
+            self::STATE_ACTIVE => "Active/In-progress",
             self::STATE_DELETED => "Completed"
         ];
     }
@@ -147,6 +147,16 @@ class Record extends \app\components\TActiveRecord
                     'description'
                 ],
                 'string'
+            ],
+            [
+                [
+                    'day'
+                ],
+                'unique',
+                'targetAttribute' => [
+                    'day',
+                    'type_id'
+                ]
             ],
             [
                 [
@@ -237,6 +247,23 @@ class Record extends \app\components\TActiveRecord
             'model_id'
         ];
         return $relations;
+    }
+
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE
+            ],
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_DELETED
+            ]
+        ];
     }
 
     public static function getHasOneRelations()

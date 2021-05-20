@@ -352,6 +352,8 @@ abstract class TBaseController extends Controller
 
         if (yii::$app->hasModule('helpdesk'))
             $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
+            if (yii::$app->hasModule('meal'))
+                $nav_left['meal'] = \app\modules\meal\Module::subNav();
 
         if (User::isAdmin()) {
             if (yii::$app->hasModule('seo'))
