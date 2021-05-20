@@ -105,7 +105,7 @@ class ConsumerController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id, $user_id = null)
+    public function actionAdd($id,$user_id = null)
     {
         $model = new Consumer();
         $model->loadDefaultValues();
@@ -279,8 +279,8 @@ class ConsumerController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin ()
                     ];
                 }
                 break;

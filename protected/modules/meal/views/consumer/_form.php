@@ -18,11 +18,17 @@ $form = TActiveForm::begin([
 ]);
 echo $form->errorSummary($model);
 ?>
+<div class="col-md-12">
+		<div class="row">
+			<div class="col-md-6">
                   <?php /*echo $form->field($model, 'record_id')->dropDownList($model->getRecordOptions(), ['prompt' => '']) */ ?>
                               <?php echo $form->field($model, 'user_id')->dropDownList(User::getActiveUsers(), ['prompt' => ''])  ?>
                               <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-                        <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-      <?php }?>                        <?php
+                        
+      </div>
+      
+			<div class="col-md-6">
+                        <?php
     /*
      * echo $form->field($model, 'in_time')->widget(yii\jui\DatePicker::class,
      * [
@@ -48,9 +54,13 @@ echo $form->errorSummary($model);
                              * 'changeMonth' => true,'changeYear' => true ] ])
                              */
                             ?>
+                            <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+      <?php }?>      
                               <?php echo $form->field($model, 'is_verified')->checkbox() ?>
+                              </div>
                   <div class="col-md-12 text-right">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'consumer-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>
    <?php TActiveForm::end(); ?>
+</div>
 </div>

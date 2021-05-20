@@ -254,6 +254,14 @@ class Machine extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getEvents()
+    {
+        $query = Event::find()->where([
+            'machine_event_id' => $this->id
+        ]);
+        return $query;
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];

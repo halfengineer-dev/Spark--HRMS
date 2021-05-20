@@ -15,6 +15,7 @@ use Yii;
 use app\models\Feed;
 use app\models\User;
 use yii\helpers\ArrayHelper;
+use app\modules\attendance\models\Event;
 
 /**
  * This is the model class for table "tbl_meal_consumer".
@@ -38,7 +39,7 @@ class Consumer extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->record_id;
+        return (string) $this->user;
     }
 
     public static function getTypeOptions()
@@ -61,6 +62,8 @@ class Consumer extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
+
+    const IS_VERIFIED = 1;
 
     public static function getStateOptions()
     {
@@ -291,6 +294,23 @@ class Consumer extends \app\components\TActiveRecord
         return $relations;
     }
 
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE
+            ],
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_DELETED
+            ]
+        ];
+    }
+
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -431,33 +451,44 @@ class Consumer extends \app\components\TActiveRecord
         return parent::afterSave($insert, $changedAttributes);
     }
 
-    public function handleEvent($event)
+    public static function handleEvent($event, $tid)
     {
         // check if Meal record is active
         // check if duplicate event.
         $record = Record::find()->where([
             'day' => $event->date
         ])->one();
-
-        if (! empty($record) || ! $record->isActive()) {
-
+        if (empty($record) || ! $record->isActive()) {
             return null;
         }
-
         $model = Consumer::find()->where([
             'user_id' => $event->user_id,
-            'day' => $event->date
+            'record_id' => $record->id,
+            'type_id' => Event::TYPE_IN
         ])->one();
-
-        if ($model == null) {
-            $model = new Consumer();
-            $model->day = $event->date;
-            $model->user_id = $event->user_id;
-            $model->state_id = self::STATE_PRESENT;
-            $model->in_time = strtotime($event->created_on);
-            $model->is_verified = self::IS_VERIFIED;
-            $model->type_id = self::TYPE_AUTO;
+        if ($tid == Event::TYPE_IN) {
+            if ($model == null) {
+                $model = new Consumer();
+                $model->record_id = $record->id;
+                $model->user_id = $event->user_id;
+                $model->state_id = self::STATE_ACTIVE;
+                $model->in_time = \date('Y-m-d H:i:s');
+                $model->is_verified = self::IS_VERIFIED;
+                $model->type_id = Event::TYPE_IN;
+                $model->save();
+                $response['msg'] = 'Enjoy Your Meal';
+            } else {
+                $response['msg'] = 'You are not allowed to do this';
+            }
+        } else {
+            if ($model) {
+                $model->out_time = \date('Y-m-d H:i:s');
+                $model->save();
+                $response['msg'] = 'Thankyou';
+            } else {
+                $response['msg'] = 'Not Allowed';
+            }
         }
-        $model->save();
+        return $response;
     }
 }
