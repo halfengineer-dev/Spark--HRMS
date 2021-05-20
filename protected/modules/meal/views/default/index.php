@@ -14,11 +14,24 @@ use app\modules\meal\models\Record;
             'items' => [
                 [
                     'url' => Url::toRoute([
+                        '/meal/record/index'
+                    ]),
+                    'data' => Record::findActive()->count(),
+                    'header' => 'Records'
+                ],
+                [
+                    'url' => Url::toRoute([
+                        '/meal/consumer/index'
+                    ]),
+                    'data' => Consumer::findActive()->count(),
+                    'header' => 'Consumers'
+                ],
+                [
+                    'url' => Url::toRoute([
                         '/meal/record/consumer'
                     ]),
                     'data' => Record::getConsumer(Consumer::STATE_IN) ? Record::getConsumer(Consumer::STATE_IN) : 0,
-                    'header' => 'Consuming Meal',
-                    'color' => 'red'
+                    'header' => 'Consuming Meal'
                 ],
                 [
                     'url' => Url::toRoute([
@@ -26,11 +39,11 @@ use app\modules\meal\models\Record;
                     ]),
                     'data' => Record::getConsumer(Consumer::STATE_OUT) ? Record::getConsumer(Consumer::STATE_OUT) : 0,
                     'header' => 'Consumed Meal',
-                    'color' => 'green'
+                    'color' => 'yellow'
                 ]
             ]
         ]);
-        ?>
+?>
       </div>
 	</div>
 	<div class="card">
@@ -114,14 +127,26 @@ use app\modules\meal\models\Record;
                             'colorByPoint' => true,
                             'data' => [
                                 [
-                                    'name' => 'Consuming Meals',
+                                    'name' => 'Records',
                                     'color' => '#f25022',
+                                    'y' => (int) Record::findActive()->count(),
+                                    'selected' => true
+                                ],
+                                [
+                                    'name' => 'Consumers',
+                                    'color' => '#337ab7',
+                                    'y' => (int) Consumer::findActive()->count(),
+                                    'selected' => true
+                                ],
+                                [
+                                    'name' => 'Consuming Meal',
+                                    'color' => '#1fae66',
                                     'y' => (int) Record::getConsumer(Consumer::STATE_IN),
                                     'selected' => true
                                 ],
                                 [
-                                    'name' => 'Consumed Meals',
-                                    'color' => '#337ab7',
+                                    'name' => 'Consumed Meal',
+                                    'color' => '#f8d347',
                                     'y' => (int) Record::getConsumer(Consumer::STATE_OUT),
                                     'selected' => true
                                 ]
@@ -138,7 +163,6 @@ use app\modules\meal\models\Record;
 	<div class="card">
 		<div class="card-body">
          <?php
-
         $searchModel = new \app\modules\meal\models\search\Consumer();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         // $dataProvider->pagination->pageSize = 5;
@@ -150,4 +174,3 @@ use app\modules\meal\models\Record;
       </div>
 	</div>
 </div>
-

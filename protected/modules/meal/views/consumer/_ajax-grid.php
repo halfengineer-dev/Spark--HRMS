@@ -11,14 +11,12 @@ use yii\widgets\Pjax;
  */
 
 ?>
-
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+    echo Html::a($menu['label'], $menu['url'], [
+        'class' => ' btn btn-success pull-right'
+    ]);
 ?>
-
-
-
 <?php Pjax::begin(['id'=>'consumer-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -30,8 +28,6 @@ if (! empty($menu))
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-
             'id',
             [
                 'attribute' => 'record_id',
