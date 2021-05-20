@@ -21,18 +21,38 @@ use app\modules\meal\models\Record as RecordModel;
  */
 class Record extends RecordModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'type_id', 'state_id', 'created_by_id'], 'integer'],
-            [['day', 'start_time', 'end_time', 'description', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'type_id',
+                    'state_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'day',
+                    'start_time',
+                    'end_time',
+                    'description',
+                    'created_by_id',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -40,9 +60,12 @@ class Record extends RecordModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -52,33 +75,61 @@ class Record extends RecordModel
      */
     public function search($params)
     {
-        $query = RecordModel::find();
+        $query = RecordModel::find()->alias('r')->joinWith('createdBy as cb');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id,
+            'r.type_id' => $this->type_id,
+            'r.state_id' => $this->state_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'day', $this->day])
-            ->andFilterWhere(['like', 'start_time', $this->start_time])
-            ->andFilterWhere(['like', 'end_time', $this->end_time])
-            ->andFilterWhere(['like', 'description', $this->description])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere([
+            'like',
+            'r.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.day',
+            $this->day
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.start_time',
+            $this->start_time
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.end_time',
+            $this->end_time
+        ])
+        ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.description',
+            $this->description
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.created_on',
+            $this->created_on
+        ]);
 
         return $dataProvider;
     }

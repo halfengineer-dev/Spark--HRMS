@@ -47,9 +47,9 @@ CREATE TABLE IF NOT EXISTS `tbl_meal_consumer` (
   INDEX(`state_id`),
   INDEX(`created_on`),
   KEY `fk_meal_consumer_record` (`record_id`),
-    KEY `fk_meal_consumer_user` (`user_id`),
+  KEY `fk_meal_consumer_user` (`user_id`),
   KEY `fk_meal_consumer_created_by` (`created_by_id`),
-    CONSTRAINT `fk_meal_consumer_record` FOREIGN KEY (`record_id`) REFERENCES `tbl_meal_record` (`id`),
+  CONSTRAINT `fk_meal_consumer_record` FOREIGN KEY (`record_id`) REFERENCES `tbl_meal_record` (`id`),
   CONSTRAINT `fk_meal_consumer_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_meal_consumer_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

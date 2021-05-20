@@ -64,7 +64,7 @@ class Record extends \app\components\TActiveRecord
     {
         return [
             self::STATE_INACTIVE => "Draft",
-            self::STATE_ACTIVE => "Active/inprogress",
+            self::STATE_ACTIVE => "Active/In-progress",
             self::STATE_DELETED => "Completed"
         ];
     }
@@ -150,6 +150,16 @@ class Record extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'day'
+                ],
+                'unique',
+                'targetAttribute' => [
+                    'day',
+                    'type_id'
+                ]
+            ],
+            [
+                [
                     'created_on'
                 ],
                 'required'
@@ -223,6 +233,29 @@ class Record extends \app\components\TActiveRecord
         ]);
     }
 
+    public static function getConsumer($state_id)
+    {
+        $record = Record::find()->where([
+            'state_id' => Record::STATE_ACTIVE,
+            'day' => date('Y-m-d')
+        ])->one();
+        if ($record) {
+            if ($state_id == Consumer::STATE_IN) {
+                $consumers = $record->getConsumers()->andWhere([
+                    'state_id' => Consumer::STATE_IN
+                ]);
+
+                return $consumers->count();
+            } else {
+                $consumers = $record->getConsumers()->andWhere([
+                    'state_id' => Consumer::STATE_OUT
+                ]);
+
+                return $consumers->count();
+            }
+        }
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -237,6 +270,23 @@ class Record extends \app\components\TActiveRecord
             'model_id'
         ];
         return $relations;
+    }
+
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE
+            ],
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_DELETED
+            ]
+        ];
     }
 
     public static function getHasOneRelations()

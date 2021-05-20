@@ -16,12 +16,12 @@ use app\modules\meal\models\Consumer;
 use app\modules\meal\models\search\Consumer as ConsumerSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
 use app\modules\meal\models\Record;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * ConsumerController implements the CRUD actions for Consumer model.
@@ -41,7 +41,8 @@ class ConsumerController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -55,12 +56,12 @@ class ConsumerController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax',
-                            'mass'
+                            'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'groups' => [
+                            'HR',
+                            'Directors'
                         ]
                     ]
                 ]
@@ -109,7 +110,7 @@ class ConsumerController extends TController
     {
         $model = new Consumer();
         $model->loadDefaultValues();
-        $model->state_id = Consumer::STATE_ACTIVE;
+        $model->state_id = Consumer::STATE_IN;
 
         if (is_numeric($id)) {
             $post = Record::findOne($id);
@@ -176,18 +177,12 @@ class ConsumerController extends TController
 
         $model = new Consumer();
         $model->loadDefaultValues();
-        $model->state_id = Consumer::STATE_ACTIVE;
-
-        // $model->id = $old->id;
+        $model->state_id = Consumer::STATE_IN;
         $model->record_id = $old->record_id;
-        // $model->user_id = $old->user_id;
         $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id;
         $model->in_time = $old->in_time;
         $model->out_time = $old->out_time;
         $model->is_verified = $old->is_verified;
-        // $model->created_on = $old->created_on;
-        // $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -279,8 +274,8 @@ class ConsumerController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                 }
                 break;
@@ -291,8 +286,8 @@ class ConsumerController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin ()
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',

@@ -272,6 +272,9 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Categories'), '//announcement/category', 'list-ul', User::isAdmin())
             ]);
         }
+        
+        if (yii::$app->hasModule('meal'))
+            $nav_left['meal'] = \app\modules\meal\Module::subNav();
         if (yii::$app->hasModule('finance')) {
             $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money ', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
                 self::addMenu(Yii::t('app', 'Home'), '//finance', 'home', User::isAdmin()),
