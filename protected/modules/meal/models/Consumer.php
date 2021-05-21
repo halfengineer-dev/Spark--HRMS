@@ -16,6 +16,7 @@ use app\models\Feed;
 use app\models\User;
 use yii\helpers\ArrayHelper;
 use app\modules\attendance\models\Event;
+use app\modules\attendance\models\Record as AttendanceRecord;
 
 /**
  * This is the model class for table "tbl_meal_consumer".
@@ -463,5 +464,39 @@ class Consumer extends \app\components\TActiveRecord
             $model->save();
             return 'Thank you';
         }
+    }
+
+    public static function getTodayCount()
+    {
+        $record = Record::getCurrent();
+        if (! $record) {
+            return 0;
+        }
+
+        return $record->getConsumers();
+    }
+
+    public static function getInStateCount($state_id = Consumer::STATE_OUT)
+    {
+        $record = Record::getCurrent();
+        if (! $record) {
+            return 0;
+        }
+
+        $consumers = $record->getConsumers()->andWhere([
+            'state_id' => $state_id
+        ]);
+
+        return $consumers->count();
+    }
+
+    public static function today()
+    {
+        $data = [];
+
+        $data['total'] = AttendanceRecord::getPresent();
+        $data['completed'] = self::getConsumerInState();
+        $data['pending'] = $data['total'] - $data['completed'];
+        return $data;
     }
 }

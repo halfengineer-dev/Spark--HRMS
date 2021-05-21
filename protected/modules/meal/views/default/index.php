@@ -30,20 +30,20 @@ use app\modules\meal\models\Record;
                     'url' => Url::toRoute([
                         '/meal/record/consumer'
                     ]),
-                    'data' => Record::getConsumer(Consumer::STATE_IN) ? Record::getConsumer(Consumer::STATE_IN) : 0,
-                    'header' => 'Consuming Meal'
+                    'data' => Consumer::getInStateCount(Consumer::STATE_IN),
+                    'header' => 'IN '
                 ],
                 [
                     'url' => Url::toRoute([
                         '/meal/record/index'
                     ]),
-                    'data' => Record::getConsumer(Consumer::STATE_OUT) ? Record::getConsumer(Consumer::STATE_OUT) : 0,
-                    'header' => 'Consumed Meal',
+                    'data' => Consumer::getInStateCount(),
+                    'header' => 'Completed',
                     'color' => 'yellow'
                 ]
             ]
         ]);
-?>
+        ?>
       </div>
 	</div>
 	<div class="card">
@@ -85,7 +85,7 @@ use app\modules\meal\models\Record;
 				<div class="col-md-6">
                <?php
 
-            $data = Record::monthly();
+            $data = Consumer::today();
             echo Highcharts::widget([
                 'scripts' => [
                     'highcharts-3d',
@@ -126,28 +126,17 @@ use app\modules\meal\models\Record;
                             'name' => 'Total Count',
                             'colorByPoint' => true,
                             'data' => [
-                                [
-                                    'name' => 'Records',
-                                    'color' => '#f25022',
-                                    'y' => (int) Record::findActive()->count(),
-                                    'selected' => true
-                                ],
-                                [
-                                    'name' => 'Consumers',
-                                    'color' => '#337ab7',
-                                    'y' => (int) Consumer::findActive()->count(),
-                                    'selected' => true
-                                ],
+
                                 [
                                     'name' => 'Consuming Meal',
                                     'color' => '#1fae66',
-                                    'y' => (int) Record::getConsumer(Consumer::STATE_IN),
+                                    'y' => $data['completed'],
                                     'selected' => true
                                 ],
                                 [
                                     'name' => 'Consumed Meal',
                                     'color' => '#f8d347',
-                                    'y' => (int) Record::getConsumer(Consumer::STATE_OUT),
+                                    'y' => $data['pending'],
                                     'selected' => true
                                 ]
                             ]

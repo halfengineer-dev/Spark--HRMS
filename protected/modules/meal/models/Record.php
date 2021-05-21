@@ -233,29 +233,6 @@ class Record extends \app\components\TActiveRecord
         ]);
     }
 
-    public static function getConsumer($state_id)
-    {
-        $record = Record::find()->where([
-            'state_id' => Record::STATE_ACTIVE,
-            'day' => date('Y-m-d')
-        ])->one();
-        if ($record) {
-            if ($state_id == Consumer::STATE_IN) {
-                $consumers = $record->getConsumers()->andWhere([
-                    'state_id' => Consumer::STATE_IN
-                ]);
-
-                return $consumers->count();
-            } else {
-                $consumers = $record->getConsumers()->andWhere([
-                    'state_id' => Consumer::STATE_OUT
-                ]);
-
-                return $consumers->count();
-            }
-        }
-    }
-
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -410,5 +387,15 @@ class Record extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public static function getCurrent()
+    {
+        return Record::find()->where([
+            'state_id' => Record::STATE_ACTIVE,
+            'day' => date('Y-m-d')
+        ])
+            ->cache()
+            ->one();
     }
 }
