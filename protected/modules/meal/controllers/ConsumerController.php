@@ -144,7 +144,6 @@ class ConsumerController extends TController
     {
         $searchModel = new ConsumerSearch();
         $params = Yii::$app->request->queryParams;
-
         if (is_numeric($id)) {
             $project = Record::findOne($id);
             if (is_null($project)) {
@@ -152,6 +151,9 @@ class ConsumerController extends TController
             }
         }
         $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'record_id' => $id
+        ]);
         $this->updateMenuItems($searchModel);
         if (Yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
