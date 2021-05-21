@@ -53,6 +53,7 @@ class ConsumerController extends TController
                         'actions' => [
                             'index',
                             'add',
+                            'list',
                             'view',
                             'update',
                             'clone',
@@ -136,6 +137,32 @@ class ConsumerController extends TController
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
+        ]);
+    }
+
+    public function actionList($id)
+    {
+        $searchModel = new ConsumerSearch();
+        $params = Yii::$app->request->queryParams;
+
+        if (is_numeric($id)) {
+            $project = Record::findOne($id);
+            if (is_null($project)) {
+                throw new NotFoundHttpException('The requested record does not exist.');
+            }
+        }
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+        if (Yii::$app->request->isAjax && $id != null) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                'menu' => $this->menu['add']
+            ]);
+        }
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -279,6 +306,8 @@ class ConsumerController extends TController
                     ];
                 }
                 break;
+
+            case 'list':
             case 'index':
                 {
                     $this->menu['add'] = [
@@ -287,7 +316,7 @@ class ConsumerController extends TController
                         'url' => [
                             'add'
                         ],
-                        'visible' => User::isAdmin ()
+                        'visible' => User::isAdmin()
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
