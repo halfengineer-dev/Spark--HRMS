@@ -139,8 +139,8 @@ class EventController extends ApiTxController
             }
 
             $response['record'] = Record::updateAttendance($model);
-            if (\Yii::$app->hasModule('meal') && $model->machine_event_id == 3) {
-                $out = Consumer::handleEvent($model, $tid);
+            if (\Yii::$app->hasModule('meal')  && $model->machine_event_id == 3) {
+                $out = Consumer::handleEvent($model,$tid);
                 if (! empty($out)) {
                     $response['msg'] = $out;
                 }
