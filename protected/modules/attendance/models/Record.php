@@ -76,11 +76,11 @@ class Record extends \app\components\TActiveRecord
     const IS_NOT_VERIFED = 0;
 
     const IS_VERIFIED = 1;
-    
+
     const TYPE_WFO = 0;
-    
+
     const TYPE_WFH = 1;
-    
+
     const TYPE_WFS = 2;
 
     public function __toString()
@@ -100,22 +100,22 @@ class Record extends \app\components\TActiveRecord
             self::TYPE_MANUAL => "Manual"
         ];
     }
-    
+
     public function getType()
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
-    
+
     public static function getWorkTypeOptions()
     {
         return [
-            self::TYPE_WFO  => "WorkFromOffice",
+            self::TYPE_WFO => "WorkFromOffice",
             self::TYPE_WFH => "WorkFromHome",
-            self::TYPE_WFS => "WorkFromClientSite",
+            self::TYPE_WFS => "WorkFromClientSite"
         ];
     }
-    
+
     public function getWorkType()
     {
         $list = self::getWorkTypeOptions();
@@ -584,8 +584,8 @@ class Record extends \app\components\TActiveRecord
             $attendance->day = $date;
             $attendance->total_time = 0;
 
-            $attendance->state_id = Record::STATE_PRESENT;
-            $attendance->work_type_id =  TYPE_WFH;
+            $attendance->state_id = self::STATE_PRESENT;
+            $attendance->work_type_id = self::TYPE_WFH;
             $attendance->save();
         }
 
@@ -964,7 +964,7 @@ class Record extends \app\components\TActiveRecord
         ])->one();
         if (! empty($record)) {
             $record->state_id = self::STATE_PRESENT;
-            $record->work_type_id =  TYPE_WFO;
+            $record->work_type_id = TYPE_WFO;
             $record->in_time = strtotime($event->created_on);
             $record->save();
             return $record;
@@ -977,7 +977,7 @@ class Record extends \app\components\TActiveRecord
         $model->in_time = strtotime($event->created_on);
         $model->is_verified = self::IS_VERIFIED;
         $model->type_id = self::TYPE_AUTO;
-        $model->work_type_id =  TYPE_WFO;
+        $model->work_type_id = TYPE_WFO;
         $model->save();
 
         return $model;
