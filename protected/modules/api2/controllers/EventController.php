@@ -79,7 +79,7 @@ class EventController extends ApiTxController
         }
 
         $gate = Machine::findActive()->andWhere([
-            'ip_address' => \yii::$app->request->remoteIP
+            'ip_address' => \yii::$app->request->userIP
         ])->one();
 
         if (empty($gate)) {
@@ -139,8 +139,8 @@ class EventController extends ApiTxController
             }
 
             $response['record'] = Record::updateAttendance($model);
-            if (\Yii::$app->hasModule('meal')  && $model->machine_event_id == 3) {
-                $out = Consumer::handleEvent($model,$tid);
+            if (\Yii::$app->hasModule('meal') && $model->machine_event_id == 3) {
+                $out = Consumer::handleEvent($model, $tid);
                 if (! empty($out)) {
                     $response['msg'] = $out;
                 }
