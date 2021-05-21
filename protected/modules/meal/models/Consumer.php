@@ -495,7 +495,7 @@ class Consumer extends \app\components\TActiveRecord
         $data = [];
 
         $data['total'] = AttendanceRecord::getPresent();
-        $data['completed'] = self::getInState();
+        $data['completed'] = self::getInStateCount();
         $data['pending'] = $data['total'] - $data['completed'];
         return $data;
     }
