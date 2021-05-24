@@ -570,7 +570,7 @@ class Record extends \app\components\TActiveRecord
             'day' => date('Y-m-d')
         ]);
 
-        $query->andWhereFilter([
+        $query->andFilterWhere([
             'state_id' => $state_id
         ]);
 
