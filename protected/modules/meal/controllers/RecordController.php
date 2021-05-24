@@ -50,9 +50,17 @@ class RecordController extends TController
                     ],
                     [
                         'actions' => [
+                           'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'index',
                             'add',
-                            'view',
                             'update',
                             'clone',
                             'consumer',
@@ -61,7 +69,8 @@ class RecordController extends TController
                         'allow' => true,
                         'groups' => [
                             'HR',
-                            'Directors'
+                            'Directors',
+                            'trainings'
                         ]
                     ]
                 ]
@@ -123,25 +132,15 @@ class RecordController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd()
     {
         $model = new Record();
         $model->loadDefaultValues();
         $model->state_id = Record::STATE_INACTIVE;
-
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
-
         $model->day = date('Y-m-d H:i:s');
+        $model->start_time = date('Y-m-d H:i:s');
+        $model->end_time = date('Y-m-d H:i:s', strtotime("+2 hours"));
+        
         $model->checkRelatedData([
             'created_by_id' => User::class
         ]);
@@ -198,16 +197,11 @@ class RecordController extends TController
         $model = new Record();
         $model->loadDefaultValues();
         $model->state_id = Record::STATE_ACTIVE;
-
-        // $model->id = $old->id;
         $model->day = $old->day;
         $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id;
         $model->start_time = $old->start_time;
         $model->end_time = $old->end_time;
         $model->description = $old->description;
-        // $model->created_on = $old->created_on;
-        // $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -299,8 +293,8 @@ class RecordController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasDepartment("HR") || User::hasDepartment("trainings")
                     ];
                 }
                 break;
@@ -311,8 +305,8 @@ class RecordController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasDepartment("HR") || User::hasDepartment("trainings")
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
@@ -323,7 +317,7 @@ class RecordController extends TController
                         'htmlOptions' => [
                             'data-confirm' => "Are you sure to delete these items?"
                         ],
-                        'visible' => User::isAdmin()
+                        'visible' => User::hasDepartment("HR") || User::hasDepartment("trainings")
                     ];
                 }
                 break;
@@ -334,16 +328,16 @@ class RecordController extends TController
                         'title' => Yii::t('app', 'add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasDepartment("HR") || User::hasDepartment("trainings")
                     ];
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasDepartment("HR") || User::hasDepartment("trainings")
                     ];
                 }
                 break;
@@ -356,27 +350,26 @@ class RecordController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasDepartment("HR") || User::hasDepartment("trainings")
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('clone'),
+                            'visible' => User::hasDepartment("HR") || User::hasDepartment("trainings")
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::hasDepartment("HR") || User::hasDepartment("trainings")
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
                         ];
                     }
                 }

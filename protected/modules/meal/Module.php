@@ -28,10 +28,10 @@ class Module extends TModule
 
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Meals'), '#', 'key ', Module::isAdmin() || User::hasDepartment("HR"), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//meal', 'home', Module::isAdmin() || User::hasDepartment("HR")),
-            TController::addMenu(\Yii::t('app', 'Records'), '//meal/record', 'lock', Module::isAdmin()  || User::hasDepartment("HR")),
-            TController::addMenu(\Yii::t('app', 'Consumers'), '//meal/consumer', 'lock', Module::isAdmin()  || User::hasDepartment("HR")),
+        return TController::addMenu(\Yii::t('app', 'Meals'), '#', 'key ', User::hasDepartment("HR") || User::hasDepartment("Trainings"), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//meal', 'home', User::hasDepartment("HR") || User::hasDepartment("Trainings")),
+            TController::addMenu(\Yii::t('app', 'Records'), '//meal/record', 'lock', User::hasDepartment("HR") || User::hasDepartment("Trainings")),
+            TController::addMenu(\Yii::t('app', 'Consumers'), '//meal/consumer', 'lock', User::hasDepartment("HR") || User::hasDepartment("Trainings")),
         
         ]);
     }

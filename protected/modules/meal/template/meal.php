@@ -1,0 +1,33 @@
+<?php
+use yii\bootstrap4\Html;
+use yii\helpers\Url;
+
+/* @var $this yii\web\View */
+/* @var $user @app\models\User */
+?>
+<!--body-->
+<tr>
+	<td align="left" style="padding: 20px 40px;">
+		<h3
+			style="margin: 0; font-weight: 700; font-size: 20px; margin-bottom: 20px;">
+			Hello,</h3>
+		<p style="text-align: left; margin-bottom: 8px;"><?php
+   if (! empty($content)) {
+    echo $content;
+   }
+   ?>
+        </p>
+        <p>
+			<strong>Date :</strong> <?=  $model->day;?></p>
+		<p>
+			<strong>Start Time :</strong> <?=  $model->start_time;?></p>
+		<p>
+			<strong>End Time :</strong> <?=  $model->end_time;?></p>
+		<p>
+			<strong>Menu :</strong> <?=  $model->description;?></p>
+        <p>
+			<strong>  <?php echo \yii\helpers\Html::a('Check Cafeteria Availability',$model->getAbsoluteUrl('view', $model->id))?></strong>
+		</p>
+	</td>
+</tr>
+<!--body end-->
