@@ -596,9 +596,9 @@ class Record extends \app\components\TActiveRecord
             $attendance->work_type_id = self::TYPE_WFH;
             $attendance->save();
         }
-
         if ($attendance->state_id == Record::STATE_ABSENT) {
             $attendance->state_id = Record::STATE_PRESENT; // temporary show
+            $attendance->work_type_id = self::TYPE_WFH;
             $attendance->save();
         }
     }
