@@ -493,10 +493,10 @@ class Consumer extends \app\components\TActiveRecord
     {
         $data = [];
 
-        $data['total'] = AttendanceRecord::getPresent()->count();
-        $data['completed'] = self::getInStateCount();
-        $data['in'] =  self::getInStateCount(Consumer::STATE_IN);
-        $data['availability'] =  50 - $data['in'];
+        $data['total'] = (int) AttendanceRecord::getPresent()->count();
+        $data['completed'] = (int) self::getInStateCount();
+        $data['in'] = (int) self::getInStateCount(Consumer::STATE_IN);
+        $data['availability'] = 50 - $data['in'];
         $data['pending'] = $data['total'] - $data['completed'];
         return $data;
     }

@@ -23,6 +23,8 @@ $this->params['breadcrumbs'][] = [
     ]
 ];
 $this->params['breadcrumbs'][] = (string) $model;
+
+$data = Consumer::today();
 ?>
 <div class="wrapper">
 	<div class="card">
@@ -62,6 +64,16 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'attribute' => 'created_by_id',
                     'format' => 'raw',
                     'value' => $model->getRelatedDataLink('created_by_id')
+                ],
+                [
+                    'attribute' => 'Total Present',
+                    'format' => 'raw',
+                    'value' => $data['total']
+                ],
+                [
+                    'attribute' => 'Completed',
+                    'format' => 'raw',
+                    'value' => $data['completed']
                 ]
             ]
         ])?>
@@ -74,7 +86,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<div class="col-md-4">
 
 					<?php
-    $data = Consumer::today();
     echo Highcharts::widget([
         'scripts' => [
             'highcharts-3d',
@@ -120,16 +131,16 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'data' => [
 
                         [
-                            'name' => 'Consuming Meal',
+                            'name' => 'IN',
                             'color' => '#21cb75',
-                            'y' => (int) $data['in']
+                            'y' => $data['in']
                             // 'selected' => true
                         ],
 
                         [
                             'name' => 'Availability',
                             'color' => '#0096ff',
-                            'y' => (int)  $data['availability']
+                            'y' => $data['availability']
                             // 'selected' => true
                         ]
                     ]
@@ -145,9 +156,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 <label class="mt-20">Progress </label>
 					
                 <?php
+
+    $p = $data['completed'] * 100 / $data['total'];
     echo Progress::widget([
-        'percent' => (Consumer::getInStateCount() / Record::getPresent()->count()) * 100,
-        'label' => round((Consumer::getInStateCount() / Record::getPresent()->count()) * 100) . '%',
+        'percent' => $p,
+        'label' => $data['completed'] . ' / ' . $data['total'],
         'barOptions' => [
             'class' => Consumer::getInStateCount()
         ]
@@ -161,7 +174,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	
 
           <?php
-          if(User::hasDepartment("HR") || User::hasDepartment("Trainings")) {
+        if (User::hasDepartment("HR") || User::hasDepartment("Trainings")) {
             echo UserAction::widget([
                 'model' => $model,
                 'attribute' => 'state_id',

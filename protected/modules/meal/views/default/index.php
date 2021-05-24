@@ -123,20 +123,20 @@ use app\modules\meal\models\Record;
                     ],
                     'series' => [
                         [
-                            'name' => 'Total Count',
+                            'name' => 'Todays Meal',
                             'colorByPoint' => true,
                             'data' => [
 
                                 [
-                                    'name' => 'Consuming Meal',
+                                    'name' => 'Completed',
                                     'color' => '#1fae66',
-                                    'y' => (int) $data['completed'],
+                                    'y' => $data['completed'],
                                     'selected' => true
                                 ],
                                 [
-                                    'name' => 'Consumed Meal',
+                                    'name' => 'Pending',
                                     'color' => '#f8d347',
-                                    'y' => (int) $data['pending'],
+                                    'y' => $data['pending'],
                                     'selected' => true
                                 ]
                             ]
