@@ -41,21 +41,6 @@ class WfhRequest extends \app\components\TActiveRecord
         return (string) $this->assignTo;
     }
 
-    public static function getUserOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
-    public function getUser()
-    {
-        $list = self::getUserOptions();
-        return isset($list[$this->user_id]) ? $list[$this->user_id] : 'Not Defined';
-    }
-
     public static function getTypeOptions()
     {
         return [
@@ -295,6 +280,13 @@ class WfhRequest extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getUser()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'user_id'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -309,6 +301,11 @@ class WfhRequest extends \app\components\TActiveRecord
     public static function getHasOneRelations()
     {
         $relations = [];
+        $relations['user_id'] = [
+            'user',
+            'User',
+            'id'
+        ];
         $relations['created_by_id'] = [
             'createdBy',
             'User',

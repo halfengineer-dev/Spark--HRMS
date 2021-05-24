@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'user_id',
                     'format' => 'raw',
-                    'value' => $model->user->linkify()
+                    'value' => $model->getRelatedDataLink('user_id')
                 ],
                 [
                     'label' => 'Conclusion',
