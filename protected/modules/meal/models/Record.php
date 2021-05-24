@@ -15,6 +15,8 @@ use Yii;
 use app\models\Feed;
 use app\models\User;
 use yii\helpers\ArrayHelper;
+use app\models\EmailQueue;
+use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_meal_record".
@@ -386,7 +388,37 @@ class Record extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
+        switch ($this->state_id) {
+            case self::STATE_ACTIVE:
+                $this->recordMail();
+                break;
+            case self::STATE_DELETED:
+                break;
+            case self::STATE_INACTIVE:
+                break;
+        }
+
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function recordMail()
+    {
+        $users = User::findActive();
+        foreach ($users->each() as $user) {
+            if (! empty($user)) {
+                $to_mail = $user->email;
+                $msg = 'Lunch is Ready.';
+                $message = TEmailTemplateHelper::renderFile('@app/modules/meal/template/meal.php', [
+                    'model' => $this,
+                    'content' => $msg
+                ]);
+                EmailQueue::add([
+                    'to' => $to_mail,
+                    'subject' => $msg,
+                    'html' => $message
+                ], true);
+            }
+        }
     }
 
     public static function getCurrent()
@@ -394,8 +426,6 @@ class Record extends \app\components\TActiveRecord
         return Record::find()->where([
             'state_id' => Record::STATE_ACTIVE,
             'day' => date('Y-m-d')
-        ])
-            ->cache()
-            ->one();
+        ])->one();
     }
 }

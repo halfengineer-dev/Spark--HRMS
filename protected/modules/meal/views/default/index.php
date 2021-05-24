@@ -52,14 +52,14 @@ use app\modules\meal\models\Record;
 				<div class="col-md-6">
                <?php
 
-            $data = Consumer::monthly();
+            $data = Consumer::daily();
             echo Highcharts::widget([
                 'options' => [
                     'credits' => [
                         'enabled' => false
                     ],
                     'title' => [
-                        'text' => 'Monthly  '
+                        'text' => 'Daily'
                     ],
                     'chart' => [
                         'type' => 'spline'
@@ -130,13 +130,13 @@ use app\modules\meal\models\Record;
                                 [
                                     'name' => 'Consuming Meal',
                                     'color' => '#1fae66',
-                                    'y' => $data['completed'],
+                                    'y' => (int) $data['completed'],
                                     'selected' => true
                                 ],
                                 [
                                     'name' => 'Consumed Meal',
                                     'color' => '#f8d347',
-                                    'y' => $data['pending'],
+                                    'y' => (int) $data['pending'],
                                     'selected' => true
                                 ]
                             ]
@@ -154,7 +154,6 @@ use app\modules\meal\models\Record;
          <?php
         $searchModel = new \app\modules\meal\models\search\Consumer();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        // $dataProvider->pagination->pageSize = 5;
         echo $this->render('/consumer/_grid', [
             'dataProvider' => $dataProvider,
             'searchModel' => $searchModel

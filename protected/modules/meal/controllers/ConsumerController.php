@@ -62,7 +62,8 @@ class ConsumerController extends TController
                         'allow' => true,
                         'groups' => [
                             'HR',
-                            'Directors'
+                            'Directors',
+                            'trainings'
                         ]
                     ]
                 ]

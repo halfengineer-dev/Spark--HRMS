@@ -2,6 +2,11 @@
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use yii\helpers\Url;
+use app\models\User;
+use miloschuman\highcharts\Highcharts;
+use yii\bootstrap\Progress;
+use app\modules\meal\models\Consumer;
+use app\modules\attendance\models\Record;
 /* @var $this yii\web\View */
 /* @var $model app\modules\meal\models\Record */
 $this->params['breadcrumbs'][] = [
@@ -25,9 +30,13 @@ $this->params['breadcrumbs'][] = (string) $model;
          <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
       </div>
 	</div>
+
+
 	<div class="card">
 		<div class="card-body">
-         <?php
+			<div class="row">
+				<div class="col-md-8">
+          <?php
 
         echo \app\components\TDetailView::widget([
             'id' => 'record-detail-view',
@@ -61,18 +70,110 @@ $this->params['breadcrumbs'][] = (string) $model;
         echo $model->description;
 
         ?>
-   
-      </div>
+</div>
+				<div class="col-md-4">
+
+					<?php
+    $data = Consumer::today();
+    echo Highcharts::widget([
+        'scripts' => [
+            'highcharts-3d',
+            'modules/exporting'
+        ],
+
+        'options' => [
+            'credits' => array(
+                'enabled' => false
+            ),
+            'chart' => [
+                'plotBackgroundColor' => null,
+                'plotBorderWidth' => null,
+                'plotShadow' => false,
+                'type' => 'pie'
+            ],
+            'title' => [
+                'text' => 'Statistics'
+            ],
+            'tooltip' => [
+                'valueSuffix' => ''
+            ],
+            'plotOptions' => [
+                'pie' => [
+                    'allowPointSelect' => true,
+                    'cursor' => 'pointer',
+                    'dataLabels' => [
+                        'enabled' => true
+                    ],
+                    // 'format' => '<b>{point.name}</b>: {point.percentage:.1f} %'
+                    'showInLegend' => true
+                ]
+            ],
+
+            'htmlOptions' => [
+                'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
+            ],
+            'series' => [
+                [
+                    'name' => 'Total Count',
+                    'colorByPoint' => true,
+
+                    'data' => [
+
+                        [
+                            'name' => 'Consuming Meal',
+                            'color' => '#21cb75',
+                            'y' => (int) $data['in']
+                            // 'selected' => true
+                        ],
+
+                        [
+                            'name' => 'Availability',
+                            'color' => '#0096ff',
+                            'y' => (int)  $data['availability']
+                            // 'selected' => true
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ]);
+    ?>
+					</div>
+			</div>
+
+<?php if(User::hasDepartment("HR") || User::hasDepartment("Trainings")) {?>
+<label class="mt-20">Progress </label>
+					
+                <?php
+    echo Progress::widget([
+        'percent' => (Consumer::getInStateCount() / Record::getPresent()->count()) * 100,
+        'label' => round((Consumer::getInStateCount() / Record::getPresent()->count()) * 100) . '%',
+        'barOptions' => [
+            'class' => Consumer::getInStateCount()
+        ]
+    ]);
+    ?>
+              <?php }?>  
+		</div>
 	</div>
+	
+	
+	
 
           <?php
+          if(User::hasDepartment("HR") || User::hasDepartment("Trainings")) {
+            echo UserAction::widget([
+                'model' => $model,
+                'attribute' => 'state_id',
+                'states' => $model->getStateOptions()
+            ]);
+        }
+        ?>	
+        	
+                
+        <?php if (User::hasDepartment("HR") || User::hasDepartment("Trainings")) {?>
+        <div class="card">
 
-        echo UserAction::widget([
-            'model' => $model,
-            'attribute' => 'state_id',
-            'states' => $model->getStateOptions()
-        ]);
-        ?>	<div class="card">
 		<div class="card-body">
 			<div class="record-panel">
             <?php
@@ -89,6 +190,7 @@ $this->params['breadcrumbs'][] = (string) $model;
          </div>
 		</div>
 	</div>
+	<?php }?>
       <?php
 
     echo CommentsWidget::widget([
