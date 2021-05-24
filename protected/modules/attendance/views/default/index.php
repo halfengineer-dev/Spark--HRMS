@@ -50,10 +50,19 @@ echo TBaseDashBox::widget([
                 'Record[day]' => $today
             ]),
 
-            'data' => Record::getPresent(Record::STATE_PRESENT)->count(),
+            'data' => Record::getPresent()->count(),
+            'header' => "Today Working"
+        ],
+        [
+            'url' => Url::toRoute([
+                '/attendance/record/index',
+                'state' => Record::STATE_PRESENT,
+                'Record[day]' => $today
+            ]),
+
+            'data' => Record::getPresentInOffice()->count(),
             'header' => "Today Present User"
         ],
-
         [
             'url' => Url::toRoute([
                 '/attendance/record/index',

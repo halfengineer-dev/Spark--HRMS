@@ -554,17 +554,25 @@ class Record extends \app\components\TActiveRecord
         return $this->total_time;
     }
 
+    public static function getPresentInOffice($state_id = Record::STATE_PRESENT)
+    {
+        $query = Record::getPresent($state_id);
+        $query->andWhere([
+            'work_type_id' => self::TYPE_WFO
+        ]);
+
+        return $query;
+    }
+
     public static function getPresent($state_id = Record::STATE_PRESENT)
     {
         $query = Record::find()->andWhere([
             'day' => date('Y-m-d')
         ]);
 
-        if ($state_id !== null) {
-            $query->andWhere([
-                'state_id' => $state_id
-            ]);
-        }
+        $query->andWhereFilter([
+            'state_id' => $state_id
+        ]);
 
         return $query;
     }
