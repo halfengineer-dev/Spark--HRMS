@@ -53,12 +53,10 @@ $data = Consumer::today();
                     'attribute' => 'type_id',
                     'value' => $model->getType()
                 ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
-            'start_time:datetime',
+                'start_time:datetime',
                 'end_time:datetime',
+                'employees_present',
+                'consumed',
                 'created_on:datetime',
                 [
                     'attribute' => 'created_by_id',
@@ -155,9 +153,10 @@ $data = Consumer::today();
 <?php if(User::hasDepartment("HR") || User::hasDepartment("Trainings")) {?>
 <label class="mt-20">Progress </label>
 					
-                <?php
-
-    $p = $data['completed'] * 100 / $data['total'];
+     <?php
+    
+        $p = ($data['total'] == 0) ? 0 : $data['completed'] * 100 / $data['total'];
+    
     echo Progress::widget([
         'percent' => $p,
         'label' => $data['completed'] . ' / ' . $data['total'],

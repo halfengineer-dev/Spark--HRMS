@@ -20,9 +20,9 @@ use yii\helpers\Url;
         <p>
 			<strong>Date :</strong> <?=  $model->day;?></p>
 		<p>
-			<strong>Start Time :</strong> <?=  $model->start_time;?></p>
+			<strong>Start Time :</strong> <?=   Yii::$app->formatter->asDateTime($model->start_time);?></p>
 		<p>
-			<strong>End Time :</strong> <?=  $model->end_time;?></p>
+			<strong>End Time :</strong> <?=   Yii::$app->formatter->asDateTime($model->end_time);?></p>
 		<p>
 			<strong>Menu :</strong> <?=  $model->description;?></p>
         <p>

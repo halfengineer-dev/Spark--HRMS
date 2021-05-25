@@ -16,6 +16,7 @@ use app\models\Feed;
 use app\models\User;
 use yii\helpers\ArrayHelper;
 use app\models\EmailQueue;
+use app\modules\attendance\models\Record as AttendanceRecord;
 use app\components\helpers\TEmailTemplateHelper;
 
 /**
@@ -23,6 +24,8 @@ use app\components\helpers\TEmailTemplateHelper;
  *
  * @property integer $id
  * @property string $day
+ * @property string $employees_present
+ * @property string $consumed
  * @property integer $type_id
  * @property integer $state_id
  * @property string $start_time
@@ -60,14 +63,14 @@ class Record extends \app\components\TActiveRecord
 
     const STATE_ACTIVE = 1;
 
-    const STATE_DELETED = 2;
+    const STATE_COMPLETED = 2;
 
     public static function getStateOptions()
     {
         return [
             self::STATE_INACTIVE => "Draft",
             self::STATE_ACTIVE => "Active/In-progress",
-            self::STATE_DELETED => "Completed"
+            self::STATE_COMPLETED => "Completed"
         ];
     }
 
@@ -82,7 +85,7 @@ class Record extends \app\components\TActiveRecord
         $list = [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_COMPLETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -94,7 +97,7 @@ class Record extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => "Draft",
             self::STATE_ACTIVE => "Start",
-            self::STATE_DELETED => "Complete"
+            self::STATE_COMPLETED => "Complete"
         ];
     }
 
@@ -140,6 +143,8 @@ class Record extends \app\components\TActiveRecord
                 [
                     'type_id',
                     'state_id',
+                    'employees_present',
+                    'consumed',
                     'created_by_id'
                 ],
                 'integer'
@@ -203,6 +208,8 @@ class Record extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'day' => Yii::t('app', 'Day'),
+            'employees_present' => Yii::t('app', 'Employees Present'),
+            'consumed' => Yii::t('app', 'Consumed'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'start_time' => Yii::t('app', 'Start Time'),
@@ -256,14 +263,14 @@ class Record extends \app\components\TActiveRecord
         return [
             self::STATE_ACTIVE => [
                 self::STATE_INACTIVE,
-                self::STATE_DELETED
+                self::STATE_COMPLETED
             ],
-            self::STATE_DELETED => [
+            self::STATE_COMPLETED => [
                 self::STATE_INACTIVE
             ],
             self::STATE_INACTIVE => [
                 self::STATE_ACTIVE,
-                self::STATE_DELETED
+                self::STATE_COMPLETED
             ]
         ];
     }
@@ -282,16 +289,6 @@ class Record extends \app\components\TActiveRecord
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
-            return false;
-        }
-        // TODO : start here
-
-        return true;
-    }
-
-    public function beforeSave($insert)
-    {
-        if (! parent::beforeSave($insert)) {
             return false;
         }
         // TODO : start here
@@ -386,19 +383,26 @@ class Record extends \app\components\TActiveRecord
         return User::isUser();
     }
 
-    public function afterSave($insert, $changedAttributes)
+    public function beforeSave($insert)
     {
-        switch ($this->state_id) {
-            case self::STATE_ACTIVE:
-                $this->recordMail();
-                break;
-            case self::STATE_DELETED:
-                break;
-            case self::STATE_INACTIVE:
-                break;
+        if (! parent::beforeSave($insert)) {
+            return false;
         }
 
-        return parent::afterSave($insert, $changedAttributes);
+        if (\Yii::$app instanceof yii\console\Application)
+            return true;
+
+        switch ($this->state_id) {
+            case self::STATE_ACTIVE:
+                break;
+            case self::STATE_COMPLETED:
+                $this->consumed = Consumer::getInStateCount();
+                break;
+            case self::STATE_INACTIVE:
+                $this->employees_present = AttendanceRecord::getPresentInOffice()->count();
+                break;
+        }
+        return true;
     }
 
     public function recordMail()

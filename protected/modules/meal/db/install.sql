@@ -13,6 +13,8 @@ DROP TABLE IF EXISTS `tbl_meal_record`;
 CREATE TABLE IF NOT EXISTS `tbl_meal_record` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `day` date DEFAULT NULL,
+  `employees_present` int(11) DEFAULT NULL,
+  `consumed` int(11) DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `start_time` datetime DEFAULT NULL ,

@@ -41,6 +41,8 @@ class Record extends RecordModel
                 [
                     'day',
                     'start_time',
+                    'employees_present',
+                    'consumed',
                     'end_time',
                     'description',
                     'created_by_id',
@@ -104,6 +106,16 @@ class Record extends RecordModel
             'like',
             'r.day',
             $this->day
+        ])
+        ->andFilterWhere([
+            'like',
+            'r.employees_present',
+            $this->employees_present
+        ])
+        ->andFilterWhere([
+            'like',
+            'r.consumed',
+            $this->consumed
         ])
             ->andFilterWhere([
             'like',
