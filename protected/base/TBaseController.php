@@ -283,7 +283,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'money', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Expenses'), '//finance/expense', 'life-ring', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'money', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money', User::isAdmin() || User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'credit-card ', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'credit-card ', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
