@@ -49,6 +49,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
+            'employees_present',
             /* 'start_time:datetime',*/
             /* 'end_time:datetime',*/
             /* 'description:html',*/
