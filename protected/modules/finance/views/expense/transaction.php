@@ -30,13 +30,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="transaction">
 
     <?php $form = TActiveForm::begin(); ?>
+     <?php
+
+        echo $form->field($formModel, 'id')->label('Vendor')->dropDownList(Vendor::listData(Vendor::findActive()->all()),['disabled' => true])?>
 
         <?= $form->field($formModel, 'bank_account') ?>
         <?= $form->field($formModel, 'bank_ifsc') ?>
         
-     <?php
-
-    echo $form->field($formModel, 'id')->dropDownList(Vendor::listData(Vendor::findActive()->all()))?>
+    
         <div class="form-group">
             <?= Html::submitButton('Submit', ['class' => 'btn btn-primary']) ?>
         </div>
