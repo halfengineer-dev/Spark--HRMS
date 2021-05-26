@@ -63,7 +63,8 @@ class ExpenseController extends TController
                             'update',
                             'ajax',
                             'clone',
-                            'transaction'
+                            'transaction',
+                            'expense'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -113,46 +114,57 @@ class ExpenseController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionTransaction($id, $vendor = null)
+    public function actionTransaction($id, $expense_id)
     {
-        $model = $this->findModel($id);
-        $formModel = new VendorForm();
-
-        if ($vendor) {
-            $vendorModel = Vendor::findOne($vendor);
-            if ($vendorModel) {
-                $formModel->id = $vendorModel->id;
-                $formModel->bank_ifsc = $vendorModel->bank_ifsc;
-                $formModel->bank_account = $vendorModel->bank_account;
+        $expense = $this->findModel($expense_id);
+        $model = new VendorForm();
+        if (is_numeric($id)) {
+            $vendor = Vendor::findOne($id);
+            if ($vendor == null) {
+                throw new NotFoundHttpException('The requested vendor does not exist.');
             }
         }
+        $model->bank_ifsc = $vendor->bank_ifsc;
+        $model->bank_account = $vendor->bank_account;
         $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $formModel->load($post)) {
+        if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($formModel);
+            return TActiveForm::validate($model);
         }
-        if ($formModel->load($post) && $formModel->validate()) {
-
-            if (! empty($formModel->id)) {
-                $vendorModel = Vendor::findOne($formModel->id);
-                $formModel->bank_ifsc = $vendorModel->bank_ifsc;
-                $formModel->bank_account = $vendorModel->bank_account;
-            }
-            if (! empty($formModel->bank_account) && ! empty($formModel->bank_ifsc)) {
-                if ($model->createTranscation($formModel->bank_account, $formModel->bank_ifsc, preg_replace('/[^a-zA-Z0-9]/', '', $model->title))) {
-                    return $this->redirect($model->getUrl());
-                }
-                $formModel->addError('bank_account', 'transaction could not be created.');
+        if ($model->load($post) && $model->validate()) {
+            if ($expense->createTranscation($model->bank_account, $model->bank_ifsc, preg_replace('/[^a-zA-Z0-9]/', '', $expense->title))) {
+                return $this->redirect($expense->getUrl());
             }
         }
 
-        $this->updateMenuItems($model);
+        $this->updateMenuItems();
         return $this->render('transaction', [
-            'formModel' => $formModel,
-            'model' => $model
+            'formModel' => $model,
+            'model' => $expense
         ]);
     }
 
+    public function actionExpense($id)
+    {
+        $model = new Vendor();
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            $vendor_id = $post['Vendor']['id'];
+            return $this->redirect([
+                'transaction',
+                'id' => $vendor_id,
+                'expense_id' => $id
+            ]);
+        }
+        $this->updateMenuItems();
+        return $this->render('expense', [
+            'model' => $model
+        ]);
+    }
 
     /**
      * Creates a new Expense model.
@@ -451,9 +463,9 @@ class ExpenseController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['transaction'] = array(
-                            'label' => '<span class="glyphicon glyphicon-star"></span>',
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Transaction',
                             'title' => Yii::t('app', 'Transaction'),
-                            'url' => $model->getUrl('transaction')
+                            'url' => $model->getUrl('expense')
                             // 'visible' => User::isAdmin ()
                         );
                         $this->menu['cheque/add'] = array(
