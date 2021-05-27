@@ -404,6 +404,22 @@ class Record extends \app\components\TActiveRecord
         }
         return true;
     }
+    
+    public function afterSave($insert, $changedAttributes)
+    {
+        
+        switch ($this->state_id) {
+            case self::STATE_ACTIVE:
+                $this->recordMail();
+                break;
+            case self::STATE_COMPLETED:
+                break;
+            case self::STATE_INACTIVE:
+                break;
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
+    
 
     public function recordMail()
     {
