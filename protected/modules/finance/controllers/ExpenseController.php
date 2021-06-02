@@ -28,6 +28,7 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
+use yii\data\ActiveDataProvider;
 
 /**
  * ExpenseController implements the CRUD actions for Expense model.
@@ -64,7 +65,7 @@ class ExpenseController extends TController
                             'ajax',
                             'clone',
                             'transaction',
-                            'expense'
+                            'vendor'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -114,16 +115,18 @@ class ExpenseController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionTransaction($id, $expense_id)
+    public function actionTransaction($id, $vendor_id)
     {
-        $expense = $this->findModel($expense_id);
+        $expense = $this->findModel($id);
         $model = new VendorForm();
-        if (is_numeric($id)) {
-            $vendor = Vendor::findOne($id);
+        if (is_numeric($vendor_id)) {
+            $vendor = Vendor::findOne($vendor_id);
             if ($vendor == null) {
                 throw new NotFoundHttpException('The requested vendor does not exist.');
             }
+            $model->id = $vendor_id;
         }
+
         $model->bank_ifsc = $vendor->bank_ifsc;
         $model->bank_account = $vendor->bank_account;
         $post = \yii::$app->request->post();
@@ -144,25 +147,28 @@ class ExpenseController extends TController
         ]);
     }
 
-    public function actionExpense($id)
+    public function actionVendor($id, $q = null)
     {
-        $model = new Vendor();
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-        if ($model->load($post)) {
-            $vendor_id = $post['Vendor']['id'];
-            return $this->redirect([
-                'transaction',
-                'id' => $vendor_id,
-                'expense_id' => $id
-            ]);
-        }
+        $query = Vendor::findActive();
+        $query->andFilterWhere([
+            'like',
+            'full_name',
+            $q
+        ]);
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+
         $this->updateMenuItems();
         return $this->render('expense', [
-            'model' => $model
+            'dataProvider' => $dataProvider,
+            'q' => $q,
+            'id' => $id
         ]);
     }
 
@@ -465,7 +471,7 @@ class ExpenseController extends TController
                         $this->menu['transaction'] = array(
                             'label' => '<span class="glyphicon glyphicon-plus"></span> Transaction',
                             'title' => Yii::t('app', 'Transaction'),
-                            'url' => $model->getUrl('expense')
+                            'url' => $model->getUrl('vendor')
                             // 'visible' => User::isAdmin ()
                         );
                         $this->menu['cheque/add'] = array(
