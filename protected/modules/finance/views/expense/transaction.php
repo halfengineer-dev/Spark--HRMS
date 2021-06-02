@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         
     
         <div class="form-group">
-            <?= Html::submitButton('Submit', ['class' => 'btn btn-primary']) ?>
+            <?= Html::submitButton('Confirm', ['class' => 'btn btn-primary']) ?>
         </div>
     <?php TActiveForm::end(); ?>
 
