@@ -18,6 +18,39 @@ class StatusController extends TConsoleController
 {
 
     /**
+     * Reject User status
+     *
+     * @return boolean
+     */
+    public function actionReject()
+    {
+        self::log(__FUNCTION__ . ' Updating  User Status');
+        $query = UserStatus::find()->where([
+            'in',
+            'state_id',
+            [
+                UserStatus::STATE_SUBMITTED
+            ]
+        ])->andWhere([
+            '<',
+            'date',
+            date('Y-m-d', strtotime('-7 days'))
+        ]);
+        self::log('Status Found: ' . $query->count());
+        foreach ($query->each() as $dayStatus) {
+
+            $msg = ' Auto rejected based on working hours';
+            $dayStatus->state_id = UserStatus::STATE_REJECTED;
+            self::log('Status: ' . $dayStatus->createdBy . " " . $dayStatus->date . ' ' . $msg);
+            $dayStatus->updateHistory($msg);
+
+            $dayStatus->save();
+        }
+
+        return true;
+    }
+
+    /**
      * Send pending emails
      *
      * @return string
