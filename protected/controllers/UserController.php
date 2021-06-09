@@ -794,6 +794,15 @@ class UserController extends TController
                     'visible' => User::isManager()
                         ];
 
+                    $this->menu['attendace/calendar/my'] = [
+                         'label' => 'Attendance',
+                         'title' => '<span class="glyphicon glyphicon-calendar"></span> Attendance',
+                         'url' => [
+                             '/attendance/calendar/my',
+                             'id' => $model->id
+                          ],
+                          'visible' => User::isManager()
+                    ];
                     $this->menu['transfer'] = [
                         'label' => 'Work Transfer',
                         'title' => Yii::t('app', 'Work Transfer'),
