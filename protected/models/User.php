@@ -70,6 +70,7 @@ use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use app\modules\review\models\Goal;
 use app\modules\review\models\Feedback;
+use app\modules\vaccination\models\Record as VaccinationRecord;
 
 /**
  * This is the model class for table "tbl_user".
@@ -3076,6 +3077,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getHrisWfhRequests()
     {
         return $this->hasMany(HrisWfhRequest::className(), [
+            'user_id' => 'id'
+        ]);
+    }
+    
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getVaccinations()
+    {
+        return $this->hasMany(VaccinationRecord::className(), [
             'user_id' => 'id'
         ]);
     }

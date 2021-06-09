@@ -72,6 +72,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     ]));
                 }
                 $this->context->addPanel('WFH', 'hrisWfhRequests', 'WfhRequest', $model);
+                $this->context->addPanel('Vaccinations', 'vaccinations', 'Record', $model);
                 $this->context->addPanel('Feeds', 'myFeeds', 'Feed', $model);
                 $this->context->endPanel();
                 ?>
