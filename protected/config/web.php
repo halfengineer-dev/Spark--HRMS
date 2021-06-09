@@ -335,4 +335,7 @@ $config['modules']['deployer'] = [
 $config['modules']['meal'] = [
     'class' => 'app\modules\meal\Module'
 ];
+$config['modules']['vaccination'] = [
+    'class' => 'app\modules\vaccination\Module'
+];
 return $config;
