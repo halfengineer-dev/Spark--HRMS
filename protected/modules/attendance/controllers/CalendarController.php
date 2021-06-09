@@ -21,6 +21,7 @@ use yii2fullcalendar\models\Event;
 use yii\helpers\Url;
 use app\modules\attendance\models\Holiday;
 use app\base\RandomColor;
+use app\models\UserStatus;
 
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
@@ -206,23 +207,29 @@ class CalendarController extends TController
         ]);
     }
 
-    public function actionMy($y = null)
+    public function actionMy($y = null, $id = null)
     {
         if ($y == null) {
             $y = date('Y-m');
         }
-
+        if($id == null){
+            $id = \Yii::$app->user->id;
+        }
+        
         $records = Record::find()->where([
-            'user_id' => \Yii::$app->user->id
+            'user_id' => $id
         ]);
-
+        
+        $status = UserStatus::find()->where([
+            'created_by_id' => $id
+        ]);
+        
         $events = [];
-
+        
         foreach ($records->each() as $record) {
-            if ($record->state_id == Record::STATE_ABSENT ) {
+            if ($record->state_id == Record::STATE_ABSENT) {
                 $color = '#e55957';
-            } 
-            elseif ( $record->state_id == Record::STATE_OFFICIAL_OFF || $record->state_id == Record::STATE_WEEKLY_OFF) {
+            } elseif ($record->state_id == Record::STATE_OFFICIAL_OFF || $record->state_id == Record::STATE_WEEKLY_OFF) {
                 $color = '#0033ee';
             } elseif ($record->state_id == Record::STATE_LEAVE || $record->state_id == Record::STATE_HALFDAY || $record->state_id == Record::STATE_UNAPPROVED_HD || $record->state_id == Record::STATE_EPSL) {
                 $color = '#f0ad4e';
@@ -239,7 +246,23 @@ class CalendarController extends TController
             $event->backgroundColor = $color;
             $events[] = $event;
         }
-
+        foreach ($status->each() as $user_status) {
+            if ($user_status->state_id == UserStatus::STATE_REJECTED) {
+                $color = '#e55957';
+            } elseif ($user_status->state_id == UserStatus::STATE_SUBMITTED) {
+                $color = '#f0ad4e';
+            } elseif ($user_status->state_id == UserStatus::STATE_APPROVED) {
+                $color = '#1fae66';
+            }
+            $status_event = new Event();
+            $status_event->id = $user_status->id;
+            $status_event->title = 'User Status: ' . $user_status->getState();
+            $status_event->url = $user_status->url;
+            $status_event->start = $user_status->date;
+            $status_event->backgroundColor = $color;
+            $events[] = $status_event;
+        }
+        
         $this->updateItems($y);
         return $this->render('my', [
             'events' => $events,
