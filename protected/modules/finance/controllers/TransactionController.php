@@ -190,9 +190,9 @@ class TransactionController extends TController
 
         $model->mobile = $old->mobile;
 
-        // $model->model_id = $old->model_id;
+        $model->model_id = $old->model_id;
 
-        // $model->model_type = $old->model_type;
+        $model->model_type = $old->model_type;
 
         $model->amount = $old->amount;
 
@@ -201,6 +201,8 @@ class TransactionController extends TController
         $model->remarks = $old->remarks;
 
         $model->type_id = $old->type_id;
+        
+        $model->bank_id = $old->bank_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
