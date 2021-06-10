@@ -35,8 +35,10 @@ class DefaultController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'groups' => [
+                            'IT',
+                            'HR',
+                            'Directors'
                         ]
                     ]
                 ]
