@@ -52,6 +52,11 @@ $this->params['breadcrumbs'][] = (string) $model;
             'conveyance_allowance',
             'tds',
             'medical',
+            [
+                'attribute' => 'meal_benefits',
+                'format' => 'raw',
+                'value' => isset($model->meal_benefits) ? $model->meal_benefits : 0
+            ],
             'loyalty_bonus',
             'gross',
             'insurance',
