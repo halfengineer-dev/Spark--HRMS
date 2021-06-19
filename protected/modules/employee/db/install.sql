@@ -585,6 +585,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_package` (
   `employer_pf` int(11) DEFAULT '0',
   `employer_esi` int(11) DEFAULT '0',
   `loyalty_bonus` int(11) DEFAULT '0',
+  `meal_benefits` int(11) DEFAULT 0,
   `tds` int(11) DEFAULT '0',
   `insurance` int(11) DEFAULT '0',
   `pt` int(11) DEFAULT '0',

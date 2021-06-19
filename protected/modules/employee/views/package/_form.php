@@ -56,6 +56,8 @@ echo $form->errorSummary($model);
          <?php echo $form->field($model, 'tds')->textInput()  ?>
 
 		 <?php echo $form->field($model, 'loyalty_bonus')->textInput()  ?>
+		 
+		  <?php echo $form->field($model, 'meal_benefits')->textInput()  ?>
 	 		
 		 <?php echo $form->field($model, 'insurance')->textInput()  ?>
 		 	

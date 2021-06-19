@@ -31,6 +31,7 @@ use Yii;
  * @property integer $employer_pf
  * @property integer $employer_esi
  * @property integer $loyalty_bonus
+ * @property integer $meal_benefits
  * @property integer $tds
  * @property integer $insurance
  * @property integer $pt
@@ -175,6 +176,7 @@ class Package extends \app\components\TActiveRecord
                     'pt',
                     'gratuity',
                     'loyalty_bonus',
+                    'meal_benefits',
                     'tds',
                     'insurance',
                     'employee_id',
@@ -200,6 +202,7 @@ class Package extends \app\components\TActiveRecord
                     'pt',
                     'gratuity',
                     'loyalty_bonus',
+                    'meal_benefits',
                     'tds',
                     'insurance',
                     'state_id',
@@ -285,7 +288,8 @@ class Package extends \app\components\TActiveRecord
             'esi' => Yii::t('app', 'Esi'),
             'employer_pf' => Yii::t('app', 'Employer Pf'),
             'employer_esi' => Yii::t('app', 'Employer Esi'),
-            'loyalty_bonus' => Yii::t('app', 'Loyalty Bonus'),
+            'loyalty_bonus' => Yii::t('app', 'Loyalty Bonus'), 
+            'meal_benefits' => Yii::t('app', 'Meal Benefits'), 
             'tds' => Yii::t('app', 'Tds'),
             'insurance' => Yii::t('app', 'Insurance'),
             'pt' => Yii::t('app', 'Professional Tax'),
@@ -423,7 +427,8 @@ class Package extends \app\components\TActiveRecord
         $json['esi'] = $this->esi;
         $json['employer_pf'] = $this->employer_pf;
         $json['employer_esi'] = $this->employer_esi;
-        $json['loyalty_bonus'] = $this->loyalty_bonus;
+        $json['loyalty_bonus'] = $this->loyalty_bonus; 
+        $json['meal_benefits'] = $this->meal_benefits;
         $json['tds'] = $this->tds;
         $json['insurance'] = $this->insurance;
         $json['pt'] = $this->pt;
@@ -487,6 +492,7 @@ class Package extends \app\components\TActiveRecord
             $model->employer_pf = $faker->text(10);
             $model->employer_esi = $faker->text(10);
             $model->loyalty_bonus = $faker->text(10);
+            $model->meal_benefits = $faker->text(10);
             $model->tds = $faker->text(10);
             $model->insurance = $faker->text(10);
             $model->pt = $faker->text(10);
@@ -531,6 +537,8 @@ class Package extends \app\components\TActiveRecord
             $model->employer_esi = isset($item['employer_esi']) ? $item['employer_esi'] : $faker->text(10);
 
             $model->loyalty_bonus = isset($item['loyalty_bonus']) ? $item['loyalty_bonus'] : $faker->text(10);
+            
+            $model->meal_benefits = isset($item['meal_benefits']) ? $item['meal_benefits'] : $faker->text(10);
 
             $model->tds = isset($item['tds']) ? $item['tds'] : $faker->text(10);
 
