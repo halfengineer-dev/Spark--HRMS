@@ -2148,7 +2148,7 @@ class Project extends \app\components\TActiveRecord
 
             self::log('Checking User ' . $team->user);
 
-            if ($team->user->isActive() && $team->user->role->rank_id >= 5000) {
+            if ($team->user->isActive() && $team->user->hasRank(5000)) {
                 continue;
             }
 
@@ -2174,15 +2174,17 @@ class Project extends \app\components\TActiveRecord
                 }
             }
 
-           /*  $teamDuplicacy = Team::find()->where([
-                'project_id' => $this->id,
-                'user_id' => $team->user_id
-            ])->count();
-
-            self::log($teamDuplicacy . " teamDuplicacy");
-            if ($team->user->isActive() && $teamDuplicacy <= 1) {
-                continue;
-            } */
+            /*
+             * $teamDuplicacy = Team::find()->where([
+             * 'project_id' => $this->id,
+             * 'user_id' => $team->user_id
+             * ])->count();
+             *
+             * self::log($teamDuplicacy . " teamDuplicacy");
+             * if ($team->user->isActive() && $teamDuplicacy <= 1) {
+             * continue;
+             * }
+             */
             self::log($team->user . " user will be deleted");
             $count ++;
             $team->delete();
