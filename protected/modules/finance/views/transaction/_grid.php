@@ -22,8 +22,12 @@ use yii\widgets\Pjax;
         'id' => 'transaction-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'showFooter' => true,
         'tableOptions' => [
             'class' => 'table table-bordered'
+        ],
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
         ],
         'columns' => [
             'id',
@@ -35,6 +39,10 @@ use yii\widgets\Pjax;
             //'model_type',
             'amount',
             [
+                'class' => 'app\components\grid\TSumColumn',
+                'attribute' => 'amount'
+            ],
+            [
                 'attribute' => 'currency_id',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -45,7 +53,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'bank_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('bank_id');
+                    return $data->getRelatedDataLink('bank_id');
                 }
             ],
             /*'remarks',
