@@ -430,7 +430,7 @@ class Consumer extends \app\components\TActiveRecord
         return parent::afterSave($insert, $changedAttributes);
     }
 
-    public static function handleEvent($event, $tid)
+    public static function handleEvent($event)
     {
         // check if Meal record is active
         // check if duplicate event.
