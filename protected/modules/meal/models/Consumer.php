@@ -456,8 +456,7 @@ class Consumer extends \app\components\TActiveRecord
             $model->save();
             return 'Enjoy Your Meal';
         }
-
-        if ($model && $tid == Event::TYPE_OUT) {
+        if ($model &&  $model->type_id == Event::TYPE_IN) {
 
             $model->state_id = Consumer::STATE_OUT;
             $model->out_time = \date('Y-m-d H:i:s');
