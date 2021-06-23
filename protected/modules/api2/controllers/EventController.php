@@ -18,6 +18,8 @@ use app\modules\attendance\models\Machine;
 use app\models\User;
 use app\modules\attendance\models\Record;
 use app\modules\meal\models\search\Consumer;
+use app\modules\meal\models\Record as MealRecord;
+use app\modules\meal\models\Consumer as ConsumerModel;
 
 /**
  * UserController implements the API actions for User model.
@@ -29,7 +31,8 @@ class EventController extends ApiTxController
     {
         $behaviors = parent::behaviors();
         $behaviors['authenticator']['except'] = [
-            'event'
+            'event',
+            'gate-data'
         ];
         $behaviors['authenticator']['optional'] = [];
 
@@ -139,13 +142,46 @@ class EventController extends ApiTxController
             }
 
             $response['record'] = Record::updateAttendance($model);
-            if (\Yii::$app->hasModule('meal')  && $model->machine_event_id == 3) {
+            if (\Yii::$app->hasModule('meal') && $model->machine_event_id == 3) {
                 $out = Consumer::handleEvent($model);
                 if (! empty($out)) {
                     $response['msg'] = $out;
                 }
             }
             $response['event'] = $model;
+        }
+        return $response;
+    }
+
+    /**
+     * Provide gate machine status along with cafeteria mode
+     *
+     * @return string[]|boolean[]|NULL[]
+     */
+    public function actionGateData()
+    {
+        \Yii::$app->response->format = 'json';
+        $response = [
+            'controller' => $this->id,
+            'action' => $this->action->id,
+            'status' => '400'
+        ];
+        $gate = Machine::findActive()->andWhere([
+            'ip_address' => \yii::$app->request->userIP
+        ])->one();
+        $record = Record::findActive()->andWhere([
+            'day' => date('Y-m-d')
+        ])->one();
+        if ($gate) {
+            $response['data'] = $gate->asJson();
+            $response['cafeteria_mode'] = ($gate->id == 3 && $record) ? true : false;
+            $response['url'] = \Yii::$app->urlManager->createAbsoluteUrl([
+                '/meal/default/machine'
+            ]);
+            $response['status'] = '200';
+        } else {
+            $response['msg'] = 'Gate is temporarily closed.';
+            $response['status'] = '400';
         }
         return $response;
     }
