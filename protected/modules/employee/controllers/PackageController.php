@@ -155,7 +155,7 @@ class PackageController extends TController
 
         if ($model->load($post) && $model->validate()) {
             $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
-            $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity;
+            $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity + $model->meal_benefits;
             $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;
             $model->in_hand = $model->gross - $model->total;
 
@@ -199,7 +199,7 @@ class PackageController extends TController
     {
         $model = $this->findModel($id);
         $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
-        $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity;
+        $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity + $model->meal_benefits;
         $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;
         $model->in_hand = $model->gross - $model->total;
         $post = \yii::$app->request->post();
@@ -209,7 +209,7 @@ class PackageController extends TController
         }
         if ($model->load($post)) {
             $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
-            $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity;
+            $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity + $model->meal_benefits;
             $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;
             $model->in_hand = $model->gross - $model->total;
             $model->save();
