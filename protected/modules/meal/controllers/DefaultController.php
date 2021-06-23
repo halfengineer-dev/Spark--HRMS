@@ -14,6 +14,7 @@ namespace app\modules\meal\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\modules\meal\models\Record;
 
 /**
  * Default controller for the `meal` module
@@ -38,6 +39,17 @@ class DefaultController extends TController
                         'roles' => [
                             '@'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'machine'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '*',
+                            '?',
+                            '@'
+                        ]
                     ]
                 ]
             ]
@@ -52,5 +64,21 @@ class DefaultController extends TController
     public function actionIndex()
     {
         return $this->render('index');
+    }
+
+    /**
+     * Renders view page for meal dashboard
+     *
+     * @return string
+     */
+    public function actionMachine()
+    {
+        $this->layout = 'guest-meal';
+        $record = Record::findActive()->andWhere([
+            'day' => date('Y-m-d')
+        ])->one();
+        return $this->render('machine', [
+            'model' => $record
+        ]);
     }
 }
