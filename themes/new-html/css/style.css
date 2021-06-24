@@ -1150,6 +1150,106 @@ svg {
 	color: #1fae66;
 	margin-right: 10px;
 }
+.machine-wrapper header,.machine-wrapper footer
+{
+	display:none;
+}
+.info-section .container-fluid {
+    padding: 0 3%;
+}
+.info-desc h1 {
+    font-size: 26px;
+}
+.info-desc h2 {
+    font-size: 28px;
+}
+.info-desc p
+{
+	margin-bottom:6px;
+}
+.dashboard-states .state-overview a {
+    display: block;
+}
+.dashboard-states .state-overview .value {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.dashboard-states .col-md-4 
+{
+	margin-bottom: 20px;
+}
+
+.dashboard-states  .state-overview .symbol {
+  display:none
+}
+.dashboard-states section {
+	display: flex;
+	align-items: center;
+	padding: 24px 20px;
+	border-radius: 4px;
+}
+.dashboard-states section h3.timer {
+    margin:10px 0px;
+    color: #fff;
+}
+.dashboard-states section p {
+	color: #fff;
+	margin: 10px 0px;
+	font-size: 15px;
+	margin-left: 23px;
+	border-left: 1px solid #f0f0f0a6;
+	padding-left: 30px;
+	width: 68%;
+}
+.dashboard-states .red
+{
+	background-color:#f25022;
+}
+.dashboard-states  .bg-primary{
+	color: #fff;
+	background-color: #337ab7 !important;
+}
+.dashboard-states .green
+{
+	background-color:#1fae66;
+}
+.dashboard-states .yellow
+{
+	background-color:#ffb900;
+}
+.info-section h1,.info-section h2,.info-section h3,.info-section h4
+{
+	  font-family:'Roboto-Regular';
+}
+.info-desc p:last-child
+{
+	margin-bottom:0;
+}
+.dashboard-states h2 {
+	font-size: 39px;
+	font-weight: 600;
+	border-bottom: 2px solid #000;
+	display: inline-block;
+}
+
+@media screen and (max-width: 1400px)
+{
+		.dashboard-states section p
+		{
+		font-size:14px;
+		width:80%;
+		padding-left:15px;
+		}
+		.dashboard-states section
+		{
+			padding:24px 15px
+		}
+		.dashboard-states section h3.timer
+		{
+		font-size:22px;}
+}
 @media screen and (min-width: 1024px) and (max-width:1470px) {
 	.slide__overlay {
 		min-height: 600px !important;
@@ -1168,6 +1268,22 @@ svg {
 	.slide__overlay {
 		min-height: 600px !important;
 	}
+}
+@media screen and (max-width: 991px)
+{
+	.dashboard-states .col-md-4 {
+	-ms-flex: 0 0 50% !important;
+	flex: 0 0 50% !important;
+	max-width: 50% !important;
+}
+}
+@media screen and (max-width: 576px)
+{
+	.dashboard-states .col-md-4 {
+	-ms-flex: 0 0 100% !important;
+	flex: 0 0 100% !important;
+	max-width: 100% !important;
+}
 }
 @media screen and (min-width: 600px) 
 {

@@ -120,6 +120,11 @@ foreach ($models as $model) {
 			<td> <?php echo $model->pf * 12;?></td>
 		</tr>
 		<tr>
+			<td>Meal Benefits</td>
+			<td> <?php echo $model->meal_benefits;?></td>
+			<td> <?php echo $model->meal_benefits * 12;?></td>
+		</tr>
+		<tr>
 			<td>ESI</td>
 			<td> <?php echo $model->esi;?></td>
 			<td> <?php echo $model->esi * 12;?></td>
