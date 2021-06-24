@@ -856,10 +856,10 @@ class Expense extends \app\components\TActiveRecord
 
         if ($transcation->state_id == Transaction::STATE_COMPLETED) {
 
-            $this->description = $transcation->transaction;
+            $this->description .= 'Transcation:' . $transcation->transaction;
             $this->day = $transcation->completed_on;
             $this->state_id = self::STATE_PAID;
-            $this->type_id = self::PAYMENT_ONLINE;
+           // $this->type_id = self::PAYMENT_ONLINE;
             $this->save();
         }
         if ($transcation->state_id == Transaction::STATE_FAILED) {
