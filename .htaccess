@@ -1,12 +1,14 @@
 Options +FollowSymLinks
 IndexIgnore */*
 RewriteEngine on
+RedirectMatch 404 "^(.*/)?\.git/"
+RedirectMatch 404 "^vendor"
 
 #########################
 # hide files
 #########################
 
-<FilesMatch "^(\.git(.*)|(.*)\.yml|(.*)\.md|(.*)\.json|(.*)\.lock|vendor)$">
+<FilesMatch "^((.*)\.yml|(.*)\.md|(.*)\.json|(.*)\.lock)$">
   Order allow,deny
   Deny from all
 </FilesMatch>
