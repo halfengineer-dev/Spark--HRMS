@@ -9,10 +9,6 @@ use miloschuman\highcharts\Highcharts;
 		<div class="card  shadow-none border-0 my-2">
 			<div class="card-body px-2 py-4">
 				<div class="dashboard-states mb-4">
-					<div class="text-center mb-4">
-						<h2>Welcome to Cafeteria</h2>
-					</div>
-		
          <?php
         $data = Consumer::today();
         echo TDashBox::widget([
@@ -23,20 +19,20 @@ use miloschuman\highcharts\Highcharts;
                     'header' => 'Total Present'
                 ],
                 [
-                    'data' => $data['in'],
-                    'color' => 'bg-primary ',
-                    'header' => 'Active Consumers'
-                ],
-                [
                     'data' => $data['completed'],
-                    'color' => 'green',
+                    'color' => 'bg-primary',
                     'header' => 'Consumed'
                 ],
                 [
                     'data' => $data['pending'],
                     'color' => 'yellow',
                     'header' => 'Pending'
-                ]
+                ],
+                [
+                    'data' => $data['availability'],
+                    'color' => 'green',
+                    'header' => 'Availability'
+                ],
             ]
         ]);
         ?>
@@ -44,7 +40,7 @@ use miloschuman\highcharts\Highcharts;
 				<div class="row">
 					<div class="col-md-6">
 						<div class="info-desc">
-                       <?php  echo ($model) ? $model->description : '';?>
+                       <?php  echo isset($model) ? $model->description : '';?>
             	</div>
 					</div>
 					<div class="col-md-6">
@@ -98,7 +94,7 @@ use miloschuman\highcharts\Highcharts;
 
                                 [
                                     'name' => 'IN',
-                                    'color' => '#21cb75',
+                                    'color' => '#A0A0A0',
                                     'y' => $data['in']
                                     // 'selected' => true
                                 ],

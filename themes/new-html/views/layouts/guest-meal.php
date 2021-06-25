@@ -23,6 +23,7 @@ AppAsset::register($this);
 	href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>">
 <link href="<?php echo $this->theme->getUrl('css/style.css')?>"
 	rel="stylesheet" type="text/css">
+<link href="<?php echo $this->theme->getUrl('css/meal.css')?>"	rel="stylesheet" type="text/css">
 <script type="text/javascript"
 	src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
 </head>
