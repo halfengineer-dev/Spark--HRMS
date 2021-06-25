@@ -71,14 +71,21 @@ class DefaultController extends TController
      *
      * @return string
      */
-    public function actionMachine()
+    public function actionMachine($id = null)
     {
         $this->layout = 'guest-meal';
-        $record = Record::findActive()->andWhere([
-            'day' => date('Y-m-d')
-        ])->one();
-        return $this->render('machine', [
-            'model' => $record
-        ]);
+        if ($id) {
+            $record = Record::findOne($id);
+            if ($record->state_id == Record::STATE_INACTIVE) {
+                return $this->render('meal-coming', [
+                    'model' => $record
+                ]);
+            } else if ($record->state_id == Record::STATE_ACTIVE) {
+                return $this->render('machine', [
+                    'model' => $record
+                ]);
+            }
+        }
+        return $this->render('machine');
     }
 }

@@ -456,7 +456,8 @@ class Consumer extends \app\components\TActiveRecord
             $model->save();
             return 'Enjoy Your Meal';
         }
-        if ($model &&  $model->state_id == Consumer::STATE_IN) {
+        // Outs the consumer only if consumer is already IN and Event type is IN
+        if ($model && $model->state_id == Consumer::STATE_IN && $event->type_id == Event::TYPE_IN) {
 
             $model->state_id = Consumer::STATE_OUT;
             $model->out_time = \date('Y-m-d H:i:s');
@@ -496,7 +497,7 @@ class Consumer extends \app\components\TActiveRecord
         $data['completed'] = (int) self::getInStateCount();
         $data['in'] = (int) self::getInStateCount(Consumer::STATE_IN);
         $data['availability'] = 50 - $data['in'];
-        $data['pending'] = $data['total'] - $data['completed'];
+        $data['pending'] = $data['total'] - ($data['completed'] + $data['in']);
         return $data;
     }
 }

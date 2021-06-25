@@ -1,0 +1,170 @@
+/*----------------- info css start----------------------------*/
+
+@font-face {
+  font-family:'Ubuntu.Regular';
+  src: url(../fonts/ubuntu.regular.ttf);
+}
+.machine-wrapper header,.machine-wrapper footer
+{
+	display:none;
+}
+.info-section .container-fluid {
+    padding: 0 1%
+}
+.info-desc h1 {
+    font-size: 26px;
+}
+.info-desc h2 {
+    font-size: 28px;
+}
+.info-desc p {
+	margin-bottom: 6px;
+	font-size: 18px;
+}
+.dashboard-states .state-overview a {
+    display: block;
+}
+.dashboard-states .state-overview .value {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.dashboard-states .col-md-4 
+{
+	margin-bottom: 20px;
+}
+
+.dashboard-states  .state-overview .symbol {
+  display:none
+}
+.dashboard-states section {
+	display: flex;
+	align-items: center;
+	padding: 0px 10px;
+	border-radius: 4px;
+}
+.dashboard-states section h3.timer {
+    margin:10px 0px;
+    color: #fff;
+    font-size:70px;
+}
+.dashboard-states section p {
+	color: #fff;
+	margin: 10px 0px;
+	font-size: 15px;
+	margin-left: 23px;
+	border-left: 1px solid #f0f0f0a6;
+	padding-left: 30px;
+	width: 68%;
+}
+.dashboard-states .red
+{
+	background-color:#f25022;
+}
+.dashboard-states  .bg-primary{
+	color: #fff;
+	background-color: #337ab7 !important;
+}
+.dashboard-states .green
+{
+	background-color:#1fae66;
+}
+.dashboard-states .yellow
+{
+	background-color:#ffb900;
+}
+.info-section h1,.info-section h2,.info-section h3,.info-section h4
+{
+	  font-family:'Roboto-Regular';
+}
+.info-desc p:last-child
+{
+	margin-bottom:0;
+}
+.dashboard-states h2 {
+	font-size: 39px;
+	font-weight: 600;
+	border-bottom: 2px solid #000;
+	display: inline-block;
+}
+.dashboard-states section p
+	{
+			font-size:24px;
+	}	
+
+	.pattern-bgimg {
+    height: 100vh;
+    flex: 1 0 auto;
+    position: relative;
+    background:url('../img/shade.png');
+    background-color: #003299;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+}
+.pattern-bgimg h1 {
+    font-size: 94px;
+    line-height: 1em;
+    color: #fff;
+     font-family:'Ubuntu.Regular';
+}
+.pattern-bgimg h3 {
+    font-size: 40px;
+    line-height: 1em;
+    color: #fff;
+     font-family:'Ubuntu.Regular';
+}
+.pattern-bgimg h4 {
+    font-size: 24px;
+    color: #fff;
+    line-height: 36px;
+     font-family:'Ubuntu.Regular';
+}	
+@media screen and (max-width: 1400px)
+{
+		.dashboard-states section p
+		{
+		font-size:19px;
+		width:80%;
+		padding-left:15px;
+		}
+		.dashboard-states section h3.timer {
+		font-size: 55px
+		}
+}
+@media screen and (max-width:1368px) and (min-width:1024px )
+{
+  .pattern-bgimg h1
+     {
+         font-size: 40px;
+     }
+   .pattern-bgimg h3 {
+        font-size: 26px;
+        }
+}
+@media screen and (max-width:1200px)
+{
+    .pattern-bgimg
+     {
+        height: auto !important;
+        padding: 60px 0px;
+    }
+}
+@media screen and (max-width:1024px)
+{   
+   .pattern-bgimg h1
+     {
+         font-size: 35px;
+    }
+   .pattern-bgimg h3 {
+        font-size: 22px;
+        }
+    .pattern-bgimg h4 {
+    font-size: 19px;
+    color: #fff;
+    line-height: 30px;
+    }
+}
+/*---------------------- info css end------------------------------*/
