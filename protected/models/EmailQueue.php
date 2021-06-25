@@ -58,7 +58,7 @@ class EmailQueue extends \app\components\TEmailQueue
         $found1 = User::findByEmail($to_email);
         $found2 = Department::findByEmail($to_email);
         $found3 = Client::findByEmail($to_email);
-        if ($found1 || $found2 || $found3) {
+        if (($found1 && $found1->hasRank(10)) || $found2 || $found3) {
             return true;
         }
         if (! strstr($to_email, ENABLE_LDAP)) {
