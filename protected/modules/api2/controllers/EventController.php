@@ -169,14 +169,15 @@ class EventController extends ApiTxController
         $gate = Machine::findActive()->andWhere([
             'ip_address' => \yii::$app->request->userIP
         ])->one();
-        $record = Record::findActive()->andWhere([
+        $record = MealRecord::find()->where([
             'day' => date('Y-m-d')
         ])->one();
         if ($gate) {
             $response['data'] = $gate->asJson();
-            $response['cafeteria_mode'] = ($gate->id == 3 && $record) ? true : false;
+            $response['cafeteria_mode'] = ($gate->id == 3 && $record && $record->state_id != MealRecord::STATE_COMPLETED) ? true : false;
             $response['url'] = \Yii::$app->urlManager->createAbsoluteUrl([
-                '/meal/default/machine'
+                '/meal/default/machine',
+                'id' => ($record) ? $record->id : null
             ]);
             $response['status'] = '200';
         } else {
