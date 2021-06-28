@@ -33,7 +33,6 @@ AppAsset::register($this);
 	<!----------------- body content start----------------->
 	<div class="main_wrapper">
          <?= $content?>
-        <?= Gdpr::widget();?>
 	</div>
 	<!-------------body wrapper end------------------->
 	<!-- .vc_body END  -->
