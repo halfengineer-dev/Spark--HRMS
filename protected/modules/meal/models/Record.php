@@ -14,7 +14,6 @@ namespace app\modules\meal\models;
 use Yii;
 use app\models\Feed;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use app\models\EmailQueue;
 use app\modules\attendance\models\Record as AttendanceRecord;
 use app\components\helpers\TEmailTemplateHelper;
@@ -404,10 +403,9 @@ class Record extends \app\components\TActiveRecord
         }
         return true;
     }
-    
+
     public function afterSave($insert, $changedAttributes)
     {
-        
         switch ($this->state_id) {
             case self::STATE_ACTIVE:
                 $this->recordMail();
@@ -419,7 +417,6 @@ class Record extends \app\components\TActiveRecord
         }
         return parent::afterSave($insert, $changedAttributes);
     }
-    
 
     public function recordMail()
     {
@@ -447,5 +444,21 @@ class Record extends \app\components\TActiveRecord
             'state_id' => Record::STATE_ACTIVE,
             'day' => date('Y-m-d')
         ])->one();
+    }
+
+    /**
+     * returns Record's start time in seconds
+     * @return number
+     */
+    public function getStartTime()
+    {
+        $seconds = 0;
+        if (strtotime($this->start_time) > strtotime(date('H:i:s'))) {
+            $d_start = new \DateTime(date('H:i:s'));
+            $d_end = new \DateTime(date('H:i:s', strtotime($this->start_time)));
+            $diff = date_diff($d_end, $d_start);
+            $seconds = ($diff->h * 60 * 60) + ($diff->i * 60) + ($diff->s);
+        }
+        return $seconds;
     }
 }
