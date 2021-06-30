@@ -52,6 +52,8 @@ class Package extends \app\components\TActiveRecord
     const TYPE_OFFERED = 0;
 
     const TYPE_APPRAISAL = 1;
+    
+    const MEAL_BENEFITS = 1500;
 
     public function __toString()
     {
