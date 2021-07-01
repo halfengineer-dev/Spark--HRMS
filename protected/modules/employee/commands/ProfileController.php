@@ -9,6 +9,7 @@ use app\modules\announcement\models\Post as AnnouncementPost;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\models\Department;
+use app\modules\employee\models\Package;
 
 class ProfileController extends TConsoleController
 {
@@ -68,6 +69,8 @@ class ProfileController extends TConsoleController
             ], true);
 
             AnnouncementPost::addAnnouncement($title, $message);
+            // Adds Claim for Birthday Coupon
+            $user->addBirthdayClaim();
         }
     }
 
@@ -142,6 +145,39 @@ class ProfileController extends TConsoleController
         }
 
         return true;
+    }
+
+    /**
+     * Updates the meal_benefits and CTC in Employee Package
+     */
+    public function actionAddMealCharges()
+    {
+        // finding active packages with meal benefit = 0 and employee joined before 01 June,2021
+        $query = Package::find()->alias('p')
+            ->joinWith('employee as e')
+            ->where([
+            'p.state_id' => Package::STATE_ACTIVE,
+            'p.meal_benefits' => 0
+        ])
+            ->andWhere([
+            'e.state_id' => Profile::STATE_ACTIVE
+        ])
+            ->andWhere([
+            '<=',
+            'DATE(e.created_on)',
+            '2021-06-01'
+        ]);
+        self::log('Packages  Found: ' . $query->count());
+        foreach ($query->each() as $package) {
+            self::log($package->employee . ' (CTC- ' . $package->ctc . ' )');
+            $package->meal_benefits = Package::MEAL_BENEFITS;
+            $package->ctc += $package->meal_benefits;
+            if (! $package->save()) {
+                $package->getErrorsString();
+                continue;
+            }
+            self::log('Updated Package: ' . $package->ctc);
+        }
     }
 }
 

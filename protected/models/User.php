@@ -71,6 +71,9 @@ use yii\web\NotFoundHttpException;
 use app\modules\review\models\Goal;
 use app\modules\review\models\Feedback;
 use app\modules\vaccination\models\Record as VaccinationRecord;
+use app\modules\hris\models\Benefit;
+use yii\helpers\VarDumper;
+use app\modules\hris\models\Claim;
 
 /**
  * This is the model class for table "tbl_user".
@@ -3080,7 +3083,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'user_id' => 'id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -3297,5 +3300,25 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return $profile->getWFHStatus();
         }
         return false;
+    }
+
+    /**
+     * Adds Claim for Birthday Coupon
+     */
+    public function addBirthdayClaim()
+    {
+        $benefit = Benefit::find()->where([
+            'title' => 'Birthday Coupon'
+        ])->one();
+        $claim = new Claim();
+        $claim->title = date('Y-m-d');
+        $claim->user_id = $this->id;
+        $claim->benefit_id = $benefit->id;
+        $claim->amount = $benefit->amount;
+        $claim->date = date('Y-m-d');
+        $claim->state_id = Claim::STATE_DRAFT;
+        if (! $claim->save()) {
+            VarDumper::dump($claim->getErrorsString());
+        }
     }
 }

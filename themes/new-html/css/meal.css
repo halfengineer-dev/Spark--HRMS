@@ -8,7 +8,7 @@
 {
 	display:none;
 }
-.info-section .container-fluid {
+.info-section .container-fluid ,.pattern-bgimg .container-fluid {
     padding: 0 1%
 }
 .info-desc h1 {
@@ -94,7 +94,7 @@
 	}	
 
 	.pattern-bgimg {
-    height: 100vh;
+    min-height: 100vh;
     flex: 1 0 auto;
     position: relative;
     background:url('../img/shade.png');
@@ -102,10 +102,11 @@
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
+    padding:30px 0px;
 
 }
 .pattern-bgimg h1 {
-    font-size: 94px;
+   font-size: 95px;;
     line-height: 1em;
     color: #fff;
      font-family:'Ubuntu.Regular';
@@ -122,6 +123,14 @@
     line-height: 36px;
      font-family:'Ubuntu.Regular';
 }	
+span.count-down-timer {
+	background: #fa0;
+	padding: 30px 20px;
+	display: inline-block;
+	border-radius: 5px;
+	color: #000;
+	font-size: 100px;
+}
 @media screen and (max-width: 1400px)
 {
 		.dashboard-states section p
@@ -134,23 +143,31 @@
 		font-size: 55px
 		}
 }
-@media screen and (max-width:1368px) and (min-width:1024px )
+@media screen and (max-width:1368px) and (min-width:1200px )
 {
   .pattern-bgimg h1
      {
-         font-size: 40px;
+         font-size: 89px;
      }
    .pattern-bgimg h3 {
         font-size: 26px;
         }
+   .pattern-bgimg h4 {
+    font-size: 40px;
+    }
 }
-@media screen and (max-width:1200px)
+@media screen and (max-width:1199px)
 {
     .pattern-bgimg
      {
         height: auto !important;
         padding: 60px 0px;
     }
+     .pattern-bgimg h1
+     {
+         font-size: 50px;
+     }
+    
 }
 @media screen and (max-width:1024px)
 {   
