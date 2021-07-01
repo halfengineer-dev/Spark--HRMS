@@ -742,10 +742,9 @@ class Record extends \app\components\TActiveRecord
     public function isDayEnded()
     {
         $dayend = strtotime($this->day . ' 18:30:00');
-
-        self::log(time() . '  == dayend ==' . $dayend);
-
-        return ($dayend < time());
+        $dayend = $dayend < time();
+        self::log('  == dayend ==' . $dayend);
+        return $dayend;
     }
 
     public function isWeekendSunday()
