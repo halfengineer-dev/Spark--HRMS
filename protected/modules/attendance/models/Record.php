@@ -739,6 +739,12 @@ class Record extends \app\components\TActiveRecord
         return ($dayname == 'Saturday');
     }
 
+    public function isDayEnded()
+    {
+        $dayend = strtotime($this->day . ' 06:30:00');
+        return ($dayend < time());
+    }
+
     public function isWeekendSunday()
     {
         $dayname = $this->dayName();
@@ -1051,7 +1057,12 @@ class Record extends \app\components\TActiveRecord
         $total_time = (int) $this->total_time;
 
         if ($total_time == 0) {
-            // if absent , just return
+
+            if (! empty($this->in_time) && ! $this->isDayEnded()) {
+                // day is still pending and user marked intime.
+                $state_id = self::STATE_PRESENT;
+            }
+
             return $state_id;
         }
 
