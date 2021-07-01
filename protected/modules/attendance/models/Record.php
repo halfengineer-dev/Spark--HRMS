@@ -742,6 +742,9 @@ class Record extends \app\components\TActiveRecord
     public function isDayEnded()
     {
         $dayend = strtotime($this->day . ' 06:30:00');
+
+        self::log(time() . '  == dayend ==' . $dayend);
+
         return ($dayend < time());
     }
 
