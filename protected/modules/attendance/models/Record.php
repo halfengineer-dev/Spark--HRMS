@@ -1057,12 +1057,13 @@ class Record extends \app\components\TActiveRecord
         $total_time = (int) $this->total_time;
 
         if ($total_time == 0) {
-
+            self::log(' total_time:' . $total_time);
             if (! empty($this->in_time) && ! $this->isDayEnded()) {
                 // day is still pending and user marked intime.
                 $state_id = self::STATE_PRESENT;
+                self::log(' isDayEnded == false :' . $state_id);
             }
-
+            self::log(' state_id :' . $state_id);
             return $state_id;
         }
 
