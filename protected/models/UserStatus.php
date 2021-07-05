@@ -359,7 +359,7 @@ class UserStatus extends \app\components\TActiveRecord
         ]);
         return $query;
     }
-    
+
     public function getGitCommits()
     {
         return $this->hasMany(Commit::className(), [
@@ -909,21 +909,24 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function todayTaskTime()
     {
-        $projects = ProjectStatus::find()->where([
+        $projectsQuery = ProjectStatus::find()->where([
             'created_by_id' => $this->created_by_id,
             'date' => $this->date
         ]);
-        if ($projects != null && $projects->count() == 0) {
+        if ($projectsQuery->count() == 0) {
             $this->addError('work_time', 'Please submit your project status first.');
             return 0;
         }
-        foreach ($projects->each() as $project) {
+        $total = 0;
+        foreach ($projectsQuery->each() as $project) {
             if (! empty($project->work_done))
                 $this->work_done .= "<br/><h3>" . $project->project . ' ' . "[" . $project->workTime . "]" . "</h3>" . $project->work_done;
             if (! empty($project->work_pending))
                 $this->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
+
+            $total += $project->workTime;
         }
-        return $projects->sum('work_time');
+        return $total;
     }
 
     public function todayTicketTime()
