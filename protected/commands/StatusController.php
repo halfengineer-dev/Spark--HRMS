@@ -44,7 +44,9 @@ class StatusController extends TConsoleController
             self::log('Status: ' . $dayStatus->createdBy . " " . $dayStatus->date . ' ' . $msg);
             $dayStatus->updateHistory($msg);
 
-            $dayStatus->save();
+            if (! $dayStatus->save() && strstr($this->getErrorsString(), 'You are not allowed to use word')) {
+                $dayStatus->work_pending = $msg;
+            }
         }
 
         return true;
