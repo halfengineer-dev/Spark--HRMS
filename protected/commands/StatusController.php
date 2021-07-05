@@ -48,10 +48,10 @@ class StatusController extends TConsoleController
                 $errors = $dayStatus->getErrorsString();
 
                 if (strstr($errors, 'You are not allowed to use word')) {
-                    $dayStatus->work_pending = $msg;
+                    $dayStatus->work_pending = $msg . time();
                 }
                 if (strstr($errors, 'What I Learn Today cannot be blank')) {
-                    $dayStatus->work_pending = 'What I Learn Today cannot be blank';
+                    $dayStatus->work_pending = 'What I Learn Today cannot be blank' . time();
                 }
 
                 $dayStatus->save();
