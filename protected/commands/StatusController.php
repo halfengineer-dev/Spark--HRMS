@@ -50,7 +50,9 @@ class StatusController extends TConsoleController
                 if (! empty($errors['work_pending'])) {
                     $dayStatus->work_pending = $msg . time();
                 }
-
+                if (! empty($errors['work_done'])) {
+                    $dayStatus->work_done = $msg . time();
+                }
                 $dayStatus->save();
             }
         }
