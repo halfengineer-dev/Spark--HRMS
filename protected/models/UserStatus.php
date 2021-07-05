@@ -924,7 +924,7 @@ class UserStatus extends \app\components\TActiveRecord
             if (! empty($project->work_pending))
                 $this->work_pending .= "<br/><h3>" . $project->project . "</h3>" . $project->work_pending;
 
-            $total += $project->workTime;
+            $total += $project->work_time;
         }
         return $total;
     }
