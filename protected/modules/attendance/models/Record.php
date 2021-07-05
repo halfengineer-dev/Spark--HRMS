@@ -1421,4 +1421,23 @@ class Record extends \app\components\TActiveRecord
             ]);
         }
     }
+
+    /**
+     * Returns Previous Attendance Records
+     *
+     * @return
+     */
+    public function getPreviousRecords()
+    {
+        $query = self::find()->where([
+            'user_id' => $this->user_id
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+        return $query;
+    }
 }
