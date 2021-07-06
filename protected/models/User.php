@@ -74,6 +74,7 @@ use app\modules\vaccination\models\Record as VaccinationRecord;
 use app\modules\hris\models\Benefit;
 use yii\helpers\VarDumper;
 use app\modules\hris\models\Claim;
+use app\modules\target\models\Goal as TargetGoal;
 
 /**
  * This is the model class for table "tbl_user".
@@ -3318,5 +3319,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if (! $claim->save()) {
             VarDumper::dump($claim->getErrorsString());
         }
+    }
+
+    /**
+     * Return Target goals for the user
+     */
+    public function getGoals()
+    {
+        return TargetGoal::find()->alias('g')
+            ->joinWith('userData.userData as u')
+            ->where([
+            'u.id' => $this->id
+        ]);
     }
 }
