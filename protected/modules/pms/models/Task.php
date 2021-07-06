@@ -816,7 +816,12 @@ class Task extends \app\components\TActiveRecord
                     'subject' => $sub,
                     'html' => $content
                 ], true);
-
+                EmailQueue::add([
+                    'model' => $this,
+                    'to' => $this->assignTo->email,
+                    'subject' => $sub,
+                    'html' => $content
+                ], true);
                 // $this->updateHistory($sub);
             }
         }
