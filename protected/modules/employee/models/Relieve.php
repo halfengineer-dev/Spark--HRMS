@@ -543,6 +543,7 @@ class Relieve extends \app\components\TActiveRecord
         $response = $request->send();
 
         if (! $response->isOk) {
+            self::log($response->content);
             return false;
         }
         return true;
