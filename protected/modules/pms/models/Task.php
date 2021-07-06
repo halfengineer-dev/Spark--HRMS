@@ -809,14 +809,14 @@ class Task extends \app\components\TActiveRecord
                     break;
             }
             if ($sendEmail) {
-                foreach ($this->project->getTeamListQuery()->each() as $user) {
-                    EmailQueue::add([
-                        'model' => $this,
-                        'to' => $user->email,
-                        'subject' => $sub,
-                        'html' => $content
-                    ], true);
-                }
+
+                EmailQueue::add([
+                    'model' => $this,
+                    'to' => $this->project->manager->email,
+                    'subject' => $sub,
+                    'html' => $content
+                ], true);
+
                 // $this->updateHistory($sub);
             }
         }

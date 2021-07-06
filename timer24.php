@@ -34,7 +34,6 @@ function cmd($application, $cmd)
 $dayName = date('l');
 
 if ($dayName == 'Sunday') {
-    cmd($application, 'employee/profile/user-confirmation');
     dlog('Non working  hours:');
     exit();
 }
