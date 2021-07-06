@@ -245,6 +245,14 @@ class UserStatusController extends TController
         $worktime_minutes = gmdate('H:i', $time);
 
         if ($model->load($post)) {
+            
+            // Doesn't allow to add user status if project status not added
+            if ($worktime_minutes == '00:00') {
+                $model->addError('work_time', 'Please submit your project status first.');
+                return $this->render('add', [
+                    'model' => $model
+                ]);
+            }
 
             $query = LeaveRequest::find()->andWhere([
                 'created_by_id' => Yii::$app->user->id,
