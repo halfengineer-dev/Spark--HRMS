@@ -794,11 +794,11 @@ class UserController extends TController
                     'visible' => User::isManager()
                         ];
 
-                    $this->menu['attendace/calendar/my'] = [
+                    $this->menu['attendace/calendar/user'] = [
                          'label' => 'Attendance',
                          'title' => '<span class="glyphicon glyphicon-calendar"></span> Attendance',
                          'url' => [
-                             '/attendance/calendar/my',
+                             '/attendance/calendar/user',
                              'id' => $model->id
                           ],
                           'visible' => User::isManager()
