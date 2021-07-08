@@ -445,8 +445,7 @@ class Consumer extends \app\components\TActiveRecord
             'record_id' => $record->id,
             'state_id' => Consumer::STATE_IN
         ])->one();
-
-        if ($model == null) {
+        if ($model == null && $event->machine_event_id == 3) {
             $model = new Consumer();
             $model->record_id = $record->id;
             $model->user_id = $event->user_id;
@@ -456,14 +455,15 @@ class Consumer extends \app\components\TActiveRecord
             $model->save();
             return 'Enjoy Your Meal';
         }
-        // Outs the consumer only if consumer is already IN and Event type is IN
-        if ($model && $model->state_id == Consumer::STATE_IN && $event->type_id == Event::TYPE_IN) {
+        // Outs the consumer only if consumer is already IN
+        if ($model && $model->state_id == Consumer::STATE_IN) {
 
             $model->state_id = Consumer::STATE_OUT;
             $model->out_time = \date('Y-m-d H:i:s');
             $model->save();
-            return 'Thank you';
         }
+
+        return 'Thank you';
     }
 
     public static function getTodayCount()
@@ -496,8 +496,8 @@ class Consumer extends \app\components\TActiveRecord
         $data['total'] = (int) AttendanceRecord::getPresentInOffice()->count();
         $data['completed'] = (int) self::getInStateCount();
         $data['in'] = (int) self::getInStateCount(Consumer::STATE_IN);
-        // handled -ve value 
-        $data['availability'] = (50-$data['in'] > 0) ? 50-$data['in'] : 0;
+        // handled -ve value
+        $data['availability'] = (50 - $data['in'] > 0) ? 50 - $data['in'] : 0;
         $data['pending'] = $data['total'] - ($data['completed'] + $data['in']);
         return $data;
     }
