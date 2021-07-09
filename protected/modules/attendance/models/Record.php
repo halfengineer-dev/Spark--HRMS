@@ -1403,7 +1403,7 @@ class Record extends \app\components\TActiveRecord
     public static function lockUnlockMonth($ym, $verified)
     {
         $records = Record::find()->where([
-            'is_verified' => $verified ? Record::IS_NOT_VERIFED : Record::IS_VERIFIED
+            'is_verified' => $verified
         ])->andWhere([
             'like',
             'day',
@@ -1414,7 +1414,7 @@ class Record extends \app\components\TActiveRecord
 
         foreach ($records->each() as $record) {
 
-            self::log('updating Record for user ' . $record . " for " . $verified);
+            self::log($record . 'updating Record: is_verified = ' . $record->is_verified . " ==> " . $verified);
             $record->is_verified = $verified ? Record::IS_VERIFIED : Record::IS_NOT_VERIFED;
             $record->updateAttributes([
                 'is_verified'
