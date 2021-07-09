@@ -7,6 +7,8 @@ use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\ReleaseSheetItem;
+use app\modules\pms\models\Platform;
+use app\modules\pms\models\ProjectPlatform;
 
 class ProjectController extends TConsoleController
 {
@@ -172,6 +174,22 @@ class ProjectController extends TConsoleController
             $projectRelease->state_id = ReleaseSheetItem::STATE_NOT_RELEASED;
             $projectRelease->updateHistory('AI approved');
             $projectRelease->save();
+        }
+    }
+
+    public function actionPlatform($id)
+    {
+        self::log(__FUNCTION__);
+        $query = ProjectPlatform::find()->where([
+            'state_id' => ProjectPlatform::STATE_ACTIVE
+        ]);
+
+        self::log('ProjectPlatform Items: ' . $query->count());
+
+        foreach ($query->each() as $projectPlatform) {
+            self::log('ProjectPlatform: ' . $projectPlatform);
+
+            $projectPlatform->gitCreateProject();
         }
     }
 }
