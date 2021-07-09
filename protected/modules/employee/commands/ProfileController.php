@@ -10,6 +10,7 @@ use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\models\Department;
 use app\modules\employee\models\Package;
+use app\modules\employee\models\Roaster;
 
 class ProfileController extends TConsoleController
 {
@@ -177,6 +178,26 @@ class ProfileController extends TConsoleController
                 continue;
             }
             self::log('Updated Package: ' . $package->ctc);
+        }
+    }
+
+    /**
+     * State marked as Deleted for all active roasters
+     */
+    public function actionDeleteRoasters()
+    {
+        $query = Roaster::findActive()->andWhere([
+            'working_in_night_shift' => false
+        ]);
+        self::log('Roasters Found: ' . $query->count());
+        foreach ($query->each() as $roaster) {
+            self::log($roaster->user);
+            $roaster->state_id = Roaster::STATE_DELETED;
+            if (! $roaster->save()) {
+                $roaster->getErrorsString();
+                continue;
+            }
+            self::log('Deleted Roaster: ' . $roaster->id . ' [ ' . $roaster->user . ' ]');
         }
     }
 }

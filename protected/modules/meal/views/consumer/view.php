@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'user_id',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('user_id')
+                    'value' => $model->getRelatedDataLink('user_id',true)
                 ],
                 [
                     'attribute' => 'type_id',

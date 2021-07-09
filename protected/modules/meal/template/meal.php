@@ -26,7 +26,10 @@ use yii\helpers\Url;
 		<p>
 			<strong>Menu :</strong> <?=  $model->description;?></p>
         <p>
-			<strong>  <?php echo \yii\helpers\Html::a('Check Cafeteria Availability',$model->getAbsoluteUrl('view', $model->id))?></strong>
+			<strong>  <?php echo \yii\helpers\Html::a('Check Cafeteria Availability',\Yii::$app->urlManager->createAbsoluteUrl([
+                '/meal/default/machine',
+                'id' => $model->id
+            ]))?></strong>
 		</p>
 	</td>
 </tr>

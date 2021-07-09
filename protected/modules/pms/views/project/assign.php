@@ -70,6 +70,14 @@ use app\base\BasePageHeader;
                     return $data->department;
                 }
             ],
+            [
+                'attribute' => 'role_id',
+                'label' => 'Designation',
+                'filter' => isset($searchModel) ? $searchModel->getRoleOptions() : null,
+                'value' => function ($data) {
+                return $data->role;
+                }
+            ],
 
             [
                 'attribute' => 'state_id',

@@ -581,10 +581,17 @@ class Roaster extends \app\components\TActiveRecord
 
     public static function add($user)
     {
+        $old_record = self::find()->where([
+            'user_id' => $user->id
+        ])
+        ->orderBy('id DESC')
+        ->one();
         $model = new self();
         $model->loadDefaultValues();
         $model->user_id = $user->id;
-        $model->state_id = $user->isActive() ? Roaster::STATE_ACTIVE: Roaster::STATE_DELETED;
+        // update is_payable as per old roaster
+        $model->is_payable = ($old_record) ? $old_record->is_payable : 0;
+        $model->state_id = $user->isActive() ? Roaster::STATE_ACTIVE : Roaster::STATE_DELETED;
         $model->manager_id = $user->department->manager_id;
         $model->save();
         return $model;
