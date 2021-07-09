@@ -181,7 +181,8 @@ class ProjectController extends TConsoleController
     {
         self::log(__FUNCTION__);
         $query = ProjectPlatform::find()->where([
-            'state_id' => ProjectPlatform::STATE_ACTIVE
+            'project_id' => $id
+            // 'state_id' => ProjectPlatform::STATE_ACTIVE
         ]);
 
         self::log('ProjectPlatform Items: ' . $query->count());
