@@ -290,7 +290,7 @@ class Task extends \app\components\TActiveRecord
                 $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->assign_to_id)) {
-                $this->assign_to_id = $this->project->manager_id;
+                $this->assign_to_id = isset($this->project) ? $this->project->manager_id : null;
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = User::getCurrentUser();

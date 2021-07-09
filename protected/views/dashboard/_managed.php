@@ -24,15 +24,7 @@ if ($query->count() > 0) {
                     '/pms/project-status/team-status'
                 ]),
                 'color' => 'orange',
-                'data' => ProjectStatus::find()->where([
-                    'in',
-                    'project_id',
-                    $query->select('id')
-                ])
-                    ->andWhere([
-                    'state_id' => ProjectStatus::STATE_SUBMITTED
-                ])
-                    ->count(),
+                'data' => $user->getTeamPendingProjectStatus()->count(),
                 'header' => "Pending Status"
             ],
             [

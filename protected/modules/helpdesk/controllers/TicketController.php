@@ -425,13 +425,14 @@ class TicketController extends TController
 
         $model->type_id = $old->type_id;
 
-        $model->conclusion = $old->conclusion;
+        // conclusion and end date must not be cloned
+    //    $model->conclusion = $old->conclusion;
 
         $model->priority_id = $old->priority_id;
 
         $model->start_date = $old->start_date;
 
-        $model->end_date = $old->end_date;
+    //    $model->end_date = $old->end_date;
 
         $model->estimated_time = $old->estimated_time;
 
