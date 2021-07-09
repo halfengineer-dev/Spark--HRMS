@@ -253,6 +253,7 @@ class UserStatusController extends TController
                     'model' => $model
                 ]);
             }
+            
 
             $query = LeaveRequest::find()->andWhere([
                 'created_by_id' => Yii::$app->user->id,
@@ -274,6 +275,14 @@ class UserStatusController extends TController
             }
             $model->work_time = UserStatus::getSeconds($worktime_minutes);
             $extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
+            
+            // Allow only 1 hour(3600 seconds) in extra time
+            if($extra_time > 3600){
+                $model->addError('extra_time', 'Extra time cannot be greater than 1 hour');
+                return $this->render('add', [
+                    'model' => $model
+                ]);
+            }
             $model->extra_time = $extra_time;
 
             $model->final_time = $model->work_time + $extra_time;
@@ -322,6 +331,14 @@ class UserStatusController extends TController
             }
             if (isset($post['UserStatus']['extra_time'])) {
                 $model->extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
+            }
+          
+            // Allow only 1 hour(3600 seconds) in extra time
+            if($model->extra_time > 3600){
+                $model->addError('extra_time', 'Extra time cannot be greater than 1 hour');
+                return $this->render('update', [
+                    'model' => $model
+                ]);
             }
             $model->final_time = $model->work_time + $model->extra_time;
 

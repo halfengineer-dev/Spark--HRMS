@@ -51,6 +51,8 @@ class ProjectStatus extends \app\components\TActiveRecord
     public $totalTime;
 
     public $avg_rate;
+    
+    public $allowEmails = false;
 
     public function __toString()
     {
@@ -1041,15 +1043,17 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function onComment()
     {
-        $message = TEmailTemplateHelper::renderFile('@app/modules/comment/template/newComment.php', [
-            'user' => $this->createdBy,
-            'model' => $this
-        ]);
-        $subject = "A New Comment has been added on your Project Status";
-        EmailQueue::add([
-            'to' => $this->createdBy->email,
-            'subject' => $subject,
-            'html' => $message
-        ], true);
+        if ($this->allowEmails) {
+            $message = TEmailTemplateHelper::renderFile('@app/modules/comment/template/newComment.php', [
+                'user' => $this->createdBy,
+                'model' => $this
+            ]);
+            $subject = "A New Comment has been added on your Project Status";
+            EmailQueue::add([
+                'to' => $this->createdBy->email,
+                'subject' => $subject,
+                'html' => $message
+            ], true);
+        }
     }
 }

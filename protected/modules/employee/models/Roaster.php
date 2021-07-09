@@ -591,6 +591,7 @@ class Roaster extends \app\components\TActiveRecord
         $model->user_id = $user->id;
         // update is_payable as per old roaster
         $model->is_payable = ($old_record) ? $old_record->is_payable : 0;
+        $model->effective_from_date = date('Y-m-d');
         $model->state_id = $user->isActive() ? Roaster::STATE_ACTIVE : Roaster::STATE_DELETED;
         $model->manager_id = $user->department->manager_id;
         $model->save();
