@@ -535,13 +535,13 @@ class Relieve extends \app\components\TActiveRecord
             ->setFormat(Client::FORMAT_URLENCODED)
             ->setData([
             'email' => $this->employee->private_email,
-            'adhaar_number' => isset($this->employee->identity->adhaar_number) ?? null,
-            'pan_number' => isset($this->employee->identity->pan_number) ?? null,
+            'adhaar_number' => $this->employee->identity->adhaar_number ?? null,
+            'pan_number' => $this->employee->identity->pan_number ?? null,
             'Profile' => $this->employee->asJson(true)
         ]);
 
         $response = $request->send();
-
+        
         if (! $response->isOk) {
             self::log($response->content);
             return false;
