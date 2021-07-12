@@ -75,6 +75,7 @@ use app\modules\hris\models\Benefit;
 use yii\helpers\VarDumper;
 use app\modules\hris\models\Claim;
 use app\modules\target\models\Goal as TargetGoal;
+use yii\httpclient\Client;
 
 /**
  * This is the model class for table "tbl_user".
@@ -3347,5 +3348,23 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ->andWhere([
             'state_id' => ProjectStatus::STATE_SUBMITTED
         ]);
+    }
+
+    /**
+     * Fetches profile record form jitalent
+     *
+     * @param integer $profile_id
+     * @return mixed|array
+     */
+    public static function getProfileData($profile_id)
+    {
+        $server = 'https://talent.toxsl.com/';
+        $client = new Client();
+        $request = $client->createRequest()
+            ->setMethod('GET')
+            ->setFormat(Client::FORMAT_JSON)
+            ->setUrl($server . 'recruitment/application/send-profile?id=' . $profile_id);
+        $response = $request->send();
+        return $response->getData();
     }
 }

@@ -174,7 +174,7 @@ class ProfileController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id, $profile_id = null)
     {
         $model = new Profile();
         $model->loadDefaultValues();
@@ -200,6 +200,16 @@ class ProfileController extends TController
         $model->full_name = $employee->full_name;
         $model->private_email = $employee->email;
         $model->resume_id = $employee->id;
+
+        // Fetches profile record form jitalent
+        if ($profile_id) {
+            $profile = User::getProfileData($profile_id);
+            if (isset($profile['candidate'])) {
+                unset($profile['candidate']['id']);
+                $model->setAttributes($profile['candidate']);
+                $model->matrial_type_id = $profile['candidate']['marital_type_id'];
+            }
+        }
 
         $model->checkRelatedData([
             'company_id' => Company::class,

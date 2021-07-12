@@ -27,8 +27,8 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use app\models\User;
-use app\modules\pms\models\Project;
 use app\modules\pms\models\Team;
+use yii\helpers\Url;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -128,7 +128,7 @@ class UserController extends TController
             ]
         ];
     }
-    
+
     public function actionClear()
     {
         $runtime = Yii::getAlias('@runtime');
@@ -214,7 +214,7 @@ class UserController extends TController
                     $columns['30 Days'] = $user->getAbsentDays($month, $year, true);
                     break;
                 case 'Projects':
-                    $columns['Overall'] =  Team::myProjects($id)->count();
+                    $columns['Overall'] = Team::myProjects($id)->count();
                     break;
                 case 'Experience':
                     $columns['Overall'] = $user->getExperience() . ' [ ' . $user->profile->company->legal_name . ' ]';
@@ -264,17 +264,17 @@ class UserController extends TController
     public function actionImage($id, $file = null, $thumbnail = false)
     {
         $model = $this->findModel($id, false);
-        
+
         if ($model->profile == null) {
             throw new \yii\web\HttpException(404, Yii::t('app', 'Missing user profile page'));
         }
-        
+
         $image = $model->profile->profileImage;
-        
+
         if ($image != null) {
             $file = $image->getFullPath();
         }
-        
+
         if (! is_file($file)) {
             $images = $model->profile->profileImage;
             if (! empty($images)) {
@@ -286,7 +286,7 @@ class UserController extends TController
         }
         if ($thumbnail) {
             $h = is_numeric($thumbnail) ? $thumbnail : 100;
-            
+
             $thumb_path = UPLOAD_PATH . 'thumbnail_' . basename($file);
             $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
             $img->save($thumb_path);
@@ -294,7 +294,7 @@ class UserController extends TController
         }
         return Yii::$app->response->sendFile($file);
     }
-    
+
     public function actionAddAdmin()
     {
         $this->layout = "guest-main";
@@ -335,13 +335,22 @@ class UserController extends TController
      *
      * @return mixed
      */
-    public function actionAdd()
+    public function actionAdd($profile_id = null)
     {
         $model = new User();
         $model->loadDefaultValues();
         $model->role_id = UserRole::findByTitle('Employee');
         $model->state_id = User::STATE_INACTIVE;
         $model->scenario = 'add';
+        if ($profile_id) {
+            // fetches profile data from jitalent
+            $profile = User::getProfileData($profile_id);
+            if (isset($profile['candidate'])) {
+                $model->full_name = $profile['candidate']['full_name'];
+                $model->email = $profile['candidate']['email'];
+            }
+        }
+
         if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
 
             Yii::$app->response->format = Response::FORMAT_JSON;
@@ -357,6 +366,14 @@ class UserController extends TController
                     $model->sendRegistrationMailtoAdmin();
                     $model->sendRegistrationMailtoUser();
                     Yii::$app->getSession()->setFlash('success', ' User Added Successfully.');
+
+                    if ($profile_id) {
+                        return $this->redirect(Url::toRoute([
+                            '/employee/profile/add',
+                            'id' => $model->id,
+                            'profile_id' => $profile_id
+                        ]));
+                    }
                     return $this->redirect($model->getUrl());
                 }
             }
@@ -689,8 +706,6 @@ class UserController extends TController
         return $this->goHome();
     }
 
-
-
     public function actionChangepassword($id = null)
     {
         if ($id == null) {
@@ -791,17 +806,17 @@ class UserController extends TController
                                 '/shadow/session/login',
                                 'id' => $model->id
                             ],
-                    'visible' => User::isManager()
+                            'visible' => User::isManager()
                         ];
 
                     $this->menu['attendace/calendar/user'] = [
-                         'label' => 'Attendance',
-                         'title' => '<span class="glyphicon glyphicon-calendar"></span> Attendance',
-                         'url' => [
-                             '/attendance/calendar/user',
-                             'id' => $model->id
-                          ],
-                          'visible' => User::isManager()
+                        'label' => 'Attendance',
+                        'title' => '<span class="glyphicon glyphicon-calendar"></span> Attendance',
+                        'url' => [
+                            '/attendance/calendar/user',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::isManager()
                     ];
                     $this->menu['transfer'] = [
                         'label' => 'Work Transfer',
