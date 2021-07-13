@@ -50,6 +50,7 @@ cmd($application, 'employee/profile/birthday-post');
 cmd($application, 'employee/profile/user-confirmation');
 cmd($application, 'announcement/post/check-emails');
 cmd($application, 'training/session/reminder');
+cmd($application, 'employee/profile/auto-ban');
 
 // Attendance
 cmd($application, 'attendance/record/sync');

@@ -11,6 +11,7 @@ use app\modules\employee\models\Relieve;
 use app\models\Department;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Roaster;
+use app\modules\attendance\models\Record;
 
 class ProfileController extends TConsoleController
 {
@@ -198,6 +199,41 @@ class ProfileController extends TConsoleController
                 continue;
             }
             self::log('Deleted Roaster: ' . $roaster->id . ' [ ' . $roaster->user . ' ]');
+        }
+    }
+
+    /**
+     * Mark User Banned if Absent continuously from N days
+     */
+    public function actionAutoBan($days = 5)
+    {
+        $users = User::findActive();
+        self::log('Users Found: ' . $users->count());
+        foreach ($users->each() as $user) {
+            self::log('User: ' . $user);
+            $query = $user->getAttendanceRecordsUser()
+                ->andWhere([
+                'between',
+                'day',
+                date('Y-m-d', strtotime("-$days days")),
+                date('Y-m-d', strtotime("-1 days"))
+            ])
+                ->andWhere([
+                'state_id' => Record::STATE_ABSENT
+            ])
+                ->andWhere([
+                'not in',
+                'DAYNAME(day)',
+                [
+                    'Saturday',
+                    'Sunday'
+                ]
+            ]);
+            // if Absent records count are N days except for Saturday and Sunday
+            if ($query->count() == 3) {
+                $user->state_id = User::STATE_BANNED;
+                $user->save();
+            }
         }
     }
 }
