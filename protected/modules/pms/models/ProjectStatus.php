@@ -488,6 +488,11 @@ class ProjectStatus extends \app\components\TActiveRecord
                         $this->addError('title', 'Unmerged requests found on git');
                         return false;
                     }
+                    // If team project status are pending then return false
+                    if($this->createdBy->getTeamPendingProjectStatus()->count() > 0){
+                        $this->addError('title', 'Team Project Status pending to approve!!');
+                        return false;
+                    }
                     break;
                 case self::STATE_DRAFT:
                     return false;

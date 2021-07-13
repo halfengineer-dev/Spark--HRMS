@@ -526,7 +526,7 @@ class TicketController extends TController
             $model->actual_time = strtotime($post['Ticket']['actual_time']) - strtotime("TODAY");
             if ($model->save()) {
                 $model->updateHistory('Marked in-Review');
-                return $this->goBack($model->getUrl());
+                return $this->redirect($model->getUrl());
             }
         }
 
