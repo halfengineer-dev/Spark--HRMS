@@ -489,7 +489,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                         return false;
                     }
                     // If team project status are pending then return false
-                    if($this->createdBy->getTeamPendingProjectStatus()->count() > 0){
+                    if (! $this->getApproval()) {
                         $this->addError('title', 'Team Project Status pending to approve!!');
                         return false;
                     }
@@ -507,6 +507,22 @@ class ProjectStatus extends \app\components\TActiveRecord
         return true;
     }
 
+    /**
+     * Returns whether to allow to approve project status or not
+     *
+     * @return boolean
+     */
+    public function getApproval()
+    {
+        $query = $this->createdBy->getTeamPendingProjectStatus()->andWhere([
+            'date' => $this->date
+        ]);
+        if ($query->count() > 0) {
+            return false;
+        }
+        return true;
+    }
+    
     public function todayProjectWorkTime()
     {
         $query = PmsTimer::find()->alias('m')

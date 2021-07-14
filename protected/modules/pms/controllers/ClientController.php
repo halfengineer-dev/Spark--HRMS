@@ -186,6 +186,7 @@ class ClientController extends TController
             if ($data != null && $data['id'] == $id) {
                 unset($data['id']);
                 $model->setAttributes($data);
+                $model->country = $model->getCountry();
             }
         }
 
