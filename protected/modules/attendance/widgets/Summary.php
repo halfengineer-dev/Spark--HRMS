@@ -19,6 +19,8 @@ class Summary extends TBaseWidget
 
     private $_submittedStatus = 0;
 
+    private $_pendingTeamProjectStatus = 0;
+
     public function init()
     {
         parent::init();
@@ -45,7 +47,8 @@ class Summary extends TBaseWidget
             return $this->render('_summary', [
                 'submittedProjectStatus' => $this->getSubmittedProjectSatus(),
                 'workingHours' => $this->getUserWorkingHour(),
-                'submittedStatus' => $this->getStatusSubmitted()
+                'submittedStatus' => $this->getStatusSubmitted(),
+                'pendingTeamProjectStatus' => $this->getPendingTeamProjectStatus()
             ]);
         }
     }
@@ -92,5 +95,22 @@ class Summary extends TBaseWidget
         ]);
 
         return $query->count();
+    }
+
+    protected function getPendingTeamProjectStatus()
+    {
+        $query = \Yii::$app->user->identity->getProjectsManaged();
+        return ProjectStatus::find()->where([
+            'in',
+            'project_id',
+            $query->select('id')
+        ])
+            ->andWhere([
+            'state_id' => ProjectStatus::STATE_SUBMITTED
+        ])
+            ->andWhere([
+            'date' => date('Y-m-d')
+        ])
+            ->count();
     }
 }

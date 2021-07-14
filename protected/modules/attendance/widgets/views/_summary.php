@@ -55,6 +55,16 @@ if (($submittedStatus == 0 && $workingHours > 0) && date('l', strtotime('-1 day'
                 }
 			
 			<?php }?>
+			
+			<?php
+			if ($pendingTeamProjectStatus > 0) {
+    ?>{
+                    'id': 'm4',
+                    'class': 'alert-danger',
+                    'content': '<?= $pendingTeamProjectStatus ?> Project Status of your Team <?= ($pendingTeamProjectStatus == 1) ? 'is' : 'are'?> pending to approve.'
+                }
+			
+			<?php }?>
             	
             ]);
         });
