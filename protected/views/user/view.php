@@ -156,6 +156,16 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'value' => $model->getWFHStatus() ? 'Work From Home' : 'Work From Office'
                         ],
                         [
+                            'label' => 'Active Bond',
+                            'format' => 'raw',
+                            'value' => ($model->profile->activeBond) ? $model->profile->activeBond->type : null
+                        ],
+                        [
+                            'label' => 'Bond Valid till',
+                            'format' => 'date',
+                            'value' => ($model->profile->activeBond) ? $model->profile->activeBond->valid_till : null
+                        ],
+                        [
                             'attribute' => 'rating',
                             'label' => 'Last Rating',
                             'format' => 'text',
