@@ -164,6 +164,7 @@ $this->context->addPanel('Addresses', 'addresses', 'Address', $model /* ,null,tr
 $this->context->addPanel('Attributes', 'attributes0', 'Attributes', $model /* ,null,true */);
 $this->context->addPanel('Awards', 'awards', 'Award', $model /* ,null,true */);
 $this->context->addPanel('Banks', 'banks', 'Bank', $model /* ,null,true */);
+$this->context->addPanel('Bonds', 'bonds', 'Bond', $model /* ,null,true */);
 $this->context->addPanel('Documents', 'documents', 'Document', $model /* ,null,true */);
 $this->context->addPanel('Educations', 'educations', 'Education', $model /* ,null,true */);
 $this->context->addPanel('Families', 'families', 'Family', $model /* ,null,true */);

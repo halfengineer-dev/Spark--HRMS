@@ -23,6 +23,7 @@ use app\modules\employee\models\search\Package as PackageSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\Url;
 
 /**
  * PackageController implements the CRUD actions for Package model.
@@ -451,6 +452,12 @@ class PackageController extends TController
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['bond/add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Bond',
+                            'title' => Yii::t('app', 'Add Bond'),
+                            'url' => Url::toRoute(['bond/add','id' => $model->employee_id]),
+                            'visible' => ($model->state_id == Package::STATE_ACTIVE)
                         ];
                         $this->menu['export-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-user"></span>Salary Sheet',

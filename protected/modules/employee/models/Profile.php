@@ -480,6 +480,32 @@ class Profile extends \app\components\TActiveRecord
     }
 
     /**
+     * Returns Active Employee Bond
+     *
+     */
+    public function getActiveBond()
+    {
+        return $this->hasMany(Bond::className(), [
+            'employee_id' => 'id'
+        ])
+            ->having([
+            'state_id' => Bond::STATE_ACTIVE
+        ])
+            ->one();
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBonds()
+    {
+        return $this->hasMany(Bond::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
      *
      * @return \yii\db\ActiveQuery
      */
