@@ -516,6 +516,10 @@ class ProjectStatus extends \app\components\TActiveRecord
     {
         $query = $this->createdBy->getTeamPendingProjectStatus()->andWhere([
             'date' => $this->date
+        ])->andWhere([
+            '!=',
+            'created_by_id',
+            $this->created_by_id
         ]);
         if ($query->count() > 0) {
             return false;
