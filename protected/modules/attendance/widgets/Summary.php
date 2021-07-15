@@ -111,6 +111,11 @@ class Summary extends TBaseWidget
             ->andWhere([
             'date' => date('Y-m-d')
         ])
+            ->andWhere([
+            '!=',
+            'created_by_id',
+            \Yii::$app->user->identity->id
+        ])
             ->count();
     }
 }
