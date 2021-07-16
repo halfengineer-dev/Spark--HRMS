@@ -25,11 +25,19 @@ echo TBaseDashBox::widget([
 
         [
             'url' => Url::toRoute([
-                '/review/goal/index'
+                '/review/goal/active-goals'
             ]),
 
-            'data' => Goal::find()->count(),
-            'header' => Goal::label(2)
+            'data' => Goal::getActiveGoals()->count(),
+            'header' => 'Active Goals'
+        ],
+        [
+            'url' => Url::toRoute([
+                '/review/goal/pending-goals'
+            ]),
+            
+            'data' => Goal::getPendingGoals()->count(),
+            'header' => 'Pending Goals'
         ],
         [
             'url' => Url::toRoute([
@@ -38,15 +46,6 @@ echo TBaseDashBox::widget([
 
             'data' => Feedback::find()->count(),
             'header' => Feedback::label(2)
-        ],
-
-        [
-            'url' => Url::toRoute([
-                '/review/monthly-feedback/index'
-            ]),
-
-            'data' => MonthlyFeedback::find()->count(),
-            'header' => MonthlyFeedback::label(2)
         ],
         [
             'url' => Url::toRoute([

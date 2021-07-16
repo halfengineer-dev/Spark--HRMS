@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expired');
 <div class="wrapper">
 	<div class="card">
 		<div class="goal-index">
-               		<?=  \app\components\PageHeader::widget(['title' => 'Goals pending before : ' . $endDateBefore]); ?>                
+               		<?=  \app\components\PageHeader::widget(['title' => 'Pending Appraisals']); ?>                
         </div>
 	</div>
 	<div class="card">

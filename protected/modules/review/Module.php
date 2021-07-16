@@ -32,6 +32,8 @@ class Module extends TModule
         return TController::addMenu(\Yii::t('app', 'Reviews'), '#', 'star ', User::hasRankGreaterThan('1000'), [
             TController::addMenu(\Yii::t('app', 'Home'), '//review', 'home', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Goals'), '//review/goal/manage', 'bullseye', User::hasDepartment('HR')),
+            TController::addMenu(\Yii::t('app', 'Missing Goals'), '//review/goal/pending-goals', 'bullseye', User::hasDepartment('HR')),
+            TController::addMenu(\Yii::t('app', 'Pending Appraisals'), '//review/goal/expired-goals', 'bullseye', User::hasDepartment('HR')),
             TController::addMenu(\Yii::t('app', 'Feedbacks'), '//review/feedback', 'comments-o', User::hasRankGreaterThan('1000')),
             TController::addMenu(\Yii::t('app', 'Low Performance'), '//review/feedback/low-performance', 'comments', User::hasRankGreaterThan('1000')),
             TController::addMenu(\Yii::t('app', 'Team Feedbacks'), '//review/feedback/team-monthly-review', 'comments', User::hasRankGreaterThan('1000'))
