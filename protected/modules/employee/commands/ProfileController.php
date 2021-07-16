@@ -205,22 +205,14 @@ class ProfileController extends TConsoleController
     /**
      * Mark User Banned if Absent continuously from N days
      */
-    public function actionAutoBan($days = 5)
+    public function actionAutoBan($days = 7)
     {
         $users = User::findActive();
         self::log('Users Found: ' . $users->count());
         foreach ($users->each() as $user) {
             self::log('User: ' . $user);
-            $query = $user->getAttendanceRecordsUser()
-                ->andWhere([
-                'between',
-                'day',
-                date('Y-m-d', strtotime("-$days days")),
-                date('Y-m-d', strtotime("-1 days"))
-            ])
-                ->andWhere([
-                'state_id' => Record::STATE_ABSENT
-            ])
+            $absent_count = 0;
+            $records = $user->getAttendanceRecordsUser()
                 ->andWhere([
                 'not in',
                 'DAYNAME(day)',
@@ -228,10 +220,18 @@ class ProfileController extends TConsoleController
                     'Saturday',
                     'Sunday'
                 ]
-            ]);
-            // if Absent records count are N days except for Saturday and Sunday
-            if ($query->count() == 3) {
+            ])
+                ->limit($days);
+            foreach ($records->each() as $record) {
+                if ($record->state_id != Record::STATE_ABSENT) {
+                    break;
+                }
+                $absent_count ++;
+            }
+            self::log('Absent Counts: ' . $absent_count);
+            if ($absent_count >= 3) {
                 $user->state_id = User::STATE_BANNED;
+                $user->updateHistory('Auto Ban after 3 days');
                 $user->save();
             }
         }
