@@ -669,7 +669,7 @@ class LeaveRequestController extends TController
                                 'title' => Yii::t('app', 'Cancel Leave'),
                                 'url' => $model->getUrl('cancel'),
                                 'class' => 'btn btn-danger',
-                                'visible' => $model->state_id == LeaveRequest::STATE_PENDING
+                                'visible' => ($model->state_id == LeaveRequest::STATE_PENDING && $model->my())
                             );
                         
                         $this->menu['clone'] = array(

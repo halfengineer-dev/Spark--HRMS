@@ -417,8 +417,7 @@ class Goal extends \app\components\TActiveRecord
             'goal_id' => 'id'
         ]);
     }
-    
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -726,7 +725,7 @@ class Goal extends \app\components\TActiveRecord
 
         return $leaves_count;
     }
-    
+
     public function getAbsentDays($month, $year, $range = false)
     {
         $absent_count = 0;
@@ -1096,5 +1095,61 @@ class Goal extends \app\components\TActiveRecord
             $string = str_replace($value, "", $string);
         }
         return $string;
+    }
+
+    /**
+     * Return active goals of active users
+     */
+    public static function getActiveGoals()
+    {
+        return self::find()->alias('g')
+            ->joinWith('user as u')
+            ->andWhere([
+            'u.state_id' => User::STATE_ACTIVE,
+            'g.state_id' => Goal::STATE_DEFINED
+        ])
+            ->andWhere([
+            '>',
+            'g.end_date',
+            date('Y-m-d')
+        ]);
+    }
+
+    /**
+     * Return pending goals of active users
+     */
+    public static function getPendingGoals()
+    {
+        $ids = Goal::find()->select('user_id')
+            ->where([
+            'in',
+            'state_id',
+            [
+                Goal::STATE_INACTIVE,
+                Goal::STATE_DEFINED,
+                Goal::STATE_DELETED,
+                Goal::STATE_INREVIEW
+            ]
+        ])
+            ->andWhere([
+            '<',
+            'start_date',
+            date('Y-m-d')
+        ])
+            ->andWhere([
+            '>',
+            'end_date',
+            date('Y-m-d')
+        ])
+            ->distinct('user_id')
+            ->column();
+
+        return User::find()->where([
+            'state_id' => User::STATE_ACTIVE
+        ])->andWhere([
+            'not in',
+            'id',
+            $ids
+        ]);
     }
 }

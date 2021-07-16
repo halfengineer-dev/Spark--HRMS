@@ -846,4 +846,14 @@ class LeaveRequest extends \app\components\TActiveRecord
         }
         return $valid;
     }
+
+    /**
+     * Returns true if created by id matches logged in user id
+     *
+     * @return boolean
+     */
+    public function my()
+    {
+        return ($this->created_by_id == \Yii::$app->user->identity->id);
+    }
 }

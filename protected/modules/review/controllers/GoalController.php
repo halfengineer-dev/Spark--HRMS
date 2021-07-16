@@ -69,7 +69,8 @@ class GoalController extends TController
                             'clone',
                             'index',
                             'add',
-                            'update'
+                            'update',
+                            'active-goals'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -392,7 +393,6 @@ class GoalController extends TController
         ])
             ->distinct('user_id')
             ->column();
-
         $searchModel = new UserSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
@@ -403,12 +403,19 @@ class GoalController extends TController
             'id',
             $ids
         ]);
+
         return $this->render('pending_goals', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
 
+    /**
+     * Lists all Pending appraisals
+     *
+     * @param number $days
+     * @return string
+     */
     public function actionExpiredGoals($days = 15)
     {
         $searchModel = new GoalSearch();
@@ -416,17 +423,20 @@ class GoalController extends TController
         $endDateBefore = date('Y-m-d', strtotime('-' . $days . ' days'));
 
         $dataProvider->query->andWhere([
-            '<',
-            'DATE(end_date)',
-            $endDateBefore
-        ]);
-
-        $dataProvider->query->andWhere([
-            'in',
-            'g.state_id',
+            'OR',
             [
-                Goal::STATE_DEFINED,
-                Goal::STATE_INREVIEW
+                'g.state_id' => Goal::STATE_INREVIEW
+            ],
+            [
+                'AND',
+                [
+                    '<',
+                    'DATE(end_date)',
+                    $endDateBefore
+                ],
+                [
+                    'g.state_id' => Goal::STATE_DEFINED
+                ]
             ]
         ]);
 
@@ -621,6 +631,29 @@ class GoalController extends TController
         $output = self::Preview($id, true);
         $mpdf->WriteHTML($output);
         $mpdf->Output($filename, 'D');
+    }
+
+    /**
+     * Lists all Active Goals.
+     *
+     * @return mixed
+     */
+    public function actionActiveGoals()
+    {
+        $searchModel = new GoalSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'g.state_id' => Goal::STATE_DEFINED
+        ])->andWhere([
+            '>',
+            'g.end_date',
+            date('Y-m-d')
+        ]);
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
     }
 
     protected function updateMenuItems($model = null)
