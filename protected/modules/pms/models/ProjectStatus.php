@@ -135,14 +135,14 @@ class ProjectStatus extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
     {
-        return [
-            self::STATE_DRAFT => "Draft",
-            self::STATE_SUBMITTED => "Submit",
-            self::STATE_APPROVED => "Approve",
-            self::STATE_REJECTED => "Reject"
-        ];
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
     }
 
     public static function getStateWorkflow()
