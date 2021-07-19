@@ -120,14 +120,14 @@ class UserStatus extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
     {
-        return [
-            self::STATE_DRAFT => "Draft",
-            self::STATE_SUBMITTED => "Submitted",
-            self::STATE_APPROVED => "Approved",
-            self::STATE_REJECTED => "Rejected"
-        ];
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
     }
 
     public static function getStateWorkflow()

@@ -1398,7 +1398,11 @@ class Project extends \app\components\TActiveRecord
 
     public function closeReleaseSheetItems()
     {
-        $query = $this->getReleaseSheetItems();
+        $query = $this->getReleaseSheetItems()->andWhere([
+            '!=',
+            'state_id',
+            ReleaseSheetItem::STATE_RELEASED
+        ]);
         foreach ($query->each() as $model) {
             $model->state_id = ReleaseSheetItem::STATE_NOT_RELEASED;
             $model->save();
