@@ -1,5 +1,7 @@
 <?php
 
+use yii\helpers\Url;
+
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\review\models\search\Goal */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -22,8 +24,12 @@ $this->params['breadcrumbs'][] = [
 <div class="wrapper">
 	<div class="card-body  table-responsive">
 		<a href="<?php echo $model->getUrl('pdf',$model->id)?>"
-			class=" btn btn-xs btn-success pull-right"> <i
+			class=" btn btn-xs btn-primary pull-right"> <i
 			class="fa fa-download append-icon"></i> PDF
+		</a>
+		<a href="<?php echo Url::toRoute(['/employee/bond/add','id'=> $model->user_id])?>"
+			class=" btn btn-xs btn-success pull-right mr-2"> <i
+			class="fa fa-plus append-icon"></i> Add Bond
 		</a>
 
 	</div>
