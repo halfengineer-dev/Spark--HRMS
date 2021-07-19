@@ -546,6 +546,17 @@ class Feedback extends \app\components\TActiveRecord
         return true;
     }
 
+    public function afterSave($insert, $changedAttributes)
+    {
+        // updates the rating attribute after saving feedback
+        if ($this->state_id != self::STATE_DELETED) {
+            $this->rating = $this->getOverallRate();
+            $this->updateAttributes([
+                'rating'
+            ]);
+        }
+    }
+
     public function getOverallRate()
     {
         $skill = $this->skill;

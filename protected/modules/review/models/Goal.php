@@ -557,6 +557,8 @@ class Goal extends \app\components\TActiveRecord
                         $this->addError('state_id', 'Goal cannot be marked inreview before defining targets');
                         return false;
                     }
+                    // Calculates the overall rating from all feedbacks of the Goal
+                    $this->final_rating = $this->getFinalRating();
                     break;
             }
         }
@@ -1151,5 +1153,15 @@ class Goal extends \app\components\TActiveRecord
             'id',
             $ids
         ]);
+    }
+    
+    /**
+     * Returns the average rating of all feedbacks of the goal
+     *
+     * @return mixed|number|boolean|string
+     */
+    public function getFinalRating()
+    {
+        return $this->getFeedbacks()->average('rating');
     }
 }
