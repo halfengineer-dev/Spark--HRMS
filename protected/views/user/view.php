@@ -158,12 +158,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                         [
                             'label' => 'Active Bond',
                             'format' => 'raw',
-                            'value' => ($model->profile->activeBond) ? $model->profile->activeBond->type : null
+                            'value' => ($model->profile && $model->profile->activeBond) ? $model->profile->activeBond->type : null
                         ],
                         [
                             'label' => 'Bond Valid till',
                             'format' => 'date',
-                            'value' => ($model->profile->activeBond) ? $model->profile->activeBond->valid_till : null
+                            'value' => ($model->profile && $model->profile->activeBond) ? $model->profile->activeBond->valid_till : null
                         ],
                         [
                             'attribute' => 'rating',
