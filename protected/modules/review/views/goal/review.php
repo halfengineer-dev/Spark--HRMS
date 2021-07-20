@@ -27,9 +27,9 @@ $this->params['breadcrumbs'][] = [
 			class=" btn btn-xs btn-primary pull-right"> <i
 			class="fa fa-download append-icon"></i> PDF
 		</a>
-		<a href="<?php echo Url::toRoute(['/employee/bond/add','id'=> $model->user_id])?>"
+		<a href="<?php echo Url::toRoute(['/review/goal/review-package','id'=> $model->id])?>"
 			class=" btn btn-xs btn-success pull-right mr-2"> <i
-			class="fa fa-plus append-icon"></i> Add Bond
+			class="fa fa-plus append-icon"></i> Review Package
 		</a>
 
 	</div>

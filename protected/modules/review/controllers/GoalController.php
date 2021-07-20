@@ -27,6 +27,8 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\models\search\UserStatus;
+use app\modules\review\models\ReviewForm;
+use app\modules\employee\models\Package;
 
 /**
  * GoalController implements the CRUD actions for Goal model.
@@ -70,7 +72,8 @@ class GoalController extends TController
                             'index',
                             'add',
                             'update',
-                            'active-goals'
+                            'active-goals',
+                            'review-package'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -653,6 +656,47 @@ class GoalController extends TController
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Renders the view to compare existing and revised package
+     *
+     * @param integer $id
+     * @return array|array[]|string
+     */
+    public function actionReviewPackage($id = null)
+    {
+        $model = new ReviewForm();
+        $goal = $this->findModel($id);
+        $percent = 0;
+        $content = '';
+        if ($goal) {
+            $percent = $goal->getAveragePercentage();
+        }
+        $model->avg_percent = $percent;
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            $avg_percent = $post['ReviewForm']['avg_percent'];
+            $package = Package::findActive()->andWhere([
+                'employee_id' => $goal->user_id
+            ])->one();
+            $content = $this->renderPartial('package-review', [
+                'goal' => $goal,
+                'percent' => $avg_percent,
+                'package' => $package,
+                'revised_package' => $goal->getUpdatedPackage($avg_percent)
+            ]);
+        }
+        $this->updateMenuItems();
+        return $this->render('review-form', [
+            'model' => $model,
+            'percent' => $percent,
+            'content' => $content
         ]);
     }
 

@@ -59,9 +59,9 @@ use yii\widgets\Pjax;
                 'attribute' => 'overall_rating',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
-                    return $data->rating;
+                return $data->getOverallRate();
                 },
-                'visible' => User::isAdmin()
+//                 'visible' => User::isAdmin()
             ],
 
             [

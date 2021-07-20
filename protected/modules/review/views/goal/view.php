@@ -57,7 +57,11 @@ echo \app\components\TDetailView::widget([
         'primary_targets:html',
         'secondary_targets:html',
         'other_targets:html',
-        'final_rating',
+        [
+            'attribute' => 'final_rating',
+            'format' => 'raw',
+            'value' => $model->getFinalRating()
+        ],
         'comments:html',
         [
             'attribute' => 'type_id',

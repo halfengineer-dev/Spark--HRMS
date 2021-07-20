@@ -32,7 +32,7 @@ echo $form->errorSummary($model);
         <?php if(User::isAdmin()){?>      
         		<?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
         <?php }?>   
-        
+       
          <?php // echo  $form->field($model, 'terms')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'terms')->textarea(['rows' => 6]);  ?>
     
    </div>
@@ -55,10 +55,24 @@ echo $form->errorSummary($model);
           <?php echo $form->field($model, 'document_file')->fileInput() ?>
 
    </div>
+  
+    <?php
+
+    if (! $model->isNewRecord){ ?> 
+     <div class="col-md-10">
+     <?php 
+    echo $form->field($model, 'terms')->widget(app\components\TRichTextEditor::className(), [
+        'options' => [
+            'rows' => 6
+        ],
+        'preset' => 'basic'
+    ]); ?>
+     </div>
+   <?php  } ?>
+   
    <div class="col-md-12 text-right">
    
     	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'bond-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>
    
    <?php TActiveForm::end(); ?>
-</div>
