@@ -170,9 +170,7 @@ class BondController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-       
         if ($model->load($post)) {
-            $model->updateTerms();
             $model->document_file = $old_file;
             $file = UploadedFile::getInstance($model, 'document_file');
             if ($model->save()) {

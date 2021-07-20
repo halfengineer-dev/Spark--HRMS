@@ -26,6 +26,7 @@ use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Query;
+use app\modules\employee\models\Package;
 
 /**
  * This is the model class for table "tbl_review_goal".
@@ -1154,7 +1155,7 @@ class Goal extends \app\components\TActiveRecord
             $ids
         ]);
     }
-    
+
     /**
      * Returns the average rating of all feedbacks of the goal
      *
@@ -1162,6 +1163,78 @@ class Goal extends \app\components\TActiveRecord
      */
     public function getFinalRating()
     {
-        return $this->getFeedbacks()->average('rating');
+        $feedbacks = $this->getFeedbacks();
+        $rating = 0;
+        foreach ($feedbacks->each() as $feedback) {
+            $rating = $rating + $feedback->getOverallRate();
+        }
+        if ($feedbacks->count() == 0) {
+            return 0;
+        }
+        return round($rating / $feedbacks->count());
+        // return $this->getFeedbacks()->average('rating');
+    }
+
+    /**
+     * Returns the percentage increment based on final rating of Goal
+     *
+     * @return number
+     */
+    public function getAveragePercentage()
+    {
+        $rating = $this->getFinalRating();
+        switch ($rating) {
+            case '5':
+                return 10;
+
+            case '6':
+                return 20;
+
+            case '7':
+                return 30;
+
+            case '8':
+                return 40;
+
+            case '9':
+                return 45;
+
+            case '10':
+                return 50;
+            default:
+                return 0;
+        }
+    }
+
+    /**
+     * Creates a revised package based on percentage increment
+     *
+     * @param integer $percent
+     * @return \app\modules\employee\models\Package
+     */
+    public function getUpdatedPackage($percent)
+    {
+        $active_package = $this->user->getEmployeePackages()
+            ->andWhere([
+            'state_id' => Package::STATE_ACTIVE
+        ])
+            ->one();
+        if ($active_package) {
+            $model = new Package();
+            $model->state_id = Package::STATE_INACTIVE;
+            $model->employee_id = $this->user_id;
+            $attributes = $active_package->attributes;
+            unset($attributes['id']);
+            unset($attributes['created_by_id']);
+            unset($attributes['created_on']);
+
+            $model->setAttributes($attributes);
+            $model->basic = round($active_package->basic + ($percent / 100 * $active_package->basic));
+            $model->gross = round($active_package->gross + ($percent / 100 * $active_package->gross));
+            $model->ctc = round($active_package->ctc + ($percent / 100 * $active_package->ctc));
+            $model->total = round($active_package->total + ($percent / 100 * $active_package->total));
+            $model->in_hand = round($active_package->in_hand + ($percent / 100 * $active_package->in_hand));
+            return $model;
+        }
     }
 }

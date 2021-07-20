@@ -24,6 +24,7 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\helpers\Url;
+use app\modules\review\models\Goal;
 
 /**
  * PackageController implements the CRUD actions for Package model.
@@ -126,7 +127,7 @@ class PackageController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id,$goal_id = null,$percent = null)
     {
         $model = new Package();
         $model->loadDefaultValues();
@@ -148,6 +149,13 @@ class PackageController extends TController
             'created_by_id' => User::class,
             'employee_id' => Profile::class
         ]);
+        
+        if($goal_id){
+            $goal = Goal::findOne($goal_id);
+            if($goal){
+               $model = $goal->getUpdatedPackage($percent);
+            }
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
