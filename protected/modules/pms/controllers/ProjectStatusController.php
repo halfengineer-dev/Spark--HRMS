@@ -522,6 +522,23 @@ class ProjectStatusController extends TController
         ]);
     }
 
+    public function actionVerifyProject($id)
+    {
+        $project = Project::findOne($id);
+        if (empty($project)) {
+            throw new NotFoundHttpException('Project Not Found.');
+        }
+
+        $query = $project->getPendingProjectStatuses();
+
+        foreach ($query->each() as $status) {
+            $status->state_id = ProjectStatus::STATE_APPROVED;
+            $status->save();
+        }
+        \Yii::$app->session->setFlash('info', 'All pending status approved');
+        $this->redirect(\Yii::$app->request->referrer);
+    }
+
     public function actionVerifyStatus($id)
     {
         $user = User::findOne($id);
@@ -533,7 +550,7 @@ class ProjectStatusController extends TController
 
         foreach ($query->each() as $status) {
             $status->state_id = ProjectStatus::STATE_APPROVED;
-            $status->save(false);
+            $status->save();
         }
         \Yii::$app->session->setFlash('info', 'All pending status approved');
         $this->redirect(\Yii::$app->request->referrer);
