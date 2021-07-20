@@ -531,7 +531,7 @@ class ProjectStatusController extends TController
             throw new NotFoundHttpException('Project Not Found.');
         }
 
-        $query = $project->getPendingProjectStatuses();
+        $query = $project->getPendingProjectStatuses(true);
 
         foreach ($query->each() as $status) {
             $status->state_id = ProjectStatus::STATE_APPROVED;
