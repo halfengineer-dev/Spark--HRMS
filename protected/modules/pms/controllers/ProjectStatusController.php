@@ -47,6 +47,7 @@ class ProjectStatusController extends TController
                             'delete',
                             'mass',
                             'verify-status',
+                            'verify-project',
                             'performance',
                             'rejected',
                             'index'
@@ -58,7 +59,8 @@ class ProjectStatusController extends TController
                     ],
                     [
                         'actions' => [
-                            'verify-status'
+                            'verify-status',
+                            'verify-project'
                         ],
                         'allow' => true,
                         'groups' => [
