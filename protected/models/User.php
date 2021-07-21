@@ -2817,6 +2817,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $goal = Goal::find()->where([
             'user_id' => $this->id
         ])
+            ->andWhere([
+            '!=',
+            'user_id',
+            \Yii::$app->user->identity->id
+        ])
             ->orderBy('id DESC')
             ->one();
         if ($goal) {

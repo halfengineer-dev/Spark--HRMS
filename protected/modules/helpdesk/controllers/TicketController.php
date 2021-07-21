@@ -228,6 +228,8 @@ class TicketController extends TController
                 $model->save();
                 return $this->redirect($permission->getUrl());
             }
+            \Yii::$app->session->setFlash('danger', $permission->getErrorsString());
+            return $this->redirect($model->getUrl());
         }
     }
 
