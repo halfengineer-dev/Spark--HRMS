@@ -76,6 +76,8 @@ use yii\helpers\Html;
 	<div class="row">
 		<div class="col-lg-12">
 		 <?php
+$start_date = date('Y-m-01',strtotime($model->created_on));
+$end_date = date('Y-m-d',strtotime('+1 month',strtotime($start_date)));
 $searchModel = new UserStatusSearch();
 $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 $dataProvider->query->andWhere([
@@ -84,8 +86,8 @@ $dataProvider->query->andWhere([
 $dataProvider->query->andFilterWhere([
     'between',
     'DATE(t.date)',
-    $model->goal->start_date,
-    $model->goal->end_date
+    $start_date,
+    $end_date
 ]);
 
 ?>

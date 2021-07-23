@@ -1,6 +1,7 @@
 <?php
 
 use yii\helpers\Url;
+use app\base\BasePageHeader;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\review\models\search\Goal */
@@ -22,16 +23,10 @@ $this->params['breadcrumbs'][] = [
 
 ?>
 <div class="wrapper">
-	<div class="card-body  table-responsive">
-		<a href="<?php echo $model->getUrl('pdf',$model->id)?>"
-			class=" btn btn-xs btn-primary pull-right"> <i
-			class="fa fa-download append-icon"></i> PDF
-		</a>
-		<a href="<?php echo Url::toRoute(['/review/goal/review-package','id'=> $model->id])?>"
-			class=" btn btn-xs btn-success pull-right mr-2"> <i
-			class="fa fa-plus append-icon"></i> Review Package
-		</a>
-
+<div class="card">
+		<div class="goal-view">
+			<?php echo  BasePageHeader::widget(['title'=>$model->user]); ?>
+	</div>
 	</div>
 	<div class="card">
 		<div class="card-body">

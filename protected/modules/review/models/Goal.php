@@ -1230,6 +1230,16 @@ class Goal extends \app\components\TActiveRecord
     }
 
     /**
+     * Return Packages of the employee
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getEmployeePackages()
+    {
+        return $this->user->getEmployeePackages();
+    }
+    
+    /**
      * Creates a revised package based on percentage increment
      *
      * @param integer $percent

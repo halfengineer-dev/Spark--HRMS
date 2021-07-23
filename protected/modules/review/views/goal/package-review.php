@@ -51,6 +51,7 @@ echo \app\components\TDetailView::widget([
 </div>
 		</div>
 	</div>
+	<?php if(isset($revised_package)){?>
 	<div class="col-md-6">
 		<h4 class="text-center" align="center">
 			<strong><u>Expected Package</u></strong>
@@ -99,12 +100,13 @@ echo \app\components\TDetailView::widget([
 		</div>
 		
 	</div>
+	
 </div>
 <div class="text-center mt-3">
 			<a href="<?php echo Url::toRoute(['/employee/package/add','id' => $revised_package->employee_id,'goal_id'=>$goal->id,'percent' => $percent])?>"
 			class=" btn btn-success"> <i class="fa fa-plus append-icon"></i> Add Package
 			</a>
 		</div>
-
+<?php }?>
 
 
