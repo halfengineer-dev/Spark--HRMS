@@ -73,7 +73,8 @@ class GoalController extends TController
                             'add',
                             'update',
                             'active-goals',
-                            'review-package'
+                            'review-package',
+                            'sync-rating'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -380,19 +381,8 @@ class GoalController extends TController
             [
                 Goal::STATE_INACTIVE,
                 Goal::STATE_DEFINED,
-                Goal::STATE_DELETED,
                 Goal::STATE_INREVIEW
             ]
-        ])
-            ->andWhere([
-            '<',
-            'start_date',
-            date('Y-m-d')
-        ])
-            ->andWhere([
-            '>',
-            'end_date',
-            date('Y-m-d')
         ])
             ->distinct('user_id')
             ->column();
@@ -559,7 +549,7 @@ class GoalController extends TController
     public function actionReview($id = null)
     {
         $model = Goal::findOne($id);
-
+        $this->updateMenuItems($model);
         $output = self::preview($id, true);
 
         return $this->render('review', [
@@ -680,11 +670,15 @@ class GoalController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        $package = Package::findActive()->andWhere([
+            'employee_id' => $goal->user_id
+        ])->one();
+        $content = $this->renderPartial('package-review', [
+            'goal' => $goal,
+            'package' => $package
+        ]);
         if ($model->load($post)) {
             $avg_percent = $post['ReviewForm']['avg_percent'];
-            $package = Package::findActive()->andWhere([
-                'employee_id' => $goal->user_id
-            ])->one();
             $content = $this->renderPartial('package-review', [
                 'goal' => $goal,
                 'percent' => $avg_percent,
@@ -698,6 +692,25 @@ class GoalController extends TController
             'percent' => $percent,
             'content' => $content
         ]);
+    }
+
+    /**
+     * Sync the overall rating of the goal and its feedbacks
+     *
+     * @return mixed
+     */
+    public function actionSyncRating($id)
+    {
+        $model = $this->findModel($id);
+        foreach ($model->getFeedbacks()->each() as $feedback) {
+            $feedback->rating = $feedback->getOverallRate();
+            $feedback->updateAttributes([
+                'rating'
+            ]);
+        }
+        $model->final_rating = $model->getFinalRating();
+        $model->save();
+        $this->redirect($model->getUrl());
     }
 
     protected function updateMenuItems($model = null)
@@ -809,6 +822,21 @@ class GoalController extends TController
                     ];
                 }
                 break;
+            case 'review':
+                {
+                    $this->menu['review-package'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span> Review Package',
+                        'title' => Yii::t('app', 'Review Package'),
+                        'url' => $model->getUrl('review-package')
+                    ];
+
+                    $this->menu['pdf'] = [
+                        'label' => '<span class="glyphicon glyphicon-download"></span> PDF',
+                        'title' => Yii::t('app', 'PDF'),
+                        'url' => $model->getUrl('pdf')
+                    ];
+                }
+                break;
             case 'manage':
                 {
                     $this->menu['manage'] = [
@@ -849,6 +877,13 @@ class GoalController extends TController
                         'visible' => User::hasRole("Directors")
                     ];
                     if ($model != null) {
+                        
+                        $this->menu['sync-rating'] = [
+                            'label' => '<span class="glyphicon glyphicon-refresh"></span>Sync Rating',
+                            'title' => Yii::t('app', 'Sync Rating'),
+                            'url' => $model->getUrl('sync-rating'),
+                            'visible' => User::hasRole("Directors") || User::hasDepartment("HR")
+                        ];
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),

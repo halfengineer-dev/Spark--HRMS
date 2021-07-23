@@ -308,8 +308,10 @@ class FeedbackController extends TController
                 $start_date = date('Y-m-01');
                 $end_date = date('Y-m-d');
             } else {
-                $start_date = $goal->start_date;
-                $end_date = $goal->end_date;
+                $start_date = date('Y-m-01', strtotime($model->created_on));
+                $end_date = date('Y-m-d', strtotime('+1 month', strtotime($model->created_on)));
+                // $start_date = $goal->start_date;
+                // $end_date = $goal->end_date;
             }
             $model->goal_id = $id;
             $model->month_year = $goal->start_date;
@@ -357,10 +359,28 @@ class FeedbackController extends TController
     public function actionUpdate($id, $month = null)
     {
         $model = $this->findModel($id);
+        $pending_feedback = $model->goal->getFeedbacks()
+            ->andWhere([
+            'state_id' => Feedback::STATE_PENDING
+        ])
+            ->andwhere([
+            '!=',
+            'id',
+            $model->id
+        ])
+            ->andWhere([
+            '<',
+            'month_year',
+            $model->month_year
+        ])
+            ->one();
+        if ($pending_feedback) {
+            \Yii::$app->session->setFlash('danger', 'Kindly provide previous feedback first for this user.');
+            return $this->redirect($model->getUrl());
+        }
         $model->manager_id = $model->goal->manager_id;
         $model->department_id = $model->goal->user->type_id;
-        if($model->goal->user_id == Yii::$app->user->id)
-        {
+        if ($model->goal->user_id == Yii::$app->user->id) {
             throw new HttpException(403, Yii::t('app', 'You cannot update your feedback.'));
         }
         $post = \yii::$app->request->post();
@@ -372,8 +392,10 @@ class FeedbackController extends TController
             $start_date = date('Y-m-01');
             $end_date = date('Y-m-d');
         } else {
-            $start_date = $model->goal->start_date;
-            $end_date = $model->goal->end_date;
+            $start_date = date('Y-m-01', strtotime($model->created_on));
+            $end_date = date('Y-m-d', strtotime('+1 month', strtotime($start_date)));
+            // $start_date = $model->goal->start_date;
+            // $end_date = $model->goal->start_date;
         }
         $model->others = 'Approved Leaves : ' . $model->goal->getLeaveDays($start_date, $end_date, true) . PHP_EOL;
         $model->others .= 'Unapproved Leaves : ' . $model->goal->getAbsentDays($start_date, $end_date, true) . PHP_EOL;
