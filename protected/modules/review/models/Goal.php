@@ -463,6 +463,23 @@ class Goal extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPreviousAll()
+    {
+        return self::find()->where([
+            'user_id' => $this->user_id
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -478,6 +495,12 @@ class Goal extends \app\components\TActiveRecord
             'My',
             'id',
             'goal_id'
+        ];
+        $relations['previousAll'] = [
+            'previousAll',
+            'Goal',
+            'user_id',
+            'user_id'
         ];
         $relations['id'] = [
             'feeds',

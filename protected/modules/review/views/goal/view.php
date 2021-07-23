@@ -115,6 +115,7 @@ if (User::isAdmin() || User::hasDepartment('HR')) {
     $this->context->addPanel('Feedbacks', 'feedbacks', 'Feedback', $model);
     $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 }
+$this->context->addPanel('Previous', 'previousAll', 'Goal', $model /* ,null,true */);
 $this->context->addPanel('Mine', 'mies', 'My', $model);
 $this->context->endPanel();
 ?>
