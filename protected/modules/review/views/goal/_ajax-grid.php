@@ -38,7 +38,13 @@ echo TGridView::widget([
             /* 'primary_targets:html',*/
             /* 'secondary_targets:html',*/
             /* 'other_targets:html',*/
-            'final_rating',
+            [
+                'attribute' => 'final_rating',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getFinalRating();
+                }
+                ],
             /* 'comments:html',*/
             [
                 'attribute' => 'state_id',

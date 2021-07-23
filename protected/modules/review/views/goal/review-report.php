@@ -148,6 +148,16 @@ use app\models\search\UserStatus as UserStatusSearch;
 					</tr>
                <?php }?>
             </table>
+            <br>
+            <table width="100%" cellpadding="10px" cellspacing="0" border="1"
+					bordercolor="#999" style="border-collapse: collapse;">
+					<tr>
+						<td><strong>Overall Rating </strong></td>
+						<td><?php echo $goal->getFinalRating()?></td>
+						<td><strong>Rating Percentage</strong></td>
+						<td><?php echo $goal->getAveragePercentage()?>%</td>
+					</tr>
+				</table>
             
             <br> <br> <br>
 				<table width="100%">

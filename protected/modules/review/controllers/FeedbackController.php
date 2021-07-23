@@ -194,6 +194,11 @@ class FeedbackController extends TController
             'f.rating',
             Feedback::RATING_VALUE
         ]);
+        $dataProvider->query->andWhere([
+            '!=',
+            'g.user_id',
+            \Yii::$app->user->identity->id
+        ]);
         $this->updateMenuItems();
         return $this->render('low-performance', [
             'searchModel' => $searchModel,
