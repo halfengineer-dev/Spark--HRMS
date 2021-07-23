@@ -540,20 +540,20 @@ class Goal extends \app\components\TActiveRecord
                     if ($this->primary_targets == null) {
                         $this->addError('danger', 'Define targets first to mark the goal defined.');
                         return false;
-                    } elseif ($old_state != self::STATE_INACTIVE) {
+                    } elseif (! User::isAdmin() && $old_state != self::STATE_INACTIVE) {
                         if (self::STATE_DEFINED)
                             $this->addError('state_id', 'Goal cannot move to this state.');
                         return false;
                     }
                     break;
                 case self::STATE_INACTIVE:
-                    if ($old_state != self::STATE_DEFINED) {
+                    if (! User::isAdmin() && $old_state != self::STATE_DEFINED) {
                         $this->addError('state_id', 'Goal cannot be marked new after defining targets.');
                         return false;
                     }
                     break;
                 case self::STATE_INREVIEW:
-                    if ($old_state != self::STATE_DEFINED) {
+                    if (! User::isAdmin() && $old_state != self::STATE_DEFINED) {
                         $this->addError('state_id', 'Goal cannot be marked inreview before defining targets');
                         return false;
                     }
@@ -1154,7 +1154,7 @@ class Goal extends \app\components\TActiveRecord
             $ids
         ]);
     }
-    
+
     /**
      * Returns the average rating of all feedbacks of the goal
      *
