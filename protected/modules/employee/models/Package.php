@@ -52,7 +52,7 @@ class Package extends \app\components\TActiveRecord
     const TYPE_OFFERED = 0;
 
     const TYPE_APPRAISAL = 1;
-    
+
     const MEAL_BENEFITS = 1500;
 
     public function __toString()
@@ -290,8 +290,8 @@ class Package extends \app\components\TActiveRecord
             'esi' => Yii::t('app', 'Esi'),
             'employer_pf' => Yii::t('app', 'Employer Pf'),
             'employer_esi' => Yii::t('app', 'Employer Esi'),
-            'loyalty_bonus' => Yii::t('app', 'Loyalty Bonus'), 
-            'meal_benefits' => Yii::t('app', 'Meal Benefits'), 
+            'loyalty_bonus' => Yii::t('app', 'Loyalty Bonus'),
+            'meal_benefits' => Yii::t('app', 'Meal Benefits'),
             'tds' => Yii::t('app', 'Tds'),
             'insurance' => Yii::t('app', 'Insurance'),
             'pt' => Yii::t('app', 'Professional Tax'),
@@ -429,7 +429,7 @@ class Package extends \app\components\TActiveRecord
         $json['esi'] = $this->esi;
         $json['employer_pf'] = $this->employer_pf;
         $json['employer_esi'] = $this->employer_esi;
-        $json['loyalty_bonus'] = $this->loyalty_bonus; 
+        $json['loyalty_bonus'] = $this->loyalty_bonus;
         $json['meal_benefits'] = $this->meal_benefits;
         $json['tds'] = $this->tds;
         $json['insurance'] = $this->insurance;
@@ -539,7 +539,7 @@ class Package extends \app\components\TActiveRecord
             $model->employer_esi = isset($item['employer_esi']) ? $item['employer_esi'] : $faker->text(10);
 
             $model->loyalty_bonus = isset($item['loyalty_bonus']) ? $item['loyalty_bonus'] : $faker->text(10);
-            
+
             $model->meal_benefits = isset($item['meal_benefits']) ? $item['meal_benefits'] : $faker->text(10);
 
             $model->tds = isset($item['tds']) ? $item['tds'] : $faker->text(10);
@@ -570,5 +570,76 @@ class Package extends \app\components\TActiveRecord
             return true;
         }
         return parent::isAllowed();
+    }
+
+    public function calculateBasic()
+    {
+        if ($this->gross <= 22000) {
+            $this->basic = $this->gross;
+        } else {
+            $basic = $this->gross * 40 / 100;
+            if ($basic < 22000) {
+                $this->basic = 22000;
+            } else {
+                $this->basic = $basic;
+            }
+        }
+    }
+
+    public function calculateSalary()
+    {
+        if ($this->basic == 0) {
+            $this->calculateBasic();
+        }
+        $gross_amount = floor($this->gross * 51 / 100);
+        if ($gross_amount > 22000) {
+            $this->basic = $gross_amount;
+        }
+        $diff = $this->gross - $this->basic;
+        $gr = floor($this->gross * 30 / 100);
+        $this->hra = ($diff > $gr) ? $gr : $diff;
+        $sum = $this->basic + $this->hra;
+
+        $difference = $this->gross - $sum;
+        $g = floor($this->gross * 5 / 100);
+        $this->medical = ($difference > $g) ? $g : $difference;
+
+        $c = $sum + $this->medical;
+        $balance = $this->gross - $c;
+
+        $this->conveyance_allowance = $balance < 5000 ? $balance : 5000;
+
+        $bal = $c + $this->conveyance_allowance;
+        $this->conveyance_allowance = floor($this->gross - $bal);
+
+        if ($this->basic <= 15000) {
+            $this->employer_pf = floor($this->basic * 12 / 100);
+            $this->pf = floor($this->basic * 13 / 100);
+            $this->employer_esi = floor($this->gross * 3.25 / 100);
+            $this->esi = floor($this->gross * 0.75 / 100);
+            $this->insurance = 0;
+            $this->pt = 0;
+        }
+
+        if ($this->basic >= 15001 && $this->basic <= 21000) {
+            $this->employer_esi = floor($this->gross * 3.25 / 100);
+            $this->esi = floor($this->gross * 0.75 / 100);
+            $this->insurance = 0;
+            $this->pt = 0;
+        }
+
+        $gratuity = floor($this->basic * 4.81 / 100);
+        $this->gratuity = $gratuity;
+        $this->ctc = floor($this->gross + $gratuity + $this->pf + $this->esi + $this->meal_benefits);
+        $this->in_hand = floor($this->gross - $this->employer_pf - $this->employer_esi - $this->pt - $this->insurance - $this->loyalty_bonus);
+    }
+
+    public function loadDefaultValues($skipIfSet = true)
+    {
+        parent::loadDefaultValues($skipIfSet);
+        $this->meal_benefits = 1500;
+        $this->insurance = 300;
+        $this->pt = 200;
+        return $this;
     }
 }

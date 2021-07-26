@@ -103,7 +103,7 @@ echo \app\components\TDetailView::widget([
 	
 </div>
 <div class="text-center mt-3">
-			<a href="<?php echo Url::toRoute(['/employee/package/add','id' => $revised_package->employee_id,'goal_id'=>$goal->id,'percent' => $percent])?>"
+			<a href="<?php echo Url::toRoute(['/employee/package/add','id' => $revised_package->employee_id,'goal_id'=>$goal->id,'amount' => $gross_amount])?>"
 			class=" btn btn-success"> <i class="fa fa-plus append-icon"></i> Add Package
 			</a>
 		</div>
