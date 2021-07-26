@@ -206,11 +206,11 @@ class ProfileController extends TController
             $profile = User::getProfileData($profile_id);
             if (isset($profile['candidate'])) {
                 unset($profile['candidate']['id']);
+                unset($profile['candidate']['created_by_id']);
                 $model->setAttributes($profile['candidate']);
                 $model->matrial_type_id = $profile['candidate']['marital_type_id'];
             }
         }
-
         $model->checkRelatedData([
             'company_id' => Company::class,
             'created_by_id' => User::class,

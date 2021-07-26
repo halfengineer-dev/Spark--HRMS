@@ -127,7 +127,7 @@ class PackageController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id,$goal_id = null,$percent = null)
+    public function actionAdd($id, $goal_id = null, $amount = null)
     {
         $model = new Package();
         $model->loadDefaultValues();
@@ -149,11 +149,11 @@ class PackageController extends TController
             'created_by_id' => User::class,
             'employee_id' => Profile::class
         ]);
-        
-        if($goal_id){
+
+        if ($goal_id) {
             $goal = Goal::findOne($goal_id);
-            if($goal){
-               $model = $goal->getUpdatedPackage($percent);
+            if ($goal) {
+                $model = $goal->getUpdatedPackage(null, $amount);
             }
         }
         $post = \yii::$app->request->post();
@@ -464,7 +464,10 @@ class PackageController extends TController
                         $this->menu['bond/add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span> Bond',
                             'title' => Yii::t('app', 'Add Bond'),
-                            'url' => Url::toRoute(['bond/add','id' => $model->employee_id]),
+                            'url' => Url::toRoute([
+                                'bond/add',
+                                'id' => $model->employee_id
+                            ]),
                             'visible' => ($model->state_id == Package::STATE_ACTIVE)
                         ];
                         $this->menu['export-pdf'] = [

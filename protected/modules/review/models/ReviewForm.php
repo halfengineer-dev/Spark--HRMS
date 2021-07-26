@@ -21,6 +21,16 @@ class ReviewForm extends Model
 
     public $avg_percent;
 
+    public $type_id;
+
+    const TYPE_PERCENT = 0;
+
+    const TYPE_GROSS_AMOUNT = 1;
+
+    const TYPE_IN_HAND = 2;
+
+    const TYPE_CTC = 3;
+
     /**
      *
      * @return array the validation rules.
@@ -30,13 +40,15 @@ class ReviewForm extends Model
         return [
             [
                 [
-                    'avg_percent'
+                    'avg_percent',
+                    'type_id'
                 ],
                 'required'
             ],
             [
                 [
-                    'avg_percent'
+                    'avg_percent',
+                    'type_id'
                 ],
                 'safe'
             ]
@@ -47,6 +59,7 @@ class ReviewForm extends Model
     {
         $Json = [];
         $Json['avg_percent'] = $this->avg_percent;
+        $Json['type_id'] = $this->type_id;
         return $Json;
     }
 
@@ -57,7 +70,24 @@ class ReviewForm extends Model
     public function attributeLabels()
     {
         return [
-            'avg_percent' => 'Average Percentage'
+            'avg_percent' => 'Value',
+            'type_id' => 'Type'
         ];
+    }
+
+    public static function getTypeOptions()
+    {
+        return [
+            self::TYPE_PERCENT => "Percent",
+            self::TYPE_GROSS_AMOUNT => "Gross Amount",
+            self::TYPE_IN_HAND => "In Hand"
+//             self::TYPE_CTC => "CTC"
+        ];
+    }
+
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 }

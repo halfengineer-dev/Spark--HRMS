@@ -1238,14 +1238,14 @@ class Goal extends \app\components\TActiveRecord
     {
         return $this->user->getEmployeePackages();
     }
-    
+
     /**
      * Creates a revised package based on percentage increment
      *
      * @param integer $percent
      * @return \app\modules\employee\models\Package
      */
-    public function getUpdatedPackage($percent)
+    public function getUpdatedPackage($percent = null, $in_hand = null)
     {
         $active_package = $this->user->getEmployeePackages()
             ->andWhere([
@@ -1254,19 +1254,17 @@ class Goal extends \app\components\TActiveRecord
             ->one();
         if ($active_package) {
             $model = new Package();
+            $model->loadDefaultValues();
             $model->state_id = Package::STATE_INACTIVE;
             $model->employee_id = $this->user_id;
-            $attributes = $active_package->attributes;
-            unset($attributes['id']);
-            unset($attributes['created_by_id']);
-            unset($attributes['created_on']);
+            $model->insurance = $active_package->insurance;
+            // $model->employee_id = $this->user_id;
+            if ($percent != 0) {
+                $in_hand = round($active_package->in_hand + ($percent / 100 * $active_package->in_hand));
+            }
+            $model->gross = (int) ($in_hand + 200 + (($active_package->insurance) ?? 300));
 
-            $model->setAttributes($attributes);
-            $model->basic = round($active_package->basic + ($percent / 100 * $active_package->basic));
-            $model->gross = round($active_package->gross + ($percent / 100 * $active_package->gross));
-            $model->ctc = round($active_package->ctc + ($percent / 100 * $active_package->ctc));
-            $model->total = round($active_package->total + ($percent / 100 * $active_package->total));
-            $model->in_hand = round($active_package->in_hand + ($percent / 100 * $active_package->in_hand));
+            $model->calculateSalary();
             return $model;
         }
     }

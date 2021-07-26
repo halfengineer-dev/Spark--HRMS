@@ -659,12 +659,12 @@ class GoalController extends TController
     {
         $model = new ReviewForm();
         $goal = $this->findModel($id);
-        $percent = 0;
+        $percent = $avg_percent = $in_hand = $ctc = $gross_amount = 0;
         $content = '';
         if ($goal) {
             $percent = $goal->getAveragePercentage();
         }
-        $model->avg_percent = $percent;
+        // $model->avg_percent = $percent;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -678,12 +678,29 @@ class GoalController extends TController
             'package' => $package
         ]);
         if ($model->load($post)) {
-            $avg_percent = $post['ReviewForm']['avg_percent'];
+            $type = $post['ReviewForm']['type_id'];
+            if ($type == 0) {
+                $avg_percent = $post['ReviewForm']['avg_percent'];
+                $revised = $goal->getUpdatedPackage($avg_percent);
+            } else if ($type == 1) {
+                $gross_amount = $post['ReviewForm']['avg_percent'];
+                $revised = $goal->getUpdatedPackage(null, $gross_amount);
+            } else if ($type == 2) {
+                $in_hand = $post['ReviewForm']['avg_percent'];
+                if ($in_hand >= 20600) {
+                    $gross_amount = $in_hand + 500;
+                }
+                $revised = $goal->getUpdatedPackage(null, $gross_amount);
+            } else {
+                $ctc = $post['ReviewForm']['avg_percent'];
+            }
+
             $content = $this->renderPartial('package-review', [
                 'goal' => $goal,
                 'percent' => $avg_percent,
+                'gross_amount' => $revised->gross,
                 'package' => $package,
-                'revised_package' => $goal->getUpdatedPackage($avg_percent)
+                'revised_package' => $revised
             ]);
         }
         $this->updateMenuItems();
@@ -877,7 +894,7 @@ class GoalController extends TController
                         'visible' => User::hasRole("Directors")
                     ];
                     if ($model != null) {
-                        
+
                         $this->menu['sync-rating'] = [
                             'label' => '<span class="glyphicon glyphicon-refresh"></span>Sync Rating',
                             'title' => Yii::t('app', 'Sync Rating'),
