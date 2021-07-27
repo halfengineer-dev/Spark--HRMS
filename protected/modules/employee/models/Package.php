@@ -630,8 +630,8 @@ class Package extends \app\components\TActiveRecord
 
         $gratuity = floor($this->basic * 4.81 / 100);
         $this->gratuity = $gratuity;
-        $this->ctc = floor($this->gross + $gratuity + $this->pf + $this->esi + $this->meal_benefits);
-        $this->in_hand = floor($this->gross - $this->employer_pf - $this->employer_esi - $this->pt - $this->insurance - $this->loyalty_bonus);
+        $this->ctc = floor($this->gross + $gratuity + $this->employer_pf + $this->employer_esi + $this->meal_benefits);
+        $this->in_hand = floor($this->gross - $this->pf - $this->esi - $this->pt - $this->insurance - $this->loyalty_bonus);
     }
 
     public function loadDefaultValues($skipIfSet = true)
