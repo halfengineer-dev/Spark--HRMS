@@ -85,6 +85,7 @@ if (! empty($menu))
             [
                 'attribute' => 'platform_id',
                 'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
                 'value' => function ($data) {
                     return $data->platform;
                 }

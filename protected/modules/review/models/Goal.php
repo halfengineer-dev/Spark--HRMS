@@ -1245,7 +1245,7 @@ class Goal extends \app\components\TActiveRecord
      * @param integer $percent
      * @return \app\modules\employee\models\Package
      */
-    public function getUpdatedPackage($percent = null, $in_hand = null)
+    public function getUpdatedPackage($percent = null, $gross_amount = null, $in_hand = null)
     {
         $active_package = $this->user->getEmployeePackages()
             ->andWhere([
@@ -1257,13 +1257,15 @@ class Goal extends \app\components\TActiveRecord
             $model->loadDefaultValues();
             $model->state_id = Package::STATE_INACTIVE;
             $model->employee_id = $this->user_id;
-            $model->insurance = $active_package->insurance;
-            // $model->employee_id = $this->user_id;
             if ($percent != 0) {
                 $in_hand = round($active_package->in_hand + ($percent / 100 * $active_package->in_hand));
             }
-            $model->gross = (int) ($in_hand + 200 + (($active_package->insurance) ?? 300));
-
+            if ($in_hand >= 20600) {
+                $model->gross = (int) ($in_hand + 200 + (($active_package->insurance) ?? 300));
+            }
+            if($gross_amount != 0){
+                $model->gross =  $gross_amount;
+            }
             $model->calculateSalary();
             return $model;
         }

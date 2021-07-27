@@ -36,8 +36,10 @@ class DefaultController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'groups' => [
+                            'IT',
+                            'HR',
+                            'Directors'
                         ]
                     ],
                     [
@@ -76,14 +78,16 @@ class DefaultController extends TController
         $this->layout = 'guest-meal';
         if ($id) {
             $record = Record::findOne($id);
-            if ($record->state_id == Record::STATE_INACTIVE) {
-                return $this->render('meal-coming', [
-                    'model' => $record
-                ]);
-            } else if ($record->state_id == Record::STATE_ACTIVE) {
-                return $this->render('machine', [
-                    'model' => $record
-                ]);
+            if ($record) {
+                if ($record->state_id == Record::STATE_INACTIVE) {
+                    return $this->render('meal-coming', [
+                        'model' => $record
+                    ]);
+                } else if ($record->state_id == Record::STATE_ACTIVE) {
+                    return $this->render('machine', [
+                        'model' => $record
+                    ]);
+                }
             }
         }
         return $this->render('machine');

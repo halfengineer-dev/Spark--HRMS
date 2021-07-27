@@ -687,10 +687,7 @@ class GoalController extends TController
                 $revised = $goal->getUpdatedPackage(null, $gross_amount);
             } else if ($type == 2) {
                 $in_hand = $post['ReviewForm']['avg_percent'];
-                if ($in_hand >= 20600) {
-                    $gross_amount = $in_hand + 500;
-                }
-                $revised = $goal->getUpdatedPackage(null, $gross_amount);
+                $revised = $goal->getUpdatedPackage(null,null,$in_hand);
             } else {
                 $ctc = $post['ReviewForm']['avg_percent'];
             }
