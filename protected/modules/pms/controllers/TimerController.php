@@ -51,8 +51,7 @@ class TimerController extends TController
                     ],
                     [
                         'actions' => [
-                            'add',
-                            'update'
+                            'add'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -62,6 +61,7 @@ class TimerController extends TController
                     [
                         'actions' => [
                             'index',
+                            'update',
                             'view',
                             'start',
                             'stop',
@@ -155,7 +155,10 @@ class TimerController extends TController
      * @return mixed
      */
     public function actionUpdate($id)
-    {
+    { 
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        
         $timer = Timer::find()->where([
             'task_id' => $id,
             'state_id' => Timer::STATE_START
@@ -164,7 +167,9 @@ class TimerController extends TController
         if ($timer != null) {
             $timer->stopped_on = date('Y-m-d H:i:s');
             $timer->save();
+            $response['status'] = 'OK';
         }
+        return $response;
     }
 
     /**
