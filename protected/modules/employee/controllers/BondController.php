@@ -61,7 +61,9 @@ class BondController extends TController
                             'ajax',
                             'mass',
                             'export-pdf',
-                            'export-document'
+                            'export-document',
+                            'active',
+                            'expired'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -273,12 +275,12 @@ class BondController extends TController
             'index'
         ]);
     }
-    
+
     public function actionExportPdf($id)
     {
         $model = $this->findModel($id);
         $content = $model->terms;
-        
+
         $mpdf = new TPdfWriter([
             'mode' => 'c',
             'format' => 'A4',
@@ -288,24 +290,66 @@ class BondController extends TController
             'margin_top' => 10,
             'margin_bottom' => 10
         ]);
-        
+
         $mpdf->WriteHTML($content);
         $mpdf->Output($model . '.pdf', 'D');
         exit();
     }
-    
+
     public function actionExportDocument($id)
     {
         $model = $this->findModel($id);
         $content = $model->terms;
-        
+
         $path = \Yii::getAlias('@runtime') . '/' . str_replace(' ', '_', $model) . ".odt";
         if (is_file($path)) {
             unlink($path);
         }
-        
+
         file_put_contents($path, $content);
         return \yii::$app->response->sendFile($path);
+    }
+
+    /**
+     * Lists all Users having Active Bond
+     *
+     * @return mixed
+     */
+    public function actionActive()
+    {
+        $searchModel = new BondSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            '>',
+            'valid_till',
+            date('Y-m-d')
+        ]);
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all Users having Expired Bonds
+     *
+     * @return mixed
+     */
+    public function actionExpired()
+    {
+        $searchModel = new BondSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            '<=',
+            'valid_till',
+            date('Y-m-d')
+        ]);
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
     }
 
     /**

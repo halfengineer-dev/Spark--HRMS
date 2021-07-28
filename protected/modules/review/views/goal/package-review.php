@@ -102,6 +102,21 @@ echo \app\components\TDetailView::widget([
 	</div>
 	
 </div>
+<div class="card">
+	<div class="card-body">
+		<table width="100%" border="1" cellspacing="0" cellpadding="10"
+					class="table-bordered" style="border-collapse: collapse;">
+					<tr>
+						<td><b>Percentage increase in In-Hand </b></td>
+						<td><?= $in_hand_percent?>%</td>
+						<td><b> Percentage increase in CTC</b></td>
+						<td><?= $ctc_percent?>%</td>
+						<td><b> Percentage increase in Gross</b></td>
+						<td><?= $gross_percent?>%</td>
+					</tr>
+	   </table>
+	</div>
+</div>
 <div class="text-center mt-3">
 			<a href="<?php echo Url::toRoute(['/employee/package/add','id' => $revised_package->employee_id,'goal_id'=>$goal->id,'amount' => $gross_amount])?>"
 			class=" btn btn-success"> <i class="fa fa-plus append-icon"></i> Add Package

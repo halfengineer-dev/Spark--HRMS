@@ -19,7 +19,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'bond-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'bond-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -30,10 +30,6 @@ echo TGridView::widget([
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'amount',
-            'valid_till:date',
-            /* 'cheque_no',*/
-            /* 'terms:html',*/
             [
                 'attribute' => 'employee_id',
                 'format' => 'raw',
@@ -41,6 +37,9 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('employee_id');
                 }
             ],
+            'amount',
+            /* 'cheque_no',*/
+            /* 'terms:html',*/
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -48,6 +47,7 @@ echo TGridView::widget([
                     return $data->getType();
                 }
             ],
+            'valid_till:date',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

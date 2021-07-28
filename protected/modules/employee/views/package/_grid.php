@@ -46,7 +46,7 @@ echo TGridView::widget([
             /* 'employer_esi',*/
             /* 'loyalty_bonus',*/
             /* 'tds',*/
-            /* 'insurance',*/
+            'insurance',
             'pt',
             'gratuity',
             [
