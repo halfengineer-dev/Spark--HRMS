@@ -29,6 +29,7 @@ use yii\web\NotFoundHttpException;
 use app\models\search\UserStatus;
 use app\modules\review\models\ReviewForm;
 use app\modules\employee\models\Package;
+use app\modules\review\models\Feedback;
 
 /**
  * GoalController implements the CRUD actions for Goal model.
@@ -572,7 +573,9 @@ class GoalController extends TController
     public function preview($id = null, $ret = false)
     {
         $goal = Goal::findOne($id);
-        $feedbacks = $goal->feedbacks;
+        $feedbacks = $goal->getFeedbacks()->andWhere([
+            'state_id' => Feedback::STATE_COMPLETED
+        ]);
         $review_data = json_decode($goal->getUpdateData(), true);
         $increment = $goal->user->profile->packages;
         $attendances = Event::find()->where([
@@ -687,17 +690,23 @@ class GoalController extends TController
                 $revised = $goal->getUpdatedPackage(null, $gross_amount);
             } else if ($type == 2) {
                 $in_hand = $post['ReviewForm']['avg_percent'];
-                $revised = $goal->getUpdatedPackage(null,null,$in_hand);
+                $revised = $goal->getUpdatedPackage(null, null, $in_hand);
             } else {
                 $ctc = $post['ReviewForm']['avg_percent'];
             }
-
+            $in_hand_percent = round(($revised->in_hand - $package->in_hand) / $package->in_hand * 100);
+            $ctc_percent = round(($revised->ctc - $package->ctc) / $package->ctc * 100);
+            $gross_percent = round(($revised->gross - $package->gross) / $package->gross * 100);
+            
             $content = $this->renderPartial('package-review', [
                 'goal' => $goal,
                 'percent' => $avg_percent,
                 'gross_amount' => $revised->gross,
                 'package' => $package,
-                'revised_package' => $revised
+                'revised_package' => $revised,
+                'in_hand_percent' => $in_hand_percent,
+                'ctc_percent' => $ctc_percent,
+                'gross_percent' => $gross_percent
             ]);
         }
         $this->updateMenuItems();
@@ -951,7 +960,7 @@ class GoalController extends TController
                             ])
                         ];
                         $this->menu['final-review'] = [
-                            'label' => '<span class="glyphicon glyphicon-comment"></span> Final Review',
+                            'label' => '<span class="glyphicon glyphicon-star"></span> Final Rating',
                             'title' => Yii::t('app', 'Final Review'),
                             'url' => [
                                 'final-review',

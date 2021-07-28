@@ -34,7 +34,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'final_rating',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getFinalRating();
+                return ($data->final_rating != 0) ? $data->final_rating : $data->getFinalRating();
                 }
             ],
             /* 'comments:html',*/

@@ -61,7 +61,8 @@ class PackageController extends TController
                             'export-pdf',
                             'ajax',
                             'view',
-                            'clone'
+                            'clone',
+                            'insurance-users'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -377,6 +378,30 @@ class PackageController extends TController
         }
     }
 
+    /**
+     * Lists all Packages of Users having Insurance value
+     *
+     * @return mixed
+     */
+    public function actionInsuranceUsers()
+    {
+        $searchModel = new PackageSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'p.state_id' => Package::STATE_ACTIVE,
+            'emp.state_id' => Profile::STATE_ACTIVE
+        ])->andWhere([
+            '!=',
+            'p.insurance',
+            0
+        ]);
+        $this->updateMenuItems($searchModel);
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
@@ -433,6 +458,22 @@ class PackageController extends TController
                             'index'
                         ]
                         // 'visible' => User::isAdmin ()
+                    ];
+                }
+                break;
+
+            case 'insurance-users':
+                {
+                    $this->menu['clear'] = [
+                        'label' => '<span class="glyphicon glyphicon-remove"></span>',
+                        'title' => Yii::t('app', 'Clear'),
+                        'url' => [
+                            'clear'
+                        ],
+                        'htmlOptions' => [
+                            'data-confirm' => "Are you sure to delete these items?"
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                 }
                 break;

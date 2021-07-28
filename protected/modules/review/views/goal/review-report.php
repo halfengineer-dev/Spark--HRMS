@@ -101,7 +101,7 @@ use app\models\search\UserStatus as UserStatusSearch;
 						<th><b> Rating</b></th>
 						<th><b> Created By </b></th>
 					</tr>
-               <?php foreach ($feedbacks as $feedback){?>
+               <?php foreach ($feedbacks->each() as $feedback){?>
                <tr>
 						<td><?php echo $feedback->month_year ?></td>
 						<td><?php echo $feedback->getSkills() ?></td>
@@ -153,7 +153,7 @@ use app\models\search\UserStatus as UserStatusSearch;
 					bordercolor="#999" style="border-collapse: collapse;">
 					<tr>
 						<td><strong>Overall Rating </strong></td>
-						<td><?php echo $goal->getFinalRating()?></td>
+						<td><?php echo ($goal->final_rating != 0) ? $goal->final_rating : $goal->getFinalRating()?></td>
 						<td><strong>Rating Percentage</strong></td>
 						<td><?php echo $goal->getAveragePercentage()?>%</td>
 					</tr>

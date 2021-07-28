@@ -78,7 +78,7 @@ class ReviewForm extends Model
     public static function getTypeOptions()
     {
         return [
-            self::TYPE_PERCENT => "Percent",
+            self::TYPE_PERCENT => "Percentage on In-Hand",
             self::TYPE_GROSS_AMOUNT => "Gross Amount",
             self::TYPE_IN_HAND => "In Hand"
 //             self::TYPE_CTC => "CTC"

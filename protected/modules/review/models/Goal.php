@@ -951,11 +951,11 @@ class Goal extends \app\components\TActiveRecord
             ]
         ])
             ->all();
+
         $present = $query;
         $sent = UserStatus::find()->where([
             'created_by_id' => $id
         ])->all();
-
         $diff = array_diff($present, $sent);
         return count($diff);
     }
@@ -1186,7 +1186,9 @@ class Goal extends \app\components\TActiveRecord
      */
     public function getFinalRating()
     {
-        $feedbacks = $this->getFeedbacks();
+        $feedbacks = $this->getFeedbacks()->andWhere([
+            'state_id' => Feedback::STATE_COMPLETED
+        ]);
         $rating = 0;
         foreach ($feedbacks->each() as $feedback) {
             $rating = $rating + $feedback->getOverallRate();
@@ -1261,10 +1263,10 @@ class Goal extends \app\components\TActiveRecord
                 $in_hand = round($active_package->in_hand + ($percent / 100 * $active_package->in_hand));
             }
             if ($in_hand >= 20600) {
-                $model->gross = (int) ($in_hand + 200 + (($active_package->insurance) ?? 300));
+                $model->gross = (int) ($in_hand + 200)  + (($active_package->insurance != 0) ? $active_package->insurance : 300);
             }
-            if($gross_amount != 0){
-                $model->gross =  $gross_amount;
+            if ($gross_amount != 0) {
+                $model->gross = $gross_amount;
             }
             $model->calculateSalary();
             return $model;
