@@ -337,9 +337,8 @@ class ProjectStatusController extends TController
                 if (! User::hasRankGreaterThan(5000)) {
                     $model->addError('work_time', 'Work Time cannot be greater than task time');
                 }
-            } else {
-                $model->work_time = $minute;
             }
+            $model->work_time = $minute;
 
             if ($model->project->is_archived == Project::IS_ARCHIVED || $model->project->state_id == Project::STATE_HOLD) {
                 $model->addError('project_id', "Project is in " . $model->project->getState() . " State");
