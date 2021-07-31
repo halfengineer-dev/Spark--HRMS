@@ -29,6 +29,9 @@ use yii\web\Response;
 use app\models\User;
 use app\modules\pms\models\Team;
 use yii\helpers\Url;
+use app\modules\helpdesk\models\Ticket;
+use app\modules\helpdesk\models\Type;
+use app\modules\helpdesk\models\TicketType;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -80,7 +83,8 @@ class UserController extends TController
                             'index',
                             'add',
                             'update',
-                            'transfer'
+                            'transfer',
+                            'create-ticket'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -753,6 +757,50 @@ class UserController extends TController
         Yii::$app->session->set('is_collapsed', $is_collapsed);
     }
 
+    /**
+     * Creates ticket to IT for activating/deleting User
+     *
+     * @param integer $id
+     */
+    public function actionCreateTicket($id, $remove_user = false)
+    {
+        $helpdesk = Type::findActive()->andWhere([
+            'like',
+            'title',
+            'IT'
+        ])->one();
+        $type = TicketType::findActive()->andWhere([
+            'like',
+            'title',
+            'Software Problems'
+        ])->one();
+        $model = $this->findModel($id);
+
+        $ticket = new Ticket();
+        $ticket->loadDefaultValues();
+        if ($remove_user) {
+            $ticket->title = 'Delete User : ' . $model->full_name;
+        } else {
+            $ticket->title = 'Activate User : ' . $model->full_name;
+        }
+        $ticket->description = $model->full_name . '<br>' . 'Email: ' . $model->email . '<br>';
+        $ticket->description .= 'IP : ' . Yii::$app->request->userIP . PHP_EOL;
+        $ticket->helpdesk_id = $helpdesk->id;
+        $ticket->type_id = $type->id;
+        $ticket->state_id = Ticket::STATE_NEW;
+        $ticket->estimated_time = 1800;
+        $ticket->planned_start_date = date('Y-m-d H:i:s');
+        $ticket->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
+        if ($ticket->save()) {
+            return $this->redirect([
+                '/helpdesk/ticket/update',
+                'id' => $ticket->id
+            ]);
+        }
+        \Yii::$app->session->setFlash('danger', $ticket->getErrorsString());
+        return $this->redirect(\Yii::$app->request->referrer);
+    }
+
     protected function findModel($id, $accessCheck = true)
     {
         if (($model = User::findOne($id)) !== null) {
@@ -846,6 +894,15 @@ class UserController extends TController
                     // ],
                     // 'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan('1000')
                     // );
+                    $this->menu['create-ticket'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span> Ticket',
+                        'title' => Yii::t('app', 'Add Ticket'),
+                        'url' => [
+                            'create-ticket',
+                            'id' => $model->id
+                        ],
+                        'visible' => (User::isAdmin() || User::hasDepartment('HR')) && $model->state_id == User::STATE_INACTIVE
+                    ];
                     $this->menu['employee/profile/view'] = [
                         'label' => '<span class="glyphicon glyphicon-eye-open"></span> Profile',
                         'title' => Yii::t('app', 'View Profile'),

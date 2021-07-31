@@ -160,7 +160,9 @@ if (User::isAdmin() || User::hasRankGreaterThan(9000)) {
     $this->context->addPanel('Similar', 'similarTasks', 'Task', $model, null, false);
 }
 $this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */);
-$this->context->addPanel('Commits', 'commits', 'Commit', $model /* ,null,true */);
+if(isset($model->project->git_enabled) && $model->project->git_enabled){
+    $this->context->addPanel('Commits', 'commits', 'Commit', $model /* ,null,true */);
+}
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 

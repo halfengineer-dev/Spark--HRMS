@@ -739,9 +739,11 @@ class Task extends \app\components\TActiveRecord
                     // $this->end_date = null;
                     break;
                 case self::STATE_UNDERREVIEW:
-                    if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRank(1000))) {
-                        $this->addError('state_id', 'You cannot mark the task under-review as there is no commit on the task.');
-                        return false;
+                    if(isset($this->project->git_enabled) && $this->project->git_enabled){
+                        if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRank(1000))) {
+                            $this->addError('state_id', 'You cannot mark the task under-review as there is no commit on the task.');
+                            return false;
+                        }
                     }
                     $this->stopTimer();
                     if (empty($this->conclusion)) {

@@ -415,12 +415,13 @@ class RelieveController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
-                        $this->menu['helpdesk/ticket/add'] = [
+                        $this->menu['user/create-ticket'] = [
                             'label' => '<span class="fas fa-ticket-alt"></span>',
-                            'title' => Yii::t('app', 'Ticket For CleanUp'),
+                            'title' => Yii::t('app', 'Add Ticket For CleanUp'),
                             'url' => [
-                                '/helpdesk/ticket/add',
-                                'id' => 6
+                                '/user/create-ticket',
+                                'id' => $model->employee_id,
+                                'remove_user' => true
                             ]
                             // 'visible' => User::isAdmin ()
                         ];
