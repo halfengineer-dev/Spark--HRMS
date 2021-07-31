@@ -49,6 +49,8 @@ use yii\helpers\ArrayHelper;
  * @property integer $lead_id
  * @property integer $old_project_id
  * @property integer $manager_id
+ * @property integer $git_enabled
+ * @property integer $time_tracker_required
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
  * @property Agreement[] $agreements
@@ -381,7 +383,9 @@ class Project extends \app\components\TActiveRecord
                     'lead_id',
                     'old_project_id',
                     'manager_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'git_enabled',
+                    'time_tracker_required'
                 ],
                 'integer'
             ],
@@ -518,6 +522,8 @@ class Project extends \app\components\TActiveRecord
             'lead_id' => Yii::t('app', 'Lead'),
             'old_project_id' => Yii::t('app', 'Old Project'),
             'manager_id' => Yii::t('app', 'Manager'),
+            'git_enabled' => Yii::t('app', 'Is Git Enabled'),
+            'time_tracker_required' => Yii::t('app', 'Is Time Tracker Required'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
@@ -1048,6 +1054,8 @@ class Project extends \app\components\TActiveRecord
         $json['lead_id'] = $this->lead_id;
         $json['old_project_id'] = $this->old_project_id;
         $json['manager_id'] = $this->manager_id;
+        $json['git_enabled'] = $this->git_enabled;
+        $json['time_tracker_required'] = $this->time_tracker_required;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {

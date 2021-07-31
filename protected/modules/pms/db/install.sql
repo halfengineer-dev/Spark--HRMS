@@ -36,9 +36,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
   `planned_end_date` date DEFAULT NULL,
   `actual_start_date` datetime DEFAULT NULL,
   `actual_end_date` datetime DEFAULT NULL,
-
   `conclusion` text COLLATE utf8mb4_unicode_ci,
-
   `type_id` int(11) DEFAULT '0',  
   `state_id` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) NOT NULL DEFAULT '1',
@@ -48,6 +46,8 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
   `lead_id` int(11) DEFAULT NULL,
   `old_project_id` int(11) DEFAULT NULL,  
   `manager_id` int(11) NOT NULL ,
+  `git_enabled` tinyint(1) DEFAULT '1',
+  `time_tracker_required` tinyint(1) DEFAULT '1',
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),

@@ -2704,41 +2704,25 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getTotalWorkingHours($start_date = null, $end_date = null)
     {
         if (! empty($start_date) && ! empty($end_date)) {
-            $results = UserStatus::find()->select('SUM(final_time) as totalTime')
-                ->where([
+
+            $results = UserStatus::find()->where([
                 'created_by_id' => $this->id
-            ])
-                ->andWhere([
+            ])->andWhere([
                 'between',
                 'date',
-                $start_date,
-                $end_date
+                $end_date,
+                $start_date
             ]);
-
-            if (! empty($results)) {
-                foreach ($results->each() as $data) {
-                    if (isset($data->totalTime)) {
-                        return round($data->totalTime / 3600);
-                    }
-                }
-            } else {
-                return 0;
-            }
         } else {
-            $results = UserStatus::find()->select('SUM(final_time) as totalTime')->where([
+            $results = UserStatus::find()->where([
                 'created_by_id' => $this->id
             ]);
-
-            if (! empty($results)) {
-                foreach ($results->each() as $data) {
-                    if (isset($data->totalTime)) {
-                        return round($data->totalTime / 3600);
-                    }
-                }
-            } else {
-                return 0;
-            }
         }
+        if ($results->count() != 0) {
+            $total_time = $results->sum('final_time');
+            return round($total_time / 3600);
+        }
+        return 0;
     }
 
     public function getAttendanceBadge()

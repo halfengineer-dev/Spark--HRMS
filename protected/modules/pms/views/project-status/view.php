@@ -98,9 +98,11 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Previous', 'previousAll', 'ProjectStatus', $model,null,false);
-$this->context->addPanel('GitMerges', 'gitMerges', 'Merge', $model);
-$this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
-$this->context->addPanel('GitEvents', 'gitEvents', 'Event', $model);
+if(isset($model->project->git_enabled) && $model->project->git_enabled){
+    $this->context->addPanel('GitMerges', 'gitMerges', 'Merge', $model);
+    $this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
+    $this->context->addPanel('GitEvents', 'gitEvents', 'Event', $model);
+}
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 

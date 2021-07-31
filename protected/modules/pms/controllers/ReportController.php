@@ -933,6 +933,13 @@ class ReportController extends TController
         $dataProvider->query->andWhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
+        // Except external users (having rank id = 1)
+        $dataProvider->query->joinWith('role as r');
+        $dataProvider->query->andWhere([
+            '!=',
+            'r.rank_id',
+            1
+        ]);
 
         if (! empty($company_id)) {
             $dataProvider->query->andWhere([

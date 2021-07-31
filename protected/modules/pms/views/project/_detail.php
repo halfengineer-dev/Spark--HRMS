@@ -72,6 +72,16 @@ use app\models\User;
             /* 'description:html', */
             
             'is_public',
+                [
+                    'attribute' => 'git_enabled',
+                    'format' => 'raw',
+                    'value' => (isset($model->git_enabled) && $model->git_enabled == 1) ? 'True' : 'False'
+                ],
+                [
+                    'attribute' => 'time_tracker_required',
+                    'format' => 'raw',
+                    'value' => (isset($model->time_tracker_required) && $model->time_tracker_required == 1) ? 'True' : 'False'
+                ],
                 // 'is_archived:boolean',
 
                 /*

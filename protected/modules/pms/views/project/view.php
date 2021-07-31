@@ -127,11 +127,13 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'release-sheet-item/project',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('GIT Events[' . $model->getEvents()
-                            ->count() . ']', Url::toRoute([
-                            '/gitlab/event/index',
-                            'id' => $model->id
-                        ]));
+                        if(isset($model->git_enabled) && $model->git_enabled){
+                            $this->context->addPanelUrl('GIT Events[' . $model->getEvents()
+                                ->count() . ']', Url::toRoute([
+                                '/gitlab/event/index',
+                                'id' => $model->id
+                            ]));
+                        }
                         if (User::hasRankGreaterThan('1000')) {
                             $this->context->addPanelUrl('Skills [' . $model->getSkillProjects()
                                 ->count() . ']', Url::toRoute([

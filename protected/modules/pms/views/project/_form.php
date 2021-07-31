@@ -66,10 +66,18 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
 			 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---'])  ?>
 	 		
  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
-	 		
- <?php echo $form->field($model, 'is_public')->checkbox()  ?>
- 
- 
+	 	
+	 	<div class = "row">
+	 	<div class="col-md-3">
+	 	 <?php echo $form->field($model, 'is_public')->checkbox()  ?>
+	 	</div>
+	 	<div class="col-md-4">
+	 	 <?php echo $form->field($model, 'git_enabled')->checkbox()  ?>
+	 	</div>
+	 	<div class="col-md-5">
+	 	 <?php echo $form->field($model, 'time_tracker_required')->checkbox()  ?>
+	 	</div>
+	 	</div>	
 <?php
 if (Yii::$app->controller->action->id == 'clone') {
     echo $form->field($model, 'transfer_task')
