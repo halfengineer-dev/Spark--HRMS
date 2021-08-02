@@ -81,7 +81,8 @@ class Milestone extends \app\components\TActiveRecord
             self::STATE_NSY => "primary",
             self::STATE_COMPLETED => "success",
             self::STATE_INCOMPLETE => "danger",
-            self::STATE_ONGOING => "info"
+            self::STATE_ONGOING => "info",
+            self::STATE_CANCELLED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]

@@ -113,6 +113,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                                return $data->getRelatedDataLink('type_id');
                            }
                        ], */
+                    [
+                        'attribute' => 'platform_id',
+                        'format' => 'raw',
+//                         'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
+                        'value' => function ($data) {
+                        return $data->getProjectPlatformsList();
+                        }
+                        ],
                        [
                         'attribute' => 'state_id',
                         'format' => 'raw',
