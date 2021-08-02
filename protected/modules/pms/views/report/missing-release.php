@@ -120,6 +120,14 @@ $form = TActiveForm::begin([
                     return $data->getPerformance();
                 }
             ],
+             [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                // 'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
+                'value' => function ($data) {
+                    return $data->getProjectPlatformsList();
+                }
+            ],
             [
                 'header' => '<a> Status</a>',
                 'value' => function ($data) {
