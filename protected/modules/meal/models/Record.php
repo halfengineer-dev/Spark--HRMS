@@ -241,6 +241,19 @@ class Record extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getNonConsumersCount()
+    {
+        $present_users = AttendanceRecord::getPresentInOffice()->count();
+        $consumers = Consumer::find()->where([
+            'record_id' => $this->id
+        ])->count();
+        return ($present_users - $consumers);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];

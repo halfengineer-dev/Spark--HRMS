@@ -22,6 +22,8 @@ use app\components\TActiveForm;
 use app\modules\meal\models\Record;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\modules\attendance\models\Record as AttendanceRecord;
+use app\models\search\User as UserSearch;
 
 /**
  * ConsumerController implements the CRUD actions for Consumer model.
@@ -57,7 +59,8 @@ class ConsumerController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax'
+                            'ajax',
+                            'non-consumers'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -164,6 +167,38 @@ class ConsumerController extends TController
             ]);
         }
         return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Renders the Non-Consumers list
+     * @param integer $id
+     * @return string
+     */
+    public function actionNonConsumers($id)
+    {
+        $present_users = AttendanceRecord::getPresentInOffice()->select('user_id');
+        $user_ids = Consumer::find()->where([
+            'record_id' => $id
+        ])->select('user_id');
+        $searchModel = new UserSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'state_id' => User::STATE_ACTIVE
+        ]);
+        $dataProvider->query->andWhere([
+            'in',
+            'id',
+            $present_users
+        ]);
+        $dataProvider->query->andWhere([
+            'not in',
+            'id',
+            $user_ids
+        ]);
+        return $this->render('non-consumers', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
