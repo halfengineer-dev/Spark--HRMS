@@ -196,6 +196,10 @@ $data = Consumer::today();
                 'consumer/list',
                 'id' => $model->id
             ]));
+            $this->context->addPanelUrl('Non-Consumers [' . $model->getNonConsumersCount() . ']', Url::toRoute([
+                    'consumer/non-consumers',
+                    'id' => $model->id
+                ]));
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
