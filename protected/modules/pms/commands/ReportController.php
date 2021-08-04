@@ -106,6 +106,14 @@ class ReportController extends TConsoleController
                 'u.type_id' => $department->id
             ]);
         }
+        // Except external users (having rank id = 1)
+        $query->joinWith('role as r');
+        $query->andWhere([
+            '!=',
+            'r.rank_id',
+            1
+        ]);
+        
         if (! empty($company_id)) {
             $query->andWhere([
                 'p.company_id' => $company_id
