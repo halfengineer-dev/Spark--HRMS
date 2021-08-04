@@ -104,7 +104,7 @@ $this->params['breadcrumbs'][] = [
                 'attribute' => 'full_name',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data . " " . $data->getIsPresent(true);
+                    return $data->linkify() . " " . $data->getIsPresent(true);
                 }
             ],
             [
