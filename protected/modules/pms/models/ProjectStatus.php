@@ -51,7 +51,7 @@ class ProjectStatus extends \app\components\TActiveRecord
     public $totalTime;
 
     public $avg_rate;
-    
+
     public $allowEmails = false;
 
     public function __toString()
@@ -484,7 +484,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                 case self::STATE_APPROVED:
                     if (! User::isAdmin() && $this->created_by_id == Yii::$app->user->id)
                         return false;
-                    if ($this->getUnapprovedGitMergesCount() > 0) {
+                    if ($this->project->git_enabled && $this->getUnapprovedGitMergesCount() > 0) {
                         $this->addError('title', 'Unmerged requests found on git');
                         return false;
                     }
@@ -514,9 +514,11 @@ class ProjectStatus extends \app\components\TActiveRecord
      */
     public function getApproval()
     {
-        $query = $this->createdBy->getTeamPendingProjectStatus()->andWhere([
+        $query = $this->createdBy->getTeamPendingProjectStatus()
+            ->andWhere([
             'date' => $this->date
-        ])->andWhere([
+        ])
+            ->andWhere([
             '!=',
             'created_by_id',
             $this->created_by_id
@@ -526,7 +528,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         }
         return true;
     }
-    
+
     public function todayProjectWorkTime()
     {
         $query = PmsTimer::find()->alias('m')
