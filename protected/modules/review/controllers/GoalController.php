@@ -627,6 +627,7 @@ class GoalController extends TController
         $output = self::Preview($id, true);
         $mpdf->WriteHTML($output);
         $mpdf->Output($filename, 'D');
+        exit();
     }
 
     /**
