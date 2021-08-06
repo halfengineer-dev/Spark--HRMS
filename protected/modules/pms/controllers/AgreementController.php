@@ -336,6 +336,7 @@ class AgreementController extends TController
         $mpdf = new TPdfWriter();
         $mpdf->WriteHTML($model->content);
         $mpdf->Output($model . '.pdf', 'D');
+        exit();
     }
 
     /**
