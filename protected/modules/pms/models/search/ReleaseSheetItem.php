@@ -1,13 +1,20 @@
 <?php
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\pms\models\search;
 
-use app\modules\pms\models\ReleaseSheetItem as ReleaseSheetItemModel;
+use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use app\modules\pms\models\ReleaseSheetItem as ReleaseSheetItemModel;
 
 /**
  * ReleaseSheetItem represents the model behind the search form about `app\modules\pms\models\ReleaseSheetItem`.
@@ -25,19 +32,15 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
             [
                 [
                     'id',
+                    'project_id',
+                    'milestone_id',
+                    'platform_id',
                     'type_id',
                     'state_id',
-                ],
-                'integer'
-            ],
-            [
-                [
-                    'release_date',
                     'created_by_id'
                 ],
-                'safe'
-            ],
-            [
+                'integer'
+            ],[
                 'project_id',
                 'integer',
                 'when' => function ($model) {
@@ -46,8 +49,10 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
             ],
             [
                 [
+                    'description',
                     'comment',
-                    'platform_id'
+                    'release_date',
+                    'client_date'
                 ],
                 'safe'
             ]
@@ -96,32 +101,40 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
         }
 
         $query->andFilterWhere([
-            'r.type_id' => $this->type_id,
-            'r.state_id' => $this->state_id,
-            'r.platform_id' => $this->platform_id
+            'project_id' => $this->project_id,
+            'milestone_id' => $this->milestone_id,
+            'platform_id' => $this->platform_id,
+            'type_id' => $this->type_id,
+            'state_id' => $this->state_id,
+            'created_by_id' => $this->created_by_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'r.id',
+            'id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'r.release_date',
+            'description',
+            $this->description
+        ])
+            ->andFilterWhere([
+            'like',
+            'comment',
+            $this->comment
+        ])
+            ->andFilterWhere([
+            'like',
+            'release_date',
             $this->release_date
         ])
             ->andFilterWhere([
             'like',
-            'cb.full_name',
-            $this->created_by_id
-        ])
-            ->andFilterWhere([
-            'like',
-            'r.comment',
-            $this->comment
+            'client_date',
+            $this->client_date
         ]);
-        if (is_numeric($this->project_id)) {
+if (is_numeric($this->project_id)) {
             $query->andFilterWhere([
                 'p.id' => $this->project_id
             ]);
@@ -132,7 +145,6 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
                 $this->project_id
             ]);
         }
-
         return $dataProvider;
     }
 }

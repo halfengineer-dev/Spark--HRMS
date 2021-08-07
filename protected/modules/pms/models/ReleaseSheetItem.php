@@ -1,13 +1,13 @@
 <?php
 /**
- *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  *
  * All Rights Reserved.
  * Proprietary and confidential :  All information contained herein is, and remains
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\pms\models;
 
@@ -20,18 +20,18 @@ use Yii;
  * This is the model class for table "tbl_pms_release_sheet_item".
  *
  * @property integer $id
+ * @property string $description
  * @property integer $project_id
  * @property integer $milestone_id
  * @property integer $platform_id
  * @property integer $type_id
  * @property integer $state_id
  * @property string $comment
- * @property integer $release_sheet_id
- * @property integer $release_date
- * @property integer $created_by_id === Related data ===
+ * @property string $release_date
+ * @property string $client_date
+ * @property integer $created_by_id
  * @property User $createdBy
  * @property Project $project
- * @property ReleaseSheet $releaseSheet
  */
 class ReleaseSheetItem extends \app\components\TActiveRecord
 {
@@ -114,8 +114,14 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
+            if (empty($this->release_date)) {
+                $this->release_date = date('Y-m-d');
+            }
+            if (empty($this->client_date)) {
+                $this->client_date = date('Y-m-d', strtotime('+1 day', strtotime($this->release_date)));
+            }
             if (empty($this->created_by_id)) {
-                $this->created_by_id = User::getCurrentUser();
+                $this->created_by_id = self::getCurrentUser();
             }
         } else {}
         return parent::beforeValidate();
@@ -139,6 +145,13 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return [
             [
                 [
+                    'description',
+                    'comment'
+                ],
+                'string'
+            ],
+            [
+                [
                     'project_id',
                     'release_date',
                     'created_by_id'
@@ -148,8 +161,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             [
                 [
                     'project_id',
-                    'platform_id',
                     'milestone_id',
+                    'platform_id',
                     'type_id',
                     'state_id',
                     'created_by_id'
@@ -158,7 +171,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'release_date'
+                    'client_date'
                 ],
                 'safe'
             ],
@@ -166,7 +179,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 [
                     'comment'
                 ],
-                'string'
+                'required',
+                'on' => "update"
             ],
             [
                 [
@@ -178,13 +192,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
-            ],
-            [
-                [
-                    'comment'
-                ],
-                'required',
-                'on' => "update"
             ],
             [
                 [
@@ -234,12 +241,15 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
+            'description' => Yii::t('app', 'Description'),
             'project_id' => Yii::t('app', 'Project'),
             'milestone_id' => Yii::t('app', 'Milestone'),
             'platform_id' => Yii::t('app', 'Platform'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'comment' => Yii::t('app', 'Comment'),
+            'release_date' => Yii::t('app', 'Release Date'),
+            'client_date' => Yii::t('app', 'Client Date'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
@@ -323,7 +333,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     {
         $relations = [];
 
-        $relations['id'] = [
+        $relations['feeds'] = [
             'feeds',
             'Feed',
             'model_id'
@@ -387,6 +397,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
+
         return true;
     }
 
@@ -423,50 +434,40 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     {
         $json = [];
         $json['id'] = $this->id;
+        $json['description'] = $this->description;
         $json['project_id'] = $this->project_id;
         $json['milestone_id'] = $this->milestone_id;
         $json['platform_id'] = $this->platform_id;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['comment'] = $this->comment;
-        $json['release_sheet_id'] = $this->release_sheet_id;
         $json['release_date'] = $this->release_date;
+        $json['client_date'] = $this->client_date;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
 
             if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
+                $relationData = array_map(function ($item) {
+                    return $item->asJson();
+                }, $list);
+
                 $json['createdBy'] = $relationData;
             } else {
-                $json['CreatedBy'] = $list;
+                $json['createdBy'] = $list;
             }
             // project
             $list = $this->project;
 
             if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
+                $relationData = array_map(function ($item) {
+                    return $item->asJson();
+                }, $list);
+
                 $json['project'] = $relationData;
             } else {
-                $json['Project'] = $list;
-            }
-            // releaseSheet
-
-            if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
-                $json['releaseSheet'] = $relationData;
-            } else {
-                $json['ReleaseSheet'] = $list;
+                $json['project'] = $list;
             }
         }
         return $json;
@@ -499,35 +500,47 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-
+            $model->loadDefaultValues();
+            $model->description = $faker->text;
             $model->project_id = 1;
             $model->milestone_id = 1;
             $model->platform_id = 1;
             $model->type_id = 0;
-            $model->state_id = 0;
-            $model->comment = \Helper::faker()->text;
-            $model->release_sheet_id = 1;
+            $model->state_id = $states[rand(0, count($states))];
+            $model->comment = $faker->text;
+            $model->release_date = \date('Y-m-d');
+            $model->client_date = \date('Y-m-d');
             $model->save();
         }
     }
 
     public static function addData($data)
     {
-        $faker = \Faker\Factory::create();
-        if (self::find()->count() != 0)
+        if (self::find()->count() != 0) {
             return;
+        }
+
+        $faker = \Faker\Factory::create();
         foreach ($data as $item) {
             $model = new self();
+            $model->loadDefaultValues();
+
+            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
 
             $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
+
+            $model->milestone_id = isset($item['milestone_id']) ? $item['milestone_id'] : 1;
 
             $model->platform_id = isset($item['platform_id']) ? $item['platform_id'] : 1;
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
 
-            $model->comment = isset($item['comment']) ? $item['comment'] : \Helper::faker()->text;
+            $model->comment = isset($item['comment']) ? $item['comment'] : $faker->text;
 
+            $model->release_date = isset($item['release_date']) ? $item['release_date'] : \date('Y-m-d');
+
+            $model->client_date = isset($item['client_date']) ? $item['client_date'] : \date('Y-m-d');
             $model->save();
         }
     }

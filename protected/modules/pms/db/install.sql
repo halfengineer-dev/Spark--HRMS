@@ -327,13 +327,15 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_team` (
 DROP TABLE IF EXISTS `tbl_pms_release_sheet_item`;
 CREATE TABLE IF NOT EXISTS `tbl_pms_release_sheet_item` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
+  `description` text COLLATE utf8mb4_unicode_ci,
   `project_id` int(11) NOT NULL,
   `milestone_id` int(11) DEFAULT NULL,
   `platform_id` int(11) DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `comment` text COLLATE utf8mb4_unicode_ci,
-  `release_sheet_id` int(11) NOT NULL,
+  `release_date` date NOT NULL,
+  `client_date` date NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_release_sheet_item_project_id` (`project_id`),

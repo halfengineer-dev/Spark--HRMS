@@ -1,13 +1,13 @@
 <?php
 /**
- *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  *
  * All Rights Reserved.
  * Proprietary and confidential :  All information contained herein is, and remains
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\pms\controllers;
 
@@ -15,19 +15,19 @@ use app\components\TActiveForm;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\Department;
+use app\models\EmailQueue;
+use app\models\User;
+use app\modules\attendance\models\Holiday;
+use app\modules\pms\models\Platform;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheetItem;
+use app\modules\pms\models\Team;
 use app\modules\pms\models\search\ReleaseSheetItem as ReleaseSheetItemSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\models\Department;
-use app\components\helpers\TEmailTemplateHelper;
-use app\models\EmailQueue;
-use yii\data\ActiveDataProvider;
-use app\models\User;
-use app\modules\pms\models\Team;
-use app\modules\attendance\models\Holiday;
 
 /**
  * ReleaseSheetItemController implements the CRUD actions for ReleaseSheetItem model.
@@ -47,8 +47,7 @@ class ReleaseSheetItemController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete',
-                            'mass'
+                            'delete'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -99,13 +98,12 @@ class ReleaseSheetItemController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($id = null)
+    public function actionIndex()
     {
         $searchModel = new ReleaseSheetItemSearch();
-        $params = Yii::$app->request->queryParams;
-        $dataProvider = $searchModel->search($params);
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->pagination = false;
-        $this->updateMenuItems($searchModel);
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -347,14 +345,14 @@ class ReleaseSheetItemController extends TController
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
-            'project_id' => Project::class
+            'project_id' => Project::class,
+            'platform_id' => Platform::class
         ]);
-        $post = Yii::$app->request->post();
-        if (Yii::$app->request->isAjax && $model->load($post)) {
-            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-
         if ($model->load($post)) {
             $holiday = Holiday::find()->where([
                 'day' => $model->release_date
@@ -364,7 +362,7 @@ class ReleaseSheetItemController extends TController
             ])
                 ->one();
             if ($holiday) {
-                Yii::$app->session->setFlash('error', "There exist Holiday for the date: $model->release_date");
+                Yii::$app->session->setFlash('error', "There is Holiday on the date: $model->release_date");
                 return $this->render('add', [
                     'model' => $model
                 ]);
@@ -390,19 +388,21 @@ class ReleaseSheetItemController extends TController
     {
         $model = $this->findModel($id);
         $model->scenario = 'update';
-        $post = Yii::$app->request->post();
-        if (Yii::$app->request->isAjax && $model->load($post)) {
-            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
             $holiday = Holiday::find()->where([
                 'day' => $model->release_date
-            ])->andWhere([
+            ])
+                ->andWhere([
                 'is_working' => Holiday::IS_NOT_WORKING
-            ])->one();
+            ])
+                ->one();
             if ($holiday) {
-                Yii::$app->session->setFlash('error', "There exist Holiday for the date: $model->release_date");
+                Yii::$app->session->setFlash('error', "There is Holiday on the date: $model->release_date");
                 return $this->render('update', [
                     'model' => $model
                 ]);
@@ -417,28 +417,36 @@ class ReleaseSheetItemController extends TController
         ]);
     }
 
+    /**
+     * Clone an existing ReleaseSheetItem model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
     public function actionClone($id)
     {
         $old = $this->findModel($id);
 
         $model = new ReleaseSheetItem();
         $model->loadDefaultValues();
-
         $model->state_id = ReleaseSheetItem::STATE_PENDING;
 
+        // $model->id = $old->id;
+        $model->description = $old->description;
         $model->project_id = $old->project_id;
-
         $model->milestone_id = $old->milestone_id;
-
         $model->platform_id = $old->platform_id;
-
         $model->type_id = $old->type_id;
-
+        // $model->state_id = $old->state_id;
         $model->comment = $old->comment;
+        $model->release_date = $old->release_date;
+        $model->client_date = $old->client_date;
+        // $model->created_by_id = $old->created_by_id;
 
-        $post = Yii::$app->request->post();
-        if (Yii::$app->request->isAjax && $model->load($post)) {
-            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -461,7 +469,7 @@ class ReleaseSheetItemController extends TController
     {
         $model = $this->findModel($id);
 
-        if (Yii::$app->request->post()) {
+        if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
                 'index'
@@ -470,18 +478,6 @@ class ReleaseSheetItemController extends TController
         return $this->render('delete', [
             'model' => $model
         ]);
-    }
-
-    public function actionMass($action = 'delete')
-    {
-        Yii::$app->response->format = 'json';
-        $response['status'] = 'NOK';
-
-        $status = ReleaseSheetItem::massDelete('delete');
-        if ($status == true) {
-            $response['status'] = 'OK';
-        }
-        return $response;
     }
 
     /**
@@ -500,7 +496,7 @@ class ReleaseSheetItemController extends TController
         if ($truncate) {
             ReleaseSheetItem::truncate();
         }
-        Yii::$app->session->setFlash('success', 'ReleaseSheetItem Cleared !!!');
+        \Yii::$app->session->setFlash('success', 'ReleaseSheetItem Cleared !!!');
         return $this->redirect([
             'index'
         ]);
@@ -529,7 +525,7 @@ class ReleaseSheetItemController extends TController
 
     protected function updateMenuItems($model = null)
     {
-        switch (Yii::$app->controller->action->id) {
+        switch (\Yii::$app->controller->action->id) {
             case 'today':
             case 'add':
                 {
@@ -564,7 +560,7 @@ class ReleaseSheetItemController extends TController
                             'clear'
                         ],
                         'htmlOptions' => [
-                            'data-confirm' => "Are you sure to delete all items?"
+                            'data-confirm' => "Are you sure to delete these items?"
                         ],
                         'visible' => User::isAdmin()
                     ];
@@ -603,15 +599,12 @@ class ReleaseSheetItemController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
+                        $this->menu['clone'] = [
+                            'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ]
+                            'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
-                        );
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

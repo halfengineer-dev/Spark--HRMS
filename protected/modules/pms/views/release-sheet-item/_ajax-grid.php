@@ -1,9 +1,8 @@
 <?php
 use app\components\grid\TGridView;
-use yii\widgets\Pjax;
-use app\models\User;
 use yii\helpers\Html;
-use yii\helpers\Url;
+use yii\grid\GridView;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -13,68 +12,57 @@ use yii\helpers\Url;
 
 ?>
 
-            <?php Pjax::begin(['id'=>'release-sheet-item-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-                <?php
+<?php
+if (! empty($menu))
+    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+?>
 
-                echo TGridView::widget([
-                    'id' => 'release-sheet-item-ajax-grid-view',
-                    'dataProvider' => $dataProvider,
-                    'filterModel' => $searchModel,
-                    'showFooter' => true,
-                    'tableOptions' => [
-                        'class' => 'table table-bordered'
-                    ],
-                    'columns' => [
-                        // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
-                        // 'id',
-                        'release_date:date',
-                        [
-                            'attribute' => 'Manager',
-                            'format' => 'html',
-                            'value' => function ($data) {
-                            return $data->project->manager . $data->project->manager->getPresent();
-                            }
-                        ],
-                        [
-                            'attribute' => 'project_id',
-                            'format' => 'raw',
-                            'value' => function ($data) {
-                                return $data->getRelatedDataLink('project_id', true);
-                            }
-                        ],
-                        [
-                            'attribute' => 'Project State',
-                            'format' => 'raw',
-                            'value' => function ($data) {
-                                return $data->project->state;
-                            }
-                        ],
 
-                        [
-                            'attribute' => 'platform_id',
-                            'format' => 'raw',
-                            'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
-                            'value' => function ($data) {
-                                return $data->getRelatedDataLink('platform_id');
-                            }
-                        ],
-                        [
-                            'attribute' => 'type_id',
-                            'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
-                            'value' => function ($data) {
-                                return $data->getType();
-                            }
-                        ],
-                        [
-                            'attribute' => 'state_id',
-                            'format' => 'raw',
-                            'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
-                            'value' => function ($data) {
-                                return $data->getStateBadge();
-                            }
-                        ],
-                        [
+<?php Pjax::begin(['id'=>'release-sheet-item-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+    <?php
+
+echo TGridView::widget([
+        'id' => 'release-sheet-item-ajax-grid-view',
+        'dataProvider' => $dataProvider,
+        'filterModel' => $searchModel,
+        'tableOptions' => [
+            'class' => 'table table-bordered'
+        ],
+        'columns' => [
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+
+            'id',
+            /* 'description:html',*/
+            [
+                'attribute' => 'project_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('project_id');
+                }
+            ],
+            /* 'milestone_id',*/
+            /* [
+				'attribute' => 'platform_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('platform_id');  },
+				],*/
+            [
+                'attribute' => 'type_id',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+                                  [
                             'attribute' => 'testing_count',
                             'value' => function ($data) {
                                 return $data->testingcount;
@@ -111,14 +99,11 @@ use yii\helpers\Url;
                                 return $data->getReleaseTime();
                             }
                         ],
-                        [
-                            'class' => 'app\components\TActionColumn',
-                            'header' => '<a>Actions</a>'
-                        ]
-                    ]
-                ]);
-                ?>
-            <?php Pjax::end(); ?>
 
-
+            [
+                'class' => 'app\components\TActionColumn',
+                'header'=>'<a>Actions</a>'],
+        ],
+    ]); ?>
+<?php Pjax::end(); ?>
 

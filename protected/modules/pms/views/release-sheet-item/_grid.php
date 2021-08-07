@@ -1,8 +1,5 @@
 <?php
 use app\components\grid\TGridView;
-use app\models\User;
-use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -12,11 +9,11 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_release-sheet-item-grid"])?>
-<?php Pjax::begin(['id'=>'release-sheet-item-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+
+<?php Pjax::begin(['id'=>'release-sheet-item-pjax-grid']); ?>
     <?php
 
-    echo TGridView::widget([
+echo TGridView::widget([
         'id' => 'release-sheet-item-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -25,13 +22,9 @@ use yii\widgets\Pjax;
         ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
 
             'id',
+            /* 'description:html',*/
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
@@ -47,7 +40,11 @@ use yii\widgets\Pjax;
                 return isset($data->milestone) ? $data->milestone : '';
                 }
                 ],
-            /* 'platform_id',*/
+            /* [
+				'attribute' => 'platform_id',
+				'format'=>'raw',
+				'value' => function ($data) { return $data->getRelatedDataLink('platform_id');  },
+				],*/
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -63,7 +60,9 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
-            'release_date:date',
+            /* 'comment:html',*/
+             'release_date:date',
+             'client_date:date',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -80,32 +79,3 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_release-sheet-item-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#release-sheet-item-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['release-sheet-item/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#release-sheet-item-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
-
