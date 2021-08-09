@@ -101,37 +101,37 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
         }
 
         $query->andFilterWhere([
-            'project_id' => $this->project_id,
-            'milestone_id' => $this->milestone_id,
-            'platform_id' => $this->platform_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id
+            'r.project_id' => $this->project_id,
+            'r.milestone_id' => $this->milestone_id,
+            'r.platform_id' => $this->platform_id,
+            'r.type_id' => $this->type_id,
+            'r.state_id' => $this->state_id,
+            'r.created_by_id' => $this->created_by_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'r.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'description',
+            'r.description',
             $this->description
         ])
             ->andFilterWhere([
             'like',
-            'comment',
+            'r.comment',
             $this->comment
         ])
             ->andFilterWhere([
             'like',
-            'release_date',
+            'r.release_date',
             $this->release_date
         ])
             ->andFilterWhere([
             'like',
-            'client_date',
+            'r.client_date',
             $this->client_date
         ]);
 if (is_numeric($this->project_id)) {

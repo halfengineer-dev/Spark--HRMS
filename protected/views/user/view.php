@@ -108,7 +108,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                          * 'password',
                          * 'date_of_birth:date',
                          */
-                        'gender',
+                        [
+                            'attribute' => 'gender',
+                            'format' => 'raw',
+                            'value' => ($model->profile) ? $model->profile->genderType : 'Male'
+                        ],
+                        
                        /*   * 'about_me',
                          * 'contact_no',
                          * 'address',

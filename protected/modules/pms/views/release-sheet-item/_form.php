@@ -40,7 +40,7 @@ echo $form->errorSummary($model);
                                 ]
                             ])?>
                               <?php
-
+                              if(User::hasRankGreaterThan(9000)){
                             echo $form->field($model, 'client_date')->widget(yii\jui\DatePicker::class, [
                                 // 'dateFormat' => 'php:Y-m-d',
                                 'options' => [
@@ -52,7 +52,8 @@ echo $form->errorSummary($model);
                                     'changeMonth' => true,
                                     'changeYear' => true
                                 ]
-                            ])?>
+                            ]);
+                              }?>
                                                           
                               <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions(), ['prompt' => '']) ?>
                               <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => ''])  ?>

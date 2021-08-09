@@ -15,6 +15,7 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\qa\models\Request;
 use Yii;
+use app\modules\gitlab\models\Merge;
 
 /**
  * This is the model class for table "tbl_pms_release_sheet_item".
@@ -369,7 +370,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $query = Task::find()->where([
             'project_id' => $this->project_id
         ])->orderBy('state_id ASC');
-
         return $query;
     }
 
@@ -673,5 +673,51 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $hours = floor($query->sum('actual_time') / 3600);
 
         return $hours;
+    }
+
+    /**
+     * Returns test-requests created between last and current releases
+     */
+    public function getReleaseTestRequests()
+    {
+        $last_release = $this->getLastRelease();
+
+        $start_date = $last_release ? date('Y-m-d', strtotime($last_release->release_date)) : date('Y-m-d', strtotime('-30 days'));
+
+        $query = Request::find()->where([
+            'project_id' => $this->project_id
+        ]);
+
+        $query->andWhere([
+            'between',
+            'DATE(created_on)',
+            $start_date,
+            $this->release_date
+        ]);
+        $query->andWhere([
+            'platform_id' => $this->platform_id
+        ]);
+        return $query;
+    }
+
+    /**
+     * Returns merge counts created between last and current releases
+     */
+    public function getMergeCount()
+    {
+        $last_release = $this->getLastRelease();
+
+        $start_date = $last_release ? date('Y-m-d', strtotime($last_release->release_date)) : date('Y-m-d', strtotime('-30 days'));
+
+        $query = Merge::find()->where([
+            'git_project_id' => $this->project_id
+        ]);
+        $query = $query->andWhere([
+            'between',
+            'created_on',
+            $start_date,
+            $this->release_date
+        ]);
+        return $query->count();
     }
 }
