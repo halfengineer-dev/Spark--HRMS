@@ -36,8 +36,9 @@ use yii\helpers\Html;
 </div>
 	<div class="col-md-3">
 
+ 			<?php echo $form->field($model, 'amount')->textInput()  ?>
+ 
 			 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-
 		
             <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>	
