@@ -21,6 +21,7 @@ use Yii;
  * @property string $title
  * @property string $content
  * @property integer $employee_id
+ * @property string $amount
  * @property integer $type_id
  * @property integer $state_id
  * @property string $remark
@@ -54,12 +55,18 @@ class Award extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
 
+    const STATE_APPROVED = 3;
+
+    const STATE_COMPLETED = 4;
+
     public static function getStateOptions()
     {
         return [
             self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DELETED => "Deleted",
+            self::STATE_APPROVED => "Approved",
+            self::STATE_COMPLETED => "Completed"
         ];
     }
 
@@ -74,7 +81,9 @@ class Award extends \app\components\TActiveRecord
         $list = [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DELETED => "danger",
+            self::STATE_APPROVED => "primary",
+            self::STATE_COMPLETED => "success"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -86,7 +95,9 @@ class Award extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => "Deactivate",
             self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_DELETED => "Delete",
+            self::STATE_APPROVED => "Approved",
+            self::STATE_COMPLETED => "Completed"
         ];
     }
 
@@ -132,7 +143,8 @@ class Award extends \app\components\TActiveRecord
             [
                 [
                     'content',
-                    'remark'
+                    'remark',
+                    'amount'
                 ],
                 'string'
             ],
@@ -225,6 +237,7 @@ class Award extends \app\components\TActiveRecord
             'title' => Yii::t('app', 'Title'),
             'content' => Yii::t('app', 'Content'),
             'employee_id' => Yii::t('app', 'Employee'),
+            'amount' => Yii::t('app', 'Amount'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'remark' => Yii::t('app', 'Remark'),
@@ -325,6 +338,7 @@ class Award extends \app\components\TActiveRecord
         $json['title'] = $this->title;
         $json['content'] = $this->content;
         $json['employee_id'] = $this->employee_id;
+        $json['amount'] = $this->amount;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['remark'] = $this->remark;
@@ -416,7 +430,7 @@ class Award extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
@@ -424,7 +438,7 @@ class Award extends \app\components\TActiveRecord
         }
         return parent::isAllowed();
     }
-    
+
     public function getSimilar()
     {
         $query = self::find()->where([

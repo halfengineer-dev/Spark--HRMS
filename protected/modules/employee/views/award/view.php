@@ -40,6 +40,11 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('type_id'),
 			],
+            [
+                'attribute' => 'amount',
+                'format'=>'raw',
+                'value' => $model->amount,
+            ],
            /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',

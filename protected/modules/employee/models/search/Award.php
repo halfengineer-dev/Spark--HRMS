@@ -38,7 +38,8 @@ class Award extends AwardModel
                     'type_id',
                     'content',
                     'remark',
-                    'created_on'
+                    'created_on',
+                    'amount'
                 ],
                 'safe'
             ]
@@ -88,7 +89,8 @@ class Award extends AwardModel
         }
 
         $query->andFilterWhere([
-            'a.state_id' => $this->state_id
+            'a.state_id' => $this->state_id,
+            'a.amount' => $this->amount
         ]);
 
         $query->andFilterWhere([
