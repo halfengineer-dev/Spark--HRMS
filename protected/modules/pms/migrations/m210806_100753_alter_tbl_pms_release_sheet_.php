@@ -21,7 +21,7 @@ class m210806_100753_alter_tbl_pms_release_sheet_ extends Migration
     {
         $table = Yii::$app->db->schema->getTableSchema('{{%pms_release_sheet_item}}');
         if (! isset($table->columns['client_date'])) {
-            $this->execute("ALTER TABLE `pms_release_sheet_item` ADD `client_date` date DEFAULT null AFTER `release_date`;");
+            $this->execute("ALTER TABLE `tbl_pms_release_sheet_item` ADD `client_date` date DEFAULT null AFTER `release_date`;");
         }
         if (! isset($table->columns['description'])) {
             $this->execute("ALTER TABLE `tbl_pms_release_sheet_item` ADD `description` TEXT NULL AFTER `id`;");
