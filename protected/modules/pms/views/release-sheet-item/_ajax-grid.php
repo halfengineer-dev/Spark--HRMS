@@ -22,7 +22,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'release-sheet-item-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'release-sheet-item-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -42,11 +42,13 @@ echo TGridView::widget([
                 }
             ],
             /* 'milestone_id',*/
-            /* [
-				'attribute' => 'platform_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('platform_id');  },
-				],*/
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('platform_id');
+                }
+            ],
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -62,48 +64,55 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-                                  [
-                            'attribute' => 'testing_count',
-                            'value' => function ($data) {
-                                return $data->testingcount;
-                            }
-                        ],
+            [
+                'attribute' => 'testing_count',
+                'value' => function ($data) {
+                    return $data->getReleaseTestRequests()->count();
+                }
+            ],
 
-                        [
-                            'class' => 'app\components\grid\TSumColumn',
-                            'attribute' => 'Project Tasks',
-                            'format' => 'raw',
-                            'value' => function ($data) {
-                                return $data->getProjectTasksQuery()->count();
-                            }
-                        ],
-                        [
-                            'attribute' => 'mergeCount',
-                            'value' => function ($data) {
-                                return $data->project->getUnapprovedGitMergesCount();
-                            }
-                        ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'attribute' => 'Project Tasks',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getProjectTasksQuery()->count();
+                }
+            ],
+            [
+                'attribute' => 'mergeCount',
+                'value' => function ($data) {
+                    return $data->getMergeCount();
+                }
+            ],
 
-                        'comment:html',
-
-                        [
-                            'label' => 'Last Release',
-                            'value' => function ($data) {
-                                return $data->getLastRelease();
-                            }
-                        ],
-                        [
-                            'class' => 'app\components\grid\TSumColumn',
-                            'label' => 'Work Done (Hr)',
-                            'value' => function ($data) {
-                                return $data->getReleaseTime();
-                            }
-                        ],
+            'comment:html',
+            [
+                'label' => 'Release Date',
+                'value' => function ($data) {
+                return $data->release_date;
+                }
+                ],
+            [
+                'label' => 'Last Release',
+                'value' => function ($data) {
+                    return $data->getLastRelease();
+                }
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'label' => 'Work Done (Hr)',
+                'value' => function ($data) {
+                    return $data->getReleaseTime();
+                }
+            ],
 
             [
                 'class' => 'app\components\TActionColumn',
-                'header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 
