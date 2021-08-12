@@ -2,6 +2,7 @@
 use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -43,7 +44,8 @@ echo TGridView::widget([
                 'format' => 'raw',
                 'value' => function ($data) {
                 return $data->getFinalRating();
-                }
+                },
+                'visible' => User::hasDepartment('HR')
                 ],
             /* 'comments:html',*/
             [
