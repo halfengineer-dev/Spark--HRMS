@@ -26,6 +26,10 @@ if (! empty($menu))
         'id' => 'release-sheet-item-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'showFooter' => true,
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
+        ],
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
