@@ -83,11 +83,12 @@ class Goal extends \app\components\TActiveRecord
         if (User::hasDepartment('HR')) {
             return true;
         }
-        if (User::hasRankGreaterThan('100')) {
-            return true;
-        }
         if ($this->hasAttribute('manager_id')) {
             return ($this->manager_id == Yii::$app->user->id);
+        }
+        
+        if (User::hasRankGreaterThan('100') && $this->user_id == \Yii::$app->user->identity->id) {
+            return true;
         }
 
         return parent::isAllowed();

@@ -60,7 +60,8 @@ echo \app\components\TDetailView::widget([
         [
             'attribute' => 'final_rating',
             'format' => 'raw',
-            'value' =>  ($model->final_rating != 0) ? $model->final_rating : $model->getFinalRating()
+            'value' =>  ($model->final_rating != 0) ? $model->final_rating : $model->getFinalRating(),
+            'visible' => User::hasDepartment('HR')
         ],
         'comments:html',
         [
