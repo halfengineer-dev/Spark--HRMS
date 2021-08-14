@@ -17,15 +17,18 @@ use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\Department;
+use app\models\EmailQueue;
 use app\models\User;
+use app\modules\emailreader\models\OutgoingServer;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
+use app\modules\employee\models\ReplyForm;
+use app\modules\employee\models\Template;
 use app\modules\employee\models\search\Relieve as RelieveSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\httpclient\Client;
 
 /**
  * RelieveController implements the CRUD actions for Relieve model.
@@ -62,7 +65,9 @@ class RelieveController extends TController
                             'update',
                             'ajax',
                             'view',
-                            'feedback'
+                            'feedback',
+                            'select-account',
+                            'send-email'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -300,6 +305,83 @@ class RelieveController extends TController
     }
 
     /**
+     * Sends Exit confirmation mail to Employee
+     *
+     * @param integer $id
+     * @return array|array[]|\yii\web\Response|string
+     */
+    public function actionSelectAccount($id)
+    {
+        $model = $this->findModel($id);
+        $reply = new ReplyForm();
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $reply->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($reply);
+        }
+        if ($reply->load($post)) {
+
+            return $this->redirect([
+                'send-email',
+                'id' => $model->id,
+                'eid' => $reply->emailAccount,
+                't' => $reply->template_id
+            ]);
+        }
+        $this->updateMenuItems($model);
+        return $this->render('select-account', [
+            'model' => $model,
+            'reply' => $reply
+        ]);
+    }
+
+    /**
+     * Sends Exit confirmation mail to Employee
+     *
+     * @param integer $id
+     * @return array|array[]|\yii\web\Response|string
+     */
+    public function actionSendEmail($id, $eid, $t = null)
+    {
+        $model = $this->findModel($id);
+
+        $reply = new ReplyForm();
+
+        if ($t != null) {
+            $template = Template::findOne($t);
+            $reply->body = $model->updateContent($template);
+            $reply->subject = $template->title;
+        }
+        $reply->emailAccount = OutgoingServer::getEmailAccount($eid);
+        $reply->email = $model->employee->private_email;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $reply->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($reply);
+        }
+
+        if ($reply->load($post)) {
+            EmailQueue::add([
+                'subject' => $reply->subject,
+                'from' => OutgoingServer::findByEmail($reply->emailAccount),
+                'to' => $reply->email,
+                'html' => $reply->body
+            ], true);
+            Yii::$app->session->setFlash('success', 'Confirmation Email sent successfully.');
+            return $this->redirect([
+                'view',
+                'id' => $model->id
+            ]);
+        }
+        $this->updateMenuItems($model);
+        return $this->render('send-email', [
+            'model' => $model,
+            'reply' => $reply
+        ]);
+    }
+
+    /**
      * Finds the Relieve model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
      *
@@ -394,6 +476,13 @@ class RelieveController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+
+                        $this->menu['send-email'] = [
+                            'label' => '<span class="glyphicon glyphicon-send"></span> Email',
+                            'title' => Yii::t('app', 'Send Confirmation Email'),
+                            'url' => $model->getUrl('select-account')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['feedback'] = [
                             'label' => '<span class="glyphicon glyphicon-star"></span>',
                             'title' => Yii::t('app', 'employeepast feedback'),

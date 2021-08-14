@@ -15,6 +15,8 @@ use app\models\User;
 use app\modules\employee\Module;
 use Yii;
 use yii\httpclient\Client;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
 
 /**
  * This is the model class for table "tbl_employee_relieve".
@@ -541,11 +543,51 @@ class Relieve extends \app\components\TActiveRecord
         ]);
 
         $response = $request->send();
-        
+
         if (! $response->isOk) {
             self::log($response->content);
             return false;
         }
         return true;
+    }
+
+    public static function getTemplateOptions()
+    {
+        return ArrayHelper::map(Template::findActive()->all(), 'id', 'title');
+    }
+
+    public function updateContent($template)
+    {
+        return preg_replace_callback('/{(\w+)}/', function ($matches) {
+            $name = $matches[1];
+            if ($this->hasProperty($name)) {
+                return $this->{$name};
+            }
+            return $name;
+        }, $template->content);
+    }
+
+    public function getfull_name()
+    {
+        return $this->employee->full_name;
+    }
+
+    public function getRelievingDate()
+    {
+        return date('j<\s\up>S</\s\up>  F Y', strtotime($this->last_working_date));
+    }
+
+    public function getdesignation()
+    {
+        $user = User::findOne([
+            'id' => $this->employee_id
+        ]);
+        if ($user != null) {
+            $salary = $user->lastSalary();
+            if ($salary != null && $user->profile->designation != null) {
+                return Html::encode($user->profile->designation);
+            }
+        }
+        return $user->profile->designation;
     }
 }

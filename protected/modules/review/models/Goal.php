@@ -83,14 +83,12 @@ class Goal extends \app\components\TActiveRecord
         if (User::hasDepartment('HR')) {
             return true;
         }
-        if ($this->hasAttribute('manager_id')) {
-            return ($this->manager_id == Yii::$app->user->id);
-        }
-        
         if (User::hasRankGreaterThan('100') && $this->user_id == \Yii::$app->user->identity->id) {
             return true;
         }
-
+        if ($this->hasAttribute('manager_id')) {
+            return ($this->manager_id == Yii::$app->user->id);
+        }
         return parent::isAllowed();
     }
 
@@ -1264,7 +1262,7 @@ class Goal extends \app\components\TActiveRecord
                 $in_hand = round($active_package->in_hand + ($percent / 100 * $active_package->in_hand));
             }
             if ($in_hand >= 20600) {
-                $model->gross = (int) ($in_hand + 200)  + (($active_package->insurance != 0) ? $active_package->insurance : 300);
+                $model->gross = (int) ($in_hand + 200) + (($active_package->insurance != 0) ? $active_package->insurance : 300);
             }
             if ($gross_amount != 0) {
                 $model->gross = $gross_amount;
