@@ -14,6 +14,7 @@ use yii\data\ActiveDataProvider;
  */
 class ProjectStatus extends ProjectStatusModel
 {
+    public $department_id;
 
     /**
      *
@@ -27,7 +28,8 @@ class ProjectStatus extends ProjectStatusModel
                     'id',
                     'work_time',
                     'state_id',
-                    'type_id'
+                    'type_id',
+                    'department_id'
                 ],
                 'integer'
             ],
@@ -102,7 +104,8 @@ class ProjectStatus extends ProjectStatusModel
         $query->andFilterWhere([
             't.work_time' => $this->work_time,
             't.state_id' => $this->state_id,
-            't.type_id' => $this->type_id
+            't.type_id' => $this->type_id,
+            'c.type_id' => $this->department_id
         ]);
 
         $query->andFilterWhere([
@@ -157,7 +160,6 @@ class ProjectStatus extends ProjectStatusModel
             'c.full_name',
             $this->created_by_id
         ]);
-
         return $dataProvider;
     }
 }

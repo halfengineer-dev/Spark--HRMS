@@ -64,6 +64,10 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (User::isAdmin()) {
             return true;
         }
+        
+        if(User::hasRankGreaterThan(5000) && User::hasDepartment('HR')){
+            return true;
+        }
 
         if (User::hasRankGreaterThan(5000) && $this->createdBy->department->type_id == Yii::$app->user->identity->department->type_id)
             return true;

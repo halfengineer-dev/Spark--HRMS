@@ -414,7 +414,7 @@ class RequestController extends TController
 
         $model->progress_id = $old->progress_id;
 
-        $model->check_date = $old->check_date;
+//        $model->check_date = $old->check_date;
 
         $model->start_date = $old->start_date;
 

@@ -408,7 +408,7 @@ class ReleaseSheetItemController extends TController
                 ]);
             }
             if ($model->save()) {
-                return $this->redirect($model->project->getUrl());
+                return $this->redirect($model->getUrl());
             }
         }
         $this->updateMenuItems($model);

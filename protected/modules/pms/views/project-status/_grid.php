@@ -87,8 +87,9 @@ if (User::isAdmin()) {
                 }
             ],
             [
-                'attribute' => 'created_by_id',
-                // 'format' => 'raw',
+                'attribute' => 'department_id',
+                'label' => 'Department',
+                'filter' => User::getDepartmentOptions(),
                 'value' => 'createdBy.department'
             ],
             [
