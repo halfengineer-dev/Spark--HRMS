@@ -45,27 +45,27 @@ class ClientController extends TController
                             'mass',
                             'active',
                             'spend',
-                            'country'
-                        ],
-                        'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
-                    ],
-                    [
-                        'actions' => [
-                            'index',
-                            'add',
-                            'view',
+                            'country',
                             'update',
                             'clone',
-                            'ajax'
+                            'index'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isAdmin();
+                        return User::isAdmin();
                         }
-                    ]
+                     ],
+                     [
+                            'actions' => [
+                                'add',
+                                'view',
+                                'ajax'
+                            ],
+                            'allow' => true,
+                            'matchCallback' => function () {
+                            return User::hasRankGreaterThan(10000);
+                            }
+                     ]
                 ]
             ]
         ];

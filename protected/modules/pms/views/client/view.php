@@ -2,6 +2,7 @@
 use app\base\BasePageHeader;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Client */
 
@@ -35,9 +36,24 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             // 'name',
-            'email:email',
-            'phone',
-            'alternate_email:email',
+            [
+                'attribute' => 'email',
+                'format' => 'email',
+                'value' => $model->email,
+                'visible' => User::isAdmin()
+            ],
+            [
+                'attribute' => 'phone',
+                'format' => 'raw',
+                'value' => $model->phone,
+                'visible' => User::isAdmin()
+            ],
+            [
+                'attribute' => 'alternate_email',
+                'format' => 'email',
+                'value' => $model->alternate_email,
+                'visible' => User::isAdmin()
+            ],
             'company_name',
             'skype_id',
             'address',

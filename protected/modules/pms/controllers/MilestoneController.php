@@ -23,6 +23,7 @@ use app\modules\pms\models\search\Milestone as MilestoneSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\search\Task;
 
 /**
  * MilestoneController implements the CRUD actions for Milestone model.
@@ -61,11 +62,12 @@ class MilestoneController extends TController
                             '>=9000'
                         ]
                     ],
-                   
+
                     [
                         'actions' => [
                             'view',
-                            'index'
+                            'index',
+                            'tasks'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -318,6 +320,25 @@ class MilestoneController extends TController
         \Yii::$app->session->setFlash('success', 'Milestone Cleared !!!');
         return $this->redirect([
             'index'
+        ]);
+    }
+
+    /**
+     * Renders the ajax-grid for Milestone tasks
+     * @param integer $id
+     * @return string
+     */
+    public function actionTasks($id)
+    {
+        $searchModel = new Task();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'milestone_id' => $id
+        ]);
+        $this->updateMenuItems();
+        return $this->render('@app/modules/pms/views/task/_ajax-grid', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 

@@ -2,6 +2,7 @@
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Milestone */
 
@@ -44,7 +45,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             'code',
-         
+
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
@@ -61,7 +62,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'visible' => User::hasRankGreaterThan(9000),
                 'value' => $model->amountCurrency
             ],
-            
+
             'is_extended:boolean',
             'planned_start_date:date',
             'planned_end_date:date',
@@ -73,7 +74,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'label' => 'Actual Time',
                 'format' => 'raw',
                 'visible' => User::hasRankGreaterThan(9000),
-                'value' => \Yii::$app->formatter->asHours($model->getTask()->sum('actual_time'))
+                'value' => \Yii::$app->formatter->asHours($model->getTask()
+                    ->sum('actual_time'))
             ],
             /* [
 			'attribute' => 'state_id',
@@ -113,7 +115,10 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Task', 'task', 'Task', $model /* ,null,true */);
+$this->context->addPanelUrl('Tasks [' . $model->getTask()->count() . ']', Url::toRoute([
+    '/pms/milestone/tasks',
+    'id' => $model->id
+]));
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model);
 $this->context->addPanel('Releases', 'releases', 'Release-sheet-item', $model, null, false);

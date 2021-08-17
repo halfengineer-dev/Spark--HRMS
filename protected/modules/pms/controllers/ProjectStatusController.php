@@ -59,6 +59,15 @@ class ProjectStatusController extends TController
                     ],
                     [
                         'actions' => [
+                            'index'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasDepartment('HR') && User::hasRankGreaterThan(5000);
+                        }
+                    ],
+                    [
+                        'actions' => [
                             'verify-status',
                             'verify-project'
                         ],
@@ -333,7 +342,7 @@ class ProjectStatusController extends TController
                 $model->addError('work_time', 'Work Time Should Not Be 00:00');
             }
             // Check only if time_tracker_required is true
-            if(isset($project->time_tracker_required) && $project->time_tracker_required){
+            if (isset($project->time_tracker_required) && $project->time_tracker_required) {
                 if (Yii::$app->user->identity->department->type_id == 0 && ($minute - $work_time) > 30 * 60) {
                     // allow only 30 minutes extention
                     if (! User::hasRankGreaterThan(5000)) {
