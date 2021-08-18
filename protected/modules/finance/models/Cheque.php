@@ -289,7 +289,7 @@ class Cheque extends \app\components\TActiveRecord
             'expense_id' => Yii::t('app', 'Expense'),
             'date' => Yii::t('app', 'Date'),
             'content' => Yii::t('app', 'Content'),
-            'check_no' => Yii::t('app', 'Check No'),
+            'check_no' => Yii::t('app', 'Cheque No'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),

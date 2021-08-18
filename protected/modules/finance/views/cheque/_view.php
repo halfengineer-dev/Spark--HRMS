@@ -26,51 +26,51 @@ $split_day = str_split($day, 1);
 ?>
 
 <div
-	style="position: absolute; margin: 0px; right: 163px; top: 5px; font-size: 13px; font-weight: 600;">
+	style="position: absolute; margin: 0px; right: 165px; top: 30px; font-size: 13px; font-weight: 600;">
 	<?php echo $split_day[0];?>
  </div>
 <div
-	style="font-size: 13px; position: absolute; font-weight: 600; margin: 0px; right: 145px; top: 5px;">
+	style="font-size: 13px; position: absolute; font-weight: 600; margin: 0px; right: 147px; top:30px;">
 	<?php echo $split_day[1];?>
  </div>
 <div
-	style="position: absolute; font-weight: 600; margin: 0px; top: 5px; right: 125px; font-size: 13px;">
+	style="position: absolute; font-weight: 600; margin: 0px; top: 30px; right: 129px; font-size: 13px;">
 	<?php echo $split_month[0];?>
  </div>
 <div
-	style="position: absolute; font-weight: 600; margin: 0px; top: 5px; right: 104px; font-size: 13px;">
+	style="position: absolute; font-weight: 600; margin: 0px; top:30px; right: 111px; font-size: 13px;">
 	<?php echo $split_month[1];?>
  </div>
 <div
-	style="position: absolute; font-weight: 600; margin: 0px; top: 5px; right: 83px; font-size: 13px;">
+	style="position: absolute; font-weight: 600; margin: 0px; top: 30px; right: 93px; font-size: 13px;">
 	<?php echo $split_year[0];?>
  </div>
 <div
-	style="position: absolute; font-weight: 600; margin: 0px; top: 5px; right: 63px; font-size: 13px;">
+	style="position: absolute; font-weight: 600; margin: 0px; top: 30px; right: 75px; font-size: 13px;">
 	<?php echo $split_year[1];?>
  </div>
 <div
-	style="position: absolute; font-weight: 600; margin: 0px; top: 5px; right: 43px; font-size: 13px;"> 	
+	style="position: absolute; font-weight: 600; margin: 0px; top: 30px; right: 57px; font-size: 13px;"> 	
  <?php echo $split_year[2];?> 
  </div>
 <div
-	style="position: absolute; font-weight: 600; margin: 0px; top: 5px; right: 23px; font-size: 13px;"> 	
+	style="position: absolute; font-weight: 600; margin: 0px; top: 30px; right: 38px; font-size: 13px;"> 	
 <?php echo $split_year[3];?>  
  </div>
 
 <div
-	style="position: absolute; font-weight: 600; margin: 0px; left: 64px; top: 46px; font-size: 13px;">
+	style="position: absolute; font-weight: 600; margin: 0px; left: 130px; top: 75px; font-size: 13px;">
 	<?php echo Html::encode($model->issued_to);?>
  </div>
 <div
-	style="position: absolute; font-weight: 600; margin: 0px; top: 84px; left: 130px; font-size: 13px;">
+	style="position: absolute; font-weight: 600; margin: 0px; top: 100px; left: 155px; font-size: 13px;">
 	<?php
 
 echo ucwords($model->amountInWords);
 ?>
  </div>
 <div class="myfixed1"
-	style="position: absolute; font-weight: 600; overflow: visible; margin: 0px; right: 70px; top: 110px; font-size: 13px;">
+	style="position: absolute; font-weight: 600; overflow: visible; margin: 0px; right: 70px; top: 135px; font-size: 13px;">
 	***<?php echo $model->amount."***"; ?>
  
 </div>
