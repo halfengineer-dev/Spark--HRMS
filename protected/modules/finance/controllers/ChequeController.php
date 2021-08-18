@@ -422,7 +422,7 @@ class ChequeController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['print'] = [
+                        $this->menu['pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span>',
                             'title' => Yii::t('app', 'Print'),
                             'url' => $model->getUrl('pdf')
