@@ -1,6 +1,7 @@
 <?php
 use app\components\grid\TGridView;
 use yii\widgets\Pjax;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -13,7 +14,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'release-sheet-item-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'release-sheet-item-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -37,9 +38,9 @@ echo TGridView::widget([
                 'format' => 'raw',
                 // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
                 'value' => function ($data) {
-                return isset($data->milestone) ? $data->milestone : '';
+                    return isset($data->milestone) ? $data->milestone : '';
                 }
-                ],
+            ],
             /* [
 				'attribute' => 'platform_id',
 				'format'=>'raw',
@@ -62,7 +63,14 @@ echo TGridView::widget([
             ],
             /* 'comment:html',*/
              'release_date:date',
-             'client_date:date',
+            [
+                'attribute' => 'client_date',
+                'format' => 'date',
+                'value' => function ($data) {
+                    return $data->client_date;
+                },
+                'visible' => User::hasRankGreaterThan(9000)
+            ],
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

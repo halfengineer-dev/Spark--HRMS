@@ -102,6 +102,12 @@ class ReleaseSheetItemController extends TController
     {
         $searchModel = new ReleaseSheetItemSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $active_projects = Project::getActiveQuery()->select('id');
+        $dataProvider->query->andWhere([
+            'in',
+            'p.id',
+            $active_projects
+        ]);
         $dataProvider->pagination = false;
         $this->updateMenuItems();
         return $this->render('index', [

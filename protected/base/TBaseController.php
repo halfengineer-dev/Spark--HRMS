@@ -142,6 +142,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Rejected Daily Status'), '//pms/team/user-status', 'ban', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Team TODO'), '//pms/team/todo', 'pencil', User::isUser()),
                 self::addMenu(Yii::t('app', 'Team Project Status'), '//pms/team/project-status', 'check-square', User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'All Pending Project Status'), '//pms/project-status/pending-team-status', 'check-square', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Team Claims'), '//hris/claim/claims', 'check', User::hasRankGreaterThan(10000)),
                 self::addMenu(Yii::t('app', 'Managed Tasks'), '//pms/task/managed-tasks', 'th', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', User::hasRankGreaterThan(1000)),
@@ -322,7 +323,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Types'), '//target/type', 'envelope-o', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Goals'), '//target/goal', 'tasks', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Records'), '//target/record', 'money', User::hasRankGreaterThan(9000)),
-                self::addMenu(\Yii::t('app', 'Summary'), '//target/report/summary', 'tasks', User::hasRankGreaterThan(9000))
+                self::addMenu(\Yii::t('app', 'Summary'), '//target/report/summary', 'tasks', User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Month-wise Summary'), '//target/report/monthly-summary', 'tasks', User::hasRankGreaterThan(9000))
             ]);
         }
 
