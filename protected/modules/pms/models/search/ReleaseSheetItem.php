@@ -34,8 +34,7 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
                     'id',
                     'milestone_id',
                     'type_id',
-                    'state_id',
-                    'created_by_id'
+                    'state_id'
                 ],
                 'integer'
             ],
@@ -53,7 +52,8 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
                     'release_date',
                     'client_date',
                     'project_id',
-                    'platform_id'
+                    'platform_id',
+                    'created_by_id'
                 ],
                 'safe'
             ]
@@ -105,8 +105,7 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
         $query->andFilterWhere([
             'r.milestone_id' => $this->milestone_id,
             'r.type_id' => $this->type_id,
-            'r.state_id' => $this->state_id,
-            'r.created_by_id' => $this->created_by_id
+            'r.state_id' => $this->state_id
         ]);
 
         $query->andFilterWhere([
@@ -149,6 +148,10 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
             'like',
             'pl.title',
             $this->platform_id
+        ])->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
         ]);
         return $dataProvider;
     }

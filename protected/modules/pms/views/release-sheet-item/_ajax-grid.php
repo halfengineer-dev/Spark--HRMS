@@ -3,6 +3,7 @@ use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\widgets\Pjax;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -94,14 +95,22 @@ if (! empty($menu))
             [
                 'label' => 'Release Date',
                 'value' => function ($data) {
-                return $data->release_date;
+                    return $data->release_date;
                 }
-                ],
+            ],
             [
                 'label' => 'Last Release',
                 'value' => function ($data) {
                     return $data->getLastRelease();
                 }
+            ],
+            [
+                'label' => 'Client Date',
+                'format' => 'date',
+                'value' => function ($data) {
+                    return $data->client_date;
+                },
+                'visible' => User::hasRankGreaterThan(9000)
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',

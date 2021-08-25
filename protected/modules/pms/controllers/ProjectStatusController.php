@@ -23,6 +23,7 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\modules\pms\models\Invoice;
+use yii\helpers\ArrayHelper;
 
 /**
  * ProjectStatusController implements the CRUD actions for ProjectStatus model.
@@ -78,7 +79,8 @@ class ProjectStatusController extends TController
                     ],
                     [
                         'actions' => [
-                            'rejected'
+                            'rejected',
+                            'pending-team-status'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -517,6 +519,48 @@ class ProjectStatusController extends TController
         ]);
         $this->updateMenuItems();
         return $this->render('rejected', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Renders the all pending pending project status
+     *
+     * @return string
+     */
+    public function actionPendingTeamStatus()
+    {
+        $user = \Yii::$app->user->identity;
+
+        $team_users = User::findActive()->andWhere([
+            'type_id' => $user->type_id
+        ]);
+        $managedProjects = [];
+
+        foreach ($team_users->each() as $user) {
+            $managedProjects = ArrayHelper::merge($managedProjects, $user->getProjectsManaged()
+                ->select('id')
+                ->column());
+        }
+
+        $searchModel = new ProjectStatusSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'in',
+            't.state_id',
+            [
+                ProjectStatus::STATE_SUBMITTED,
+                ProjectStatus::STATE_REJECTED
+            ]
+        ])->andWhere([
+            'in',
+            'project_id',
+            $managedProjects
+        ]);
+        $this->updateMenuItems();
+        return $this->render('team-pending-status', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);

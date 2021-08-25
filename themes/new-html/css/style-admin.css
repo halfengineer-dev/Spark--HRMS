@@ -2468,3 +2468,17 @@ div#attendance-grid-view table td {
     margin-top: 0 !important;
     margin-left: 0;
 }
+.monthly-tabs li a.active {
+	background-color: #FFF !important;
+	color:#28A745 !important;
+	border: 2px solid #28a745;
+	border-bottom: 0;
+}
+.monthly-tabs a{
+	padding:10px 15px;
+	height: 39px !important;
+	
+}
+.data-text-left{
+	text-align:left;
+}

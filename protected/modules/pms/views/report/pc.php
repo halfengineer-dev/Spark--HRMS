@@ -44,7 +44,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
 					<div class="col-sm-3">
 						<div class="">
 
-							<label>Month&nbsp;&nbsp;</label> <br>
+							<label>Start Date&nbsp;&nbsp;</label> <br>
             <?php
 
             echo DatePicker::widget([
@@ -80,7 +80,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
 				</div>
 			</div>
 
-
+<h5> Data of: <?php echo $date . ' to ' . date('Y-m-d'); ?> </h5>
 			<ul class="nav nav-tabs">
 				<li <?php if($duration == '1'){?> class="active" <?php }?>><a
 					href="<?=Url::to(['pc', 'duration' => '1','company_id'=> $company_id])?>">Daily</a></li>

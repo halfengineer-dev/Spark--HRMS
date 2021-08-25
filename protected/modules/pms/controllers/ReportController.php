@@ -441,15 +441,18 @@ class ReportController extends TController
     public function actionInvoice($duration = "7", $company_id = null, $date = null)
     {
         if ($date == null) {
-            $date = date('Y-m-d');
+            $date = date('Y-m-d', strtotime('-' . $duration . ' days'));
         }
+        $d_start = new \DateTime(date('Y-m-d'));
+        $d_end = new \DateTime($date);
+        $duration = date_diff($d_end, $d_start)->format('%a');
+        
         $dates = [];
         for ($i = 0; $i <= $duration; $i ++) {
-            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
+            $dates[] = date('Y-m-d', strtotime(" +$i day", strtotime($date)));
         }
-
-        $asc_dates = array_reverse($dates);
-
+        $asc_dates = $dates;
+        
         $searchModel = new InvoiceSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andFilterWhere([
@@ -461,14 +464,14 @@ class ReportController extends TController
             'i.company_id' => $company_id
         ]);
         $dataProvider->query->orderBy('paid_on DESC');
-
+        
         $data = [];
         foreach ($asc_dates as $d) {
             $data['paid'][$d] = (int) Invoice::getDailyAmount($d, $company_id);
             $data['expected'][$d] = (int) Invoice::getDailyExpected($d, $company_id);
         }
         $model = new Invoice();
-
+        
         return $this->render('invoice', [
             'model' => $model,
             'searchModel' => $searchModel,
@@ -571,15 +574,16 @@ class ReportController extends TController
     public function actionPc($duration = '1', $company_id = null, $date = null)
     {
         if ($date == null) {
-            $date = date('Y-m-d');
+            $date = date('Y-m-d', strtotime('-' . $duration + 1 . ' days'));
         }
-
-        $days = ($duration - 1);
+        $d_start = new \DateTime(date('Y-m-d'));
+        $d_end = new \DateTime($date);
+        $duration = date_diff($d_end, $d_start)->format('%a');
+        
         $asc_dates = [];
-
-        $asc_dates[] = date('Y-m-d', strtotime("-$days days", strtotime($date)));
+        
         $asc_dates[] = $date;
-        // $asc_dates = array_unique($asc_dates);
+        $asc_dates[] = date('Y-m-d');
 
         $dep = Department::findByTitle('PC');
         if ($dep == null) {
