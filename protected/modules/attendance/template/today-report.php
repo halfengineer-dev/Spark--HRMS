@@ -1,5 +1,6 @@
 <?php
 use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
 
 /* @var $this yii\web\View */
 /* @var $user common\models\User */
@@ -20,17 +21,18 @@ use app\modules\attendance\models\LeaveRequest;
           	<table align="center" width="100%" border="1" cellspacing="0"
           		cellpadding="5px" class="table-bordered">
           		<tr bgcolor="#f1f1f1">
-          			<td colspan="5" width="100%" style="text-align: center;"><b> <?php echo $data['company']['legal_name']; ?> </b></td>
+          			<td colspan="6" width="100%" style="text-align: center;"><b> <?php echo $data['company']['legal_name']; ?> </b></td>
           		</tr>
           		<tr bgcolor="#f1f1f1">
-          			<td colspan="5" width="100%" style="text-align: center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('h:i:s',strtotime($date))." )";?></b></td>
+          			<td colspan="6" width="100%" style="text-align: center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('h:i:s',strtotime($date))." )";?></b></td>
           		</tr>
           		<tr align="center">
           			<td width="15%">Promis ID</td>
-          			<td width="30%">Name</td>
+          			<td width="20%">Name</td>
           			<td width="15%">State</td>
-          			<td width="25%">Department</td>
+          			<td width="10%">Department</td>
           			<td width="15%">Comments</td>
+          			<td width="20%">Last 30 Days Record</td>
           		</tr>
           			<?php
 
@@ -50,13 +52,18 @@ use app\modules\attendance\models\LeaveRequest;
                   } else {
                       $leave = null;
                   }
-                  ?>
+                  $present = Record::getRecordCount($user->user->id,Record::STATE_PRESENT,date('Y-m-d',strtotime("-30 days")));
+                  $absent = Record::getRecordCount($user->user->id,Record::STATE_ABSENT,date('Y-m-d',strtotime("-30 days")));
+                  $on_leave = Record::getRecordCount($user->user->id,Record::STATE_LEAVE,date('Y-m-d',strtotime("-30 days")));
+                  $message = 'Present: ' . $present . '<br>' . 'Absent: ' . $absent . '<br>' . 'On Leave: ' . $on_leave;
+                  ?> 
           			<tr align="center">
             			<td><?php echo $user->user->id; ?></td>
             			<td><?php echo $user->user->full_name; ?></td>
             			<td><?php echo $user->getState(); ?></td>
             			<td><?php echo $user->user->department; ?></td>
             			<td><?php echo $leave ?></td>
+            			<td><?php echo $message ?></td>
           		</tr>
           			<?php
               }
