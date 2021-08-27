@@ -1,5 +1,6 @@
 <?php
 use app\modules\attendance\models\LeaveRequest;
+use app\modules\attendance\models\Record;
 
 ?>
 
@@ -13,18 +14,19 @@ use app\modules\attendance\models\LeaveRequest;
 	<table align="center" width="100%" border="1" cellspacing="0"
 		cellpadding="5px" class="table-bordered">
 		<tr style="background: #e0efe078">
-			<td colspan="6" width="100%" style="text-align: center;"><b> <?php echo $company->legal_name; ?> </b></td>
+			<td colspan="7" width="100%" style="text-align: center;"><b> <?php echo $company->legal_name; ?> </b></td>
 		</tr>
 		<tr style="background: #e0efe078">
-			<td colspan="6" width="100%" style="text-align: center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date("H:i:s",time())." )";?></b></td>
+			<td colspan="7" width="100%" style="text-align: center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date("H:i:s",time())." )";?></b></td>
 		</tr>
 		<tr align="center">
 			<td class="subheading centertxt" width="15%">Promis ID</td>
-			<td class="subheading centertxt" width="30%">Name</td>
-			<td class="subheading centertxt" width="15%">State</td>
+			<td class="subheading centertxt" width="20%">Name</td>
+			<td class="subheading centertxt" width="10%">State</td>
 			<td class="subheading centertxt" width="15%">In Time</td>
-			<td class="subheading centertxt" width="25%">Department</td>
+			<td class="subheading centertxt" width="10%">Department</td>
 			<td class="subheading centertxt" width="15%">Comments</td>
+			<td class="subheading centertxt" width="20%">Last 30 Days Record</td>
 		</tr>
 			<?php
 
@@ -43,6 +45,10 @@ foreach ($users->each() as $user) {
         } else {
             $leave = null;
         }
+        $present = Record::getRecordCount($user->user->id,Record::STATE_PRESENT,date('Y-m-d',strtotime("-30 days")));
+        $absent = Record::getRecordCount($user->user->id,Record::STATE_ABSENT,date('Y-m-d',strtotime("-30 days")));
+        $on_leave = Record::getRecordCount($user->user->id,Record::STATE_LEAVE,date('Y-m-d',strtotime("-30 days")));
+        $message = 'Present: ' . $present . '<br>' . 'Absent: ' . $absent . '<br>' . 'On Leave: ' . $on_leave;
         ?>
 			<tr align="center">
 			<td class="centertxt"><?php echo $user->user->id; ?></td>
@@ -51,6 +57,7 @@ foreach ($users->each() as $user) {
 			<td class="centertxt"><?php echo ($user->in_time) ? date("H:i:s",$user->in_time) : ""; ?></td>
 			<td class="centertxt"><?php echo $user->user->department; ?></td>
 			<td class="centertxt"><?php echo $leave ?></td>
+			<td class="centertxt"><?php echo $message ?></td>
 		</tr>
 			<?php
     }
