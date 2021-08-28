@@ -31,19 +31,6 @@ function cmd($application, $cmd)
         dlog($ex->getTraceAsString());
     }
 }
-$dayName = date('l');
-
-if ($dayName == 'Sunday') {
-    dlog('Non working  hours:');
-    exit();
-}
-// PMS module
-cmd($application, 'pms/timer/summary');
-cmd($application, 'pms/timer/milestones');
-cmd($application, 'pms/client/update-total-paid');
-cmd($application, 'pms/meeting/update');
-cmd($application, 'pms/project/team');
-cmd($application, 'pms/task/assigned-to');
 
 // Employee
 cmd($application, 'employee/profile/birthday-post');
@@ -66,6 +53,14 @@ cmd($application, 'finance/bank/sync-all');
 if (Yii::$app->hasModule('payroll')) {
     cmd($application, 'payroll/process/summary');
 }
+
+// PMS module
+cmd($application, 'pms/timer/summary');
+cmd($application, 'pms/timer/milestones');
+cmd($application, 'pms/client/update-total-paid');
+cmd($application, 'pms/meeting/update');
+cmd($application, 'pms/project/team');
+cmd($application, 'pms/task/assigned-to');
 
 // Report
 cmd($application, 'report/timer/summary');

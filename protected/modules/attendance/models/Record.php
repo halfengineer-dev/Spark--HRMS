@@ -829,7 +829,7 @@ class Record extends \app\components\TActiveRecord
                 // Lets mark weekend absent
                 // Disabled for now
                 if ($attendence->state_id == Record::STATE_ABSENT && $attendence->dayName() == 'Monday') {
-
+                    self::log(" :Mark Weekend   : " . $attendence->getState());
                     $sunday = $attendence->getPrevious(1); // 'Sunday'
                     if ($sunday != null) {
 
