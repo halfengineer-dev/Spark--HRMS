@@ -28,16 +28,13 @@ use yii\helpers\Html;
 	<div class="col-md-9">
 
 		<div class="row">
-			<div class="col-sm-6">
+			<div class="col-sm-4">
 		       <?php echo $form->field($model, 'amount')->textInput() ?>	
             </div>
-			<div class="col-sm-6">
+			<div class="col-sm-4">
                  <?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
             </div>
-		</div>
-
-		<div class="row">
-			<div class="col-sm-6">
+            <div class="col-sm-4">
                     <?php
                     echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
                         // 'dateFormat' => 'php:Y-m-d',
@@ -51,22 +48,8 @@ use yii\helpers\Html;
                         ]
                     ])?>
     		  </div>
-			<div class="col-sm-6">
-        		 	  <?php
-
-            echo $form->field($model, 'paid_on')->widget(yii\jui\DatePicker::class, [
-                // 'dateFormat' => 'php:Y-m-d',
-                'options' => [
-                    'class' => 'form-control'
-                ],
-                'clientOptions' => [
-                    'minDate' => date('Y-m-d'),
-                    'changeMonth' => true,
-                    'changeYear' => true
-                ]
-            ])?>
-        		</div>
 		</div>
+
 
 	 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); ?>
 	 		
