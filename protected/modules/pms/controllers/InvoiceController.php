@@ -196,6 +196,7 @@ class InvoiceController extends TController
             $model->client_id = $project->client_id;
             $model->company_id = $project->company_id;
             $model->currency_type_id = $milestone->currency_type_id;
+            $model->description = $milestone->description;
         }
 
         $model->type_id = $project->getInvoices()->count() > 0 ? Invoice::TYPE_MILESTONE : Invoice::TYPE_ADVANCE;

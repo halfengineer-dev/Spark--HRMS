@@ -61,6 +61,7 @@ cmd($application, 'pms/client/update-total-paid');
 cmd($application, 'pms/meeting/update');
 cmd($application, 'pms/project/team');
 cmd($application, 'pms/task/assigned-to');
+cmd($application, 'pms/timer/add-target-records');
 
 // Report
 cmd($application, 'report/timer/summary');
