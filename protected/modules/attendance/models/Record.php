@@ -888,6 +888,49 @@ class Record extends \app\components\TActiveRecord
         return $records->count();
     }
 
+    /**
+     * returns the count of total days present
+     *
+     * @param integer $userId
+     * @param integer $date
+     * @param bool $half
+     * @return number
+     */
+    public static function getTotalPresentDays($userId, $date, $half = false)
+    {
+        $records = Record::find()->where([
+            'user_id' => $userId
+        ])->andWhere([
+            '>',
+            'day',
+            $date
+        ]);
+        if ($half) {
+            $records = $records->andWhere([
+                'in',
+                'state_id',
+                [
+                    self::STATE_EPH,
+                    self::STATE_HALFDAY,
+                    self::STATE_UNAPPROVED_HD
+                ]
+            ]);
+        } else {
+            $records = $records->andWhere([
+                'not in',
+                'state_id',
+                [
+                    self::STATE_ABSENT,
+                    self::STATE_LEAVE,
+                    self::STATE_EPH,
+                    self::STATE_HALFDAY,
+                    self::STATE_UNAPPROVED_HD
+                ]
+            ]);
+        }
+        return $records->count();
+    }
+
     public static function statusAttendance($status)
     {
         $total_time = 0;

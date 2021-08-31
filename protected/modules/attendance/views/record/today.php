@@ -45,9 +45,11 @@ foreach ($users->each() as $user) {
         } else {
             $leave = null;
         }
-        $present = Record::getRecordCount($user->user->id,Record::STATE_PRESENT,date('Y-m-d',strtotime("-30 days")));
-        $absent = Record::getRecordCount($user->user->id,Record::STATE_ABSENT,date('Y-m-d',strtotime("-30 days")));
-        $on_leave = Record::getRecordCount($user->user->id,Record::STATE_LEAVE,date('Y-m-d',strtotime("-30 days")));
+        $full_present = Record::getTotalPresentDays($user->user->id, date('Y-m-d', strtotime("-30 days")));
+        $half_present = Record::getTotalPresentDays($user->user->id, date('Y-m-d', strtotime("-30 days")),true);
+        $present = $full_present + ($half_present / 2);
+        $absent = Record::getRecordCount($user->user->id, Record::STATE_ABSENT, date('Y-m-d', strtotime("-30 days")));
+        $on_leave = Record::getRecordCount($user->user->id, Record::STATE_LEAVE, date('Y-m-d', strtotime("-30 days")));
         $message = 'Present: ' . $present . '<br>' . 'Absent: ' . $absent . '<br>' . 'On Leave: ' . $on_leave;
         ?>
 			<tr align="center">
