@@ -180,7 +180,7 @@ class Project extends \app\components\TActiveRecord
 
     public static function getClientOptions()
     {
-        return self::listData(Client::findActive()->orderBy('id DESC')->all());
+        return self::listData(Client::findActive()->orderBy('name ASC')->all());
     }
 
     public static function getTypeOptions()
