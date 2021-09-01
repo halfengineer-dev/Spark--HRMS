@@ -57,7 +57,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
 
     public function __toString()
     {
-        $name = $this->name;
+        $name = $this->id . ': ' . $this->name;
         if (! empty($this->company_name)) {
             $name .= '[' . $this->company_name . ']';
         }

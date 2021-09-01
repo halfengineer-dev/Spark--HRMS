@@ -415,7 +415,8 @@ class Event extends \app\components\TActiveRecord
     {
         return Event::find()->where([
             'user_id' => $this->user_id,
-            'type_id' => $this->type_id
+            'type_id' => $this->type_id,
+            'machine_event_id' => $this->machine_event_id
         ])->andWhere([
             '>=',
             'created_on',
