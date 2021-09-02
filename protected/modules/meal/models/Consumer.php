@@ -452,9 +452,11 @@ class Consumer extends \app\components\TActiveRecord
             $model->state_id = self::STATE_IN;
             $model->in_time = \date('Y-m-d H:i:s');
             $model->type_id = $event->user->role_id;
-            $model->save();
-            return 'Enjoy Your Meal';
+            if ($model->save()) {
+                return 'Enjoy Your Meal';
+            }
         }
+
         // Outs the consumer only if consumer is already IN
         if ($model && $model->state_id == Consumer::STATE_IN) {
 
@@ -462,8 +464,7 @@ class Consumer extends \app\components\TActiveRecord
             $model->out_time = \date('Y-m-d H:i:s');
             $model->save();
         }
-
-        return 'Thank you';
+        return null;
     }
 
     public static function getTodayCount()

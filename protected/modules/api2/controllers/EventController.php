@@ -96,6 +96,23 @@ class EventController extends ApiTxController
                 $gate = Machine::findActive()->one();
             }
         }
+
+        $firstPunch = Event::find()->where([
+            'user_id' => $model->user_id,
+            'date' => date("Y-m-d")
+        ])->one();
+        if (empty($firstPunch)) {
+
+            $roaster = $model->user->profile->getCurrentRoaster();
+            $start = date('Y-m-d') . " " . $roaster->start_time;
+            $early_punch = time() - strtotime($start);
+
+            if ($early_punch < 0) {
+                $response['msg'] = 'Not Allowed, You are ' . \Yii::$app->formatter->asDuration(- ($early_punch)) . " early!";
+                $response['status'] = '400';
+                return $response;
+            }
+        }
         $model->machine_event_id = $gate->id;
 
         if ($card && $card->state_id == AccessCard::STATE_ACTIVE) {
@@ -128,10 +145,6 @@ class EventController extends ApiTxController
                 $response['error'] = 'This operation is not allowed';
                 $response['status'] = '400';
             }
-            $firstPunch = Event::find()->where([
-                'user_id' => $model->user_id,
-                'date' => date("Y-m-d")
-            ])->one();
             if (empty($firstPunch)) {
                 $today = date('Y-m-d') . " " . '08:30';
                 $lateDuration = time() - strtotime($today);
@@ -140,12 +153,13 @@ class EventController extends ApiTxController
                     $response['msg'] = 'You are ' . $late . " late";
                 }
             }
-
             $response['record'] = Record::updateAttendance($model);
             if (\Yii::$app->hasModule('meal')) {
                 $out = Consumer::handleEvent($model);
                 if (! empty($out)) {
                     $response['msg'] = $out;
+                } else if ($model->type_id == Event::TYPE_OUT) {
+                    $response['msg'] = 'Thank You';
                 }
             }
 

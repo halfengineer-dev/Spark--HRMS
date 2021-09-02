@@ -455,12 +455,33 @@ class WorkHistory extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
             return true;
         }
         return parent::isAllowed();
+    }
+
+    /**
+     * Returns the user's total experience in months
+     *
+     * @param integer $user_id
+     * @return number
+     */
+    public static function getTotalExperience($user_id)
+    {
+        $user = User::findOne($user_id);
+        $months = 0;
+        if ($user) {
+            $work_histories = $user->profile->getWorkHistories();
+            foreach ($work_histories->each() as $history) {
+                $diff = date_diff(date_create($history->start_date), date_create($history->end_date));
+                // converting into months
+                $months += $diff->m + ($diff->y * 12);
+            }
+        }
+        return $months;
     }
 }
