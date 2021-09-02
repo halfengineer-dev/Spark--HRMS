@@ -1590,7 +1590,7 @@ class Task extends \app\components\TActiveRecord
                     self::STATE_CLOSED
                 ]
             ])->andWhere([
-                '=',
+                'like',
                 'DATE(t.end_date)',
                 $date
             ]);

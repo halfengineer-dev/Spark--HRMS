@@ -170,6 +170,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 <?php
         $this->context->startPanel();
         $this->context->addPanel('Project Status', 'projectStatuses', 'ProjectStatus', $model, null, false);
+        $this->context->addPanel('Previous Feedbacks', 'previousAll', 'Feedback', $model /* ,null,true */);
         $this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model, null, false);
         $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model, null, false);
         $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);

@@ -246,10 +246,26 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $query;
     }
 
+    /**
+     * Returns the total experience of users
+     *
+     * @return string
+     */
     public function getExperience()
     {
-        $duration = date_diff(date_create($this->profile->joining_date), date_create(date('Y-m-d')));
-        return $duration->format("%Y years %M months");
+        if (! isset($this->profile)) {
+            return null;
+        }
+        $work_histories = $this->profile->getWorkHistories();
+        $m = 0;
+        foreach ($work_histories->each() as $history) {
+            $diff = date_diff(date_create($history->start_date), date_create($history->end_date));
+            // converting into months
+            $m += $diff->m + ($diff->y * 12);
+        }
+        $current = date_diff(date_create($this->profile->joining_date), date_create(date('Y-m-d')));
+        $m += $current->m + ($current->y * 12);
+        return floor($m / 12) . " Years " . $m % 12 . ' months';
     }
 
     public static function getActiveUsers()

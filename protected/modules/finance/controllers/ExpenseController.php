@@ -65,7 +65,9 @@ class ExpenseController extends TController
                             'ajax',
                             'clone',
                             'transaction',
-                            'vendor'
+                            'vendor',
+                            'get-bill-file',
+                            'get-bill'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -373,6 +375,21 @@ class ExpenseController extends TController
         return $this->redirect([
             'index'
         ]);
+    }
+
+    public function actionGetBill($id)
+    {
+        return $this->redirect([
+            'get-bill-file',
+            'id' => $id
+        ]);
+    }
+
+    public function actionGetBillFile($id)
+    {
+        $expense = $this->findModel($id);
+        $file = File::findByKey($expense->bill_file);
+        return \Yii::$app->response->sendFile($file->getFullPath());
     }
 
     /**

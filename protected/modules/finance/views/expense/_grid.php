@@ -5,6 +5,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
 use app\modules\finance\models\Expense;
+use app\models\File;
 /**
  *
  * @var yii\web\View $this
@@ -22,18 +23,23 @@ use app\modules\finance\models\Expense;
         'exportable' => true,
         'exportColumns' => Expense::getExportColumn(),
         'filterModel' => $searchModel,
+        'showFooter' => true,
         'tableOptions' => [
             'class' => 'table table-bordered'
+        ],
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
         ],
         'columns' => [
             'id',
             'title',
             [
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'amount',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel : null,
                 'value' => function ($data) {
-                    return $data->amountCurrency;
+                    return $data->amount;
                 }
             ],
             'day:date',
@@ -46,8 +52,21 @@ use app\modules\finance\models\Expense;
                     return $data->check;
                 }
             ],
-            /* ['attribute' => 'bill_file','filter'=>$searchModel->getFileOptions(),
-			'value' => function ($data) { return $data->getFileOptions($data->bill_file);  },],*/
+            [
+                'attribute' => 'bill_file',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    // return ($data->bill_file != null) ? File::findByKey($data->bill_file) : '';
+                    if (($data->bill_file != null)) {
+                        return Html::a(File::findByKey($data->bill_file), Url::toRoute([
+                            'expense/get-bill',
+                            'id' => $data->id
+                        ]));
+                    } else {
+                        return '';
+                    }
+                }
+            ],
             /* ['attribute' => 'check_file','filter'=>$searchModel->getFileOptions(),
 			'value' => function ($data) { return $data->getFileOptions($data->check_file);  },],*/
            'check_no',

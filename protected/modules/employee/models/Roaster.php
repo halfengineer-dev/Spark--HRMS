@@ -564,10 +564,10 @@ class Roaster extends \app\components\TActiveRecord
     public function loadDefaultValues($skipIfSet = true)
     {
         parent::loadDefaultValues();
-        $this->start_time = '08:30';
+        $this->start_time = '09:00';
         $this->lunch_start_time = '13:30';
         $this->lunch_end_time = '14:15';
-        $this->end_time = '18:00';
+        $this->end_time = '18:30';
         $this->working_in_night_shift = 0;
         $this->time_tracking_required = 1;
         $this->working_hours = '09:30';

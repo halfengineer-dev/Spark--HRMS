@@ -749,4 +749,25 @@ class Feedback extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
+    /**
+     * returns all previous feedbacks
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPreviousAll()
+    {
+        return self::find()->alias('f')
+            ->joinWith('goal as g')
+            ->where([
+            'g.user_id' => $this->goal->user_id
+        ])
+            ->andWhere([
+            'not in',
+            'f.id',
+            [
+                $this->id
+            ]
+        ]);
+    }
 }
