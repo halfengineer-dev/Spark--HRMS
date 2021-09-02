@@ -145,6 +145,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'value' => $model->getRelatedDataLink('type_id')
                         ],
                         [
+                            'attribute' => 'type_id',
+                            'label' => 'Total Experience',
+                            'format' => 'raw',
+                            'value' => $model->getExperience()
+                        ],
+                        [
                             'attribute' => 'state_id',
                             'label' => 'Attendance',
                             'format' => 'raw',
@@ -165,12 +171,15 @@ $this->params['breadcrumbs'][] = (string) $model;
                         [
                             'label' => 'Active Bond',
                             'format' => 'raw',
-                            'value' => ($model->profile && $model->profile->activeBond) ? $model->profile->activeBond->type : null
+                            'value' => ($model->profile && $model->profile->activeBond) ? $model->profile->activeBond->type : null,
+                            'visible' => ($model->profile && $model->profile->activeBond)
                         ],
                         [
                             'label' => 'Bond Valid till',
                             'format' => 'date',
-                            'value' => ($model->profile && $model->profile->activeBond) ? $model->profile->activeBond->valid_till : null
+                            'value' => ($model->profile && $model->profile->activeBond) ? $model->profile->activeBond->valid_till : null,
+                            'visible' => ($model->profile && $model->profile->activeBond)
+                            
                         ],
                         [
                             'attribute' => 'rating',

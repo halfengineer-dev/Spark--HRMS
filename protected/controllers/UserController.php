@@ -221,7 +221,7 @@ class UserController extends TController
                     $columns['Overall'] = Team::myProjects($id)->count();
                     break;
                 case 'Experience':
-                    $columns['Overall'] = $user->getExperience() . ' [ ' . $user->profile->company->legal_name . ' ]';
+                    $columns['Overall'] = $user->getExperience();
                     break;
                 case 'Skills':
                     $columns['Overall'] = $user->userSkills;

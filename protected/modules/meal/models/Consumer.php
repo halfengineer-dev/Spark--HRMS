@@ -497,7 +497,7 @@ class Consumer extends \app\components\TActiveRecord
         $data['completed'] = (int) self::getInStateCount();
         $data['in'] = (int) self::getInStateCount(Consumer::STATE_IN);
         // handled -ve value
-        $data['availability'] = (50 - $data['in'] > 0) ? 50 - $data['in'] : 0;
+        $data['availability'] = (90 - $data['in'] > 0) ? 90 - $data['in'] : 0;
         $data['pending'] = $data['total'] - ($data['completed'] + $data['in']);
         return $data;
     }
