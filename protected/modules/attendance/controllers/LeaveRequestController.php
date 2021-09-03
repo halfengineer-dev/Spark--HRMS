@@ -449,7 +449,7 @@ class LeaveRequestController extends TController
         $old = $this->findModel($id);
         $model = new LeaveRequest();
         $model->loadDefaultValues();
-        $model->state_id = LeaveRequest::STATE_ACTIVE;
+        $model->state_id = LeaveRequest::STATE_PENDING;
 
         $model->start_date = $old->start_date;
 

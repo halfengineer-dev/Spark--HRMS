@@ -392,7 +392,7 @@ class RequestController extends TController
 
         $model = new Request();
         $model->loadDefaultValues();
-        $model->state_id = Request::STATE_ASSIGNED;
+        $model->state_id = Request::STATE_REJECTED;
 
         $model->title = $old->title;
 
@@ -420,7 +420,7 @@ class RequestController extends TController
 
         $model->end_date = $old->end_date;
 
-        $model->result = $old->result;
+        $model->result = '-';
 
         $model->update_time = $old->update_time;
 
