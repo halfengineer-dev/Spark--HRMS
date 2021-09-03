@@ -35,6 +35,7 @@ use yii\data\ArrayDataProvider;
 use yii\helpers\Url;
 use yii\web\NotFoundHttpException;
 use app\modules\pms\models\ReleaseSheetItem;
+use yii\helpers\ArrayHelper;
 
 class ReportController extends TController
 {
@@ -892,6 +893,28 @@ class ReportController extends TController
 
     public function actionAssignment($minhours = 0, $maxhours = 8, $company_id = null)
     {
+        $projects = Project::find()->where([
+            'git_enabled' => false
+        ]);
+        $users = [];
+        $finalUsers = [];
+        
+        foreach ($projects->each() as $project) {
+            // getting unique team-users of each project
+            $users += ArrayHelper::index($project->getTeamListQuery()->all(), 'id');
+        }
+        foreach ($users as $user) {
+            
+            $gitProjects = $user->getPmsProjects()->andWhere([
+                't.git_enabled' => true
+            ]);
+            // if user is in project having git_enabled true then skip the user
+            if ($gitProjects->count() != 0) {
+                continue;
+            }
+            array_push($finalUsers, $user->id);
+        }
+        
         if ($minhours > $maxhours) {
             $minhours = $maxhours;
         }
@@ -901,11 +924,11 @@ class ReportController extends TController
         $dataProvider->query->joinWith([
             'profile as p'
         ]);
-
+        
         $dataProvider->query->joinWith([
             'tasks as t'
         ]);
-
+        
         $dataProvider->query->andWhere([
             'in',
             't.state_id',
@@ -918,7 +941,7 @@ class ReportController extends TController
         $dataProvider->query->orWhere([
             't.id' => null
         ]);
-
+        
         $dataProvider->query->groupBy('u.id');
         $dataProvider->query->select([
             'u.*',
@@ -944,18 +967,24 @@ class ReportController extends TController
             'r.rank_id',
             1
         ]);
-
+        
+        // remove users having git_enabled false projects
+        $dataProvider->query->andWhere([
+            'not in',
+            'u.id',
+            $finalUsers
+        ]);
         if (! empty($company_id)) {
             $dataProvider->query->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
-
+        
         $dataProvider->pagination->pageSize = 50;
-
+        
         // User::logQuery($dataProvider->query);
         // exit();
-
+        
         return $this->render('assignment', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,

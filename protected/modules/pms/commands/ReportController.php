@@ -7,6 +7,8 @@ use app\models\EmailQueue;
 use app\models\User;
 use app\modules\pms\models\Task;
 use app\models\Department;
+use app\modules\pms\models\Project;
+use yii\helpers\ArrayHelper;
 
 class ReportController extends TConsoleController
 {
@@ -51,6 +53,28 @@ class ReportController extends TConsoleController
     {
         self::log(__FUNCTION__ . ' Send Assignment report ' . $department);
 
+        $projects = Project::find()->where([
+            'git_enabled' => false
+        ]);
+        $users = [];
+        $finalUsers = [];
+        
+        foreach ($projects->each() as $project) {
+            // getting unique team-users of each project
+            $users += ArrayHelper::index($project->getTeamListQuery()->all(), 'id');
+        }
+        foreach ($users as $user) {
+            
+            $gitProjects = $user->getPmsProjects()->andWhere([
+                't.git_enabled' => true
+            ]);
+            // if user is in project having git_enabled true then skip the user
+            if ($gitProjects->count() != 0) {
+                continue;
+            }
+            array_push($finalUsers, $user->id);
+        }
+        
         $minhours = 0;
         $maxhours = 8;
 
@@ -112,6 +136,13 @@ class ReportController extends TConsoleController
             '!=',
             'r.rank_id',
             1
+        ]);
+        
+        // remove users having git_enabled false projects
+        $query->andWhere([
+            'not in',
+            'u.id',
+            $finalUsers
         ]);
         
         if (! empty($company_id)) {
