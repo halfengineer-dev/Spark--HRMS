@@ -98,6 +98,23 @@ class EventController extends ApiTxController
         }
         $model->machine_event_id = $gate->id;
 
+        $firstPunch = Event::find()->where([
+            'user_id' => $model->user_id,
+            'date' => date("Y-m-d")
+        ])->one();
+        if (empty($firstPunch)) {
+
+            $roaster = $model->user->profile->getCurrentRoaster();
+            $start = date('Y-m-d') . " " . $roaster->start_time;
+            $early_punch = time() - strtotime($start);
+
+            if ($early_punch < 0) {
+                $response['msg'] = 'Not Allowed, You are ' . \Yii::$app->formatter->asDuration(- ($early_punch)) . " early!";
+                $response['status'] = '400';
+                return $response;
+            }
+        }
+
         if ($card && $card->state_id == AccessCard::STATE_ACTIVE) {
             $model->state_id = Event::STATE_ALLOWED;
             $response['status'] = 200;
@@ -150,7 +167,6 @@ class EventController extends ApiTxController
                     $response['msg'] = 'Thank You';
                 }
             }
-
             $response['event'] = $model;
         }
         return $response;
