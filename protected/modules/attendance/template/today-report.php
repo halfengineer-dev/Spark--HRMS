@@ -32,7 +32,7 @@ use app\modules\attendance\models\Record;
           			<td width="15%">State</td>
           			<td width="10%">Department</td>
           			<td width="15%">Comments</td>
-          			<td width="20%">Last 30 Days Record</td>
+          			<td width="20%">Last 30 Days Record<br>(<?= date('Y-m-d', strtotime("-29 days"))?> - <?= date('Y-m-d')?>)</td>
           		</tr>
           			<?php
 
