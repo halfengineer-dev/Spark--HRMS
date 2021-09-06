@@ -36,7 +36,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ],
         'attributes' => [
             'id',
-           // 'day:date',
+            // 'day:date',
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',
@@ -55,6 +55,13 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getTotalWorkHours();
+                }
+            ],
+            [
+                'attribute' => 'actual_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getActualWorkingHours();
                 }
             ],
             [

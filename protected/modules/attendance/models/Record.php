@@ -34,6 +34,7 @@ use yii\helpers\ArrayHelper;
  * @property string $in_time
  * @property string $out_time
  * @property integer $total_time
+ * @property integer $actual_time
  * @property integer $is_verified
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
@@ -207,6 +208,9 @@ class Record extends \app\components\TActiveRecord
             if (empty($this->total_time)) {
                 $this->total_time = 0;
             }
+            if (empty($this->actual_time)) {
+                $this->actual_time = 0;
+            }
         } else {}
         return parent::beforeValidate();
     }
@@ -245,6 +249,7 @@ class Record extends \app\components\TActiveRecord
                     'work_type_id',
                     'state_id',
                     'total_time',
+                    'actual_time',
                     'is_verified',
                     'created_by_id'
                 ],
@@ -327,6 +332,7 @@ class Record extends \app\components\TActiveRecord
             'in_time' => Yii::t('app', 'In Time'),
             'out_time' => Yii::t('app', 'Out Time'),
             'total_time' => Yii::t('app', 'Total Time'),
+            'actual_time' => Yii::t('app', 'Actual Time'),
             'is_verified' => Yii::t('app', 'Is Verified'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
@@ -425,6 +431,7 @@ class Record extends \app\components\TActiveRecord
         $json['in_time'] = $this->in_time;
         $json['out_time'] = $this->out_time;
         $json['total_time'] = $this->total_time;
+        $json['actual_time'] = $this->actual_time;
         $json['is_verified'] = $this->is_verified;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
@@ -552,6 +559,83 @@ class Record extends \app\components\TActiveRecord
         }
 
         return $this->total_time;
+    }
+
+    public function getActualWorkingHours()
+    {
+        return isset($this->actual_time) ? Yii::$app->formatter->asHours($this->actual_time) : '';
+    }
+
+    /**
+     * returns the actual working hours of user
+     *
+     * @return string
+     */
+    public function getActualTime()
+    {
+        $time = 0;
+        // All events of user for that day
+        $allEvent = $this->getEvents();
+
+        $in_events = [];
+        $out_events = [];
+
+        $last_time_out = $this->getEvents(Event::TYPE_OUT)
+            ->orderBy('created_on DESC')
+            ->select('id')
+            ->scalar();
+
+        $last_id = Event::TYPE_IN;
+        foreach ($allEvent->each() as $event) {
+
+            // if two continuous IN/OUT events occur
+            if ($last_id != $event->type_id) {
+
+                // skips the first occurence and consider the second one
+                if ($event->type_id == Event::TYPE_IN) {
+                    array_pop($in_events);
+                    $in_events[] = [
+                        'id' => $event->id,
+                        'time' => $event->time,
+                        'date' => $event->date
+                    ];
+                } else {
+                    array_pop($out_events);
+                    $out_events[] = [
+                        'id' => $event->id,
+                        'time' => $event->time,
+                        'date' => $event->date
+                    ];
+                }
+                continue;
+            }
+            // creates in and out events array based on event type
+            if ($event->type_id == Event::TYPE_IN) {
+                $in_events[] = [
+                    'id' => $event->id,
+                    'time' => $event->time,
+                    'date' => $event->date
+                ];
+                $last_id = Event::TYPE_OUT;
+            } else {
+                $out_events[] = [
+                    'id' => $event->id,
+                    'time' => $event->time,
+                    'date' => $event->date
+                ];
+                $last_id = Event::TYPE_IN;
+
+                // if the out event is the last out event of the day than stops
+                if ($last_time_out == $event->id) {
+                    break;
+                }
+            }
+        }
+        for ($i = 0; $i < count($in_events); $i ++) {
+            $time += strtotime($out_events[$i]['date'] . " " . $out_events[$i]['time']) - strtotime($in_events[$i]['date'] . " " . $in_events[$i]['time']);
+        }
+        $this->actual_time = $time;
+        return $this->actual_time;
     }
 
     public static function getPresentInOffice($state_id = Record::STATE_PRESENT)
@@ -788,7 +872,6 @@ class Record extends \app\components\TActiveRecord
                 'p.exit_date' => null
             ]
         ]);
-
         foreach ($active_users->each() as $active_user) {
             self::syncUser($active_user, $date);
         }
@@ -819,6 +902,7 @@ class Record extends \app\components\TActiveRecord
             $attendence->getInTimeOptions();
             $attendence->getOutTimeOptions();
             $attendence->getTotalTime();
+            $attendence->getActualTime();
 
             if ($attendence->type_id == self::TYPE_MANUAL || $attendence->is_verified) {
                 self::log("MANUAL or Verified so skipping  user :$active_user  Attandance date: " . $date);
@@ -994,7 +1078,12 @@ class Record extends \app\components\TActiveRecord
                 'created_on',
                 date("Y-m-d H:i:s", strtotime('-45 minutes'))
             ]);
-
+            // does not consider cafeteria gate for last Out event (for longer break)
+            $query->andWhere([
+                '!=',
+                'machine_event_id',
+                3
+            ]);
             if (! $firstEvent && $query->count() == 0) {
                 // out for longer time than 45 minutes
                 $to = $event->user->email;

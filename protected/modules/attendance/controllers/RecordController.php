@@ -392,6 +392,7 @@ class RecordController extends TController
 
             $model->type_id = Record::TYPE_MANUAL;
             $model->getTotalTime();
+            $model->getActualTime();
             if ($model->save()) {
                 return $this->redirect(\Yii::$app->request->referrer);
             }

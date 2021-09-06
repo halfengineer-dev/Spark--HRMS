@@ -26,7 +26,7 @@ use app\modules\attendance\models\Record;
 			<td class="subheading centertxt" width="15%">In Time</td>
 			<td class="subheading centertxt" width="10%">Department</td>
 			<td class="subheading centertxt" width="15%">Comments</td>
-			<td class="subheading centertxt" width="20%">Last 30 Days Record</td>
+			<td class="subheading centertxt" width="20%">Last 30 Days Record <br>(<?= date('Y-m-d', strtotime("-29 days"))?> - <?= date('Y-m-d')?>)</td>
 		</tr>
 			<?php
 
@@ -46,7 +46,7 @@ foreach ($users->each() as $user) {
             $leave = null;
         }
         $full_present = Record::getTotalPresentDays($user->user->id, date('Y-m-d', strtotime("-30 days")));
-        $half_present = Record::getTotalPresentDays($user->user->id, date('Y-m-d', strtotime("-30 days")),true);
+        $half_present = Record::getTotalPresentDays($user->user->id, date('Y-m-d', strtotime("-30 days")), true);
         $present = $full_present + ($half_present / 2);
         $absent = Record::getRecordCount($user->user->id, Record::STATE_ABSENT, date('Y-m-d', strtotime("-30 days")));
         $on_leave = Record::getRecordCount($user->user->id, Record::STATE_LEAVE, date('Y-m-d', strtotime("-30 days")));
