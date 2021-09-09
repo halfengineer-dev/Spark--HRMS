@@ -38,6 +38,16 @@ if (User::isAdmin()) {
         'footerRowOptions' => [
             'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
         ],
+        'rowOptions' => function ($model, $index, $widget, $grid) {
+
+            return [
+                'data-id' => $model->id,
+                'style' => "cursor:pointer;",
+                'class' => $model->isDelayed() ? 'lesshour' : 'normal',
+                'data-url' => $model->getUrl()
+            ];
+        },
+
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
             [

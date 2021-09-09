@@ -22,7 +22,20 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
       </div>
 	</div>
-
+	<div class="row">
+		<div class="col-md-12">
+		       <?php
+        $actual_time = $model->getTask()->sum('actual_time');
+        if ($actual_time > $model->estimated_time) {
+            ?>
+		       <div class="alert alert-danger"
+				style="text-align: center; color: red;">
+				<h3>OVERDUE</h3>
+				<p>The Actual Time taken is greater than Estimated Time.</p>
+			</div>
+		   <?php }?>
+           </div>
+	</div>
 	<div class="card">
 		<div class="card-body">
 			<div class="row">
@@ -68,14 +81,17 @@ $this->params['breadcrumbs'][] = (string) $model;
             'planned_end_date:date',
             'actual_start_date:datetime',
             'actual_end_date:datetime',
-            'estimated_time',
+            [
+                'attribute' => 'estimated_time',
+                'format' => 'raw',
+                'value' => \Yii::$app->formatter->asHours($model->estimated_time)
+            ],
             // 'title',
             [
                 'label' => 'Actual Time',
                 'format' => 'raw',
                 'visible' => User::hasRankGreaterThan(9000),
-                'value' => \Yii::$app->formatter->asHours($model->getTask()
-                    ->sum('actual_time'))
+                'value' => \Yii::$app->formatter->asHours($actual_time)
             ],
             /* [
 			'attribute' => 'state_id',
@@ -115,7 +131,8 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelUrl('Tasks [' . $model->getTask()->count() . ']', Url::toRoute([
+$this->context->addPanelUrl('Tasks [' . $model->getTask()
+    ->count() . ']', Url::toRoute([
     '/pms/milestone/tasks',
     'id' => $model->id
 ]));

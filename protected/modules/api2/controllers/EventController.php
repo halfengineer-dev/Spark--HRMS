@@ -105,13 +105,17 @@ class EventController extends ApiTxController
         if (empty($firstPunch)) {
 
             $roaster = $model->user->profile->getCurrentRoaster();
-            $start = date('Y-m-d') . " " . $roaster->start_time;
-            $early_punch = time() - strtotime($start);
+            // doesn't check first punch case for night shift employees
+            if ($roaster->working_in_night_shift == false) {
 
-            if ($early_punch < 0) {
-                $response['msg'] = 'Not Allowed, You are ' . \Yii::$app->formatter->asDuration(- ($early_punch)) . " early!";
-                $response['status'] = '400';
-                return $response;
+                $start = date('Y-m-d') . " " . $roaster->start_time;
+                $early_punch = time() - strtotime($start);
+
+                if ($early_punch < 0) {
+                    $response['msg'] = 'Not Allowed, You are ' . \Yii::$app->formatter->asDuration(- ($early_punch)) . " early!";
+                    $response['status'] = '400';
+                    return $response;
+                }
             }
         }
 

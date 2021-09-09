@@ -57,7 +57,7 @@ class TicketController extends TController
                     ],
                     [
                         'actions' => [
-                           'all-tickets'
+                            'all-tickets'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -140,12 +140,12 @@ class TicketController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionAllTickets()
     {
         $searchModel = new TicketSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
+
         $dataProvider->query->andWhere([
             'helpdesk_id' => 6
         ]);
@@ -157,7 +157,7 @@ class TicketController extends TController
                 Ticket::STATE_FIXED
             ]
         ]);
-        
+
         $this->updateMenuItems();
         return $this->render('all-tickets', [
             'searchModel' => $searchModel,
@@ -193,7 +193,7 @@ class TicketController extends TController
                 'state_id'
             ]);
             if ($model->save()) {
-                
+
                 return $this->redirect($model->getUrl());
             }
         }
@@ -339,7 +339,10 @@ class TicketController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->estimated_time = strtotime($post['Ticket']['estimated_time']) - strtotime('TODAY');
+            $model->estimated_time = 1800;
+            if (isset($post['Ticket']['estimated_time'])) {
+                $model->estimated_time = strtotime($post['Ticket']['estimated_time']) - strtotime('TODAY');
+            }
             $model->description .= 'IP : ' . Yii::$app->request->userIP . PHP_EOL;
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
@@ -394,7 +397,10 @@ class TicketController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->estimated_time = strtotime($post['Ticket']['estimated_time']) - strtotime('TODAY');
+            $model->estimated_time = 1800;
+            if (isset($post['Ticket']['estimated_time'])) {
+                $model->estimated_time = strtotime($post['Ticket']['estimated_time']) - strtotime('TODAY');
+            }
             if ($model->save()) {
                 return $this->goBack($model->getUrl());
             }
@@ -428,13 +434,13 @@ class TicketController extends TController
         $model->type_id = $old->type_id;
 
         // conclusion and end date must not be cloned
-    //    $model->conclusion = $old->conclusion;
+        // $model->conclusion = $old->conclusion;
 
         $model->priority_id = $old->priority_id;
 
         $model->start_date = $old->start_date;
 
-    //    $model->end_date = $old->end_date;
+        // $model->end_date = $old->end_date;
 
         $model->estimated_time = $old->estimated_time;
 

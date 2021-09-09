@@ -67,7 +67,7 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
 ])?>
 	 		
  <?php
-
+ if(User::hasDepartment('HR') || User::hasDepartment('IT')){
 echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
     'options' => [
         'placeholder' => 'Enter estimated time...'
@@ -79,6 +79,7 @@ echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
         'defaultTime' => '00:30'
     ]
 ]);
+ }
 ?>
   <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---']) ?>
 	 <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => true]) ?>

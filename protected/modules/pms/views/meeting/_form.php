@@ -35,18 +35,19 @@ use yii\helpers\Html;
 	
 	 <?php
 
-echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
-    // 'dateFormat' => 'php:Y-m-d',
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'minDate' => date('Y-m-d'),
-        'maxDate' => date('Y-m-d', strtotime('+60 days')),
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])?>
+	 echo $form->field($model, 'date')->widget(\kartik\datetime\DateTimePicker::classname(), [
+	     'options' => [
+	         'readOnly' => true
+	     ],
+	     'convertFormat' => false,
+	     'pluginOptions' => [
+	         'autoclose' => true,
+	         'todayBtn' => true,
+	         'startDate' => date('Y-m-d'),
+	         'endDate' => date('Y-m-d', strtotime('+60 days')),
+	         'todayHighlight' => true
+	     ]
+	 ]);?>
  <?php echo $form->field($model, 'room_id')->dropDownList($model->getRoomOptions(), ['prompt' => '']) ?>
 	 		
 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions(), ['prompt' => '']) ?>

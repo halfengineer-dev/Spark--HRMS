@@ -50,6 +50,7 @@ if (Yii::$app->hasModule('deployer')) {
     cmd($application, '/deployer/cron');
     cmd($application, '/deployer/checklist');
 }
+cmd($application, '/pms/meeting/reminder');
 
 sleep(30);
 
