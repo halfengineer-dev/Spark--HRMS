@@ -631,8 +631,10 @@ class Record extends \app\components\TActiveRecord
                 }
             }
         }
-        for ($i = 0; $i < count($in_events); $i ++) {
-            $time += strtotime($out_events[$i]['date'] . " " . $out_events[$i]['time']) - strtotime($in_events[$i]['date'] . " " . $in_events[$i]['time']);
+        if (count($in_events) == count($out_events)) {
+            for ($i = 0; $i < count($in_events); $i ++) {
+                $time += strtotime($out_events[$i]['date'] . " " . $out_events[$i]['time']) - strtotime($in_events[$i]['date'] . " " . $in_events[$i]['time']);
+            }
         }
         $this->actual_time = $time;
         return $this->actual_time;

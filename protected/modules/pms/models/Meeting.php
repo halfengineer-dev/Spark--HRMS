@@ -101,6 +101,13 @@ class Meeting extends \app\components\TActiveRecord
     const STATE_CANCELLED = 3;
 
     const STATE_ESCALATED = 4;
+    
+    const TYPE_REVIEW = 0;
+    
+    const TYPE_PLANNING = 1;
+    
+    const TYPE_CLIENT_UPDATES = 2;
+    
 
     public static function getStateOptions()
     {
@@ -517,4 +524,36 @@ class Meeting extends \app\components\TActiveRecord
         }
         return false;
     }
+    
+    public function sendReminderToManager()
+    {
+        $sub = 'Reminder : ' . $this;
+        $content = TEmailTemplateHelper::renderFile('@app/modules/pms/template/meeting-reminder.php', [
+            'model' => $this,
+            'user' => $this->project->manager->full_name
+        ]);
+        EmailQueue::add([
+            'to' => $this->project->manager->email,
+            'subject' => $sub,
+            'html' => $content
+        ], true);
+    }
+    
+    public function sendReminderToTeam()
+    {
+        $sub = 'Reminder : ' . $this;
+        $content = TEmailTemplateHelper::renderFile('@app/modules/pms/template/meeting-reminder.php', [
+            'model' => $this,
+            'user' => 'Team'
+        ]);
+        
+        foreach ($this->project->getTeamListQuery()->each() as $user) {
+            EmailQueue::add([
+                'to' => $user->email,
+                'subject' => $sub,
+                'html' => $content
+            ], true);
+        }
+    }
+    
 }

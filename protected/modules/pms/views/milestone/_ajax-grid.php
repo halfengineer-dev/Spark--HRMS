@@ -40,6 +40,15 @@ if (! empty($menu))
                     'footerRowOptions' => [
                         'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
                     ],
+                    'rowOptions' => function ($model, $index, $widget, $grid) {
+
+                        return [
+                            'data-id' => $model->id,
+                            'style' => "cursor:pointer;",
+                            'class' => $model->isDelayed() ? 'lesshour' : 'normal',
+                            'data-url' => $model->getUrl()
+                        ];
+                    },
                     'columns' => [
                         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
@@ -60,6 +69,14 @@ if (! empty($menu))
                         [
                             'class' => 'app\components\grid\TSumColumn',
                             'attribute' => 'estimated_time'
+                        ],
+                        [
+                            'label' => 'Actual Time',
+                            'format' => 'raw',
+                            'visible' => User::hasRankGreaterThan(9000),
+                            'value' => function ($data) {
+                            return \Yii::$app->formatter->asHours($data->getTask()->sum('actual_time'));
+                            }
                         ],
                         'planned_end_date:date',
                         'actual_start_date:datetime',

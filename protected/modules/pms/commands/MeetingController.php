@@ -25,4 +25,28 @@ class MeetingController extends TConsoleController
         }
         return true;
     }
+
+    /**
+     * Sends reminder for Project Meeting
+     */
+    public function actionReminder()
+    {
+        $query = Meeting::find()->where([
+            'like',
+            'date',
+            date('Y-m-d H:i', strtotime("+10 minutes"))
+        ])->andWhere([
+            'state_id' => Meeting::STATE_SCHEDULED
+        ]);
+        self::log('Meetings found: ' . $query->count());
+        foreach ($query->each() as $meeting) {
+            self::log('Meeting type: ' . $meeting->type_id);
+            if ($meeting->type_id == Meeting::TYPE_CLIENT_UPDATES) {
+                $meeting->sendReminderToManager();
+            } else {
+                $meeting->sendReminderToTeam();
+            }
+            self::log('Reminders sent');
+        }
+    }
 }

@@ -813,4 +813,18 @@ class Milestone extends \app\components\TActiveRecord
             $this->updateFeeds($msg);
         }
     }
+
+    /**
+     * Returns whether the milestone is delayed or not
+     *
+     * @return boolean
+     */
+    public function isDelayed()
+    {
+        $actual_time = $this->getTask()->sum('actual_time');
+        if ($actual_time > $this->estimated_time) {
+            return true;
+        }
+        return false;
+    }
 }
