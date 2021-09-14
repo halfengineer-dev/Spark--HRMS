@@ -73,6 +73,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'value' => $model->getType()
             ],
             'is_verified:boolean',
+            'is_night_shift:boolean',
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',

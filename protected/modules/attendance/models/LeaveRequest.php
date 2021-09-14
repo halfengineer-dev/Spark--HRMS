@@ -18,6 +18,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
 use app\models\Department;
+use app\modules\payroll\models\Attendance;
 
 /**
  * This is the model class for table "tbl_attendance_leave_request".
@@ -849,5 +850,54 @@ class LeaveRequest extends \app\components\TActiveRecord
     public function my()
     {
         return ($this->created_by_id == \Yii::$app->user->identity->id);
+    }
+
+    public static function getBalanceLeaveDays($user_id = null)
+    {
+        if (is_null($user_id)) {
+            $user_id = \Yii::$app->user->identity->id;
+        }
+        $leaves = 0;
+        $date = date('Y-m-d');
+        // finds latest payroll attendance record
+        $attendance = Attendance::find()->where([
+            'employee_id' => $user_id
+        ])
+            ->orderBy('month DESC')
+            ->one();
+        if ($attendance) {
+            // if record is of currnet month then return exact leave_balance days
+            if ($attendance->month == date('Y-m')) {
+                return $attendance->leave_balance;
+            }
+            // else finds the diff between record month and current month
+            $diff = date_diff(date_create($attendance->month), date_create(date('Y-m-d')))->m;
+            $leaves += $diff;
+            // leaves will be record's balance_leave + expected 1 leave per month
+            $leaves += $attendance->leave_balance;
+            $date = date('Y-m-01', strtotime("-" . ($diff - 1) . "months"));
+        }
+        // finds the user's (leave and half-day leave) attendance from payroll record's next month to current date
+        $query = Record::find()->where([
+            'user_id' => $user_id
+        ])->andWhere([
+            'between',
+            'day',
+            $date,
+            date('Y-m-d')
+        ]);
+
+        $query2 = clone $query;
+        $full_day = $query->andWhere([
+            'state_id' => Record::STATE_LEAVE
+        ])->count();
+        $half_day = $query2->andWhere([
+            'state_id' => Record::STATE_HALFDAY
+        ])->count();
+        // calculates the used leaves
+        $used_leaves = $full_day + ($half_day / 2);
+        // total balance leaves will be leaves - used leaves
+        $result = ($leaves - $used_leaves);
+        return ($result > 0) ? $result : 0;
     }
 }

@@ -34,6 +34,7 @@ class Record extends RecordModel
                     'work_type_id',
                     'state_id',
                     'is_verified',
+                    'is_night_shift',
                     'created_by_id'
                 ],
                 'integer'
@@ -106,7 +107,8 @@ class Record extends RecordModel
             'a.type_id' => $this->type_id,
             'a.work_type_id' => $this->work_type_id,
             'a.state_id' => $this->state_id,
-            'a.is_verified' => $this->is_verified
+            'a.is_verified' => $this->is_verified,
+            'a.is_night_shift' => $this->is_night_shift
         ]);
 
         $query->andFilterWhere([
