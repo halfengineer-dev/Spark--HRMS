@@ -107,8 +107,8 @@ $client = $model->client;
 
 						<td
 							style="text-align: center; vertical-align: top; height: 400px;">
-							<?php echo $content; ?></td>
-							
+							<?php echo $content; ?><br>
+							</td>
 						<td
 							style="text-align: center; vertical-align: top; height: 120px;"> <?= $model->amountCurrency?></td>
 					</tr>
