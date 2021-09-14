@@ -401,6 +401,7 @@ class InvoiceController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($form);
         }
+        
         foreach($team as $id => $member){
             $query = $model->milestone->getTask()->andWhere([
                 'assign_to_id' => $id
@@ -413,14 +414,12 @@ class InvoiceController extends TController
         for($i = 0; $i < count($team); $i++){
             $a[$i] = '<tr><td style="text-align:left;">'. $msg['member'][$i].'</td><td>'. $msg['time'][$i].'</td></tr>';
         }
-        $form->content = $model->project  . '</b><br>' .$model->description . '<br><b>Team Members: </b><br>' . $table . implode(' ', $a) . '</table>';
+        $form->content = $model->project  . '</b><br>' .$model->description . '<br><b>Total Working Hours: </b>' . \Yii::$app->formatter->asHours($time)  .'<br>' . $table . implode(' ', $a) . '</table>';
         if ($form->load($post)){
             $content = $form->content;
             $html = $this->renderPartial('template-hours', [
                 'model' => $model,
                 'pdf' => true,
-                'time' => $time,
-                'team' => $team,
                 'content' => $content
             ]);
             $mpdf = new TPdfWriter();
