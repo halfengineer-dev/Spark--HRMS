@@ -106,15 +106,8 @@ $client = $model->client;
 					<tr>
 
 						<td
-							style="text-align: center; vertical-align: top; height: 400px;"><b><?php echo $model->project  ?></b>
-							<br><?php echo $model->description?>
-							<br>
-							<b>Total Working Hours: </b><?php echo \Yii::$app->formatter->asHours($time)  ?>
-							<br><br>
-							<b>Team Members: </b>
-							<?php foreach($team as $member){
-							echo $member; ?> <br>
-						<?php }?></td>
+							style="text-align: center; vertical-align: top; height: 400px;">
+							<?php echo $content; ?></td>
 							
 						<td
 							style="text-align: center; vertical-align: top; height: 120px;"> <?= $model->amountCurrency?></td>

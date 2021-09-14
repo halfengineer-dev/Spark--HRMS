@@ -20,6 +20,7 @@ use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Invoice;
+use app\modules\pms\models\InvoiceForm;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
@@ -390,21 +391,44 @@ class InvoiceController extends TController
      */
     public function actionExportHoursPdf($id)
     {
+        $form = new InvoiceForm();
         $model = $this->findModel($id);
         $time = $model->milestone->getTask()->sum('actual_time');
         $team = $model->project->getTeamUsers();
-        $html = $this->renderPartial('template-hours', [
-            'model' => $model,
-            'pdf' => true,
-            'time' => $time,
-            'team' => $team
+        
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $form->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($form);
+        }
+        foreach($team as $id => $member){
+            $query = $model->milestone->getTask()->andWhere([
+                'assign_to_id' => $id
+            ])->sum('actual_time');
+            $msg[] = $member . ' : ' . \Yii::$app->formatter->asHours($query) . '<br>';
+        }   
+        $msg = implode(' ', $msg);
+        $form->content = $model->project  . '</b><br>' .$model->description . '<br><b>Team Members: </b><br>' . $msg. '<br>';
+        if ($form->load($post)){
+            $content = $form->content;
+            $html = $this->renderPartial('template-hours', [
+                'model' => $model,
+                'pdf' => true,
+                'time' => $time,
+                'team' => $team,
+                'content' => $content
+            ]);
+            $mpdf = new TPdfWriter();
+            
+            $mpdf->WriteHTML($html);
+            
+            $mpdf->Output($model . '.pdf', 'D');
+            exit();
+        }
+        return $this->render('invoice-update', [
+            'model' => $form
         ]);
-        $mpdf = new TPdfWriter();
         
-        $mpdf->WriteHTML($html);
-        
-        $mpdf->Output($model . '.pdf', 'D');
-        exit();
     }
 
     /**
