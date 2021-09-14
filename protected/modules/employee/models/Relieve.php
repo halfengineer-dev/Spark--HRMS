@@ -78,6 +78,8 @@ class Relieve extends \app\components\TActiveRecord
     const STATE_EXIT = 4;
 
     const STATE_UNDERCLEARANCE = 5;
+    
+    const STATE_NOTICE_PERIOD = 6;
 
     const TYPE_FORMAL = 0;
 
@@ -91,7 +93,8 @@ class Relieve extends \app\components\TActiveRecord
             self::STATE_ACCEPTED => "Accepted",
             self::STATE_CANCELLED => "Cancelled",
             self::STATE_EXIT => "Exit",
-            self::STATE_UNDERCLEARANCE => "UnderClearance"
+            self::STATE_UNDERCLEARANCE => "UnderClearance",
+            self::STATE_NOTICE_PERIOD => "In Notice Period"
         ];
     }
 
@@ -109,7 +112,8 @@ class Relieve extends \app\components\TActiveRecord
             self::STATE_ACCEPTED => "danger",
             self::STATE_CANCELLED => "warning",
             self::STATE_EXIT => "info",
-            self::STATE_UNDERCLEARANCE => "primary"
+            self::STATE_UNDERCLEARANCE => "primary",
+            self::STATE_NOTICE_PERIOD => "secondary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -124,7 +128,8 @@ class Relieve extends \app\components\TActiveRecord
             self::STATE_ACCEPTED => "Accepted",
             self::STATE_CANCELLED => "Cancelled",
             self::STATE_EXIT => "Exit",
-            self::STATE_UNDERCLEARANCE => "UnderClearance"
+            self::STATE_UNDERCLEARANCE => "UnderClearance",
+            self::STATE_NOTICE_PERIOD => "In Notice Period"
         ];
     }
 

@@ -56,7 +56,8 @@ class InvoiceController extends TController
                     [
                         'actions' => [
                             'export-pdf',
-                            'preview'
+                            'preview',
+                            'export-hours-pdf'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -381,6 +382,30 @@ class InvoiceController extends TController
         $mpdf->Output($model . '.pdf', 'D');
         exit();
     }
+    
+    /**
+     * Exports invoice along with Working hours and team members
+     *
+     * @param integer $id
+     */
+    public function actionExportHoursPdf($id)
+    {
+        $model = $this->findModel($id);
+        $time = $model->milestone->getTask()->sum('actual_time');
+        $team = $model->project->getTeamUsers();
+        $html = $this->renderPartial('template-hours', [
+            'model' => $model,
+            'pdf' => true,
+            'time' => $time,
+            'team' => $team
+        ]);
+        $mpdf = new TPdfWriter();
+        
+        $mpdf->WriteHTML($html);
+        
+        $mpdf->Output($model . '.pdf', 'D');
+        exit();
+    }
 
     /**
      * Truncate an existing Invoice model.
@@ -549,6 +574,11 @@ class InvoiceController extends TController
                             'label' => '<span class="glyphicon glyphicon-print"></span>',
                             'title' => Yii::t('app', 'Print'),
                             'url' => $model->getUrl('export-pdf', $model->id)
+                        ];
+                        $this->menu['export-hours-pdf'] = [
+                            'label' => '<span class="glyphicon glyphicon-print"></span> PDF',
+                            'title' => Yii::t('app', 'PDF with Working Hours'),
+                            'url' => $model->getUrl('export-hours-pdf', $model->id)
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
