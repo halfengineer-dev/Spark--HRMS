@@ -84,7 +84,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'estimated_time',
                 'format' => 'raw',
-                'value' => \Yii::$app->formatter->asHours($model->estimated_time)
+                'value' => $model->estimated_time
             ],
             // 'title',
             [

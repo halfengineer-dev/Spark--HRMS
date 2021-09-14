@@ -205,6 +205,7 @@ $form = TActiveForm::begin([
                 }
             ],
             'is_verified:boolean',
+            'is_night_shift:boolean',
             [
                 'header' => '<a>User Status</a>',
                 'format' => 'raw',

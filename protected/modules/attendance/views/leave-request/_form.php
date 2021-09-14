@@ -3,6 +3,7 @@ use app\components\TActiveForm;
 use app\models\User;
 use kartik\date\DatePicker;
 use yii\helpers\Html;
+use app\modules\attendance\models\LeaveRequest;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\LeaveRequest */
@@ -23,6 +24,7 @@ $form = TActiveForm::begin([
 ?>
 
    <div class="col-md-9">
+   <h3> Balance Leaves: <?= LeaveRequest::getBalanceLeaveDays();?></h3>
       <?php
     echo $form->field($model, 'start_date')->widget(DatePicker::class, [
         'options' => [

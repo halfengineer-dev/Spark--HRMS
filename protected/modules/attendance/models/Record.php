@@ -20,7 +20,6 @@ use yii\data\ActiveDataProvider;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\Department;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -36,6 +35,7 @@ use yii\helpers\ArrayHelper;
  * @property integer $total_time
  * @property integer $actual_time
  * @property integer $is_verified
+ * @property integer $is_night_shift
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
@@ -251,6 +251,7 @@ class Record extends \app\components\TActiveRecord
                     'total_time',
                     'actual_time',
                     'is_verified',
+                    'is_night_shift',
                     'created_by_id'
                 ],
                 'integer'
@@ -334,6 +335,7 @@ class Record extends \app\components\TActiveRecord
             'total_time' => Yii::t('app', 'Total Time'),
             'actual_time' => Yii::t('app', 'Actual Time'),
             'is_verified' => Yii::t('app', 'Is Verified'),
+            'is_night_shift' => Yii::t('app', 'Is Night Shift'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
@@ -433,6 +435,7 @@ class Record extends \app\components\TActiveRecord
         $json['total_time'] = $this->total_time;
         $json['actual_time'] = $this->actual_time;
         $json['is_verified'] = $this->is_verified;
+        $json['is_night_shift'] = $this->is_night_shift;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
