@@ -39,6 +39,9 @@ use app\modules\pms\models\Task;
 	<tbody>
 	<?php
 foreach ($query->each() as $key => $user) {
+    if(! $user->isPresentToday()){
+       continue; 
+    }
     $taskCount = Task::getMy($user->id)->count();
     $taskTime = Task::getMy($user->id)->sum('estimated_time');
 
