@@ -86,8 +86,7 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
     {
         $query = ReleaseSheetItemModel::find()->alias('r')
             ->joinWith('createdBy as cb')
-            ->joinWith('project as p')
-            ->joinWith('platform as pl');
+            ->joinWith('project as p');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -105,7 +104,8 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
         $query->andFilterWhere([
             'r.milestone_id' => $this->milestone_id,
             'r.type_id' => $this->type_id,
-            'r.state_id' => $this->state_id
+            'r.state_id' => $this->state_id,
+            'r.platform_id' => $this->platform_id
         ]);
 
         $query->andFilterWhere([
@@ -145,10 +145,6 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
             ]);
         }
         $query->andFilterWhere([
-            'like',
-            'pl.title',
-            $this->platform_id
-        ])->andFilterWhere([
             'like',
             'cb.full_name',
             $this->created_by_id
