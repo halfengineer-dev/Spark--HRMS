@@ -73,7 +73,7 @@ abstract class TBaseController extends Controller
                 if (! $user->hasRank(100000) && ! empty($roaster)) {
                     // check if user not local and onsite not set
                     $ip = Yii::$app->getRequest()->getUserIP();
-                    if (!StringHelper::startsWith($ip, '192.168.') && ! $roaster->is_on_site) {
+                    if (! StringHelper::startsWith($ip, '192.168.') && ! $roaster->is_on_site) {
                         // Stopp access;
                         Yii::$app->user->logout();
                         throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page outside office.'));
@@ -135,7 +135,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', User::isUser()),
                 self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/ticket/my', 'ticket', User::isUser()),
                 self::addMenu(Yii::t('app', 'Permissions'), '//helpdesk/permission/my', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'WFH Requests'), '//hris/wfh-request/my', 'th-list',  User::isUser())
+                self::addMenu(\Yii::t('app', 'WFH Requests'), '//hris/wfh-request/my', 'th-list', User::isUser())
             ]),
             'Team' => self::addMenu(Yii::t('app', 'Team'), '#', 'users', User::hasRankGreaterThan(1000), [
                 self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::hasRankGreaterThan(9000)),
@@ -259,7 +259,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Designations'), '//employee/designation', 'user-plus', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Vehicles'), '//employee/vehicle', 'car', User::hasDepartment("HR") || User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'WFH Requests'), '//hris/wfh-request', 'th-list',User::hasRankGreaterThan(5000)),
+                self::addMenu(\Yii::t('app', 'WFH Requests'), '//hris/wfh-request', 'th-list', User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Roasters'), '//employee/roaster', 'file-text-o', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Awards'), '//employee/award/index', 'trophy', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Warnings'), '//employee/warning', 'warning', User::hasDepartment("HR")),
@@ -277,10 +277,10 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Categories'), '//announcement/category', 'list-ul', User::isAdmin())
             ]);
         }
-        
+
         if (yii::$app->hasModule('meal'))
             $nav_left['meal'] = \app\modules\meal\Module::subNav();
-        
+
         if (yii::$app->hasModule('finance')) {
             $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money ', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
                 self::addMenu(Yii::t('app', 'Home'), '//finance', 'home', User::isAdmin()),
@@ -334,6 +334,9 @@ abstract class TBaseController extends Controller
             $nav_left['training'] = \app\modules\training\Module::subNav();
         if (yii::$app->hasModule('vaccination'))
             $nav_left['vaccination'] = \app\modules\vaccination\Module::subNav();
+        if (yii::$app->hasModule('overtime'))
+            $nav_left['overtime'] = \app\modules\overtime\Module::subNav();
+
         if (yii::$app->hasModule('wiki'))
             $nav_left['wiki'] = \app\modules\wiki\Module::subNav();
         if (yii::$app->hasModule('fileshare'))
@@ -378,7 +381,6 @@ abstract class TBaseController extends Controller
                 $nav_left['deployer'] = \app\modules\deployer\Module::subNav();
             }
         }
-
         // if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
         // // VarDumper::dump($nav_left[$this->module->id]['items']);
         // $this->nav_left = $nav_left[$this->module->id]['items'];
