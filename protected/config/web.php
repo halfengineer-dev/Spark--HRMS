@@ -339,4 +339,7 @@ $config['modules']['meal'] = [
 $config['modules']['vaccination'] = [
     'class' => 'app\modules\vaccination\Module'
 ];
+$config['modules']['overtime'] = [
+    'class' => 'app\modules\overtime\Module'
+];
 return $config;
