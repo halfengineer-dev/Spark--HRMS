@@ -18,11 +18,11 @@ use app\components\filters\AccessRule;
 use app\models\EmailQueue;
 use app\models\User;
 use app\models\search\EmailQueue as EmailQueueSearch;
-use app\modules\massemailer\models\CampaignEmail;
-use app\modules\massemailer\models\Unsubscribe;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\mailer\models\Post;
+use app\modules\mailer\models\Unsubscribe;
 
 /**
  * EmailQueueController implements the CRUD actions for EmailQueue model.
@@ -181,11 +181,11 @@ class EmailQueueController extends TController
     public function actionImage($id)
     {
         $model = $this->findModel($id, false);
-        $campaign = CampaignEmail::find()->where([
+        $campaign = Post::find()->where([
             'email_queue_id' => $model->id
         ])->one();
         if ($campaign) {
-            $campaign->state_id = CampaignEmail::STATE_SEEN;
+            $campaign->state_id = Post::STATE_SEEN;
             $campaign->save();
 
             header("Content-Type: image/png");
