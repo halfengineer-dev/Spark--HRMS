@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
 			<div class="email-queue">
     <?php
-    
+
     echo \app\components\TDetailView::widget([
         'id' => 'email-queue-detail-view',
         'model' => $model,
@@ -44,6 +44,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'date_published:datetime',
             'last_attempt:datetime',
             'attempts',
+            'email_account_id',
            /*  [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -56,9 +57,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 
 		</div>
-
 		</div>
-	
+
 	</div>	
 <?php
 
@@ -73,11 +73,11 @@ echo UserAction::widget([
 		<div class="card-body">
 
 			<iframe src="<?php echo $model->getUrl('show')?>" width="100%"
-				height="600px" ></iframe>
+				height="600px"></iframe>
 		</div>
 
 	</div>
-		<div class="card">
+	<div class="card">
 		<div class="card-body">
 			<div class="project-panel">
 
