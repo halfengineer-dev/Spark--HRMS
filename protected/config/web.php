@@ -208,10 +208,10 @@ $config['modules']['mailer'] = [
         'app\modules\finance\models\Vendor'
     ]
 ];
-/*$config['modules']['emailreader'] = [
+$config['modules']['emailreader'] = [
     'class' => 'app\modules\emailreader\Module',
     'ruleActionHelper' => 'app\modules\pms\models\Client'
-];*/
+];
 $config['modules']['security'] = [
     'class' => 'app\modules\security\Module'
 ];
