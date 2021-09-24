@@ -38,10 +38,10 @@ $form = TActiveForm::begin([
                             ])?>
                              <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
                             <?= $form->field($model, 'description')->textarea(['rows' => 6]);?>
-</div>
-<?php if(User::isAdmin()){?>      
+                            <?php if(User::isAdmin()){?>      
                         <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
-      				<?php }?>                        
+      				<?php }?> 
+</div>
       <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 
 
