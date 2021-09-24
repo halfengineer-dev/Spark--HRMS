@@ -182,7 +182,7 @@ class EmailQueueController extends TController
     {
         $model = $this->findModel($id, false);
         $campaign = Post::find()->where([
-            'email_queue_id' => $model->id
+            'campaign_id' => $model->id
         ])->one();
         if ($campaign) {
             $campaign->state_id = Post::STATE_SEEN;
