@@ -23,14 +23,14 @@ use app\modules\overtime\models\Employee;
                     'url' => Url::toRoute([
                         'record/get-invited-employees'
                     ]),
-                    'data' => Employee::getInvitedEmployees()->count(),
+                    'data' => (Employee::getInvitedEmployees() != null) ? Employee::getInvitedEmployees()->count() : 0,
                     'header' => 'Invited Employees'
                 ],
                 [
                     'url' => Url::toRoute([
                         'record/get-requested-employees'
                     ]),
-                    'data' => Employee::getInvitedEmployees(Employee::TYPE_REQUESTED)->count(),
+                    'data' => (Employee::getInvitedEmployees(Employee::TYPE_REQUESTED) != null) ? Employee::getInvitedEmployees(Employee::TYPE_REQUESTED)->count() : 0,
                     'header' => 'Requested Employees'
                 ]
             ]
@@ -44,7 +44,7 @@ use app\modules\overtime\models\Employee;
 				<div class="col-md-6">
                <?php
 
-            $data = Record::monthly();
+            $record = Record::monthly();
             echo Highcharts::widget([
                 'options' => [
                     'credits' => [
@@ -57,7 +57,7 @@ use app\modules\overtime\models\Employee;
                         'type' => 'spline'
                     ],
                     'xAxis' => [
-                        'categories' => array_keys($data)
+                        'categories' => array_keys($record)
                     ],
                     'yAxis' => [
                         'title' => [
@@ -67,7 +67,7 @@ use app\modules\overtime\models\Employee;
                     'series' => [
                         [
                             'name' => 'Records',
-                            'data' => array_values($data)
+                            'data' => array_values($record)
                         ]
                     ]
                 ]

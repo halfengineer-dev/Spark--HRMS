@@ -29,9 +29,9 @@ class Module extends TModule
     public static function subNav()
     {
         return TController::addMenu(\Yii::t('app', 'Overtime'), '#', 'key ', User::hasRankGreaterThan(100), [
-//             TController::addMenu(\Yii::t('app', 'Home'), '//overtime', 'lock', User::hasRankGreaterThan(10000)),
+            TController::addMenu(\Yii::t('app', 'Home'), '//overtime', 'lock', User::hasRankGreaterThan(10000)),
             TController::addMenu(\Yii::t('app', 'Records'), '//overtime/record', 'lock', User::hasRankGreaterThan(100)),
-            TController::addMenu(\Yii::t('app', 'Employees'), '//overtime/employee', 'lock', User::hasRankGreaterThan(10000)) // TController::addMenu(\Yii::t('app', 'Home'), '//overtime', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Employees'), '//overtime/employee', 'lock', User::hasRankGreaterThan(10000))
         ]);
     }
 

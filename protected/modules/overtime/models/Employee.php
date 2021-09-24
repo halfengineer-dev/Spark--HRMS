@@ -180,7 +180,7 @@ class Employee extends \app\components\TActiveRecord
     public function sendInvitationMailtoEmployee($msg = null, $showButtons = false)
     {
         if (is_null($msg)) {
-            $msg = 'You have been invited for ' . $this->record . 'as extra-working day.';
+            $msg = 'You have been invited for ' . $this->record . ' as extra-working day.';
         }
         if ($showButtons) {
             $buttons = $this->getActions();
@@ -809,6 +809,9 @@ class Employee extends \app\components\TActiveRecord
             $data['requested'] = (int) $query_new->andWhere([
                 'type_id' => Employee::TYPE_REQUESTED
             ])->count();
+        } else {
+            $data['added'] = 0;
+            $data['requested'] = 0;
         }
         return $data;
     }
