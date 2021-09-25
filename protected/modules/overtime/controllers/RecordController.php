@@ -54,12 +54,9 @@ class RecordController extends TController
                     [
                         'actions' => [
                             'add',
-                            'view',
                             'update',
                             'clone',
-                            'ajax',
                             'select-employees',
-                            'add-request',
                             'download',
                             'get-invited-employees',
                             'get-requested-employees'

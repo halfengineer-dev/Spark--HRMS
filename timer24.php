@@ -38,6 +38,7 @@ cmd($application, 'employee/profile/user-confirmation');
 cmd($application, 'announcement/post/check-emails');
 cmd($application, 'training/session/reminder');
 cmd($application, 'employee/profile/auto-ban');
+cmd($application, 'employee/profile/work-anniversary');
 
 // Attendance
 cmd($application, 'attendance/record/sync');
