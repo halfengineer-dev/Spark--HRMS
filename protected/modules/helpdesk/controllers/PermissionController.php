@@ -339,15 +339,15 @@ class PermissionController extends TController
 
         $model->type_id = $old->type_id;
 
-        $model->state_id = $old->state_id;
+     // $model->state_id = $old->state_id;
 
-        $model->conclusion = $old->conclusion;
+     // $model->conclusion = $old->conclusion;
 
         $model->priority_id = $old->priority_id;
 
         $model->start_date = $old->start_date;
 
-        $model->end_date = $old->end_date;
+     // $model->end_date = $old->end_date;
 
         $model->expired_date = $old->expired_date;
 

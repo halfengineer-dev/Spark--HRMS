@@ -236,5 +236,45 @@ class ProfileController extends TConsoleController
             }
         }
     }
+
+    /**
+     * Creates announcement for Employee's Work anniversary
+     *
+     * @return string
+     */
+    public function actionWorkAnniversary()
+    {
+        self::log(__FUNCTION__ . ' Sending Work Anniversary Mail');
+        $cur_mnth_date = '-' . date('m-d');
+
+        $query = User::find()->alias('u')->joinWith('profile as p');
+        $query->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+        $query->andWhere([
+            'like',
+            'p.joining_date',
+            $cur_mnth_date
+        ]);
+
+        foreach ($query->each() as $user) {
+            $diff = date_diff(date_create($user->profile->joining_date), date_create(date('Y-m-d')));
+            $years_count = $diff->y;
+            $year_msg = ($years_count == 1) ? $years_count . ' Year' : $years_count . ' Years';
+            $title = "Happy " . $year_msg . " Work Anniversary " . $user . ' !';
+            self::log($title);
+            $message = TEmailTemplateHelper::renderFile('@app/modules/employee/template/anniversary.php', [
+                'user' => $user,
+                'years_msg' => $year_msg
+            ]);
+            EmailQueue::add([
+                'to' => $user->email,
+                'subject' => $title,
+                'html' => $message
+            ], true);
+
+            AnnouncementPost::addAnnouncement($title, $message);
+        }
+    }
 }
 
