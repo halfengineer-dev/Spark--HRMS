@@ -169,21 +169,17 @@ class LeaveRequestController extends TController
         $searchModel = new LeaveRequestSearch();
         $params = Yii::$app->request->queryParams;
         if (is_numeric($id)) {
-            $leave = LeaveRequest::findOne($id);
-            if (is_null($leave)) {
+            $leave_model = LeaveRequest::findOne($id);
+            if (is_null($leave_model)) {
                 throw new NotFoundHttpException('The requested leave does not exist.');
             }
-            $searchModel->created_by_id = $leave->created_by_id;
-            $params['LeaveRequest']['created_by_id'] = $leave->created_by_id;
+            $searchModel->created_by_id = $leave_model->created_by_id;
+            $params['LeaveRequest']['created_by_id'] = $leave_model->created_by_id;
         }
         $ids = [];
-        $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
-        $months = [];
-        for ($i = 1; $i <= $month; $i ++) {
-            $months[] = date("Y-m", strtotime(" -$i month"));
-        }
+        $date = date('Y-m-d', strtotime('- ' . $month . ' months'));
         $leaves = LeaveRequest::find()->where([
-            'created_by_id' => $leave->created_by_id
+            'created_by_id' => $leave_model->created_by_id
         ])
             ->andWhere([
             'in',
@@ -199,8 +195,9 @@ class LeaveRequestController extends TController
             foreach ($leaves as $leave) {
                 $dates = explode(",", $leave->start_date);
                 foreach ($dates as $leave_date) {
-                    $leave_month = date('Y-m', strtotime($leave_date));
-                    if (in_array($leave_month, $months)) {
+                    $leave_month = date('Y-m-d', strtotime($leave_date));
+
+                    if ($leave_month > $date && $leave_month < $leave_model->created_on) {
                         $ids[] = $leave->id;
                     }
                 }
@@ -307,16 +304,19 @@ class LeaveRequestController extends TController
                             'Sunday',
                             'Saturday'
                         ])) {
-                            if (strtotime($dates[$key - 1]) > strtotime($date)) {
-                                $model->addError('start_date', "You are only allowed to add Leave in Incremental Order Only");
+                            // skips the continous leaves check if the missing date is holiday
+                            if (! Holiday::isHoliday(date('Y-m-d', strtotime("-1 day", strtotime($date))))) {
+                                if (strtotime($dates[$key - 1]) > strtotime($date)) {
+                                    Yii::$app->session->setFlash('error', "You are only allowed to add Leave in Incremental Order Only");
+                                    return $this->render('add', [
+                                        'model' => $model
+                                    ]);
+                                }
+                                Yii::$app->session->setFlash('error', "You are only allowed to add consecutive Leaves");
                                 return $this->render('add', [
                                     'model' => $model
                                 ]);
                             }
-                            $model->addError('start_date', "You are only allowed to add consecutive Leaves ");
-                            return $this->render('add', [
-                                'model' => $model
-                            ]);
                         }
                     }
                 }
@@ -664,14 +664,14 @@ class LeaveRequestController extends TController
                         'visible' => User::isAdmin()
                     ];
                     if ($model != null) {
-                            $this->menu['cancel'] = array(
-                                'label' => 'Cancel Leave',
-                                'title' => Yii::t('app', 'Cancel Leave'),
-                                'url' => $model->getUrl('cancel'),
-                                'class' => 'btn btn-danger',
-                                'visible' => ($model->state_id == LeaveRequest::STATE_PENDING && $model->my())
-                            );
-                        
+                        $this->menu['cancel'] = array(
+                            'label' => 'Cancel Leave',
+                            'title' => Yii::t('app', 'Cancel Leave'),
+                            'url' => $model->getUrl('cancel'),
+                            'class' => 'btn btn-danger',
+                            'visible' => ($model->state_id == LeaveRequest::STATE_PENDING && $model->my())
+                        );
+
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
