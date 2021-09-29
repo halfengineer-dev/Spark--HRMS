@@ -74,14 +74,14 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getPunctuality()
             ],
-            [
-                'attribute' => 'manegerial_ability',
-                'format' => 'raw',
-                'value' => $model->getManegerialAbility()
-            ],
+//             [
+//                 'attribute' => 'manegerial_ability',
+//                 'format' => 'raw',
+//                 'value' => $model->getManegerialAbility()
+//             ],
             'others:html',
-            'training_required:html',
-            'data:html',
+         //   'training_required:html',
+        //    'data:html',
             'new_skill:html',
             'proactive_action:html',
             'manager_review:html',

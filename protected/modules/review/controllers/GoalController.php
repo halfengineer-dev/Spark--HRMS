@@ -30,6 +30,7 @@ use app\models\search\UserStatus;
 use app\modules\review\models\ReviewForm;
 use app\modules\employee\models\Package;
 use app\modules\review\models\Feedback;
+use yii\helpers\Url;
 
 /**
  * GoalController implements the CRUD actions for Goal model.
@@ -698,7 +699,7 @@ class GoalController extends TController
             $in_hand_percent = round(($revised->in_hand - $package->in_hand) / $package->in_hand * 100);
             $ctc_percent = round(($revised->ctc - $package->ctc) / $package->ctc * 100);
             $gross_percent = round(($revised->gross - $package->gross) / $package->gross * 100);
-            
+
             $content = $this->renderPartial('package-review', [
                 'goal' => $goal,
                 'percent' => $avg_percent,
@@ -902,6 +903,12 @@ class GoalController extends TController
                     ];
                     if ($model != null) {
 
+                        $this->menu['my/add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>Self Feedback',
+                            'title' => Yii::t('app', 'Add Self Feedback'),
+                            'url' => Url::toRoute(['/review/my/add','id' => $model->id]),
+                            'visible' => $model->isAddFeedbackVisible()
+                        ];
                         $this->menu['sync-rating'] = [
                             'label' => '<span class="glyphicon glyphicon-refresh"></span>Sync Rating',
                             'title' => Yii::t('app', 'Sync Rating'),

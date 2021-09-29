@@ -22,6 +22,7 @@ use app\modules\review\models\search\My as MySearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\review\models\Feedback;
 
 /**
  * MyController implements the CRUD actions for My model.
@@ -121,9 +122,9 @@ class MyController extends TController
         $model->state_id = My::STATE_COMPLETED;
 
         if (is_numeric($id)) {
-            $resume = Goal::findOne($id);
-            if ($resume == null) {
-                throw new NotFoundHttpException('The requested offer letter does not exist.');
+            $goal = Goal::findOne($id);
+            if ($goal == null) {
+                throw new NotFoundHttpException('The requested goal does not exist.');
             }
             $model->goal_id = $id;
         }
@@ -131,10 +132,17 @@ class MyController extends TController
         if ($goal->state_id == Goal::STATE_COMPLETED) {
             throw new HttpException(403, 'The goal state is completed.');
         }
+        // throws exception if self-feedback already added
+        if ($goal->getMies()->one()) {
+            throw new HttpException(403, 'Self-feedback already added.');
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'goal_id' => Goal::class
+        ]);
+        $feedbacks = $goal->getFeedbacks()->andWhere([
+            'state_id' => Feedback::STATE_COMPLETED
         ]);
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -146,7 +154,8 @@ class MyController extends TController
         }
         $this->updateMenuItems();
         return $this->render('add', [
-            'model' => $model
+            'model' => $model,
+            'feedbacks' => $feedbacks
         ]);
     }
 
@@ -160,7 +169,15 @@ class MyController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        $feedbacks = $model->goal->getFeedbacks()->andWhere([
+            'state_id' => Feedback::STATE_COMPLETED
+        ]);
+        // Doesn't update if Goal is in Completed state
+        if (! User::hasRole("Directors") || ! (User::hasDepartment("HR"))) {
+            if ($model->goal->state_id != Goal::STATE_INREVIEW) {
+                throw new HttpException(403, 'Cannot update for the Completed Goal.');
+            }
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -171,7 +188,8 @@ class MyController extends TController
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
-            'model' => $model
+            'model' => $model,
+            'feedbacks' => $feedbacks
         ]);
     }
 

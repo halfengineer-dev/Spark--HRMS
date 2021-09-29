@@ -110,19 +110,35 @@ class My extends \app\components\TActiveRecord
         return [
             0 => "Not Acceptable",
             3 => "Very Poor",
-            4 =>  "Poor",
+            4 => "Poor",
             5 => "Average",
             7 => "Good",
             10 => "Excellent"
         ];
     }
-    
+
     public function getPerformance()
     {
         $list = self::getPerformanceOptions();
-        return isset($list[$this->performance]) ? $list[$this->performance] : 'Not Defined';
+        if (isset($this->performance)) {
+            if ($this->performance < 3) {
+                return $list[0];
+            } elseif ($this->performance < 4) {
+                return $list[3];
+            } elseif ($this->performance < 5) {
+                return $list[4];
+            } elseif ($this->performance < 7) {
+                return $list[5];
+            } elseif ($this->performance < 10) {
+                return $list[7];
+            } else {
+                return $list[10];
+            }
+        } else {
+            return 'Not Defined';
+        }
     }
-    
+
     public static function getCommunicationOptions()
     {
         return [
@@ -133,13 +149,27 @@ class My extends \app\components\TActiveRecord
             10 => "Outstanding"
         ];
     }
-    
+
     public function getCommunication()
     {
         $list = self::getCommunicationOptions();
-        return isset($list[$this->communication]) ? $list[$this->communication] : 'Not Defined';
+        if (isset($this->communication)) {
+            if ($this->communication < 3) {
+                return $list[0];
+            } elseif ($this->communication < 5) {
+                return $list[3];
+            } elseif ($this->communication < 7) {
+                return $list[5];
+            } elseif ($this->communication < 10) {
+                return $list[7];
+            } else {
+                return $list[10];
+            }
+        } else {
+            return 'Not Defined';
+        }
     }
-    
+
     public static function getManegerialAbilityOptions()
     {
         return [
@@ -150,13 +180,27 @@ class My extends \app\components\TActiveRecord
             10 => "Outstanding"
         ];
     }
-    
+
     public function getManegerialAbility()
     {
         $list = self::getManegerialAbilityOptions();
-        return isset($list[$this->manegerial_ability]) ? $list[$this->manegerial_ability] : 'Not Defined';
+        if (isset($this->manegerial_ability)) {
+            if ($this->manegerial_ability < 3) {
+                return $list[0];
+            } elseif ($this->manegerial_ability < 5) {
+                return $list[3];
+            } elseif ($this->manegerial_ability < 7) {
+                return $list[5];
+            } elseif ($this->manegerial_ability < 10) {
+                return $list[7];
+            } else {
+                return $list[10];
+            }
+        } else {
+            return 'Not Defined';
+        }
     }
-    
+
     public static function getTrainingAbilityOptions()
     {
         return [
@@ -167,13 +211,27 @@ class My extends \app\components\TActiveRecord
             10 => "Outstanding"
         ];
     }
-    
+
     public function getTrainingAbility()
     {
         $list = self::getTrainingAbilityOptions();
-        return isset($list[$this->training_ability]) ? $list[$this->training_ability] : 'Not Defined';
+        if (isset($this->training_ability)) {
+            if ($this->training_ability < 3) {
+                return $list[0];
+            } elseif ($this->training_ability < 5) {
+                return $list[3];
+            } elseif ($this->training_ability < 7) {
+                return $list[5];
+            } elseif ($this->training_ability < 10) {
+                return $list[7];
+            } else {
+                return $list[10];
+            }
+        } else {
+            'Not Defined';
+        }
     }
-    
+
     public static function getWorkLoadOptions()
     {
         return [
@@ -184,13 +242,27 @@ class My extends \app\components\TActiveRecord
             10 => "Easy"
         ];
     }
-    
+
     public function getWorkLoad()
     {
         $list = self::getWorkLoadOptions();
-        return isset($list[$this->workload]) ? $list[$this->workload] : 'Not Defined';
+        if (isset($this->workload)) {
+            if ($this->workload < 3) {
+                return $list[0];
+            } elseif ($this->workload < 5) {
+                return $list[3];
+            } elseif ($this->workload < 7) {
+                return $list[5];
+            } elseif ($this->workload < 10) {
+                return $list[7];
+            } else {
+                return $list[10];
+            }
+        } else {
+            'Not Defined';
+        }
     }
-    
+
     public static function getPunctualityOptions()
     {
         return [
@@ -201,13 +273,27 @@ class My extends \app\components\TActiveRecord
             10 => "Outstanding"
         ];
     }
-    
+
     public function getPunctuality()
     {
         $list = self::getPunctualityOptions();
-        return isset($list[$this->punctuality]) ? $list[$this->punctuality] : 'Not Defined';
+        if (isset($this->punctuality)) {
+            if ($this->punctuality < 3) {
+                return $list[0];
+            } elseif ($this->punctuality < 5) {
+                return $list[3];
+            } elseif ($this->punctuality < 7) {
+                return $list[5];
+            } elseif ($this->punctuality < 10) {
+                return $list[7];
+            } else {
+                return $list[10];
+            }
+        } else {
+            'Not Defined';
+        }
     }
-    
+
     public static function getAttitudeOptions()
     {
         return [
@@ -218,13 +304,27 @@ class My extends \app\components\TActiveRecord
             10 => "Outstanding"
         ];
     }
-    
+
     public function getAttitude()
     {
         $list = self::getAttitudeOptions();
-        return isset($list[$this->attitude]) ? $list[$this->attitude] : 'Not Defined';
+        if (isset($this->attitude)) {
+            if ($this->attitude < 3) {
+                return $list[0];
+            } elseif ($this->attitude < 5) {
+                return $list[3];
+            } elseif ($this->attitude < 7) {
+                return $list[5];
+            } elseif ($this->attitude < 10) {
+                return $list[7];
+            } else {
+                return $list[10];
+            }
+        } else {
+            'Not Defined';
+        }
     }
-    
+
     public static function getGoalOptions()
     {
         return [

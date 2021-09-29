@@ -17,14 +17,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 		<div
 			class="my-create">
-	<?=  \app\components\PageHeader::widget(['title' => 'Mine']); ?>
+	<?=  \app\components\PageHeader::widget(['title' => 'Self-Feedback']); ?>
 </div>
 
 	</div>
 
 	<div class="content-section clearfix card">
 
-		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>
+		<?= $this->render ( '_form', [ 'model' => $model,'feedbacks' => $feedbacks ] )?></div>
 </div>
 
 
