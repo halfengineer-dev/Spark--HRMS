@@ -1271,4 +1271,20 @@ class Goal extends \app\components\TActiveRecord
             return $model;
         }
     }
+
+    /**
+     * Returns whether to display Add Self-feedback button to user
+     *
+     * @return boolean
+     */
+    public function isAddFeedbackVisible()
+    {
+        if (User::hasRole("Directors") || User::hasDepartment("HR")) {
+            return true;
+        }
+        if ($this->state_id == Goal::STATE_INREVIEW && ! ($this->getMies()->one())) {
+            return true;
+        }
+        return false;
+    }
 }

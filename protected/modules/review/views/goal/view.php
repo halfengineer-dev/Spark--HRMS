@@ -60,7 +60,7 @@ echo \app\components\TDetailView::widget([
         [
             'attribute' => 'final_rating',
             'format' => 'raw',
-            'value' =>  ($model->final_rating != 0) ? $model->final_rating : $model->getFinalRating(),
+            'value' => ($model->final_rating != 0) ? $model->final_rating : $model->getFinalRating(),
             'visible' => User::hasDepartment('HR')
         ],
         'comments:html',
@@ -116,8 +116,8 @@ if (User::isAdmin() || User::hasDepartment('HR')) {
     $this->context->addPanel('Feedbacks', 'feedbacks', 'Feedback', $model);
     $this->context->addPanel('Packages', 'employeePackages', 'Package', $model);
 }
-$this->context->addPanel('Previous', 'previousAll', 'Goal', $model /* ,null,true */);
-$this->context->addPanel('Mine', 'mies', 'My', $model);
+$this->context->addPanel('Previous', 'previousAll', 'Goal', $model ,null, false);
+$this->context->addPanel('Self-Feedback', 'mies', 'My', $model, null, false);
 if (User::isAdmin() || User::hasDepartment('HR')) {
     $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
 }
