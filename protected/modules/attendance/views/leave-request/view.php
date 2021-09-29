@@ -101,7 +101,7 @@ if (User::hasRankGreaterThan(500)) {
     $this->context->addPanelUrl('Leaves - Last 12 months', Url::toRoute([
         'leave-request/monthwise-leave',
         'id' => $model->id,
-        "month" => 6
+        "month" => 12
     ]));
     $this->context->addPanelUrl('Attendance - Last 30 days', Url::toRoute([
         'leave-request/monthwise-attendance',

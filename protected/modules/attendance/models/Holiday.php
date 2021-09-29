@@ -340,4 +340,19 @@ class Holiday extends \app\components\TActiveRecord
         }
         return parent::isAllowed();
     }
+    
+    // returns whether Holiday exist for the given date
+    public static function isHoliday($date = null)
+    {
+        if (is_null($date)) {
+            $date = date('Y-m-d');
+        }
+        return self::find()->where([
+            'day' => $date
+        ])
+        ->andWhere([
+            'is_working' => Holiday::IS_NOT_WORKING
+        ])
+        ->exists();
+    }
 }

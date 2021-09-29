@@ -24,7 +24,7 @@ $form = TActiveForm::begin([
 ?>
 
    <div class="col-md-9">
-   <h3> Balance Leaves: <?= LeaveRequest::getBalanceLeaveDays();?></h3>
+   <h5> Balance Leaves: <?= LeaveRequest::getBalanceLeaveDays();?></h5>
       <?php
     echo $form->field($model, 'start_date')->widget(DatePicker::class, [
         'options' => [
