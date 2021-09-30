@@ -23,6 +23,10 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\modules\employee\models\CertificateForm;
+use app\components\TPdfWriter;
+use Mpdf\Config\ConfigVariables;
+use Mpdf\Config\FontVariables;
 
 /**
  * AwardController implements the CRUD actions for Award model.
@@ -57,7 +61,8 @@ class AwardController extends TController
                             'view',
                             'update',
                             'ajax',
-                            'view'
+                            'view',
+                            'print'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -228,6 +233,71 @@ class AwardController extends TController
     }
 
     /**
+     * Prints the certificate pdf for the award
+     *
+     * @param integer $id
+     * @return array|array[]|string
+     */
+    public function actionPrint($id)
+    {
+        $model = $this->findModel($id);
+        $form = new CertificateForm();
+        $form->employee = $model->employee->full_name;
+        $form->type = $model->type;
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $form->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($form);
+        }
+        if ($form->load($post)) {
+            $msg = $form->getCertificateMsg();
+
+            $html = $this->renderPartial('exportpdf', [
+                'form' => $form,
+                'msg' => $msg
+            ]);
+            $title = "Certificate-" . $form->employee;
+            $defaultConfig = (new ConfigVariables())->getDefaults();
+            $fontDirs = $defaultConfig['fontDir'];
+            $defaultFontConfig = (new FontVariables())->getDefaults();
+            $fontData = $defaultFontConfig['fontdata'];
+            $mpdf = new TPdfWriter([
+                'mode' => 'utf-8',
+                'format' => 'A4-P',
+                'margin_left' => 20,
+                'margin_right' => 20,
+                'margin_top' => 20,
+                'margin_bottom' => 20,
+                'margin_header' => 0,
+                'margin_footer' => 0,
+                'fontDir' => array_merge($fontDirs, [
+                    PROTECTED_PATH . '/modules/employee/views/fonts'
+                ]),
+                'fontdata' => $fontData + [
+                    'notoserifitalic' => [
+                        'R' => 'NotoSerif-Italic.ttf',
+                        'I' => 'NotoSerif-Italic.ttf'
+                    ],
+                    'z003' => [
+                        'R' => 'Z003-MediumItalic.ttf',
+                        'I' => 'Z003-MediumItalic.ttf'
+                    ]
+                ],
+                'default_font' => 'notoserifitalic'
+            ]);
+            $mpdf->AddPage('L');
+            $mpdf->WriteHTML($html);
+            $mpdf->Output($title . '.pdf', 'D');
+            exit();
+        }
+        $this->updateMenuItems($model);
+        return $this->render('certificate-form', [
+            'model' => $model,
+            'form_model' => $form
+        ]);
+    }
+
+    /**
      * Finds the Award model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
      *
@@ -322,6 +392,12 @@ class AwardController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['print'] = [
+                            'label' => '<span class="glyphicon glyphicon-print"></span>',
+                            'title' => Yii::t('app', 'Print Certificate'),
+                            'url' => $model->getUrl('print')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
