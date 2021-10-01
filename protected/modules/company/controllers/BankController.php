@@ -17,7 +17,6 @@ use app\modules\company\models\Company;
 use app\modules\company\models\search\Bank as BankSearch;
 use app\components\TController;
 use yii\web\NotFoundHttpException;
-
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
@@ -43,7 +42,10 @@ class BankController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
+                            'mass',
+                            'add',
+                            'update',
+                            'clone'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -53,10 +55,7 @@ class BankController extends TController
                     [
                         'actions' => [
                             'index',
-                            'add',
                             'view',
-                            'update',
-                            'clone',
                             'ajax'
                         ],
                         'allow' => true,
@@ -265,7 +264,7 @@ class BankController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Bank::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -317,8 +316,8 @@ class BankController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',

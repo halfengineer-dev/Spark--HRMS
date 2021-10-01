@@ -403,4 +403,16 @@ class Contact extends \app\components\TActiveRecord
             $model->save();
         }
     }
+    
+    public function isAllowed()
+    {
+        if (User::isAdmin()) {
+            return true;
+        }
+        if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
+            return true;
+        }
+        
+        return parent::isAllowed();
+    }
 }

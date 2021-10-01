@@ -47,14 +47,22 @@ class CompanyController extends TController
                             'clear',
                             'delete',
                             'mass',
-                            'index',
                             'add',
-                            'view',
                             'update',
                             'clone',
-                            'ajax',
-                            'image',
                             'move'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'view',
+                            'ajax',
+                            'image'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -65,11 +73,13 @@ class CompanyController extends TController
                     [
                         'actions' => [
                             'view',
-                            'image',
+                            'image'
                         ],
                         'allow' => true,
                         'roles' => [
-                            '*','@','?'
+                            '*',
+                            '@',
+                            '?'
                         ]
                     ]
                 ]
@@ -176,9 +186,9 @@ class CompanyController extends TController
         }
         if ($model->load($post) && $model->save()) {
 
-            $attachment = $model->saveUploadedFileModel($model,'logo_file');
+            $attachment = $model->saveUploadedFileModel($model, 'logo_file');
             if ($attachment != null) {
-                //$model->logo_file = $attachment->id;
+                // $model->logo_file = $attachment->id;
                 $model->updateAttributes([
                     'logo_file'
                 ]);
@@ -347,7 +357,7 @@ class CompanyController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Company::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -399,8 +409,8 @@ class CompanyController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',

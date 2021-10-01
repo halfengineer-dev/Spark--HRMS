@@ -502,4 +502,16 @@ class Bank extends \app\components\TActiveRecord
     {
         return 'URN' . substr($this->bank_key, 0, 5);
     }
+
+    public function isAllowed()
+    {
+        if (User::isAdmin()) {
+            return true;
+        }
+        if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
+            return true;
+        }
+
+        return parent::isAllowed();
+    }
 }
