@@ -40,7 +40,7 @@ class Identity extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->registration_no. '['. $this->company .']';
+        return (string) $this->registration_no . '[' . $this->company . ']';
     }
 
     public static function getTypeOptions()
@@ -435,5 +435,17 @@ class Identity extends \app\components\TActiveRecord
             $model->company_id = isset($item['company_id']) ? $item['company_id'] : 1;
             $model->save();
         }
+    }
+
+    public function isAllowed()
+    {
+        if (User::isAdmin()) {
+            return true;
+        }
+        if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
+            return true;
+        }
+
+        return parent::isAllowed();
     }
 }

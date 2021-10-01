@@ -74,7 +74,8 @@ use yii\widgets\Pjax;
 
             [
                 'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
+                'header' => '<a>Actions</a>',
+                'template' => User::isAdmin() ? '{view} {update} {delete}' : '{view} {delete}'
             ]
         ]
     ]);

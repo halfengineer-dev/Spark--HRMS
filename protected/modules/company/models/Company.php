@@ -379,15 +379,16 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
+
     public function getFinanceBalance()
     {
         $total = 0;
-        foreach( $this->banks as $bank)
-        {
+        foreach ($this->banks as $bank) {
             $total += $bank->getBalance();
         }
         return $total;
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -398,10 +399,12 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
+
     public function getClientsCount()
     {
         return $this->getPmsClients()->count();
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -412,10 +415,12 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
+
     public function getProjectsCount()
     {
         return $this->getPmsProjects()->count();
     }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -769,6 +774,7 @@ class Company extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public function getImagePath()
     {
         $file = File::findOne($this->logo_file);
@@ -779,6 +785,7 @@ class Company extends \app\components\TActiveRecord
         }
         return $logo_file;
     }
+
     public function getImageUrl($thumbnail = false)
     {
         $params = [
@@ -791,16 +798,16 @@ class Company extends \app\components\TActiveRecord
 
         return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
     }
+
     public function isAllowed()
     {
         if (User::isAdmin()) {
             return true;
         }
-        
-        if (User::hasDepartment('HR')) {
+        if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
             return true;
         }
-   
-        return false;
+
+        return parent::isAllowed();
     }
 }

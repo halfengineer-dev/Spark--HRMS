@@ -43,11 +43,19 @@ class IdentityController extends TController
                             'clear',
                             'delete',
                             'mass',
-                            'index',
                             'add',
-                            'view',
                             'update',
-                            'clone',
+                            'clone'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'view',
                             'ajax'
                         ],
                         'allow' => true,
@@ -98,7 +106,7 @@ class IdentityController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id )
+    public function actionAdd($id)
     {
         $model = new Identity();
         $model->loadDefaultValues();
@@ -245,7 +253,7 @@ class IdentityController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Identity::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
@@ -297,8 +305,8 @@ class IdentityController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',

@@ -7,6 +7,7 @@ namespace app\modules\company;
 
 use app\components\TController;
 use app\components\TModule;
+use app\models\User;
 
 /**
  * company module definition class
@@ -21,11 +22,11 @@ class Module extends TModule
     public $defaultRoute = 'company';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Companies'), '#', 'industry ', Module::isAdmin(), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//company', 'industry', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Identities'), '//company/identity', 'id-badge', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Contacts'), '//company/contact', 'id-card', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Banks'), '//company/bank', 'bank', Module::isAdmin())
+        return TController::addMenu(\Yii::t('app', 'Companies'), '#', 'industry ', User::hasDepartment("HR") && User::hasRankGreaterThan(5000), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//company', 'industry', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
+            TController::addMenu(\Yii::t('app', 'Identities'), '//company/identity', 'id-badge', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
+            TController::addMenu(\Yii::t('app', 'Contacts'), '//company/contact', 'id-card', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
+            TController::addMenu(\Yii::t('app', 'Banks'), '//company/bank', 'bank', User::hasDepartment("HR") && User::hasRankGreaterThan(5000))
         ]);
     }
 

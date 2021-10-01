@@ -27,6 +27,7 @@ use app\modules\employee\models\CertificateForm;
 use app\components\TPdfWriter;
 use Mpdf\Config\ConfigVariables;
 use Mpdf\Config\FontVariables;
+use app\modules\company\models\Company;
 
 /**
  * AwardController implements the CRUD actions for Award model.
@@ -245,6 +246,10 @@ class AwardController extends TController
         $form->employee = $model->employee->full_name;
         $form->type = $model->type;
         $post = \yii::$app->request->post();
+        $employee = Profile::findOne($model->employee_id);
+        $company = Company::findOne([
+            'id' => $employee->company_id
+        ]);
         if (\yii::$app->request->isAjax && $form->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($form);
@@ -286,6 +291,8 @@ class AwardController extends TController
                 'default_font' => 'notoserifitalic'
             ]);
             $mpdf->AddPage('L');
+            $mpdf->enableWaterMark($company->title);
+            $mpdf->watermarkTextAlpha = 0.02;
             $mpdf->WriteHTML($html);
             $mpdf->Output($title . '.pdf', 'D');
             exit();

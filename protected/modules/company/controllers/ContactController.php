@@ -43,11 +43,19 @@ class ContactController extends TController
                             'clear',
                             'delete',
                             'mass',
-                            'index',
                             'add',
-                            'view',
                             'update',
-                            'clone',
+                            'clone'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::isAdmin();
+                        }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'view',
                             'ajax'
                         ],
                         'allow' => true,
@@ -98,7 +106,7 @@ class ContactController extends TController
      *
      * @return mixed
      */
-    public function actionAdd( $id )
+    public function actionAdd($id)
     {
         $model = new Contact();
         $model->loadDefaultValues();
@@ -237,7 +245,7 @@ class ContactController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Contact::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
