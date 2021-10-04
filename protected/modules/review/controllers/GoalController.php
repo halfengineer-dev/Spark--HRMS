@@ -577,6 +577,7 @@ class GoalController extends TController
         $feedbacks = $goal->getFeedbacks()->andWhere([
             'state_id' => Feedback::STATE_COMPLETED
         ]);
+        $self_feedback = $goal->getMies()->one();
         $review_data = json_decode($goal->getUpdateData(), true);
         $increment = $goal->user->profile->packages;
         $attendances = Event::find()->where([
@@ -612,7 +613,8 @@ class GoalController extends TController
             'feedbacks' => $feedbacks,
             'review_data' => $review_data,
             'avg' => $avg,
-            'increment' => $increment
+            'increment' => $increment,
+            'self_feedback' => $self_feedback
         );
         $output = $this->renderPartial('review-report', $data, true);
 

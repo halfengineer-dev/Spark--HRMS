@@ -464,7 +464,7 @@ class My extends \app\components\TActiveRecord
             'communication' => Yii::t('app', 'Communication'),
             'punctuality' => Yii::t('app', 'Punctuality'),
             'manegerial_ability' => Yii::t('app', 'Manegerial Ability'),
-            'others' => Yii::t('app', 'Others'),
+            'others' => Yii::t('app', 'Achievements'),
             'training_required' => Yii::t('app', 'Training Required'),
             'data' => Yii::t('app', 'Data'),
             'new_skill' => Yii::t('app', 'New Skill'),
