@@ -138,6 +138,13 @@ class ReportController extends TConsoleController
             1
         ]);
         
+        // Except users of Director role (having role id = 1)
+        $query->andWhere([
+            '!=',
+            'u.role_id',
+            1
+        ]);
+        
         // remove users having git_enabled false projects
         $query->andWhere([
             'not in',
