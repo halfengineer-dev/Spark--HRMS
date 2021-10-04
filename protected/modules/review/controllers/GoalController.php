@@ -427,14 +427,13 @@ class GoalController extends TController
                 [
                     '<',
                     'DATE(end_date)',
-                    $endDateBefore
+                    date('Y-m-d')
                 ],
                 [
                     'g.state_id' => Goal::STATE_DEFINED
                 ]
             ]
         ]);
-
         return $this->render('expired-goals', [
             'endDateBefore' => $endDateBefore,
             'searchModel' => $searchModel,
