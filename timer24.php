@@ -35,8 +35,6 @@ function cmd($application, $cmd)
 // Employee
 cmd($application, 'employee/profile/birthday-post');
 cmd($application, 'employee/profile/user-confirmation');
-cmd($application, 'announcement/post/check-emails');
-cmd($application, 'training/session/reminder');
 cmd($application, 'employee/profile/auto-ban');
 cmd($application, 'employee/profile/work-anniversary');
 
@@ -79,6 +77,9 @@ cmd($application, 'helpdesk/timer/expire-permissions');
 
 // asset
 cmd($application, 'device/update');
+
+cmd($application, 'announcement/post/check-emails');
+cmd($application, 'training/session/reminder');
 
 cmd($application, 'backup/timer');
 // clear cache and runtime
