@@ -296,6 +296,12 @@ class LeaveRequestController extends TController
 
             $dates = explode(",", $new_date);
             $count = count($dates);
+            if($count > 15){
+                Yii::$app->session->setFlash('error', "You are only allowed to add maximum 15 days leave.");
+                return $this->render('add', [
+                    'model' => $model
+                ]);
+            }
             foreach ($dates as $key => $date) {
                 if ($key != 0) {
                     if (strtotime($date . '-1 day') != strtotime($dates[$key - 1])) {

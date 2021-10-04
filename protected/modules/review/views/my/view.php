@@ -74,26 +74,23 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getPunctuality()
             ],
-//             [
-//                 'attribute' => 'manegerial_ability',
-//                 'format' => 'raw',
-//                 'value' => $model->getManegerialAbility()
-//             ],
-            'others:html',
-         //   'training_required:html',
-        //    'data:html',
-            'new_skill:html',
-            'proactive_action:html',
-            'manager_review:html',
-            'suggestion:html',
-           /*  [
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],
-            [
-			'attribute' => 'type_id',
-			'value' => $model->getType(),
-			], */
+            // [
+            // 'attribute' => 'manegerial_ability',
+            // 'format' => 'raw',
+            // 'value' => $model->getManegerialAbility()
+            // ],
+            // 'training_required:html',
+            // 'data:html',
+            /*
+             * [
+             * 'attribute' => 'state_id',
+             * 'format'=>'raw',
+             * 'value' => $model->getStateBadge(),],
+             * [
+             * 'attribute' => 'type_id',
+             * 'value' => $model->getType(),
+             * ],
+             */
             [
                 'attribute' => 'goal_id',
                 'format' => 'raw',
@@ -107,8 +104,29 @@ $this->params['breadcrumbs'][] = (string) $model;
             'created_on:datetime'
         ]
     ])?>
-    
+    <div class="row">
+				<div class="col-md-4">
+					<h5>New Skills</h5>
+    <?= nl2br($model->new_skill)?>
+    </div>
+				<div class="col-md-4">
+					<h5>Proactive Action</h5>
+    <?= nl2br($model->proactive_action)?>
+     </div>
 
+				<div class="col-md-4">
+					<h5>Manager Review</h5>
+    <?= nl2br($model->manager_review)?>
+    </div>
+				<div class="col-md-4">
+					<h5>Achievements</h5>
+    <?= nl2br($model->others)?>
+    	</div>
+				<div class="col-md-4">
+					<h5>Suggestions</h5>
+    <?= nl2br($model->suggestion)?>
+     </div>
+			</div>
 
 		</div>
 	</div>
