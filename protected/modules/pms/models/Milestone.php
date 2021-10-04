@@ -477,7 +477,7 @@ class Milestone extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_NSY:
-                    if (! $this->isAllowed())
+                    if (! User::isAdmin())
                         return false;
                     break;
                 case self::STATE_COMPLETED:
