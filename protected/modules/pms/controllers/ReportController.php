@@ -952,9 +952,9 @@ class ReportController extends TController
         $dataProvider->query->having([
             'task_count' => 0
         ]);
-        if (! empty($minhours)) {
-            $dataProvider->query->orHaving('`work_time` >= ' . (3600 * $minhours));
-        } elseif (! empty($maxhours)) {
+        if(!empty($minhours)){
+            $dataProvider->query->orHaving(['between','work_time',($minhours*3600),($maxhours*3600)]);
+        }else{
             $dataProvider->query->orHaving('`work_time` < ' . (3600 * $maxhours));
         }
         $dataProvider->query->andWhere([
@@ -965,6 +965,13 @@ class ReportController extends TController
         $dataProvider->query->andWhere([
             '!=',
             'r.rank_id',
+            1
+        ]);
+        
+        // Except users of Director role (having role id = 1)
+        $dataProvider->query->andWhere([
+            '!=',
+            'u.role_id',
             1
         ]);
         
@@ -980,7 +987,7 @@ class ReportController extends TController
             ]);
         }
         
-        $dataProvider->pagination->pageSize = 50;
+     //   $dataProvider->pagination->pageSize = 50;
         
         // User::logQuery($dataProvider->query);
         // exit();
