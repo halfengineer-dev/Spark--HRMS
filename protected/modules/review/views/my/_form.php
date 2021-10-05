@@ -61,7 +61,7 @@ echo $form->errorSummary($model);
 						<th><?php echo $feedbacks->sum('communication') ?></th>
 						<th><?php echo $feedbacks->sum('punctuality') ?></th>
 						<th><?php echo $feedbacks->sum('attitude') ?></th>
-						<th><h4><?php echo $feedback->goal->final_rating ?>/10</h4></th>
+						<th><h4><?php echo $goal->final_rating ?>/10</h4></th>
 					</tr>
 				</table>
 			</div>

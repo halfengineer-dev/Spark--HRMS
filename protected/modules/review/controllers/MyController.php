@@ -155,7 +155,8 @@ class MyController extends TController
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model,
-            'feedbacks' => $feedbacks
+            'feedbacks' => $feedbacks,
+            'goal' => $goal
         ]);
     }
 

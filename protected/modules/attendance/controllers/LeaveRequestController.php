@@ -176,6 +176,8 @@ class LeaveRequestController extends TController
             $searchModel->created_by_id = $leave_model->created_by_id;
             $params['LeaveRequest']['created_by_id'] = $leave_model->created_by_id;
         }
+        $model_date = explode(",", $leave_model->start_date);
+        $model_start_date = ArrayHelper::getValue($model_date, 0);
         $ids = [];
         $date = date('Y-m-d', strtotime('- ' . $month . ' months'));
         $leaves = LeaveRequest::find()->where([
@@ -195,9 +197,7 @@ class LeaveRequestController extends TController
             foreach ($leaves as $leave) {
                 $dates = explode(",", $leave->start_date);
                 foreach ($dates as $leave_date) {
-                    $leave_month = date('Y-m-d', strtotime($leave_date));
-
-                    if ($leave_month > $date && $leave_month < $leave_model->created_on) {
+                    if ($leave_date > $date && $leave_date < $model_start_date) {
                         $ids[] = $leave->id;
                     }
                 }
@@ -296,7 +296,7 @@ class LeaveRequestController extends TController
 
             $dates = explode(",", $new_date);
             $count = count($dates);
-            if($count > 15){
+            if ($count > 15) {
                 Yii::$app->session->setFlash('error', "You are only allowed to add maximum 15 days leave.");
                 return $this->render('add', [
                     'model' => $model
