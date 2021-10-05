@@ -166,7 +166,7 @@ class EventController extends ApiTxController
             if (\Yii::$app->hasModule('meal')) {
                 $out = Consumer::handleEvent($model);
                 if (! empty($out)) {
-                    $response['msg'] = $out;
+                    $response['msg'] = '';
                 } else if ($model->type_id == Event::TYPE_OUT) {
                     $response['msg'] = 'Thank You';
                 }
