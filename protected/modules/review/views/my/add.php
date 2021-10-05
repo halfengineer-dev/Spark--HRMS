@@ -24,7 +24,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 	<div class="content-section clearfix card">
 
-		<?= $this->render ( '_form', [ 'model' => $model,'feedbacks' => $feedbacks ] )?></div>
+		<?= $this->render ( '_form', [ 'model' => $model,'feedbacks' => $feedbacks,'goal' => $goal ] )?></div>
 </div>
 
 

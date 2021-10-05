@@ -357,6 +357,11 @@ class LeaveRequest extends \app\components\TActiveRecord
             'in',
             'u.type_id',
             $this->createdBy->type_id
+        ])
+            ->andWhere([
+            'not in',
+            'l.id',
+            $this->id
         ]);
 
         return $leaves;
