@@ -463,6 +463,7 @@ class Consumer extends \app\components\TActiveRecord
             $model->state_id = Consumer::STATE_OUT;
             $model->out_time = \date('Y-m-d H:i:s');
             $model->save();
+            return 'Thank you';
         }
         return null;
     }
