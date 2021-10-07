@@ -24,6 +24,7 @@ use Yii;
  * @property string $amount
  * @property integer $type_id
  * @property integer $state_id
+ * @property integer $period_id
  * @property string $remark
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
@@ -58,6 +59,10 @@ class Award extends \app\components\TActiveRecord
     const STATE_APPROVED = 3;
 
     const STATE_COMPLETED = 4;
+    
+    const PERIOD_QUARTERLY = 0;
+    
+    const PERIOD_YEARLY = 1;
 
     public static function getStateOptions()
     {
@@ -126,6 +131,20 @@ class Award extends \app\components\TActiveRecord
         ];
     }
 
+    public static function getPeriodOptions()
+    {
+        return [
+            self::PERIOD_QUARTERLY => "Quarterly",
+            self::PERIOD_YEARLY => "Yearly"
+        ];
+    }
+    
+    public function getPeriod()
+    {
+        $list = self::getPeriodOptions();
+        return isset($list[$this->period_id]) ? $list[$this->period_id] : 'Not Defined';
+    }
+    
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -178,7 +197,8 @@ class Award extends \app\components\TActiveRecord
                     'employee_id',
                     'type_id',
                     'state_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'period_id'
                 ],
                 'integer'
             ],
@@ -247,6 +267,13 @@ class Award extends \app\components\TActiveRecord
                 ],
                 'in',
                 'range' => array_keys(self::getStateOptions())
+            ],
+            [
+                [
+                    'period_id'
+                ],
+                'in',
+                'range' => array_keys(self::getPeriodOptions())
             ]
         ];
     }
@@ -265,6 +292,7 @@ class Award extends \app\components\TActiveRecord
             'amount' => Yii::t('app', 'Amount'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
+            'period_id' => Yii::t('app', 'Period'),
             'remark' => Yii::t('app', 'Remark'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
@@ -366,6 +394,7 @@ class Award extends \app\components\TActiveRecord
         $json['amount'] = $this->amount;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
+        $json['period_id'] = $this->period_id;
         $json['remark'] = $this->remark;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
@@ -476,5 +505,53 @@ class Award extends \app\components\TActiveRecord
             ]
         ]);
         return $query;
+    }
+    
+    public function getCertificateMsg()
+    {
+        $type = AwardType::findOne($this->type);
+        switch ($type->title) {
+            case 'Best Team of the Year':
+                $msg['title'] = 'Award of Best Team';
+                $msg['msg'] = 'in recognition of outstanding contribution to achieve the milestone as a team for the period of';
+                break;
+            case 'Rising Star Award':
+                $msg['title'] = 'Rising Star';
+                $msg['msg'] = 'in recognition of the excellent performance demonstrated for the period of';
+                break;
+            case 'Innovation Award':
+                $msg['title'] = 'Innovation Award';
+                $msg['msg'] = 'in recognition of outstanding contribution in developing new process or technology for the period of';
+                break;
+            case 'Leadership Award':
+                $msg['title'] = 'Leadership Award';
+                $msg['msg'] = 'in recognition of exemplary leadership and direction for the period of';
+                break;
+            case 'Award of Excellence':
+                $msg['title'] = 'Award of Excellence';
+                $msg['msg'] = 'in recognition of excellent performance demonstrated for the period of';
+                break;
+            case 'Key Contributor Award':
+                $msg['title'] = 'Key Contribution Award';
+                $msg['msg'] = 'in recognition of your  in the success of product for the period of';
+                break;
+            case 'Best Coder':
+                $msg['title'] = 'Best Coder';
+                $msg['msg'] = 'in recognition of outstanding contribution to achieve the milestone as a team for the period of';
+                break;
+            case 'Training Award':
+                $msg['title'] = 'Training Award';
+                $msg['msg'] = 'in recognition of outstanding contribution to achieve the milestone as a team for the period of';
+                break;
+            case 'Best Performance Award ( Every 3 Months)':
+                $msg['title'] = 'Best Performance Award';
+                $msg['msg'] = 'in recognition of the excellent performance demonstrated for the period of';
+                break;
+            default:
+                $msg['title'] = 'Certificate of Appreciation';
+                $msg['msg'] = 'in recognition of outstanding contribution to achieve the milestone as a team for the period of';
+                break;
+        }
+        return $msg;
     }
 }

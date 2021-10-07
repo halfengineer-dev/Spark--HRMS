@@ -465,6 +465,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_award` (
   `amount` varchar(128) COLLATE utf8_unicode_ci NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
+  `period_id` int(11) NOT NULL DEFAULT '0',
   `remark` text COLLATE utf8_unicode_ci,
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,

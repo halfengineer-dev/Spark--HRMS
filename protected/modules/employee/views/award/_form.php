@@ -39,6 +39,8 @@ use yii\helpers\Html;
  			<?php echo $form->field($model, 'amount')->textInput()  ?>
  
 			 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+			 
+			  <?php echo $form->field($model, 'period_id')->dropDownList($model->getPeriodOptions()) ?>
 		
             <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>	
