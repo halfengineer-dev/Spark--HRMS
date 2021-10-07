@@ -41,6 +41,11 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'value' => $model->getRelatedDataLink('type_id'),
 			],
             [
+                'attribute' => 'period_id',
+                'format'=>'raw',
+                'value' => $model->getPeriod(),
+            ],
+            [
                 'attribute' => 'amount',
                 'format'=>'raw',
                 'value' => $model->amount,

@@ -40,8 +40,8 @@
                                                       <table width="100%">
                                                          <tbody>
                                                             <tr>
-                                                               <td><img src="<?php echo $this->theme->getUrl('img/pdf-img/09.png')?>" alt="year logo"></td>
-                                                               <td align="right"><img src="<?php echo $this->theme->getUrl('img/pdf-img/toxsl_logo.png')?>" alt="company logo"></td>
+                                                               <td><img src="<?php echo $this->theme->getUrl('img/pdf-img/09.svg')?>" width="90" alt="year logo"></td>
+                                                               <td align="right"><img src="<?php echo $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="company logo"></td>
                                                             </tr>
                                                          </tbody>
                                                       </table>
@@ -61,7 +61,7 @@
                                                                <td style="padding-right: 6px;">
                                                                   <p style="margin:0;height: 19px;font-size: 20px;color: #1a1a1a">Awarded On</p>
                                                                </td>
-                                                               <td style="width: 200px;border-bottom: 2px solid #7f7d7e;font-size: 25px;color: #1a1a1a" align="center"><span style="color: #ff0000;"><b><?= Yii::$app->formatter->asDate($form->date,'php:d M, Y')?></b></span>
+                                                               <td style="width: 200px;border-bottom: 2px solid #7f7d7e;font-size: 25px;color: #1a1a1a" align="center"><span style="color:#022a5e"><b><?= Yii::$app->formatter->asDate(isset($model) ? $model->created_on : $form->date,'php:d M, Y')?></b></span>
                                                                </td>
                                                             </tr>
                                                          </tbody>
@@ -74,7 +74,7 @@
                                                                <td style="font-size: 20px;height: 19px;">
                                                                   <p style="margin:0;height: 19px;font-size: 20px;">To</p>
                                                                </td>
-                                                               <td style="border-bottom: 2px solid #7f7d7e;width:400px;font-size: 25px;" align="center"><span style="color: #ff0000;"><b><?= $form->employee?></b></span></td>
+                                                               <td style="border-bottom: 2px solid #7f7d7e;width:400px;font-size: 25px;" align="center"><span style="color:#022a5e"><b><?= isset($model) ? $model->employee->full_name : $form->employee?></b></span></td>
                                                             </tr>
                                                          </tbody>
                                                       </table>
@@ -96,7 +96,7 @@
                                                       <table style="margin: auto">
                                                          <tbody>
                                                             <tr>
-                                                               <td colspan="2" align="center" style="width:450px;border-bottom: 2px solid #7f7d7e;font-size: 25px"><span style="color: #ff0000;"><b><?= $form->period?></b></span>
+                                                               <td colspan="2" align="center" style="width:450px;border-bottom: 2px solid #7f7d7e;font-size: 25px"><span style="color:#022a5e"><b><?= isset($model) ? $model->period : $form->period?></b></span>
                                                                </td>
                                                             </tr>
                                                          </tbody>

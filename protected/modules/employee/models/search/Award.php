@@ -26,7 +26,8 @@ class Award extends AwardModel
             [
                 [
                     'id',
-                    'state_id'
+                    'state_id',
+                    'period_id'
                 ],
                 'integer'
             ],
@@ -90,7 +91,8 @@ class Award extends AwardModel
 
         $query->andFilterWhere([
             'a.state_id' => $this->state_id,
-            'a.amount' => $this->amount
+            'a.amount' => $this->amount,
+            'a.period_id' => $this->period_id
         ]);
 
         $query->andFilterWhere([

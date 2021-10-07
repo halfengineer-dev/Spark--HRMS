@@ -51,6 +51,14 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
+            [
+                'attribute' => 'period_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPeriodOptions() : null,
+                'value' => function ($data) {
+                return $data->getPeriod();
+                }
+            ],
             /* 'remark:html',*/
             'created_on:datetime',
             [
