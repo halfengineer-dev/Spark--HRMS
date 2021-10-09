@@ -466,6 +466,17 @@ class Goal extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getActiveMy()
+    {
+        return $this->hasOne(My::className(), [
+            'goal_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getPreviousAll()
     {
         return self::find()->where([
@@ -1286,5 +1297,104 @@ class Goal extends \app\components\TActiveRecord
             return true;
         }
         return false;
+    }
+
+    public function getUserLastPackageMonth()
+    {
+        $package = Package::find()->where([
+            'employee_id' => $this->user_id,
+            'state_id' => Package::STATE_DELETED
+        ])
+            ->orderBy('effective_from_date DESC')
+            ->one();
+        if ($package) {
+            return $package->effective_from_date;
+        }
+        return '-';
+    }
+
+    /**
+     * returns attributes to be exported
+     *
+     * @return string[]|string[][]|NULL[][]
+     */
+    public static function getExportColumn()
+    {
+        return [
+            [
+                'class' => 'yii\grid\SerialColumn',
+                'header' => '<a>S.No.<a/>'
+            ],
+            [
+                'attribute' => 'user_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->full_name;
+                }
+            ],
+            [
+                'label' => 'Department',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->department;
+                }
+            ],
+            [
+                'label' => 'Inc. Cycle',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
+            [
+                'label' => 'Appraisal Month',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return date('F', strtotime('+1 month',strtotime($data->end_date)));
+                }
+            ],
+            [
+                'label' => 'Last Increment',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return date('F', strtotime($data->getUserLastPackageMonth()));
+                }
+            ],
+            [
+                'label' => 'Total Experience',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->getExperience();
+                }
+            ],
+            [
+                'attribute' => 'final_rating',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return ($data->final_rating != 0) ? $data->final_rating : $data->getFinalRating();
+                }
+            ],
+            [
+                'label' => 'Self-Rating',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return ($data->activeMy) ? $data->activeMy->getOverallRate() : 0;
+                }
+            ],
+            [
+                'label' => 'CTC',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->profile->currentPackage->ctc;
+                }
+            ],
+            [
+                'label' => 'NTH',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->profile->currentPackage->in_hand;
+                }
+            ]
+        ];
     }
 }

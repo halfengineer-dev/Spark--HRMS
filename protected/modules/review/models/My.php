@@ -676,4 +676,16 @@ class My extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
+    public function getOverallRate()
+    {
+        $performance = $this->performance;
+        $attitude = $this->attitude;
+        $communication = $this->communication;
+        $punctuality = $this->punctuality;
+        $training_ability = $this->training_ability;
+        $workload = $this->workload;
+        $overall = intval(($training_ability + $workload + $performance + $attitude + $communication + $punctuality) / 6);
+        return $overall;
+    }
 }

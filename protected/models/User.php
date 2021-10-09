@@ -261,7 +261,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $months = WorkHistory::getTotalExperience($this->id);
         $current = date_diff(date_create($this->profile->joining_date), date_create(date('Y-m-d')));
         $months += $current->m + ($current->y * 12);
-        return floor($months / 12) . " Years " . $months % 12 . ' months';
+        if (floor($months / 12) == 0) {
+            return $months % 12 . ' months';
+        } else {
+            return floor($months / 12) . " Years " . $months % 12 . ' months';
+        }
     }
 
     public static function getActiveUsers()
