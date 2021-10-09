@@ -1,6 +1,7 @@
 <?php
 use app\components\grid\TGridView;
 use yii\widgets\Pjax;
+use app\modules\review\models\Goal;
 /**
  *
  * @var yii\web\View $this
@@ -16,6 +17,7 @@ use yii\widgets\Pjax;
         'id' => 'goal-grid-view' . (isset($tab) ? $tab : ""),
         'dataProvider' => $dataProvider,
         'exportable' => true,
+        'exportColumns' => Goal::getExportColumn(),
         'emptyCell' => '',
         'filterModel' => $searchModel,
         'tableOptions' => [
