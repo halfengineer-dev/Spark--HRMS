@@ -1299,6 +1299,11 @@ class Goal extends \app\components\TActiveRecord
         return false;
     }
 
+    /**
+     * returns the start date of user's last package
+     *
+     * @return integer|string
+     */
     public function getUserLastPackageMonth()
     {
         $package = Package::find()->where([
@@ -1311,6 +1316,47 @@ class Goal extends \app\components\TActiveRecord
             return $package->effective_from_date;
         }
         return '-';
+    }
+
+    /**
+     * returns the calculated ctc based on user's rating
+     *
+     * @return number
+     */
+    public function getExpectedPackage()
+    {
+        $current = $this->user->profile->currentPackage->ctc;
+        $rating = ($this->final_rating != 0) ? $this->final_rating : $this->getFinalRating();
+        switch ($rating) {
+            case '3':
+                $per = 10;
+                break;
+            case '4':
+                $per = 20;
+                break;
+            case '5':
+                $per = 30;
+                break;
+            case '6':
+                $per = 40;
+                break;
+            case '7':
+                $per = 50;
+                break;
+            case '8':
+                $per = 60;
+                break;
+            case '9':
+                $per = 70;
+                break;
+            case '10':
+                $per = 80;
+                break;
+            default:
+                $per = 0;
+                break;
+        }
+        return intval($current + (($per / 100) * $current));
     }
 
     /**
@@ -1350,7 +1396,7 @@ class Goal extends \app\components\TActiveRecord
                 'label' => 'Appraisal Month',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return date('F', strtotime('+1 month',strtotime($data->end_date)));
+                    return date('F', strtotime('+1 month', strtotime($data->end_date)));
                 }
             ],
             [
@@ -1393,6 +1439,13 @@ class Goal extends \app\components\TActiveRecord
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->user->profile->currentPackage->in_hand;
+                }
+            ],
+            [
+                'label' => 'Expected CTC',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getExpectedPackage();
                 }
             ]
         ];
