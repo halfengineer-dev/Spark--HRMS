@@ -807,7 +807,10 @@ class Permission extends \app\components\TActiveRecord
         if ($this->assign_to_id == Yii::$app->user->id) {
             return true;
         }
-
+        
+        if (User::hasDepartment($this->helpdesk->title)) {
+            return true;
+        }
         return parent::isAllowed();
     }
 
