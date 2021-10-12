@@ -17,6 +17,8 @@ use Yii;
 use yii\helpers\StringHelper;
 use yii\web\Controller;
 use yii\web\HttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 abstract class TBaseController extends Controller
 {
@@ -95,8 +97,32 @@ abstract class TBaseController extends Controller
                 'id' => 'back_btn'
             );
         }
+        
+        // checks if local access control file exists
+        $access = $this->checkLocalAccess();
+        if ($access) {
+            $this->detachBehavior('access');
+            $this->attachBehavior('access', [
+                'class' => AccessControl::className(),
+                'ruleConfig' => [
+                    'class' => AccessRule::className()
+                ],
+                'rules' => $access
+            ]);
+        }
+        
         return parent::beforeAction($action);
     }
+    
+    public function checkLocalAccess()
+    {
+        $class = '\\app\\access\\' . $this->module->id . '\\' . ucfirst($this->id);
+        if (class_exists($class)) {
+            return $class::getAccessFilters();
+        }
+        return null;
+    }
+    
 
     public static function addmenu($label, $link, $icon, $visible = null, $list = null)
     {
@@ -319,7 +345,7 @@ abstract class TBaseController extends Controller
 
         if (yii::$app->hasModule('target')) {
             $nav_left['target'] = self::addMenu(\Yii::t('app', 'Targets'), '#', 'key ', User::hasRankGreaterThan(9000), [
-                self::addMenu(\Yii::t('app', 'Home'), '//target', 'tachometer', User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Home'), '//target', 'tachometer', User::hasRankGreaterThan(10000)),
                 self::addMenu(\Yii::t('app', 'Types'), '//target/type', 'envelope-o', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Goals'), '//target/goal', 'tasks', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Records'), '//target/record', 'money', User::hasRankGreaterThan(9000)),

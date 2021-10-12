@@ -466,6 +466,17 @@ class Goal extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getActiveMy()
+    {
+        return $this->hasOne(My::className(), [
+            'goal_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getPreviousAll()
     {
         return self::find()->where([
@@ -1286,5 +1297,157 @@ class Goal extends \app\components\TActiveRecord
             return true;
         }
         return false;
+    }
+
+    /**
+     * returns the start date of user's last package
+     *
+     * @return integer|string
+     */
+    public function getUserLastPackageMonth()
+    {
+        $package = Package::find()->where([
+            'employee_id' => $this->user_id,
+            'state_id' => Package::STATE_DELETED
+        ])
+            ->orderBy('effective_from_date DESC')
+            ->one();
+        if ($package) {
+            return $package->effective_from_date;
+        }
+        return '-';
+    }
+
+    /**
+     * returns the calculated ctc based on user's rating
+     *
+     * @return number
+     */
+    public function getExpectedPackage()
+    {
+        $current = $this->user->profile->currentPackage->ctc;
+        $rating = ($this->final_rating != 0) ? $this->final_rating : $this->getFinalRating();
+        switch ($rating) {
+            case '3':
+                $per = 10;
+                break;
+            case '4':
+                $per = 20;
+                break;
+            case '5':
+                $per = 30;
+                break;
+            case '6':
+                $per = 40;
+                break;
+            case '7':
+                $per = 50;
+                break;
+            case '8':
+                $per = 60;
+                break;
+            case '9':
+                $per = 70;
+                break;
+            case '10':
+                $per = 80;
+                break;
+            default:
+                $per = 0;
+                break;
+        }
+        return intval($current + (($per / 100) * $current));
+    }
+
+    /**
+     * returns attributes to be exported
+     *
+     * @return string[]|string[][]|NULL[][]
+     */
+    public static function getExportColumn()
+    {
+        return [
+            [
+                'class' => 'yii\grid\SerialColumn',
+                'header' => '<a>S.No.<a/>'
+            ],
+            [
+                'attribute' => 'user_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->full_name;
+                }
+            ],
+            [
+                'label' => 'Department',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->department;
+                }
+            ],
+            [
+                'label' => 'Inc. Cycle',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
+            [
+                'label' => 'Appraisal Month',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return date('F', strtotime('+1 month', strtotime($data->end_date)));
+                }
+            ],
+            [
+                'label' => 'Last Increment',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return date('F', strtotime($data->getUserLastPackageMonth()));
+                }
+            ],
+            [
+                'label' => 'Total Experience',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->getExperience();
+                }
+            ],
+            [
+                'attribute' => 'final_rating',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return ($data->final_rating != 0) ? $data->final_rating : $data->getFinalRating();
+                }
+            ],
+            [
+                'label' => 'Self-Rating',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return ($data->activeMy) ? $data->activeMy->getOverallRate() : 0;
+                }
+            ],
+            [
+                'label' => 'CTC',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->profile->currentPackage->ctc;
+                }
+            ],
+            [
+                'label' => 'NTH',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->profile->currentPackage->in_hand;
+                }
+            ],
+            [
+                'label' => 'Expected CTC',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getExpectedPackage();
+                }
+            ]
+        ];
     }
 }

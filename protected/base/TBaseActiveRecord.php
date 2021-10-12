@@ -36,6 +36,14 @@ class TBaseActiveRecord extends ActiveRecord
 
     public function isAllowed()
     {
+        $class = get_called_class();
+        $class = str_replace('modules', 'access', $class);
+        $class = str_replace('\\models', '', $class);
+        if (class_exists($class)) {
+            return $class::isAllowed();
+        }
+        
+        
         if (User::isAdmin()) {
             return true;
         }
