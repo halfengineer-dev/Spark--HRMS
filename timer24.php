@@ -49,7 +49,7 @@ cmd($application, 'attendance/record/cancel-leave');
 cmd($application, 'finance/currency/sync');
 cmd($application, 'finance/bank/sync-all');
 
-if (Yii::$app->hasModule('payroll')) {
+if (\Yii::$app->hasModule('payroll')) {
     cmd($application, 'payroll/process/summary');
 }
 

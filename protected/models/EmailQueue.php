@@ -81,13 +81,8 @@ class EmailQueue extends \app\components\TEmailQueue
 
         $mailer = \Yii::$app->mailer;
 
-        if (isset($this->email_account_id)) {
-            $emailAccount = OutgoingServer::findActive()->andWhere([
-                'id' => $this->email_account_id
-            ])->one();
-        } else {
-            $emailAccount = OutgoingServer::findByEmail($this->from_email);
-        }
+        $emailAccount = OutgoingServer::findByEmail($this->from_email);
+
         if (isset($emailAccount)) {
 
             $mailer = $emailAccount->getMailer();
@@ -100,7 +95,7 @@ class EmailQueue extends \app\components\TEmailQueue
     {
         if (isset($args['email_account_id'])) {
             $account = OutgoingServer::findOne($args['email_account_id']);
-        } 
+        }
         if (isset($account)) {
             $this->email_account_id = $account->id;
         }
