@@ -76,6 +76,20 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
     ]);
 }
 ?>	
+<?php
+
+echo $form->field($model, 'for_date')->widget(yii\jui\DatePicker::class, [
+    // 'dateFormat' => 'php:Y-m-d',
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d', strtotime('-3 months')),
+        'maxDate' => date('Y-m-d'),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
 

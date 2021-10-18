@@ -22,6 +22,7 @@ use Yii;
  * @property string $description
  * @property integer $benefit_id
  * @property string $date
+ * @property string $for_date
  * @property integer $user_id
  * @property integer $amount
  * @property integer $state_id
@@ -102,11 +103,11 @@ class Claim extends \app\components\TActiveRecord
         if (User::hasDepartment("HR")) {
             return true;
         }
-        
+
         if (User::hasRankGreaterThan('10000')) {
             return true;
         }
-        
+
         if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
             return true;
         }
@@ -250,7 +251,8 @@ class Claim extends \app\components\TActiveRecord
             [
                 [
                     'created_on',
-                    'date'
+                    'date',
+                    'for_date'
                 ],
                 'safe'
             ],
@@ -318,6 +320,7 @@ class Claim extends \app\components\TActiveRecord
             'description' => Yii::t('app', 'Description'),
             'benefit_id' => Yii::t('app', 'Benefit'),
             'date' => Yii::t('app', 'Date'),
+            'for_date' => Yii::t('app', 'For Date'),
             'user_id' => Yii::t('app', 'User'),
             'amount' => Yii::t('app', 'Amount'),
             'state_id' => Yii::t('app', 'State'),
@@ -428,6 +431,7 @@ class Claim extends \app\components\TActiveRecord
         $json['description'] = $this->description;
         $json['benefit_id'] = $this->benefit_id;
         $json['date'] = $this->date;
+        $json['for_date'] = $this->for_date;
         $json['user_id'] = $this->user_id;
         $json['amount'] = $this->amount;
         $json['state_id'] = $this->state_id;
@@ -479,6 +483,7 @@ class Claim extends \app\components\TActiveRecord
             $model->description = $faker->text;
             $model->benefit_id = 1;
             $model->date = $faker->date($format = 'Y-m-d', $max = 'now');
+            $model->for_date = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->user_id = 1;
             $model->amount = $faker->text(10);
             $model->state_id = $states[rand(0, count($states))];
@@ -502,6 +507,8 @@ class Claim extends \app\components\TActiveRecord
             $model->benefit_id = isset($item['benefit_id']) ? $item['benefit_id'] : 1;
 
             $model->date = isset($item['date']) ? $item['date'] : $faker->date($format = 'Y-m-d', $max = 'now');
+            
+            $model->for_date = isset($item['for_date']) ? $item['for_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
 
             $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
 
@@ -512,6 +519,7 @@ class Claim extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
     public function getSimilar()
     {
         $query = self::find()->where([

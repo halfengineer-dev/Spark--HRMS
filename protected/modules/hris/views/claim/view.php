@@ -56,6 +56,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'visible' => User::isAdmin() || User::hasDepartment("HR")
             ],
             'amount',
+            'for_date:date',
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',
