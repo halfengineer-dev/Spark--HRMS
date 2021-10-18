@@ -15,8 +15,7 @@ use yii\widgets\Pjax;
 <?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_timer-grid"])?>
 <?php Pjax::begin(['id'=>'timer-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
-
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'timer-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -24,7 +23,6 @@ echo TGridView::widget([
             'class' => 'table table-bordered'
         ],
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
             [
                 'name' => 'check',
                 'class' => 'yii\grid\CheckboxColumn',
@@ -32,12 +30,18 @@ echo TGridView::widget([
             ],
 
             'id',
-            'workTime',
+            [
+                'attribute' => 'work_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->workTime;
+                }
+            ],
             [
                 'attribute' => 'task_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('task_id');
+                    return $data->getRelatedDataLink('task_id', true);
                 }
             ],
             [

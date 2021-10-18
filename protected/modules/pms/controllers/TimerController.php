@@ -22,6 +22,8 @@ use app\modules\pms\models\search\Timer as TimerSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\qa\models\search\Timer as QaTimer;
+use app\modules\helpdesk\models\search\Timer as TicketTimer;
 
 /**
  * TimerController implements the CRUD actions for Timer model.
@@ -42,7 +44,8 @@ class TimerController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
+                            'mass',
+                            'update'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -61,11 +64,11 @@ class TimerController extends TController
                     [
                         'actions' => [
                             'index',
-                            'update',
                             'view',
                             'start',
                             'stop',
-                            'ajax'
+                            'ajax',
+                            'my'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -155,10 +158,10 @@ class TimerController extends TController
      * @return mixed
      */
     public function actionUpdate($id)
-    { 
+    {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $timer = Timer::find()->where([
             'task_id' => $id,
             'state_id' => Timer::STATE_START
@@ -273,6 +276,30 @@ class TimerController extends TController
         return $response;
     }
 
+    public function actionMy($type = 'task')
+    {
+        if ($type == 'task') {
+            $searchModel = new TimerSearch();
+        } elseif ($type == 'qa') {
+            $searchModel = new QaTimer();
+        } else {
+            $searchModel = new TicketTimer();
+        }
+        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+
+        if (! User::isAdmin()) {
+            $dataProvider->query->my();
+        }
+        $dataProvider->query->andWhere([
+            'DATE(t.created_on)' => date('Y-m-d')
+        ]);
+        return $this->render('my', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'type' => $type
+        ]);
+    }
+
     /**
      * Finds the Timer model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -384,8 +411,8 @@ class TimerController extends TController
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::isAdmin()
                         ];
                     }
                 }
