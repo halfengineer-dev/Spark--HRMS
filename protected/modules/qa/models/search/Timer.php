@@ -28,23 +28,23 @@ class Timer extends TimerModel
                     'id',
                     'work_time',
                     'type_id',
-                    'state_id',
+                    'state_id'
                 ],
                 'integer'
             ],
             [
-                 [
+                [
                     'created_by_id'
-                 ],
-               'string'  
+                ],
+                'string'
             ],
             [
                 'request_id',
                 'integer',
                 'when' => function ($model) {
-                return is_numeric($model->request_id);
+                    return is_numeric($model->request_id);
                 }
-                ],
+            ],
             [
                 [
                     'created_on',
@@ -80,8 +80,8 @@ class Timer extends TimerModel
     public function search($params)
     {
         $query = TimerModel::find()->alias("t")
-        ->joinWith('tasks as ts')
-        ->joinWith("createdBy as cb");
+            ->joinWith('task as ts')
+            ->joinWith("createdBy as cb");
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -98,9 +98,8 @@ class Timer extends TimerModel
 
         $query->andFilterWhere([
             't.work_time' => $this->work_time,
-            't.request_id' => $this->request_id,
             't.type_id' => $this->type_id,
-            't.state_id' => $this->state_id,
+            't.state_id' => $this->state_id
         ]);
 
         $query->andFilterWhere([
@@ -113,7 +112,7 @@ class Timer extends TimerModel
             't.created_on',
             $this->created_on
         ])
-        ->andFilterWhere([
+            ->andFilterWhere([
             'like',
             'cb.full_name',
             $this->created_by_id
@@ -124,18 +123,18 @@ class Timer extends TimerModel
             $this->stopped_on
         ]);
 
-            if (is_numeric($this->request_id)) {
-                $query->andFilterWhere([
-                    't.id' => $this->request_id
-                ]);
-            } else {
-                $query->andFilterWhere([
-                    'like',
-                    't.title',
-                    $this->request_id
-                ]);
-            }
-            
+        if (is_numeric($this->request_id)) {
+            $query->andFilterWhere([
+                'ts.id' => $this->request_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'ts.title',
+                $this->request_id
+            ]);
+        }
+
         return $dataProvider;
     }
 }

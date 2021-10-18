@@ -2482,3 +2482,37 @@ div#attendance-grid-view table td {
 .data-text-left{
 	text-align:left;
 }
+
+.timer-tabs ul.nav.nav-tabs {
+	background: #fff;
+	border-bottom: 1px solid #ccc;
+	margin-bottom: 15px;
+}
+.timer-tabs ul.nav.nav-tabs li {
+    margin-right: 5px;
+    display: list-item;
+    width: auto;
+}
+.timer-tabs .nav > li {
+	position: relative;
+	display: block;
+	width: 100%;
+}
+.timer-tabs ul.nav.nav-tabs li a {
+	background: #28a745;
+	color: #fff;
+	padding: 10px 15px;
+	display: block;
+	border: 2px solid #28a745;
+	border-bottom-color: rgb(40, 167, 69);
+	border-bottom-style: solid;
+	border-bottom-width: 2px;
+	border-bottom: 0;
+	display: inline-block;
+	height: auto;
+}
+.timer-tabs ul.nav.nav-tabs li a.active
+{
+	background-color:#fff;
+	color: #28a745;
+}

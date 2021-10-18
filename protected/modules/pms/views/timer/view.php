@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Timer */
 
@@ -26,7 +27,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'timer-detail-view',
         'model' => $model,
         'options' => [
@@ -34,11 +35,11 @@ echo \app\components\TDetailView::widget([
         ],
         'attributes' => [
             'id',
-            'work_time:datetime',
+            'workTime',
             [
                 'attribute' => 'task_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('task_id')
+                'value' => $model->getRelatedDataLink('task_id', true)
             ],
             [
                 'attribute' => 'state_id',
@@ -54,17 +55,18 @@ echo \app\components\TDetailView::widget([
             ]
         ]
     ])?>
-<?php
-
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
 
 		</div>
 	</div>
+	<?php
+if (User::isAdmin()) {
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions()
+    ]);
+}
+?>
 	<div class="card">
 		<div class="card-body">
 			<div class="timer-panel">
