@@ -125,8 +125,11 @@ class ClaimController extends TController
         $model = new Claim();
         $model->loadDefaultValues();
         $model->state_id = Claim::STATE_SUBMITTED;
-
         $model->user_id = $user->id;
+        // adding for_date = end date of last month
+        $days = cal_days_in_month(CAL_GREGORIAN, date('m', strtotime('-1 month')), date('Y'));
+        $model->for_date = date('Y-m-' . $days, strtotime('-1 months'));
+
         $model->checkRelatedData([
             'benefit_id' => Benefit::class,
             'created_by_id' => User::class

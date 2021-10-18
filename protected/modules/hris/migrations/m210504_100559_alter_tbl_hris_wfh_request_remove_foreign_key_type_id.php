@@ -28,7 +28,9 @@ class m210504_100559_alter_tbl_hris_wfh_request_remove_foreign_key_type_id exten
         if (! isset($table->columns['completed_on'])) {
             $this->execute("ALTER TABLE `tbl_hris_wfh_request` ADD `completed_on` datetime DEFAULT NULL AFTER `approved_on`;");
         }
-        $this->dropForeignKey('`fk_hris_wfh_request_type_id`', 'tbl_hris_wfh_request');
+        if (isset($table->foreignKeys['fk_hris_wfh_request_type_id'])) {
+            $this->dropForeignKey('`fk_hris_wfh_request_type_id`', 'tbl_hris_wfh_request');
+        }
     }
 
     public function safeDown()
