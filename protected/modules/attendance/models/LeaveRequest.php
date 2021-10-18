@@ -280,7 +280,8 @@ class LeaveRequest extends \app\components\TActiveRecord
     {
         $scenarios = parent::scenarios();
         $scenarios['update'] = [
-            'start_date'
+            'start_date',
+            'description'
         ];
         $scenarios['add'] = [
             'start_date',
