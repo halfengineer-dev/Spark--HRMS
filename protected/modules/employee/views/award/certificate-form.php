@@ -38,7 +38,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Send');
     ]);
     ?>
     <div class="col-md-6 offset-md-3">
-        <?php echo $form->field($form_model, 'employee')->textInput(['disabled' => true]) ?>
+        <?php echo $form->field($form_model, 'employee')->textInput() ?>
         <?php echo $form->field($form_model, 'type')->dropDownList(Award::getTypeOptions()) ?>
         <?php
 
