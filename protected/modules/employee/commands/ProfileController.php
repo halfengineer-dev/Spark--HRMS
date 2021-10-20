@@ -223,10 +223,9 @@ class ProfileController extends TConsoleController
             ])
                 ->limit($days);
             foreach ($records->each() as $record) {
-                if ($record->state_id != Record::STATE_ABSENT) {
-                    break;
+                if ($record->state_id == Record::STATE_ABSENT) {
+                    $absent_count ++;
                 }
-                $absent_count ++;
             }
             self::log('Absent Counts: ' . $absent_count);
             if ($absent_count >= 3) {
