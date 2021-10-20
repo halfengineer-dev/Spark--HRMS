@@ -21,6 +21,7 @@ use yii\web\HttpException;
 use app\components\TActiveForm;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\modules\attendance\models\Event;
 
 /**
  * MachineController implements the CRUD actions for Machine model.
@@ -62,6 +63,18 @@ class MachineController extends TController
                         'groups' => [
                             'Directors',
                             'HR'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'display',
+                            'get-last-event'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '*',
+                            '?',
+                            '@'
                         ]
                     ]
                 ]
@@ -253,6 +266,45 @@ class MachineController extends TController
         ]);
     }
 
+    public function actionDisplay($id, $event = null)
+    {
+        $this->layout = 'guest-main';
+        $model = $this->findModel($id);
+        if (is_null($event)) {
+            $last_event = Event::find()->where([
+                'machine_event_id' => $id
+            ])
+                ->orderBy('created_on DESC')
+                ->one();
+        } else {
+            $last_event = Event::findOne($event);
+        }
+        return $this->render('display', [
+            'model' => $model,
+            'last_event' => $last_event
+        ]);
+    }
+
+    public function actionGetLastEvent($machine_id, $event_id = null)
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+        $model = $this->findModel($machine_id);
+        $event = Event::find()->where([
+            'machine_event_id' => $machine_id
+        ])
+            ->orderBy('created_on DESC')
+            ->one();
+
+        if ($event && $event->id == $event_id) {
+            $response['status'] = 'OK';
+        } else {
+            $response['status'] = 'NOK';
+            $response['event_id'] = $event->id;
+        }
+        return $response;
+    }
+
     /**
      * Finds the Machine model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -346,6 +398,12 @@ class MachineController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['display'] = array(
+                            'label' => 'Last Event',
+                            'title' => Yii::t('app', 'Display'),
+                            'url' => $model->getUrl('display')
+                            // 'visible' => User::isAdmin ()
+                        );
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
