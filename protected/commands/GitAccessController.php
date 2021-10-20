@@ -98,46 +98,45 @@ class GitAccessController extends TConsoleController
         Node::blockUser($user, 0);
     }
 
-    /**
-     * automatically set attendance based on user status.
-     * php console.php git-access/auto-lock
-     *
-     * @return boolean
-     */
-    public function actionAutoLock()
-    {
-        $query = User::findActive();
-        $query->andWhere([
-            '!=',
-            'role_id',
-            User::ROLE_ADMIN
-        ]);
-        $query->andWhere([
-            '!=',
-            'id',
-            1
-        ]);
-        self::log(__FUNCTION__ . '   User count for ' . $query->count());
-
-        foreach ($query->each() as $user) {
-
-            $roaster = $user->profile->getCurrentRoaster();
-
-            if ($user->id != 587 && $roaster != null && ! $roaster->is_on_site) {
-
-                $hr = (int) date('G');
-
-                $dayName = date('l');
-
-                if ($hr > 20 || $hr < 8 || ($dayName == 'Sunday')) {
-                    $user->state_id = User::STATE_BANNED;
-                    self::log($user . '   User State  ' . $user->getState());
-                }
-
-                // Lock at 8 PM and unlock at 8 AM
-                $user->ldapStateUpdate();
-            }
-        }
-    }
+/**
+ * automatically set attendance based on user status.
+ * php console.php git-access/auto-lock
+ *
+ * @return boolean public function actionAutoLock()
+ *         {
+ *         $query = User::findActive();
+ *         $query->andWhere([
+ *         '!=',
+ *         'role_id',
+ *         User::ROLE_ADMIN
+ *         ]);
+ *         $query->andWhere([
+ *         '!=',
+ *         'id',
+ *         1
+ *         ]);
+ *         self::log(__FUNCTION__ . ' User count for ' . $query->count());
+ *        
+ *         foreach ($query->each() as $user) {
+ *        
+ *         $roaster = $user->profile->getCurrentRoaster();
+ *        
+ *         if ($user->id != 587 && $roaster != null && ! $roaster->is_on_site) {
+ *        
+ *         $hr = (int) date('G');
+ *        
+ *         $dayName = date('l');
+ *        
+ *         if ($hr > 20 || $hr < 8 || ($dayName == 'Sunday')) {
+ *         $user->state_id = User::STATE_BANNED;
+ *         self::log($user . ' User State ' . $user->getState());
+ *         }
+ *        
+ *         // Lock at 8 PM and unlock at 8 AM
+ *         $user->ldapStateUpdate();
+ *         }
+ *         }
+ *         }
+ */
 }
 
