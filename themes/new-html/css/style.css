@@ -900,7 +900,7 @@ svg {
 .slider-control.inactive:hover {
 	cursor: auto;
 }
-.slider-control:not (.inactive ):hover {
+.slider-control:not(.inactive ):hover {
 	opacity: 1;
 	cursor: pointer;
 }
@@ -1202,3 +1202,24 @@ svg {
 	}
 }
 /*home slider end*/
+
+.identity_box
+{
+	border:1px solid #ddd;
+	border-radius:4px;
+	padding:30px;
+}
+.identity_box h2 {
+    font-family: 'Roboto-Regular' !important;
+    font-size: 28px;
+    font-weight: 600;
+}
+.identity_box h4 {
+    font-family: 'Roboto-Regular' !important;
+    font-size: 20px;
+    font-weight: 600;
+}
+.identity_box  .badge {
+    padding: 10px 20px;
+    font-size: 17px;
+}
