@@ -9,7 +9,7 @@ use yii\helpers\Url;
 		<div class="identity_box">
 			<div class='row'>
 				<div class="col-md-6">
-					<h2><?php echo $last_event->user;?></h2>
+					<h2><?php echo $last_event->user->full_name;?></h2>
 					<h4><?php echo $last_event->user->department;?></h4>
 					<span
 						class="badge badge-<?= $last_event->type == 'In' ? 'success' : 'danger'?>"><?= $last_event->type?></span>

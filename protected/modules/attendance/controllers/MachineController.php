@@ -268,8 +268,8 @@ class MachineController extends TController
 
     public function actionDisplay($id, $event = null)
     {
-        $this->layout = 'guest-main';
-        $model = $this->findModel($id);
+        $this->layout = 'guest-meal';
+        $model = Machine::findOne($id);
         if (is_null($event)) {
             $last_event = Event::find()->where([
                 'machine_event_id' => $id
@@ -289,7 +289,6 @@ class MachineController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        $model = $this->findModel($machine_id);
         $event = Event::find()->where([
             'machine_event_id' => $machine_id
         ])
