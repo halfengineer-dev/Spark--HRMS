@@ -268,6 +268,7 @@ class MachineController extends TController
 
     public function actionDisplay($id, $event = null)
     {
+        ini_set('memory_limit', '256M');
         $this->layout = 'guest-meal';
         $model = Machine::findOne($id);
         if (is_null($event)) {
