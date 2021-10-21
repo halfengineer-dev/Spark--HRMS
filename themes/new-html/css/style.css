@@ -1205,21 +1205,44 @@ svg {
 
 .identity_box
 {
-	border:1px solid #ddd;
-	border-radius:4px;
 	padding:30px;
 }
 .identity_box h2 {
-    font-family: 'Roboto-Regular' !important;
-    font-size: 28px;
-    font-weight: 600;
+	font-family: 'Roboto-Regular' !important;
+	font-size: 70px;
+	font-weight: 600;
+	color: #022a5e;
+	margin-bottom: 24px;
 }
 .identity_box h4 {
     font-family: 'Roboto-Regular' !important;
-    font-size: 20px;
+    font-size: 50px;
     font-weight: 600;
+    margin-bottom: 24px;
 }
 .identity_box  .badge {
-    padding: 10px 20px;
+    padding: 5px 20px;
+    font-size: 20px;
+}
+.identity_box p
+{
+	font-size:25px
+}
+.identity_img {
+	background:#eee;
+	border:1px solid #ddd;
+	text-align:center
+}
+.table_identity td {
+    border-bottom: 1px solid #ddd;
+    padding: 7px;
     font-size: 17px;
+}
+.table_identity
+{
+	border-collapse:collapse
+}
+.table_identity tr:first-child td:last-child {
+    color: #000;
+    font-weight: bold;
 }

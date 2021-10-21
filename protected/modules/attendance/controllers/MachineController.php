@@ -11,17 +11,17 @@
  */
 namespace app\modules\attendance\controllers;
 
-use Yii;
-use app\modules\attendance\models\Machine;
-use app\modules\attendance\models\search\Machine as MachineSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\User;
 use app\modules\attendance\models\Event;
+use app\modules\attendance\models\Machine;
+use app\modules\attendance\models\search\Machine as MachineSearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * MachineController implements the CRUD actions for Machine model.
@@ -279,9 +279,22 @@ class MachineController extends TController
         } else {
             $last_event = Event::findOne($event);
         }
+        $in_query = Event::find()->where([
+            'user_id' => $last_event->user_id,
+            'date' => $last_event->date
+        ]);
+        $out_query = clone $in_query;
+        $in_count = $in_query->andWhere([
+            'type_id' => Event::TYPE_IN
+        ])->count();
+        $out_count = $out_query->andWhere([
+            'type_id' => Event::TYPE_OUT
+        ])->count();
         return $this->render('display', [
             'model' => $model,
-            'last_event' => $last_event
+            'last_event' => $last_event,
+            'in_count' => $in_count,
+            'out_count' => $out_count
         ]);
     }
 
