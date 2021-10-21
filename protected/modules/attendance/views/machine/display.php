@@ -46,7 +46,7 @@ use yii\helpers\Url;
 							</tr>
 							<tr>
 								<td>Gate No. :</td>
-								<td>Gate 2</td>
+								<td><?= $last_event->machineEvent?></td>
 							</tr>
 						</tbody>
 					</table>
