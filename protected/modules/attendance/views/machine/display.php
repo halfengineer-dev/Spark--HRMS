@@ -81,6 +81,6 @@ function updateEventStatus() {
       				});
 
 }
-var handle = window.setInterval(updateEventStatus,1000);
+var handle = window.setInterval(updateEventStatus,500);
 
 </script>
