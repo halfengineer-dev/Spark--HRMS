@@ -67,8 +67,9 @@ class Event extends \app\components\TActiveRecord
 
     public function getMachineEvent()
     {
-        $list = self::getMachineEventOptions();
-        return isset($list[$this->machine_event_id]) ? $list[$this->machine_event_id] : 'Not Defined';
+        return $this->hasOne(Machine::className(), [
+            'id' => 'machine_event_id'
+        ]);
     }
 
     public static function getStateOptions()
@@ -426,15 +427,21 @@ class Event extends \app\components\TActiveRecord
 
     public function getPreviousEvents()
     {
-        $query = self::find()->where([
-            'user_id' => $this->user_id,
-            'date' => $this->date
-        ])->andWhere([
+        $query = $this->getPreviousEventsAll()->andWhere([
             'not in',
             'id',
             [
                 $this->id
             ]
+        ]);
+        return $query;
+    }
+
+    public function getPreviousEventsAll()
+    {
+        $query = self::find()->where([
+            'user_id' => $this->user_id,
+            'date' => $this->date
         ]);
         return $query;
     }

@@ -22,6 +22,7 @@ use yii\helpers\Url;
 use app\modules\attendance\models\Holiday;
 use app\base\RandomColor;
 use app\models\UserStatus;
+use app\modules\attendance\models\Event as AttendanceEvent;
 
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
@@ -247,7 +248,7 @@ class CalendarController extends TController
             $event->start = $record->day;
             $event->backgroundColor = $color;
             $events[] = $event;
-            
+
             // For Working hours and timings
             if (! is_null($record->in_time)) {
                 $event = new Event();
@@ -257,9 +258,18 @@ class CalendarController extends TController
                 $event->start = $record->day;
                 $event->backgroundColor = $color;
                 $events[] = $event;
+                
+                // For Actual time
+                $event = new Event();
+                $event->id = $record->id;
+                $event->title = 'Actual Time:  ' . \Yii::$app->formatter->asHours($record->actual_time) . ' [ IN- ' . $record->getRecordEvents(AttendanceEvent::TYPE_IN)->count() . ' OUT- ' . $record->getRecordEvents(AttendanceEvent::TYPE_OUT)->count() . ' ]';
+                $event->url = $record->url;
+                $event->start = $record->day;
+                $event->backgroundColor = $color;
+                $events[] = $event;
             }
         }
-       
+
         foreach ($status->each() as $user_status) {
             if ($user_status->state_id == UserStatus::STATE_REJECTED) {
                 $color = '#e55957';
@@ -286,7 +296,8 @@ class CalendarController extends TController
     }
 
     /**
-     * Renders the calendar of user 
+     * Renders the calendar of user
+     *
      * @param integer $id
      * @return string
      */
@@ -321,7 +332,7 @@ class CalendarController extends TController
             } else {
                 $color = '#e55957';
             }
-            //For Attendance record
+            // For Attendance record
             $event = new Event();
             $event->id = $record->id;
             $event->title = $record->user->full_name . '.' . '[' . $record->user->department . ']' . '.' . '[' . $record->getState() . ']' . (($record->is_verified) ? ' [Locked]' : ' [Unlocked]');
@@ -335,6 +346,15 @@ class CalendarController extends TController
                 $event = new Event();
                 $event->id = $record->id;
                 $event->title = 'Timing :  ' . \Yii::$app->formatter->asTime($record->in_time) . ' - ' . \Yii::$app->formatter->asTime($record->out_time) . ' [' . \Yii::$app->formatter->asHours($record->total_time) . ']';
+                $event->url = $record->url;
+                $event->start = $record->day;
+                $event->backgroundColor = $color;
+                $events[] = $event;
+
+                // For Actual time
+                $event = new Event();
+                $event->id = $record->id;
+                $event->title = 'Actual Time:  ' . \Yii::$app->formatter->asHours($record->actual_time) . ' [ IN- ' . $record->getRecordEvents(AttendanceEvent::TYPE_IN)->count() . ' OUT- ' . $record->getRecordEvents(AttendanceEvent::TYPE_OUT)->count() . ' ]';
                 $event->url = $record->url;
                 $event->start = $record->day;
                 $event->backgroundColor = $color;

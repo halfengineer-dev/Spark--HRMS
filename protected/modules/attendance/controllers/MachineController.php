@@ -68,7 +68,7 @@ class MachineController extends TController
                     [
                         'actions' => [
                             'display',
-                            'get-last-event'
+                            'last-event'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -266,54 +266,44 @@ class MachineController extends TController
         ]);
     }
 
-    public function actionDisplay($id, $event = null)
+    public function actionDisplay($id)
     {
-        ini_set('memory_limit', '256M');
         $this->layout = 'guest-meal';
-        $model = Machine::findOne($id);
-        if (is_null($event)) {
-            $last_event = Event::find()->where([
-                'machine_event_id' => $id
-            ])
-                ->orderBy('created_on DESC')
-                ->one();
-        } else {
-            $last_event = Event::findOne($event);
-        }
-        $in_query = Event::find()->where([
-            'user_id' => $last_event->user_id,
-            'date' => $last_event->date
-        ]);
-        $out_query = clone $in_query;
-        $in_count = $in_query->andWhere([
-            'type_id' => Event::TYPE_IN
-        ])->count();
-        $out_count = $out_query->andWhere([
-            'type_id' => Event::TYPE_OUT
-        ])->count();
-        return $this->render('display', [
-            'model' => $model,
-            'last_event' => $last_event,
-            'in_count' => $in_count,
-            'out_count' => $out_count
-        ]);
-    }
 
-    public function actionGetLastEvent($machine_id, $event_id = null)
-    {
-        \Yii::$app->response->format = 'json';
-        $response['status'] = 'NOK';
-        $event = Event::find()->where([
-            'machine_event_id' => $machine_id
+        $last_event = Event::find()->where([
+            'machine_event_id' => $id
         ])
             ->orderBy('created_on DESC')
             ->one();
 
-        if ($event && $event->id == $event_id) {
+        return $this->render('display', [
+            'last_event' => $last_event
+        ]);
+    }
+
+    public function actionLastEvent($id, $event_id = null)
+    {
+        \Yii::$app->response->format = 'json';
+        $response['status'] = 'NOK';
+
+        $last_event = Event::find()->where([
+            'machine_event_id' => $id
+        ])
+            ->orderBy('created_on DESC')
+            ->one();
+
+        if (! is_null($event_id)) {
+
+            $event = Event::find()->where([
+                'machine_event_id' => $id,
+                'id' => $event_id
+            ])->one();
+        }
+
+        if ($last_event && $last_event->id == $event->id) {
             $response['status'] = 'OK';
         } else {
             $response['status'] = 'NOK';
-            $response['event_id'] = $event->id;
         }
         return $response;
     }

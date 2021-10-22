@@ -1577,4 +1577,30 @@ class Record extends \app\components\TActiveRecord
         ]);
         return $query;
     }
+    
+    public function getRecordEvents($type_id = null)
+    {
+        $start_date = date("Y-m-d 08:00:00", strtotime($this->day));
+        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($this->day)));
+        
+        $query = Event::find()->active()
+        ->where([
+            
+            'user_id' => $this->user_id
+        ])
+        ->andWhere([
+            'between',
+            'created_on',
+            $start_date,
+            $end_date
+        ]);
+        
+        if (isset($type_id)) {
+            $query->andWhere([
+                
+                'type_id' => $type_id
+            ]);
+        }
+        return $query;
+    }
 }
