@@ -70,6 +70,7 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_event` (
   PRIMARY KEY (`id`),
   INDEX(`date`),
   INDEX(`time`),
+  INDEX(`machine_event_id`),
   KEY `fk_attendance_event_user` (`user_id`),
   KEY `fk_attendance_event_created_by` (`created_by_id`),
   CONSTRAINT `fk_attendance_event_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
