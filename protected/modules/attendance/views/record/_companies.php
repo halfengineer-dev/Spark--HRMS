@@ -204,6 +204,13 @@ $form = TActiveForm::begin([
                     return $data->getTotalWorkHours();
                 }
             ],
+            [
+                'attribute' => 'actual_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getActualWorkingHours();
+                }
+            ],
             'is_verified:boolean',
             'is_night_shift:boolean',
             [

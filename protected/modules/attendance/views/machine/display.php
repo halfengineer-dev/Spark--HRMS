@@ -1,6 +1,7 @@
 <?php
 use yii\helpers\Html;
 use yii\helpers\Url;
+use app\modules\attendance\models\Event;
 
 ?>
 <section
@@ -38,11 +39,11 @@ use yii\helpers\Url;
 							</tr>
 							<tr>
 								<td>In Count :</td>
-								<td><?= $in_count?></td>
+								<td><?= $last_event->getPreviousEventsAll()->andWhere(['type_id' => Event::TYPE_IN])->count()?></td>
 							</tr>
 							<tr>
 								<td>Out Count :</td>
-								<td><?= $out_count?></td>
+								<td><?= $last_event->getPreviousEventsAll()->andWhere(['type_id' => Event::TYPE_OUT])->count()?></td>
 							</tr>
 							<tr>
 								<td>Gate No. :</td>
@@ -55,7 +56,7 @@ use yii\helpers\Url;
 				<div class="col-md-6 text-right">
 					<div class="identity_img">
 				<?php
-
+    $model = $last_event->machineEvent;
     echo Html::img($last_event->user->getImageUrl(650), [
         'class' => 'img-fluid',
         'alt' => $last_event->user
@@ -71,16 +72,18 @@ use yii\helpers\Url;
 function updateEventStatus() {
 
         		$.ajax({
-                   url  : "<?=Url::toRoute(['machine/get-last-event','machine_id' => $model->id,'event_id' => $last_event->id])?>",
+                   url  : "<?=Url::toRoute(['machine/last-event','id' => $model->id,'event_id' => $last_event->id])?>",
                 	type : "GET",
                    success : function( response ) {
 					if ( response.status == "NOK" ) {
-						window.location.href = "<?= Url::toRoute(['machine/display','id'=> $model->id]) ?>?'event'="+response.event_id;
+						window.location.reload();
 					}
 				}
       				});
+      				window.setTimeout(updateEventStatus,500);
 
 }
-var handle = window.setInterval(updateEventStatus,500);
+
+window.setTimeout(updateEventStatus,1000);
 
 </script>

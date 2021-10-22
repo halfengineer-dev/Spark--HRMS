@@ -90,6 +90,13 @@ if (! empty($menu))
                 }
             ],
             [
+                'attribute' => 'actual_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getActualWorkingHours();
+                }
+            ],
+            [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
