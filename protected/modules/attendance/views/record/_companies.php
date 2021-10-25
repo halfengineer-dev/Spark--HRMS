@@ -195,7 +195,14 @@ $form = TActiveForm::begin([
                     return $data->getEvents()->count();
                 }
             ],
-            'in_time:time',
+            [
+                'attribute' => 'in_time',
+                'format' => 'time',
+                'value' => function ($data) {
+                    return $data->getFirstIn();
+                }
+            ],
+            // 'in_time:time',
             'out_time:time',
             [
                 'attribute' => 'total_time',
@@ -208,7 +215,7 @@ $form = TActiveForm::begin([
                 'attribute' => 'actual_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getActualWorkingHours();
+                    return $data->getActualWorkingHours();
                 }
             ],
             'is_verified:boolean',

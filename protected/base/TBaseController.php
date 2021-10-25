@@ -225,6 +225,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'My Projects'), '//pms/project/my', 'th-list', User::isUser()),
                 self::addMenu(Yii::t('app', 'My Tasks'), '//pms/task/my', 'th-list', User::isUser()),
                 self::addMenu(Yii::t('app', 'Today InReview Tasks'), '//pms/task/today-inreview', 'list-ul', User::hasRankGreaterThan(5000)),
+                self::addMenu(Yii::t('app', 'All InReview Tasks'), '//pms/task/all-inreview', 'list-ul', User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Missing Releases'), '//pms/report/missing-release', 'th-list', User::isUser()),
                 self::addMenu(Yii::t('app', 'Clients'), '//pms/client', 'user', User::hasRankGreaterThan(10000)),
                 self::addMenu(Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::hasRankGreaterThan(9000)),
@@ -238,6 +239,7 @@ abstract class TBaseController extends Controller
             $nav_left['qa'] = self::addMenu(Yii::t('app', 'QA'), '#', 'check ', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Home'), '//qa', 'check', User::isUser()),
                 self::addMenu(Yii::t('app', 'All Requests'), '//qa/request/', 'align-left', User::isUser()),
+                self::addMenu(Yii::t('app', 'InReview Requests'), '//qa/request/inreview', 'list-ul', User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'My'), '//qa/request/my', 'align-right', User::isUser()),
                 self::addMenu(Yii::t('app', 'Bugs'), '//qa/issue', 'bug', User::isUser())
             ]);

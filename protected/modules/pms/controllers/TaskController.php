@@ -60,7 +60,8 @@ class TaskController extends TController
                         'actions' => [
                             'issue',
                             'managed-tasks',
-                            'today-inreview'
+                            'today-inreview',
+                            'all-inreview'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -183,6 +184,26 @@ class TaskController extends TController
                 Task::STATE_UNDERREVIEW
             ]
         ]);
+        $this->updateMenuItems();
+        return $this->render('today-inreview', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionAllInreview()
+    {
+        $searchModel = new TaskSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->where([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_UNDERREVIEW
+            ]
+        ]);
+
         $this->updateMenuItems();
         return $this->render('today-inreview', [
             'searchModel' => $searchModel,

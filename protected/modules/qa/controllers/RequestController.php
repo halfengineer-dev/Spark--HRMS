@@ -60,7 +60,8 @@ class RequestController extends TController
                             'update-result',
                             'reassign',
                             'qa-reassign',
-                            'index'
+                            'index',
+                            'inreview'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -414,7 +415,7 @@ class RequestController extends TController
 
         $model->progress_id = $old->progress_id;
 
-//        $model->check_date = $old->check_date;
+        // $model->check_date = $old->check_date;
 
         $model->start_date = $old->start_date;
 
@@ -579,6 +580,26 @@ class RequestController extends TController
         \Yii::$app->session->setFlash('success', 'Request Cleared !!!');
         return $this->redirect([
             'index'
+        ]);
+    }
+
+    public function actionInreview()
+    {
+        $searchModel = new RequestSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->where([
+            'in',
+            'r.state_id',
+            [
+                Request::STATE_INREVIEW
+            ]
+        ]);
+
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 

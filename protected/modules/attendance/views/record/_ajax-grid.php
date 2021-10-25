@@ -2,6 +2,7 @@
 use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
+use app\modules\attendance\models\Event;
 /**
  *
  * @var yii\web\View $this
@@ -80,7 +81,14 @@ if (! empty($menu))
                     return $data->getEvents()->count();
                 }
             ],
-            'in_time:time',
+            [
+                'attribute' => 'in_time',
+                'format' => 'time',
+                'value' => function ($data) {
+                    return $data->getFirstIn();
+                }
+            ],
+            // 'in_time:time',
             'out_time:time',
             [
                 'attribute' => 'total_time',
@@ -93,7 +101,7 @@ if (! empty($menu))
                 'attribute' => 'actual_time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getActualWorkingHours();
+                    return $data->getActualWorkingHours();
                 }
             ],
             [
