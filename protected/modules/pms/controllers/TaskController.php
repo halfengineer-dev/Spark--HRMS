@@ -173,7 +173,7 @@ class TaskController extends TController
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
 
-        $dataProvider->query->where([
+        $dataProvider->query->andWhere([
             'like',
             'end_date',
             date('Y-m-d')
@@ -196,7 +196,7 @@ class TaskController extends TController
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
-        $dataProvider->query->where([
+        $dataProvider->query->andWhere([
             'in',
             't.state_id',
             [
