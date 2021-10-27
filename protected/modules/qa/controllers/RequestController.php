@@ -588,7 +588,7 @@ class RequestController extends TController
         $searchModel = new RequestSearch();
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
-        $dataProvider->query->where([
+        $dataProvider->query->andWhere([
             'in',
             'r.state_id',
             [

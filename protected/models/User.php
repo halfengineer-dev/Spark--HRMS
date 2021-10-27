@@ -2023,9 +2023,18 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getUserExitInProgress()
     {
         return Relieve::find()->andWhere([
-            'employee_id' => $this->id,
-            'state_id' => Relieve::STATE_ACCEPTED
-        ])->count();
+            'employee_id' => $this->id
+        ])
+            ->andWhere([
+            'OR',
+            [
+                'state_id' => Relieve::STATE_ACCEPTED
+            ],
+            [
+                'state_id' => Relieve::STATE_NOTICE_PERIOD
+            ]
+        ])
+            ->count();
     }
 
     public function getAttandanceState($day, $month, $year, $user_id)
@@ -3102,9 +3111,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function isAllowed($manager = false)
     {
-        if (User::isUser()) {
-            return true;
-        }
         if (User::hasDepartment('HR') || User::hasRole('GeneralManager')) {
             return true;
         }
