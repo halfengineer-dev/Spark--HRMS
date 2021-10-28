@@ -28,7 +28,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
 			<div>
 							 <?php
         TActiveForm::begin([
-            'method' => "GET"
+            'method' => "GET",
+            'action' => Url::to([
+                'pc'
+            ])
         ]);
         ?>
         <div class="row">
@@ -80,14 +83,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
 				</div>
 			</div>
 
-<h5> Data of: <?php echo $date . ' to ' . date('Y-m-d'); ?> </h5>
 			<ul class="nav nav-tabs">
 				<li <?php if($duration == '1'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['pc', 'duration' => '1','company_id'=> $company_id])?>">Daily</a></li>
+					href="<?=Url::to(['pc', 'duration' => '1','company_id'=> $company_id,'date'=> $date])?>">Daily</a></li>
 				<li <?php if($duration == '7'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['pc', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
+					href="<?=Url::to(['pc', 'duration' => '7','company_id'=> $company_id,'date'=> $date])?>">Weekly</a></li>
 				<li <?php if($duration == '30'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['pc', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
+					href="<?=Url::to(['pc', 'duration' => '30','company_id'=> $company_id,'date'=> $date])?>">Monthly</a></li>
 
 			</ul>
 

@@ -447,13 +447,13 @@ class ReportController extends TController
         $d_start = new \DateTime(date('Y-m-d'));
         $d_end = new \DateTime($date);
         $duration = date_diff($d_end, $d_start)->format('%a');
-        
+
         $dates = [];
         for ($i = 0; $i <= $duration; $i ++) {
             $dates[] = date('Y-m-d', strtotime(" +$i day", strtotime($date)));
         }
         $asc_dates = $dates;
-        
+
         $searchModel = new InvoiceSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andFilterWhere([
@@ -465,14 +465,14 @@ class ReportController extends TController
             'i.company_id' => $company_id
         ]);
         $dataProvider->query->orderBy('paid_on DESC');
-        
+
         $data = [];
         foreach ($asc_dates as $d) {
             $data['paid'][$d] = (int) Invoice::getDailyAmount($d, $company_id);
             $data['expected'][$d] = (int) Invoice::getDailyExpected($d, $company_id);
         }
         $model = new Invoice();
-        
+
         return $this->render('invoice', [
             'model' => $model,
             'searchModel' => $searchModel,
@@ -572,19 +572,18 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionPc($duration = '1', $company_id = null, $date = null)
+    public function actionPc($duration = 1, $company_id = null, $date = null)
     {
         if ($date == null) {
-            $date = date('Y-m-d', strtotime('-' . $duration + 1 . ' days'));
+            $date = date('Y-m-d', strtotime('-' . ($duration - 1) . ' days'));
         }
-        $d_start = new \DateTime(date('Y-m-d'));
         $d_end = new \DateTime($date);
-        $duration = date_diff($d_end, $d_start)->format('%a');
-        
+        $d_end->modify('+' . $duration . ' day');
+
         $asc_dates = [];
-        
+
         $asc_dates[] = $date;
-        $asc_dates[] = date('Y-m-d');
+        $asc_dates[] = $d_end->format('Y-m-d');
 
         $dep = Department::findByTitle('PC');
         if ($dep == null) {
@@ -898,13 +897,13 @@ class ReportController extends TController
         ]);
         $users = [];
         $finalUsers = [];
-        
+
         foreach ($projects->each() as $project) {
             // getting unique team-users of each project
             $users += ArrayHelper::index($project->getTeamListQuery()->all(), 'id');
         }
         foreach ($users as $user) {
-            
+
             $gitProjects = $user->getPmsProjects()->andWhere([
                 't.git_enabled' => true
             ]);
@@ -914,7 +913,7 @@ class ReportController extends TController
             }
             array_push($finalUsers, $user->id);
         }
-        
+
         if ($minhours > $maxhours) {
             $minhours = $maxhours;
         }
@@ -924,11 +923,11 @@ class ReportController extends TController
         $dataProvider->query->joinWith([
             'profile as p'
         ]);
-        
+
         $dataProvider->query->joinWith([
             'tasks as t'
         ]);
-        
+
         $dataProvider->query->andWhere([
             'in',
             't.state_id',
@@ -941,7 +940,7 @@ class ReportController extends TController
         $dataProvider->query->orWhere([
             't.id' => null
         ]);
-        
+
         $dataProvider->query->groupBy('u.id');
         $dataProvider->query->select([
             'u.*',
@@ -952,9 +951,14 @@ class ReportController extends TController
         $dataProvider->query->having([
             'task_count' => 0
         ]);
-        if(!empty($minhours)){
-            $dataProvider->query->orHaving(['between','work_time',($minhours*3600),($maxhours*3600)]);
-        }else{
+        if (! empty($minhours)) {
+            $dataProvider->query->orHaving([
+                'between',
+                'work_time',
+                ($minhours * 3600),
+                ($maxhours * 3600)
+            ]);
+        } else {
             $dataProvider->query->orHaving('`work_time` < ' . (3600 * $maxhours));
         }
         $dataProvider->query->andWhere([
@@ -967,14 +971,14 @@ class ReportController extends TController
             'r.rank_id',
             1
         ]);
-        
+
         // Except users of Director role (having role id = 1)
         $dataProvider->query->andWhere([
             '!=',
             'u.role_id',
             1
         ]);
-        
+
         // remove users having git_enabled false projects
         $dataProvider->query->andWhere([
             'not in',
@@ -986,12 +990,12 @@ class ReportController extends TController
                 'p.company_id' => $company_id
             ]);
         }
-        
-     //   $dataProvider->pagination->pageSize = 50;
-        
+
+        // $dataProvider->pagination->pageSize = 50;
+
         // User::logQuery($dataProvider->query);
         // exit();
-        
+
         return $this->render('assignment', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
