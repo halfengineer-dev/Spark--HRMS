@@ -225,6 +225,9 @@ class ProfileController extends TConsoleController
             foreach ($records->each() as $record) {
                 if ($record->state_id == Record::STATE_ABSENT) {
                     $absent_count ++;
+                } // set counter to 0 if Present
+                else if ($record->state_id == Record::STATE_PRESENT) {
+                    $absent_count = 0;
                 }
             }
             self::log('Absent Counts: ' . $absent_count);
