@@ -157,7 +157,13 @@ $form = TActiveForm::begin([
                     return $data->getEvents()->count();
                 }
             ],
-            'in_time:time',
+            [
+                'attribute' => 'in_time',
+                'format' => 'time',
+                'value' => function ($data) {
+                return $data->getFirstIn();
+                }
+             ],
             'out_time:time',
             'is_verified:boolean',
             [
