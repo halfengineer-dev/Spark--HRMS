@@ -212,6 +212,16 @@ class ProjectPlatform extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'repo_url'
+                ],
+                'unique',
+                'targetAttribute' => [
+                    'repo_url',
+                    'project_id'
+                ]
+            ],
+            [
+                [
                     'type_id'
                 ],
                 'in',
