@@ -577,14 +577,17 @@ class ReportController extends TController
         if ($date == null) {
             $date = date('Y-m-d', strtotime('-' . ($duration - 1) . ' days'));
         }
+        
         $d_end = new \DateTime($date);
-        $d_end->modify('+' . $duration . ' day');
-
+        
+        // Cannot add +1 day in end_date for daily record
+        if($duration > 1){
+            $d_end->modify('+' . $duration . ' day');
+        }
         $asc_dates = [];
 
         $asc_dates[] = $date;
         $asc_dates[] = $d_end->format('Y-m-d');
-
         $dep = Department::findByTitle('PC');
         if ($dep == null) {
             throw new NotFoundHttpException('The requested page does not exist.');
@@ -592,7 +595,7 @@ class ReportController extends TController
         $pcs = $dep->getUsers();
 
         $series = [];
-
+       
         foreach ($pcs->each() as $pc) {
             $series[$pc->id]['id'] = $pc->id;
             $series[$pc->id]['name'] = $pc->linkify() . $pc->getPresent();
