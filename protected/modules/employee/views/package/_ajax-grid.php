@@ -33,8 +33,8 @@ if (! empty($menu))
 
             'id',
             'ctc',
-            'basic',
-            /* 'in_hand',*/
+            //'basic',
+            'in_hand',
             /* 'hra',*/
             /* 'others',*/
             /* 'conveyance_allowance',*/
@@ -47,8 +47,8 @@ if (! empty($menu))
             /* 'loyalty_bonus',*/
             /* 'tds',*/
             /* 'insurance',*/
-             'pt',
-            'gratuity',
+            // 'pt',
+           // 'gratuity',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
