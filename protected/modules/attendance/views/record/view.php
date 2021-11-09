@@ -48,7 +48,13 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getStateBadge()
             ], */
-            'in_time:time',
+            [
+                'attribute' => 'in_time',
+                'format' => 'time',
+                'value' => function ($data) {
+                return $data->getFirstIn();
+                }
+            ],
             'out_time:time',
             [
                 'attribute' => 'total_time',
