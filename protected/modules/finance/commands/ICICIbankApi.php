@@ -61,8 +61,6 @@ class ICICIbankApi extends Component
             $this->endpoint = 'https://apigwuat.icicibank.com:8443';
             $this->params["USERID"] = "CIBTESTING2";
             $this->params["CORPID"] = "CIBNEXT";
-        } else {
-            $this->endpoint = 'https://api.icicibank.com:8443';
         }
 
         if (empty($this->header)) {
