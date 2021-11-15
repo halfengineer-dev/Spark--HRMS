@@ -5,7 +5,6 @@ use yii\helpers\Url;
 
 use app\models\User;
 
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -37,7 +36,6 @@ use yii\widgets\Pjax;
             /* 'mobile',*/
             //'model_id',
             //'model_type',
-            'amount',
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'amount'
@@ -56,8 +54,8 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('bank_id');
                 }
             ],
-            /*'remarks',
-            'response:html',*/
+            'remarks',
+            /*'response:html',*/
             /* 'transaction',*/
             [
                 'attribute' => 'type_id',

@@ -43,8 +43,8 @@ if (! empty($menu))
 				'attribute' => 'currency_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('currency_id');  },
-				],
-            'remarks',*/
+				],*/
+            'remarks',
             /* 'response:html',*/
             /* 'transaction',*/
             [

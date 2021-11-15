@@ -121,6 +121,9 @@ class ExpenseController extends TController
     {
         $expense = $this->findModel($id);
         $model = new VendorForm();
+        if (! is_numeric($vendor_id)) {
+            throw new NotFoundHttpException('The requested vendor does not exist.');
+        }
         if (is_numeric($vendor_id)) {
             $vendor = Vendor::findOne($vendor_id);
             if ($vendor == null) {
@@ -128,7 +131,7 @@ class ExpenseController extends TController
             }
             $model->id = $vendor_id;
         }
-
+        $model->name = $vendor->full_name;
         $model->bank_ifsc = $vendor->bank_ifsc;
         $model->bank_account = $vendor->bank_account;
         $post = \yii::$app->request->post();
@@ -137,7 +140,7 @@ class ExpenseController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->validate()) {
-            if ($expense->createTranscation($model->bank_account, $model->bank_ifsc, preg_replace('/[^a-zA-Z0-9]/', '', $expense->title))) {
+            if ($expense->createTranscation($model, preg_replace('/[^a-zA-Z0-9]/', '', $expense->title))) {
                 return $this->redirect($expense->getUrl());
             }
         }

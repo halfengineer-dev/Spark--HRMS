@@ -20,6 +20,8 @@ class VendorForm extends Model
 {
 
     public $id;
+    
+    public $name;
 
     public $bank_account;
 

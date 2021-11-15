@@ -793,7 +793,7 @@ class Expense extends \app\components\TActiveRecord
         ]);
     }
 
-    public function createTranscation($bank_account, $bank_ifsc, $remarks, $clean = false)
+    public function createTranscation($vendor, $remarks, $clean = false)
     {
         if ($this->state_id != self::STATE_UNPAID) {
             return false;
@@ -819,9 +819,9 @@ class Expense extends \app\components\TActiveRecord
 
         $model = new Transaction();
         $model->loadDefaultValues();
-        $model->title = $this->title;
-        $model->account = $bank_account;
-        $model->ifsc = $bank_ifsc;
+        $model->title = $vendor->name;
+        $model->account = $vendor->bank_account;
+        $model->ifsc = $vendor->bank_ifsc;
         // $model->mobile = $this->contact_no;
         $model->model_id = $this->id;
         $model->model_type = get_class();
@@ -859,7 +859,7 @@ class Expense extends \app\components\TActiveRecord
             $this->description .= 'Transcation:' . $transcation->transaction;
             $this->day = $transcation->completed_on;
             $this->state_id = self::STATE_PAID;
-           // $this->type_id = self::PAYMENT_ONLINE;
+            // $this->type_id = self::PAYMENT_ONLINE;
             $this->save();
         }
         if ($transcation->state_id == Transaction::STATE_FAILED) {
