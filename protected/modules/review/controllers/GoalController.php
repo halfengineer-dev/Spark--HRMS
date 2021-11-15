@@ -88,7 +88,8 @@ class GoalController extends TController
                     [
                         'actions' => [
                             'target',
-                            'team-review'
+                            'team-review',
+                            'team-pending'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -558,6 +559,23 @@ class GoalController extends TController
             'output' => $output
         ]);
     }
+    
+    public function actionTeamPending()
+    {
+        $searchModel = new GoalSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'g.manager_id' => \Yii::$app->user->id,
+            'g.state_id' => Goal::STATE_INACTIVE
+        ]);
+        
+        $this->updateMenuItems();
+        
+        return $this->render('team-review', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
 
     public function actionSelfFeedback()
     {
@@ -954,7 +972,7 @@ class GoalController extends TController
                                 'target',
                                 'id' => $model->id
                             ],
-                            'visible' => User::isAdmin() || User::hasDepartment('HR')
+                            'visible' => User::isAdmin() || User::hasDepartment('HR') || User::hasRankGreaterThan(5000)
                         ];
                         $this->menu['feedback/add'] = [
                             'label' => '<span class="glyphicon glyphicon-comment"></span> Feedback',
