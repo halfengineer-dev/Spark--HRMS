@@ -16,6 +16,7 @@ use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
+use app\modules\comment\models\Comment;
 use app\modules\gitlab\models\Commit;
 use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Ticket;
@@ -26,6 +27,7 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use app\models\File;
 
 /**
  * This is the model class for table "tbl_pms_task".
@@ -710,6 +712,25 @@ class Task extends \app\components\TActiveRecord
         Timer::deleteRelatedAll([
             'task_id' => $this->id
         ]);
+        Commit::deleteRelatedAll([
+            'task_id' => $this->id
+        ]);
+        return true;
+    }
+
+    public function archive()
+    {
+        Timer::deleteRelatedAll([
+            'task_id' => $this->id
+        ]);
+        Commit::deleteRelatedAll([
+            'task_id' => $this->id
+        ]);
+        Comment::deleteRelatedAll([
+            'model_id' => $this->id,
+            'model_type' => get_class($this)
+        ]);
+
         return true;
     }
 
@@ -739,7 +760,7 @@ class Task extends \app\components\TActiveRecord
                     // $this->end_date = null;
                     break;
                 case self::STATE_UNDERREVIEW:
-                    if(isset($this->project->git_enabled) && $this->project->git_enabled){
+                    if (isset($this->project->git_enabled) && $this->project->git_enabled) {
                         if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRank(1000))) {
                             $this->addError('state_id', 'You cannot mark the task under-review as there is no commit on the task.');
                             return false;

@@ -19,12 +19,11 @@ use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\emailreader\models\Email;
 use app\modules\gitlab\models\Event;
-use app\modules\qa\models\Request;
-use Yii;
+use app\modules\gitlab\models\Merge;
+use app\modules\qa\models\Request as TestRequest;
+use yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
-use app\modules\gitlab\models\Merge;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_project".
@@ -556,7 +555,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getTestRequests()
     {
-        return $this->hasMany(Request::className(), [
+        return $this->hasMany(TestRequest::className(), [
             'project_id' => 'id'
         ]);
     }
@@ -1030,6 +1029,18 @@ class Project extends \app\components\TActiveRecord
         Team::deleteRelatedAll([
             'project_id' => $this->id
         ]);
+        TestRequest::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+
+        Event::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+
+        Merge::deleteRelatedAll([
+            'git_project_id' => $this->id
+        ]);
+
         return true;
     }
 
@@ -1423,12 +1434,12 @@ class Project extends \app\components\TActiveRecord
             'not in',
             'state_id',
             [
-                Request::STATE_INREVIEW,
-                Request::STATE_COMPLETED
+                TestRequest::STATE_INREVIEW,
+                TestRequest::STATE_COMPLETED
             ]
         ]);
         foreach ($query->each() as $model) {
-            $model->state_id = Request::STATE_REJECTED;
+            $model->state_id = TestRequest::STATE_REJECTED;
             $model->save();
         }
     }
@@ -2357,5 +2368,98 @@ class Project extends \app\components\TActiveRecord
         }
 
         return 0;
+    }
+
+    public function archive($delete = false)
+    {
+        $this->is_archived = 1;
+        $this->updateAttributes([
+            'is_archived'
+        ]);
+
+        $totalSize = 0;
+        /*
+         * $totalSize += Agreement::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         * $totalSize += ClientFeedback::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         * $totalSize += ClientStatus::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         * $totalSize += Invoice::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         * $totalSize += Milestone::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         * $totalSize += ProjectPlatform::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         * $totalSize += Meeting::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         * $totalSize += ProjectStatus::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         * $totalSize += ReleaseSheetItem::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         * $totalSize += SkillProject::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         * $totalSize += Task::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         * $totalSize += Team::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         *
+         * $totalSize += TestRequest::deleteRelatedFiles([
+         * 'project_id' => $this->id
+         * ], $delete);
+         *
+         * $totalSize += self::deleteRelatedFiles([
+         * 'id' => $this->id
+         * ], $delete);
+         */
+
+        self::log($this . ':Total Size: ' . Yii::$app->formatter->asSize($totalSize));
+
+        // TODO
+        // timers
+        // Git merge requests
+        Event::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        Merge::deleteRelatedAll([
+            'git_project_id' => $this->id
+        ]);
+        ProjectStatus::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+
+        Feed::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+
+        foreach ($this->getFiles()->each() as $file) {
+            if ($delete) {
+                unlink($file->getFullPath());
+            }
+        }
+
+        foreach ($this->tasks as $task) {
+            $task->archive();
+        }
+
+        if ($delete) {
+            $this->is_archived = 2;
+            $this->updateAttributes([
+                'is_archived'
+            ]);
+        }
+        return $totalSize;
     }
 }

@@ -455,4 +455,9 @@ class File extends \app\components\TActiveRecord
 
         return $model;
     }
+
+    function getSizeFormatted()
+    {
+        return Yii::$app->formatter->asSize($this->size);
+    }
 }

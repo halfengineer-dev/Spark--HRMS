@@ -172,6 +172,12 @@ class Income extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'title'
+                ],
+                'unique'
+            ],
+            [
+                [
                     'company_id'
                 ],
                 'exist',

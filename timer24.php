@@ -46,8 +46,11 @@ cmd($application, 'attendance/record/verify');
 cmd($application, 'attendance/record/cancel-leave');
 
 // Finance
-cmd($application, 'finance/currency/sync');
-cmd($application, 'finance/bank/sync-all');
+if (Yii::$app->hasModule('finance')) {
+    cmd($application, 'finance/currency/sync');
+    cmd($application, 'finance/bank/sync-all');
+    cmd($application, '/finance/income/update');
+}
 
 if (\Yii::$app->hasModule('payroll')) {
     cmd($application, 'payroll/process/summary');

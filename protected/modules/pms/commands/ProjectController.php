@@ -126,34 +126,7 @@ class ProjectController extends TConsoleController
         }
     }
 
-    public function actionInvoice()
-    {
-        self::log(__FUNCTION__ . ' Updating Projects ');
-        $query = Project::find()->where([
-            'in',
-            'state_id',
-            [
-                Project::STATE_DEV,
-                Project::STATE_MAINTANCE
-            ]
-        ]);
-        foreach ($query->each() as $project) {
-            self::log('Project : ' . $project);
-            $qInvoices = $project->getInvoices()->orderBy('id');
-            self::log($project . '::Project invoices  Found:: ' . $qInvoices->count());
-            foreach ($qInvoices->each() as $key => $invoice) {
-                if ($key != 0) {
-                    $invoice->type_id = Invoice::TYPE_MILESTONE;
-                } else {
-                    $invoice->type_id = Invoice::TYPE_ADVANCE;
-                }
-                self::log($invoice . ':: invoice updated ' . $invoice->type);
-                $invoice->updateAttributes([
-                    'type_id'
-                ]);
-            }
-        }
-    }
+
 
     public function actionRelease()
     {
@@ -192,6 +165,31 @@ class ProjectController extends TConsoleController
 
             $projectPlatform->gitCreateProject();
         }
+    }
+
+    public function actionArchive()
+    {
+        self::log(__FUNCTION__ . ' Archive Projects dryRun=' . $this->dryRun);
+        $query = Project::find()->where([
+            'in',
+            'state_id',
+            [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED
+            ]
+        ])->andWhere([
+            '<=',
+            'actual_end_date',
+            date('Y-m-d', strtotime('-1 year'))
+        ]);
+
+        $totalSize = 0;
+        foreach ($query->each() as $project) {
+            if ($project->is_archived != 2) {
+                $totalSize += $project->archive(! $this->dryRun);
+            }
+        }
+        self::log(':Total Size: ' . Yii::$app->formatter->asSize($totalSize));
     }
 }
 

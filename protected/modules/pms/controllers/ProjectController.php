@@ -53,7 +53,8 @@ class ProjectController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'archived',
+                            'archive',
+                            'unarchive',
                             'delete',
                             'mass',
                             'close-all'
@@ -134,20 +135,31 @@ class ProjectController extends TController
         $this->redirect($model->getUrl());
     }
 
-    public function actionArchived($id, $restore = null)
+    public function actionUnarchive($id)
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
-
-        if ($restore) {
-            $model->is_archived = false;
-        } else {
-            $model->is_archived = true;
-        }
-        $model->updateHistory('Projected is ' . $model->is_archived ? 'Archived' : 'Unarchived');
+        $model->is_archived = 0;
         $model->updateAttributes([
             'is_archived'
         ]);
+
+        $this->redirect($model->getUrl());
+    }
+
+    public function actionArchive($id)
+    {
+        $model = $this->findModel($id);
+        $this->updateMenuItems($model);
+        $model->is_archived = 1;
+        $model->updateAttributes([
+            'is_archived'
+        ]);
+        /*
+         * if ($model->archive()) {
+         * $model->updateHistory('Projected is ' . $model->is_archived ? 'Archived' : 'Unarchived');
+         * }
+         */
 
         $this->redirect($model->getUrl());
     }
@@ -293,7 +305,6 @@ class ProjectController extends TController
         $old = $this->findModel($id);
 
         $searchModel = new TaskSearch();
-        $params = Yii::$app->request->queryParams;
 
         $projectTask = $old->getTasks();
         $projectTask->andWhere([
@@ -874,13 +885,18 @@ class ProjectController extends TController
                             'url' => $model->getUrl('close-all'),
                             'visible' => User::hasRole("Project Coordinator")
                         ];
-                        $this->menu['archived'] = [
-                            'label' => '<span class="glyphicon glyphicon-cloud"></span>',
-                            'title' => Yii::t('app', 'Archived'),
-                            'url' => $model->getUrl('archived'),
+                        $this->menu['archive'] = [
+                            'label' => '<span class="glyphicon glyphicon-triangle-bottom"></span>',
+                            'title' => Yii::t('app', 'Archive'),
+                            'url' => $model->getUrl('archive'),
                             'visible' => User::isAdmin()
                         ];
-
+                        $this->menu['unarchive'] = [
+                            'label' => '<span class="glyphicon glyphicon-triangle-top"></span>',
+                            'title' => Yii::t('app', 'UnArchive'),
+                            'url' => $model->getUrl('unarchive'),
+                            'visible' => User::isAdmin()
+                        ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),

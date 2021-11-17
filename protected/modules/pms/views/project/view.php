@@ -33,7 +33,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<p>Please contact Business Team regarding this Project</p>
 			</div>
 		   <?php }?>
-		   <?php if($model->is_archived == Project::STATE_ARCHIVED) {?>
+		   <?php if($model->is_archived ) {?>
 		     <div class="alert alert-danger"
 				style="text-align: center; color: red;">
 				<h3>ARCHIVED</h3>
@@ -127,7 +127,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'release-sheet-item/project',
                             'id' => $model->id
                         ]));
-                        if(isset($model->git_enabled) && $model->git_enabled){
+                        if (isset($model->git_enabled) && $model->git_enabled) {
                             $this->context->addPanelUrl('GIT Events[' . $model->getEvents()
                                 ->count() . ']', Url::toRoute([
                                 '/gitlab/event/index',
