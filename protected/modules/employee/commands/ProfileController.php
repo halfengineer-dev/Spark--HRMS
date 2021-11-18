@@ -221,6 +221,7 @@ class ProfileController extends TConsoleController
                     'Sunday'
                 ]
             ])
+                ->orderBy('id ASC')
                 ->limit($days);
             foreach ($records->each() as $record) {
                 if ($record->state_id == Record::STATE_ABSENT) {
