@@ -61,10 +61,10 @@ class FileController extends TController
                 'class' => InputFileAction::class,
                 'connectorRoute' => 'connector'
             ],
-            'ckeditor' => [
+           /* 'ckeditor' => [
                 'class' => CKEditorAction::class,
                 'connectorRoute' => 'connector'
-            ] /*
+            ] 
                * ,
                * 'tinymce' => [
                * 'class' => TinyMCEAction::class,
