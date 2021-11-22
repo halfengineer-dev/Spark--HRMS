@@ -81,7 +81,7 @@ class TimerController extends TConsoleController
     public function actionAddTargetRecordMonth($date = null)
     {
         self::log('Arg target $date : ' . $date);
-        $dateTime = null;
+        $dateTime = time();
         if (! empty($date)) {
             $dateTime = strtotime($date);
         }
