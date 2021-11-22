@@ -1,5 +1,4 @@
 <?php
-
 use app\components\Json2Table;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
@@ -41,13 +40,16 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'account',
                 'ifsc',
                 'mobile',
-                'model_id',
-                'model_type',
-                'amount',
+
                 [
-                    'attribute' => 'currency_id',
+                    'attribute' => 'model_id',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('currency_id')
+                    'value' => $model->getModel()->linkify()
+                ],
+                [
+                    'attribute' => 'amount',
+                    'format' => 'raw',
+                    'value' => $model->getAmountWithCurreny()
                 ],
                 [
                     'attribute' => 'bank_id',

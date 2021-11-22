@@ -431,6 +431,11 @@ class Transaction extends \app\components\TActiveRecord
         }
     }
 
+    public function getAmountWithCurreny()
+    {
+        return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
+    }
+
     /**
      *
      * {@inheritdoc}
