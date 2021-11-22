@@ -73,7 +73,10 @@ class TimerController extends TConsoleController
     }
 
     /**
-     * Add target records of users based on invoices paid in a week
+     * Add target records of users based on invoices paid in a month
+     * pass month as argument
+     *
+     * @param string $date [ 2021-09-01]
      */
     public function actionAddTargetRecordMonth($date = null)
     {
