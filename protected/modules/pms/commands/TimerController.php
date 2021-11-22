@@ -7,9 +7,6 @@ use app\models\EmailQueue;
 use app\modules\pms\models\Invoice;
 use app\models\User;
 use app\modules\pms\models\Milestone;
-use app\modules\target\models\Goal;
-use app\modules\target\models\Record;
-use app\modules\target\models\User as TargetUser;
 
 class TimerController extends TConsoleController
 {
@@ -65,59 +62,37 @@ class TimerController extends TConsoleController
     /**
      * Add target records of users based on invoices paid in a week
      */
-    public function actionAddTargetRecords()
+    public function actionAddTargetRecords($date = null)
     {
-        $date = date('Y-m-d', strtotime('-1 day'));
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-1 day'));
+        }
         self::log('Finding paid invoices from : ' . $date);
-        $query = Invoice::find()->alias('t')
-            ->andState(Invoice::STATE_PAID)
-            ->andWhere([
-            'DATE(t.paid_on)' => $date
-        ]);
 
-        self::log('Invoices found: ' . $query->count());
+        Invoice::addTargetRecords($date);
+    }
 
-        foreach ($query->each() as $invoice) {
-            $user_id = $invoice->project->manager_id;
-            $target_user = TargetUser::findActive()->andWhere([
-                'user_id' => $user_id
-            ])->one();
-            if ($target_user) {
-                self::log('Target User ID : ' . $user_id);
-                $goal = Goal::find()->where([
-                    'user_id' => $target_user->id,
-                    'state_id' => Goal::STATE_DEFINED
-                ])->one();
-                self::log('Goal found : ' . $goal->id);
-                if ($goal) {
-                    // checks if already target record created for this date
-                    $record = Record::find()->where([
-                        'user_id' => $target_user->id,
-                        'record_date' => $date,
-                        'goal_id' => $goal->id
-                    ])->one();
-                    if ($record) {
-                        $record->result += $invoice->amount;
-                    } else {
-                        self::log('Creating new Record');
-                        $record = new Record();
-                        $record->goal_id = $goal->id;
-                        $record->user_id = $target_user->id;
-                        $record->type_id = $goal->type_id;
-                        $record->result = $invoice->amount;
-                        $record->state_id = Record::STATE_ACTIVE;
-                    }
-                    if (! $record->save()) {
-                        $record->getErrorsString();
-                        continue;
-                    }
-                    self::log('Record created: ' . $record->id);
-                } else {
-                    self::log('No Goal found');
-                }
-            } else {
-                self::log('No Target User found');
-            }
+    /**
+     * Add target records of users based on invoices paid in a week
+     */
+    public function actionAddTargetRecordMonth($date = null)
+    {
+        self::log('Arg target $date : ' . $date);
+        $dateTime = null;
+        if (! empty($date)) {
+            $dateTime = strtotime($date);
+        }
+        self::log('Arg target dateTime : ' . $dateTime);
+        $date = date('Y-m-01', $dateTime);
+        self::log('Setting target $date : ' . $date);
+        $dateMonth = new \DateTime($date);
+
+        for ($i = 0; $i <= 30; $i ++) {
+            $dateMonth->modify('+1 day');
+            $targetDate = $dateMonth->format('Y-m-d');
+            self::log('addTargetRecords : ' . $targetDate);
+
+            Invoice::addTargetRecords($targetDate);
         }
     }
 }

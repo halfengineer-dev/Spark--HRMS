@@ -17,6 +17,9 @@ use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use Yii;
+use app\modules\target\models\Goal;
+use app\modules\target\models\Record;
+use app\modules\target\models\User as TargetUser;
 
 /**
  * This is the model class for table "tbl_pms_invoice".
@@ -776,6 +779,11 @@ class Invoice extends \app\components\TActiveRecord
         return $total;
     }
 
+    public function getExchangedAmount()
+    {
+        return $this->currency->getExchanged($this->amount);
+    }
+
     public function getAmountCurrency()
     {
         return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
@@ -864,6 +872,68 @@ class Invoice extends \app\components\TActiveRecord
 
         if ($this->hasAttribute('id')) {
             $this->updateFeeds($msg);
+        }
+    }
+
+    /**
+     * Add target records of users based on invoices paid in a week
+     */
+    public static function addTargetRecords($date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-1 day'));
+        }
+        self::log('Finding paid invoices from : ' . $date);
+        $query = self::find()->alias('t')
+            ->andState(self::STATE_PAID)
+            ->andWhere([
+            'DATE(t.paid_on)' => $date
+        ]);
+
+        self::log('Invoices found: ' . $query->count());
+
+        foreach ($query->each() as $invoice) {
+            $user_id = $invoice->project->manager_id;
+            $target_user = TargetUser::findActive()->andWhere([
+                'user_id' => $user_id
+            ])->one();
+            if ($target_user) {
+                self::log('Target User ID : ' . $user_id);
+                $goal = Goal::find()->where([
+                    'user_id' => $target_user->id,
+                    'state_id' => Goal::STATE_DEFINED
+                ])->one();
+                self::log('Goal found : ' . $goal->id);
+                if ($goal) {
+                    // checks if already target record created for this date
+                    $record = Record::find()->where([
+                        'user_id' => $target_user->id,
+                        'record_date' => $date,
+                        'goal_id' => $goal->id
+                    ])->one();
+                    if ($record) {
+                        $record->result += $invoice->getExchangedAmount();
+                    } else {
+                        self::log('Creating new Record');
+                        $record = new Record();
+                        $record->record_date = $date;
+                        $record->goal_id = $goal->id;
+                        $record->user_id = $target_user->id;
+                        $record->type_id = $goal->type_id;
+                        $record->result = $invoice->getExchangedAmount();
+                        $record->state_id = Record::STATE_ACTIVE;
+                    }
+                    if (! $record->save()) {
+                        $record->getErrorsString();
+                        continue;
+                    }
+                    self::log('Record created: ' . $record);
+                } else {
+                    self::log('No Goal found');
+                }
+            } else {
+                self::log('No Target User found');
+            }
         }
     }
 }
