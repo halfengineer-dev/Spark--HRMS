@@ -171,6 +171,27 @@ class EventController extends ApiTxController
                     $response['msg'] = 'Thank You';
                 }
             }
+            // if event is OUT and time is after 6 p.m
+            if ($model->type_id == Event::TYPE_OUT && strtotime($model->time) >= strtotime("18:00:00")) {
+                // check today's project and user-status
+                $project_status = $card->user->getPmsProjectStatuses()
+                    ->andWhere([
+                    'date' => date('Y-m-d')
+                ])
+                    ->one();
+                $user_status = $card->user->getUserStatuses()
+                    ->andWhere([
+                    'date' => date('Y-m-d')
+                ])
+                    ->one();
+                if (is_null($project_status) && is_null($user_status)) {
+                    $response['msg'] = 'You have not submitted your Project and User Status';
+                } elseif (is_null($project_status)) {
+                    $response['msg'] = 'You have not submitted your Project status';
+                } elseif (is_null($user_status)) {
+                    $response['msg'] = 'You have not submitted your User status';
+                }
+            }
             $response['event'] = $model;
         }
         return $response;
