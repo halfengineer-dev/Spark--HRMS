@@ -29,9 +29,6 @@ class Goal extends GoalModel
                     'id',
                     'final_rating',
                     'state_id',
-                    'start_date',
-                    'end_date',
-
                     'type_id'
                 ],
                 'integer'
@@ -53,6 +50,8 @@ class Goal extends GoalModel
                     'secondary_targets',
                     'other_targets',
                     'comments',
+                    'start_date',
+                    'end_date',
                     'created_on'
                 ],
                 'safe'

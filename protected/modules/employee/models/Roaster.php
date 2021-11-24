@@ -33,6 +33,8 @@ use Yii;
  * @property integer $no_saturday_working
  * @property integer $is_payable
  * @property integer $is_on_site
+ * @property integer $is_status_required
+ * @property integer $is_attendance_required
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
@@ -221,7 +223,9 @@ class Roaster extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'manager_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'is_status_required',
+                    'is_attendance_required'
                 ],
                 'integer'
             ],
@@ -325,6 +329,8 @@ class Roaster extends \app\components\TActiveRecord
             'leaves_allowed' => Yii::t('app', 'Leaves Allowed'),
             'no_saturday_working' => Yii::t('app', 'No Saturday Working'),
             'is_on_site' => Yii::t('app', 'Is On Site'),
+            'is_status_required' => Yii::t('app', 'Is Status Required'),
+            'is_attendance_required' => Yii::t('app', 'Is Attendance Required'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -447,6 +453,8 @@ class Roaster extends \app\components\TActiveRecord
         $json['leaves_allowed'] = $this->leaves_allowed;
         $json['no_saturday_working'] = $this->no_saturday_working;
         $json['is_on_site'] = $this->is_on_site;
+        $json['is_status_required'] = $this->is_status_required;
+        $json['is_attendance_required'] = $this->is_attendance_required;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['created_on'] = $this->created_on;
@@ -516,6 +524,8 @@ class Roaster extends \app\components\TActiveRecord
             $model->leaves_allowed = $faker->text(10);
             $model->no_saturday_working = $faker->text(10);
             $model->is_on_site = $faker->text(10);
+            $model->is_status_required = $faker->text(10);
+            $model->is_attendance_required = $faker->text(10);
             $model->type_id = 0;
             $model->state_id = $states[rand(0, count($states))];
             $model->manager_id = 1;
@@ -552,6 +562,10 @@ class Roaster extends \app\components\TActiveRecord
             $model->no_saturday_working = isset($item['no_saturday_working']) ? $item['no_saturday_working'] : $faker->text(10);
 
             $model->is_on_site = isset($item['is_on_site']) ? $item['is_on_site'] : $faker->boolean;
+            
+            $model->is_status_required = isset($item['is_status_required']) ? $item['is_status_required'] : $faker->boolean;
+            
+            $model->is_attendance_required = isset($item['is_attendance_required']) ? $item['is_attendance_required'] : $faker->boolean;
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
@@ -574,6 +588,8 @@ class Roaster extends \app\components\TActiveRecord
         $this->leaves_allowed = 1;
         $this->no_saturday_working = 0;
         $this->is_on_site = 0;
+        $this->is_status_required = 1;
+        $this->is_attendance_required = 1;
         $this->type_id = 0;
         $this->state_id = self::STATE_ACTIVE;
         return $this;

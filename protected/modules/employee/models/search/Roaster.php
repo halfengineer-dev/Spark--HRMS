@@ -52,6 +52,8 @@ class Roaster extends RoasterModel
                     'effective_till_date',
                     'leaves_allowed',
                     'is_on_site',
+                    'is_status_required',
+                    'is_attendance_required',
                     'created_on',
                     'created_by_id'
                 ],
@@ -83,7 +85,9 @@ class Roaster extends RoasterModel
      */
     public function search($params)
     {
-        $query = RoasterModel::find()->alias('r')->joinWith('user as u')->joinWith('createdBy as cb');
+        $query = RoasterModel::find()->alias('r')
+            ->joinWith('user as u')
+            ->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -130,15 +134,13 @@ class Roaster extends RoasterModel
             'like',
             'r.working_hours',
             $this->working_hours
-        ]) 
-        
-          ->andFilterWhere([
+        ])
+            ->andFilterWhere([
             'like',
             'r.effective_from_date',
             $this->effective_from_date
         ])
-        
-         ->andFilterWhere([
+            ->andFilterWhere([
             'like',
             'r.effective_till_date',
             $this->effective_till_date
@@ -153,7 +155,17 @@ class Roaster extends RoasterModel
             'r.is_on_site',
             $this->is_on_site
         ])
-        ->andFilterWhere([
+            ->andFilterWhere([
+            'like',
+            'r.is_attendance_required',
+            $this->is_attendance_required
+        ])
+            ->andFilterWhere([
+            'like',
+            'r.is_status_required',
+            $this->is_status_required
+        ])
+            ->andFilterWhere([
             'like',
             'cb.full_name',
             $this->created_by_id
