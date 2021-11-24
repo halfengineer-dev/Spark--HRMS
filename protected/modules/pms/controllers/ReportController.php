@@ -954,7 +954,8 @@ class ReportController extends TController
         $dataProvider->query->having([
             'task_count' => 0
         ]);
-        if (! empty($minhours)) {
+
+       if (! empty($minhours)) {
             $dataProvider->query->orHaving([
                 'between',
                 'work_time',
@@ -964,6 +965,7 @@ class ReportController extends TController
         } else {
             $dataProvider->query->orHaving('`work_time` < ' . (3600 * $maxhours));
         }
+
         $dataProvider->query->andWhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
@@ -974,14 +976,12 @@ class ReportController extends TController
             'r.rank_id',
             1
         ]);
-
         // Except users of Director role (having role id = 1)
         $dataProvider->query->andWhere([
             '!=',
             'u.role_id',
             1
         ]);
-
         // remove users having git_enabled false projects
         $dataProvider->query->andWhere([
             'not in',
@@ -993,12 +993,12 @@ class ReportController extends TController
                 'p.company_id' => $company_id
             ]);
         }
-
-        // $dataProvider->pagination->pageSize = 50;
-
-        // User::logQuery($dataProvider->query);
-        // exit();
-
+        
+//         $dataProvider->pagination->pageSize = 50;
+        
+//         User::logQuery($dataProvider->query);
+//         exit();
+        
         return $this->render('assignment', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
