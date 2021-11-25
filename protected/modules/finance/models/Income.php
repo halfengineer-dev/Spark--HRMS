@@ -567,7 +567,14 @@ class Income extends \app\components\TActiveRecord
         $amount = Invoice::getTotalAmount($query);
 
         if ($amount) {
-            $model = new Income();
+
+            $model = Income::find()->where([
+                'day' => $date
+            ])->one();
+            if ($model == null) {
+                $model = new Income();
+                $model->loadDefaultValues();
+            }
             $model->title = $date;
             $model->currency_id = 1;
             $model->amount = $amount;
