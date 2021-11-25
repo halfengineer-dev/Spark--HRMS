@@ -836,6 +836,43 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         return null;
     }
 
+    public static function findContacts($criteria = null, $limit = 0, $order = 0)
+    {
+        $query = self::find();
+
+        if (isset($criteria['state_id'])) {
+            $query->where([
+                'in',
+                'state_id',
+                $criteria['state_id']
+            ]);
+        }
+        if ($order < 0) {
+            $query->orderBy(new Expression('rand()'));
+        } else {
+            $query->andWhere([
+                '>',
+                'id',
+                $order
+            ]);
+        }
+
+        self::log("Reading : " . $query->count());
+
+        if ($limit) {
+            $query = $query->limit($limit);
+        }
+        $list = [];
+        foreach ($query->each() as $client) {
+            $contact = new Contact();
+            $contact->loadDefaultValues();
+            $contact->email = $client->email;
+            $contact->name = $client->name;
+            $list[$client->id] = $contact;
+        }
+        return $list;
+    }
+
     public static function getTamplateKeys()
     {
         return [
