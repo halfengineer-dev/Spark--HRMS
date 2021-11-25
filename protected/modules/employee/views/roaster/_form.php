@@ -146,21 +146,21 @@ echo $form->field($model, 'working_hours')->widget(TimePicker::classname(), [
 		<div class="col-md-4">
   <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
       <?php }?>	
+      <div class="row">
+     	 <div class="col-sm-6"><?php echo $form->field($model, 'is_status_required')->checkbox() ?></div>
+     	<div class="col-sm-6"><?php echo $form->field($model, 'is_attendance_required')->checkbox() ?></div>
+     </div>
   </div>
 	</div>
 	<div class="row">
 		<div class="col-md-4">
-
 			<div class="row">
 				<div class="col-sm-6"><?php echo $form->field($model, 'working_in_night_shift')->checkbox() ?></div>
 				<div class="col-sm-6"><?php echo $form->field($model, 'is_payable')->checkbox() ?></div>
-				<div class="col-sm-6"> <?php echo $form->field($model, 'is_on_site')->checkbox()//$form->field($model, 'is_on_site')->widget(kartik\widgets\SwitchInput::class,[]) */ ?>
-		</div>
 			</div>
 			<div class="row">
-
-				<div class="col-sm-6"> <?php echo $form->field($model, 'time_tracking_required')->checkbox()//$form->field($model, 'working_in_night_shift')->widget(kartik\widgets\SwitchInput::class,[]) */ ?>
-         </div>
+				<div class="col-sm-6"> <?php echo $form->field($model, 'is_on_site')->checkbox()//$form->field($model, 'is_on_site')->widget(kartik\widgets\SwitchInput::class,[]) */ ?></div>
+				<div class="col-sm-6"> <?php echo $form->field($model, 'time_tracking_required')->checkbox()//$form->field($model, 'working_in_night_shift')->widget(kartik\widgets\SwitchInput::class,[]) */ ?></div>
 			</div>
 		</div>
 	</div>

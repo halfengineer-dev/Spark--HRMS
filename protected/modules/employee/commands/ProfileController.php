@@ -3,15 +3,15 @@ namespace app\modules\employee\commands;
 
 use app\components\TConsoleController;
 use app\components\helpers\TEmailTemplateHelper;
+use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
 use app\modules\announcement\models\Post as AnnouncementPost;
+use app\modules\attendance\models\Record;
+use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
-use app\models\Department;
-use app\modules\employee\models\Package;
 use app\modules\employee\models\Roaster;
-use app\modules\attendance\models\Record;
 
 class ProfileController extends TConsoleController
 {
@@ -208,6 +208,18 @@ class ProfileController extends TConsoleController
     public function actionAutoBan($days = 7)
     {
         $users = User::findActive();
+        
+        // ignore users having 'is_attendance_required' false in roaster
+        $external_users = Roaster::findActive()->andWhere([
+            'is_attendance_required' => false
+        ])
+            ->select('user_id')
+            ->column();
+        $users->andWhere([
+            'not in',
+            'id',
+            $external_users
+        ]);
         self::log('Users Found: ' . $users->count());
         foreach ($users->each() as $user) {
             self::log('User: ' . $user);
