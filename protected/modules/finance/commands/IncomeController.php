@@ -20,7 +20,7 @@ class IncomeController extends TConsoleController
     public function actionMonth($dateMonth = null)
     {
         if ($dateMonth == null) {
-            $dateMonth = date('Y-m-01', strtotime('-1 day'));
+            $dateMonth = date('Y-m');
         }
         $dateTimeMonth = new \DateTime($dateMonth);
 
