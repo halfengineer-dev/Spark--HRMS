@@ -15,6 +15,7 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
+use app\modules\pms\models\Invoice;
 
 /**
  * This is the model class for table "tbl_finance_income".
@@ -551,5 +552,34 @@ class Income extends \app\components\TActiveRecord
             $total += $group->subtotal;
         }
         return $total;
+    }
+
+    public function totalOnDate($date)
+    {
+        self::log('Invoice Summary for :' . $date);
+
+        $query = Invoice::find()->alias('t')
+            ->andState(Invoice::STATE_PAID)
+            ->andWhere([
+            'DATE(t.paid_on)' => $date
+        ]);
+
+        $amount = Invoice::getTotalAmount($query);
+
+        if ($amount) {
+            $model = new Income();
+            $model->title = $date;
+            $model->currency_id = 1;
+            $model->amount = $amount;
+            $model->day = $date;
+            $model->type_id = 1;
+            $model->state_id = 0;
+            $model->description = '';
+            foreach ($query->each() as $invoice) {
+                $model->description .= $invoice . "<br>\n";
+            }
+            $model->company_id = 1;
+            $model->save();
+        }
     }
 }

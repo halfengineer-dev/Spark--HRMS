@@ -13,31 +13,22 @@ class IncomeController extends TConsoleController
         if ($date == null) {
             $date = date('Y-m-d', strtotime('-1 day'));
         }
-
         self::log('Invoice Summary for :' . $date);
+        Income::totalOnDate($date);
+    }
 
-        $query = Invoice::find()->alias('t')
-            ->andState(Invoice::STATE_PAID)
-            ->andWhere([
-            'DATE(t.paid_on)' => $date
-        ]);
+    public function actionMonth($dateMonth = null)
+    {
+        if ($dateMonth == null) {
+            $dateMonth = date('Y-m-01', strtotime('-1 day'));
+        }
+        $dateTimeMonth = new \DateTime($dateMonth);
 
-        $amount = Invoice::getTotalAmount($query);
-
-        if ($amount) {
-            $model = new Income();
-            $model->title = $date;
-            $model->currency_id = 1;
-            $model->amount = $amount;
-            $model->day = $date;
-            $model->type_id = 1;
-            $model->state_id = 0;
-            $model->description = '';
-            foreach ($query->each() as $invoice) {
-                $model->description .= $invoice . "<br>\n";
-            }
-            $model->company_id = 1;
-            $model->save();
+        for ($i = 1; $i <= 31; $i ++) {
+            $dateTimeMonth->modify('+1 day');
+            $date = $dateTimeMonth->format('Y-m-d');
+            self::log('Invoice Summary for :' . $date);
+            Income::totalOnDate($date);
         }
     }
 }
