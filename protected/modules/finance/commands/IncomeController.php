@@ -25,10 +25,11 @@ class IncomeController extends TConsoleController
         $dateTimeMonth = new \DateTime($dateMonth);
 
         for ($i = 0; $i <= 31; $i ++) {
-            $dateTimeMonth->modify('+1 day');
             $date = $dateTimeMonth->format('Y-m-d');
             self::log('Invoice Summary for :' . $date);
             Income::totalOnDate($date);
+
+            $dateTimeMonth->modify('+1 day');
         }
     }
 }
