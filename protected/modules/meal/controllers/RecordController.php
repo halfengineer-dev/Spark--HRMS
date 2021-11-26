@@ -21,6 +21,8 @@ use yii\web\HttpException;
 use app\components\TActiveForm;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\modules\attendance\models\Record as AttendanceRecord;
+use app\modules\meal\models\Consumer;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -50,7 +52,8 @@ class RecordController extends TController
                     ],
                     [
                         'actions' => [
-                           'view'
+                            'view',
+                            'consumer-count'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -140,7 +143,7 @@ class RecordController extends TController
         $model->day = date('Y-m-d H:i:s');
         $model->start_time = date('Y-m-d H:i:s');
         $model->end_time = date('Y-m-d H:i:s', strtotime("+2 hours"));
-        
+
         $model->checkRelatedData([
             'created_by_id' => User::class
         ]);
@@ -259,6 +262,14 @@ class RecordController extends TController
         return $this->redirect([
             'index'
         ]);
+    }
+
+    public function actionConsumerCount()
+    {
+        \Yii::$app->response->format = 'json';
+        $response['in'] = (int) Consumer::getInStateCount(Consumer::STATE_IN);
+        $response['availability'] = (90 - $response['in'] > 0) ? 90 - $response['in'] : 0;
+        return $response;
     }
 
     /**
