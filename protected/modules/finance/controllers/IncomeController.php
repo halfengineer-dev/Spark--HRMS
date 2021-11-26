@@ -20,6 +20,7 @@ use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use app\modules\finance\models\Income;
 use app\modules\finance\models\IncomeType;
+use app\modules\pms\models\Invoice;
 use app\modules\finance\models\search\Income as IncomeSearch;
 use Yii;
 use yii\web\HttpException;
@@ -159,6 +160,14 @@ class IncomeController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        $query = Invoice::find()->alias('t')
+            ->andState(Invoice::STATE_PAID)
+            ->andWhere([
+            'DATE(t.paid_on)' => $model->day
+        ]);
+
+        $model->amount = Invoice::getTotalAmount($query);
+
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
@@ -194,7 +203,7 @@ class IncomeController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = Income::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
