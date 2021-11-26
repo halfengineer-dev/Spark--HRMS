@@ -68,35 +68,26 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Balance Sheet');
 <?php TActiveForm::end(); ?>
 
 
-				</div>
-				
+</div>			
 			<?php
 
-echo Tabs::widget([
-    'items' => [
-        [
-            'label' => 'Chart',
-            'content' => $this->render('_chart', [
-                'months' => $months,
-                'new_project' => $new_project,
-                'gross_income' => $gross_income,
-                'income' => $income,
-                'expense' => $expense,
-                'projected_projects' => $projected_projects,
-                'projected_income' => $projected_income,
-                'projected_expenses' => $projected_expenses
-            ])
-        ],
-        [
-            'label' => 'Table',
-            'content' => $this->render('_grid', [
-                'items' => $items
-            ])
-        ]
-    ]
+echo $this->render('_chart', [
+    'months' => $months,
+    'new_project' => $new_project,
+    'gross_income' => $gross_income,
+    'income' => $income,
+    'expense' => $expense,
+    'projected_projects' => $projected_projects,
+    'projected_income' => $projected_income,
+    'projected_expenses' => $projected_expenses
 ]);
-?>		
-			
+?>
+
+     <?php
+    echo $this->render('_grid', [
+        'items' => $items
+    ]);
+    ?>		
 			</div>
 
 		</div>
