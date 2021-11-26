@@ -13,6 +13,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
+use app\modules\meal\widgets\MealCount;
 
 $user = Yii::$app->user->identity;
 
@@ -108,6 +109,7 @@ $this->beginPage()?>
                   </div>
 				</div>
                <?php echo TopNavbar::widget(['visible'=>true])?>
+                <?php echo MealCount::widget()?>
                <!--mega menu end-->
 				<div class="notification-wrap">
 					<!--right notification start-->
