@@ -34,8 +34,9 @@ use yii\helpers\Url;
 
 	<span id="timer-run" class="d-flex">
 		<div class="meal-count  text-center">
-			<a href="" class="font12"> Availability for lunch: <span
-				id="data-count"><?= $data['availability']?></span>
+			<a
+				href="<?= Url::toRoute(['/meal/default/machine','id'=>$meal->id])?>"
+				class="font12"> Availability for lunch: <span id="data-count"><?= $data['availability']?></span>
 			</a>
 		</div>
 	</span>
