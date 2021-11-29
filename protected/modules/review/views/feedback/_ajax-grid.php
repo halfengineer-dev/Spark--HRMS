@@ -42,6 +42,14 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'attribute' => 'type_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                return $data->type;
+                }
+            ],
+            [
                 'attribute' => 'goal_id',
                 'format' => 'raw',
                 'value' => function ($data) {

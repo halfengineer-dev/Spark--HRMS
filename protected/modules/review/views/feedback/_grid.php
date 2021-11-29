@@ -55,6 +55,14 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
+            [
+                'attribute' => 'type_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                return $data->type;
+                }
+                ],
             
            /*  [
                 'attribute' => 'manager_id',

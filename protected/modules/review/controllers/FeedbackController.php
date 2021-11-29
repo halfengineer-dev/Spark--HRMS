@@ -292,7 +292,7 @@ class FeedbackController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id, $month = null)
+    public function actionAdd($id, $month = null, $isWeekly = false)
     {
         $model = new Feedback();
         $model->loadDefaultValues();
@@ -336,14 +336,18 @@ class FeedbackController extends TController
             'created_by_id' => User::class,
             'goal_id' => Goal::class
         ]);
-        $post = Yii::$app->request->post();
-        if (Yii::$app->request->isAjax && $model->load($post)) {
-            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
             $model->rating = $model->getOverallRate();
+            if ($isWeekly) {
+                $model->type_id = Feedback::TYPE_WEEKLY;
+            }
             $model->save();
+
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
