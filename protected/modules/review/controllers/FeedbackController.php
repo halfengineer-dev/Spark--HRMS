@@ -138,12 +138,12 @@ class FeedbackController extends TController
             $dataProvider->query->andWhere([
                 '!=',
                 'g.user_id',
-                \Yii::$app->user->identity->id
+                Yii::$app->user->identity->id
             ]);
         }
 
         $this->updateMenuItems($searchModel);
-        if (\yii::$app->request->isAjax && $id != null) {
+        if (Yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider
@@ -165,12 +165,12 @@ class FeedbackController extends TController
         ]);
         if (! User::isAdmin()) {
             $dataProvider->query->andFilterWhere([
-                'f.department_id' => \Yii::$app->user->identity->type_id
+                'f.department_id' => Yii::$app->user->identity->type_id
             ]);
             $dataProvider->query->andWhere([
                 '!=',
                 'g.user_id',
-                \Yii::$app->user->identity->id
+                Yii::$app->user->identity->id
             ]);
         }
 
@@ -197,7 +197,7 @@ class FeedbackController extends TController
         $dataProvider->query->andWhere([
             '!=',
             'g.user_id',
-            \Yii::$app->user->identity->id
+            Yii::$app->user->identity->id
         ]);
         $this->updateMenuItems();
         return $this->render('low-performance', [
@@ -215,9 +215,9 @@ class FeedbackController extends TController
             'goal_id' => Goal::class
         ]);
 
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
@@ -333,9 +333,9 @@ class FeedbackController extends TController
             'created_by_id' => User::class,
             'goal_id' => Goal::class
         ]);
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
@@ -356,7 +356,7 @@ class FeedbackController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionUpdate($id, $month = null)
+    public function actionUpdate($id, $lastMonth = null)
     {
         $model = $this->findModel($id);
         $pending_feedback = $model->goal->getFeedbacks()
@@ -375,28 +375,46 @@ class FeedbackController extends TController
         ])
             ->one();
         if ($pending_feedback) {
-            \Yii::$app->session->setFlash('danger', 'Kindly provide previous feedback first for this user.');
+            Yii::$app->session->setFlash('danger', 'Kindly provide previous feedback first for this user.');
             return $this->redirect($model->getUrl());
         }
-        $model->manager_id = $model->goal->manager_id;
+
+        if ($lastMonth) {
+            $old = $this->findModel($lastMonth);
+            $model->comment = $old->comment;
+            $model->performance = $old->performance;
+            $model->skill = $old->skill;
+            $model->hardwork = $old->hardwork;
+            $model->workload = $old->workload;
+            $model->training_ability = $old->training_ability;
+            $model->attitude = $old->attitude;
+            $model->communication = $old->communication;
+            $model->punctuality = $old->punctuality;
+            $model->manegerial_ability = $old->manegerial_ability;
+            $model->others = $old->others;
+            $model->training_required = $old->training_required;
+        }
+        if ($model->goal->manager->isActive()) {
+            $model->manager_id = $model->goal->manager_id;
+        } else {
+            $model->manager_id = User::getCurrentUser();
+        }
+
         $model->department_id = $model->goal->user->type_id;
         if ($model->goal->user_id == Yii::$app->user->id) {
             throw new HttpException(403, Yii::t('app', 'You cannot update your feedback.'));
         }
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($month) {
-            $start_date = date('Y-m-01');
-            $end_date = date('Y-m-d');
-        } else {
-            $start_date = date('Y-m-01', strtotime($model->created_on));
-            $end_date = date('Y-m-d', strtotime('+1 month', strtotime($start_date)));
-            // $start_date = $model->goal->start_date;
-            // $end_date = $model->goal->start_date;
-        }
+
+        $start_date = date('Y-m-01', strtotime($model->created_on));
+        $end_date = date('Y-m-d', strtotime('+1 month', strtotime($start_date)));
+        // $start_date = $model->goal->start_date;
+        // $end_date = $model->goal->start_date;
+
         $model->others = 'Approved Leaves : ' . $model->goal->getLeaveDays($start_date, $end_date, true) . PHP_EOL;
         $model->others .= 'Unapproved Leaves : ' . $model->goal->getAbsentDays($start_date, $end_date, true) . PHP_EOL;
         $model->others .= 'Completed Tasks : ' . $model->goal->getCompletedTasks($start_date, $end_date, 'Task') . PHP_EOL;
@@ -408,7 +426,7 @@ class FeedbackController extends TController
         $model->others .= 'Working Hour : ' . $model->goal->getReviewWorkingHours($model->goal->user_id, $start_date, $end_date) . PHP_EOL;
         if ($model->load($post)) {
             $model->state_id = Feedback::STATE_COMPLETED;
-            $model->created_by_id = \Yii::$app->user->identity->id;
+            $model->created_by_id = Yii::$app->user->identity->id;
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
@@ -454,9 +472,9 @@ class FeedbackController extends TController
         $model->manager_id = $old->manager_id;
         $model->department_id = $old->department_id;
         $model->rating = $old->rating;
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
@@ -479,7 +497,7 @@ class FeedbackController extends TController
     {
         $model = $this->findModel($id);
 
-        if (\yii::$app->request->post()) {
+        if (Yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
                 'index'
@@ -492,7 +510,7 @@ class FeedbackController extends TController
 
     public function actionMass($action = 'delete')
     {
-        \Yii::$app->response->format = 'json';
+        Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
 
         $status = Feedback::massDelete('delete');
@@ -518,7 +536,7 @@ class FeedbackController extends TController
         if ($truncate) {
             Feedback::truncate();
         }
-        \Yii::$app->session->setFlash('success', 'Feedback Cleared !!!');
+        Yii::$app->session->setFlash('success', 'Feedback Cleared !!!');
         return $this->redirect([
             'index'
         ]);
@@ -547,7 +565,7 @@ class FeedbackController extends TController
 
     protected function updateMenuItems($model = null)
     {
-        switch (\Yii::$app->controller->action->id) {
+        switch (Yii::$app->controller->action->id) {
 
             case 'add':
                 {
@@ -579,16 +597,23 @@ class FeedbackController extends TController
                 break;
             case 'update':
                 {
-                    /*
-                     * $this->menu['add'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                     * 'title' => Yii::t('app', 'add'),
-                     * 'url' => [
-                     * 'add'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     */
+
+                    $last = $model->getPreviousAll()
+                        ->orderBy('ID DESC')
+                        ->one();
+                    if ($last) {
+                        $this->menu['update'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Update from previous'),
+                            'url' => [
+                                'update',
+                                'id' => $model->id,
+                                'lastMonth' => $last->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                    }
+
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
