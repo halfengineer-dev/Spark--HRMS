@@ -190,6 +190,9 @@ class FeedbackController extends TController
             'goalUser.state_id' => User::STATE_ACTIVE
         ]);
         $dataProvider->query->andWhere([
+            'f.state_id' => Feedback::STATE_COMPLETED
+        ]);
+        $dataProvider->query->andWhere([
             '<=',
             'f.rating',
             Feedback::RATING_VALUE
