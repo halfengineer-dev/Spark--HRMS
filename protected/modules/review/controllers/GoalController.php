@@ -392,11 +392,17 @@ class GoalController extends TController
         $searchModel = new UserSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
-            'state_id' => User::STATE_ACTIVE
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+        // dont include External users
+        $dataProvider->query->joinWith('role as r')->andWhere([
+            '!=',
+            'r.rank_id',
+            1
         ]);
         $dataProvider->query->andWhere([
             'not in',
-            'id',
+            'u.id',
             $ids
         ]);
 
@@ -559,7 +565,7 @@ class GoalController extends TController
             'output' => $output
         ]);
     }
-    
+
     public function actionTeamPending()
     {
         $searchModel = new GoalSearch();
@@ -568,9 +574,9 @@ class GoalController extends TController
             'g.manager_id' => \Yii::$app->user->id,
             'g.state_id' => Goal::STATE_INACTIVE
         ]);
-        
+
         $this->updateMenuItems();
-        
+
         return $this->render('team-review', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -925,7 +931,10 @@ class GoalController extends TController
                         $this->menu['my/add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span>Self Feedback',
                             'title' => Yii::t('app', 'Add Self Feedback'),
-                            'url' => Url::toRoute(['/review/my/add','id' => $model->id]),
+                            'url' => Url::toRoute([
+                                '/review/my/add',
+                                'id' => $model->id
+                            ]),
                             'visible' => $model->isAddFeedbackVisible()
                         ];
                         $this->menu['sync-rating'] = [
@@ -973,6 +982,20 @@ class GoalController extends TController
                                 'id' => $model->id
                             ],
                             'visible' => User::isAdmin() || User::hasDepartment('HR') || User::hasRankGreaterThan(5000)
+                        ];
+                        $this->menu['feedback/add-weekly'] = [
+                            'label' => 'Weekly Feedback',
+                            'title' => Yii::t('app', 'Weekly Feedback'),
+                            'url' => [
+                                'feedback/add',
+                                'id' => $model->id,
+                                'month' => null,
+                                'isWeekly' => true
+                            ],
+                            'visible' => $model->user_id != Yii::$app->user->identity->id && in_array($model->state_id, [
+                                Goal::STATE_DEFINED,
+                                Goal::STATE_INREVIEW
+                            ])
                         ];
                         $this->menu['feedback/add'] = [
                             'label' => '<span class="glyphicon glyphicon-comment"></span> Feedback',

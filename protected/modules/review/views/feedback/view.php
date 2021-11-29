@@ -111,7 +111,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
                         [
                             'attribute' => 'type',
-                            'value' => $model->goal->type
+                            'value' => $model->type
                         ],
 
                         [

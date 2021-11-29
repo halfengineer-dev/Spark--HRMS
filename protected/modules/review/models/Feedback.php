@@ -55,6 +55,8 @@ class Feedback extends \app\components\TActiveRecord
 
     const TYPE_YEARLY = 3;
 
+    const TYPE_WEEKLY = 4;
+
     const RATING_VALUE = 3;
 
     public function __toString()
@@ -84,10 +86,11 @@ class Feedback extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE_MONTHLY",
-            "TYPE_QUARTERLY",
-            "TYPE_HALFYEARLY",
-            "TYPE_YEARLY"
+            self::TYPE_MONTHLY => "Monthly",
+            self::TYPE_QUARTERLY => "Quartely",
+            self::TYPE_HALFYEARLY => "Half Yearly",
+            self::TYPE_YEARLY => "Yearly",
+            self::TYPE_WEEKLY => "Weekly"
         ];
     }
 

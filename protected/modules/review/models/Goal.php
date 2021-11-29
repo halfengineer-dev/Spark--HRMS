@@ -1290,11 +1290,10 @@ class Goal extends \app\components\TActiveRecord
      */
     public function isAddFeedbackVisible()
     {
-        if (User::hasRole("Directors") || User::hasDepartment("HR")) {
-            return true;
-        }
-        if ($this->state_id == Goal::STATE_INREVIEW && ! ($this->getMies()->one())) {
-            return true;
+        if ($this->user_id == User::getCurrentUser()) {
+            if ($this->state_id == Goal::STATE_INREVIEW && ! ($this->getMies()->one())) {
+                return true;
+            }
         }
         return false;
     }
