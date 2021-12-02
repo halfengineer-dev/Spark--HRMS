@@ -1231,7 +1231,7 @@ class Record extends \app\components\TActiveRecord
         }
 
         // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
-        if ($total_time >= 27000 && $total_time < 34200) {
+        elseif ($total_time >= 27000 && $total_time < 34200) {
 
             $state_id = $extra_payable ? self::STATE_EPSL : self::STATE_SHORTLEAVE;
             if ($this->getAverageTime(true) > 34200) {
@@ -1239,7 +1239,7 @@ class Record extends \app\components\TActiveRecord
             }
         }
         // / if total time is equal or greater than 9:30 hours
-        if ($total_time >= 34200) {
+        elseif ($total_time >= 34200) {
             $state_id = $extra_payable ? self::STATE_EXTRA_PAYABLE : self::STATE_PRESENT;
         }
 
