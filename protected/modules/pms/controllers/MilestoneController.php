@@ -325,6 +325,7 @@ class MilestoneController extends TController
 
     /**
      * Renders the ajax-grid for Milestone tasks
+     *
      * @param integer $id
      * @return string
      */
@@ -455,7 +456,7 @@ class MilestoneController extends TController
                                 'label' => '<span class="glyphicon glyphicon-plus"></span>',
                                 'title' => Yii::t('app', 'Add'),
                                 'url' => [
-                                    'task/add',
+                                    '/pms/task/add',
                                     'id' => $model->project_id
                                 ]
                                 // 'visible' => User::isAdmin ()
