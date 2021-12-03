@@ -338,7 +338,8 @@ class MilestoneController extends TController
         $this->updateMenuItems();
         return $this->render('@app/modules/pms/views/task/_ajax-grid', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'menu' => $this->menu['add']
         ]);
     }
 
