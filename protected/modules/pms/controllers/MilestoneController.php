@@ -331,12 +331,15 @@ class MilestoneController extends TController
      */
     public function actionTasks($id)
     {
+        $model = $this->findModel($id);
+
         $searchModel = new Task();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
             'milestone_id' => $id
         ]);
-        $this->updateMenuItems();
+        $this->updateMenuItems($model);
+
         return $this->render('@app/modules/pms/views/task/_ajax-grid', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
@@ -457,7 +460,8 @@ class MilestoneController extends TController
                                 'title' => Yii::t('app', 'Add'),
                                 'url' => [
                                     '/pms/task/add',
-                                    'id' => $model->project_id
+                                    'id' => $model->project_id,
+                                    'm' => $model->id
                                 ]
                                 // 'visible' => User::isAdmin ()
                             ];

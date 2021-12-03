@@ -827,4 +827,9 @@ class Milestone extends \app\components\TActiveRecord
         }
         return false;
     }
+
+    public function isActive()
+    {
+        return ($this->state_id == $this::STATE_ONGOING);
+    }
 }

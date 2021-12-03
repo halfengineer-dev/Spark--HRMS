@@ -27,6 +27,7 @@ use app\modules\qa\models\Issue;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\Milestone;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -405,7 +406,7 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id = null, $ticket_id = null, $permission_id = null, $type = 2, $bug = null)
+    public function actionAdd($id = null, $ticket_id = null, $permission_id = null, $type = 2, $bug = null, $m = null)
     {
         $model = new Task();
         $model->loadDefaultValues();
@@ -430,7 +431,16 @@ class TaskController extends TController
             $model->project_id = $project->id;
             $model->assign_to_id = $project->manager_id;
         }
-
+        if (is_numeric($m)) {
+            $milestone = Milestone::findOne($m);
+            if ($milestone == null) {
+                throw new NotFoundHttpException('The requested milestone does not exist.');
+            }
+            if (! $milestone->isActive()) {
+                throw new NotFoundHttpException('The requested milestone not active');
+            }
+            $model->milestone_id = $milestone->id;
+        }
         if ($ticket_id != null) {
             $ticket = Ticket::findOne($ticket_id);
             if ($ticket == null) {
