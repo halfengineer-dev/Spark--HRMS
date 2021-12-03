@@ -450,7 +450,17 @@ class MilestoneController extends TController
                         'visible' => User::hasRankGreaterThan(9000)
                     ];
                     if ($model != null) {
-
+                        if (isset($model->project_id)) {
+                            $this->menu['add'] = [
+                                'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                                'title' => Yii::t('app', 'Add'),
+                                'url' => [
+                                    'task/add',
+                                    'id' => $model->project_id
+                                ]
+                                // 'visible' => User::isAdmin ()
+                            ];
+                        }
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
