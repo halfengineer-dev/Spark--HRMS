@@ -432,7 +432,16 @@ class VehicleController extends TController
                 }
                 break;
             case 'my':
-                {}
+                {
+                    $this->menu['add'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'Add'),
+                        'url' => [
+                            'add',
+                            'id' => Yii::$app->user->id
+                        ]
+                    ];
+                }
                 break;
             default:
             case 'view':
