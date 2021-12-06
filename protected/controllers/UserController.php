@@ -227,10 +227,10 @@ class UserController extends TController
                     $columns['Overall'] = $user->userSkills;
                     break;
                 case 'Awards':
-                    $columns['Overall'] = $user->profile->getAwards()->count();
+                    $columns['Overall'] = profile ? $user->profile->getAwards()->count() : 0;
                     break;
                 case 'Warnings':
-                    $columns['Overall'] = $user->profile->getWarnings()->count();
+                    $columns['Overall'] = profile ? $user->profile->getWarnings()->count() : 0;
                     break;
                 case 'Leaves':
                     $columns['Overall'] = $user->getApprovedLeaves($new, $year)->count();
