@@ -115,6 +115,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_vehicle` (
   `description` text COLLATE utf8_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) NOT NULL,
+  `parking_slot_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,

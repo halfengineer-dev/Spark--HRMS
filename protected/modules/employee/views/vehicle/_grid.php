@@ -43,13 +43,20 @@ use yii\widgets\Pjax;
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('user_id');
                 },
-                'visible' => User::hasDepartment('HR') 
+                'visible' => User::hasDepartment('HR')
             ],
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
+                }
+            ],
+            [
+                'attribute' => 'parking_slot_id',
+                'filter' => isset($searchModel) ? $searchModel->getParkingSlotOptions() : null,
+                'value' => function ($data) {
+                    return $data->getParkingSlotType();
                 }
             ],
             [

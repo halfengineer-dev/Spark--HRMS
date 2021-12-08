@@ -34,7 +34,8 @@ class Vehicle extends VehicleModel
                     'id',
                     'type_id',
                     'state_id',
-                    'company_id'
+                    'company_id',
+                    'parking_slot_id'
                 ],
                 'integer'
             ],
@@ -97,6 +98,7 @@ class Vehicle extends VehicleModel
             'v.type_id' => $this->type_id,
             'v.state_id' => $this->state_id,
             'v.company_id' => $this->company_id,
+            'v.parking_slot_id' => $this->parking_slot_id,
         ]);
 
         $query->andFilterWhere([
