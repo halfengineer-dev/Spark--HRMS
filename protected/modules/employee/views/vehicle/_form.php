@@ -33,6 +33,10 @@ echo $form->errorSummary($model);
                               
     <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => ''])  ?>
                               <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+                              <?php 
+                              if(User::hasDepartment('HR') && User::hasRankGreaterThan(5000)){
+                                  echo $form->field($model, 'parking_slot_id')->dropDownList($model->getParkingSlotOptions(), ['prompt' => '']);
+                              }?>
                         <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
       <?php }?>        
       </div>

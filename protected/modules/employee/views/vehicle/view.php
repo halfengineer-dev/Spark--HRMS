@@ -52,6 +52,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'attribute' => 'type_id',
                     'value' => $model->getType()
                 ],
+                [
+                    'attribute' => 'parking_slot_id',
+                    'value' => $model->getParkingSlotType()
+                ],
                 /*[
                     'attribute' => 'state_id',
                     'format' => 'raw',

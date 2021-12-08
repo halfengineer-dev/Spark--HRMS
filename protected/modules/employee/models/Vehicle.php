@@ -28,6 +28,7 @@ use app\modules\company\models\Company;
  * @property integer $company_id
  * @property integer $type_id
  * @property integer $state_id
+ * @property integer $parking_slot_id
  * @property integer $created_by_id
  * @property string $created_on === Related data ===
  * @property User $createdBy
@@ -43,7 +44,7 @@ class Vehicle extends \app\components\TActiveRecord
 
     public static function getUserOptions()
     {
-         return self::listData (User::findActive ()->all());
+        return self::listData(User::findActive()->all());
     }
 
     public static function getTypeOptions()
@@ -51,6 +52,14 @@ class Vehicle extends \app\components\TActiveRecord
         return [
             self::TYPE_TWO_WHEELER => "Two Wheeler",
             self::TYPE_FOUR_WHEELER => "Four Wheeler"
+        ];
+    }
+
+    public static function getParkingSlotOptions()
+    {
+        return [
+            self::PARKING_GATE_1 => "Gate 1 (Gym)",
+            self::PARKING_GATE_2 => "Gate 2"
         ];
     }
 
@@ -71,6 +80,12 @@ class Vehicle extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
+    public function getParkingSlotType()
+    {
+        $list = self::getParkingSlotOptions();
+        return isset($list[$this->parking_slot_id]) ? $list[$this->parking_slot_id] : 'Not Defined';
+    }
+
     const STATE_INACTIVE = 0;
 
     const STATE_ACTIVE = 1;
@@ -80,6 +95,10 @@ class Vehicle extends \app\components\TActiveRecord
     const TYPE_TWO_WHEELER = 0;
 
     const TYPE_FOUR_WHEELER = 1;
+
+    const PARKING_GATE_1 = 0;
+
+    const PARKING_GATE_2 = 1;
 
     public static function getStateOptions()
     {
@@ -161,6 +180,7 @@ class Vehicle extends \app\components\TActiveRecord
                     'user_id',
                     'title',
                     'type_id',
+                    'parking_slot_id',
                     'company_id',
                     'created_by_id',
                     'created_on'
@@ -268,6 +288,7 @@ class Vehicle extends \app\components\TActiveRecord
             'description' => Yii::t('app', 'Description'),
             'company_id' => Yii::t('app', 'Company'),
             'type_id' => Yii::t('app', 'Type'),
+            'parking_slot_id' => Yii::t('app', 'Parking Slot'),
             'state_id' => Yii::t('app', 'State'),
             'created_by_id' => Yii::t('app', 'Created By'),
             'created_on' => Yii::t('app', 'Created On')
