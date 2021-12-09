@@ -487,4 +487,50 @@ class Vehicle extends \app\components\TActiveRecord
     {
         return parent::afterSave($insert, $changedAttributes);
     }
+
+    /**
+     * returns attributes to be exported
+     *
+     * @return string[]|string[][]|NULL[][]
+     */
+    public static function getExportColumns()
+    {
+        return [
+            [
+                'class' => 'yii\grid\SerialColumn',
+                'header' => '<a>S.No.<a/>'
+            ],
+            'vehicle_no',
+            [
+                'attribute' => 'type_id',
+                'label' => 'Vehicle Type',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
+            [
+                'attribute' => 'candidate_id',
+                'label' => 'Employee',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->user->full_name;
+                }
+            ],
+            [
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->companies->title;
+                }
+            ],
+            [
+                'attribute' => 'parking_slot_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getParkingSlotType();
+                }
+            ]
+        ];
+    }
 }
