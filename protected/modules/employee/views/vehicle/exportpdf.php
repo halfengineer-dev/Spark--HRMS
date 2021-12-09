@@ -18,6 +18,7 @@
 			<th align="left">Vehicle Type</th>
 			<th align="left">Employee</th>
 			<th align="left">Company</th>
+			<th align="left">Parking Slot</th>
 		</tr>
          <?php
         $counter = 1;
@@ -29,6 +30,7 @@
 			<td><?php echo $model->getType();?></td>
 			<td><?php echo $model->user->full_name;?></td>
 			<td><?php echo $model->companies->title;?></td>
+			<td><?php echo $model->getParkingSlotType()?></td>
 		</tr>
          <?php
             $counter ++;
@@ -48,6 +50,7 @@
 			<th align="left">Vehicle Type</th>
 			<th align="left">Employee</th>
 			<th align="left">Company</th>
+			<th align="left">Parking Slot</th>
 		</tr>
          <?php
         $counter = 1;
@@ -59,6 +62,7 @@
 			<td><?php echo $vehicle->getType();?></td>
 			<td><?php echo $vehicle->user->full_name;?></td>
 			<td><?php echo $vehicle->companies->title;?></td>
+			<td><?php echo $model->getParkingSlotType()?></td>
 		</tr>
          <?php
             $counter ++;

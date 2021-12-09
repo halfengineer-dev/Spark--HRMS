@@ -7,6 +7,7 @@ use app\models\User;
 
 use yii\grid\GridView;
 use yii\widgets\Pjax;
+use app\modules\employee\models\Vehicle;
 /**
  *
  * @var yii\web\View $this
@@ -23,6 +24,8 @@ use yii\widgets\Pjax;
         'id' => 'vehicle-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => true,
+        'exportColumns' => Vehicle::getExportColumns(),
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
