@@ -11,15 +11,15 @@
  */
 namespace app\modules\attendance\models;
 
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\Department;
+use app\models\EmailQueue;
 use app\models\User;
 use app\models\UserStatus;
 use app\modules\employee\models\Roaster;
 use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\components\helpers\TEmailTemplateHelper;
-use app\models\EmailQueue;
-use app\models\Department;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -492,9 +492,10 @@ class Record extends \app\components\TActiveRecord
 
     public function getEvents($type_id = null)
     {
-        $start_date = date("Y-m-d 08:00:00", strtotime($this->day));
+        $roaster = $this->user->profile->getCurrentRoaster();
+        $start_date = date("Y-m-d H:i:s", strtotime($this->day . $roaster->start_time));
+        // $start_date = date("Y-m-d 08:00:00", strtotime($this->day));
         $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($this->day)));
-
         $query = Event::find()->active()
             ->where([
 
@@ -1228,17 +1229,14 @@ class Record extends \app\components\TActiveRecord
                 $state_id = $extra_payable ? self::STATE_EPH : self::STATE_UNAPPROVED_HD;
             }
             return $state_id;
-        }
-
-        // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
+        } // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
         elseif ($total_time >= 27000 && $total_time < 34200) {
 
             $state_id = $extra_payable ? self::STATE_EPSL : self::STATE_SHORTLEAVE;
             if ($this->getAverageTime(true) > 34200) {
                 $total_time = 34200;
             }
-        }
-        // / if total time is equal or greater than 9:30 hours
+        } // / if total time is equal or greater than 9:30 hours
         elseif ($total_time >= 34200) {
             $state_id = $extra_payable ? self::STATE_EXTRA_PAYABLE : self::STATE_PRESENT;
         }
