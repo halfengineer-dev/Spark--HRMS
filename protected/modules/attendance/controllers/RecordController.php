@@ -29,6 +29,7 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\data\ArrayDataProvider;
+use app\modules\employee\models\Roaster;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -801,6 +802,20 @@ class RecordController extends TController
             ]
         ])
             ->select('u.id');
+            
+        // finding users of having night shift OR start_time greater than current time in roaster
+        $night_users = User::find()->alias('us')
+        ->joinWith('profile.roasters as rs')
+        ->andWhere([
+            'us.state_id' => User::STATE_ACTIVE,
+            'rs.state_id' => Roaster::STATE_ACTIVE
+        ])
+        ->andWhere([
+               '>',
+               'rs.start_time',
+               date('H:i:s')
+        ])
+           ->select('us.id');
         $users = Record::find()->alias('r')
             ->joinWith('user as u')
             ->where([
@@ -818,10 +833,15 @@ class RecordController extends TController
             'r.user_id',
             $subQuery
         ])
+        // except users having night shift
+            ->andWhere([
+            'not in',
+            'r.user_id',
+            $night_users
+        ])
             ->orderBy([
             'u.full_name' => SORT_ASC
         ]);
-
         $data = [
             'date' => $day,
             'users' => $users,
