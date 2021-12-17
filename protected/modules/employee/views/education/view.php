@@ -32,7 +32,11 @@ $this->params['breadcrumbs'][] = (string)$model;
             'institute',
             'university',
             'marks',
-            'stream',
+            [
+                'attribute' => 'stream',
+                'format'=>'raw',
+                'value' => $model->getStream(),
+            ],
             'remark:html',
             'start_date:date',
             'end_date:date',

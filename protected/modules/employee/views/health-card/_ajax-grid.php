@@ -31,13 +31,8 @@ if (! empty($menu))
             'id',
              'card',
              'company',
-            /* 'expiring_on:date',*/
+             'expiring_on:date',
              'created_on:datetime',
-            [
-				'attribute' => 'employee_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('employee_id');  },
-				],
             [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
