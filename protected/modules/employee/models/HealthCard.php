@@ -248,6 +248,15 @@ class HealthCard extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getPackage()
+    {
+        return $this->hasOne(Package::className(), [
+            'employee_id' => 'employee_id'
+        ])->andWhere([
+            'state_id' => Package::STATE_ACTIVE
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -380,7 +389,7 @@ class HealthCard extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {

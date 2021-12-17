@@ -1,7 +1,6 @@
 <?php
 use app\components\grid\TGridView;
 use app\models\User;
-
 $sum = $dataProvider->query->sum('work_time');
 echo TGridView::widget([
     'id' => 'timer-grid-view',
@@ -23,6 +22,13 @@ echo TGridView::widget([
                 return $data->workTime;
             },
             'footer' => Yii::$app->formatter->asHours($sum)
+        ],
+        [
+            'attribute' => 'Project',
+            'format' => 'raw',
+            'value' => function ($data) {
+            return $data->task->project->linkify();
+            }
         ],
         [
             'attribute' => 'task_id',

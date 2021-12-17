@@ -39,7 +39,7 @@ class Education extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->course;
+        return (string) $this->getCourse();
     }
 
     public static function getTypeOptions()

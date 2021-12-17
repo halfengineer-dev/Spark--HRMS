@@ -21,10 +21,12 @@ use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\search\Package as PackageSearch;
 use Yii;
+use app\modules\employee\models\search\HealthCard as HealthCardSearch;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\helpers\Url;
 use app\modules\review\models\Goal;
+use app\modules\employee\models\HealthCard;
 
 /**
  * PackageController implements the CRUD actions for Package model.
@@ -387,18 +389,18 @@ class PackageController extends TController
      */
     public function actionInsuranceUsers()
     {
-        $searchModel = new PackageSearch();
+        $searchModel = new HealthCardSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $dataProvider->query->andWhere([
-            'p.state_id' => Package::STATE_ACTIVE,
-            'emp.state_id' => Profile::STATE_ACTIVE
-        ])->andWhere([
-            '!=',
-            'p.insurance',
-            0
+        $dataProvider->query->joinWith('employee.user as u')->andWhere([
+            'not in',
+            'u.state_id',
+            [
+                User::STATE_INACTIVE,
+                User::STATE_DELETED
+            ]
         ]);
-        $this->updateMenuItems($searchModel);
-        return $this->render('index', [
+        $this->updateMenuItems();
+        return $this->render('insurance', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);

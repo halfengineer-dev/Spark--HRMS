@@ -17,8 +17,6 @@ $this->params['breadcrumbs'][] = [
 ];
 ?>
 
-<?=Notices::widget(); ?>
-
 <div class="wrapper">
 	<!--state overview start-->
 

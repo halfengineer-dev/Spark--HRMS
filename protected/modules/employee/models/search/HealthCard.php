@@ -15,18 +15,36 @@ use app\modules\employee\models\HealthCard as HealthCardModel;
  */
 class HealthCard extends HealthCardModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'employee_id', 'created_by_id'], 'integer'],
-            [['card', 'company', 'expiring_on', 'created_on'], 'safe'],
+            [
+                [
+                    'id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'card',
+                    'company',
+                    'expiring_on',
+                    'created_on',
+                    'employee_id',
+                    'created_by_id'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +52,12 @@ class HealthCard extends HealthCardModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -46,31 +67,58 @@ class HealthCard extends HealthCardModel
      */
     public function search($params)
     {
-        $query = HealthCardModel::find();
+        $query = HealthCardModel::find()->alias('h')
+            ->joinWith('createdBy as c')
+            ->joinWith('employee as e');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'employee_id' => $this->employee_id,
-            'created_by_id' => $this->created_by_id,
+            'like',
+            'h.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'h.card',
+            $this->card
+        ])
+            ->andFilterWhere([
+            'like',
+            'h.company',
+            $this->company
+        ])
+            ->andFilterWhere([
+            'like',
+            'h.expiring_on',
+            $this->expiring_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'e.full_name',
+            $this->employee_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'h.created_on',
+            $this->created_on
         ]);
-
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'card', $this->card])
-            ->andFilterWhere(['like', 'company', $this->company])
-            ->andFilterWhere(['like', 'expiring_on', $this->expiring_on])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
 
         return $dataProvider;
     }
