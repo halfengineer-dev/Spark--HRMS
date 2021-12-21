@@ -19,7 +19,7 @@ if (! empty($menu))
 
 
 
-<?php Pjax::begin(['id'=>'record-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php Pjax::begin(['id'=>'record-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false,'timeout' => false]); ?>
     <?php
 
     echo TGridView::widget([
