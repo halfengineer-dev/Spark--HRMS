@@ -171,6 +171,30 @@ class EventController extends ApiTxController
                     $response['msg'] = 'Thank You';
                 }
             }
+
+            // if event is IN and have longer break
+            if ($model->type_id == Event::TYPE_IN) {
+                $event = Event::find()->where([
+                    'user_id' => $model->user_id,
+                    'date' => date('Y-m-d')
+                ]);
+                $event->andWhere([
+                    'type_id' => Event::TYPE_OUT
+                ])
+                    ->andWhere([
+                    '>=',
+                    'created_on',
+                    date("Y-m-d H:i:s", strtotime('-45 minutes'))
+                ])
+                    ->andWhere([
+                    '!=',
+                    'machine_event_id',
+                    3
+                ]);
+                if (! empty($firstPunch) && $event->count() == 0) {
+                    $response['msg'] = 'You have exceeded your break time';
+                }
+            }
             // if event is OUT and time is after 6 p.m
             if ($model->type_id == Event::TYPE_OUT && strtotime($model->time) >= strtotime("18:00:00")) {
                 // check today's project and user-status
