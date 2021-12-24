@@ -11,15 +11,14 @@
  */
 namespace app\modules\api2\controllers;
 
+use app\models\User;
 use app\modules\api2\components\ApiTxController;
 use app\modules\attendance\models\AccessCard;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Machine;
-use app\models\User;
 use app\modules\attendance\models\Record;
-use app\modules\meal\models\search\Consumer;
 use app\modules\meal\models\Record as MealRecord;
-use app\modules\meal\models\Consumer as ConsumerModel;
+use app\modules\meal\models\search\Consumer;
 
 /**
  * UserController implements the API actions for User model.
@@ -145,6 +144,29 @@ class EventController extends ApiTxController
             $model->time = date('H:i:s');
             $model->date = date("Y-m-d");
 
+            // if event is IN and have longer break
+            if ($model->type_id == Event::TYPE_IN) {
+                $event = Event::find()->where([
+                    'user_id' => $model->user_id,
+                    'date' => date('Y-m-d')
+                ]);
+                $event->andWhere([
+                    'type_id' => Event::TYPE_OUT
+                ])
+                    ->andWhere([
+                    '>=',
+                    'created_on',
+                    date("Y-m-d H:i:s", strtotime('-45 minutes'))
+                ])
+                    ->andWhere([
+                    '!=',
+                    'machine_event_id',
+                    3
+                ]);
+                if (! empty($firstPunch) && $event->count() == 0) {
+                    $response['msg'] = 'You have exceeded your break time';
+                }
+            }
             if (! $model->save()) {
                 $response['error'] = 'This operation is not allowed';
                 $response['status'] = '400';
@@ -172,31 +194,8 @@ class EventController extends ApiTxController
                 }
             }
 
-            // if event is IN and have longer break
-            if ($model->type_id == Event::TYPE_IN) {
-                $event = Event::find()->where([
-                    'user_id' => $model->user_id,
-                    'date' => date('Y-m-d')
-                ]);
-                $event->andWhere([
-                    'type_id' => Event::TYPE_OUT
-                ])
-                    ->andWhere([
-                    '>=',
-                    'created_on',
-                    date("Y-m-d H:i:s", strtotime('-45 minutes'))
-                ])
-                    ->andWhere([
-                    '!=',
-                    'machine_event_id',
-                    3
-                ]);
-                if (! empty($firstPunch) && $event->count() == 0) {
-                    $response['msg'] = 'You have exceeded your break time';
-                }
-            }
-            // if event is OUT and time is after 6 p.m
-            if ($model->type_id == Event::TYPE_OUT && strtotime($model->time) >= strtotime("18:00:00")) {
+            // if event is OUT and time is after 6:30 p.m
+            if ($model->type_id == Event::TYPE_OUT && strtotime($model->time) >= strtotime("18:30:00")) {
                 // check today's project and user-status
                 $project_status = $card->user->getPmsProjectStatuses()
                     ->andWhere([
