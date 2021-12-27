@@ -24,6 +24,7 @@ use app\modules\qa\models\Request as TestRequest;
 use yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_project".
@@ -179,7 +180,8 @@ class Project extends \app\components\TActiveRecord
 
     public static function getClientOptions()
     {
-        return self::listData(Client::findActive()->orderBy('name ASC')->all());
+        return ArrayHelper::map(Client::findActive()->orderBy('name ASC')->all(), 'id', 'name');
+        
     }
 
     public static function getTypeOptions()
