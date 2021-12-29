@@ -194,8 +194,9 @@ class EventController extends ApiTxController
                 }
             }
 
-            // if event is OUT and time is after 6:30 p.m
-            if ($model->type_id == Event::TYPE_OUT && strtotime($model->time) >= strtotime("18:30:00")) {
+            // if event is OUT and time is after 6:30 p.m and user is not an external user
+            $user_rank = $card->user->role->rank_id;
+            if ($model->type_id == Event::TYPE_OUT && strtotime($model->time) >= strtotime("18:30:00") && ($user_rank != 1)) {
                 // check today's project and user-status
                 $project_status = $card->user->getPmsProjectStatuses()
                     ->andWhere([
