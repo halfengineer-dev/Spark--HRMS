@@ -390,7 +390,8 @@ class Task extends \app\components\TActiveRecord
             ],
             [
                 'conclusion',
-                'app\components\validators\TKeywordValidator'
+                'app\components\validators\TKeywordValidator',
+                'on' => "conclusion"
             ],
             [
                 [
@@ -1078,7 +1079,7 @@ class Task extends \app\components\TActiveRecord
 
         $html = '';
         if ($data->count()) {
-            $html .= '<ul ';
+            $html .= '<ul>';
             foreach ($data->each() as $task) {
                 $badge = $task->getTimerStatus();
                 $html .= '<li title="' . $task->title . '">';
@@ -1366,7 +1367,7 @@ class Task extends \app\components\TActiveRecord
     {
         if ($this->state_id == Task::STATE_INPROGRESS) {
             $this->actual_time = $this->getTimers()
-                ->where([
+                ->andWhere([
                 'state_id' => Timer::STATE_STOP
             ])
                 ->sum('work_time');

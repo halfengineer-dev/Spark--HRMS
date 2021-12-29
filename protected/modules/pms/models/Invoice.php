@@ -159,7 +159,7 @@ class Invoice extends \app\components\TActiveRecord
             self::TYPE_ADVANCE => "Advance",
             self::TYPE_MILESTONE => "Milestone",
             self::TYPE_RECOVERY => "Recovery",
-            self::TYPE_SEO => "SEO"
+            self::TYPE_SEO => "SEO/Bonus"
         ];
     }
 
