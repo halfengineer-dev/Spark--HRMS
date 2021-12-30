@@ -35,7 +35,7 @@ class AwardEvent extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->date . ' [' .$this->getType() .']';
+        return (string) $this->date . ' [' . $this->getType() . ']';
     }
 
     public static function getTypeOptions()
@@ -58,11 +58,14 @@ class AwardEvent extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
 
+    const STATE_CLOSED = 3;
+
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
+            self::STATE_INACTIVE => "Draft",
+            self::STATE_ACTIVE => "Opened",
+            self::STATE_CLOSED => "Closed",
             self::STATE_DELETED => "Deleted"
         ];
     }
@@ -78,6 +81,7 @@ class AwardEvent extends \app\components\TActiveRecord
         $list = [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
+            self::STATE_CLOSED => "warning",
             self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
@@ -88,8 +92,9 @@ class AwardEvent extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
+            self::STATE_INACTIVE => "Draft",
+            self::STATE_ACTIVE => "Opened",
+            self::STATE_CLOSED => "Closed",
             self::STATE_DELETED => "Delete"
         ];
     }

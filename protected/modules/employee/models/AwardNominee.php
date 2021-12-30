@@ -70,7 +70,6 @@ class AwardNominee extends \app\components\TActiveRecord
             \Yii::$app->user->id
         ])->all());
     }
-    
     public static function getRecommendedByOptions()
     {
         return self::listData(Profile::findActive()->all());
@@ -96,8 +95,10 @@ class AwardNominee extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-    
+
     const STATE_APPROVED = 3;
+
+    const STATE_REJECTED = 4;
 
     public static function getStateOptions()
     {
@@ -105,7 +106,8 @@ class AwardNominee extends \app\components\TActiveRecord
             self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
             self::STATE_DELETED => "Deleted",
-            self::STATE_APPROVED => "Approved"
+            self::STATE_APPROVED => "Approved",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 
@@ -121,20 +123,52 @@ class AwardNominee extends \app\components\TActiveRecord
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "primary",
             self::STATE_DELETED => "danger",
-            self::STATE_APPROVED => "success"
+            self::STATE_APPROVED => "success",
+            self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
+    }
+
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete",
-            self::STATE_APPROVED => "Approved"
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_APPROVED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_ACTIVE => [
+                self::STATE_APPROVED,
+                self::STATE_REJECTED,
+                self::STATE_DELETED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_ACTIVE,
+                self::STATE_APPROVED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_APPROVED => [
+                self::STATE_ACTIVE,
+                self::STATE_REJECTED,
+                self::STATE_DELETED
+            ],
+            self::STATE_REJECTED => [
+                self::STATE_ACTIVE,
+                self::STATE_APPROVED,
+                self::STATE_DELETED
+            ]
         ];
     }
 
