@@ -68,9 +68,9 @@ class AwardEventController extends TController
                             'nominee'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRankGreaterThan(5000);
+                        }
                     ]
                 ]
             ]

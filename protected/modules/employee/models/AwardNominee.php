@@ -62,6 +62,15 @@ class AwardNominee extends \app\components\TActiveRecord
         return self::listData(Profile::findActive()->all());
     }
 
+    public static function getEmployeesOptions()
+    {
+        return self::listData(Profile::findActive()->andWhere([
+            'not in',
+            'id',
+            \Yii::$app->user->id
+        ])->all());
+    }
+    
     public static function getRecommendedByOptions()
     {
         return self::listData(Profile::findActive()->all());
