@@ -124,7 +124,7 @@ class ChequeController extends TController
                 throw new NotFoundHttpException('The requested post does not exist.');
             }
             $model->expense_id = $id;
-           // $model->check_no = $expense->check_no;
+            $model->check_no = $expense->check_no;
             $model->amount = $expense->amount;
             $model->date = date('Y-m-d');
         }
