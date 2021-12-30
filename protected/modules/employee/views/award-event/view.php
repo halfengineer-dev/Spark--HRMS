@@ -2,6 +2,8 @@
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use yii\helpers\Url;
+use app\modules\employee\models\AwardEvent;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\AwardEvent */
 $this->params['breadcrumbs'][] = [
@@ -69,11 +71,13 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="award-event-panel">
             <?php
             $this->context->startPanel();
-            $this->context->addPanelUrl('Nominees [' . $model->getAwardNominees()
-                ->count() . ']', Url::toRoute([
-                'nominee',
-                'id' => $model->id
-            ]));
+            if (($model->state_id == AwardEvent::STATE_ACTIVE) || (User::hasDepartment('HR') && User::hasRankGreaterThan(5000))) {
+                $this->context->addPanelUrl('Nominees [' . $model->getAwardNominees()
+                    ->count() . ']', Url::toRoute([
+                    'nominee',
+                    'id' => $model->id
+                ]));
+            }
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>

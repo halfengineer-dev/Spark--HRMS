@@ -137,7 +137,7 @@ class AwardEventController extends TController
     {
         $model = new AwardEvent();
         $model->loadDefaultValues();
-        $model->state_id = AwardEvent::STATE_ACTIVE;
+        $model->state_id = AwardEvent::STATE_INACTIVE;
 
         /*
          * if (is_numeric($id)) {
@@ -372,7 +372,8 @@ class AwardEventController extends TController
                             'url' => Url::toRoute([
                                 'award-nominee/add',
                                 'id' => $model->id
-                            ])
+                            ]),
+                            'visible' => ($model->state_id == AwardEvent::STATE_ACTIVE) || (User::hasDepartment('HR') && User::hasRankGreaterThan(5000))
                         ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
