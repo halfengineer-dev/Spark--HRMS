@@ -664,6 +664,68 @@ INDEX(`created_by_id`),
  CONSTRAINT `fk_employee_bond_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+-- -------------------------------------------
+
+-- TABLE `tbl_employee_award_event`
+
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_employee_award_event`;
+CREATE TABLE `tbl_employee_award_event` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `date` date NOT NULL,
+  `type_id` int(11) NOT NULL DEFAULT '0', /* Quarterly,Yearly*/
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+ PRIMARY KEY (`id`),
+INDEX(`state_id`),
+INDEX(`created_on`),
+INDEX(`created_by_id`),
+ KEY `fk_employee_award_event_created_by_id` (`created_by_id`),
+ CONSTRAINT `fk_employee_award_event_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+
+-- -------------------------------------------
+
+-- TABLE `tbl_employee_award_nominee`
+
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_employee_award_nominee`;
+CREATE TABLE `tbl_employee_award_nominee` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `event_id` int(11) NOT NULL,
+  `award_type_id` int(11) NOT NULL DEFAULT '0',
+  `employee_id` int(11) NOT NULL,
+  `recommended_by_id` int(11) NOT NULL,
+  `attendance` int(11) DEFAULT NULL, /* overall attendance %*/
+  `review_rating` int(11) DEFAULT NULL, /* goals rating */
+  `overall_rating` int(11) NOT NULL DEFAULT '0', /* calculated rating (attendance + review_rating)*/
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `remark` text COLLATE utf8_unicode_ci DEFAULT NULL,
+  `created_on` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+ PRIMARY KEY (`id`),
+INDEX(`event_id`),
+INDEX(`award_type_id`),
+INDEX(`employee_id`),
+INDEX(`recommended_by_id`),
+INDEX(`state_id`),
+INDEX(`created_on`),
+INDEX(`created_by_id`),
+ KEY `fk_employee_award_nominee_employee_id` (`employee_id`),
+ KEY `fk_employee_award_nominee_recommended_by_id` (`recommended_by_id`),
+ KEY `fk_employee_award_nominee_event_id` (`event_id`),
+ KEY `fk_employee_award_nominee_award_type_id` (`award_type_id`),
+ KEY `fk_employee_award_nominee_created_by_id` (`created_by_id`),
+ CONSTRAINT `fk_employee_award_nominee_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+ CONSTRAINT `fk_employee_award_nominee_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`),
+ CONSTRAINT `fk_employee_award_nominee_recommended_by_id` FOREIGN KEY (`recommended_by_id`) REFERENCES `tbl_employee_profile` (`id`),
+ CONSTRAINT `fk_employee_award_nominee_event_id` FOREIGN KEY (`event_id`) REFERENCES `tbl_employee_award_event` (`id`),
+ CONSTRAINT `fk_employee_award_nominee_award_type_id` FOREIGN KEY (`award_type_id`) REFERENCES `tbl_employee_award_type` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
 COMMIT;
 -- -------------------------------------------
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

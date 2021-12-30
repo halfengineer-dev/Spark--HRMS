@@ -291,6 +291,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'WFH Requests'), '//hris/wfh-request', 'th-list', User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Roasters'), '//employee/roaster', 'file-text-o', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Awards'), '//employee/award/index', 'trophy', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Award Events'), '//employee/award-event/index', 'trophy', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Award Nominees'), '//employee/award-nominee/index', 'trophy', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Warnings'), '//employee/warning', 'warning', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Active Bond Users'), '//employee/bond/active', 'file-text-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Expired Bond Users'), '//employee/bond/expired', 'hourglass-end', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
