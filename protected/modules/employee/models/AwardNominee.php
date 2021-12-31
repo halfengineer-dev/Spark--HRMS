@@ -712,11 +712,13 @@ class AwardNominee extends \app\components\TActiveRecord
     {
         if (User::isAdmin())
             return true;
-        if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+        if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
             return true;
         }
-
-        return User::isUser();
+        if ($this->event->state_id == AwardEvent::STATE_ACTIVE) {
+            return true;
+        }
+        return false;
     }
 
     public function afterSave($insert, $changedAttributes)
