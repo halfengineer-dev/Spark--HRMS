@@ -70,6 +70,7 @@ class AwardNominee extends \app\components\TActiveRecord
             \Yii::$app->user->id
         ])->all());
     }
+
     public static function getRecommendedByOptions()
     {
         return self::listData(Profile::findActive()->all());
@@ -98,7 +99,7 @@ class AwardNominee extends \app\components\TActiveRecord
 
     const STATE_APPROVED = 3;
 
-    const STATE_REJECTED = 4;
+    const STATE_CANCELLED = 4;
 
     public static function getStateOptions()
     {
@@ -107,7 +108,7 @@ class AwardNominee extends \app\components\TActiveRecord
             self::STATE_ACTIVE => "Active",
             self::STATE_DELETED => "Deleted",
             self::STATE_APPROVED => "Approved",
-            self::STATE_REJECTED => "Rejected"
+            self::STATE_CANCELLED => "Cancelled"
         ];
     }
 
@@ -124,7 +125,7 @@ class AwardNominee extends \app\components\TActiveRecord
             self::STATE_ACTIVE => "primary",
             self::STATE_DELETED => "danger",
             self::STATE_APPROVED => "success",
-            self::STATE_REJECTED => "danger"
+            self::STATE_CANCELLED => "warning"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -143,31 +144,53 @@ class AwardNominee extends \app\components\TActiveRecord
 
     public static function getStateWorkflow()
     {
+        if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
+            return [
+                self::STATE_INACTIVE => [
+                    self::STATE_ACTIVE,
+                    self::STATE_APPROVED,
+                    self::STATE_CANCELLED
+                ],
+                self::STATE_ACTIVE => [
+                    self::STATE_APPROVED,
+                    self::STATE_CANCELLED,
+                    self::STATE_DELETED
+                ],
+                self::STATE_DELETED => [
+                    self::STATE_ACTIVE,
+                    self::STATE_APPROVED,
+                    self::STATE_CANCELLED
+                ],
+                self::STATE_APPROVED => [
+                    self::STATE_ACTIVE,
+                    self::STATE_CANCELLED,
+                    self::STATE_DELETED
+                ],
+                self::STATE_CANCELLED => [
+                    self::STATE_ACTIVE,
+                    self::STATE_APPROVED,
+                    self::STATE_DELETED
+                ]
+            ];
+        }
         return [
             self::STATE_INACTIVE => [
                 self::STATE_ACTIVE,
                 self::STATE_APPROVED,
-                self::STATE_REJECTED
+                self::STATE_CANCELLED
             ],
             self::STATE_ACTIVE => [
-                self::STATE_APPROVED,
-                self::STATE_REJECTED,
-                self::STATE_DELETED
+                self::STATE_CANCELLED
             ],
             self::STATE_DELETED => [
                 self::STATE_ACTIVE,
-                self::STATE_APPROVED,
-                self::STATE_REJECTED
+                self::STATE_CANCELLED
             ],
             self::STATE_APPROVED => [
-                self::STATE_ACTIVE,
-                self::STATE_REJECTED,
-                self::STATE_DELETED
+                self::STATE_CANCELLED
             ],
-            self::STATE_REJECTED => [
-                self::STATE_ACTIVE,
-                self::STATE_APPROVED,
-                self::STATE_DELETED
+            self::STATE_CANCELLED => [
+                self::STATE_ACTIVE
             ]
         ];
     }
