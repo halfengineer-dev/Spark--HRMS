@@ -241,6 +241,13 @@ class Record extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getFeedback()
+    {
+        return $this->hasMany(Feedback::className(), [
+            'record_id' => 'id'
+        ]);
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -266,6 +273,11 @@ class Record extends \app\components\TActiveRecord
             'feeds',
             'Feed',
             'model_id'
+        ];
+        $relations['record_id'] = [
+            'feedback',
+            'Feedback',
+            'id'
         ];
         return $relations;
     }
@@ -461,6 +473,7 @@ class Record extends \app\components\TActiveRecord
 
     /**
      * returns Record's start time in seconds
+     *
      * @return number
      */
     public function getStartTime()
@@ -473,5 +486,58 @@ class Record extends \app\components\TActiveRecord
             $seconds = ($diff->h * 60 * 60) + ($diff->i * 60) + ($diff->s);
         }
         return $seconds;
+    }
+
+    public function FeedbackData()
+    {
+        $data = [];
+        $query = Feedback::find()->where([
+            'record_id' => $this->id
+        ]);
+        $data['total'] = $query->count() ? (int) $query->count() : 0;
+        $data['positive'] = $this->reviewCalculate('positive') ? (int) $this->reviewCalculate('positive') : 0;
+        $data['negative'] = $this->reviewCalculate('negative') ? (int) $this->reviewCalculate('negative') : 0;
+        $data['meadium'] = $this->reviewCalculate('average') ? (int) $this->reviewCalculate('average') : 0;
+        $data['average'] = $data['total'] ? (int) $query->sum('overall') / $data['total'] : 0;
+        return $data;
+    }
+
+    public function reviewCalculate($param)
+    {
+        $query = Feedback::find()->where([
+            'record_id' => $this->id
+        ]);
+        if ($param == 'positive') {
+            $query = $query->andWhere([
+                '>',
+                'overall',
+                6
+            ]);
+        } else if ($param == 'negative') {
+            $query = $query->andWhere([
+                '<=',
+                'overall',
+                3
+            ]);
+        } else if ($param == 'average') {
+            $query = $query->andWhere([
+                'between',
+                'overall',
+                3,
+                6
+            ]);
+        }
+        return $query->count();
+    }
+
+    public function getRatings($rating = 0)
+    {
+        if ($rating > 6) {
+            return 'Excellent';
+        } else if ($rating > 3 && $rating < 7) {
+            return 'Average';
+        } else {
+            return 'Poor';
+        }
     }
 }

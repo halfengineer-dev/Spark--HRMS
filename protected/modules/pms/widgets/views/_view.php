@@ -2,11 +2,21 @@
 use app\modules\pms\models\Timer;
 use yii\helpers\Url;
 ?>
-<?php $timer_state = $model->activeTimer; ?>
+<?php
+
+$timer_state = $model->activeTimer;
+if (str_contains($model->title, '"')) {
+    $str = "'" . '"' . "'";
+    $title = str_replace('"', $str, $model->title);
+} else {
+    $title = $model->title;
+}
+?>
+
 <div class="input-group ">
 	<input type="text" placeholder="00:00:00"
 		class="timer  <?php  echo $timerClass ; ?>" id="event-title"
-		data-toggle="tooltip" title="<?php echo $model;?>"
+		data-toggle="tooltip" title="<?php echo $title;?>"
 		data-placement="bottom" name="timer"
 		value="<?php echo isset($work_time) ? $work_time : null; ?>">
 	<div class="input-group-btn">

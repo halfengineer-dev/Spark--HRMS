@@ -31,6 +31,12 @@ use yii\helpers\Url;
                 'id' => $model->id
             ]))?></strong>
 		</p>
+		
+		 <p>
+			<strong>  <?php echo \yii\helpers\Html::a('Give your valuable feedback',\Yii::$app->urlManager->createAbsoluteUrl([
+                '/meal/feedback/feedback/'
+            ]))?></strong>
+		</p>
 	</td>
 </tr>
 <!--body end-->
