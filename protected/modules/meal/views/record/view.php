@@ -6,7 +6,9 @@ use app\models\User;
 use miloschuman\highcharts\Highcharts;
 use yii\bootstrap\Progress;
 use app\modules\meal\models\Consumer;
+use app\modules\meal\models\Record as MealRecord;
 use app\modules\attendance\models\Record;
+use yii\helpers\VarDumper;
 /* @var $this yii\web\View */
 /* @var $model app\modules\meal\models\Record */
 $this->params['breadcrumbs'][] = [
@@ -25,6 +27,8 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = (string) $model;
 
 $data = Consumer::today();
+$data1 = $model->FeedbackData();
+
 ?>
 <div class="wrapper">
 	<div class="card">
@@ -72,6 +76,11 @@ $data = Consumer::today();
                     'attribute' => 'Completed',
                     'format' => 'raw',
                     'value' => $data['completed']
+                ],
+                [
+                    'attribute' => 'Average Feedback',
+                    'format' => 'raw',
+                    'value' => $model->getRatings($data1['average'])
                 ]
             ]
         ])?>
@@ -84,107 +93,157 @@ $data = Consumer::today();
 				<div class="col-md-4">
 
 					<?php
-    echo Highcharts::widget([
-        'scripts' => [
-            'highcharts-3d',
-            'modules/exporting'
-        ],
 
-        'options' => [
-            'credits' => array(
-                'enabled' => false
-            ),
-            'chart' => [
-                'plotBackgroundColor' => null,
-                'plotBorderWidth' => null,
-                'plotShadow' => false,
-                'type' => 'pie'
-            ],
-            'title' => [
-                'text' => 'Statistics'
-            ],
-            'tooltip' => [
-                'valueSuffix' => ''
-            ],
-            'plotOptions' => [
-                'pie' => [
-                    'allowPointSelect' => true,
-                    'cursor' => 'pointer',
-                    'dataLabels' => [
-                        'enabled' => true
-                    ],
-                    // 'format' => '<b>{point.name}</b>: {point.percentage:.1f} %'
-                    'showInLegend' => true
-                ]
+    if ($model->state_id == MealRecord::STATE_ACTIVE) {
+        echo Highcharts::widget([
+            'scripts' => [
+                'highcharts-3d',
+                'modules/exporting'
             ],
 
-            'htmlOptions' => [
-                'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
-            ],
-            'series' => [
-                [
-                    'name' => 'Total Count',
-                    'colorByPoint' => true,
-
-                    'data' => [
-
-                        [
-                            'name' => 'IN',
-                            'color' => '#21cb75',
-                            'y' => $data['in']
-                            // 'selected' => true
+            'options' => [
+                'credits' => array(
+                    'enabled' => false
+                ),
+                'chart' => [
+                    'plotBackgroundColor' => null,
+                    'plotBorderWidth' => null,
+                    'plotShadow' => false,
+                    'type' => 'pie'
+                ],
+                'title' => [
+                    'text' => 'Statistics'
+                ],
+                'tooltip' => [
+                    'valueSuffix' => ''
+                ],
+                'plotOptions' => [
+                    'pie' => [
+                        'allowPointSelect' => true,
+                        'cursor' => 'pointer',
+                        'dataLabels' => [
+                            'enabled' => true
                         ],
+                        // 'format' => '<b>{point.name}</b>: {point.percentage:.1f} %'
+                        'showInLegend' => true
+                    ]
+                ],
 
-                        [
-                            'name' => 'Availability',
-                            'color' => '#0096ff',
-                            'y' => $data['availability']
-                            // 'selected' => true
+                'htmlOptions' => [
+                    'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
+                ],
+                'series' => [
+                    [
+                        'name' => 'Total Count',
+                        'colorByPoint' => true,
+
+                        'data' => [
+
+                            [
+                                'name' => 'IN',
+                                'color' => '#21cb75',
+                                'y' => $data['in']
+                                // 'selected' => true
+                            ],
+
+                            [
+                                'name' => 'Availability',
+                                'color' => '#0096ff',
+                                'y' => $data['availability']
+                                // 'selected' => true
+                            ]
                         ]
                     ]
                 ]
             ]
-        ]
-    ]);
+        ]);
+    } else {
+        echo Highcharts::widget([
+            'scripts' => [
+                'highcharts-3d',
+                'modules/exporting'
+            ],
+
+            'options' => [
+                'credits' => array(
+                    'enabled' => false
+                ),
+                'chart' => [
+                    'plotBackgroundColor' => null,
+                    'plotBorderWidth' => null,
+                    'plotShadow' => false,
+                    'type' => 'pie'
+                ],
+                'title' => [
+                    'text' => 'Feedbacks'
+                ],
+                'tooltip' => [
+                    'valueSuffix' => ''
+                ],
+                'plotOptions' => [
+                    'pie' => [
+                        'allowPointSelect' => true,
+                        'cursor' => 'pointer',
+                        'dataLabels' => [
+                            'enabled' => true
+                        ],
+                        // 'format' => '<b>{point.name}</b>: {point.percentage:.1f} %'
+                        'showInLegend' => true
+                    ]
+                ],
+
+                'htmlOptions' => [
+                    'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
+                ],
+                'series' => [
+                    [
+                        'name' => 'Total Count',
+                        'colorByPoint' => true,
+
+                        'data' => [
+
+                            [
+                                'name' => 'Excellent',
+                                'color' => '#1fae66',
+                                'y' => $data1['positive']
+                                // 'selected' => true
+                            ],
+                            [
+                                'name' => 'Average',
+                                'color' => '#f0ad4e',
+                                'y' => $data1['meadium']
+                                // 'selected' => true
+                            ],
+                            [
+                                'name' => 'Poor',
+                                'color' => '#cc3f3f',
+                                'y' => $data1['negative']
+                                // 'selected' => true
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ]);
+    }
     ?>
 					</div>
 			</div>
-
-<?php if(User::hasDepartment("HR") || User::hasDepartment("Trainings")) {?>
-<label class="mt-20">Progress </label>
-					
-     <?php
-    
-        $p = ($data['total'] == 0) ? 0 : $data['completed'] * 100 / $data['total'];
-    
-    echo Progress::widget([
-        'percent' => $p,
-        'label' => $data['completed'] . ' / ' . $data['total'],
-        'barOptions' => [
-            'class' => Consumer::getInStateCount()
-        ]
-    ]);
-    ?>
-              <?php }?>  
 		</div>
 	</div>
-	
-	
-	
-
-          <?php
-        if (User::hasDepartment("HR") || User::hasDepartment("Trainings")) {
-            echo UserAction::widget([
-                'model' => $model,
-                'attribute' => 'state_id',
-                'states' => $model->getStateOptions()
-            ]);
-        }
-        ?>	
+<?php
+if (User::hasDepartment("HR") || User::hasDepartment("Trainings")) {
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions()
+    ]);
+}
+?>	
         	
                 
         <?php if (User::hasDepartment("HR") || User::hasDepartment("Trainings")) {?>
-        <div class="card">
+<div class="card">
 
 		<div class="card-body">
 			<div class="record-panel">
@@ -197,16 +256,17 @@ $data = Consumer::today();
                 'id' => $model->id
             ]));
             $this->context->addPanelUrl('Non-Consumers [' . $model->getNonConsumersCount() . ']', Url::toRoute([
-                    'consumer/non-consumers',
-                    'id' => $model->id
-                ]));
+                'consumer/non-consumers',
+                'id' => $model->id
+            ]));
+            $this->context->addPanel('Feedback', 'feedback', 'Feedback', $model, null, false);
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
          </div>
 		</div>
 	</div>
-	<?php }?>
+<?php }?>
       <?php
 
     echo CommentsWidget::widget([
