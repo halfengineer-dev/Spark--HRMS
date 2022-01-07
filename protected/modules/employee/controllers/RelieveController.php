@@ -67,7 +67,8 @@ class RelieveController extends TController
                             'view',
                             'feedback',
                             'select-account',
-                            'send-email'
+                            'send-email',
+                            'clearance-overdue'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -158,6 +159,33 @@ class RelieveController extends TController
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
+        ]);
+    }
+
+    public function actionClearanceOverdue()
+    {
+        $searchModel = new RelieveSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'AND',
+            [
+                '<',
+                'DATE(r.settlement_date)',
+                date('Y-m-d')
+            ],
+            [
+                'not in',
+                'r.state_id',
+                [
+                    Relieve::STATE_EXIT
+                ]
+            ]
+        ]);
+        $this->updateMenuItems($searchModel);
+        return $this->render('clearance-overdue', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
