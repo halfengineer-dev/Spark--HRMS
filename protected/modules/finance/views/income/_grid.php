@@ -15,7 +15,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'income-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'income-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -35,6 +35,14 @@ echo TGridView::widget([
             'amount',
             'day:date',
             [
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getCompanyOptions() : null,
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('company_id');
+                }
+            ],
+            [
                 'attribute' => 'type_id',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -49,6 +57,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
+            
             /* 'description:html',*/
             /* [
 				'attribute' => 'company_id',

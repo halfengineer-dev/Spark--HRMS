@@ -554,14 +554,15 @@ class Income extends \app\components\TActiveRecord
         return $total;
     }
 
-    public function totalOnDate($date)
+    public function totalOnDate($date, $company_id = 1)
     {
         self::log('Invoice Summary for :' . $date);
 
         $query = Invoice::find()->alias('t')
             ->andState(Invoice::STATE_PAID)
             ->andWhere([
-            'DATE(t.paid_on)' => $date
+            'DATE(t.paid_on)' => $date,
+            'company_id' => $company_id
         ]);
 
         $amount = Invoice::getTotalAmount($query);
@@ -585,7 +586,7 @@ class Income extends \app\components\TActiveRecord
             foreach ($query->each() as $invoice) {
                 $model->description .= $invoice . "<br>\n";
             }
-            $model->company_id = 1;
+            $model->company_id = $company_id;
             $model->save();
         }
     }
