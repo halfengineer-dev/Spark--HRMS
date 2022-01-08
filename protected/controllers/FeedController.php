@@ -40,7 +40,8 @@ class FeedController extends TController
                         'actions' => [
                             'view',
                             'ajax',
-                            'more'
+                            'more',
+                            'module'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -184,8 +185,7 @@ class FeedController extends TController
 
     protected function updateMenuItems($model = null)
     {
-        switch (\Yii::$app->controller->action->id) 
-        {
+        switch (\Yii::$app->controller->action->id) {
 
             case 'index':
                 {
@@ -228,6 +228,18 @@ class FeedController extends TController
     public function actionMore($id = null)
     {
         $dataProvider = Feed::getRecentFeedsWhere();
+        return $this->render('more', [
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionModule($id)
+    {
+        $dataProvider = Feed::getRecentFeedsWhere([
+            'like',
+            'model_type',
+            $id
+        ]);
         return $this->render('more', [
             'dataProvider' => $dataProvider
         ]);
