@@ -4,6 +4,7 @@ use yii\helpers\Url;
 use miloschuman\highcharts\Highcharts;
 use app\modules\overtime\models\Record;
 use app\modules\overtime\models\Employee;
+use app\base\TDashboard;
 ?>
 <div class="wrapper">
 	<div class="card">
@@ -153,6 +154,23 @@ use app\modules\overtime\models\Employee;
             'searchModel' => $searchModel
         ]);
         ?>
+      </div>
+	</div>
+	<div class="card">
+		<div class="card-body">
+ <?php
+echo TDashboard::widget([
+    'items' => [
+        [
+            'label' => 'Recent Activities',
+            'url' => Url::toRoute([
+                '/feed/module',
+                'id' => $this->context->module->id
+            ])
+        ]
+    ]
+]);
+?>
       </div>
 	</div>
 </div>
