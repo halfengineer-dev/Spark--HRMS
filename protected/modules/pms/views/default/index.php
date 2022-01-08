@@ -9,6 +9,7 @@ use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
+use app\base\TDashboard;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -135,6 +136,24 @@ echo $this->render('/task/_grid', [
 	</div>
 
 	</div>
+	<div class="card">
+		<div class="card-body">
+ <?php
+echo TDashboard::widget([
+    'items' => [
+        [
+            'label' => 'Recent Activities',
+            'url' => Url::toRoute([
+                '/feed/module',
+                'id' => $this->context->module->id
+            ])
+        ]
+    ]
+]);
+?>
 
+      </div>
+
+	</div>
+	
 </div>
-

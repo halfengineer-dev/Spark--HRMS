@@ -177,7 +177,6 @@ echo TDashboard::widget([
     ]
 ]);
 ?>
-
       </div>
 	</div>
 </div>

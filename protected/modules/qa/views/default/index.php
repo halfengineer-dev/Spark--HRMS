@@ -9,6 +9,7 @@ use app\modules\qa\models\Issue;
 use app\modules\qa\models\Request;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
+use app\base\TDashboard;
 
 /* @var $this yii\web\View */
 // $this->title = Yii::t ( 'app', 'Dashboard' );
@@ -101,7 +102,22 @@ echo Highcharts::widget([
 	</div>
 	<div class="clearfix"></div>
 
+	<div class="card">
+		<div class="card-body">
+ <?php
+echo TDashboard::widget([
+    'items' => [
+        [
+            'label' => 'Recent Activities',
+            'url' => Url::toRoute([
+                '/feed/module',
+                'id' => $this->context->module->id
+            ])
+        ]
+    ]
+]);
+?>
 
-
+      </div>
+	</div>
 </div>
-

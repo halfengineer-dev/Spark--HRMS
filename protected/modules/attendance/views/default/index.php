@@ -4,6 +4,7 @@ use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
 use app\base\TBaseDashBox;
 use app\modules\attendance\models\LeaveRequest;
+use app\base\TDashboard;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Events'),
@@ -244,6 +245,23 @@ echo Highcharts::widget([
 
 	</div>
 	<div class="clearfix"></div>
+	<div class="card">
+		<div class="card-body">
+ <?php
+echo TDashboard::widget([
+    'items' => [
+        [
+            'label' => 'Recent Activities',
+            'url' => Url::toRoute([
+                '/feed/module',
+                'id' => $this->context->module->id
+            ])
+        ]
+    ]
+]);
+?>
 
+      </div>
 
+	</div>
 </div>

@@ -6,6 +6,7 @@ use app\modules\review\models\MonthlyFeedback;
 use app\modules\review\models\My;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
+use app\base\TDashboard;
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'review'),
     'url' => [
@@ -35,7 +36,7 @@ echo TBaseDashBox::widget([
             'url' => Url::toRoute([
                 '/review/goal/pending-goals'
             ]),
-            
+
             'data' => Goal::getPendingGoals()->count(),
             'header' => 'Pending Goals'
         ],
@@ -76,8 +77,8 @@ echo TBaseDashBox::widget([
 
 		<div class="card-body">
 
-            <div class="row">
-			<div class="col-md-6">
+			<div class="row">
+				<div class="col-md-6">
 <?php
 
 $data = Goal::monthly();
@@ -114,7 +115,7 @@ echo Highcharts::widget([
 
 
 
-			<div class="col-md-6">
+				<div class="col-md-6">
 			<?php
 
 $data = Feedback::monthly();
@@ -148,8 +149,8 @@ echo Highcharts::widget([
 ]);
 ?>
 			</div>
+			</div>
 		</div>
-</div>
 	</div>
 	<div class="clearfix"></div>
 
@@ -168,5 +169,21 @@ echo $this->render('/goal/_grid', [
 	</div>
 
 	</div>
-
+	<div class="card">
+		<div class="card-body">
+ <?php
+echo TDashboard::widget([
+    'items' => [
+        [
+            'label' => 'Recent Activities',
+            'url' => Url::toRoute([
+                '/feed/module',
+                'id' => $this->context->module->id
+            ])
+        ]
+    ]
+]);
+?>
+      </div>
+	</div>
 </div>

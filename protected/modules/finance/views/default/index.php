@@ -10,6 +10,7 @@ use app\modules\finance\models\Projection;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
 use app\modules\finance\models\Transaction;
+use app\base\TDashboard;
 
 /* @var $this yii\web\View */
 $this->params['breadcrumbs'][] = [
@@ -159,6 +160,22 @@ echo TBaseDashBox::widget([
 	</div>
 
 	</div>
+	<div class="card">
+		<div class="card-body">
+ <?php
+echo TDashboard::widget([
+    'items' => [
+        [
+            'label' => 'Recent Activities',
+            'url' => Url::toRoute([
+                '/feed/module',
+                'id' => $this->context->module->id
+            ])
+        ]
+    ]
+]);
+?>
 
+      </div>
+	</div>
 </div>
-
