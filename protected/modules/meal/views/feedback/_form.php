@@ -22,7 +22,7 @@ $form = TActiveForm::begin([
 ?>
 <div class="col-md-6 offset-md-3">
 
-<?php echo $form->field($model, 'record_id')->dropDownList($model->getRecordOptions(), ['readOnly' => true]);?>
+<?php echo $form->field($model, 'record_id')->dropDownList($model->getRecordOptions(), ['disabled' => true]);?>
                                 	 <?php
                                 echo $form->field($model, 'main_course')->widget(RangeInput::classname(), [
                                     'options' => [
