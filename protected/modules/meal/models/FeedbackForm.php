@@ -22,10 +22,6 @@ class FeedbackForm extends Model
             [
                 'record_id',
                 'checkConsumer'
-            ],
-            [
-                'record_id',
-                'checkFeedback'
             ]
         ];
     }
@@ -42,17 +38,14 @@ class FeedbackForm extends Model
         if (empty($query)) {
             $this->addError('record_id', 'You are not allowed to add feedback for this record');
         }
-        return true;
-    }
-
-    public function CheckFeedback()
-    {
-        $query = Feedback::find()->where([
+        $feedback = Feedback::find()->where([
             'created_by_id' => user::getCurrentUser()
-        ])->andWhere([
+        ])
+            ->andWhere([
             'record_id' => $this->record_id
-        ])->one();
-        if (!empty($query)) {
+        ])
+            ->one();
+        if (! empty($feedback)) {
             $this->addError('record_id', 'You have already added feedback for this record');
         }
         return true;

@@ -96,18 +96,18 @@ class AwardNominee extends AwardNomineeModel
         }
 
         $query->andFilterWhere([
-            'event_id' => $this->event_id,
-            'award_type_id' => $this->award_type_id,
-            'attendance' => $this->attendance,
-            'review_rating' => $this->review_rating,
-            'overall_rating' => $this->overall_rating,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id
+            'a.event_id' => $this->event_id,
+            'a.award_type_id' => $this->award_type_id,
+            'a.attendance' => $this->attendance,
+            'a.review_rating' => $this->review_rating,
+            'a.overall_rating' => $this->overall_rating,
+            'a.type_id' => $this->type_id,
+            'a.state_id' => $this->state_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'a.id',
             $this->id
         ])
             ->andFilterWhere([
@@ -127,12 +127,12 @@ class AwardNominee extends AwardNomineeModel
         ])
             ->andFilterWhere([
             'like',
-            'remark',
+            'a.remark',
             $this->remark
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'a.created_on',
             $this->created_on
         ]);
 

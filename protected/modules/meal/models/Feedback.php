@@ -405,7 +405,7 @@ class Feedback extends \app\components\TActiveRecord
             return true;
         }
 
-        return User::isUser();
+        return false;
     }
 
     public function afterSave($insert, $changedAttributes)
@@ -416,8 +416,8 @@ class Feedback extends \app\components\TActiveRecord
     public function getRatings($rating = 0)
     {
         $list = [
-            0 => "Poor",
-            3 => "Okay",
+            0 => "Bad",
+            3 => "Unsatisfactory",
             5 => "Average",
             7 => "Good",
             10 => "Excellent"
