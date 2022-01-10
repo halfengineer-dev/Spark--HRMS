@@ -746,6 +746,9 @@ class Task extends \app\components\TActiveRecord
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
+            if($this->state_id != self::STATE_INPROGRESS)  {
+                $this->stopTimer();
+            }
             switch ($this->state_id) {
                 case self::STATE_NEW:
                     if (! User::isAdmin()) {
@@ -767,7 +770,6 @@ class Task extends \app\components\TActiveRecord
                             return false;
                         }
                     }
-                    $this->stopTimer();
                     if (empty($this->conclusion)) {
                         Yii::$app->response->redirect($this->getUrl('conclusion'))
                             ->send();
@@ -776,7 +778,7 @@ class Task extends \app\components\TActiveRecord
                     $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_FIXED:
-                    // $this->end_date = date("Y-m-d H:i:s");
+                    $this->end_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_HOLD:
                     // $this->end_date = date("Y-m-d H:i:s");
