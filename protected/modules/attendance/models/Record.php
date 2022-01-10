@@ -649,7 +649,7 @@ class Record extends \app\components\TActiveRecord
         $query = Record::getPresent($state_id);
         $query->andWhere([
             'work_type_id' => self::TYPE_WFO
-        ]);
+        ])->cache(100);
 
         return $query;
     }

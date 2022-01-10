@@ -250,7 +250,7 @@ class Projection extends \app\components\TActiveRecord
     {
         return $this->hasOne(Currency::className(), [
             'id' => 'currency_id'
-        ]);
+        ])->cache();
     }
 
     public static function getHasManyRelations()
