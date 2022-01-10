@@ -284,7 +284,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
     {
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -295,7 +295,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
     {
         return $this->hasOne(Platform::className(), [
             'id' => 'type_id'
-        ]);
+        ])->cache();
     }
 
     public static function getHasManyRelations()

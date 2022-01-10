@@ -468,7 +468,7 @@ class Record extends \app\components\TActiveRecord
         return Record::find()->where([
             'state_id' => Record::STATE_ACTIVE,
             'day' => date('Y-m-d')
-        ])->one();
+        ])->cache()->one();
     }
 
     /**

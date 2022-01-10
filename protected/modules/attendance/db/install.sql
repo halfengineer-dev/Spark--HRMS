@@ -46,7 +46,8 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_record` (
   `created_by_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   INDEX(`state_id`),
-  INDEX(`day`),
+  INDEX(`day
+  INDEX(`work_type_id`),
   KEY `fk_attendance_record_user` (`user_id`),
   KEY `fk_attendance_record_created_by` (`created_by_id`),
   CONSTRAINT `fk_attendance_record_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
