@@ -1948,10 +1948,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function isPresentToday()
     {
-        $model = Record::find()->where([
+        $model = Record::find()->cache()
+            ->where([
             'user_id' => $this->id,
             'DATE(`day`)' => date('Y-m-d')
-        ])->one();
+        ])
+            ->one();
         if ($model != null) {
             return $model->getState();
         } else {

@@ -1525,7 +1525,7 @@ class Task extends \app\components\TActiveRecord
         $dateStart = TArrayHelper::first($dates);
         $dateEnd = TArrayHelper::last($dates);
 
-        $query = self::find()->alias('t');
+        $query = self::find()->alias('t')->cache();
         $query->joinWith('project as p');
         if ($company_id != null) {
             $query->andWhere([
