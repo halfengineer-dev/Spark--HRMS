@@ -239,7 +239,7 @@ class Feedback extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -250,7 +250,7 @@ class Feedback extends \app\components\TActiveRecord
     {
         return $this->hasOne(Record::className(), [
             'id' => 'record_id'
-        ]);
+        ])->cache();
     }
 
     public static function getHasManyRelations()

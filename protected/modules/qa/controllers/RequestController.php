@@ -364,7 +364,9 @@ class RequestController extends TController
     {
         $model = $this->findModel($id);
         $model->estimated_time = gmdate('H:i', $model->estimated_time);
-
+        if($model->state_id == Request::STATE_INPROGRESS && (!User::hasRankGreaterThan(1000))){
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
