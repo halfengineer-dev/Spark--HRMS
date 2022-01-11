@@ -227,7 +227,7 @@ class Record extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     /**

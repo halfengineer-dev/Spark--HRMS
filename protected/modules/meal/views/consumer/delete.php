@@ -21,7 +21,6 @@ $this->params['breadcrumbs'][] = (string)$model;
          <?php echo \app\components\TDetailView::widget([
          'id'	=> 'consumer-detail-view',
          'model' => $model,
-         'options'=>['class'=>'table table-bordered'],
          'attributes' => [
                      'id',
             [
@@ -56,9 +55,6 @@ $this->params['breadcrumbs'][] = (string)$model;
          <?php  ?>
          <?php          $form = TActiveForm::begin([
          'id'	=> 'consumer-form',
-         'options'=>[
-         'class'=>'row'
-         ]
          ]);?>
          echo $form->errorSummary($model);	
          ?>         <div class="col-md-12 text-right">

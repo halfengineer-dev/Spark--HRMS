@@ -781,7 +781,9 @@ class Task extends \app\components\TActiveRecord
                     $this->end_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_HOLD:
-                    // $this->end_date = date("Y-m-d H:i:s");
+                    if (!User::hasRankGreaterThan(1000)) {
+                        return false;
+                    }
                     break;
                 case self::STATE_CLOSED:
                     if (! User::isAdmin()) {
