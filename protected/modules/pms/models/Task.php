@@ -218,7 +218,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(Platform::className(), [
             'id' => 'platform_id'
-        ]);
+        ])->cache();
     }
 
     public function getTestRequest()
@@ -232,7 +232,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(Milestone::className(), [
             'id' => 'milestone_id'
-        ]);
+        ])->cache();
     }
 
     public function getDuplicateOptions()
@@ -544,7 +544,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -746,7 +746,7 @@ class Task extends \app\components\TActiveRecord
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
-            if($this->state_id != self::STATE_INPROGRESS)  {
+            if ($this->state_id != self::STATE_INPROGRESS) {
                 $this->stopTimer();
             }
             switch ($this->state_id) {
