@@ -264,7 +264,7 @@ class File extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::class, [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     public static function addLink($model, $file)

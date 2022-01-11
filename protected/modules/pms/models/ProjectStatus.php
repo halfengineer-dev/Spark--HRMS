@@ -346,7 +346,7 @@ class ProjectStatus extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -357,7 +357,7 @@ class ProjectStatus extends \app\components\TActiveRecord
     {
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
-        ]);
+        ])->cache();
     }
 
     public function getPreviousAll()

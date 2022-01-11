@@ -268,7 +268,11 @@ class Feed extends \app\components\TActiveRecord
     {
         $modelType = $this->model_type;
         if (class_exists($modelType)) {
-            return $modelType::findOne($this->model_id);
+            return $modelType::find()->cache()
+                ->where([
+                'id' => $this->model_id
+            ])
+                ->one();
         }
     }
 
