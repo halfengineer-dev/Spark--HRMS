@@ -51,9 +51,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Reassign');
         'id' => 'team-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             [
                 'attribute' => 'userId',

@@ -19,9 +19,6 @@ use yii\widgets\Pjax;
         'id' => 'income-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             'title',

@@ -22,9 +22,6 @@ use yii\widgets\Pjax;
         'id' => 'relieve-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             'title',

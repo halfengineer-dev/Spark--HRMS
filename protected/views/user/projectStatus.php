@@ -19,9 +19,6 @@ use yii\widgets\Pjax;
         'dataProvider' => new ActiveDataProvider([
             'query' => $model->getProjectStatus()
         ]),
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 

@@ -48,9 +48,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
         'id' => 'user-status-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             [
                 'attribute' => 'user_id',

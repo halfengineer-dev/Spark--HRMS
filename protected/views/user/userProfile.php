@@ -12,7 +12,6 @@
     <?php echo \app\components\TDetailView::widget([
     	'id'	=> 'user-detail-view',
         'model' => $model,
-        'options'=>['class'=>'table table-bordered'],
         'attributes' => [
             'id',
             [

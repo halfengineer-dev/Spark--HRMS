@@ -14,9 +14,6 @@ use yii\helpers\Url;
 echo \app\components\TDetailView::widget([
     'id' => 'package-detail-view',
     'model' => $package,
-    'options' => [
-        'class' => 'table table-bordered'
-    ],
     'attributes' => [
         [
             'attribute' => 'employee_id',
@@ -62,9 +59,6 @@ echo \app\components\TDetailView::widget([
 echo \app\components\TDetailView::widget([
     'id' => 'package-detail-view',
     'model' => $revised_package,
-    'options' => [
-        'class' => 'table table-bordered'
-    ],
     'attributes' => [
         [
             'attribute' => 'employee_id',

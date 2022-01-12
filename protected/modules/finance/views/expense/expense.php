@@ -46,9 +46,6 @@ echo TGridView::widget([
     'id' => 'vendor-grid-view',
     'dataProvider' => $dataProvider,
     'filterModel' => null,
-    'tableOptions' => [
-        'class' => 'table table-bordered'
-    ],
     'columns' => [
 
         'id',

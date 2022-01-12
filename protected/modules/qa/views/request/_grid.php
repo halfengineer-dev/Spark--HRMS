@@ -21,9 +21,6 @@ use yii\widgets\Pjax;
         'id' => 'request-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'rowOptions' => function ($model, $index, $widget, $grid) {
             if (($model->isDelayed()))
                 return [

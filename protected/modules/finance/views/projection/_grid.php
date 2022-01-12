@@ -20,7 +20,6 @@ use yii\widgets\Pjax;
     	'id' => 'projection-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions'=>['class'=>'table table-bordered'],
         'columns' => [
             'id',
             'date:date',

@@ -22,9 +22,6 @@ echo TGridView::widget([
         'id' => 'expense-type-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             'title',

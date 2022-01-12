@@ -19,9 +19,6 @@ use yii\widgets\Pjax;
         'id' => 'task-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
 
         'rowOptions' => function ($model, $index, $widget, $grid) {
 

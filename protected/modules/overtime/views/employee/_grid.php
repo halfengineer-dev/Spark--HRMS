@@ -23,9 +23,6 @@ use yii\widgets\Pjax;
         'id' => 'employee-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'exportable' => true,
         'emptyCell' => null,
         'columns' => [

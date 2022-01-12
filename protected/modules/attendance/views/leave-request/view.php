@@ -46,9 +46,6 @@ $this->params['breadcrumbs'][] = (string) $model;
     echo \app\components\TDetailView::widget([
         'id' => 'leave-request-detail-view',
         'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
         'attributes' => [
             'id',
             'start_date:html',

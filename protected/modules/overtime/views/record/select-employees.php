@@ -44,9 +44,6 @@ $record = $_GET['id']?>
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'enableRowClick' => false,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
             [

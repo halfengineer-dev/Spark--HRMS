@@ -25,9 +25,6 @@ echo TGridView::widget([
         'id' => 'monthly-feedback-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
            
             

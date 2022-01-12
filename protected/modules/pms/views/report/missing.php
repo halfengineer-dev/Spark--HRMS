@@ -87,9 +87,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                             'data-url' => $model->getUrl()
                         ];
                 },
-                'tableOptions' => [
-                    'class' => 'table table-bordered'
-                ],
                 'showFooter' => (! $client_id || User::hasRankGreaterThan(10000)),
                 'footerRowOptions' => [
                     'style' => 'font-weight:bold;color:#7744ff;font-size:150%'

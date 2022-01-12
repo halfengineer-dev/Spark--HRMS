@@ -46,9 +46,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Goals');
         'id' => 'goal-grid-view' . (isset($tab) ? $tab : ""),
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 

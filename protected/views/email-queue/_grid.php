@@ -19,9 +19,6 @@ use yii\helpers\Url;
         'id' => 'email-queue-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             'from_email:email',

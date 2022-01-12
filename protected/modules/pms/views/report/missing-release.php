@@ -86,9 +86,6 @@ $form = TActiveForm::begin([
                     'data-url' => $model->getUrl()
                 ];
         },
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
 
         'footerRowOptions' => [
             'style' => 'font-weight:bold;color:#7744ff;font-size:150%'

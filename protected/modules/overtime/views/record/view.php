@@ -37,9 +37,6 @@ echo InvitationWidget::widget([
         echo \app\components\TDetailView::widget([
             'id' => 'record-detail-view',
             'model' => $model,
-            'options' => [
-                'class' => 'table table-bordered'
-            ],
             'attributes' => [
                 'id',
             /*'title',*/

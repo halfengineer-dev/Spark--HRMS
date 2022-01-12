@@ -36,9 +36,6 @@ use app\models\User;
         echo \app\components\TDetailView::widget([
             'id' => 'project-detail-view',
             'model' => $model,
-            'options' => [
-                'class' => "table table-striped table-bordered detail-view"
-            ],
             'attributes' => [
                 'id',
                 // 'title',

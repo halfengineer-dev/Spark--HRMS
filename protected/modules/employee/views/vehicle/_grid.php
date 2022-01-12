@@ -26,9 +26,6 @@ use app\modules\employee\models\Vehicle;
         'filterModel' => $searchModel,
         'exportable' => true,
         'exportColumns' => Vehicle::getExportColumns(),
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             'title',

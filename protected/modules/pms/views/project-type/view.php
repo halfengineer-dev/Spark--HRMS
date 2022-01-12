@@ -38,9 +38,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 echo \app\components\TDetailView::widget([
         'id' => 'project-type-detail-view',
         'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
         'attributes' => [
             'id',
             'title',

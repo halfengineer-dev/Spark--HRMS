@@ -46,9 +46,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Insurance');
         'id' => 'health-card-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             [

@@ -32,9 +32,6 @@ $this->params['breadcrumbs'][] = (string) $model;
         'id' => 'user-status-detail-view',
         'model' => $model,
         'columns' => 2,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
         'attributes' => [
             'id',
             [

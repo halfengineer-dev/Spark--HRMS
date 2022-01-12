@@ -34,9 +34,6 @@ use app\base\BasePageHeader;
         'id' => 'team-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'enableRowClick' => false,
         'columns' => [
             [

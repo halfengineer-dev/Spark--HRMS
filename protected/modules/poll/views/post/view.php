@@ -35,9 +35,6 @@ $this->params['breadcrumbs'][] = (string) $model;
         'id' => 'post-detail-view',
         'model' => $model,
         'columns' => 1,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
         'attributes' => [
             'id',
             'question',

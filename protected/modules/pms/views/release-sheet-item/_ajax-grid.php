@@ -31,9 +31,6 @@ if (! empty($menu))
         'footerRowOptions' => [
             'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
         ],
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 

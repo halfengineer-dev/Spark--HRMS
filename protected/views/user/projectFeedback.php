@@ -18,9 +18,6 @@ use app\models\User;
     echo TGridView::widget([
         'id' => 'client-feedback-ajax-grid-view',
         'dataProvider' =>  new ActiveDataProvider(['query' => $model->getProjectFeedback()]),
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 

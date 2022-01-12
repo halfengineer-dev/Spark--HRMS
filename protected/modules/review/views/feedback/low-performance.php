@@ -32,9 +32,6 @@ use yii\widgets\Pjax;
         'exportable' => (User::isAdmin() || User::hasDepartment('HR')) ? true : false,
         'emptyCell' => '',
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             'month_year:date',
