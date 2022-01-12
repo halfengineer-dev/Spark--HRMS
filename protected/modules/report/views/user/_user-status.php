@@ -16,9 +16,6 @@ use yii\widgets\Pjax;
     echo TGridView::widget([
         'id' => 'user-status-grid-view-' . $tab,
         'dataProvider' => $dataProvider,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
             [

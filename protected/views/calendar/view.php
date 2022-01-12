@@ -32,9 +32,6 @@ $this->params['breadcrumbs'][] = (string) $model;
     echo \app\components\TDetailView::widget([
         'id' => 'calendar-detail-view',
         'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
         'attributes' => [
             'id',
             'day_time:datetime',

@@ -34,9 +34,6 @@ $this->params['breadcrumbs'][] = (string) $model;
     echo \app\components\TDetailView::widget([
         'id' => 'profile-detail-view',
         'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
         'attributes' => [
             'id',
             // 'full_name',
@@ -111,9 +108,6 @@ $this->params['breadcrumbs'][] = (string) $model;
         echo \app\components\TDetailView::widget([
             'id' => 'identity-detail-view',
             'model' => $model->identity,
-            'options' => [
-                'class' => 'table table-bordered'
-            ],
             'attributes' => [
                 // 'id',
                 'adhaar_number',

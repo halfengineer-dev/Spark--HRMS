@@ -24,9 +24,6 @@ echo TGridView::widget([
     'id' => 'login-history-grid-view',
     'dataProvider' => $dataProvider,
     'filterModel' => $searchModel,
-    'tableOptions' => [
-        'class' => 'table table-bordered'
-    ],
     'columns' => [
         'id',
         [

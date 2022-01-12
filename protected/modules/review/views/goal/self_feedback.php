@@ -43,9 +43,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Goals');
         'id' => 'my-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             [

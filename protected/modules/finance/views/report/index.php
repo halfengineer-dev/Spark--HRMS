@@ -138,9 +138,6 @@ echo Highcharts::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'showFooter' => true,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             // 'title',

@@ -16,9 +16,6 @@ use yii\widgets\Pjax;
         'id' => 'client-grid-view-' . $tab,
         'dataProvider' => $dataProvider,
         // 'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             'name',

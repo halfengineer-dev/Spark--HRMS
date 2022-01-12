@@ -15,9 +15,6 @@ use app\components\grid\TGridView;
         'filterModel' => $searchModel,
         'exportable' => true,
         'layout' => '{summary}{items}{pager}',
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             [
                 'attribute' => 'answer',

@@ -44,9 +44,6 @@ echo TGridView::widget([
             ];
         }
     },
-    'tableOptions' => [
-        'class' => 'table table-bordered'
-    ],
     'columns' => [
         'id',
         [

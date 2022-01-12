@@ -32,7 +32,6 @@
                <?php echo \app\components\TDetailView::widget([
                   'id'	=> 'company-detail-view',
                      'model' => $model,
-                     'options'=>['class'=>'table table-bordered table-striped'],
                      'attributes' => [
                          'id',
                          /*'title',*/

@@ -19,9 +19,6 @@ use yii\widgets\Pjax;
         'id' => 'client-grid-view-country',
         'dataProvider' => $dataProvider,
         // 'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'country',
             'count',

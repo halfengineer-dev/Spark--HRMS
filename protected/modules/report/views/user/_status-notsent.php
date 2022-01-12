@@ -18,9 +18,6 @@ echo TGridView::widget([
     'id' => 'user-nstatus-pjax-ajax-grid-' . $tab,
     'dataProvider' => $dataProvider,
     // 'filterModel' => $searchModel,
-    'tableOptions' => [
-        'class' => 'table table-bordered'
-    ],
     'columns' => [
         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
         [

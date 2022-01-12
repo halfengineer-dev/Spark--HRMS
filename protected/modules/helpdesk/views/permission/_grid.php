@@ -35,9 +35,6 @@ use yii\widgets\Pjax;
                 ];
             }
         },
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             'title',

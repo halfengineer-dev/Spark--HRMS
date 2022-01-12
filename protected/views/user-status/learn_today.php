@@ -17,9 +17,6 @@ use yii\widgets\Pjax;
         'summary' => false,
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             
             'work_pending:html',

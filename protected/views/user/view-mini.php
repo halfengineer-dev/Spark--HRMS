@@ -71,9 +71,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                 echo \app\components\TDetailView::widget([
                     'model' => $model,
 
-                    'options' => [
-                        'class' => 'table border-0 table-striped'
-                    ],
                     'attributes' => [
                         // 'id',
                         // 'full_name',

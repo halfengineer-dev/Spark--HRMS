@@ -20,9 +20,6 @@ use yii\widgets\Pjax;
         'id' => 'company-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'showFooter' => true,
         'footerRowOptions' => [
             'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'

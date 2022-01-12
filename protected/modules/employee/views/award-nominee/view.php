@@ -37,9 +37,6 @@ $year = date('Y-m-d');
         echo \app\components\TDetailView::widget([
             'id' => 'award-nominee-detail-view',
             'model' => $model,
-            'options' => [
-                'class' => 'table table-bordered'
-            ],
             'attributes' => [
                 'id',
                 [

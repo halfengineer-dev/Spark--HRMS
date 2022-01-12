@@ -20,9 +20,6 @@ use app\modules\review\models\Goal;
         'exportColumns' => Goal::getExportColumn(),
         'emptyCell' => '',
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
             'id',

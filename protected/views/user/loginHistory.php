@@ -18,9 +18,6 @@ use app\models\User;
     echo TGridView::widget([
         'id' => 'login-history-ajax-grid-view',
         'dataProvider' =>  new ActiveDataProvider(['query' => $model->getLoginHistory()]),
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
             'id',

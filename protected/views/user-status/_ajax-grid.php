@@ -35,9 +35,6 @@ if (User::hasDepartment('HR') || User::isAdmin()) {
         'id' => 'user-status-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 

@@ -18,9 +18,6 @@ use yii\widgets\Pjax;
         'id' => 'feedback-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             'month_year:date',

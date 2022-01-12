@@ -19,9 +19,6 @@ use yii\widgets\Pjax;
         'id' => 'user-status-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             'date:date',

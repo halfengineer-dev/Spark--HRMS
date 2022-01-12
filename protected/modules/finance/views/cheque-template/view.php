@@ -32,9 +32,6 @@
                echo \app\components\TDetailView::widget([
                    'id' => 'cheque-template-detail-view',
                    'model' => $model,
-                   'options' => [
-                       'class' => 'table table-bordered'
-                   ],
                    'attributes' => [
                        'id',
                        /*'title',*/

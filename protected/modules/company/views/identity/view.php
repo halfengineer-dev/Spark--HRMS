@@ -27,7 +27,6 @@
                <?php echo \app\components\TDetailView::widget([
                   'id'	=> 'identity-detail-view',
                      'model' => $model,
-                     'options'=>['class'=>'table table-bordered'],
                      'attributes' => [
                          'id',
                          //'registration_no',

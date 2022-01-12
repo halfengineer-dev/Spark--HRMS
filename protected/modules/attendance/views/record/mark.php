@@ -81,9 +81,6 @@ echo TGridView::widget([
     'dataProvider' => $searchModel->searchAttendance(Yii::$app->request->queryParams),
     'filterModel' => $searchModel,
     'layout' => '{summary}{items}{pager}',
-    'tableOptions' => [
-        'class' => 'table table-bordered'
-    ],
     'columns' => [
         'id',
         [

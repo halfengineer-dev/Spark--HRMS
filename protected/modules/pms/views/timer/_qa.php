@@ -8,9 +8,6 @@ echo TGridView::widget([
     'id' => 'timer-grid-view',
     'dataProvider' => $dataProvider,
     'filterModel' => $searchModel,
-    'tableOptions' => [
-        'class' => 'table table-bordered'
-    ],
     'showFooter' => ($dataProvider->getCount() != 0) ? true : false,
     'footerRowOptions' => [
         'style' => 'font-weight:bold;color:#7744ff;font-size:120%'

@@ -22,9 +22,6 @@ use yii\widgets\Pjax;
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'showFooter' => true,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'footerRowOptions' => [
             'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
         ],

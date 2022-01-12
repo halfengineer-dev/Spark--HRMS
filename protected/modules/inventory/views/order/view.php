@@ -29,9 +29,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 echo \app\components\TDetailView::widget([
         'id' => 'order-detail-view',
         'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
         'attributes' => [
             'id',
             // 'detail',

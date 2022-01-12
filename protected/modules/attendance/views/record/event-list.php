@@ -94,9 +94,6 @@ $form = TActiveForm::begin([
                 ];
             }
         },
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
             [

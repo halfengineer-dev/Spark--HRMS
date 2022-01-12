@@ -38,9 +38,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
         'id' => 'project-status-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             [

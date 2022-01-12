@@ -41,9 +41,6 @@ $this->params['breadcrumbs'][] = (string) $model;
     echo \app\components\TDetailView::widget([
         'id' => 'feed-detail-view',
         'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered table-striped'
-        ],
         'attributes' => [
             'id',
             [

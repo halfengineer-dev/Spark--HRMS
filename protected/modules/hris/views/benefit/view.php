@@ -37,9 +37,6 @@ $this->params['breadcrumbs'][] = (string) $model;
         'id' => 'benefit-detail-view',
         'columns' => 2,
         'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
         'attributes' => [
             'id',
             'title',

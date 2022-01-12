@@ -25,9 +25,6 @@ if (! empty($menu))
         'id' => 'wfh-request-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
 
             'id',

@@ -94,10 +94,6 @@ $this->params['breadcrumbs'][] = [
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'enableRowClick' => false,
-
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             'id',
             [

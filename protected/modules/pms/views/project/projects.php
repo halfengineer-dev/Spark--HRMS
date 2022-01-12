@@ -18,9 +18,6 @@ use yii\bootstrap\Progress;
         'summary' => false,
         'dataProvider' => $dataProvider,
         'filterModel' => false,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'columns' => [
             [
                 'label' => 'Projects',

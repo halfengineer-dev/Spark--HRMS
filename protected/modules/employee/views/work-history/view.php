@@ -19,7 +19,6 @@
          <?php echo \app\components\TDetailView::widget([
             'id'	=> 'work-history-detail-view',
                'model' => $model,
-               'options'=>['class'=>'table table-bordered'],
                'attributes' => [
                    'id',
                    'company_name',

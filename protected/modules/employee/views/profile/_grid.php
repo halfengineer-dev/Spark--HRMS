@@ -21,9 +21,6 @@ use app\modules\employee\models\Profile;
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'exportable' => true,
-        'tableOptions' => [
-            'class' => 'table table-bordered'
-        ],
         'exportColumns' => Profile::getExportColumn(),
         'columns' => [
             'id',
