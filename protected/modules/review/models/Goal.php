@@ -1395,14 +1395,14 @@ class Goal extends \app\components\TActiveRecord
                 'label' => 'Appraisal Month',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return date('F', strtotime('+1 month', strtotime($data->end_date)));
+                    return date('Y-m', strtotime('+1 month', strtotime($data->end_date)));
                 }
             ],
             [
                 'label' => 'Last Increment',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return date('F', strtotime($data->getUserLastPackageMonth()));
+                    return date('Y-m', strtotime($data->getUserLastPackageMonth()));
                 }
             ],
             [
@@ -1412,6 +1412,13 @@ class Goal extends \app\components\TActiveRecord
                     return $data->user->getExperience();
                 }
             ],
+            [
+                'label' => 'Current Experience',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->user->getCurrentExperience();
+                }
+                ],
             [
                 'attribute' => 'final_rating',
                 'format' => 'raw',

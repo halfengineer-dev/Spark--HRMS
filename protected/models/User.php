@@ -252,6 +252,21 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      *
      * @return string
      */
+    public function getCurrentExperience()
+    {
+        if (! isset($this->profile)) {
+            return null;
+        }
+        $current = date_diff(date_create($this->profile->joining_date), date_create(date('Y-m-d')));
+
+        return $current->y . " Years " . $current->m . ' months';
+    }
+
+    /**
+     * Returns the total experience of users
+     *
+     * @return string
+     */
     public function getExperience()
     {
         if (! isset($this->profile)) {

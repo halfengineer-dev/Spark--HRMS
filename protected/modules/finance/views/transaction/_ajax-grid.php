@@ -43,7 +43,7 @@ if (! empty($menu))
 				],*/
             'remarks',
             /* 'response:html',*/
-            /* 'transaction',*/
+             'transaction',
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,

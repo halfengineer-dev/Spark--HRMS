@@ -37,13 +37,13 @@ use yii\widgets\Pjax;
                 'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'amount'
             ],
-            [
+            /*[
                 'attribute' => 'currency_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('currency_id');
                 }
-            ],
+            ],*/
             [
                 'attribute' => 'bank_id',
                 'format' => 'raw',
@@ -53,7 +53,7 @@ use yii\widgets\Pjax;
             ],
             'remarks',
             /*'response:html',*/
-            /* 'transaction',*/
+             'transaction',
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
