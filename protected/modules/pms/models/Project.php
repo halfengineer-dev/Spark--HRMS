@@ -181,7 +181,6 @@ class Project extends \app\components\TActiveRecord
     public static function getClientOptions()
     {
         return ArrayHelper::map(Client::findActive()->orderBy('name ASC')->all(), 'id', 'name');
-        
     }
 
     public static function getTypeOptions()
@@ -688,7 +687,7 @@ class Project extends \app\components\TActiveRecord
 
         if ($date) {
             $query->onCondition([
-                '>',
+                '>=',
                 'date',
                 date('Y-m-d', strtotime($date))
             ]);

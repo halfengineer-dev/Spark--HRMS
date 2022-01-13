@@ -20,9 +20,9 @@ use app\modules\pms\models\ClientStatus;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\search\ClientStatus as ClientStatusSearch;
 use Yii;
+use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\Html;
 
 /**
  * ClientStatusController implements the CRUD actions for ClientStatus model.
@@ -134,13 +134,23 @@ class ClientStatusController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id, $date = null)
     {
         $model = new ClientStatus();
         $model->loadDefaultValues();
         $model->state_id = ClientStatus::STATE_SUBMITTED;
         $model->project_id = $id;
+
         $model->date = date('Y-m-d');
+        if ($date) {
+            $model->date = $date;
+        }
+
+        $query = $model->project->getProjectStatusesSince($model->date);
+        $model->content = \yii::$app->view->renderFile('@app/modules/pms/template/client-status.php', [
+            'query' => $query
+        ]);
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class
