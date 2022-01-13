@@ -85,11 +85,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
 
 			<ul class="nav nav-tabs">
 				<li <?php if($duration == '1'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['pc', 'duration' => '1','company_id'=> $company_id,'date'=> $date])?>">Daily</a></li>
+					href="<?=Url::to(['pc', 'duration' => '1','company_id'=> $company_id])?>">Daily</a></li>
 				<li <?php if($duration == '7'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['pc', 'duration' => '7','company_id'=> $company_id,'date'=> $date])?>">Weekly</a></li>
+					href="<?=Url::to(['pc', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
 				<li <?php if($duration == '30'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['pc', 'duration' => '30','company_id'=> $company_id,'date'=> $date])?>">Monthly</a></li>
+					href="<?=Url::to(['pc', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
 
 			</ul>
 
