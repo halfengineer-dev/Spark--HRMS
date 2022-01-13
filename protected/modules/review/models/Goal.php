@@ -1307,7 +1307,7 @@ class Goal extends \app\components\TActiveRecord
     {
         $package = Package::find()->where([
             'employee_id' => $this->user_id,
-            'state_id' => Package::STATE_DELETED
+            'state_id' => Package::STATE_ACTIVE
         ])
             ->orderBy('effective_from_date DESC')
             ->one();
@@ -1366,10 +1366,12 @@ class Goal extends \app\components\TActiveRecord
     public static function getExportColumn()
     {
         return [
+
             [
                 'class' => 'yii\grid\SerialColumn',
                 'header' => '<a>S.No.<a/>'
             ],
+            'id',
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',
@@ -1395,14 +1397,14 @@ class Goal extends \app\components\TActiveRecord
                 'label' => 'Appraisal Month',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return date('Y-m', strtotime('+1 month', strtotime($data->end_date)));
+                    return date('Y-m', strtotime('+21 day', strtotime($data->end_date)));
                 }
             ],
             [
                 'label' => 'Last Increment',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return date('Y-m', strtotime($data->getUserLastPackageMonth()));
+                    return date('Y-m', strtotime($data->start_date));
                 }
             ],
             [
@@ -1416,9 +1418,9 @@ class Goal extends \app\components\TActiveRecord
                 'label' => 'Current Experience',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->user->getCurrentExperience();
+                    return $data->user->getCurrentExperience();
                 }
-                ],
+            ],
             [
                 'attribute' => 'final_rating',
                 'format' => 'raw',
