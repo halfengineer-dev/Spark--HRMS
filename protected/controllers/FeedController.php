@@ -235,11 +235,16 @@ class FeedController extends TController
 
     public function actionModule($id)
     {
-        $dataProvider = Feed::getRecentFeedsWhere([
-            'like',
-            'model_type',
-            $id
-        ]);
+        $conditions = [];
+
+        if ($id != Yii::$app->id) {
+            $conditions = [
+                'like',
+                'model_type',
+                $id
+            ];
+        }
+        $dataProvider = Feed::getRecentFeedsWhere($conditions);
         return $this->render('more', [
             'dataProvider' => $dataProvider
         ]);

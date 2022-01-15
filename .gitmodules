@@ -91,3 +91,6 @@
 [submodule "protected/modules/target"]
 	path = protected/modules/target
 	url = http://192.168.10.21/yii2/modules/target.git
+[submodule "protected/modules/checklist"]
+	path = protected/modules/checklist
+	url = http://192.168.10.21/yii2/modules/checklist.git
