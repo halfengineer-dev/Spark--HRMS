@@ -30,7 +30,8 @@ class ICICIbankApi extends Component
         'a94887ad0abb4d24b915d7932eb90663' // UAT
     ];
 
-    public $endpoint = 'https://api.icicibank.com:8443';// 'https://apibankingone.icicibank.com';
+    // public $endpoint = 'https://api.icicibank.com:8443';
+    public $endpoint = 'https://apibankingone.icicibank.com';
 
     public $header;
 
