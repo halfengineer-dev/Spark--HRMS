@@ -548,6 +548,15 @@ class My extends \app\components\TActiveRecord
         return true;
     }
 
+    public function isAllowed()
+    {
+        if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
+            return true;
+        }
+
+        return parent::isAllowed();
+    }
+
     public function asJson($with_relations = false)
     {
         $json = [];
