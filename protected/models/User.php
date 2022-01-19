@@ -2374,14 +2374,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $query = self::find();
         for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
-            $month = $date->format('Y-m');
-
+            $year = $date->format('Y');
+            $month = $date->format('m');
+            
             $query->where([
-                'like',
-                $dateAttribute,
-                $month
+                "MONTH($dateAttribute)" => $month,
+                "YEAR($dateAttribute)" => $year
             ]);
-
+          
             if ($created_by_id !== null) {
                 $query->andWhere([
                     'created_by_id' => $created_by_id
