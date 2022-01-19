@@ -97,7 +97,7 @@ abstract class TBaseController extends Controller
                 'id' => 'back_btn'
             );
         }
-        
+
         // checks if local access control file exists
         $access = $this->checkLocalAccess();
         if ($access) {
@@ -110,10 +110,10 @@ abstract class TBaseController extends Controller
                 'rules' => $access
             ]);
         }
-        
+
         return parent::beforeAction($action);
     }
-    
+
     public function checkLocalAccess()
     {
         $class = '\\app\\access\\' . $this->module->id . '\\' . ucfirst($this->id);
@@ -122,7 +122,6 @@ abstract class TBaseController extends Controller
         }
         return null;
     }
-    
 
     public static function addmenu($label, $link, $icon, $visible = null, $list = null)
     {
@@ -187,7 +186,6 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Logger'), '//logger/log/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Security'), '//security/rule/', 'retweet', (User::isAdmin())),
                 self::addMenu(Yii::t('app', 'Emails'), '//email-queue/', 'envelope', (User::isAdmin()))
             ]),
             'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::isAdmin(), [
@@ -385,32 +383,36 @@ abstract class TBaseController extends Controller
             ]);
         }
 
-        if (yii::$app->hasModule('emailreader')) {
-            $nav_left['emailreader'] = self::addMenu(\Yii::t('app', 'Emails'), '#', 'key ', User::hasRankGreaterThan(9000), [
-                self::addMenu(Yii::t('app', 'Home'), '//emailreader', 'envelope-o', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Accounts'), '//emailreader/admin/email-account/', 'envelope-o', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Inbox'), '//emailreader/admin/email/', 'envelope', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Rules'), '//emailreader/admin/rule/', 'rub', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Rule History'), '//emailreader/admin/rule-history/', 'retweet', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Email Templates'), '//emailreader/admin/email-template/', 'envelope-o', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Outgoing Servers'), '//emailreader/outgoing-server/', 'envelope-o', User::hasRankGreaterThan(9000))
-            ]);
-        }
-
         if (yii::$app->hasModule('helpdesk'))
             $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
 
         if (User::isAdmin()) {
+            if (yii::$app->hasModule('emailreader')) {
+                $nav_left['emailreader'] = self::addMenu(\Yii::t('app', 'Emails'), '#', 'key ', User::hasRankGreaterThan(9000), [
+                    self::addMenu(Yii::t('app', 'Home'), '//emailreader', 'envelope-o', User::hasRankGreaterThan(9000)),
+                    self::addMenu(Yii::t('app', 'Accounts'), '//emailreader/admin/email-account/', 'envelope-o', User::hasRankGreaterThan(9000)),
+                    self::addMenu(Yii::t('app', 'Inbox'), '//emailreader/admin/email/', 'envelope', User::hasRankGreaterThan(9000)),
+                    self::addMenu(Yii::t('app', 'Rules'), '//emailreader/admin/rule/', 'rub', User::hasRankGreaterThan(9000)),
+                    self::addMenu(Yii::t('app', 'Rule History'), '//emailreader/admin/rule-history/', 'retweet', User::hasRankGreaterThan(9000)),
+                    self::addMenu(Yii::t('app', 'Email Templates'), '//emailreader/admin/email-template/', 'envelope-o', User::hasRankGreaterThan(9000)),
+                    self::addMenu(Yii::t('app', 'Outgoing Servers'), '//emailreader/outgoing-server/', 'envelope-o', User::hasRankGreaterThan(9000))
+                ]);
+            }
             if (yii::$app->hasModule('seo'))
                 $nav_left['seo'] = \app\modules\seo\Module::subNav();
             if (yii::$app->hasModule('mailer'))
                 $nav_left['mailer'] = \app\modules\mailer\Module::subNav();
-            if (yii::$app->hasModule('rbac'))
+            if (yii::$app->hasModule('rbac')) {
                 $nav_left['rbac'] = \app\modules\rbac\Module::subNav();
-            if (yii::$app->hasModule('workflow'))
+            }
+            if (yii::$app->hasModule('workflow')) {
                 $nav_left['workflow'] = \app\modules\workflow\Module::subNav();
+            }
             if (yii::$app->hasModule('deployer')) {
                 $nav_left['deployer'] = \app\modules\deployer\Module::subNav();
+            }
+            if (yii::$app->hasModule('security')) {
+                $nav_left['security'] = \app\modules\security\Module::subNav();
             }
         }
         // if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
