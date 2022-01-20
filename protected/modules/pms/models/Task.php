@@ -544,7 +544,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
-        ])->cache();
+        ]);
     }
 
     /**
