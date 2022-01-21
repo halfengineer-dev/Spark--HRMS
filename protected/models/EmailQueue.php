@@ -74,21 +74,13 @@ class EmailQueue extends \app\components\TEmailQueue
 
     public function getMailer()
     {
-        $mailer = Yii::$app->cache->get($this->from_email);
-        if ($mailer) {
-            return $mailer;
-        }
-
-        $mailer = \Yii::$app->mailer;
-
         $emailAccount = OutgoingServer::findByEmail($this->from_email);
-
+        
         if (isset($emailAccount)) {
-
-            $mailer = $emailAccount->getMailer();
-            Yii::$app->cache->set($this->from_email, $mailer);
+            
+            return $emailAccount->getMailer();
         }
-        return $mailer;
+        return \Yii::$app->mailer;
     }
 
     public function handleArgs($args = [])
