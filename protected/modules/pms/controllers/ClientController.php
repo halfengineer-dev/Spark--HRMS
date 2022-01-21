@@ -52,20 +52,20 @@ class ClientController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
-                     ],
-                     [
-                            'actions' => [
-                                'add',
-                                'view',
-                                'ajax'
-                            ],
-                            'allow' => true,
-                            'matchCallback' => function () {
+                    ],
+                    [
+                        'actions' => [
+                            'add',
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
                             return User::hasRankGreaterThan(10000);
-                            }
-                     ]
+                        }
+                    ]
                 ]
             ]
         ];
@@ -199,9 +199,8 @@ class ClientController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post)) {
-            // $model->country = $post['Client']['country'];
-            $model->save();
+
+        if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
