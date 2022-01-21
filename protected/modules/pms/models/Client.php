@@ -123,12 +123,10 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->created_by_id)) {
-                $this->created_by_id = User::getCurrentUser();
-            }
-            // if (empty($this->created_on)) {
+
+            $this->created_by_id = User::getCurrentUser();
+
             $this->created_on = date('Y-m-d H:i:s');
-            // }
         } else {}
         return parent::beforeValidate();
     }
