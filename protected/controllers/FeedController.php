@@ -239,7 +239,7 @@ class FeedController extends TController
 
         if ($id != Yii::$app->id) {
             $conditions = [
-                'like',
+                '=',
                 'model_type',
                 $id
             ];

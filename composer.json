@@ -25,7 +25,6 @@
 	"require" : {
 		"php" : ">=7.4.0",
 		"yiisoft/yii2" : "*",
-		"yiisoft/yii2-swiftmailer" : "*",
 		"yiisoft/yii2-jui" : "*",
 		"yiisoft/yii2-imagine" : "*",
 		"yiisoft/yii2-bootstrap4" : "*",
@@ -48,20 +47,24 @@
 		"kartik-v/yii2-widget-timepicker" : "dev-master",
 		"kartik-v/yii2-widget-fileinput" : "*",
 		"kartik-v/yii2-widget-select2" : "*",
-		"zrashwani/arachnid" : "*",
-		"spatie/http-status-check" : "*",
 		"adldap2/adldap2" : "*",
-		"sjaakp/yii2-telex" : "*"	},
+		"sjaakp/yii2-telex" : "*",
+		"borales/yii2-phone-input" : "*",
+		"yiisoft/yii2-symfonymailer" : "*"
+		},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
 		"yiisoft/yii2-gii" : "*",
-		"yiisoft/yii2-faker" : "*",
-		"guzzlehttp/guzzle" : "*",
-		"codeception/codeception" : "*"
+		"yiisoft/yii2-faker" : "*"
 	},
 	"repositories" : [{
 			"type" : "composer",
 			"url" : "https://asset-packagist.org"
 		}
-	]
+	],
+	"config": {
+		"allow-plugins": {
+			"yiisoft/yii2-composer": true
+		}
+	}
 }
