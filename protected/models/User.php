@@ -1882,11 +1882,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function hasDepartment($name)
     {
-        $user = Yii::$app->user->identity;
-        $department = Department::findByTitle($name);
-
         if (User::isAdmin())
             return true;
+
+        $user = Yii::$app->user->identity;
+        $department = Department::findByTitle($name);
 
         if ($user == null)
             return false;
@@ -1894,9 +1894,19 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($department == null)
             return false;
 
-        if ($user->department->id == $department->id)
-            return true;
-        return false;
+        return ($user->department->id == $department->id);
+    }
+
+    public static function hasAccess($rank, $department = '*', $any = false)
+    {
+        $outRank = self::hasRankGreaterThan($rank);
+
+        $outDepartment = $department != '*' ? self::hasDepartment($department) : true;
+
+        if ($any) {
+            return $outRank || $outDepartment;
+        }
+        return $outRank && $outDepartment;
     }
 
     public function sendTimerReminder()
@@ -1963,12 +1973,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function isPresentToday()
     {
-        $model = Record::find()
-            ->where([
+        $model = Record::find()->where([
             'user_id' => $this->id,
             'DATE(`day`)' => date('Y-m-d')
-        ])
-            ->one();
+        ])->one();
         if ($model != null) {
             return $model->getState();
         } else {
@@ -2376,12 +2384,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $date->modify('+1 months');
             $year = $date->format('Y');
             $month = $date->format('m');
-            
+
             $query->where([
                 "MONTH($dateAttribute)" => $month,
                 "YEAR($dateAttribute)" => $year
             ]);
-          
+
             if ($created_by_id !== null) {
                 $query->andWhere([
                     'created_by_id' => $created_by_id

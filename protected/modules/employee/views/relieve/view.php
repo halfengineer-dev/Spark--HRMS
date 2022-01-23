@@ -77,6 +77,7 @@ echo UserAction::widget([
 			<div class="relieve-panel">
             <?php
             $this->context->startPanel();
+            $this->context->addPanel('Salary', 'salary', 'SalarySheet', $model /* ,null,true */);
             $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 

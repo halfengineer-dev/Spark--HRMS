@@ -68,7 +68,8 @@ class RelieveController extends TController
                             'feedback',
                             'select-account',
                             'send-email',
-                            'clearance-overdue'
+                            'clearance-overdue',
+                            'underclearance'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -184,6 +185,61 @@ class RelieveController extends TController
         ]);
         $this->updateMenuItems($searchModel);
         return $this->render('clearance-overdue', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionSettlement($id)
+    {
+        $model = $this->findModel($id);
+
+        if (! $model->settlement()) {
+            throw new NotFoundHttpException('The requested employee does not exist.');
+        }
+        $this->updateMenuItems($model);
+        return $this->redirect($model->getUrl());
+    }
+
+    public function actionUnderclearance()
+    {
+        if (\yii::$app->request->isPost) {
+            $ids = \yii::$app->request->post('ids');
+            if (is_array($ids)) {
+                $query = Relieve::find()->where([
+                    'in',
+                    'id',
+                    $ids
+                ]);
+                foreach ($query->each() as $exit) {
+                    $exit->settlement();
+                }
+            }
+            return 1;
+        }
+        $searchModel = new RelieveSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'r.type_id' => RelieveSearch::TYPE_FORMAL
+        ]);
+        $dataProvider->query->andWhere([
+            'AND',
+            [
+                '<',
+                'DATE(r.settlement_date)',
+                date('Y-m-d')
+            ],
+            [
+                'in',
+                'r.state_id',
+                [
+                    Relieve::STATE_UNDERCLEARANCE
+                ]
+            ]
+        ]);
+        $this->updateMenuItems($searchModel);
+        return $this->render('underclearance', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
@@ -506,7 +562,11 @@ class RelieveController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-
+                        $this->menu['settlement'] = [
+                            'label' => '<span class="glyphicon glyphicon-usd"></span>',
+                            'title' => Yii::t('app', 'Settlement'),
+                            'url' => $model->getUrl('settlement')
+                        ];
                         $this->menu['send-email'] = [
                             'label' => '<span class="glyphicon glyphicon-send"></span> Email',
                             'title' => Yii::t('app', 'Send Confirmation Email'),

@@ -17,6 +17,8 @@ use Yii;
 use yii\httpclient\Client;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+use app\modules\payroll\models\SalarySheet;
+use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_employee_relieve".
@@ -78,7 +80,7 @@ class Relieve extends \app\components\TActiveRecord
     const STATE_EXIT = 4;
 
     const STATE_UNDERCLEARANCE = 5;
-    
+
     const STATE_NOTICE_PERIOD = 6;
 
     const TYPE_FORMAL = 0;
@@ -219,7 +221,8 @@ class Relieve extends \app\components\TActiveRecord
                     'employee_id',
                     'type_id',
                     'state_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'settlement_amount'
                 ],
                 'integer'
             ],
@@ -242,7 +245,6 @@ class Relieve extends \app\components\TActiveRecord
             [
                 [
                     'title',
-                    'settlement_amount',
                     'settlement_mode',
                     'reference_no'
                 ],
@@ -356,7 +358,11 @@ class Relieve extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        $relations['employee_id'] = [
+            'salary',
+            'SalarySheet',
+            'employee_id'
+        ];
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -594,5 +600,49 @@ class Relieve extends \app\components\TActiveRecord
             }
         }
         return $user->profile->designation;
+    }
+
+    public function getSalary()
+    {
+        $query = SalarySheet::find()->where([
+            'employee_id' => $this->employee_id,
+            'state_id' => SalarySheet::STATE_ACTIVE
+            // 'type_id' => SalarySheet::TYPE_HOLD
+        ]);
+        $query->orderBy('id DESC');
+
+        return $query;
+    }
+
+    public function settlement()
+    {
+        if ($this->type_id == self::TYPE_INFORMAL) {
+            return false;
+        }
+        $salary = $this->getSalary()->one();
+        if (! $salary) {
+            // Nothing to settle
+            $this->state_id = self::STATE_EXIT;
+            $this->conclusion = "Nothing to settle";
+            $this->updateHistory($this->conclusion);
+            if (! $this->save()) {
+                VarDumper::dump($this->errors);
+                exit();
+            }
+            return true;
+        }
+        $transfer = $salary->transfer();
+        if ($transfer) {
+            $this->settlement_amount = $transfer->amount;
+            $this->state_id = self::STATE_EXIT;
+            $this->conclusion = "Final Settlement amount : " . $transfer->amount . " transfered to bank :" . $transfer->bank_account;
+            $this->updateHistory($this->conclusion);
+            if (! $this->save()) {
+                VarDumper::dump($this->errors);
+                exit();
+            }
+        }
+
+        return true;
     }
 }
