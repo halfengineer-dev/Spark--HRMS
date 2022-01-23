@@ -11,14 +11,14 @@
  */
 namespace app\base;
 
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Client;
 use Yii;
 use yii\helpers\StringHelper;
 use yii\web\Controller;
 use yii\web\HttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
 
 abstract class TBaseController extends Controller
 {
@@ -84,6 +84,12 @@ abstract class TBaseController extends Controller
             }
         }
 
+        if (Yii::$app->hasModule('security')) {
+            if (! Yii::$app->getModule('security')->ipAccessAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page outside office.'));
+            }
+        }
+
         if (\Yii::$app->controller->route != '/dashboard/index') {
 
             $this->menu[] = array(
@@ -127,6 +133,7 @@ abstract class TBaseController extends Controller
     {
         if (! $visible)
             return null;
+
         $item = [
             'label' => '<i
 							class="fa fa-' . $icon . '"></i> <span>' . $label . '</span>',
@@ -134,6 +141,9 @@ abstract class TBaseController extends Controller
                 $link
             ]
         ];
+        $item['visible'] = $visible;
+        // $item['visible'] = Yii::$app->authManager->isAllowedRoute($link) && $visible;
+
         if ($list != null) {
             $item['options'] = [
                 'class' => 'menu-list nav-item'
@@ -145,6 +155,16 @@ abstract class TBaseController extends Controller
     }
 
     public function renderNav()
+    {
+        if (YII_ENV == 'dev') {
+            return $this->renderNavUpdate();
+        }
+        return Yii::$app->cache->getOrSet('menu_user_id_' . Yii::$app->user->id, function () {
+            return $this->renderNavUpdate();
+        });
+    }
+
+    public function renderNavUpdate()
     {
         $nav_left = [
             'Dashboard' => self::addMenu(Yii::t('app', 'Dashboard'), '//dashboard/index', 'dashboard', true),
@@ -273,15 +293,18 @@ abstract class TBaseController extends Controller
             self::addMenu(Yii::t('app', 'Assignments'), '//pms/report/assignment', 'list', User::hasRankGreaterThan(5000)),
             self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/report/ticket', 'ticket', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Assets'), '//asset/report/', 'folder', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'folder-open', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Clearance Overdue'), '//employee/relieve/clearance-overdue', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000))
+            self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'folder-open', User::isAdmin())
         ]);
 
         if (yii::$app->hasModule('hris')) {
             $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'clipboard ', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Profiles'), '//employee/profile', 'user', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Users Pending For Confirmation'), '//employee/profile/user-confirmation', 'users', User::hasDepartment("HR") || User::isAdmin()),
+
+                self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Clearance Overdue'), '//employee/relieve/clearance-overdue', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
+                self::addMenu(Yii::t('app', 'UnderClearance'), '//employee/relieve/underclearance', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
+                
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
@@ -302,7 +325,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Benefits'), '//hris/benefit', 'plus-square', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Benefits'), '//hris/benefit/active', 'plus-square', User::hasRankGreaterThan(100) && ! User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Claims'), '//hris/claim', 'check', ! User::isGuest()),
-                self::addMenu(Yii::t('app', 'Insurance Users'), '//employee/package/insurance-users', 'money', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Insurance Users'), '//employee/package/insurance-users', 'money', User::hasAccess(1000, 'HR')),
                 self::addMenu(Yii::t('app', 'Fine'), '//hris/fine', 'circle-thin', ! User::isGuest()),
                 self::addMenu(Yii::t('app', 'Categories'), '//announcement/category', 'list-ul', User::isAdmin())
             ]);
