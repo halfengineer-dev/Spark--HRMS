@@ -76,6 +76,15 @@ class RelieveController extends TController
                             'HR',
                             'Directors'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'settlement'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasDepartment('HR') && User::hasRankGreaterThan(5000);
+                        }
                     ]
                 ]
             ]
