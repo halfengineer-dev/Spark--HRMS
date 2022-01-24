@@ -53,11 +53,12 @@ class Template extends \app\components\TActiveRecord
         return [
             "HR",
             "Business",
-            "Offer Letter",
+            'Confirmation',
             "Appointment",
             "Appraisal",
             "Warning",
             "Termination",
+            'Settlement',
             "Others"
         ];
     }
@@ -73,6 +74,8 @@ class Template extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
+    
+    const TYPE_HR = 0;
 
     public static function getStateOptions()
     {

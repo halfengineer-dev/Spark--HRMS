@@ -72,8 +72,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Send');
         'class' => 'btn btn-primary'
     ]);
 
-    $searchModel = new TemplateSearch();
-    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
     $uId = $model->id;
     echo TGridView::widget([
@@ -93,6 +91,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Send');
                 }
             ],
             [
+                'attribute' => 'type_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
+            [
 
                 'class' => 'yii\grid\ActionColumn',
                 'header' => 'Actions',
@@ -107,13 +112,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Send');
                         ]);
                     }
                 ],
-                'urlCreator' => function ($action, $model, $key, $index) use ($uId) {
+                'urlCreator' => function ($action, $model, $key, $index) use ($uId, $t) {
                     if ($action === 'view') {
                         $url = Url::toRoute([
                             '/' . $this->context->route,
                             'id' => $uId,
                             'eid' => 1,
-                            't' => $model->id
+                            't' => $model->type_id,
+                            'template_id' => $model->id
                         ]);
                         return $url;
                     }

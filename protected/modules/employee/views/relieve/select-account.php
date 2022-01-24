@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use yii\helpers\Html;
 use app\modules\employee\models\Relieve;
+use app\modules\employee\models\Template;
 
 /* @var $this yii\web\View */
 
@@ -40,7 +41,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Send');
     <div class="col-md-6 offset-md-3">
         <?php echo $form->field($reply, 'emailAccount')->dropDownList($reply->getEmailList()) ?>
         
-        <?php echo $form->field($reply, 'template_id')->dropDownList(Relieve::getTemplateOptions(),['prompt' => ''])?>
+        <?php echo $form->field($reply, 'template_id')->dropDownList(Template::getTypeOptions(),['prompt' => ''])->label('Template Type')?>
  <div class="form-group text-center">
          <?= Html::submitButton(Yii::t('app', 'Next') , ['id'=> 'interview-form-submit', 'btn btn-success' ]) ?>
     </div>
