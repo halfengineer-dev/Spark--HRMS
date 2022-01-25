@@ -179,19 +179,9 @@ class RelieveController extends TController
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
-            'AND',
-            [
-                '<',
-                'DATE(r.settlement_date)',
-                date('Y-m-d')
-            ],
-            [
-                'not in',
-                'r.state_id',
-                [
-                    Relieve::STATE_EXIT
-                ]
-            ]
+            '<',
+            'DATE(r.settlement_date)',
+            date('Y-m-d')
         ]);
         $this->updateMenuItems($searchModel);
         return $this->render('clearance-overdue', [
