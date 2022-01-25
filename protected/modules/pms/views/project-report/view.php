@@ -3,7 +3,6 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ProjectReport */
-
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Pms'),
     'url' => [
@@ -18,76 +17,77 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = (string) $model;
 ?>
-
 <div class="wrapper">
 	<div class="card">
-
 		<div class="project-report-view">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
-       </div>
+         <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+      </div>
 	</div>
-
 	<div class="card">
 		<div class="card-body">
-    <?php
+         <?php
 
-echo \app\components\TDetailView::widget([
-        'id' => 'project-report-detail-view',
-        'model' => $model,
-        'attributes' => [
-            'id',
-            'title',
+        echo \app\components\TDetailView::widget([
+            'id' => 'project-report-detail-view',
+            'model' => $model,
+            'attributes' => [
+                'id',
+            /*'title',*/
             /*'content:html',*/
             'learnings:html',
-            [
-                'attribute' => 'type_id',
-                'value' => $model->getType()
-            ],
+                [
+                    'attribute' => 'type_id',
+                    'value' => $model->getType()
+                ],
+            /*[
+			'attribute' => 'state_id',
+			'format'=>'raw',
+			'value' => $model->getStateBadge(),],*/
             'show_in_portfolio:boolean',
-            'demo_links:html',
-            [
-                'attribute' => 'project_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id' , true)
-            ],
-            'created_on:datetime',
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('created_by_id')
+                'demo_links:html',
+                'comment',
+                'next_action',
+                [
+                    'attribute' => 'current_status_id',
+                    'format' => 'raw',
+                    'value' => $model->getCurrentStatus()
+                ],
+                [
+                    'attribute' => 'project_id',
+                    'format' => 'raw',
+                    'value' => $model->getRelatedDataLink('project_id')
+                ],
+                'created_on:datetime',
+                [
+                    'attribute' => 'created_by_id',
+                    'format' => 'raw',
+                    'value' => $model->getRelatedDataLink('created_by_id')
+                ]
             ]
-        ]
-    ])?>
+        ])?>
+         <?php  echo $model->content;?>
+      <h5>Performance</h5>   
+         <?php  echo $model->performance;?>
+         <?php
 
-
-<?php  echo $model->content;?>
-
-<?php
-
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
-
-		</div>
+        echo UserAction::widget([
+            'model' => $model,
+            'attribute' => 'state_id',
+            'states' => $model->getStateOptions()
+        ]);
+        ?>
+      </div>
 	</div>
-
 	<div class="card">
 		<div class="card-body">
 			<div class="project-report-panel">
-
-<?php
-$this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-
-$this->context->endPanel();
-?>
-				</div>
+            <?php
+            $this->context->startPanel();
+            $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+            $this->context->endPanel();
+            ?>
+         </div>
 		</div>
 	</div>
-
-<?php echo CommentsWidget::widget(['model'=>$model]); ?>
-
+      <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 </div>

@@ -465,10 +465,14 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project_report` (
   `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `learnings` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `type_id` int(11) NOT NULL DEFAULT '0',
-  `state_id` int(11) NOT NULL DEFAULT '0',
+  `type_id` int(11) NOT NULL DEFAULT '0', /* Success, Progress, Closure, Failure*/
+  `state_id` int(11) NOT NULL DEFAULT '0', 
   `show_in_portfolio` tinyint(1) NOT NULL DEFAULT '1',
   `demo_links` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `performance` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `comment` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `next_action` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `current_status_id` int(11) NOT NULL DEFAULT '0', /* High Risk,Smooth, Warning,Normal,Good,Dispute,Client not-responding,5-star Raring*/
   `project_id` int(11) NOT NULL,  
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,

@@ -1,10 +1,10 @@
 <?php
-use app\components\TActiveForm;
+use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use yii\helpers\Html;
+use app\components\TActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ProjectReport */
-
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Pms'),
     'url' => [
@@ -19,98 +19,87 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = (string) $model;
 ?>
-
 <div class="wrapper">
 	<div class="card">
-	
 		<div class="project-report-view card-body">
-             <h4 class="text-danger">Are you sure you want to delete this item? All related data is
-                deleted</h4>
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<h4 class="text-danger">Are you sure you want to delete this item?
+				All related data is deleted</h4>
+         <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
       </div>
 	</div>
 	<div class="card">
 		<div class="card-body">
-    <?php
+         <?php
 
-echo \app\components\TDetailView::widget([
-        'id' => 'project-report-detail-view',
-        'model' => $model,
-        'options' => [
-            'class' => 'table table-bordered'
-        ],
-        'attributes' => [
-            'id',
-            'title',
+        echo \app\components\TDetailView::widget([
+            'id' => 'project-report-detail-view',
+            'model' => $model,
+            'options' => [
+                'class' => 'table table-bordered'
+            ],
+            'attributes' => [
+                'id',
+            /*'title',*/
             /*'content:html',*/
             'learnings:html',
-            [
-                'attribute' => 'type_id',
-                'value' => $model->getType()
-            ],
-            [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'value' => $model->getStateBadge()
-            ],
+                [
+                    'attribute' => 'type_id',
+                    'value' => $model->getType()
+                ],
+            /*[
+			'attribute' => 'state_id',
+			'format'=>'raw',
+			'value' => $model->getStateBadge(),],*/
             'show_in_portfolio:boolean',
-            'demo_links:html',
-            [
-                'attribute' => 'project_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id')
-            ],
-            'created_on:datetime',
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('created_by_id')
+                'demo_links:html',
+                'performance:html',
+                'comment',
+                'next_action',
+                [
+                    'attribute' => 'current_status_id',
+                    'format' => 'raw',
+                    'value' => $model->getStateBadge()
+                ],
+                [
+                    'attribute' => 'project_id',
+                    'format' => 'raw',
+                    'value' => $model->getRelatedDataLink('project_id')
+                ],
+                'created_on:datetime',
+                [
+                    'attribute' => 'created_by_id',
+                    'format' => 'raw',
+                    'value' => $model->getRelatedDataLink('created_by_id')
+                ]
             ]
-        ]
-    ])?>
-
-
-<?php  echo $model->content;?>
+        ])?>
+         <?php  echo $model->content;?>
 
 <?php
 $form = TActiveForm::begin([
-
-    'id' => 'project-report-form'
+    'id' => 'project-report-form',
+    'options' => [
+        'class' => 'row'
+    ]
 ]);
-
-echo $form->errorSummary($model);
 ?>
-
-	
-				<div
-					class="col-md-12 mt-2 text-right">
-			
-        <?= Html::submitButton('Confirm', ['id'=> 'project-report-form-submit','class' =>'btn btn-success']) ?>
-    </div>
-			
-
-    <?php TActiveForm::end(); ?>
-
-		</div>
+         echo $form->errorSummary($model);	
+         ?>         <div class="col-md-12 text-right">
+            <?= Html::submitButton('Confirm', ['id'=> 'project-report-form-submit','class' =>'btn btn-success']) ?>
+         </div>
+         <?php TActiveForm::end(); ?>
+      </div>
 	</div>
-
 	<div class="card">
 		<div class="card-body">
 			<div class="project-report-panel">
-
-<?php
-$this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-
-$this->context->endPanel();
-?>
-				</div>
+            <?php
+            $this->context->startPanel();
+            $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+            $this->context->endPanel();
+            ?>
+         </div>
 		</div>
 	</div>
-
-
-
-<?php echo CommentsWidget::widget(['model'=>$model]); ?>
-
-
+      <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 </div>

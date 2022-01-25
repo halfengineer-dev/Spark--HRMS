@@ -1,25 +1,27 @@
 <?php
 /**
- *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  *
  * All Rights Reserved.
  * Proprietary and confidential :  All information contained herein is, and remains
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
  */
 namespace app\modules\pms\controllers;
 
-use app\components\TActiveForm;
-use app\components\TController;
-use app\models\User;
-use app\modules\pms\models\Project;
+use Yii;
 use app\modules\pms\models\ProjectReport;
 use app\modules\pms\models\search\ProjectReport as ProjectReportSearch;
-use Yii;
-use yii\web\HttpException;
+use app\components\TController;
 use yii\web\NotFoundHttpException;
+use app\models\User;
+use yii\web\HttpException;
+use app\components\TActiveForm;
+use app\modules\pms\models\Project;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * ProjectReportController implements the CRUD actions for ProjectReport model.
@@ -31,9 +33,9 @@ class ProjectReportController extends TController
     {
         return [
             'access' => [
-                'class' => \app\components\filters\AccessControl::className(),
+                'class' => AccessControl::className(),
                 'ruleConfig' => [
-                    'class' => \app\components\filters\AccessRule::className()
+                    'class' => AccessRule::className()
                 ],
                 'rules' => [
                     [
