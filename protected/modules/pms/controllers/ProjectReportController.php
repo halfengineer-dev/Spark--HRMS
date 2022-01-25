@@ -121,7 +121,8 @@ class ProjectReportController extends TController
     {
         $model = new ProjectReport();
         $model->loadDefaultValues();
-        $model->state_id = ProjectReport::STATE_ACTIVE;
+        $model->state_id = ProjectReport::STATE_NORMAL;
+        $model->type_id = ProjectReport::TYPE_PROGRESS;
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -138,6 +139,8 @@ class ProjectReportController extends TController
             }
             $model->project_id = $id;
         }
+
+        $model->performance = $model->getPerformanceData();
 
         $model->checkRelatedData([
             'created_by_id' => User::class,

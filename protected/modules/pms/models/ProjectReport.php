@@ -47,12 +47,14 @@ class ProjectReport extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "Success",
-            "Progress",
-            "Closure",
-            "Failure"
+            self::TYPE_PROGRESS => "Progress",
+            self::TYPE_CLOSURE => "Closure"
         ];
     }
+
+    const TYPE_PROGRESS = 0;
+
+    const TYPE_CLOSURE = 1;
 
     public function getType()
     {
@@ -60,34 +62,30 @@ class ProjectReport extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    const STATE_INACTIVE = 0;
+    const STATE_NORMAL = 0;
 
-    const STATE_ACTIVE = 1;
+    const STATE_GOOD_RATING = 1;
 
-    const STATE_DELETED = 2;
+    const STATE_WARNING = 2;
 
-    const STATUS_HIGH_RISK = 0;
+    const STATE_HIGH_RISK = 3;
 
-    const STATUS_NO_RISK = 1;
+    const STATE_DISPUTE = 4;
 
-    const STATUS_WARNING = 2;
+    const STATE_NOT_RESPONDING = 5;
 
-    const STATUS_NORMAL = 3;
-
-    const STATUS_GOOD = 4;
-
-    const STATUS_RATING = 5;
-
-    const STATUS_DISPUTE = 6;
-
-    const STATUS_NOT_RESPONDING = 7;
+    const STATE_NOT_PROFITABLE = 6;
 
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_NORMAL => "Normal",
+            self::STATE_GOOD_RATING => "5-Star Rating",
+            self::STATE_WARNING => "Warning",
+            self::STATE_HIGH_RISK => "High Risk/May Fail",
+            self::STATE_DISPUTE => "Disputed",
+            self::STATE_NOT_RESPONDING => "Client Not-Responding",
+            self::STATE_NOT_PROFITABLE => "Not Profitable"
         ];
     }
 
@@ -100,9 +98,13 @@ class ProjectReport extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_INACTIVE => "secondary",
-            self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_NORMAL => "success",
+            self::STATE_GOOD_RATING => "success",
+            self::STATE_WARNING => "warning",
+            self::STATE_HIGH_RISK => "danger",
+            self::STATE_DISPUTE => "danger",
+            self::STATE_NOT_RESPONDING => "danger",
+            self::STATE_NOT_PROFITABLE => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -141,30 +143,14 @@ class ProjectReport extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_NORMAL => "Normal",
+            self::STATE_GOOD_RATING => "5-Star Rating",
+            self::STATE_WARNING => "Warning",
+            self::STATE_HIGH_RISK => "High Risk/May Fail",
+            self::STATE_DISPUTE => "Disputed",
+            self::STATE_NOT_RESPONDING => "Client Not-Responding",
+            self::STATE_NOT_PROFITABLE => "Not Profitable"
         ];
-    }
-
-    public static function getCurrentStatusOptions()
-    {
-        return [
-            self::STATUS_HIGH_RISK => "High Risk",
-            self::STATUS_NO_RISK => "No Risk",
-            self::STATUS_WARNING => "Warning",
-            self::STATUS_NORMAL => "Normal",
-            self::STATUS_GOOD => "Good",
-            self::STATUS_RATING => "5-Star Rating",
-            self::STATUS_DISPUTE => "Dispute",
-            self::STATUS_NOT_RESPONDING => "Client Not-Responding"
-        ];
-    }
-
-    public function getCurrentStatus()
-    {
-        $list = self::getCurrentStatusOptions();
-        return isset($list[$this->current_status_id]) ? $list[$this->current_status_id] : 'Not Defined';
     }
 
     public static function getProjectOptions()
@@ -180,6 +166,9 @@ class ProjectReport extends \app\components\TActiveRecord
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
+            }
+            if (empty($this->title)) {
+                $this->title = $this->type . ':' . $this->state;
             }
         } else {}
         return parent::beforeValidate();
@@ -203,7 +192,7 @@ class ProjectReport extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'title',
+                    // 'title',
                     'content',
                     'learnings',
                     'project_id',
@@ -384,10 +373,6 @@ class ProjectReport extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
-        if ($this->state_id == self::STATE_ACTIVE) {
-            $this->performance = $this->getPerformance();
-        }
 
         return true;
     }
@@ -397,7 +382,7 @@ class ProjectReport extends \app\components\TActiveRecord
      *
      * @return string
      */
-    public function getPerformance()
+    public function getPerformanceData()
     {
         $total_hours = $this->project->getTotalTime();
         $estimated_hours = $this->project->getEstimatedHours();

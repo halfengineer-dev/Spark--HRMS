@@ -1331,7 +1331,7 @@ class Project extends \app\components\TActiveRecord
                     $this->closeReleaseSheetItems();
                     $this->closeTestRequests();
                     $this->cancelMeetings();
-//                     $this->updateStatus();
+                    // $this->updateStatus();
                     break;
 
                 case self::STATE_MAINTANCE:

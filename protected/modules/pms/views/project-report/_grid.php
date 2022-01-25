@@ -18,7 +18,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'project-report-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'project-report-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -49,23 +49,16 @@ echo TGridView::widget([
             /* 'performance:html',*/
             /* 'comment',*/
             /* 'next_action',*/
-            [
-                'attribute' => 'current_status_id',
-                'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getCurrentStatusOptions() : null,
-                'value' => function ($data) {
-                    return $data->getCurrentStatus();
-                }
-            ],
+            
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('project_id');
                 },
-               'visible' => !empty($menu)
+                'visible' => ! empty($menu)
             ],
-             'created_on:datetime',
+            'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
