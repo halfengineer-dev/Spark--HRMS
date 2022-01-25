@@ -1272,12 +1272,13 @@ class Task extends \app\components\TActiveRecord
         $query = self::find()->alias('t')->joinWith('project as p');
         for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
-            $month = $date->format('Y-m');
+            $year = $date->format('Y');
+            $month = $date->format('m');
 
             $query->where([
-                'like',
-                't.' . $dateAttribute,
-                $month
+                "MONTH(t.".$dateAttribute.")" => $month,
+                "YEAR(t.".$dateAttribute.")" => $year
+                
             ]);
 
             if ($created_by_id !== null) {

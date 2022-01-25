@@ -505,12 +505,12 @@ class Income extends \app\components\TActiveRecord
         $query = self::find();
         for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
-            $month = $date->format('Y-m');
-
+            $year = $date->format('Y');
+            $month = $date->format('m');
+            
             $query->where([
-                'like',
-                'created_on',
-                $month
+                "MONTH($dateAttribute)" => $month,
+                "YEAR($dateAttribute)" => $year
             ]);
 
             if ($created_by_id !== null) {
