@@ -84,7 +84,7 @@ abstract class TBaseController extends Controller
             }
         }
 
-        if (Yii::$app->hasModule('security')) {
+        if (YII_ENV == 'prod' && Yii::$app->hasModule('security')) {
             if (! Yii::$app->getModule('security')->ipAccessAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page outside office.'));
             }
@@ -196,8 +196,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Team Monthly Feedback'), '///review/feedback/team-monthly-review', 'flag', User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-o', User::isUser())
             ]),
-            'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
-                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+            'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::hasAccess(5000, 'HR'), [
+                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::hasAccess(5000, 'HR')),
                 self::addMenu(Yii::t('app', 'Feeds'), '//feed/index/', 'feed', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Files'), '//file/index/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::isAdmin()),
@@ -208,10 +208,9 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Emails'), '//email-queue/', 'envelope', (User::isAdmin()))
             ]),
-            'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::isAdmin(), [
-                self::addMenu(Yii::t('app', 'Users'), '//user-role', 'user', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Departments'), '//department', 'building', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Companies'), '//company', 'industry', User::isAdmin()),
+            'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::hasAccess(5000, 'HR'), [
+                self::addMenu(Yii::t('app', 'Users'), '//user-role', 'user', User::hasAccess(5000, 'HR')),
+                self::addMenu(Yii::t('app', 'Departments'), '//department', 'building', User::hasAccess(5000, 'HR')),
                 self::addMenu(Yii::t('app', 'Skills'), '//skill/type/index', 'graduation-cap', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project-type/index', 'th', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Tasks'), '//pms/task-type/index', 'tumblr-square', User::isAdmin()),
@@ -304,7 +303,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Clearance Overdue'), '//employee/relieve/clearance-overdue', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'UnderClearance'), '//employee/relieve/underclearance', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
-                
+
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
