@@ -1,6 +1,7 @@
 <?php
 use app\components\grid\TGridView;
 use yii\helpers\Html;
+use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -49,6 +50,17 @@ echo TGridView::widget([
             ],
             'show_in_portfolio:boolean',
             /* 'demo_links:html',*/
+            /* 'performance:html',*/
+            /* 'comment',*/
+            /* 'next_action',*/
+            [
+                'attribute' => 'current_status_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',

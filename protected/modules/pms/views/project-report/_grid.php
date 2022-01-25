@@ -1,8 +1,11 @@
 <?php
 use app\components\grid\TGridView;
-use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
+
+use app\models\User;
+
+use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -20,6 +23,8 @@ echo TGridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+
             'id',
             'title',
             /* 'content:html',*/
@@ -41,6 +46,17 @@ echo TGridView::widget([
             ],
             'show_in_portfolio:boolean',
             /* 'demo_links:html',*/
+            /* 'performance:html',*/
+            /* 'comment',*/
+            /* 'next_action',*/
+            [
+                'attribute' => 'current_status_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getCurrentStatusOptions() : null,
+                'value' => function ($data) {
+                    return $data->getCurrentStatus();
+                }
+            ],
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',

@@ -13,6 +13,7 @@ namespace app\modules\pms\models;
 
 use app\models\User;
 use Yii;
+use app\modules\qa\models\Request as TestRequest;
 
 /**
  * This is the model class for table "tbl_pms_project_report".
@@ -25,9 +26,13 @@ use Yii;
  * @property integer $state_id
  * @property integer $show_in_portfolio
  * @property string $demo_links
+ * @property string $performance
+ * @property string $comment
+ * @property string $next_action
+ * @property integer $current_status_id
  * @property integer $project_id
  * @property string $created_on
- * @property integer $created_by_id === Related data ===
+ * @property integer $created_by_id
  * @property User $createdBy
  * @property Project $project
  */
@@ -60,6 +65,22 @@ class ProjectReport extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
+
+    const STATUS_HIGH_RISK = 0;
+
+    const STATUS_NO_RISK = 1;
+
+    const STATUS_WARNING = 2;
+
+    const STATUS_NORMAL = 3;
+
+    const STATUS_GOOD = 4;
+
+    const STATUS_RATING = 5;
+
+    const STATUS_DISPUTE = 6;
+
+    const STATUS_NOT_RESPONDING = 7;
 
     public static function getStateOptions()
     {
@@ -115,8 +136,6 @@ class ProjectReport extends \app\components\TActiveRecord
         if ($count > 0) {
             return true;
         }
-
-        return false;
     }
 
     public static function getActionOptions()
@@ -128,11 +147,36 @@ class ProjectReport extends \app\components\TActiveRecord
         ];
     }
 
+    public static function getCurrentStatusOptions()
+    {
+        return [
+            self::STATUS_HIGH_RISK => "High Risk",
+            self::STATUS_NO_RISK => "No Risk",
+            self::STATUS_WARNING => "Warning",
+            self::STATUS_NORMAL => "Normal",
+            self::STATUS_GOOD => "Good",
+            self::STATUS_RATING => "5-Star Rating",
+            self::STATUS_DISPUTE => "Dispute",
+            self::STATUS_NOT_RESPONDING => "Client Not-Responding"
+        ];
+    }
+
+    public function getCurrentStatus()
+    {
+        $list = self::getCurrentStatusOptions();
+        return isset($list[$this->current_status_id]) ? $list[$this->current_status_id] : 'Not Defined';
+    }
+
+    public static function getProjectOptions()
+    {
+        return self::listData(Project::findActive()->all());
+    }
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
             if (empty($this->created_on)) {
-                $this->created_on = date('Y-m-d H:i:s');
+                $this->created_on = \date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
@@ -171,7 +215,8 @@ class ProjectReport extends \app\components\TActiveRecord
                 [
                     'content',
                     'learnings',
-                    'demo_links'
+                    'demo_links',
+                    'performance'
                 ],
                 'string'
             ],
@@ -180,6 +225,7 @@ class ProjectReport extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'show_in_portfolio',
+                    'current_status_id',
                     'project_id',
                     'created_by_id'
                 ],
@@ -193,7 +239,9 @@ class ProjectReport extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'title'
+                    'title',
+                    'comment',
+                    'next_action'
                 ],
                 'string',
                 'max' => 255
@@ -223,6 +271,8 @@ class ProjectReport extends \app\components\TActiveRecord
             [
                 [
                     'title',
+                    'comment',
+                    'next_action',
                     'show_in_portfolio'
                 ],
                 'trim'
@@ -259,6 +309,10 @@ class ProjectReport extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'show_in_portfolio' => Yii::t('app', 'Show In Portfolio'),
             'demo_links' => Yii::t('app', 'Demo Links'),
+            'performance' => Yii::t('app', 'Performance'),
+            'comment' => Yii::t('app', 'Comment'),
+            'next_action' => Yii::t('app', 'Next Action'),
+            'current_status_id' => Yii::t('app', 'Current Status'),
             'project_id' => Yii::t('app', 'Project'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
@@ -271,9 +325,9 @@ class ProjectReport extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::class, [
+        return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -282,9 +336,9 @@ class ProjectReport extends \app\components\TActiveRecord
      */
     public function getProject()
     {
-        return $this->hasOne(Project::class, [
+        return $this->hasOne(Project::className(), [
             'id' => 'project_id'
-        ]);
+        ])->cache();
     }
 
     public static function getHasManyRelations()
@@ -321,6 +375,7 @@ class ProjectReport extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
+
         return true;
     }
 
@@ -330,8 +385,57 @@ class ProjectReport extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
+        if ($this->state_id == self::STATE_ACTIVE) {
+            $this->performance = $this->getPerformance();
+        }
 
         return true;
+    }
+
+    /**
+     * Calculates all-related data for Project
+     *
+     * @return string
+     */
+    public function getPerformance()
+    {
+        $total_hours = $this->project->getTotalTime();
+        $estimated_hours = $this->project->getEstimatedHours();
+        $actual_hours = $this->project->getTotalProjectTime();
+        $pending_hours = $this->project->getPendingTaskHours();
+        $milestones = $this->project->getMilestones()->count();
+        $completed_milestones = $this->project->getMilestones()
+            ->andWhere([
+            'state_id' => Milestone::STATE_COMPLETED
+        ])
+            ->count();
+        $total_amount = $this->project->getMilestonesTotal() . ' USD';
+        $paid_amount = $this->project->getPaidInvoices() . ' USD';
+        $tasks_completed = $this->project->getTasks()
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_FIXED,
+                Task::STATE_UNDERREVIEW,
+                Task::STATE_CLOSED
+            ]
+        ])
+            ->count();
+        $tr_completed = $this->project->getTestRequests()
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                TestRequest::STATE_INREVIEW,
+                TestRequest::STATE_COMPLETED
+            ]
+        ])
+            ->count();
+        $performance = 'Total Hours: ' . $total_hours . '<br>' . ' Estimated Hours: ' . $estimated_hours . '<br>' . ' Actual Hours: ' . $actual_hours . '<br>' . ' Pending Hours: ' . $pending_hours . '<br>';
+        $performance .= ' Total Milestones: ' . $milestones . '<br>' . ' Completed Milestones: ' . $completed_milestones . '<br>' . ' Total Amount: ' . $total_amount . '<br>';
+        $performance .= ' Paid Amount: ' . $paid_amount . '<br>' . ' Tasks Completed: ' . $tasks_completed . '<br>' . ' TR Completed: ' . $tr_completed;
+        return $performance;
     }
 
     public function asJson($with_relations = false)
@@ -345,6 +449,10 @@ class ProjectReport extends \app\components\TActiveRecord
         $json['state_id'] = $this->state_id;
         $json['show_in_portfolio'] = $this->show_in_portfolio;
         $json['demo_links'] = $this->demo_links;
+        $json['performance'] = $this->performance;
+        $json['comment'] = $this->comment;
+        $json['next_action'] = $this->next_action;
+        $json['current_status_id'] = $this->current_status_id;
         $json['project_id'] = $this->project_id;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
@@ -353,10 +461,10 @@ class ProjectReport extends \app\components\TActiveRecord
             $list = $this->createdBy;
 
             if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
+                $relationData = array_map(function ($item) {
+                    return $item->asJson();
+                }, $list);
+
                 $json['createdBy'] = $relationData;
             } else {
                 $json['createdBy'] = $list;
@@ -365,10 +473,10 @@ class ProjectReport extends \app\components\TActiveRecord
             $list = $this->project;
 
             if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
+                $relationData = array_map(function ($item) {
+                    return $item->asJson();
+                }, $list);
+
                 $json['project'] = $relationData;
             } else {
                 $json['project'] = $list;
@@ -396,6 +504,10 @@ class ProjectReport extends \app\components\TActiveRecord
             $model->state_id = $states[rand(0, count($states))];
             $model->show_in_portfolio = $faker->boolean;
             $model->demo_links = $faker->text;
+            $model->performance = $faker->text;
+            $model->comment = $faker->text(10);
+            $model->next_action = $faker->text(10);
+            $model->current_status_id = 0;
             $model->project_id = 1;
             $model->save();
         }
@@ -403,11 +515,14 @@ class ProjectReport extends \app\components\TActiveRecord
 
     public static function addData($data)
     {
-        $faker = \Faker\Factory::create();
-        if (self::find()->count() != 0)
+        if (self::find()->count() != 0) {
             return;
+        }
+
+        $faker = \Faker\Factory::create();
         foreach ($data as $item) {
             $model = new self();
+            $model->loadDefaultValues();
 
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
 
@@ -422,8 +537,21 @@ class ProjectReport extends \app\components\TActiveRecord
 
             $model->demo_links = isset($item['demo_links']) ? $item['demo_links'] : $faker->text;
 
+            $model->performance = isset($item['performance']) ? $item['performance'] : $faker->text;
+
+            $model->comment = isset($item['comment']) ? $item['comment'] : $faker->text(10);
+
+            $model->next_action = isset($item['next_action']) ? $item['next_action'] : $faker->text(10);
+
+            $model->current_status_id = isset($item['current_status_id']) ? $item['current_status_id'] : 0;
+
             $model->project_id = isset($item['project_id']) ? $item['project_id'] : 1;
             $model->save();
         }
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        return parent::afterSave($insert, $changedAttributes);
     }
 }
