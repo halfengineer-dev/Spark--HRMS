@@ -15,7 +15,9 @@ $this->params['breadcrumbs'][] = [
         'index'
     ]
 ];
+
 $this->params['breadcrumbs'][] = (string) $model;
+
 ?>
 <div class="wrapper">
 	<div class="card">
@@ -43,15 +45,13 @@ $this->params['breadcrumbs'][] = (string) $model;
 			'attribute' => 'state_id',
 			'format'=>'raw',
 			'value' => $model->getStateBadge(),],*/
-            'show_in_portfolio:boolean',
+            
                 'demo_links:html',
                 'comment',
+
+                'show_in_portfolio:boolean',
                 'next_action',
-                [
-                    'attribute' => 'current_status_id',
-                    'format' => 'raw',
-                    'value' => $model->getCurrentStatus()
-                ],
+
                 [
                     'attribute' => 'project_id',
                     'format' => 'raw',
