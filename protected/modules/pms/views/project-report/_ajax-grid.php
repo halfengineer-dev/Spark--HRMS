@@ -54,14 +54,6 @@ echo TGridView::widget([
             /* 'comment',*/
             /* 'next_action',*/
             [
-                'attribute' => 'current_status_id',
-                'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
-                'value' => function ($data) {
-                    return $data->getStateBadge();
-                }
-            ],
-            [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {
