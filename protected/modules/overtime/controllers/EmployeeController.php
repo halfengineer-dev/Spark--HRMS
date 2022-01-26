@@ -481,10 +481,21 @@ class EmployeeController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $title = ($model->is_payable == true) ? 'Mark Unpayable' : 'Mark Payable';
+                        $this->menu['accept'] = [
+                            'label' => '<span class="glyphicon glyphicon-ok"></span>',
+                            'title' => Yii::t('app', 'Accept'),
+                            'url' => $model->getUrl('accept'),
+                            'visible' => $model->user->isSelf()
+                        ];
+                        $this->menu['reject'] = [
+                            'label' => '<span class="glyphicon glyphicon-remove"></span>',
+                            'title' => Yii::t('app', 'Reject'),
+                            'url' => $model->getUrl('reject'),
+                            'visible' => $model->user->isSelf()
+                        ];
                         $this->menu['update-payable'] = [
-                            'label' => $title,
-                            'title' => Yii::t('app', $title),
+                            'label' => 'payable',
+                            'title' => Yii::t('app', 'payable'),
                             'url' => $model->getUrl('update-payable'),
                             'visible' => User::hasRankGreaterThan(10000)
                         ];

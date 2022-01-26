@@ -48,7 +48,7 @@ class Employee extends \app\components\TActiveRecord
 
     public static function getRecordOptions()
     {
-        return self::listData(Record::findActive(Record::STATE_NEW)->all());
+        return self::listData(Record::findActive()->all());
     }
 
     public static function getUserOptions()

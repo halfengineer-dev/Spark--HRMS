@@ -81,7 +81,8 @@ $this->params['breadcrumbs'][] = (string) $model;
         echo UserAction::widget([
             'model' => $model,
             'attribute' => 'state_id',
-            'states' => $model->getStateOptions()
+            'states' => $model->getStateOptions(),
+            'visible' => ! $model->user->isSelf() && $model->user->hasRank(5000)
         ]);
         ?>
       </div>
