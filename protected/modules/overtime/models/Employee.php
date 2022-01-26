@@ -18,7 +18,7 @@ use app\modules\attendance\models\Record as AttendanceRecord;
 use app\modules\pms\models\Task;
 use Yii;
 use yii\helpers\Html;
-use yii\helpers\Url;
+use yii\web\HttpException;
 
 /**
  * This is the model class for table "tbl_overtime_employee".
@@ -188,7 +188,7 @@ class Employee extends \app\components\TActiveRecord
             $buttons = null;
         }
 
-        $sub = $this->record->id . "-" . $this->record->title . " [ " . date('Y-m-d', strtotime($this->record->date)) . "] ";
+        $sub = $this->record->id . "-" . $this->record;
         $message = \yii::$app->view->renderFile('@app/modules/overtime/mail/invitation.php', [
             'model' => $this->record,
             'employee' => $this,
@@ -205,18 +205,10 @@ class Employee extends \app\components\TActiveRecord
 
     public function getActions()
     {
-        $confirmLink = Url::toRoute([
-            'employee/approval',
-            'record_id' => $this->record_id,
-            'user_id' => $this->user_id,
-            'approval' => self::STATE_CONFIRMED
-        ]);
-        $rejectLink = Url::toRoute([
-            'employee/approval',
-            'record_id' => $this->record_id,
-            'user_id' => $this->user_id,
-            'approval' => self::STATE_REJECTED
-        ]);
+        $confirmLink = $this->getAbsoluteUrl('accept');
+
+        $rejectLink = $this->getAbsoluteUrl('reject');
+
         $out = "<h4> Please make your attendance for the overtime day : </h4>";
         $out .= '<p style="padding:20px">' . Html::a('Will Come', $confirmLink, [
             'class' => 'btn btn-default mr-2'
@@ -307,7 +299,7 @@ class Employee extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'record_id'
+                    'user_id'
                 ],
                 'unique',
                 'targetAttribute' => [
@@ -437,6 +429,9 @@ class Employee extends \app\components\TActiveRecord
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
 
+            if (! $this->record->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
             switch ($this->state_id) {
                 case self::STATE_INVITED:
                     if (! User::hasRankGreaterThan(5000)) {
@@ -574,6 +569,7 @@ class Employee extends \app\components\TActiveRecord
     {
         if (User::isAdmin())
             return true;
+
         if ($this->hasAttribute('user_id') && $this->user_id == Yii::$app->user->id) {
             return true;
         }

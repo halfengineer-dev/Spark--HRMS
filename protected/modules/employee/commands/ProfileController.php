@@ -97,7 +97,13 @@ class ProfileController extends TConsoleController
         return true;
     }
 
-    public function actionUserConfirmation()
+    /**
+     * confirmation email
+     *
+     * @param number $m
+     *            = 3 months
+     */
+    public function actionUserConfirmation($m = 3)
     {
         self::log(__FUNCTION__ . 'Sending Users Pending For Confirmation Letter');
 
@@ -113,7 +119,7 @@ class ProfileController extends TConsoleController
             ->andWhere([
             '=',
             'DATE(p.joining_date)',
-            date('Y-m-d', strtotime("-3 months"))
+            date('Y-m-d', strtotime("-$m months"))
         ]);
         if ($query->count() > 0) {
             $title = "Users Pending For Confirmation Letter" . ' !';
@@ -151,6 +157,7 @@ class ProfileController extends TConsoleController
 
     /**
      * Updates the meal_benefits and CTC in Employee Package
+     * run only one time
      */
     public function actionAddMealCharges()
     {
@@ -208,7 +215,7 @@ class ProfileController extends TConsoleController
     public function actionAutoBan($days = 7)
     {
         $users = User::findActive();
-        
+
         // ignore users having 'is_attendance_required' false in roaster
         $external_users = Roaster::findActive()->andWhere([
             'is_attendance_required' => false

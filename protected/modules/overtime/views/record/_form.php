@@ -36,14 +36,14 @@ $form = TActiveForm::begin([
                                     'changeYear' => true
                                 ]
                             ])?>
-                             <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
+
                             <?= $form->field($model, 'description')->textarea(['rows' => 6]);?>
                             <?php if(User::isAdmin()){?>      
                         <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
       				<?php }?> 
 </div>
       <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-
+      <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 
 	<div class="col-md-12 text-right">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'record-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>

@@ -361,7 +361,7 @@ class RecordController extends TController
             'state_id',
             [
                 Employee::STATE_CONFIRMED,
-                Employee::STATE_INVITED
+                //Employee::STATE_INVITED
             ]
         ]);
 

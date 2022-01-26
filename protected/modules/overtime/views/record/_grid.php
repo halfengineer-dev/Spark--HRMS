@@ -28,14 +28,32 @@ use yii\widgets\Pjax;
 
             'id',
             'title',
-            'date:date',
-            /* 'description:html',*/
+            // 'date:date',
+            /* 'description:html', */
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
                     return $data->getStateBadge();
+                }
+            ],
+            [
+                'header' => 'Approved',
+                'attribute' => 'approved',
+                'format' => 'raw',
+
+                'value' => function ($data) {
+                    return $data->getAddedEmployees()->count();
+                }
+            ],
+            [
+                'header' => 'Pending',
+                'attribute' => 'Pending',
+                'format' => 'raw',
+
+                'value' => function ($data) {
+                    return $data->getRequestedEmployees()->count();
                 }
             ],
             'created_on:datetime',

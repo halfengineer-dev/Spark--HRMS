@@ -12,9 +12,9 @@
 namespace app\modules\overtime\models;
 
 use app\models\User;
-use Yii;
 use app\modules\attendance\models\Record as AttendanceRecord;
-use yii\helpers\VarDumper;
+use Yii;
+use yii\web\HttpException;
 
 /**
  * This is the model class for table "tbl_overtime_record".
@@ -93,9 +93,8 @@ class Record extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "Weekend",
+            "Holiday"
         ];
     }
 
@@ -103,6 +102,11 @@ class Record extends \app\components\TActiveRecord
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
+    public function day()
+    {
+        return date('l', strtotime($this->date));
     }
 
     public function beforeValidate()
@@ -113,6 +117,9 @@ class Record extends \app\components\TActiveRecord
             }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
+            }
+            if (empty($this->title)) {
+                $this->title = 'Overtime:' . $this->date . ':' . $this->day;
             }
         } else {}
         return parent::beforeValidate();
@@ -136,7 +143,7 @@ class Record extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'title',
+                    // 'title',
                     'date',
                     'created_by_id'
                 ],
@@ -486,6 +493,9 @@ class Record extends \app\components\TActiveRecord
 
     public function canAddRequest()
     {
+        if (! $this->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
         $employee = $this->getEmployees()
             ->andWhere([
             'user_id' => \Yii::$app->user->identity->id
@@ -517,5 +527,31 @@ class Record extends \app\components\TActiveRecord
                 continue;
             }
         }
+    }
+
+    public static function addNew($date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $model = self::find()->where([
+            'date' => $date
+        ]);
+        if ($model) {
+            return null;
+        }
+        if (date('l', strtotime($date)) != 'Saturday') {
+            return null;
+        }
+        $model = new self();
+        $model->loadDefaultValues();
+
+        $model->date = $date;
+
+        $model->description = 'Working Time';
+        $model->state_id = self::STATE_ACTIVE;
+
+        $model->type_id = 0;
+        $model->save();
     }
 }

@@ -56,7 +56,8 @@ class EmployeeController extends TController
                         'actions' => [
                             'index',
                             'add',
-                            'update'
+                            'update',
+                            'update-payable'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -67,11 +68,11 @@ class EmployeeController extends TController
                         'actions' => [
                             'view',
                             'ajax',
-                            'approval',
+                            'accept',
+                            'reject',
                             'get-last-overtime-days',
                             'get-team-users',
-                            'get-previous-days',
-                            'update-payable'
+                            'get-previous-days'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -107,7 +108,7 @@ class EmployeeController extends TController
      */
     public function actionView($id)
     {
-        $model = $this->findModel($id);
+        $model = $this->findModel($id, false);
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
@@ -120,23 +121,22 @@ class EmployeeController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
         $model = new Employee();
         $model->loadDefaultValues();
         $model->state_id = Employee::STATE_INVITED;
 
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
+        if (is_numeric($id)) {
+            $post = Record::findOne($id);
+            if ($post == null) {
+                throw new NotFoundHttpException('The requested post does not exist.');
+            }
+            if (! $post->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            $model->record_id = $id;
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -167,7 +167,9 @@ class EmployeeController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
+        if (! $model->record->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -192,7 +194,9 @@ class EmployeeController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-
+        if (! $old->record->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
         $model = new Employee();
         $model->loadDefaultValues();
         $model->state_id = Employee::STATE_INVITED;
@@ -232,7 +236,9 @@ class EmployeeController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-
+        if (! $model->record->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -266,35 +272,29 @@ class EmployeeController extends TController
         ]);
     }
 
-    /**
-     * Modify state of Invitation to Confirmed or Rejected
-     *
-     * @param integer $record_id
-     * @param integer $user_id
-     * @param integer $approval
-     * @throws NotFoundHttpException
-     * @return \yii\web\Response
-     */
-    public function actionApproval($record_id, $user_id, $approval)
+    public function actionAccept($id)
     {
-        if (is_numeric($record_id)) {
-            $record = Record::findOne($record_id);
-
-            if ($record == null || $record->state_id == Record::STATE_COMPLETED || strtotime(date('Y-m-d H:i:s')) > strtotime($record->date)) {
-                throw new NotFoundHttpException('You are not allowed to update record');
-            }
+        $model = $this->findModel($id);
+        if (! $model->record->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
-        $employee = Employee::find()->where([
-            'record_id' => $record_id,
-            'user_id' => $user_id
-        ])->one();
 
-        if ($employee) {
-            $employee->state_id = $approval;
-            if ($employee->save()) {
-                return $this->redirect($employee->getUrl());
-            }
+        if (! $model->user->isSelf()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
+        return $this->redirect($model->getUrl());
+    }
+
+    public function actionReject($id)
+    {
+        $model = $this->findModel($id);
+        if (! $model->record->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        if (! $model->user->isSelf()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        return $this->redirect($model->getUrl());
     }
 
     /**
@@ -370,6 +370,9 @@ class EmployeeController extends TController
     public function actionUpdatePayable($id)
     {
         $model = $this->findModel($id);
+        if (! $model->record->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
         if ($model->is_payable == true) {
             $model->is_payable = false;
             $msg = 'Not Payable';
