@@ -44,8 +44,7 @@ class TimerController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass',
-                            'update'
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -68,7 +67,8 @@ class TimerController extends TController
                             'start',
                             'stop',
                             'ajax',
-                            'my'
+                            'my',
+                            'update'
                         ],
                         'allow' => true,
                         'roles' => [
