@@ -54,7 +54,6 @@ function update()
 	 $.ajax({
          'url': '<?php echo Url::toRoute(['timer/update','id'=>$model->id])?>',
          'success':function(response) {
-          console.log(response);
         			  if ( response.status == "NOK" ) {
         			     location.reload();
 	 	           	 }
