@@ -494,7 +494,7 @@ class Record extends \app\components\TActiveRecord
     public function canAddRequest()
     {
         if (! $this->isActive()) {
-            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            return false;
         }
         $employee = $this->getEmployees()
             ->andWhere([
