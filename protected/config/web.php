@@ -39,8 +39,7 @@ $config = [
             'class' => 'app\components\TSession'
         ],
         'cache' => [
-            'class' => 'yii\caching\FileCache',
-            'defaultDuration' => (YII_ENV == 'dev') ? 1 : 60
+            'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
         ],
         'user' => [
             'class' => 'app\components\WebUser'
@@ -242,9 +241,6 @@ $config['modules']['notification'] = [
     'class' => 'app\modules\notification\Module',
     'isNotify' => false,
     'isnotificationOnApp' => false
-];
-$config['modules']['fileshare'] = [
-    'class' => 'app\modules\fileshare\Module'
 ];
 $config['modules']['employee'] = [
     'class' => 'app\modules\employee\Module',
