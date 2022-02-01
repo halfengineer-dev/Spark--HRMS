@@ -14,6 +14,7 @@ use yii\helpers\Url;
 use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
 use app\modules\meal\widgets\MealCount;
+use app\components\TMenuFilter;
 
 $user = Yii::$app->user->identity;
 
@@ -70,6 +71,7 @@ $this->beginPage()?>
 				<div class=" search-field"></div>
 				<!-- visible small devices start-->
 				<!--sidebar nav start-->
+				<?php  echo  TMenuFilter::widget() ?>
                <?= Menu::widget ( [ 'encodeLabels' => false,'activateParents' => true,'items' => $this->context->renderNav (),'options' => [ 'class' => 'nav  nav-stacked side-navigation' ],'submenuTemplate' => "\n<ul class='child-list'>\n{items}\n</ul>\n" ] );?>
                <!--sidebar nav end-->
 			</div>
