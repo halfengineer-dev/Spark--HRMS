@@ -599,6 +599,32 @@ class Goal extends \app\components\TActiveRecord
         return true;
     }
 
+    public function afterSave($insert, $changedAttributes)
+    {
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_INREVIEW:
+                    $this->sendGoalMailtoUser();
+                    break;
+                case self::STATE_COMPLETED:
+                    $this->sendGoalMailtoUser();
+                    break;
+                case self::STATE_DELETED:
+                    $this->sendGoalMailtoUser();
+                    ;
+                    break;
+                case self::STATE_INACTIVE:
+                    $this->sendGoalMailtoUser();
+                    ;
+                    break;
+            }
+        }
+
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
     public function getEndDate()
     {
         if ($this->start_date != null && $this->type_id != null) {
@@ -926,7 +952,7 @@ class Goal extends \app\components\TActiveRecord
 
     public function sendGoalMailtoUser()
     {
-        $sub = '[Review]' . "New Goal defined";
+        $sub = '[Review]' . ' :State Changed to ' . $this->getState();
         $message = TEmailTemplateHelper::renderFile('@app/modules/review/template/goaldefined.php', [
             'model' => $this
         ]);
