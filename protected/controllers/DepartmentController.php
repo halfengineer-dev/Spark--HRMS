@@ -42,9 +42,7 @@ class DepartmentController extends TController
                             'clear',
                             'delete',
                             'mass',
-                            'index',
                             'add',
-                            'view',
                             'update',
                             'clone',
                             'ajax'
@@ -53,6 +51,20 @@ class DepartmentController extends TController
                         'matchCallback' => function () {
                             return User::isAdmin();
                         }
+                    ],
+                    [
+                        'actions' => [
+                            'index',
+                            'view',
+                            'add-users'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR'
+                        ],
+                        'ranks' => [
+                            '>=5000'
+                        ]
                     ]
                 ]
             ],
@@ -246,6 +258,55 @@ class DepartmentController extends TController
         return $response;
     }
 
+    public function actionAddUsers($id)
+    {
+        $model = $this->findModel($id);
+
+        // Find Department users
+        $subQuery = User::find()->select('id')->where([
+            'type_id' => $id
+        ]);
+
+        $searchModel = new \app\models\search\User();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+        $dataProvider->query->andWhere([
+            'not',
+            [
+                'u.id' => $subQuery
+            ]
+        ]);
+        $post = Yii::$app->request->post();
+        if (isset($post['Users']) && isset($post['Users']['ids'])) {
+
+            $userIds = ($post['Users']['ids']);
+            if (! empty($userIds)) {
+                Yii::$app->response->format = 'json';
+                $response['status'] = 'NOK';
+                foreach ($userIds as $userId) {
+                    $user = User::findOne($userId);
+                    if ($user && $user->isActive()) {
+                        $user->type_id = $id;
+                        $user->updateAttributes([
+                            'type_id'
+                        ]);
+                    }
+                }
+                $response['status'] = 'OK';
+                return $response;
+            }
+            Yii::$app->session->setFlash('success', 'Department successfully updated');
+        }
+        $this->updateMenuItems($model);
+        return $this->render('users', [
+            'model' => $model,
+            'dataProvider' => $dataProvider,
+            'searchModel' => $searchModel
+        ]);
+    }
+
     /**
      * Finds the Department model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -290,8 +351,8 @@ class DepartmentController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
@@ -339,26 +400,32 @@ class DepartmentController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['add-users'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Users',
+                            'title' => Yii::t('app', 'Add Users'),
+                            'url' => $model->getUrl('add-users')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::isAdmin()
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::isAdmin()
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::isAdmin()
                         ];
                     }
                 }
