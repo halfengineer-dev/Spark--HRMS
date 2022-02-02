@@ -27,6 +27,8 @@ $this->params['breadcrumbs'][] = (string)$model;
           //  'card',
             'company',
             'expiring_on:date',
+            'relation',
+            'insured_name',
             'created_on:datetime',
             [
 			'attribute' => 'employee_id',
@@ -42,7 +44,7 @@ $this->params['breadcrumbs'][] = (string)$model;
     ]) ?>
 
 
-<?php  ?>
+<?php echo $model->description; ?>
 
 
 		<?php				echo UserAction::widget ( [

@@ -21,6 +21,9 @@ use Yii;
  * @property string $card
  * @property string $company
  * @property string $expiring_on
+ * @property string $relation
+ * @property string $insured_name
+ * @property string $description
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
@@ -131,7 +134,10 @@ class HealthCard extends \app\components\TActiveRecord
             [
                 [
                     'expiring_on',
-                    'created_on'
+                    'created_on',
+                    'relation',
+                    'insured_name',
+                    'description'
                 ],
                 'safe'
             ],
@@ -218,6 +224,9 @@ class HealthCard extends \app\components\TActiveRecord
             'card' => Yii::t('app', 'Card'),
             'company' => Yii::t('app', 'Company'),
             'expiring_on' => Yii::t('app', 'Expiring On'),
+            'relation' => Yii::t('app', 'Relation'),
+            'insured_name' => Yii::t('app', 'Insured Name'),
+            'description' => Yii::t('app', 'Description'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -311,6 +320,7 @@ class HealthCard extends \app\components\TActiveRecord
         $json['card'] = $this->card;
         $json['company'] = $this->company;
         $json['expiring_on'] = $this->expiring_on;
+        $json['relation'] = $this->relation;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['created_on'] = $this->created_on;
@@ -396,5 +406,99 @@ class HealthCard extends \app\components\TActiveRecord
             return true;
         }
         return parent::isAllowed();
+    }
+
+    public static function csvToArray($fh, $d = ",")
+    {
+        $rows = [];
+        while ($rows[] = fgetcsv($fh, 4096, $d)) {}
+        array_pop($rows);
+        return $rows;
+    }
+
+    public function import($rows)
+    {
+        $user_id = 0;
+        $uhid = 0;
+        $expiring_on = 0;
+        $created_on = 0;
+        $relation = 0;
+        $name = 0;
+        $grade = 0;
+        $doj = 0;
+        $age = 0;
+        $dob = 0;
+        $gender = 0;
+        $address = 0;
+        $sum = 0;
+        foreach ($rows as $key => $value) {
+            if ($value[0] === '') {
+                continue;
+            }
+
+            if (empty($user_id)) {
+                $user_id = array_search('MEMBERID_EMPID', $value);
+            }
+            if (empty($uhid)) {
+                $uhid = array_search('UHID', $value);
+            }
+            if (empty($expiring_on)) {
+                $expiring_on = array_search('DOE', $value);
+            }
+            if (empty($created_on)) {
+                $created_on = array_search('DOC', $value);
+            }
+            if (empty($relation)) {
+                $relation = array_search('RELATIONSHIP', $value);
+            }
+            if (empty($name)) {
+                $name = array_search('INSURED_NAME', $value);
+            }
+            if (empty($grade)) {
+                $grade = array_search('GRADE', $value);
+            }
+            if (empty($doj)) {
+                $doj = array_search('DOJ', $value);
+            }
+            if (empty($age)) {
+                $age = array_search('AGE', $value);
+            }
+            if (empty($dob)) {
+                $dob = array_search('DOB', $value);
+            }
+            if (empty($gender)) {
+                $gender = array_search('GENDER', $value);
+            }
+            if (empty($address)) {
+                $address = array_search('ADDRESS1', $value);
+            }
+            if (empty($sum)) {
+                $sum = array_search('SUM_INSURED', $value);
+            }
+            if ($key == 0) {
+                continue;
+            }
+            $existing = self::find()->where([
+                'card' => $value[$uhid]
+            ])->one();
+            if ($existing) {
+                continue;
+            }
+            $health_card = new self();
+            $health_card->card = $value[$uhid];
+            $health_card->company = 'ICICI Lombard Health Care';
+            $health_card->expiring_on = date('Y-m-d H:i:s', strtotime($value[$expiring_on]));
+            $health_card->employee_id = $value[$user_id];
+            $health_card->relation = $value[$relation];
+            $health_card->type_id = 0;
+            $health_card->state_id = self::STATE_INACTIVE;
+            $health_card->insured_name = $value[$name];
+            $health_card->description = 'Grade: ' . $value[$grade] . '<br>' . 'DOJ: ' . date('Y-m-d H:i:s', strtotime($value[$doj])) . '<br>' . 'Age: ' . $value[$age] . '<br>';
+            $health_card->description .= 'DOB: ' . date('Y-m-d H:i:s', strtotime($value[$dob])) . '<br>' . 'Gender: ' . $value[$gender] . '<br>' . 'Address: ' . $value[$address] . '<br>' . 'Sum Insured: ' . $value[$sum] . '<br>';
+            if (! $health_card->save()) {
+                return false;
+            }
+        }
+        return true;
     }
 }
