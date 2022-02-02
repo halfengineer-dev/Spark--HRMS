@@ -28,6 +28,7 @@ $form = TActiveForm::begin([
 <div class="col-md-6">
 	 <?php echo $form->field($model, 'card')->textInput(['maxlength' => 255])  ?>
 	<?php echo $form->field($model, 'company')->textInput(['maxlength' => 255])  ?>
+	<?php echo $form->field($model, 'relation')->textInput(['maxlength' => 255])  ?>
 </div>
 <div class="col-md-6">
 	 <?php echo $form->field($model, 'expiring_on')->widget(yii\jui\DatePicker::class,
