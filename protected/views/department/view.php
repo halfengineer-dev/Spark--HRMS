@@ -2,6 +2,7 @@
 use app\modules\comment\widgets\CommentsWidget;
 use app\base\BasePageHeader;
 use app\modules\workflow\widgets\UserAction;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\models\Department */
 
@@ -17,7 +18,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class="card">
-    <div class="department-view">
+		<div class="department-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 
     </div>
@@ -61,13 +62,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 
         <?php
-
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
+        if (User::isAdmin()) {
+            echo UserAction::widget([
+                'model' => $model,
+                'attribute' => 'state_id',
+                'states' => $model->getStateOptions()
+            ]);
+        }
+        ?>
 	<div class="card">
 
 		<div class="department-panel card-body">

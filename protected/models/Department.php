@@ -423,4 +423,16 @@ class Department extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
+    public function isAllowed()
+    {
+        if (User::isAdmin())
+            return true;
+
+        if (User::hasRankGreaterThan(5000) && User::hasDepartment('HR')) {
+            return true;
+        }
+
+        return false;
+    }
 }
