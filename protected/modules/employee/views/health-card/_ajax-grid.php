@@ -31,6 +31,7 @@ if (! empty($menu))
              'card',
              'company',
              'expiring_on:date',
+            'relation',
              'created_on:datetime',
             [
 				'attribute' => 'created_by_id',
