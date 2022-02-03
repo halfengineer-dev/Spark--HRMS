@@ -175,8 +175,7 @@ class ICICIbankApi extends Component
         $final_request = json_encode($enc);
         // self::log('final_request:' . $final_request);
         $curl = curl_init();
-        curl_setopt_array($curl, array(
-            CURLOPT_PORT => "8443",
+        curl_setopt_array($curl, [
             CURLOPT_URL => $url,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
@@ -186,7 +185,7 @@ class ICICIbankApi extends Component
             CURLOPT_CUSTOMREQUEST => "POST",
             CURLOPT_POSTFIELDS => $final_request,
             CURLOPT_HTTPHEADER => $this->header
-        ));
+        ]);
         $this->last_call['api'] = [
             'url' => $url,
             'params' => $text

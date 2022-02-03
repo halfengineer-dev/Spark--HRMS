@@ -128,7 +128,7 @@ $form = TActiveForm::begin([
             [
                 'header' => '<a> Status</a>',
                 'value' => function ($data) {
-                    return $data->getPendingProjectStatuses();
+                    return $data->getPendingProjectStatuses()->count();
                 }
             ],
 

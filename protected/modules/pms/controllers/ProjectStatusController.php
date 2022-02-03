@@ -586,11 +586,13 @@ class ProjectStatusController extends TController
             throw new NotFoundHttpException('Project Not Found.');
         }
 
-        $query = $project->getPendingProjectStatuses(true);
+        $query = $project->getPendingProjectStatuses();
 
         foreach ($query->each() as $status) {
-            $status->state_id = ProjectStatus::STATE_APPROVED;
-            $status->save();
+            if ($status->state_id == ProjectStatus::STATE_SUBMITTED) {
+                $status->state_id = ProjectStatus::STATE_APPROVED;
+                $status->save();
+            }
         }
         \Yii::$app->session->setFlash('info', 'All pending status approved');
         $this->redirect(\Yii::$app->request->referrer);
