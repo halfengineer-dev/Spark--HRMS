@@ -68,6 +68,22 @@ use app\models\File;
 			'value' => function ($data) { return $data->getFileOptions($data->check_file);  },],*/
            'check_no',
             [
+                'attribute' => 'recurring_type_id',
+                'filter' => isset($searchModel) ? $searchModel->getRecurringTypeOptions() : null,
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRecurringTypeTitle('recurring_type_id');
+                }
+            ],
+            [
+                'attribute' => 'vendor_id',
+                'filter' => isset($searchModel) ? $searchModel->getVendorOptions() : null,
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('vendor_id');
+                }
+            ],
+            [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'format' => 'raw',
