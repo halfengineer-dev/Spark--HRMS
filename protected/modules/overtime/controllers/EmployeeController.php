@@ -72,7 +72,8 @@ class EmployeeController extends TController
                             'reject',
                             'get-last-overtime-days',
                             'get-team-users',
-                            'get-previous-days'
+                            'get-previous-days',
+                            'approval'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -270,6 +271,27 @@ class EmployeeController extends TController
         return $this->redirect([
             'index'
         ]);
+    }
+
+    public function actionApproval($record_id, $user_id, $approval)
+    {
+        if (is_numeric($record_id)) {
+            $record = Record::findOne($record_id);
+            if ($record == null || $record->state_id == Record::STATE_COMPLETED || strtotime(date('Y-m-d H:i:s')) > strtotime($record->date)) {
+                throw new NotFoundHttpException('You are not allowed to update record');
+            }
+        }
+        $employee = Employee::find()->where([
+            'record_id' => $record_id,
+            'user_id' => $user_id
+        ])->one();
+
+        if ($employee) {
+            $employee->state_id = $approval;
+            if ($employee->save()) {
+                return $this->redirect($employee->getUrl());
+            }
+        }
     }
 
     public function actionAccept($id)
