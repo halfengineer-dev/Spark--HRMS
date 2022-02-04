@@ -18,6 +18,11 @@ function cmd($application, $cmd, $params = [])
     try {
         $application->runAction($cmd, $params);
     } catch (\Exception $ex) {
+        dlog('Command Failed:' . $cmd);
+        dlog($ex->getMessage());
+        dlog($ex->getTraceAsString());
+    } catch (ErrorException $ex) {
+        dlog('Command Failed:' . $cmd);
         dlog($ex->getMessage());
         dlog($ex->getTraceAsString());
     }
