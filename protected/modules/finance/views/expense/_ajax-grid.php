@@ -36,11 +36,25 @@ echo TGridView::widget([
             'day:date',
             'due_date:date',
             'check_id',
+            [
+                'attribute' => 'recurring_type_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getRecurringTypeTitle('recurring_type_id');
+                }
+            ],
             /* ['attribute' => 'bill_file','filter'=>$searchModel->getFileOptions(),
 			'value' => function ($data) { return $data->getFileOptions($data->bill_file);  },],*/
             /* ['attribute' => 'check_file','filter'=>$searchModel->getFileOptions(),
 			'value' => function ($data) { return $data->getFileOptions($data->check_file);  },],*/
             /* 'check_no',*/
+            [
+                'attribute' => 'vendor_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('vendor_id');
+                }
+            ],
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',

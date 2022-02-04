@@ -27,7 +27,9 @@ class Expense extends ExpenseModel
                     'id',
                     'amount',
                     'check_id',
-                    'state_id'
+                    'state_id',
+                    'vendor_id',
+                    'recurring_type_id'
                 ],
                 'integer'
             ],
@@ -36,7 +38,7 @@ class Expense extends ExpenseModel
                     'currency_id',
                     'type_id',
                     'created_by_id',
-                    'company_id'
+                    'company_id',
                 ],
                 'string'
             ],
@@ -103,7 +105,9 @@ class Expense extends ExpenseModel
             'e.amount' => $this->amount,
             'e.check_id' => $this->check_id,
             'e.state_id' => $this->state_id,
-            'e.type_id' => $this->type_id
+            'e.type_id' => $this->type_id,
+            'e.recurring_type_id' => $this->recurring_type_id,
+            'e.vendor_id' => $this->vendor_id
         ]);
 
         $query->andFilterWhere([
