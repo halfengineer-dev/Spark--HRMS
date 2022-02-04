@@ -260,7 +260,7 @@ class GoalController extends TController
             $model->secondary_targets = isset($post['Goal']['secondary_targets']) ? $post['Goal']['secondary_targets'] : "";
 
             if ($model->save()) {
-                $model->sendGoalMailtoManger();
+                $model->sendGoalMailtoManger();              
                 return $this->redirect($model->getUrl('view', $model->id));
             } else {
                 $model->getErrors();
