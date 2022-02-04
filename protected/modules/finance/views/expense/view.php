@@ -56,6 +56,18 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ],
                 'check_no',
                 [
+                    'attribute' => 'recurring_type_id',
+                    'format' => 'raw',
+                    'value' => function ($data) {
+                    return $data->getRecurringTypeTitle('recurring_type_id');
+                    }
+                ],
+                [
+                    'attribute' => 'vendor_id',
+                    'format' => 'raw',
+                    'value' => $model->getRelatedDataLink('vendor_id')
+                ],
+                [
                     'attribute' => 'type_id',
                     'format' => 'raw',
                     'value' => $model->getRelatedDataLink('type_id')

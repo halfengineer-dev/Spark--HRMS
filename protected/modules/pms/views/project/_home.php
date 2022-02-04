@@ -67,7 +67,7 @@ use app\modules\pms\models\Task;
                                 'id' => $model->id,
                                 'ProjectStatus[state_id]' => 1
                             ]),
-                            'data' => $model->getPendingProjectStatuses(),
+                            'data' => $model->getPendingProjectStatuses()->count(),
                             'header' => 'Pending Status'
                         ],
                         [
