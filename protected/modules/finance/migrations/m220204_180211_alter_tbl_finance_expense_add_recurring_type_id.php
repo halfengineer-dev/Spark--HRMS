@@ -1,5 +1,5 @@
 <?php
- /**
+/**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
  *
@@ -9,12 +9,14 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
- 
 use yii\db\Migration;
+
 /**
- *   php console.php module/migrate 
+ * php console.php module/migrate
  */
-class m220108_110142_add_column_recurring_type_id_to_tbl_finance_expense extends Migration{
+class m220204_180211_alter_tbl_finance_expense_add_recurring_type_id extends Migration
+{
+
     public function safeUp()
     {
         $table = Yii::$app->db->schema->getTableSchema('{{%finance_expense}}');
@@ -24,7 +26,7 @@ class m220108_110142_add_column_recurring_type_id_to_tbl_finance_expense extends
                 ->after('vendor_id'));
         }
     }
-    
+
     public function safeDown()
     {
         $table = Yii::$app->db->schema->getTableSchema('{{%finance_expense}}');
