@@ -183,4 +183,7 @@ $config['modules']['target'] = [
 $config['modules']['deployer'] = [
     'class' => 'app\modules\deployer\Module'
 ];
+$config['modules']['overtime'] = [
+    'class' => 'app\modules\overtime\Module'
+];
 return $config;
