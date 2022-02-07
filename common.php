@@ -17,7 +17,7 @@ if (is_file('.dev')) {
 if (YII_ENV == 'dev') {
     error_reporting(E_ALL);
     ini_set("display_errors", 1);
-    
+
     // remove the following lines when in production mode
     defined('YII_DEBUG') or define('YII_DEBUG', true);
 }
@@ -43,15 +43,14 @@ defined('TMP_PATH') or define('TMP_PATH', sys_get_temp_dir());
 // create directories if required
 if (! is_dir(UPLOAD_PATH))
     @mkdir(UPLOAD_PATH, FILE_MODE, true);
-    if (! is_dir(DB_CONFIG_PATH))
-        @mkdir(DB_CONFIG_PATH);
-        if (! is_dir(DB_BACKUP_FILE_PATH))
-            @mkdir(DB_BACKUP_FILE_PATH);
-            if (! is_dir(RUNTIME_PATH))
-                @mkdir(RUNTIME_PATH, FILE_MODE, true);
-                if (! is_dir(__DIR__ . '/assets'))
-                    @mkdir(__DIR__ . '/assets', FILE_MODE, true);
-                    if (is_dir(RUNTIME_PATH))
-                        @chmod(RUNTIME_PATH, FILE_MODE);
-                        
-                        
+if (! is_dir(DB_CONFIG_PATH))
+    @mkdir(DB_CONFIG_PATH);
+if (! is_dir(DB_BACKUP_FILE_PATH))
+    @mkdir(DB_BACKUP_FILE_PATH);
+if (! is_dir(RUNTIME_PATH))
+    @mkdir(RUNTIME_PATH, FILE_MODE, true);
+if (! is_dir(__DIR__ . '/assets'))
+    @mkdir(__DIR__ . '/assets', FILE_MODE, true);
+if (is_dir(RUNTIME_PATH))
+    @chmod(RUNTIME_PATH, FILE_MODE);
+
