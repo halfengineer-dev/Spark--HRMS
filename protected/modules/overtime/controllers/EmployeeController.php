@@ -168,9 +168,6 @@ class EmployeeController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        if (! $model->record->isActive()) {
-            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

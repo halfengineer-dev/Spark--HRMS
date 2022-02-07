@@ -463,6 +463,9 @@ class Record extends \app\components\TActiveRecord
         if ($this->state_id == self::STATE_COMPLETED) {
             $this->updateAttendanceTiming();
         }
+        if ($this->state_id == self::STATE_ACTIVE) {
+            $this->sendInvitationMailToEmployees();
+        }
         return parent::afterSave($insert, $changedAttributes);
     }
 
@@ -489,6 +492,19 @@ class Record extends \app\components\TActiveRecord
                 self::STATE_CANCELLED
             ]
         ];
+    }
+
+    public function sendInvitationMailToEmployees()
+    {
+        foreach ($this->getEmployees()->each() as $employee) {
+            if ($employee->type_id == Employee::TYPE_ADDED) {
+                $employee->sendInvitationMailtoEmployee();
+            }
+            if ($employee->state_id == Employee::STATE_CONFIRMED && $employee->type_id == Employee::TYPE_REQUESTED) {
+                $msg = 'Your request for extra-working day for ' . $employee->record . ' has been approved.';
+                $employee->sendInvitationMailtoEmployee($msg, false);
+            }
+        }
     }
 
     public function canAddRequest()
