@@ -16,7 +16,7 @@ use app\models\User;
  */
 class Goal extends GoalModel
 {
-
+    
     /**
      *
      * @inheritdoc
@@ -28,6 +28,7 @@ class Goal extends GoalModel
                 [
                     'id',
                     'final_rating',
+                    'state_id',
                     'type_id'
                 ],
                 'integer'
@@ -43,7 +44,6 @@ class Goal extends GoalModel
             [
                 [
                     'title',
-                    'state_id',
                     'start_date',
                     'end_date',
                     'primary_targets',
@@ -58,7 +58,7 @@ class Goal extends GoalModel
             ]
         ];
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -68,12 +68,12 @@ class Goal extends GoalModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-
+    
     public function beforeValidate()
     {
         return true;
     }
-
+    
     /**
      * Creates data provider instance with search query applied
      *
@@ -84,10 +84,11 @@ class Goal extends GoalModel
     public function search($params)
     {
         $query = GoalModel::find()->alias('g')
-            ->joinWith('user as u')
-            ->joinWith('manager as m')
-            ->joinWith('createdBy as cb')
-            ->andwhere([
+        ->joinWith('user as u')
+        ->joinWith('manager as m')
+        ->joinWith('createdBy as cb')
+        ->joinWith('user as u')
+        ->andwhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
         /*
@@ -107,7 +108,7 @@ class Goal extends GoalModel
         // ]);
         // }
         // echo $query->createCommand()->getRawSql();die();
-
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -116,90 +117,85 @@ class Goal extends GoalModel
                 ]
             ]
         ]);
-
+        
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-
+        
         $query->andFilterWhere([
             'g.final_rating' => $this->final_rating,
-            // 'g.state_id' => $this->state_id,
+            'g.state_id' => $this->state_id,
             'g.type_id' => $this->type_id
         ]);
-
+        
         $query->andFilterWhere([
             'like',
             'g.id',
             $this->id
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.title',
             $this->title
         ])
-            ->andFilterWhere([
-            'like',
-            'g.state_id',
-            $this->state_id
-        ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.start_date',
             $this->start_date
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.end_date',
             $this->end_date
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.primary_targets',
             $this->primary_targets
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.secondary_targets',
             $this->secondary_targets
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.other_targets',
             $this->other_targets
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.comments',
             $this->comments
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.created_on',
             $this->created_on
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'm.full_name',
             $this->manager_id
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'u.full_name',
             $this->user_id
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'cb.full_name',
             $this->created_by_id
         ]);
-
+        
         return $dataProvider;
     }
-
+    
     public function searchUser($params)
     {
         $query = GoalModel::find();
-
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -216,67 +212,62 @@ class Goal extends GoalModel
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-
+        
         $query->andFilterWhere([
             'final_rating' => $this->final_rating,
-          //  'state_id' => $this->state_id,
+            'state_id' => $this->state_id,
             'type_id' => $this->type_id,
             'manager_id' => $this->manager_id,
             'user_id' => $this->user_id,
             'created_by_id' => $this->created_by_id
         ]);
-
+        
         $query->andFilterWhere([
             'like',
             'g.id',
             $this->id
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.title',
             $this->title
         ])
-            ->andFilterWhere([
-            'like',
-            'g.state_id',
-            $this->state_id
-        ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.start_date',
             $this->start_date
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.end_date',
             $this->end_date
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.primary_targets',
             $this->primary_targets
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.secondary_targets',
             $this->secondary_targets
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.other_targets',
             $this->other_targets
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.comments',
             $this->comments
         ])
-            ->andFilterWhere([
+        ->andFilterWhere([
             'like',
             'g.created_on',
             $this->created_on
         ]);
-
+        
         return $dataProvider;
     }
 }
