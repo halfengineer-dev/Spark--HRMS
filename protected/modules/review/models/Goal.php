@@ -616,7 +616,6 @@ class Goal extends \app\components\TActiveRecord
                     break;
             }
         }
-
         return parent::afterSave($insert, $changedAttributes);
     }
 
