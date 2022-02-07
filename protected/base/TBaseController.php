@@ -304,7 +304,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Clearance Overdue'), '//employee/relieve/clearance-overdue', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'UnderClearance'), '//employee/relieve/underclearance', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
-
+                self::addMenu(Yii::t('app', 'Probation Pending'), '//employee/profile/probation-pending', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),                
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),

@@ -14,6 +14,8 @@ namespace app\modules\review\models;
 use app\models\Department;
 use app\models\User;
 use Yii;
+use app\models\EmailQueue;
+use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_review_feedback".
@@ -558,6 +560,26 @@ class Feedback extends \app\components\TActiveRecord
                 'rating'
             ]);
         }
+        if ($this->state_id == self::STATE_COMPLETED) {
+            $this->sendFeedbackMailToUser();
+        }
+    }
+    
+    /**
+     * Sends feedback added mail to user
+     */
+    public function sendFeedbackMailToUser()
+    {
+        $sub = '[Review]'.' :Feedback added for ' . $this->goal;
+        $html = TEmailTemplateHelper::renderFile('@app/modules/review/template/feedback_added.php', [
+            'model' => $this,
+        ]);
+        EmailQueue::add([
+            'model' => $this,
+            'to' => $this->goal->user->email,
+            'subject' => $sub,
+            'html' => $html
+        ], true);
     }
 
     public function getOverallRate()

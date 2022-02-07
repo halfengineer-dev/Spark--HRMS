@@ -28,7 +28,7 @@ echo $form->errorSummary($model);
                 <?php echo  $form->field($model, 'demo_links')->textarea(['rows' => 4]);  ?>
                 <?php
 
-            if ($model->isNewRecord) {
+            if (! $model->isNewRecord) {
                     echo $form->field($model, 'title')->textInput([
                         'maxlength' => 255
                     ]);

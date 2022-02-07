@@ -58,6 +58,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_profile` (
   `working_in_night_shift` tinyint(1) DEFAULT '0',
   `working_hours` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
   `resume_id` int(11) DEFAULT NULL,
+  `probation_till` date DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,

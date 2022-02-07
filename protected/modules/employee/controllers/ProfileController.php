@@ -61,6 +61,7 @@ class ProfileController extends TController
                             'update',
                             'export-pdf',
                             'user-confirmation',
+                            'probation-pending',
                             'ajax'
                         ],
                         'allow' => true,
@@ -163,6 +164,22 @@ class ProfileController extends TController
         ]);
         $this->updateMenuItems();
         return $this->render('user-confirmation', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionProbationPending()
+    {
+        $searchModel = new ProfileSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->where([
+                '>',
+                'DATE(probation_till)',
+                date('Y-m-d')
+        ]);
+        $this->updateMenuItems();
+        return $this->render('probation-pending', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);

@@ -30,7 +30,7 @@ class Profile extends ProfileModel
         return [
             [
                 [
-                    
+
                     'designation_id',
                     'gender_type_id',
                     'matrial_type_id',
@@ -54,6 +54,7 @@ class Profile extends ProfileModel
                     'profile_image',
                     'contact_no',
                     'private_email',
+                    'probation_till',
                     'date_of_birth',
                     'exit_date',
                     'alternate_contact',

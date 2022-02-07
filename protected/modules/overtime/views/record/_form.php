@@ -22,6 +22,9 @@ $form = TActiveForm::begin([
 // echo $form->errorSummary($model);
 ?>
 <div class="col-md-6">
+<?php 
+      if(Yii::$app->controller->action->id == 'update'){
+          echo $form->field($model, 'title')->textInput(['maxlength' => 255]); }?>
                               <?php
 
                             echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
@@ -43,8 +46,7 @@ $form = TActiveForm::begin([
       				<?php }?> 
 </div>
       <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-      <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
-
+     
 	<div class="col-md-12 text-right">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'record-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>
