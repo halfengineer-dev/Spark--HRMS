@@ -606,18 +606,13 @@ class Goal extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_INREVIEW:
-                    $this->sendGoalMailtoUser();
-                    break;
                 case self::STATE_COMPLETED:
-                    $this->sendGoalMailtoUser();
-                    break;
+                case self::STATE_COMPLETED:
                 case self::STATE_DELETED:
-                    $this->sendGoalMailtoUser();
-                    ;
-                    break;
                 case self::STATE_INACTIVE:
+                case self::STATE_DEFINED:
                     $this->sendGoalMailtoUser();
-                    ;
+                    $this->sendGoalMailtoCurrentUser();
                     break;
             }
         }
@@ -939,29 +934,38 @@ class Goal extends \app\components\TActiveRecord
         $message = TEmailTemplateHelper::renderFile('@app/modules/review/template/goal.php', [
             'model' => $this
         ]);
-        $email = User::find()->where([
-            'id' => $this->manager_id
-        ])->one();
-        $to_mail = $email->email;
+        $to_mail = $this->manager->email;
         EmailQueue::add([
             'to' => $to_mail,
             'subject' => $sub,
             'html' => $message
         ], true);
     }
+    
+    public function sendGoalMailtoCurrentUser()
+    {
+        $sub = '[Review]' . " :Change State to " . $this->getState();
+        $message = TEmailTemplateHelper::renderFile('@app/modules/review/template/goal.php', [
+            'model' => $this
+        ]);
+        EmailQueue::add([
+            'to' => yii::$app->user->identity->email,
+            'subject' => $sub,
+            'html' => $message
+        ], true);
+    }
 
+    /**
+     * Sends state change goal mail to user
+     */
     public function sendGoalMailtoUser()
     {
         $sub = '[Review]' . ' :State Changed to ' . $this->getState();
         $message = TEmailTemplateHelper::renderFile('@app/modules/review/template/goaldefined.php', [
             'model' => $this
         ]);
-        $email = User::find()->where([
-            'id' => $this->user_id
-        ])->one();
-        $to_mail = $email->email;
         EmailQueue::add([
-            'to' => $to_mail,
+            'to' => $this->user->email,
             'subject' => $sub,
             'html' => $message
         ], true);
