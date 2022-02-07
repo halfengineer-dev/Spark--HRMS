@@ -1,5 +1,5 @@
 <?php
-namespace app\modules\employee\commands;
+namespace app\modules\overtime\commands;
 
 use app\components\TConsoleController;
 use app\modules\overtime\models\Record;
