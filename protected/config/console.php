@@ -33,7 +33,6 @@ $config = [
             'baseUrl' => (YII_ENV == 'dev') ? 'http://localhost/promis-one-1066/' : 'http://192.168.10.33/'
         ],
         'cache' => [
-            'class' => 'yii\caching\FileCache',
             'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
         ],
         'settings' => [
@@ -67,6 +66,20 @@ $config = [
         '@npm' => '@vendor/npm-asset'
     ]
 ];
+
+if (YII_ENV == 'prod') {
+
+    $config['components']['cache'] = [
+
+        'class' => 'yii\caching\MemCache',
+        'servers' => [
+            [
+                'host' => '127.0.0.1',
+                'port' => 11211
+            ]
+        ]
+    ];
+}
 
 if (file_exists(DB_CONFIG_FILE_PATH)) {
 
@@ -169,5 +182,8 @@ $config['modules']['target'] = [
 ];
 $config['modules']['deployer'] = [
     'class' => 'app\modules\deployer\Module'
+];
+$config['modules']['overtime'] = [
+    'class' => 'app\modules\overtime\Module'
 ];
 return $config;
