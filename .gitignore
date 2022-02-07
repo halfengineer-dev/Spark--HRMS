@@ -6,6 +6,7 @@ common.php
 /protected/config/db-dev.php
 .buildpath
 /protected/runtime/
+protected/modules/**
 /protected/components
 /protected/modules/tugii/
 /protected/modules/backup/
