@@ -3398,4 +3398,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $response = $request->send();
         return $response->getData();
     }
+
+    public function getUserDose()
+    {
+        $vaccinations = $this->getVaccinations();
+        if ($vaccinations->count() != 0) {
+            return $vaccinations->orderBy('id DESC')->one()->doseType;
+        }
+        return null;
+    }
 }

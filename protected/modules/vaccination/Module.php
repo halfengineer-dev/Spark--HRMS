@@ -30,7 +30,9 @@ class Module extends TModule
     {
         return TController::addMenu(\Yii::t('app', 'Vaccinations'), '#', 'key ', User::hasDepartment("HR"), [
             TController::addMenu(\Yii::t('app', 'Home'), '//vaccination', 'lock', User::hasDepartment("HR")),
-            TController::addMenu(\Yii::t('app', 'Records'), '//vaccination/record', 'lock', User::hasDepartment("HR"))
+            TController::addMenu(\Yii::t('app', 'Records'), '//vaccination/record', 'lock', User::hasDepartment("HR")),
+            TController::addMenu(\Yii::t('app', 'Record-Report'), '//vaccination/record/record-report', 'lock', User::hasDepartment("HR")),
+            
         ]);
     }
     

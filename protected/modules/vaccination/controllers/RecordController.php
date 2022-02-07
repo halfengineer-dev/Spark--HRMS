@@ -58,7 +58,8 @@ class RecordController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'pending-users'
+                            'pending-users',
+                            'record-report'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -297,6 +298,27 @@ class RecordController extends TController
             $vaccinated_users
         ]);
         return $this->render('//user/index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionRecordReport()
+    {
+        $single_dose_users = User::findActive();
+        foreach ($single_dose_users->each() as $user) {
+            if ($user->getVaccinations()->count() != 2) {
+                $user_arr[] = $user->id;
+            }
+        }
+        $searchModel = new \app\models\search\User();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'in',
+            'u.id',
+            $user_arr
+        ]);
+        return $this->render('record_report', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
