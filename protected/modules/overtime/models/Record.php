@@ -119,7 +119,7 @@ class Record extends \app\components\TActiveRecord
                 $this->created_by_id = self::getCurrentUser();
             }
             if (empty($this->title)) {
-                $this->title = 'Overtime:' . $this->date . ':' . $this->day;
+                $this->title = 'Overtime:' . $this->date . ':' . $this->day();
             }
         } else {}
         return parent::beforeValidate();

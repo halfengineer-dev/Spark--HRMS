@@ -50,6 +50,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'alternate_contact',
             'private_email:email',
             'date_of_birth:date',
+            'probation_till:date',
             [
                 'attribute' => 'gender_type_id',
                 'value' => $model->getGenderType()

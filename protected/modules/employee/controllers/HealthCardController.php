@@ -11,8 +11,14 @@
  */
 namespace app\modules\employee\controllers;
 
+use PhpOffice\PhpSpreadsheet\Reader\Xls;
+use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
+use PhpOffice\PhpSpreadsheet\Writer\Csv;
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\models\ImportForm;
 use app\models\User;
 use app\modules\employee\models\HealthCard;
 use app\modules\employee\models\Profile;
@@ -20,8 +26,7 @@ use app\modules\employee\models\search\HealthCard as HealthCardSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
+use yii\web\UploadedFile;
 
 /**
  * HealthCardController implements the CRUD actions for HealthCard model.
@@ -56,7 +61,8 @@ class HealthCardController extends TController
                             'view',
                             'update',
                             'ajax',
-                            'view'
+                            'view',
+                            'import'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -210,6 +216,79 @@ class HealthCardController extends TController
         ]);
     }
 
+    public function actionImport()
+    {
+        // set_time_limit(3000);
+        // ini_set('memory_limit', '-1');
+        $import = new ImportForm();
+        $model = new HealthCard();
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $import->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($import);
+        }
+
+        if ($import->load($post)) {
+            $uploaded_file = UploadedFile::getInstance($import, "file");
+
+            if ($uploaded_file != null) {
+                $filename = UPLOAD_PATH . basename($uploaded_file->name);
+
+                $dir = dirname($filename);
+                if (! is_dir($dir)) {
+                    @mkdir($dir, FILE_MODE, true);
+                }
+                $uploaded_file->saveAs($filename);
+
+                // read
+                if ($uploaded_file->extension == 'xlsx') {
+                    $reader = new Xlsx();
+                } else if ($uploaded_file->extension == 'xls') {
+                    $reader = new Xls();
+                } else {
+                    $csvFilePath = $filename;
+                }
+
+                if (! empty($reader)) {
+                    $spreadsheet = $reader->load($filename);
+
+                    $loadedSheetNames = $spreadsheet->getSheetNames();
+
+                    $writer = new Csv($spreadsheet);
+
+                    if (! empty($loadedSheetNames))
+                        foreach ($loadedSheetNames as $sheetIndex => $loadedSheetName) {
+                            $writer->setSheetIndex($sheetIndex);
+                            $csvFilePath = $filename . '.csv';
+                            $writer->save($csvFilePath);
+                        }
+                }
+                if (($handle = fopen($csvFilePath, "r")) !== FALSE) {
+                    $rows = HealthCard::csvToArray($handle);
+                }
+                if (count($rows) == 1) {
+                    $import->addError('file', 'Invalid file format.');
+                    return $this->render('import', [
+                        'model' => $model,
+                        'import' => $import
+                    ]);
+                }
+                if ($model->import($rows)) {
+                    \Yii::$app->session->setFlash('success', 'File imported !!!');
+                    return $this->redirect([
+                        'index'
+                    ]);
+                }
+                $import->addError('file', 'File import not completed');
+            }
+            $import->addError('file', 'Upload failed');
+        }
+        return $this->render('import', [
+            'model' => $model,
+            'import' => $import
+        ]);
+    }
+
     /**
      * Finds the HealthCard model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -249,6 +328,13 @@ class HealthCardController extends TController
                 break;
             case 'index':
                 {
+                    $this->menu['import'] = [
+                        'label' => '<i class="fas fa-file-import"></i> ' . Yii::t('app', 'Import'),
+                        'title' => 'Import',
+                        'url' => [
+                            'import'
+                        ]
+                    ];
                     /*
                      * $this->menu['add'] = [
                      * 'label' => '<span class="glyphicon glyphicon-plus"></span>',

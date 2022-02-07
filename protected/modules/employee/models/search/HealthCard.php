@@ -36,7 +36,10 @@ class HealthCard extends HealthCardModel
                     'expiring_on',
                     'created_on',
                     'employee_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'relation',
+                    'insured_name',
+                    'description'
                 ],
                 'safe'
             ]
@@ -118,6 +121,21 @@ class HealthCard extends HealthCardModel
             'like',
             'h.created_on',
             $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'h.relation',
+            $this->relation
+        ])
+            ->andFilterWhere([
+            'like',
+            'h.insured_name',
+            $this->insured_name
+        ])
+            ->andFilterWhere([
+            'like',
+            'h.description',
+            $this->description
         ]);
 
         return $dataProvider;

@@ -86,7 +86,6 @@ class RelieveController extends TController
                             return User::hasDepartment('HR') && User::hasRankGreaterThan(5000);
                         }
                     ]
-
                 ]
             ]
         ];
@@ -194,7 +193,7 @@ class RelieveController extends TController
     {
         $model = $this->findModel($id);
 
-        if (! $model->settlement()) {
+        if ($model->state_id != Relieve::STATE_UNDERCLEARANCE || ! $model->settlement()) {
             throw new NotFoundHttpException('The requested employee does not exist.');
         }
         $this->updateMenuItems($model);
@@ -425,12 +424,12 @@ class RelieveController extends TController
      * @param integer $id
      * @return array|array[]|\yii\web\Response|string
      */
-    public function actionSendEmail($id, $eid, $t = null,$template_id = null)
+    public function actionSendEmail($id, $eid, $t = null, $template_id = null)
     {
         $model = $this->findModel($id);
         $searchModel = new \app\modules\employee\models\search\Template();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
+
         $reply = new ReplyForm();
         if ($template_id != null) {
             $template = Template::findOne($template_id);
@@ -455,13 +454,13 @@ class RelieveController extends TController
         $reply->subject = $template->title;
         $reply->emailAccount = OutgoingServer::getEmailAccount($eid);
         $reply->email = $model->employee->private_email;
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $reply->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($reply);
         }
-        
+
         if ($reply->load($post)) {
             EmailQueue::add([
                 'subject' => $reply->subject,
@@ -477,7 +476,7 @@ class RelieveController extends TController
                 'id' => $model->id
             ]);
         }
-        
+
         $this->updateMenuItems($model);
         return $this->render('send-email', [
             'model' => $model,
@@ -586,7 +585,8 @@ class RelieveController extends TController
                         $this->menu['settlement'] = [
                             'label' => '<span class="glyphicon glyphicon-usd"></span>',
                             'title' => Yii::t('app', 'Settlement'),
-                            'url' => $model->getUrl('settlement')
+                            'url' => $model->getUrl('settlement'),
+                            'visible' => $model->state_id == Relieve::STATE_UNDERCLEARANCE
                         ];
                         $this->menu['send-email'] = [
                             'label' => '<span class="glyphicon glyphicon-send"></span> Email',

@@ -183,7 +183,7 @@ class ExpenseController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id=null)
     {
         $model = new Expense();
         $model->loadDefaultValues();
@@ -192,6 +192,16 @@ class ExpenseController extends TController
 
         $model->currency_id = 5;
 
+          if (is_numeric($id)) {
+          $post = Vendor::findOne($id);
+          if ($post == null)
+          {
+          throw new NotFoundHttpException('The requested Vendor does not exist.');
+          }
+          $model->vendor_id = $id;
+         
+          }
+         
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'type_id' => ExpenseType::class,

@@ -28,7 +28,6 @@ class Goal extends GoalModel
                 [
                     'id',
                     'final_rating',
-                    'state_id',
                     'type_id'
                 ],
                 'integer'
@@ -44,6 +43,7 @@ class Goal extends GoalModel
             [
                 [
                     'title',
+                    'state_id',
                     'start_date',
                     'end_date',
                     'primary_targets',
@@ -87,10 +87,9 @@ class Goal extends GoalModel
             ->joinWith('user as u')
             ->joinWith('manager as m')
             ->joinWith('createdBy as cb')
-            ->joinWith('user as u')
             ->andwhere([
-                'u.state_id' => User::STATE_ACTIVE
-            ]);
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
         /*
          * if(!User::isAdmin() && User::hasRole("Manager")){
          * $query->andWhere([
@@ -124,7 +123,7 @@ class Goal extends GoalModel
 
         $query->andFilterWhere([
             'g.final_rating' => $this->final_rating,
-            'g.state_id' => $this->state_id,
+            // 'g.state_id' => $this->state_id,
             'g.type_id' => $this->type_id
         ]);
 
@@ -137,6 +136,11 @@ class Goal extends GoalModel
             'like',
             'g.title',
             $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'g.state_id',
+            $this->state_id
         ])
             ->andFilterWhere([
             'like',
@@ -215,7 +219,7 @@ class Goal extends GoalModel
 
         $query->andFilterWhere([
             'final_rating' => $this->final_rating,
-            'state_id' => $this->state_id,
+          //  'state_id' => $this->state_id,
             'type_id' => $this->type_id,
             'manager_id' => $this->manager_id,
             'user_id' => $this->user_id,
@@ -231,6 +235,11 @@ class Goal extends GoalModel
             'like',
             'g.title',
             $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'g.state_id',
+            $this->state_id
         ])
             ->andFilterWhere([
             'like',

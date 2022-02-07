@@ -142,6 +142,13 @@ class Skill extends \app\components\TActiveRecord
                 ],
                 'safe'
             ],
+            [
+                [
+                    'level_id'
+                ],
+                'integer',
+                'max' => 10
+            ]
 //             [
 //                 [
 //                     'employee_id'

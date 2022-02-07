@@ -114,6 +114,8 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_expense` (
   `bill_file` varchar(1024) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `check_file` varchar(1024) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `check_no` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `vendor_id` int(11) DEFAULT NULL,
+  `recurring_type_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `description` text COLLATE utf8mb4_unicode_ci,

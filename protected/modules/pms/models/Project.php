@@ -1460,7 +1460,7 @@ class Project extends \app\components\TActiveRecord
 
     public function updateStatus()
     {
-        $query = $this->getPendingProjectStatuses(true);
+        $query = $this->getPendingProjectStatuses();
         foreach ($query->each() as $model) {
             $model->state_id = ProjectStatus::STATE_REJECTED;
             $model->save(false);
@@ -2142,7 +2142,7 @@ class Project extends \app\components\TActiveRecord
         return implode(',', $list);
     }
 
-    public function getPendingProjectStatuses($returnQuery = false)
+    public function getPendingProjectStatuses()
     {
         $query = $this->getProjectStatuses()->andWhere([
             'in',
@@ -2152,12 +2152,7 @@ class Project extends \app\components\TActiveRecord
                 ProjectStatus::STATE_SUBMITTED
             ]
         ]);
-
-        if ($returnQuery) {
-            return $query;
-        }
-
-        return $query->count();
+        return $query;
     }
 
     public function deleteZeroHoursMembers()

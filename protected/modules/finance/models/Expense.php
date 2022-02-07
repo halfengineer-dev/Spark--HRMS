@@ -17,6 +17,7 @@ use app\modules\company\models\Company;
 use Yii;
 use app\modules\finance\models\Transaction;
 use yii\helpers\VarDumper;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_finance_expense".
@@ -31,6 +32,8 @@ use yii\helpers\VarDumper;
  * @property string $bill_file
  * @property string $check_file
  * @property string $check_no
+ * @property integer vendor_id
+ * @property integer $recurring_type_id
  * @property integer $type_id
  * @property integer $state_id
  * @property string $description
@@ -62,6 +65,10 @@ class Expense extends \app\components\TActiveRecord
     const PAYMENT_CHEQUE = 2;
 
     const PAYMENT_ONLINE = 3;
+
+    const RECURRING_TYPE_ONE_TIME = 0;
+
+    const RECURRING_TYPE_MONTHLY = 1;
 
     public static function getCheckOptions()
     {
@@ -102,6 +109,20 @@ class Expense extends \app\components\TActiveRecord
         ];
     }
 
+    public static function getRecurringTypeOptions()
+    {
+        return [
+            self::RECURRING_TYPE_ONE_TIME => "One Time",
+            self::RECURRING_TYPE_MONTHLY => "Monthly"
+        ];
+    }
+
+    public function getRecurringTypeTitle()
+    {
+        $list = self::getRecurringTypeOptions();
+        return isset($list[$this->recurring_type_id]) ? $list[$this->recurring_type_id] : 'Not Defined';
+    }
+
     public function getState()
     {
         $list = self::getStateOptions();
@@ -132,6 +153,11 @@ class Expense extends \app\components\TActiveRecord
     public static function getCompanyOptions()
     {
         return self::listData(Company::findActive()->all());
+    }
+
+    public static function getVendorOptions()
+    {
+        return self::listData(Vendor::findActive()->all());
     }
 
     public function beforeValidate()
@@ -173,6 +199,7 @@ class Expense extends \app\components\TActiveRecord
                     'amount',
                     'day',
                     'due_date',
+                    'recurring_type_id',
                     'created_by_id'
                 ],
                 'required'
@@ -185,7 +212,9 @@ class Expense extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'company_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'vendor_id',
+                    'recurring_type_id'
                 ],
                 'integer'
             ],
@@ -315,6 +344,8 @@ class Expense extends \app\components\TActiveRecord
             'bill_file' => Yii::t('app', 'Bill File'),
             'check_file' => Yii::t('app', 'Cheque File'),
             'check_no' => Yii::t('app', 'Cheque No'),
+            'vendor_id' => Yii::t('app', 'Vendor'),
+            'recurring_type_id' => Yii::t('app', 'Recurring Type'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'description' => Yii::t('app', 'Description'),
@@ -333,6 +364,13 @@ class Expense extends \app\components\TActiveRecord
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
         ])->cache();
+    }
+
+    public function getVendor()
+    {
+        return $this->hasOne(Vendor::className(), [
+            'id' => 'vendor_id'
+        ]);
     }
 
     /**
@@ -386,6 +424,11 @@ class Expense extends \app\components\TActiveRecord
         $relations['created_by_id'] = [
             'createdBy',
             'User',
+            'id'
+        ];
+        $relations['vendor_id'] = [
+            'vendor',
+            'Vendor',
             'id'
         ];
         $relations['type_id'] = [
@@ -453,6 +496,8 @@ class Expense extends \app\components\TActiveRecord
                 'file' => $this->check_file
             ));
         $json['check_no'] = $this->check_no;
+        $json['vendor_id'] = $this->vendor_id;
+        $json['recurring_type_id'] = $this->recurring_type_id;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['description'] = $this->description;

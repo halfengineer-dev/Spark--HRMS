@@ -1,6 +1,7 @@
 .dev
 .settings
 .project
+common.php
 /assets/
 /protected/config/db-dev.php
 .buildpath

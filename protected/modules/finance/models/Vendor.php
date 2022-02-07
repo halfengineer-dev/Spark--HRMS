@@ -302,6 +302,13 @@ class Vendor extends \app\components\TActiveRecord
             'account' => 'bank_account'
         ]);
     }
+    
+    public function getExpenses()
+    {
+        return $this->hasMany(Expense::className(), [
+            'vendor_id' => 'id'
+        ]);
+    }
 
     public static function getHasManyRelations()
     {
@@ -316,9 +323,14 @@ class Vendor extends \app\components\TActiveRecord
             'Feed',
             'model_id'
         ];
+        $relations['id'] = [
+            'expense',
+            'Expense',
+            'vendor_id'
+        ];
         return $relations;
     }
-
+    
     public static function getHasOneRelations()
     {
         $relations = [];

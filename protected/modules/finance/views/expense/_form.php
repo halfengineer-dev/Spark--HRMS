@@ -33,6 +33,7 @@ $form = TActiveForm::begin([
 
 	<div class="col-md-3">
       <?php echo $form->field($model, 'amount')->textInput() ?>	
+      <?php echo $form->field($model, 'recurring_type_id')->dropDownList($model->getRecurringTypeOptions()) ?>
       <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>	
       <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions())  ?>	
       <?php if(User::isAdmin()){?>
@@ -44,6 +45,8 @@ $form = TActiveForm::begin([
 	
       <div id="expense_file">
          <?php echo $form->field($model, 'check_file')->fileInput()  ?>
+          <?php echo $form->field($model, 'vendor_id')->dropDownList($model->getVendorOptions(),['prompt' => '']) ?>
+         
       </div>
 		<div id="check_no_div">
          <?php echo $form->field($model, 'check_no')->textInput(['maxlength' => 255])  ?>
