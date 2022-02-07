@@ -47,6 +47,7 @@
 		"kartik-v/yii2-widget-timepicker" : "dev-master",
 		"kartik-v/yii2-widget-fileinput" : "*",
 		"kartik-v/yii2-widget-select2" : "*",
+		"adldap2/adldap2" : "*",
 		"sjaakp/yii2-telex" : "*",
 		"borales/yii2-phone-input" : "*",
 		"yiisoft/yii2-symfonymailer" : "*"
