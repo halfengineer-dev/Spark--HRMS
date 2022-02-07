@@ -4,6 +4,7 @@ use app\modules\overtime\models\Employee;
 use app\modules\pms\models\Task;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Url;
+use app\modules\overtime\widgets\InvitationWidget;
 /* @var $this yii\web\View */
 /* @var $model app\modules\overtime\models\Employee */
 $this->params['breadcrumbs'][] = [
@@ -19,6 +20,11 @@ $this->params['breadcrumbs'][] = [
     ]
 ];
 $this->params['breadcrumbs'][] = (string) $model;
+?>
+<?php
+echo InvitationWidget::widget([
+    'model' => $model->record
+]);
 ?>
 <div class="wrapper">
 	<div class="card">

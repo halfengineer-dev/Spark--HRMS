@@ -48,7 +48,7 @@ class Employee extends \app\components\TActiveRecord
 
     public static function getRecordOptions()
     {
-        return self::listData(Record::findActive()->all());
+        return self::listData(Record::find()->all());
     }
 
     public static function getUserOptions()
@@ -165,15 +165,6 @@ class Employee extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        if ($insert) {
-            if ($this->type_id == self::TYPE_ADDED) {
-                $this->sendInvitationMailtoEmployee();
-            }
-        }
-        if ($this->state_id == self::STATE_CONFIRMED && $this->type_id == self::TYPE_REQUESTED) {
-            $msg = 'Your request for extra-working day for ' . $this->record . ' has been approved.';
-            $this->sendInvitationMailtoEmployee($msg, false);
-        }
         return parent::afterSave($insert, $changedAttributes);
     }
 

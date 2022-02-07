@@ -22,10 +22,15 @@ $form = TActiveForm::begin([
 // echo $form->errorSummary($model);
 ?>
 <div class="col-md-6">
-<?php echo $form->field($model, 'record_id')->dropDownList($model->getRecordOptions()) ?>
-                              <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '']) ?>
+<?php echo $form->field($model, 'record_id')->dropDownList($model->getRecordOptions(),['disabled' => true]) ?>
+                              <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['disabled' => true]) ?>
                              <?php echo $form->field($model, 'duration_type')->dropDownList($model->getDurationTypeOptions()) ?>      
-                              <?php if(User::hasRankGreaterThan(5000)){ echo $form->field($model, 'is_payable')->checkbox(); } ?>
+                              <?php
+
+if (User::hasRankGreaterThan(10000)) {
+                                echo $form->field($model, 'is_payable')->checkbox();
+                            }
+                            ?>
                               <?php
 
                             $form->field($model, 'in_time')->widget(yii\jui\DatePicker::class, [
