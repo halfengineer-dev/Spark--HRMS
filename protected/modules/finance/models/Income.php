@@ -566,7 +566,7 @@ class Income extends \app\components\TActiveRecord
         ]);
 
         $amount = Invoice::getTotalAmount($query);
-
+        self::log('amount :' . $amount . ' and company:' . $company_id);
         if ($amount) {
 
             $model = Income::find()->where([
@@ -588,6 +588,7 @@ class Income extends \app\components\TActiveRecord
             }
             $model->company_id = $company_id;
             $model->save();
+            self::log('saved :' . $model);
         }
     }
 }
