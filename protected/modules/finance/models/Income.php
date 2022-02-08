@@ -556,7 +556,7 @@ class Income extends \app\components\TActiveRecord
 
     public static function totalOnDate($date, $company_id = 1)
     {
-        self::log('Invoice Summary for :' . $date);
+        self::log('Invoice Summary for :' . $date . 'and company:' . $company_id);
 
         $query = Invoice::find()->alias('t')
             ->andState(Invoice::STATE_PAID)
