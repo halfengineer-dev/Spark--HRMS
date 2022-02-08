@@ -507,7 +507,7 @@ class Income extends \app\components\TActiveRecord
             $date->modify('+1 months');
             $year = $date->format('Y');
             $month = $date->format('m');
-            
+
             $query->where([
                 "MONTH($dateAttribute)" => $month,
                 "YEAR($dateAttribute)" => $year
@@ -554,7 +554,7 @@ class Income extends \app\components\TActiveRecord
         return $total;
     }
 
-    public function totalOnDate($date, $company_id = 1)
+    public static function totalOnDate($date, $company_id = 1)
     {
         self::log('Invoice Summary for :' . $date);
 
