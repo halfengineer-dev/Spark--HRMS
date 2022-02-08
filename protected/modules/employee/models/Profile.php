@@ -316,7 +316,7 @@ class Profile extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'profile_image',
+                 //   'profile_image',
                     'private_email'
                 ],
                 'string',
@@ -431,7 +431,7 @@ class Profile extends \app\components\TActiveRecord
             'private_email' => Yii::t('app', 'Private Email'),
             'date_of_birth' => Yii::t('app', 'Date Of Birth'),
             'gender_type_id' => Yii::t('app', 'Gender Type'),
-            'matrial_type_id' => Yii::t('app', 'Matrial Type'),
+            'matrial_type_id' => Yii::t('app', 'Marital Status'),
             'notice_period_days' => Yii::t('app', 'Notice Period Days'),
             'exit_date' => Yii::t('app', 'Exit Date'),
             'alternate_contact' => Yii::t('app', 'Alternate Contact'),
@@ -637,9 +637,9 @@ class Profile extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getIdentities()
+    public function getIdentity()
     {
-        return $this->hasMany(Identity::className(), [
+        return $this->hasOne(Identity::className(), [
             'employee_id' => 'id'
         ]);
     }
@@ -850,12 +850,6 @@ class Profile extends \app\components\TActiveRecord
         $relations['HealthCards'] = [
             'healthCards',
             'HealthCard',
-            'id',
-            'employee_id'
-        ];
-        $relations['Identities'] = [
-            'identities',
-            'Identity',
             'id',
             'employee_id'
         ];
