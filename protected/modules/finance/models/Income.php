@@ -587,8 +587,9 @@ class Income extends \app\components\TActiveRecord
                 $model->description .= $invoice . "<br>\n";
             }
             $model->company_id = $company_id;
-            $model->save();
-            self::log('saved :' . $model);
+            if ($model->save()) {
+                self::log('saved :' . $model->id);
+            }
         }
     }
 }
