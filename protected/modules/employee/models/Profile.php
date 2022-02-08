@@ -76,7 +76,7 @@ class Profile extends \app\components\TActiveRecord
 {
 
     public $email;
-    
+
     private $_roaster = null;
 
     public function __toString()
@@ -199,15 +199,6 @@ class Profile extends \app\components\TActiveRecord
         return $this->hasMany(AccessCard::className(), [
             'user_id' => 'id'
         ])->cache(10);
-    }
-
-    public static function getActionOptions()
-    {
-        return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
-        ];
     }
 
     public static function getCompanyOptions()
