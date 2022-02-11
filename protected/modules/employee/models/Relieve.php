@@ -645,4 +645,19 @@ class Relieve extends \app\components\TActiveRecord
 
         return true;
     }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_UNDERCLEARANCE:
+                case self::STATE_EXIT:
+                    $this->feedback;
+                    break;
+            }
+        }
+        return parent::afterSave($insert, $changedAttributes);
+    }
 }
