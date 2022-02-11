@@ -434,8 +434,14 @@ class UserStatus extends \app\components\TActiveRecord
         }
 
         // TODO : start here
-        if (\Yii::$app instanceof yii\console\Application)
+        if (\Yii::$app instanceof yii\console\Application){
             return true;
+        }
+        
+        if (! User::isAdmin() && strtotime('+7 days', strtotime($this->created_on)) < time()) {
+                //status is older than seven days.
+                return false;
+        }
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
 
