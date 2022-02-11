@@ -5,6 +5,7 @@ use app\modules\pms\models\Task;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Url;
 use app\modules\overtime\widgets\InvitationWidget;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\overtime\models\Employee */
 $this->params['breadcrumbs'][] = [
@@ -88,7 +89,7 @@ echo InvitationWidget::widget([
             'model' => $model,
             'attribute' => 'state_id',
             'states' => $model->getStateOptions(),
-            'visible' => ! $model->user->isSelf() && $model->user->hasRank(5000)
+            'visible' => ! $model->user->isSelf() && User::hasRankGreaterThan(5000)
         ]);
         ?>
       </div>
