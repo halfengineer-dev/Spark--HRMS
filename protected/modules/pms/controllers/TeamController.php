@@ -263,9 +263,12 @@ class TeamController extends TController
         } else {
 
             $dataProvider->query->andWhere([
-                'u.type_id' => Yii::$app->user->identity->type_id
+                'in',
+                'u.type_id',
+                Yii::$app->user->identity->type->getSubDepartmentsIds()
             ]);
         }
+        $dataProvider->pagination = false;
 
         return $this->render('todo', [
             'searchModel' => $searchModel,

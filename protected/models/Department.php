@@ -308,16 +308,21 @@ class Department extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getUsers()
+    public function getSubDepartmentsIds()
     {
         $list = $this->getSubDepartments()
             ->select('id')
             ->column();
         $list[] = $this->id;
+        return $list;
+    }
+
+    public function getUsers()
+    {
         $listQuery = User::findActive()->andWhere([
             'in',
             'type_id',
-            $list
+            $this->getSubDepartmentsIds()
         ]);
 
         return $listQuery;

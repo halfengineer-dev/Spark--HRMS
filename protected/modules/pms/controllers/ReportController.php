@@ -135,7 +135,7 @@ class ReportController extends TController
             ]
         ];
 
-        $dataProvider->pagination->pageSize = 100;
+        $dataProvider->pagination = false;
 
         $dataProvider->query->joinWith('projectPlatforms as pl');
         $dataProvider->query->andFilterWhere([
@@ -196,7 +196,7 @@ class ReportController extends TController
             ]
         ];
 
-        $dataProvider->pagination->pageSize = 100;
+        $dataProvider->pagination = false;
 
         $dataProvider->query->joinWith('projectPlatforms as pl');
         $dataProvider->query->andFilterWhere([
