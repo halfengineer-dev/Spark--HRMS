@@ -63,7 +63,7 @@ use yii\helpers\Html;
 			
 	   <?php echo $form->field($model,'communication')->dropDownList($model->getCommunicationOptions(), ['prompt' => '']) ?>
 			
-      <?php echo $form->field($model,'punctuality')->dropDownList($model->getPunctualityOptions(), ['prompt' => '']) ?>
+      <?php echo $form->field($model,'punctuality')->dropDownList($model->getPunctualityOptions(), ['prompt' => '','disabled' => true]) ?>
 			
 	  <?php echo $form->field($model,'manegerial_ability')->dropDownList($model->getManegerialAbilityOptions(), ['prompt' => '']) ?>
 		
