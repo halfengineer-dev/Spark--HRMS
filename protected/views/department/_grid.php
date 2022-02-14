@@ -34,7 +34,13 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('manager_id');
                 }
             ],
-
+            [
+                'attribute' => 'parent_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('parent_id');
+                }
+            ],
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'users',

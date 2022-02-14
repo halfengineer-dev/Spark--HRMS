@@ -46,6 +46,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'value' => $model->getRelatedDataLink('manager_id')
             ],
             [
+                'attribute' => 'parent_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('parent_id')
+            ],
+            [
                 'attribute' => 'users',
                 'format' => 'raw',
                 'value' => $model->getUsers()->count()
@@ -77,6 +82,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php
 $this->context->startPanel();
 $this->context->addPanel('Users', 'users', 'User', $model);
+$this->context->addPanel('SubDepartments', 'subDepartments', 'Department', $model);
 $this->context->addPanel('TrainingSessions', 'trainingSessions', 'Session', $model /* ,null,true */);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 

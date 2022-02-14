@@ -15,6 +15,7 @@ use app\modules\announcement\models\PostUser;
 use app\modules\training\models\Session as TrainingSession;
 use Yii;
 use app\modules\employee\models\Package;
+use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_department".
@@ -25,6 +26,7 @@ use app\modules\employee\models\Package;
  * @property integer $state_id
  * @property integer $type_id
  * @property integer $manager_id
+ * @property integer $parent_id
  * @property string $created_on === Related data ===
  * @property AnnouncementPostUser[] $announcementPostUsers
  * @property User $manager
@@ -35,7 +37,8 @@ class Department extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title;
+        $p = $this->parent ? $this->parent . '-' : '';
+        return (string) $p . $this->title;
     }
 
     const STATE_INACTIVE = 0;
@@ -129,6 +132,12 @@ class Department extends \app\components\TActiveRecord
         return self::listData($users);
     }
 
+    public static function getDepartmentOptions()
+    {
+        $query = self::findActive();
+        return self::listData($query->all());
+    }
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -171,7 +180,8 @@ class Department extends \app\components\TActiveRecord
                 [
                     'state_id',
                     'type_id',
-                    'manager_id'
+                    'manager_id',
+                    'parent_id'
                 ],
                 'integer'
             ],
@@ -195,7 +205,7 @@ class Department extends \app\components\TActiveRecord
                 'string',
                 'max' => 255
             ],
-           /*  [
+            [
                 [
                     'manager_id'
                 ],
@@ -205,7 +215,7 @@ class Department extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'manager_id' => 'id'
                 ]
-            ], */
+            ],
             [
                 [
                     'title',
@@ -215,8 +225,8 @@ class Department extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'title'
-                    // 'email'
+                    'title',
+                    'email'
                 ],
                 'unique'
             ],
@@ -249,6 +259,7 @@ class Department extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'manager_id' => Yii::t('app', 'Manager'),
+            'parent_id' => Yii::t('app', 'Parent'),
             'created_on' => Yii::t('app', 'Created On')
         ];
     }
@@ -268,6 +279,17 @@ class Department extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getparent()
+    {
+        return $this->hasOne(Department::className(), [
+            'id' => 'parent_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getTrainingSessions()
     {
         return $this->hasMany(TrainingSession::className(), [
@@ -275,13 +297,30 @@ class Department extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSubDepartments()
+    {
+        return $this->hasMany(self::className(), [
+            'parent_id' => 'id'
+        ]);
+    }
+
     public function getUsers()
     {
-        return $this->hasMany(User::className(), [
-            'type_id' => 'id'
-        ])->onCondition([
-            'state_id' => User::STATE_ACTIVE
+        $list = $this->getSubDepartments()
+            ->select('id')
+            ->column();
+        $list[] = $this->id;
+        $listQuery = User::findActive()->andWhere([
+            'in',
+            'type_id',
+            $list
         ]);
+
+        return $listQuery;
     }
 
     public function getExpense()
@@ -297,12 +336,17 @@ class Department extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-
         $relations['TrainingSessions'] = [
             'trainingSessions',
             'TrainingSession',
             'id',
             'department_id'
+        ];
+        $relations['SubDepartments'] = [
+            'subDepartments',
+            'Department',
+            'id',
+            'parent_id'
         ];
         $relations['id'] = [
             'feeds',
@@ -320,6 +364,11 @@ class Department extends \app\components\TActiveRecord
             'User',
             'id'
         ];
+        $relations['parent_id'] = [
+            'parent',
+            'Department',
+            'id'
+        ];
         return $relations;
     }
 
@@ -329,6 +378,9 @@ class Department extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
+        self::deleteRelatedAll([
+            'parent_id' => $this->id
+        ]);
         TrainingSession::deleteRelatedAll([
             'department_id' => $this->id
         ]);
@@ -399,6 +451,7 @@ class Department extends \app\components\TActiveRecord
             $model->email = $faker->email;
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->manager_id = $manager[rand(0, count($manager) - 1)];
+            $model->parent_id = 0;
             $model->save();
         }
     }
@@ -419,7 +472,7 @@ class Department extends \app\components\TActiveRecord
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
 
             $model->manager_id = isset($item['manager_id']) ? $item['manager_id'] : 1;
-
+            $model->parent_id = 0;
             $model->save();
         }
     }
