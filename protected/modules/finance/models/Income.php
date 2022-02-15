@@ -507,7 +507,7 @@ class Income extends \app\components\TActiveRecord
             $date->modify('+1 months');
             $year = $date->format('Y');
             $month = $date->format('m');
-            
+
             $query->where([
                 "MONTH($dateAttribute)" => $month,
                 "YEAR($dateAttribute)" => $year
@@ -554,9 +554,9 @@ class Income extends \app\components\TActiveRecord
         return $total;
     }
 
-    public function totalOnDate($date, $company_id = 1)
+    public static function totalOnDate($date, $company_id = 1)
     {
-        self::log('Invoice Summary for :' . $date);
+        self::log('Invoice Summary for :' . $date . ' and company:' . $company_id);
 
         $query = Invoice::find()->alias('t')
             ->andState(Invoice::STATE_PAID)
@@ -566,7 +566,7 @@ class Income extends \app\components\TActiveRecord
         ]);
 
         $amount = Invoice::getTotalAmount($query);
-
+        self::log('amount :' . $amount . ' and company:' . $company_id);
         if ($amount) {
 
             $model = Income::find()->where([
@@ -587,7 +587,9 @@ class Income extends \app\components\TActiveRecord
                 $model->description .= $invoice . "<br>\n";
             }
             $model->company_id = $company_id;
-            $model->save();
+            if ($model->save()) {
+                self::log('saved :' . $model->id);
+            }
         }
     }
 }

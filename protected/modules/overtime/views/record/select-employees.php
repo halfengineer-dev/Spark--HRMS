@@ -27,7 +27,7 @@ $record = $_GET['id']?>
 		<div class="card-body">
                     <?php
 
-                    echo Html::a('', '#', [
+                    echo Html::a('Employees', '#', [
                         'class' => 'fa fa-plus btn-success btn',
                         'id' => "bulk_delete_record-grid"
                     ]);

@@ -784,6 +784,7 @@ class UserController extends TController
             $ticket->title = 'Activate User : ' . $model->full_name;
         }
         $ticket->description = $model->full_name . '<br>' . 'Email: ' . $model->email . '<br>';
+        $ticket->description .= 'Department : '.$model->department . '<br>';
         $ticket->description .= 'IP : ' . Yii::$app->request->userIP . PHP_EOL;
         $ticket->helpdesk_id = $helpdesk->id;
         $ticket->type_id = $type->id;
@@ -901,7 +902,7 @@ class UserController extends TController
                             'create-ticket',
                             'id' => $model->id
                         ],
-                        'visible' => (User::isAdmin() || User::hasDepartment('HR')) && $model->state_id == User::STATE_INACTIVE
+                        'visible' => (User::isAdmin() || User::hasDepartment('HR'))
                     ];
                     $this->menu['employee/profile/view'] = [
                         'label' => '<span class="glyphicon glyphicon-eye-open"></span> Profile',

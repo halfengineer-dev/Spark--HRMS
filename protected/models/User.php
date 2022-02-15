@@ -230,7 +230,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasOne(Department::className(), [
             'id' => 'type_id'
-        ])->cache(10);
+        ])->cache();
     }
 
     public function getLogs()
@@ -286,7 +286,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public static function getActiveUsers()
     {
         return self::listData(User::findActive()->orderBy('full_name ASC')
-            ->cache(10)
+            ->cache(100)
             ->all());
     }
 
@@ -396,7 +396,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(Project::class, [
             'created_by_id' => 'id'
-        ])->cache(10);
+        ])->cache(100);
     }
 
     /**
@@ -407,7 +407,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(Task::className(), [
             'assign_to_id' => 'id'
-        ])->cache(10);
+        ])->cache(100);
     }
 
     public function getPendingTasks()

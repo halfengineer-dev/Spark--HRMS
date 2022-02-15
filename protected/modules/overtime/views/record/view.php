@@ -58,12 +58,12 @@ echo InvitationWidget::widget([
          <?= nl2br($model->description);?>
          <br>
          <?php
-
-        echo UserAction::widget([
-            'model' => $model,
-            'attribute' => 'state_id',
-            'states' => $model->getStateOptions()
-        ]);
+            echo UserAction::widget([
+                'model' => $model,
+                'attribute' => 'state_id',
+                'states' => $model->getStateOptions(),
+                'visible' => User::hasRankGreaterThan(5000)
+            ]);
         ?>
       </div>
 	</div>
