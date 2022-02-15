@@ -730,6 +730,30 @@ INDEX(`created_by_id`),
  CONSTRAINT `fk_employee_award_nominee_award_type_id` FOREIGN KEY (`award_type_id`) REFERENCES `tbl_employee_award_type` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
+-- -------------------------------------------
+-- TABLE `tbl_employee_bonus`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_employee_bonus`;
+CREATE TABLE IF NOT EXISTS `tbl_employee_bonus` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `year` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ob_amount` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
+  `pb_amount` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
+  `total_bonus_amount` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
+  `paid_bonus_amount` varchar(128) COLLATE utf8_unicode_ci DEFAULT '0',
+  `install_amount` varchar(128) COLLATE utf8_unicode_ci DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `employee_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_employee_bonus_employee_id` (`employee_id`),
+  KEY `fk_employee_bonus_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_employee_bonus_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_employee_bonus_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
 COMMIT;
 -- -------------------------------------------
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

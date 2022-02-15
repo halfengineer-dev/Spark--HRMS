@@ -351,4 +351,7 @@ $config['modules']['vaccination'] = [
 $config['modules']['overtime'] = [
     'class' => 'app\modules\overtime\Module'
 ];
+$config['modules']['ytd'] = [
+    'class' => 'app\modules\ytd\Module'
+];
 return $config;
