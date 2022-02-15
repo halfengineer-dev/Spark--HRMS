@@ -308,6 +308,19 @@ class Department extends \app\components\TActiveRecord
         ]);
     }
 
+    public function isAllowedSubDepartments($id)
+    {
+        if ($id == $this->id) {
+            return true;
+        }
+        return $this->getSubDepartments()
+            ->select('id')
+            ->andWhere([
+            'id' => $id
+        ])
+            ->count();
+    }
+
     public function getSubDepartmentsIds()
     {
         $list = $this->getSubDepartments()

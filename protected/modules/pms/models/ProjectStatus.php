@@ -64,16 +64,14 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (User::isAdmin()) {
             return true;
         }
-        
-        if(User::hasRankGreaterThan(5000) && User::hasDepartment('HR')){
+
+        if (User::hasRankGreaterThan(5000) && User::hasDepartment('HR')) {
             return true;
         }
 
-        if (User::hasRankGreaterThan(5000) && $this->createdBy->department->type_id == Yii::$app->user->identity->department->type_id)
+        if (User::hasRankGreaterThan(1000) && Yii::$app->user->identity->department->isAllowedSubDepartments($this->createdBy->type_id)) {
             return true;
-
-        if (User::hasRankGreaterThan(1000) && $this->createdBy->type_id == Yii::$app->user->identity->type_id)
-            return true;
+        }
 
         if ($this->project->manager_id == Yii::$app->user->identity->id)
             return true;
@@ -364,7 +362,8 @@ class ProjectStatus extends \app\components\TActiveRecord
     {
         $query = self::find()->where([
             'created_by_id' => $this->created_by_id
-        ])->andWhere(['not in',
+        ])->andWhere([
+            'not in',
             'id',
             [
                 $this->id
@@ -485,7 +484,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             return true;
         }
         if (! User::isAdmin() && strtotime('+7 days', strtotime($this->created_on)) < time()) {
-            //status is older than seven days.
+            // status is older than seven days.
             return false;
         }
 

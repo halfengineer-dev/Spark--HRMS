@@ -401,14 +401,7 @@ abstract class TBaseController extends Controller
             $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
 
         if (yii::$app->hasModule('help')) {
-            $nav_left['help'] = self::addMenu(\Yii::t('app', 'Help'), '#', 'key ', User::isUser(), [
-                self::addMenu(\Yii::t('app', 'Home'), '//help/default/dashboard', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Content'), '//help/content', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Type'), '//help/type', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Visitors'), '//help/visitor', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Request'), '//help/request', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Feedback'), '//help/feedback', 'lock', User::isUser())
-            ]);
+            $nav_left['help'] = \app\modules\help\Module::subNav();
         }
 
         if (yii::$app->hasModule('helpdesk'))
@@ -416,15 +409,7 @@ abstract class TBaseController extends Controller
 
         if (User::isAdmin()) {
             if (yii::$app->hasModule('emailreader')) {
-                $nav_left['emailreader'] = self::addMenu(\Yii::t('app', 'Emails'), '#', 'key ', User::hasRankGreaterThan(9000), [
-                    self::addMenu(Yii::t('app', 'Home'), '//emailreader', 'envelope-o', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Accounts'), '//emailreader/admin/email-account/', 'envelope-o', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Inbox'), '//emailreader/admin/email/', 'envelope', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Rules'), '//emailreader/admin/rule/', 'rub', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Rule History'), '//emailreader/admin/rule-history/', 'retweet', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Email Templates'), '//emailreader/admin/email-template/', 'envelope-o', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Outgoing Servers'), '//emailreader/outgoing-server/', 'envelope-o', User::hasRankGreaterThan(9000))
-                ]);
+                $nav_left['emailreader'] = \app\modules\emailreader\Module::subNav();
             }
             if (yii::$app->hasModule('seo'))
                 $nav_left['seo'] = \app\modules\seo\Module::subNav();
