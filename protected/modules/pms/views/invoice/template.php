@@ -1,5 +1,7 @@
 <?php
 use yii\helpers\Html;
+use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Absolute;
+use yii\helpers\Url;
 ?>
 <!DOCTYPE html>
 <html>
@@ -14,7 +16,12 @@ body {
 }
 
 .border tr td, th {
-	border: 1px solid #777;
+	border: 0.8px solid #777;
+}
+
+.pagebreak {
+	clear: both;
+	page-break-after: always;
 }
 </style>
 </head>
@@ -148,6 +155,60 @@ $client = $model->client;
 				style="border-top: 1px solid #e6e6e6; text-align: center;"><p
 					style="margin-top: 40px;">This is a computer-generated document. No
 					signature is required.</p></td>
+		</tr>
+	</table>
+	<div class="pagebreak"></div>
+	<b style="font-size:12px;">Payment Options</b>
+	<br>	<br>
+	<span style="font-size:12px;">1. Online/Paypal:</span>
+	<p style="font-size: 14px">
+		<a href="<?php echo $model->getAbsoluteUrl('payment') ?>"><?php echo $model->getAbsoluteUrl('payment') ?></a>
+	</p>
+	<span style="font-size:12px;">2. ACH: </span>
+			 <?php
+    \app\components\TDetailView::widget([
+        'id' => 'bank-detail-view',
+        'model' => $bank,
+        'attributes' => [
+            'debit_account_no',
+            'swift_code',
+            'ifsc_code',
+            'bank_key',
+            'bank_name',
+            'address'
+        ]
+    ])?>
+    <table>
+		<tr>
+			<td style="text-align:left;" colspan="4">
+				<table class="border" width="650px" cellspacing="0" cellpadding="5">
+					<tr>
+						<th  style="font-size: 12px" cellspacing="0"
+							cellpadding="5">Debit Acc. No.</th>
+						<td width="70%" style="font-size: 12px" colspan="1"><?= $bank->debit_account_no  ?></td>
+					</tr>
+					<tr>
+						<th style="font-size: 12px">Swift Code</th>
+						<td style="font-size: 12px" colspan="1"><?= $bank->swift_code  ?></td>
+					</tr>
+					<tr>
+						<th style="font-size: 12px">IFSC Code</th>
+						<td style="font-size: 12px" colspan="1"><?= $bank->ifsc_code  ?></td>
+					</tr>
+					<tr>
+						<th style="font-size: 12px">Bank Key</th>
+						<td style="font-size: 12px" colspan="1"><?= $bank->bank_key  ?></td>
+					</tr>
+					<tr>
+						<th style="font-size: 12px">Bank Name</th>
+						<td style="font-size: 12px" colspan="1"><?= $bank->bank_name  ?></td>
+					</tr>
+					<tr>
+						<th style="font-size: 12px">Bank Address</th>
+						<td style="font-size: 12px" colspan="1"><?= $bank->address  ?></td>
+					</tr>
+				</table>
+			</td>
 		</tr>
 	</table>
 

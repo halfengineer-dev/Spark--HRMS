@@ -17,7 +17,10 @@ use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
+use app\modules\company\models\Bank;
 use app\modules\finance\models\Currency;
+use app\modules\paypal\models\Gateway;
+use app\modules\paypal\models\Transaction;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Invoice;
 use app\modules\pms\models\InvoiceForm;
@@ -27,6 +30,7 @@ use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\VarDumper;
 
 /**
  * InvoiceController implements the CRUD actions for Invoice model.
@@ -58,7 +62,8 @@ class InvoiceController extends TController
                         'actions' => [
                             'export-pdf',
                             'preview',
-                            'export-hours-pdf'
+                            'export-hours-pdf',
+                            'pay'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -79,6 +84,18 @@ class InvoiceController extends TController
                         'allow' => true,
                         'ranks' => [
                             '>=9000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'payment',
+                            'success',
+                            'pay'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '*',
+                            '?'
                         ]
                     ]
                 ]
@@ -371,10 +388,18 @@ class InvoiceController extends TController
     public function actionExportPdf($id)
     {
         $model = $this->findModel($id);
-
+        $bank = $model->company->getBanks()
+            ->andWhere([
+            'state_id' => Bank::STATE_ACTIVE
+        ])
+            ->one();
+        // $dataProvider = new ArrayDataProvider([
+        // 'allModels' => $model->company->getBanks()->all()
+        // ]);
         $html = $this->renderPartial('template', [
             'model' => $model,
-            'pdf' => true
+            'pdf' => true,
+            'bank' => $bank
         ]);
         $mpdf = new TPdfWriter();
 
@@ -383,7 +408,7 @@ class InvoiceController extends TController
         $mpdf->Output($model . '.pdf', 'D');
         exit();
     }
-    
+
     /**
      * Exports invoice along with Working hours and team members
      *
@@ -395,27 +420,28 @@ class InvoiceController extends TController
         $model = $this->findModel($id);
         $time = $model->milestone->getTask()->sum('actual_time');
         $team = $model->project->getTeamUsers();
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $form->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($form);
         }
-        
-        foreach($team as $id => $member){
-            $query = $model->milestone->getTask()->andWhere([
+
+        foreach ($team as $id => $member) {
+            $query = $model->milestone->getTask()
+                ->andWhere([
                 'assign_to_id' => $id
-            ])->sum('actual_time');
+            ])
+                ->sum('actual_time');
             $msg['member'][] = $member;
-            $msg['time'][] =  \Yii::$app->formatter->asHours($query);
-           
-        }   
-        $table = '<table style="border-collapse:collapse;margin:auto" cellpadding="5" border="1" width="70%" bordercolor="#ddd"><tr><th>Team Member</th><th>Working Hours</th></tr>';
-        for($i = 0; $i < count($team); $i++){
-            $a[$i] = '<tr><td style="text-align:left;">'. $msg['member'][$i].'</td><td>'. $msg['time'][$i].'</td></tr>';
+            $msg['time'][] = \Yii::$app->formatter->asHours($query);
         }
-        $form->content = $model->project  . '</b><br>' .$model->description . '<br><b>Total Working Hours: </b>' . \Yii::$app->formatter->asHours($time)  .'<br>' . $table . implode(' ', $a) . '</table>';
-        if ($form->load($post)){
+        $table = '<table style="border-collapse:collapse;margin:auto" cellpadding="5" border="1" width="70%" bordercolor="#ddd"><tr><th>Team Member</th><th>Working Hours</th></tr>';
+        for ($i = 0; $i < count($team); $i ++) {
+            $a[$i] = '<tr><td style="text-align:left;">' . $msg['member'][$i] . '</td><td>' . $msg['time'][$i] . '</td></tr>';
+        }
+        $form->content = $model->project . '</b><br>' . $model->description . '<br><b>Total Working Hours: </b>' . \Yii::$app->formatter->asHours($time) . '<br>' . $table . implode(' ', $a) . '</table>';
+        if ($form->load($post)) {
             $content = $form->content;
             $html = $this->renderPartial('template-hours', [
                 'model' => $model,
@@ -423,16 +449,15 @@ class InvoiceController extends TController
                 'content' => $content
             ]);
             $mpdf = new TPdfWriter();
-            
+
             $mpdf->WriteHTML($html);
-            
+
             $mpdf->Output($model . '.pdf', 'D');
             exit();
         }
         return $this->render('invoice-update', [
             'model' => $form
         ]);
-        
     }
 
     /**
@@ -479,6 +504,64 @@ class InvoiceController extends TController
         return $this->render('transaction', [
             'model' => $model
         ]);
+    }
+
+    public function actionPay($id)
+    {
+        $this->layout = 'guest-main';
+        $model = $this->findModel($id);
+        return $this->render('pay-invoice', [
+            'model' => $model
+        ]);
+    }
+
+    public function actionPayment($id = null)
+    {
+        $model = Invoice::findOne($id);
+        if (! $model) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
+        $transaction = new Transaction();
+        $transaction->loadDefaultValues();
+        $transaction->state_id = Transaction::STATE_PENDING;
+        $transaction->amount = $model->amount;
+        $transaction->description = $model->client->name;
+        $transaction->currency = "USD";
+        $transaction->model_id = $id;
+        $transaction->model_type = get_class($model);
+        $transaction->name = $model->client->name;
+        $transaction->email = $model->client->email;
+        $gateway = Gateway::findActive()->one();
+        $transaction->type_id = $gateway->id;
+
+        if ($transaction->save()) {
+            return $this->redirect($transaction->getUrl('process'));
+        } else {
+            return $transaction->getErrorsString();
+        }
+    }
+
+    public function actionSuccess($transaction_id)
+    {
+        $this->layout = 'guest-main';
+        $transaction = Transaction::findOne($transaction_id);
+        if (! $transaction) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
+        if ($transaction->state_id == Transaction::STATE_SUCCESS) {
+            $invoice = Invoice::find()->where([
+                'id' => $transaction->model_id
+            ])->one();
+            if ($invoice) {
+                $invoice->state_id = Invoice::STATE_PAID;
+                $invoice->transaction = $transaction_id;
+                // $invoice->transaction_type_id PENDING
+                $invoice->save();
+            }
+            return $this->render('thank-you', [
+                'transaction' => $transaction
+            ]);
+        }
     }
 
     /**
@@ -585,6 +668,14 @@ class InvoiceController extends TController
                         ]
                     ];
                     if ($model != null) {
+                        $this->menu['pay'] = array(
+                            'label' => '<span class="glyphicon glyphicon-amount"></span> Pay',
+                            'title' => Yii::t('app', 'Pay'),
+                            'url' => [
+                                'pay',
+                                'id' => $model->id
+                            ]
+                        );
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),

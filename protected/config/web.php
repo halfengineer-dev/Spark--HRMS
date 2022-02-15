@@ -351,4 +351,7 @@ $config['modules']['vaccination'] = [
 $config['modules']['overtime'] = [
     'class' => 'app\modules\overtime\Module'
 ];
+$config['modules']['paypal'] = [
+    'class' => 'app\modules\paypal\Module'
+];
 return $config;
