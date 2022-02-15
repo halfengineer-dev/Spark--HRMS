@@ -170,6 +170,7 @@ $this->context->addPanel('Roasters', 'roasters', 'Roaster', $model /* ,null,true
 $this->context->addPanel('References', 'references', 'Reference', $model /* ,null,true */);
 $this->context->addPanel('Relieves', 'relieves', 'Relieve', $model /* ,null,true */);
 $this->context->addPanel('Skills', 'skills', 'Skill', $model /* ,null,true */);
+$this->context->addPanel('Bonus', 'bonus', 'Bonus', $model /* ,null,true */);
 $this->context->addPanel('Warnings', 'warnings', 'Warning', $model /* ,null,true */);
 $this->context->addPanel('Packages', 'packages', 'Package', $model /* ,null,true */);
 $this->context->addPanel('WorkHistories', 'workHistories', 'WorkHistory', $model /* ,null,true */);
