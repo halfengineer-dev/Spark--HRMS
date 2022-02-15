@@ -654,7 +654,7 @@ class Relieve extends \app\components\TActiveRecord
             switch ($this->state_id) {
                 case self::STATE_UNDERCLEARANCE:
                 case self::STATE_EXIT:
-                    $this->feedback;
+                    $this->feedback();
                     break;
             }
         }
