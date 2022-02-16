@@ -17,7 +17,6 @@ use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
-use app\modules\company\models\Bank;
 use app\modules\finance\models\Currency;
 use app\modules\paypal\models\Gateway;
 use app\modules\paypal\models\Transaction;
@@ -30,7 +29,6 @@ use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\VarDumper;
 
 /**
  * InvoiceController implements the CRUD actions for Invoice model.
@@ -526,7 +524,6 @@ class InvoiceController extends TController
         $transaction->email = $model->client->email;
         $gateway = Gateway::findActive()->one();
         $transaction->type_id = $gateway->id;
-
         if ($transaction->save()) {
             return $this->redirect($transaction->getUrl('process'));
         } else {
