@@ -62,8 +62,7 @@ class InvoiceController extends TController
                         'actions' => [
                             'export-pdf',
                             'preview',
-                            'export-hours-pdf',
-                            'pay'
+                            'export-hours-pdf'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -388,18 +387,9 @@ class InvoiceController extends TController
     public function actionExportPdf($id)
     {
         $model = $this->findModel($id);
-        $bank = $model->company->getBanks()
-            ->andWhere([
-            'state_id' => Bank::STATE_ACTIVE
-        ])
-            ->one();
-        // $dataProvider = new ArrayDataProvider([
-        // 'allModels' => $model->company->getBanks()->all()
-        // ]);
         $html = $this->renderPartial('template', [
             'model' => $model,
-            'pdf' => true,
-            'bank' => $bank
+            'pdf' => true
         ]);
         $mpdf = new TPdfWriter();
 
@@ -509,7 +499,10 @@ class InvoiceController extends TController
     public function actionPay($id)
     {
         $this->layout = 'guest-main';
-        $model = $this->findModel($id);
+        $model = Invoice::findOne($id);
+        if (! $model) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
         return $this->render('pay-invoice', [
             'model' => $model
         ]);
@@ -669,7 +662,7 @@ class InvoiceController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['pay'] = array(
-                            'label' => '<span class="glyphicon glyphicon-amount"></span> Pay',
+                            'label' => '<span class="fa fa-money"></span> Pay',
                             'title' => Yii::t('app', 'Pay'),
                             'url' => [
                                 'pay',

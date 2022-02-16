@@ -1,7 +1,6 @@
 <?php
+use app\modules\company\models\Bank;
 use yii\helpers\Html;
-use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Absolute;
-use yii\helpers\Url;
 ?>
 <!DOCTYPE html>
 <html>
@@ -11,14 +10,17 @@ use yii\helpers\Url;
 <style>
 body {
 	font-family: "Open Sans", "arial";
-	font-size: 20px;
+	font-size: 12px;
 	line-height: 23px;
 }
 
 .border tr td, th {
 	border: 0.8px solid #777;
+} 
+.payment-table td{
+    border: 0.8px solid #777;
+    margin: 10px;
 }
-
 .pagebreak {
 	clear: both;
 	page-break-after: always;
@@ -35,7 +37,7 @@ body {
 				<h1>Invoice</h1>
 			</td>
 		</tr>
-		<tr>
+		<tr >
 			<td height="45"></td>
 		</tr>
 		<tr>
@@ -133,7 +135,7 @@ $client = $model->client;
 					<tr>
 						<td style="text-align: right;">Total Due</td>
 						<td style="text-align: center;">
-						<?php      echo $model->getAmountWithTax(); ?></td>
+						<?php   echo $model->getAmountWithTax(); ?></td>
 					</tr>
 
 				</table>
@@ -158,59 +160,58 @@ $client = $model->client;
 		</tr>
 	</table>
 	<div class="pagebreak"></div>
-	<b style="font-size:12px;">Payment Options</b>
-	<br>	<br>
-	<span style="font-size:12px;">1. Online/Paypal:</span>
-	<p style="font-size: 14px">
-		<a href="<?php echo $model->getAbsoluteUrl('payment') ?>"><?php echo $model->getAbsoluteUrl('payment') ?></a>
-	</p>
-	<span style="font-size:12px;">2. ACH: </span>
-			 <?php
-    \app\components\TDetailView::widget([
-        'id' => 'bank-detail-view',
-        'model' => $bank,
-        'attributes' => [
-            'debit_account_no',
-            'swift_code',
-            'ifsc_code',
-            'bank_key',
-            'bank_name',
-            'address'
-        ]
-    ])?>
-    <table>
-		<tr>
-			<td style="text-align:left;" colspan="4">
-				<table class="border" width="650px" cellspacing="0" cellpadding="5">
-					<tr>
-						<th  style="font-size: 12px" cellspacing="0"
-							cellpadding="5">Debit Acc. No.</th>
-						<td width="70%" style="font-size: 12px" colspan="1"><?= $bank->debit_account_no  ?></td>
-					</tr>
-					<tr>
-						<th style="font-size: 12px">Swift Code</th>
-						<td style="font-size: 12px" colspan="1"><?= $bank->swift_code  ?></td>
-					</tr>
-					<tr>
-						<th style="font-size: 12px">IFSC Code</th>
-						<td style="font-size: 12px" colspan="1"><?= $bank->ifsc_code  ?></td>
-					</tr>
-					<tr>
-						<th style="font-size: 12px">Bank Key</th>
-						<td style="font-size: 12px" colspan="1"><?= $bank->bank_key  ?></td>
-					</tr>
-					<tr>
-						<th style="font-size: 12px">Bank Name</th>
-						<td style="font-size: 12px" colspan="1"><?= $bank->bank_name  ?></td>
-					</tr>
-					<tr>
-						<th style="font-size: 12px">Bank Address</th>
-						<td style="font-size: 12px" colspan="1"><?= $bank->address  ?></td>
-					</tr>
-				</table>
-			</td>
-		</tr>
-	</table>
 
+	<table style="margin: 0 auto;" width="900" cellspacing="0"
+		cellpadding="0" border="0" bgcolor="" class="payment-table">
+		<tr>
+			<td style="padding:10px;"><b>Payment Options</b> <br> <br>
+			<span
+				style="font-size: 12px;">1. Online/Paypal:</span>
+				<p style="font-size: 14px;">
+					<?php echo $model->getAbsoluteUrl('payment') ?>
+				</p> <span style="font-size: 12px;">2. ACH: </span>
+			 <?php
+    $banksQuery = $model->company->getBanks()->andWhere([
+        'state_id' => Bank::STATE_ACTIVE
+    ]);
+
+    foreach ($banksQuery->each() as $bank) {
+        echo \app\components\TDetailView::widget([
+            'id' => 'bank-detail-view',
+            'model' => $bank,
+            'attributes' => [
+                'debit_account_no',
+                'swift_code',
+                'ifsc_code',
+                'bank_name',
+                'address'
+            ]
+        ]);
+    }
+    ?>
+     <span style="font-size: 12px;padding-bottom:10px">3. SWIFT: </span>
+    <?php
+    $banksQuery = $model->company->getBanks()->andWhere([
+        'state_id' => Bank::STATE_ACTIVE
+    ]);
+
+    foreach ($banksQuery->each() as $bank) {
+        echo \app\components\TDetailView::widget([
+            'id' => 'bank-detail-view',
+            'model' => $bank,
+            'attributes' => [
+                'debit_account_no',
+                'swift_code',
+                'ifsc_code',
+                'bank_name',
+                'address'
+            ]
+        ]);
+    }
+    ?>
+   </td>
+		</tr>
+
+	</table>
 </body>
 </html>
