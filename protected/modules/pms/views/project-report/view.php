@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use yii\bootstrap4\Progress;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ProjectReport */
 $this->params['breadcrumbs'][] = [
@@ -50,7 +51,20 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'comment',
 
                 'show_in_portfolio:boolean',
-                'next_action',
+                [
+                    'attribute' => 'current_status_id',
+                    'format' => 'raw',
+                    'value' => function ($model) {
+                        return Progress::widget([
+                            'percent' => $model->current_status_id,
+                            'label' => $model->current_status_id . '%',
+                            'barOptions' => [
+                                'class' => $model->project->getContext(),
+                            ]
+                        ]);
+                    }
+                ],
+                // 'next_action',
 
                 [
                     'attribute' => 'project_id',
@@ -65,6 +79,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ]
             ]
         ])?>
+        <h5>Content</h5>   
          <?php  echo $model->content;?>
       <h5>Performance</h5>   
          <?php  echo $model->performance;?>

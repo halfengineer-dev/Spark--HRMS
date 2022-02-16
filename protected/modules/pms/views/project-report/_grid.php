@@ -44,6 +44,12 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
+            [
+                'attribute' => 'current_status_id',
+                'value' => function ($data) {
+                    return $data->current_status_id . '%';
+                }
+            ],
             'show_in_portfolio:boolean',
             /* 'demo_links:html',*/
             /* 'performance:html',*/
