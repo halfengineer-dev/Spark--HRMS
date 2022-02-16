@@ -181,7 +181,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', User::isUser()),
                 self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/ticket/my', 'ticket', User::isUser()),
                 self::addMenu(Yii::t('app', 'Permissions'), '//helpdesk/permission/my', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'WFH Requests'), '//hris/wfh-request/my', 'th-list', User::isUser())
+                self::addMenu(\Yii::t('app', 'WFH Requests'), '//hris/wfh-request/my', 'th-list', User::isUser()),
+                self::addMenu(\Yii::t('app', 'YTD'), '//ytd/tax/my', 'th-list', User::isUser())
             ]),
             'Team' => self::addMenu(Yii::t('app', 'Team'), '#', 'users', User::hasRankGreaterThan(1000), [
                 self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::hasRankGreaterThan(9000)),
@@ -307,7 +308,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Clearance Overdue'), '//employee/relieve/clearance-overdue', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'UnderClearance'), '//employee/relieve/underclearance', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
-                self::addMenu(Yii::t('app', 'Probation Pending'), '//employee/profile/probation-pending', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),                
+                self::addMenu(Yii::t('app', 'Probation Pending'), '//employee/profile/probation-pending', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
@@ -394,20 +395,16 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('overtime'))
             $nav_left['overtime'] = \app\modules\overtime\Module::subNav();
 
+        if (yii::$app->hasModule('ytd'))
+            $nav_left['ytd'] = \app\modules\ytd\Module::subNav();
+
         if (yii::$app->hasModule('wiki'))
             $nav_left['wiki'] = \app\modules\wiki\Module::subNav();
         if (yii::$app->hasModule('fileshare'))
             $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
 
         if (yii::$app->hasModule('help')) {
-            $nav_left['help'] = self::addMenu(\Yii::t('app', 'Help'), '#', 'key ', User::isUser(), [
-                self::addMenu(\Yii::t('app', 'Home'), '//help/default/dashboard', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Content'), '//help/content', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Type'), '//help/type', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Visitors'), '//help/visitor', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Request'), '//help/request', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Feedback'), '//help/feedback', 'lock', User::isUser())
-            ]);
+            $nav_left['help'] = \app\modules\help\Module::subNav();
         }
 
         if (yii::$app->hasModule('helpdesk'))
@@ -415,15 +412,7 @@ abstract class TBaseController extends Controller
 
         if (User::isAdmin()) {
             if (yii::$app->hasModule('emailreader')) {
-                $nav_left['emailreader'] = self::addMenu(\Yii::t('app', 'Emails'), '#', 'key ', User::hasRankGreaterThan(9000), [
-                    self::addMenu(Yii::t('app', 'Home'), '//emailreader', 'envelope-o', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Accounts'), '//emailreader/admin/email-account/', 'envelope-o', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Inbox'), '//emailreader/admin/email/', 'envelope', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Rules'), '//emailreader/admin/rule/', 'rub', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Rule History'), '//emailreader/admin/rule-history/', 'retweet', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Email Templates'), '//emailreader/admin/email-template/', 'envelope-o', User::hasRankGreaterThan(9000)),
-                    self::addMenu(Yii::t('app', 'Outgoing Servers'), '//emailreader/outgoing-server/', 'envelope-o', User::hasRankGreaterThan(9000))
-                ]);
+                $nav_left['emailreader'] = \app\modules\emailreader\Module::subNav();
             }
             if (yii::$app->hasModule('seo'))
                 $nav_left['seo'] = \app\modules\seo\Module::subNav();

@@ -617,6 +617,16 @@ class Profile extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getBonus()
+    {
+        return $this->hasMany(Bonus::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getHealthCards()
     {
         return $this->hasMany(HealthCard::className(), [

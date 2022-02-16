@@ -354,4 +354,7 @@ $config['modules']['overtime'] = [
 $config['modules']['paypal'] = [
     'class' => 'app\modules\paypal\Module'
 ];
+$config['modules']['ytd'] = [
+    'class' => 'app\modules\ytd\Module'
+];
 return $config;
