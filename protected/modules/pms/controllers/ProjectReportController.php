@@ -121,7 +121,7 @@ class ProjectReportController extends TController
     {
         $model = new ProjectReport();
         $model->loadDefaultValues();
-        $model->state_id = ProjectReport::STATE_NORMAL;
+
         $model->type_id = ProjectReport::TYPE_PROGRESS;
 
         if (is_numeric($id)) {
@@ -138,10 +138,17 @@ class ProjectReportController extends TController
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             $model->project_id = $id;
+            $model->current_status_id = $project->performance;
         }
 
         $model->performance = $model->getPerformanceData();
-
+        if ($model->current_status_id >= 75) {
+            $model->state_id = ProjectReport::STATE_GOOD_RATING;
+        } elseif ($model->current_status_id >= 50 ) {
+            $model->state_id = ProjectReport::STATE_NORMAL;
+        } else {
+           $model->state_id = ProjectReport::STATE_WARNING;
+        }
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class

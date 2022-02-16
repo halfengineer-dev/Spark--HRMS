@@ -301,7 +301,7 @@ class ProjectReport extends \app\components\TActiveRecord
             'performance' => Yii::t('app', 'Performance Data'),
             'comment' => Yii::t('app', 'Client Feedback'),
             'next_action' => Yii::t('app', 'Next Action'),
-            'current_status_id' => Yii::t('app', 'Current Status'),
+            'current_status_id' => Yii::t('app', 'Project Performance'),
             'project_id' => Yii::t('app', 'Project'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
