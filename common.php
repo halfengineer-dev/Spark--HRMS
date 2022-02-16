@@ -5,7 +5,7 @@ define('PROJECT_ID', 'promis_one_new');
 define('PROJECT_NAME', 'ProMIS.ONE');
 
 define('ENABLE_ERP', true);
-//define('ENABLE_LDAP', 'toxsltech.com');
+define('ENABLE_LDAP', 'toxsltech.com');
 define('DRY_RUN', 'toxsltech.com');
 
 if (is_file('.dev')) {
