@@ -374,7 +374,17 @@ class Invoice extends \app\components\TActiveRecord
             'id' => 'client_id'
         ]);
     }
-
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCompany()
+    {
+        return $this->hasOne(Company::className(), [
+            'id' => 'company_id'
+        ]);
+    }
+    
     /**
      *
      * @return \yii\db\ActiveQuery

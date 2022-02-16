@@ -227,6 +227,7 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_transaction` (
   `remarks` varchar(255) NOT NULL,
   `response` TEXT NULL DEFAULT NULL,
   `transaction` varchar(255) DEFAULT NULL,
+  `bank_id` INT NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,

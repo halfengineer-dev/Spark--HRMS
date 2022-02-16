@@ -1,4 +1,5 @@
 <?php
+use app\modules\company\models\Bank;
 use yii\helpers\Html;
 ?>
 <!DOCTYPE html>
@@ -9,12 +10,20 @@ use yii\helpers\Html;
 <style>
 body {
 	font-family: "Open Sans", "arial";
-	font-size: 20px;
+	font-size: 12px;
 	line-height: 23px;
 }
 
 .border tr td, th {
-	border: 1px solid #777;
+	border: 0.8px solid #777;
+} 
+.payment-table td{
+    border: 0.8px solid #777;
+    margin: 10px;
+}
+.pagebreak {
+	clear: both;
+	page-break-after: always;
 }
 </style>
 </head>
@@ -28,7 +37,7 @@ body {
 				<h1>Invoice</h1>
 			</td>
 		</tr>
-		<tr>
+		<tr >
 			<td height="45"></td>
 		</tr>
 		<tr>
@@ -126,7 +135,7 @@ $client = $model->client;
 					<tr>
 						<td style="text-align: right;">Total Due</td>
 						<td style="text-align: center;">
-						<?php      echo $model->getAmountWithTax(); ?></td>
+						<?php   echo $model->getAmountWithTax(); ?></td>
 					</tr>
 
 				</table>
@@ -150,6 +159,59 @@ $client = $model->client;
 					signature is required.</p></td>
 		</tr>
 	</table>
+	<div class="pagebreak"></div>
 
+	<table style="margin: 0 auto;" width="900" cellspacing="0"
+		cellpadding="0" border="0" bgcolor="" class="payment-table">
+		<tr>
+			<td style="padding:10px;"><b>Payment Options</b> <br> <br>
+			<span
+				style="font-size: 12px;">1. Online/Paypal:</span>
+				<p style="font-size: 14px;">
+					<?php echo $model->getAbsoluteUrl('payment') ?>
+				</p> <span style="font-size: 12px;">2. ACH: </span>
+			 <?php
+    $banksQuery = $model->company->getBanks()->andWhere([
+        'state_id' => Bank::STATE_ACTIVE
+    ]);
+
+    foreach ($banksQuery->each() as $bank) {
+        echo \app\components\TDetailView::widget([
+            'id' => 'bank-detail-view',
+            'model' => $bank,
+            'attributes' => [
+                'debit_account_no',
+                'swift_code',
+                'ifsc_code',
+                'bank_name',
+                'address'
+            ]
+        ]);
+    }
+    ?>
+     <span style="font-size: 12px;padding-bottom:10px">3. SWIFT: </span>
+    <?php
+    $banksQuery = $model->company->getBanks()->andWhere([
+        'state_id' => Bank::STATE_ACTIVE
+    ]);
+
+    foreach ($banksQuery->each() as $bank) {
+        echo \app\components\TDetailView::widget([
+            'id' => 'bank-detail-view',
+            'model' => $bank,
+            'attributes' => [
+                'debit_account_no',
+                'swift_code',
+                'ifsc_code',
+                'bank_name',
+                'address'
+            ]
+        ]);
+    }
+    ?>
+   </td>
+		</tr>
+
+	</table>
 </body>
 </html>
