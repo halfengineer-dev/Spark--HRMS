@@ -477,7 +477,8 @@ class Team extends \app\components\TActiveRecord
             }
         }
         if ($count == 0) {
-            echo 'platform Not found ' . $platform->type->description . '==:' . $this->user->department->title;
+            Yii::warning($this->user . ' Not added ' . $platform . '==' . $platform->type->description);
+            Yii::warning($this->user . ' Not added ' . $this->user->department->title . '==>' . $this->user->department->title);
         }
         return $count;
     }
