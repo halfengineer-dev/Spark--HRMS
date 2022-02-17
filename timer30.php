@@ -33,7 +33,7 @@ function cmd($application, $cmd)
 }
 $hr = date('H');
 $min = date('i');
-if ($hr == '09' && $min == '30') {
+if ($hr == '09' ) {
     cmd($application, 'attendance/record/sync');
     cmd($application, 'attendance/record/time-report');
 }
