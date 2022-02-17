@@ -32,6 +32,7 @@ use yii\helpers\Url;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\TicketType;
+use app\models\File;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -281,7 +282,9 @@ class UserController extends TController
 
         if (! is_file($file)) {
             $images = $model->profile->profileImage;
-            if (! empty($images)) {
+            if (! empty($images) && $images instanceof File) {
+                $file = $images->getFullPath();
+            } elseif (! empty($images) && is_array($images)) {
                 $file = $images[0]->getFullPath();
             }
             if (! is_file($file)) {
@@ -784,7 +787,7 @@ class UserController extends TController
             $ticket->title = 'Activate User : ' . $model->full_name;
         }
         $ticket->description = $model->full_name . '<br>' . 'Email: ' . $model->email . '<br>';
-        $ticket->description .= 'Department : '.$model->department . '<br>';
+        $ticket->description .= 'Department : ' . $model->department . '<br>';
         $ticket->description .= 'IP : ' . Yii::$app->request->userIP . PHP_EOL;
         $ticket->helpdesk_id = $helpdesk->id;
         $ticket->type_id = $type->id;
