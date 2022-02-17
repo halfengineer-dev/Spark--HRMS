@@ -2893,6 +2893,36 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getManagedDepartment()
+    {
+        return $this->hasOne(Department::className(), [
+            'manager_id' => 'id'
+        ])->cache();
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getManagedUsers()
+    {
+        return $this->managedDepartment->getUsers();
+    }
+
+    public function isManagedUser($id)
+    {
+        return $this->managedDepartment->getUsers()
+            ->andWhere([
+            'id' => $id
+        ])
+            ->cache()
+            ->count();
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getMyReviewGoals()
     {
         return $this->hasMany(ReviewGoal::className(), [

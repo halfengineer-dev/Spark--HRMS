@@ -69,7 +69,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             return true;
         }
 
-        if (User::hasRankGreaterThan(1000) && Yii::$app->user->identity->department->isAllowedSubDepartments($this->createdBy->type_id)) {
+        if (User::hasRankGreaterThan(1000) && Yii::$app->user->identity->isManagedUser($this->created_by_id)) {
             return true;
         }
 

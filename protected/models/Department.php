@@ -279,7 +279,7 @@ class Department extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getparent()
+    public function getParent()
     {
         return $this->hasOne(Department::className(), [
             'id' => 'parent_id'
