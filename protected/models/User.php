@@ -2906,7 +2906,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getManagedUsers()
     {
-        return $this->managedDepartment->getUsers();
+        $d = $this->managedDepartment;
+        if ($d == null) {
+            return null;
+        }
+        return $d->getUsers();
     }
 
     public function isManagedUser($id)
