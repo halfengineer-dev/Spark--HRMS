@@ -20,6 +20,8 @@ use Yii;
 use app\modules\target\models\Goal;
 use app\modules\target\models\Record;
 use app\modules\target\models\User as TargetUser;
+use app\components\TPdfWriter;
+use app\components\helpers\TFileHelper;
 
 /**
  * This is the model class for table "tbl_pms_invoice".
@@ -945,6 +947,20 @@ class Invoice extends \app\components\TActiveRecord
                 self::log('No Target User found');
             }
         }
+    }
+    
+    public function getPdfFile()
+    {
+        $html = \Yii::$app->controller->renderPartial('template', [
+            'model' => $this,
+            'pdf' => true
+        ]);
+        $mpdf = new TPdfWriter();
+        
+        $mpdf->WriteHTML($html);
+        $path = TFileHelper::getTempDirectory() . '/' . $this->id . '.pdf';
+        $mpdf->Output($path, 'F');
+        return $path;
     }
 }
 

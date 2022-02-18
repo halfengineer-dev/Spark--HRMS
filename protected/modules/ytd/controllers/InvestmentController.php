@@ -54,7 +54,6 @@ class InvestmentController extends TController
                     [
                         'actions' => [
                             'index',
-                            'update',
                             'ajax',
                             'my'
                         ],
@@ -66,6 +65,7 @@ class InvestmentController extends TController
                     [
                         'actions' => [
                             'add',
+                            'update',
                             'view',
                             'ajax',
                             'my'
@@ -169,10 +169,7 @@ class InvestmentController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            if (User::isAdmin()) {
-                return $this->redirect($model->getUrl());
-            }
-            return $this->redirect($model->tax->getUrl());
+            return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -381,6 +378,19 @@ class InvestmentController extends TController
                     ];
                 }
                 break;
+            case 'my':
+                {
+                    $this->menu['add'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'Add'),
+                        'url' => [
+                            'add',
+                            'id' => User::getCurrentUser()
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                }
+                break;
             case 'update':
                 {
                     $this->menu['add'] = [
@@ -414,6 +424,13 @@ class InvestmentController extends TController
                         'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan(5000)
                     ];
                     if ($model != null) {
+
+                        $this->menu['tax/view'] = [
+                            'label' => '<span class="fa fa-eye"></span> Tax',
+                            'title' => Yii::t('app', 'Tax Distribution'),
+                            'url' => ($model->tax) ? $model->tax->getUrl() : '',
+                            'visible' => isset($model->tax)
+                        ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
@@ -423,8 +440,8 @@ class InvestmentController extends TController
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update'),
-                            'visible' => User::hasDepartment("HR") && User::hasRankGreaterThan(5000)
+                            'url' => $model->getUrl('update')
+                            // 'visible' => User::hasDepartment("HR") && User::hasRankGreaterThan(5000)
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
