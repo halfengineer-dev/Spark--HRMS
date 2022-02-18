@@ -84,7 +84,7 @@ echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
     'states' => $model->getStateOptions(),
-    'visible' => Yii::$app->user->identity->hasRole('Manager')
+    //'visible' => Yii::$app->user->identity->hasRole('Manager')
 ]);
 ?>
 
