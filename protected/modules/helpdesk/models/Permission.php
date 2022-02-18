@@ -799,21 +799,24 @@ class Permission extends \app\components\TActiveRecord
         if (User::hasRankGreaterThan(10000)) {
             return true;
         }
-
-        if ($this->helpdesk->manager_id == Yii::$app->user->id) {
+        if ($this->created_by_id == Yii::$app->user->id) {
             return true;
         }
 
         if ($this->assign_to_id == Yii::$app->user->id) {
             return true;
         }
+        if ($this->helpdesk->manager_id == Yii::$app->user->id) {
+            return true;
+        }
+        
         if (User::hasRankGreaterThan(5000) && Yii::$app->user->identity->isManagedUser($this->created_by_id)) {
             return true;
         }
         if (User::hasDepartment($this->helpdesk->title)) {
             return true;
         }
-        return parent::isAllowed();
+        return false;
     }
 
     public static function getMy($user_id = null)

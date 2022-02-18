@@ -502,7 +502,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                     }
                     // If team project status are pending then return false
                     if (! $this->getApproval()) {
-                        $this->addError('title', 'Team Project Status pending to approve!!');
+                        $this->addError('title', 'Team Project Status pending.!!');
                         return false;
                     }
                     break;

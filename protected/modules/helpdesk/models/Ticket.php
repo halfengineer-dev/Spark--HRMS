@@ -489,16 +489,19 @@ class Ticket extends \app\components\TActiveRecord
 
     public function isAllowed($manager = false)
     {
-        if (User::hasRankGreaterThan(10000)) {
+        if (User::hasRankGreaterThan(100000)) {
             return true;
         }
         if ($this->created_by_id == Yii::$app->user->id) {
             return true;
         }
+        if ($this->assign_to_id == Yii::$app->user->id) {
+            return true;
+        }
         if ($this->helpdesk->manager_id == Yii::$app->user->id) {
             return true;
         }
-        
+
         if (User::hasRankGreaterThan(5000) && Yii::$app->user->identity->isManagedUser($this->created_by_id)) {
             return true;
         }
