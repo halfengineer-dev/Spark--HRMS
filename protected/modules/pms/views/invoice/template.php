@@ -16,11 +16,13 @@ body {
 
 .border tr td, th {
 	border: 0.8px solid #777;
-} 
-.payment-table td{
-    border: 0.8px solid #777;
-    margin: 10px;
 }
+
+.payment-table td {
+	border: 0.8px solid #777;
+	margin: 10px;
+}
+
 .pagebreak {
 	clear: both;
 	page-break-after: always;
@@ -37,7 +39,7 @@ body {
 				<h1>Invoice</h1>
 			</td>
 		</tr>
-		<tr >
+		<tr>
 			<td height="45"></td>
 		</tr>
 		<tr>
@@ -69,7 +71,7 @@ $client = $model->client;
 			<!-- inner-table row start -->
 
 			<td style="text-align: right;" colspan="4" id="no-border">
-				<table class="border" width="50%" cellspacing="0" cellpadding="5">
+				<table class="border" width="100%" cellspacing="0" cellpadding="5">
 					<tr style="text-align: center;">
 						<th width="15%" style="white-space: nowrap;">Invoice no.</th>
 						<th width="15%" style="white-space: nowrap;">Date</th>
@@ -115,7 +117,7 @@ $client = $model->client;
 					<tr>
 
 						<td
-							style="text-align: center; vertical-align: top; height: 400px;"><b><?php echo $model->project  ?></b>
+							style="text-align: center; vertical-align: top; height: 200px;"><b><?php echo $model->project?></b>
 							<br><?php echo $model->description?></td>
 						<td
 							style="text-align: center; vertical-align: top; height: 120px;"> <?= $model->amountCurrency?></td>
@@ -164,11 +166,11 @@ $client = $model->client;
 	<table style="margin: 0 auto;" width="900" cellspacing="0"
 		cellpadding="0" border="0" bgcolor="" class="payment-table">
 		<tr>
-			<td style="padding:10px;"><b>Payment Options</b> <br> <br>
-			<span
+			<td style="padding: 10px;"><b>Payment Options</b> <br> <br> <span
 				style="font-size: 12px;">1. Online/Paypal:</span>
 				<p style="font-size: 14px;">
-					<?php echo $model->getAbsoluteUrl('payment') ?>
+					<?php // echo $model->getAbsoluteUrl('payment') ?>
+					<?php echo Html::a($model->getExtUrl($model->getUrl('pay')),$model->getExtUrl($model->getUrl('pay'))) ?>
 				</p> <span style="font-size: 12px;">2. ACH: </span>
 			 <?php
     $banksQuery = $model->company->getBanks()->andWhere([
@@ -189,7 +191,7 @@ $client = $model->client;
         ]);
     }
     ?>
-     <span style="font-size: 12px;padding-bottom:10px">3. SWIFT: </span>
+     <span style="font-size: 12px; padding-bottom: 10px">3. SWIFT: </span>
     <?php
     $banksQuery = $model->company->getBanks()->andWhere([
         'state_id' => Bank::STATE_ACTIVE
