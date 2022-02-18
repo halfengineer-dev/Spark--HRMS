@@ -209,7 +209,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function getRoleOptions()
     {
-        return self::listData(UserRole::findActive()->OrderBy('rank_id DESC')->all(), 'id', 'title');
+        return self::listData(UserRole::findActive()->OrderBy('rank_id DESC')->all());
     }
 
     public function getRole()
@@ -221,9 +221,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function getDepartmentOptions()
     {
-        return ArrayHelper::Map(Department::findActive()->orderBy(new Expression("FIELD([[id]],8,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19)"))
+        return self::listData(Department::findActive()->orderBy('id DESC')
             ->cache()
-            ->all(), 'id', 'title');
+            ->all());
     }
 
     public function getDepartment()
