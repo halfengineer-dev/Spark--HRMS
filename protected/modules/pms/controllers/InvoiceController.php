@@ -16,7 +16,10 @@ use app\components\TController;
 use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\EmailQueue;
 use app\models\User;
+use app\modules\emailreader\models\OutgoingServer;
 use app\modules\finance\models\Currency;
 use app\modules\paypal\models\Gateway;
 use app\modules\paypal\models\Transaction;
@@ -25,6 +28,7 @@ use app\modules\pms\models\Invoice;
 use app\modules\pms\models\InvoiceForm;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\ReplyForm;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use Yii;
 use yii\web\HttpException;
@@ -87,7 +91,8 @@ class InvoiceController extends TController
                         'actions' => [
                             'payment',
                             'success',
-                            'pay'
+                            'pay',
+                            'send-email'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -501,7 +506,7 @@ class InvoiceController extends TController
         if (! $model) {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
-        return $this->render('pay-invoice', [
+        return $this->render('pay', [
             'model' => $model
         ]);
     }
@@ -679,6 +684,11 @@ class InvoiceController extends TController
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update')
                         ];
+                        $this->menu['send-email'] = [
+                            'label' => '<span class="glyphicon glyphicon-send"></span> Email',
+                            'title' => Yii::t('app', 'Send Email'),
+                            'url' => $model->getUrl('send-email')
+                        ];
                         $this->menu['export-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span>',
                             'title' => Yii::t('app', 'Print'),
@@ -709,5 +719,45 @@ class InvoiceController extends TController
             $response['status'] = 'OK';
         }
         return $response;
+    }
+
+    public function actionSendEmail($id)
+    {
+        $model = $this->findModel($id);
+        $reply = new ReplyForm();
+        $reply->subject = 'Invoice: ' . $model->project;
+        $reply->email = $model->client->email;
+        $path = $model->getPdfFile();
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $reply->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($reply);
+        }
+
+        if ($reply->load($post)) {
+            $reply->emailAccount = OutgoingServer::getEmailAccount($reply->emailAccount);
+            $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/invoice.php', [
+                'model' => $model,
+                'body' => $reply->body
+            ]);         
+            EmailQueue::add([
+                'subject' => $reply->subject,
+                'from' => $reply->emailAccount,
+                'to' => $reply->email,
+                'html' => $message,
+                'attachments' => $path
+            ]);
+            unlink($path);
+            Yii::$app->session->setFlash('success', 'Email sent successfully.');
+            $model->updateHistory('Email sent');
+            return $this->redirect($model->getUrl());
+        }
+
+        $this->updateMenuItems($model);
+        return $this->render('send-email', [
+            'model' => $model,
+            'reply' => $reply
+        ]);
     }
 }
