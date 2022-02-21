@@ -786,25 +786,26 @@ class Tax extends \app\components\TActiveRecord
         $investment = Investment::findActive()->andWhere([
             'employee_id' => $package->employee_id
         ])->one();
-        $hra = $package->hra * 12;
-        $basic40 = ($package->basic * 12) * 0.4; // 40% of basic
 
         $amount = 0;
-        if ($investment) {
+        $hra_deduction = 0;
+        if ($investment && ($investment->total_house_rent != 0)) {
+            $hra = $package->hra * 12;
+            $basic40 = ($package->basic * 12) * 0.4; // 40% of basic
             $paid_hra = $investment->total_house_rent;
             $basic10 = ($package->basic * 12) * 0.1; // 10% of basic
             $amount = $paid_hra - $basic10;
+           
+            // finding smallest value among three for hra deduction
+            if ($hra <= $basic40 && $hra <= $amount) {
+                $hra_deduction = $hra;
+            } else if ($basic40 <= $hra && $basic40 <= $amount) {
+                $hra_deduction = $basic40;
+            } else {
+                $hra_deduction = $amount;
+            }
         }
 
-        $hra_deduction = 0;
-        // finding smallest value among three for hra deduction
-        if ($hra <= $basic40 && $hra <= $amount) {
-            $hra_deduction = $hra;
-        } else if ($basic40 <= $hra && $basic40 <= $amount) {
-            $hra_deduction = $basic40;
-        } else {
-            $hra_deduction = $amount;
-        }
         return $hra_deduction;
     }
 
