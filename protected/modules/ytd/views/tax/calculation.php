@@ -71,13 +71,13 @@ if ($investment) {
 				<div class="col-md-4">
 					<h5>1. HRA Deductions</h5>
 					<p>
-Paid HRA = <?=$paid_hra ?><br>
+Rent Paid = <?=$paid_hra ?><br>
 <?php if($paid_hra != 0){?>
-HRA paid = <?=$hra ?> <br>
+HR Allowance = <?=$hra ?> <br>
 40% Basic = (<?=$package->basic?> * 12) * 0.4 =  <?=$basic40 ?><br>
 10% Basic = (<?=$package->basic?> * 12) * 0.1 =<?=$basic10 ?><br>
-Paid HRA - 10% Basic = <?=$amount ?><br>
-Smallest among HRA, 40% Basic, Paid HRA - 10% Basic = <?= $hra_deduction?><br><?php }?>
+Rent Paid - 10% Basic = <?=$amount ?><br>
+Smallest among HRA, 40% Basic, Rent Paid - 10% Basic = <?= $hra_deduction?><br><?php }?>
 HRA Deduction = <?= $hra_deduction?> 
 		</p>
 				</div>
@@ -105,7 +105,7 @@ HRA Deduction = <?= $hra_deduction?>
 					<h5>4. Total income</h5>
 					<p>
 		Package Income: <?= $total_package_salary?> <br>
-		Investment Income: <?= $total_inv_salary?> <br>
+		Other Income: <?= $total_inv_salary?> <br>
 		Total Income: <?= $total_salary?> <br>
 					</p>
 				</div>
