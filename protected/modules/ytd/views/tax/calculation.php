@@ -14,25 +14,25 @@ use app\modules\ytd\models\Setting;
 
 <?php
 $setting = Setting::findActive()->one();
-$hra = $package->hra * 12;
-$basic40 = ($package->basic * 12) * 0.4;
 $amount = 0;
 $paid_hra = 0;
 $basic10 = 0;
-if ($investment) {
+$hra_deduction = 0;
+if ($investment && ($investment->total_house_rent != 0)) {
+    $hra = $package->hra * 12;
+    $basic40 = ($package->basic * 12) * 0.4;
     $paid_hra = $investment->total_house_rent;
     $basic10 = ($package->basic * 12) * 0.1;
     $amount = $paid_hra - $basic10;
+    if ($hra <= $basic40 && $hra <= $amount) {
+        $hra_deduction = $hra;
+    } else if ($basic40 <= $hra && $basic40 <= $amount) {
+        $hra_deduction = $basic40;
+    } else {
+        $hra_deduction = $amount;
+    }
 }
 
-$hra_deduction = 0;
-if ($hra <= $basic40 && $hra <= $amount) {
-    $hra_deduction = $hra;
-} else if ($basic40 <= $hra && $basic40 <= $amount) {
-    $hra_deduction = $basic40;
-} else {
-    $hra_deduction = $amount;
-}
 if ($investment == null) {
     $investment_deductions = 0;
 } else {
@@ -71,13 +71,14 @@ if ($investment) {
 				<div class="col-md-4">
 					<h5>1. HRA Deductions</h5>
 					<p>
-HRA = <?=$hra ?> <br>
-40% Basic = (<?=$package->basic?> * 12) * 0.4 =  <?=$basic40 ?><br>
 Paid HRA = <?=$paid_hra ?><br>
+<?php if($paid_hra != 0){?>
+HRA paid = <?=$hra ?> <br>
+40% Basic = (<?=$package->basic?> * 12) * 0.4 =  <?=$basic40 ?><br>
 10% Basic = (<?=$package->basic?> * 12) * 0.1 =<?=$basic10 ?><br>
 Paid HRA - 10% Basic = <?=$amount ?><br>
-Smallest among HRA, 40% Basic, Paid HRA - 10% Basic = <?= $hra_deduction?><br>
-HRA Deduction = <?= $hra_deduction?>
+Smallest among HRA, 40% Basic, Paid HRA - 10% Basic = <?= $hra_deduction?><br><?php }?>
+HRA Deduction = <?= $hra_deduction?> 
 		</p>
 				</div>
 				<div class="col-md-4">
@@ -121,29 +122,50 @@ HRA Deduction = <?= $hra_deduction?>
 					<h5>6. Tax Amount</h5>
 					<p> 
 		Taxable Amount = <?= $taxable_income?>  </p>
-					<table class="table-bordered table-sm">
-						<tr class="table-secondary">
+					<table class="table-bordered table-sm text-center" width="80%">
+						<tr class="table-primary">
 							<th>Income</th>
 							<th>Tax %</th>
+							<th>Tax Amount</th>
 						</tr>
-						<tr class="table-primary">
+						<tr class="table-secondary">
 							<td>0 - 2.5 Lakh</td>
 							<td><?=($setting) ? ($setting->level_one_rate) : 0?>%</td>
+							<td>0</td>
 						</tr>
-						<tr class="table-primary">
-							<td>0 - 5 Lakh</td>
-							<td><?=($setting) ? ($setting->level_two_rate) : 5?>%</td>
+						<tr class="table-secondary">
+							<td>2.5 - 5 Lakh</td>
+							<?php $tax = ($setting) ? ($setting->level_two_rate) : 5?> 
+							<td><?=$tax?>%</td>
+							<td><?= ($tax/100) * 250000?>/-</td>
 						</tr>
-						<tr class="table-primary">
+						<tr class="table-secondary">
 							<td>5 - 10 Lakh</td>
-							<td><?=($setting) ? ($setting->level_three_rate) : 20?>%</td>
+							<?php $tax = ($setting) ? ($setting->level_three_rate) : 20?> 
+							<td><?=$tax?>%</td>
+							<?php if($taxable_income < 1000000){?>
+							<td><?= ($tax / 100) * ($taxable_income - 500000)?>/-</td>
+							<?php }else{?>
+							<td><?= ($tax / 100) * 500000?>/-</td>
+							<?php }?>
 						</tr>
-						<tr class="table-primary">
+						<tr class="table-secondary">
 							<td>Above 10 Lakh</td>
-							<td><?= ($setting) ? ($setting->level_four_rate) : 30?>%</td>
+							<?php $tax = ($setting) ? ($setting->level_four_rate) : 30;?>
+							<td><?= $tax?>%</td>
+							<?php if($taxable_income > 1000000){?>
+							<td><?= ($tax / 100) * ($taxable_income - 1000000)?>/-</td>
+							<?php }else{?>
+							<td>0</td>
+							<?php }?>
+						</tr>
+						<tr class="table-success">
+							<th>Total</th>
+							<td></td>
+							<th><?= $taxable_amount?>/-</th>
 						</tr>
 					</table>
-					<p> Tax Amount = <?=$taxable_amount?>
+					<p> Tax Amount = <?=$taxable_amount?>/-
 		</p>
 				</div>
 				<br> <br> <br>
@@ -159,8 +181,8 @@ HRA Deduction = <?= $hra_deduction?>
 					<h5>8. Deducting previous TDS (if any)</h5>
 					<p>
 		Previous TDS = <?= $prev_tds?><br>
-		Total Tax Amount  = <?= $tax_amount_ses?> - <?= $prev_tds?><br>
-		Total Tax Amount  = <?= $tax_amount?>
+		Total Gross Tax Amount  = <?= $tax_amount_ses?> - <?= $prev_tds?><br>
+	    Net Tax Amount  = <?= $tax_amount?>
 		</p>
 				</div>
 			</div>
