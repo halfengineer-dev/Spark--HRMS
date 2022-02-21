@@ -54,6 +54,7 @@ if ($investment) {
 $total_salary = $total_inv_salary + $total_package_salary;
 $taxable_income = round($total_salary - ($hra_deduction + $other_deductions + $standard_deduction));
 $tax_amount = 0;
+$taxable_amount = 0;
 if ($taxable_income > 500000) {
     $taxable_amount = round(Tax::getTaxAmount($taxable_income));
 }

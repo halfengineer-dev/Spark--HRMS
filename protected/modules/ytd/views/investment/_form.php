@@ -22,6 +22,7 @@ $form = TActiveForm::begin([
 // echo $form->errorSummary($model);
 ?>
          <div class="col-md-6">
+         <p style="color:red;">**Kindly fill the yearly data</p>
          <?php
 
         if (isset(Yii::$app->request->queryParams['id'])) {
