@@ -12,11 +12,10 @@
 namespace app\modules\ytd\models;
 
 use app\models\User;
-use app\modules\employee\models\Profile;
-use Yii;
 use app\modules\employee\models\Package;
-use yii\helpers\VarDumper;
+use app\modules\employee\models\Profile;
 use app\modules\payroll\models\SalarySheet;
+use Yii;
 
 /**
  * This is the model class for table "tbl_employee_tax".
@@ -699,7 +698,10 @@ class Tax extends \app\components\TActiveRecord
             'employee_id' => $package->employee_id
         ])->one();
         $data = self::getPaidSalaries($package->employee_id);
-        $total_paid_gross = $data['query']->sum('gross');
+        $total_paid_gross = 0;
+        foreach ($data['query']->each() as $query) {
+            $total_paid_gross += self::getSalaryGross($query->id);
+        }
         $total_expected_gross = $package->gross * $data['no_of_months'];
         $total_salary = $total_expected_gross + $total_paid_gross;
         if ($investment) {
@@ -838,5 +840,13 @@ class Tax extends \app\components\TActiveRecord
         $month = self::getLast12Months($month_id);
         $value = $this->month_arr[$month];
         return $this->$value;
+    }
+
+    public static function getSalaryGross($salary_sheet_id)
+    {
+        $salary_sheet = SalarySheet::findOne($salary_sheet_id);
+        $gross = $salary_sheet->basic + $salary_sheet->hra + $salary_sheet->special_allowance;
+        $gross += + $salary_sheet->conveyance_allowance + $salary_sheet->medical + $salary_sheet->other_reimbursement;
+        return $gross;
     }
 }
