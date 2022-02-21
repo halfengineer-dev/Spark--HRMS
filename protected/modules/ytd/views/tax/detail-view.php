@@ -112,6 +112,14 @@ $this->registerCss(".income_table tr th {
          <th class="total-class"><?= $total['investment'] ?> 
       </th>
 						</tr>
+						<tr>
+							<th>HRA Paid (deductions)</th>
+        <?php foreach ($months as $month){?>
+        <td class="table-<?= $dataArray[$month]['class']?>"><?= $dataArray[$month]['hra_paid'] ?></td>
+        <?php }?>
+         <th class="total-class"><?= $total['hra_paid'] ?> 
+      </th>
+						</tr>
 						<tr class="tax-class">
 							<th>Tax</th>
 							<?php foreach ($months as $month){?>

@@ -376,7 +376,7 @@ class Investment extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'year' => Yii::t('app', 'Financial Year'),
             'scheme_type_id' => Yii::t('app', 'Tax Scheme Type'),
-            'total_house_rent' => Yii::t('app', 'Total House Rent Allowance'),
+            'total_house_rent' => Yii::t('app', 'Total House Rent Paid'),
             'landlord_name' => Yii::t('app', 'Landlord Name'),
             'landlord_pan' => Yii::t('app', 'Landlord Pan'),
             'lta_total' => Yii::t('app', 'Total LTA'),

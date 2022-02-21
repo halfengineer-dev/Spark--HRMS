@@ -143,6 +143,7 @@ class TaxController extends TController
             $columns['deductions'] = ($salary_sheet) ? ($salary_sheet->pt + $salary_sheet->insurance) : ($last_package['last_salary_month'] < $key ? ($package->pt + $package->insurance) : 0);
             $columns['tax'] = $model->getTaxValue($key);
             $columns['investment'] = ($model->investment) ? round($model->investment->getOtherDeductionsSum() / 12, 2) : 0;
+            $columns['hra_paid'] = ($model->investment) ? round($model->investment->total_house_rent / 12, 2) : 0;
             $columns['class'] = ($salary_sheet) ? 'primary' : '';
             $dataArray[$key] = $columns;
         }
@@ -151,10 +152,10 @@ class TaxController extends TController
         $total['in_hand'] = array_sum(array_column($dataArray, 'in_hand'));
         $total['tax'] = array_sum(array_column($dataArray, 'tax'));
         $total['investment'] = round(array_sum(array_column($dataArray, 'investment')));
+        $total['hra_paid'] = round(array_sum(array_column($dataArray, 'hra_paid')));
         $dataProvider = new ArrayDataProvider([
             'allModels' => $dataArray
         ]);
-
         return $this->render('detail-view', [
             'items' => $dataProvider,
             'dataArray' => $dataArray,

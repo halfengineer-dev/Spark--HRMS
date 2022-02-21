@@ -604,10 +604,10 @@ class Tax extends \app\components\TActiveRecord
         if ($investment) {
             $tax_amount -= $investment->previous_tds;
         }
-        if ($tax_amount != 0) {
-            $tax = Tax::find()->where([
-                'employee_id' => $package->employee_id
-            ])->one();
+        $tax = Tax::find()->where([
+            'employee_id' => $package->employee_id
+        ])->one();
+        if ($tax || ($tax_amount != 0)) {
             if (! $tax) {
                 $tax = new Tax();
             }
