@@ -96,14 +96,22 @@ class EventController extends ApiTxController
             }
         }
         $model->machine_event_id = $gate->id;
-
+        $roaster = $model->user->profile->getCurrentRoaster();
+        $is_night_shift = $roaster->working_in_night_shift;
         $firstPunch = Event::find()->where([
             'user_id' => $model->user_id,
             'date' => date("Y-m-d")
         ])->one();
+        if ($is_night_shift) {
+            $record = Record::find()->where([
+                'user_id' => $model->user_id,
+                'day' => date("Y-m-d")
+            ])->one();
+            if ($record) {
+                $firstPunch = $record->getEvents()->one();
+            }
+        }
         if (empty($firstPunch)) {
-
-            $roaster = $model->user->profile->getCurrentRoaster();
             // doesn't check first punch case for night shift employees
             if ($roaster->working_in_night_shift == false) {
 
@@ -117,7 +125,6 @@ class EventController extends ApiTxController
                 }
             }
         }
-
         if ($card && $card->state_id == AccessCard::STATE_ACTIVE) {
             $model->state_id = Event::STATE_ALLOWED;
             $response['status'] = 200;
@@ -196,25 +203,42 @@ class EventController extends ApiTxController
 
             // if event is OUT and time is after 6:30 p.m and user is not an external user
             $user_rank = $card->user->role->rank_id;
-            if ($model->type_id == Event::TYPE_OUT && strtotime($model->time) >= strtotime("18:30:00") && ($user_rank != 1)) {
-                // check today's project and user-status
-                $project_status = $card->user->getPmsProjectStatuses()
-                    ->andWhere([
-                    'date' => date('Y-m-d')
-                ])
-                    ->one();
-                $user_status = $card->user->getUserStatuses()
-                    ->andWhere([
-                    'date' => date('Y-m-d')
-                ])
-                    ->one();
-                if (is_null($project_status) && is_null($user_status)) {
-                    $response['msg'] = 'You have not submitted your Project and User Status';
-                } elseif (is_null($project_status)) {
-                    $response['msg'] = 'You have not submitted your Project status';
-                } elseif (is_null($user_status)) {
-                    $response['msg'] = 'You have not submitted your User status';
+            $project_status = true;
+            $user_status = true;
+            if ($is_night_shift) {
+                if ($model->type_id == Event::TYPE_OUT && strtotime($model->time) >= strtotime("03:00:00") && strtotime($model->time) < strtotime("08:00:00") && ($user_rank != 1)) {
+                    $project_status = $card->user->getPmsProjectStatuses()
+                        ->andWhere([
+                        'date' => date('Y-m-d', strtotime('-1 day'))
+                    ])
+                        ->one();
+                    $user_status = $card->user->getUserStatuses()
+                        ->andWhere([
+                        'date' => date('Y-m-d', strtotime('-1 day'))
+                    ])
+                        ->one();
                 }
+            } else {
+                if ($model->type_id == Event::TYPE_OUT && strtotime($model->time) >= strtotime("18:30:00") && ($user_rank != 1)) {
+                    // check today's project and user-status
+                    $project_status = $card->user->getPmsProjectStatuses()
+                        ->andWhere([
+                        'date' => date('Y-m-d')
+                    ])
+                        ->one();
+                    $user_status = $card->user->getUserStatuses()
+                        ->andWhere([
+                        'date' => date('Y-m-d')
+                    ])
+                        ->one();
+                }
+            }
+            if (is_null($project_status) && is_null($user_status)) {
+                $response['msg'] = 'You have not submitted your Project and User Status';
+            } elseif (is_null($project_status)) {
+                $response['msg'] = 'You have not submitted your Project status';
+            } elseif (is_null($user_status)) {
+                $response['msg'] = 'You have not submitted your User status';
             }
             $response['event'] = $model;
         }
