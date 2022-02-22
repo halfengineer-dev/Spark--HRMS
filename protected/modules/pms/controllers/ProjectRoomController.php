@@ -125,6 +125,12 @@ class ProjectRoomController extends TController
             if ($project == null) {
                 throw new NotFoundHttpException('The requested post does not exist.');
             }
+            if (! $project->isActive()) {
+                throw new NotFoundHttpException('The requested Project is not in a valid state.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
             $model->project_id = $project->id;
         }
 
