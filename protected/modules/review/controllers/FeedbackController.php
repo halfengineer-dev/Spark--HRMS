@@ -443,7 +443,7 @@ class FeedbackController extends TController
         $model->others .= 'Attendance : ' . $model->goal->getUserReviewAttendances($model->goal->user_id, $start_date, $end_date, true) . PHP_EOL;
         $model->others .= 'Working Hour : ' . $model->goal->getReviewWorkingHours($model->goal->user_id, $start_date, $end_date) . PHP_EOL;
         if ($model->load($post)) {
-            $model->state_id = Feedback::STATE_COMPLETED;
+            $model->state_id = Feedback::STATE_PENDING_HR_REVIEW;
             $model->created_by_id = Yii::$app->user->identity->id;
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
