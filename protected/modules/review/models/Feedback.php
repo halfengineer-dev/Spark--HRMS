@@ -140,13 +140,16 @@ class Feedback extends \app\components\TActiveRecord
     const STATE_COMPLETED = 1;
 
     const STATE_DELETED = 2;
-
+    
+    const STATE_PENDING_HR_REVIEW = 3;
+    
     public static function getStateOptions()
     {
-        return [
+        return [        
             self::STATE_PENDING => "Pending",
             self::STATE_COMPLETED => "Completed",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DELETED => "Deleted",
+            self::STATE_PENDING_HR_REVIEW => "Pending HR Review"
         ];
     }
 
@@ -281,7 +284,8 @@ class Feedback extends \app\components\TActiveRecord
         $list = [
             self::STATE_PENDING => "secondary",
             self::STATE_COMPLETED => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DELETED => "danger",
+            self::STATE_PENDING_HR_REVIEW => "secondary"            
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -290,10 +294,11 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function getActionOptions()
     {
-        return [
+        return [            
             self::STATE_PENDING => "Pending",
             self::STATE_COMPLETED => "Completed",
-            self::STATE_DELETED => "Delete"
+            self::STATE_DELETED => "Delete",
+            self::STATE_PENDING_HR_REVIEW => "Pending HR Review"
         ];
     }
 

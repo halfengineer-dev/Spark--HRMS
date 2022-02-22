@@ -42,6 +42,10 @@ echo Tabs::widget([
             'url' => $searchModel->getUrl('all-reviews')
         ],
         [
+            'label' => 'Pending HR Review',
+            'url' => $searchModel->getUrl('hr-review')
+        ],
+        [
             'label' => 'Self Feedback',
             'url' => $searchModel->getUrl('self-feedback')
         ]

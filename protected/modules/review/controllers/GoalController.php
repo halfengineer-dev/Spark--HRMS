@@ -76,7 +76,8 @@ class GoalController extends TController
                             'update',
                             'active-goals',
                             'review-package',
-                            'sync-rating'
+                            'sync-rating',
+                            'hr-review'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -741,6 +742,19 @@ class GoalController extends TController
             'model' => $model,
             'percent' => $percent,
             'content' => $content
+        ]);
+    }
+    
+    public function actionHrReview()
+    {
+        $searchModel = new FeedbackSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'f.state_id' => Feedback::STATE_PENDING_HR_REVIEW
+        ]);
+        return $this->render('pending_hr_review', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
