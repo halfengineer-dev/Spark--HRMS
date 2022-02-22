@@ -35,7 +35,7 @@ use yii\widgets\Pjax;
                 }
             ],
             'amount',
-            /* 'cheque_no',*/
+            'cheque_no',
             /* 'terms:html',*/
             [
                 'attribute' => 'type_id',

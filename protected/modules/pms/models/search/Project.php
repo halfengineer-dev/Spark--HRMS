@@ -34,7 +34,6 @@ class Project extends ProjectModel
                     'state_id',
                     'company_id',
                     'progress_id',
-                    'manager_id',
                     'created_by_id'
                 ],
                 'integer'
@@ -51,7 +50,8 @@ class Project extends ProjectModel
                     'conclusion',
                     'avg_rate',
                     'total_time',
-                    'created_on'
+                    'created_on',
+                    'manager_id'
                 ],
                 'safe'
             ]
@@ -83,21 +83,20 @@ class Project extends ProjectModel
     public function search($params)
     {
         $query = ProjectModel::find()->alias('t')
-            ->
-        // ->joinWith('createdBy as u')
-        joinWith('type as ty')
-            ->joinWith('company as c');
-        // ->joinWith('manager as m');
-//         if (! User::isAdmin()) {
-//             $query->andWhere([
-//                 'not in',
-//                 't.type_id',
-//                 [
-//                     5,
-//                     6
-//                 ]
-//             ]);
-//         }
+            ->joinWith('createdBy as u')
+            ->joinWith('type as ty')
+            ->joinWith('company as c')
+            ->joinWith('manager as m');
+        // if (! User::isAdmin()) {
+        // $query->andWhere([
+        // 'not in',
+        // 't.type_id',
+        // [
+        // 5,
+        // 6
+        // ]
+        // ]);
+        // }
         if (! User::hasRankGreaterThan(10000)) {
             $query->andWhere([
                 'is_archived' => self::IS_NOT_ARCHIVED
@@ -143,7 +142,7 @@ class Project extends ProjectModel
             't.title',
             $this->title
         ])
-        ->andFilterWhere([
+            ->andFilterWhere([
             'like',
             't.description',
             $this->description
@@ -154,7 +153,9 @@ class Project extends ProjectModel
             $this->company_id
         ])
             ->andFilterWhere([
-            'manager_id' => $this->manager_id
+            'like',
+            'm.full_name',
+            $this->manager_id
         ])
             ->andFilterWhere([
             'like',

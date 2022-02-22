@@ -60,10 +60,11 @@ class AgreementController extends TController
                             'view',
                             'update',
                             'pdf',
-                            'ajax'
+                            'ajax',
+                            'refresh'
                         ],
                         'allow' => true,
-                         'ranks' => [
+                        'ranks' => [
                             '>=9000'
                         ]
                     ]
@@ -506,6 +507,16 @@ class AgreementController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         );
+                        $this->menu['refresh'] = [
+                            'label' => '<span class="glyphicon glyphicon-refresh"></span> Refresh',
+                            'title' => Yii::t('app', 'Refresh'),
+                            'url' => [
+                                'refresh',
+                                'id' => $model->id
+                            ]
+
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
@@ -533,5 +544,22 @@ class AgreementController extends TController
             $response['status'] = 'OK';
         }
         return $response;
+    }
+
+    public function actionRefresh($id)
+    {
+        $model = $this->findModel($id);
+        $post = \yii::$app->request->post();
+         if (\yii::$app->request->isAjax && $model->load($post)) {
+             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+             return TActiveForm::validate($model);
+         }
+         if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl('update'));
+        }
+        $this->updateMenuItems();
+        return $this->render('add-ep', [
+            'model' => $model
+        ]);
     }
 }
