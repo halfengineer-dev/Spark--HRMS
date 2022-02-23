@@ -76,11 +76,11 @@ if (! empty($menu))
 				'value' => function ($data) { return $data->getRelatedDataLink('project_id');  },
 				],*/
             /* 'client_id',*/
-            /* [
+            [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+				],
              'created_on:datetime',
 
             [
