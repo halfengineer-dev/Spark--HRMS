@@ -2856,3 +2856,10 @@ div#attendance-grid-view table td:last-child {
 	background-color: #fff;
 	color: #28a745;
 }
+
+#feedback-progress-view tr th:first-child {
+	width: 30% !important;
+}
+.progress-bar-danger {
+	background-color: #dc3545 !important;
+}

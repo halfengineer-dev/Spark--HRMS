@@ -2,6 +2,7 @@
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use yii\bootstrap4\Progress;
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\Feedback */
 
@@ -27,12 +28,11 @@ $this->params['breadcrumbs'][] = (string) $model;
               <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
             </div>
 	</div>
-
-	<div class="card">
-		<div class="card-body">
-
+	<div class="row">
+		<div class="col-md-6">
+			<div class="card">
+				<div class="card-body">
                    <?php
-
                 echo \app\components\TDetailView::widget([
                     'id' => 'feedback-detail-view',
                     'model' => $model,
@@ -48,76 +48,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'format' => 'raw',
                             'value' => $model->getRelatedDataLink('goal_id')
                         ],
-/*
-                            [
-                                'attribute' => 'start_date',
-                                'type' => 'date',
-                                'value' => $model->goal->start_date
-                            ],
-                            [
-                                'attribute' => 'end_date',
-                                'type' => 'date',
-                                'value' => $model->goal->end_date
-                            ],
-                            */
-                            [
-                            'attribute' => 'performance',
-                            'format' => 'raw',
-                            'value' => $model->getPerformance()
-                        ],
-                        [
-                            'attribute' => 'skill',
-                            'format' => 'raw',
-                            'value' => $model->getSkills()
-                        ],
-                        [
-                            'attribute' => 'hardwork',
-                            'format' => 'raw',
-                            'value' => $model->getHardwork()
-                        ],
-                        [
-                            'attribute' => 'communication',
-                            'format' => 'raw',
-                            'value' => $model->getCommunication()
-                        ],
-                        [
-                            'attribute' => 'punctuality',
-                            'format' => 'raw',
-                            'value' => $model->getPunctuality()
-                        ],
-                        [
-                            'attribute' => 'manegerial_ability',
-                            'format' => 'raw',
-                            'value' => $model->getManegerialAbility()
-                        ],
-                        [
-                            'attribute' => 'attitude',
-                            'format' => 'raw',
-                            'value' => $model->getAttitude()
-                        ],
-                        [
-                            'attribute' => 'rating',
-                            'format' => 'raw',
-                            'value' => function ($data) {
-                                return $data->getOverallRate();
-                            }
-                        ],
-                        // 'performance',
-                        // 'skill',
-                        // 'hardwork',
 
                         [
                             'attribute' => 'type',
                             'value' => $model->type
-                        ],
-
-                        [
-                            'attribute' => 'others',
-                            'type' => 'html'
-                        ],
-                        [
-                            'attribute' => 'comment',
-                            'type' => 'html'
                         ],
                         [
                             'attribute' => 'training_required',
@@ -142,25 +76,147 @@ $this->params['breadcrumbs'][] = (string) $model;
                         'created_on:datetime'
                     ]
                 ])?>
+                <br>
+					<h5>Comment:</h5>
+                <?= $model->comment?>
+                <br> <br>
+					<h5>Others:</h5> 
+                <?= $model->others?>
                 </div>
-	</div>   
-        
-   
+			</div>
+		</div>
+		<div class="col-md-6">
+			<div class="card">
+				<div class="card-body">
+	
+				<?php
+    echo \app\components\TDetailView::widget([
+        'id' => 'feedback-progress-view',
+        'model' => $model,
+        'columns' => 1,
+        'attributes' => [
+            [
+                'attribute' => 'performance',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Progress::widget([
+                        'percent' => ($data->performance * 10),
+                        'label' => $data->performance,
+                        'barOptions' => [
+                            'class' => $data->getProgressContext($data->performance)
+                        ]
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'skill',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Progress::widget([
+                        'percent' => ($data->skill * 10),
+                        'label' => $data->skill,
+                        'barOptions' => [
+                            'class' => $data->getProgressContext($data->skill)
+                        ]
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'hardwork',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Progress::widget([
+                        'percent' => ($data->hardwork * 10),
+                        'label' => $data->hardwork,
+                        'barOptions' => [
+                            'class' => $data->getProgressContext($data->hardwork)
+                        ]
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'communication',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Progress::widget([
+                        'percent' => ($data->communication * 10),
+                        'label' => $data->communication,
+                        'barOptions' => [
+                            'class' => $data->getProgressContext($data->communication)
+                        ]
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'punctuality',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Progress::widget([
+                        'percent' => ($data->punctuality * 10),
+                        'label' => $data->punctuality,
+                        'barOptions' => [
+                            'class' => $data->getProgressContext($data->punctuality)
+                        ]
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'manegerial_ability',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Progress::widget([
+                        'percent' => ($data->manegerial_ability * 10),
+                        'label' => $data->manegerial_ability,
+                        'barOptions' => [
+                            'class' => $data->getProgressContext($data->manegerial_ability)
+                        ]
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'attitude',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Progress::widget([
+                        'percent' => ($data->attitude * 10),
+                        'label' => $data->attitude,
+                        'barOptions' => [
+                            'class' => $data->getProgressContext($data->attitude)
+                        ]
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'rating',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Progress::widget([
+                        'percent' => ($data->getOverallRate() * 10),
+                        'label' => $data->getOverallRate(),
+                        'barOptions' => [
+                            'class' => $data->getProgressContext($data->rating)
+                        ]
+                    ]);
+                }
+            ]
+        ]
+    ])?>
+				</div>
+			</div>
+		</div>
+	</div>
+<?php
+if (User::isAdmin() || User::isManager()) {
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions()
+    ]);
+}
 
-  
-    <?php
-    if (User::isAdmin()) {
-        echo UserAction::widget([
-            'model' => $model,
-            'attribute' => 'state_id',
-            'states' => $model->getStateOptions()
-        ]);
-    }
-
-    ?>
-
+?>
      <?php if( User::isAdmin() || User::hasDepartment('HR')) { ?>
-      <div class="card">
+<div class="card">
 		<div class="card-body">
 			<div class="feedback-panel">
 
@@ -179,4 +235,4 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php }?>
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
-    </div>
+</div>
