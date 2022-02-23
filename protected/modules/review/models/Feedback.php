@@ -11,11 +11,11 @@
  */
 namespace app\modules\review\models;
 
+use app\components\helpers\TEmailTemplateHelper;
 use app\models\Department;
+use app\models\EmailQueue;
 use app\models\User;
 use Yii;
-use app\models\EmailQueue;
-use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_review_feedback".
@@ -140,12 +140,12 @@ class Feedback extends \app\components\TActiveRecord
     const STATE_COMPLETED = 1;
 
     const STATE_DELETED = 2;
-    
+
     const STATE_PENDING_HR_REVIEW = 3;
-    
+
     public static function getStateOptions()
     {
-        return [        
+        return [
             self::STATE_PENDING => "Pending",
             self::STATE_COMPLETED => "Completed",
             self::STATE_DELETED => "Deleted",
@@ -285,7 +285,7 @@ class Feedback extends \app\components\TActiveRecord
             self::STATE_PENDING => "secondary",
             self::STATE_COMPLETED => "success",
             self::STATE_DELETED => "danger",
-            self::STATE_PENDING_HR_REVIEW => "secondary"            
+            self::STATE_PENDING_HR_REVIEW => "secondary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -294,7 +294,7 @@ class Feedback extends \app\components\TActiveRecord
 
     public static function getActionOptions()
     {
-        return [            
+        return [
             self::STATE_PENDING => "Pending",
             self::STATE_COMPLETED => "Completed",
             self::STATE_DELETED => "Delete",
@@ -569,15 +569,15 @@ class Feedback extends \app\components\TActiveRecord
             $this->sendFeedbackMailToUser();
         }
     }
-    
+
     /**
      * Sends feedback added mail to user
      */
     public function sendFeedbackMailToUser()
     {
-        $sub = '[Review]'.' :Feedback added for ' . $this->goal;
+        $sub = '[Review]' . ' :Feedback added for ' . $this->goal;
         $html = TEmailTemplateHelper::renderFile('@app/modules/review/template/feedback_added.php', [
-            'model' => $this,
+            'model' => $this
         ]);
         EmailQueue::add([
             'model' => $this,
@@ -799,5 +799,19 @@ class Feedback extends \app\components\TActiveRecord
                 $this->id
             ]
         ]);
+    }
+
+    public function getProgressContext($per)
+    {
+        if ($per > 7 && $per <= 10) {
+            $context = 'progress-bar-success';
+        } elseif ($per > 5 && $per <= 7) {
+            $context = 'progress-bar-warning';
+        } elseif ($per > 7 && $per <= 3) {
+            $context = 'progress-bar-danger';
+        } else {
+            $context = 'progress-bar-danger';
+        }
+        return $context;
     }
 }
