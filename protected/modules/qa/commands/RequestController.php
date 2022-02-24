@@ -18,17 +18,39 @@ class RequestController extends TConsoleController
     public function actionReport()
     {
         self::log(__FUNCTION__ . ' Send QA Report');
-        $date = date('Y-m-d', strtotime('-1 day'));
+        $date = date('Y-m-d');
         self::log('Report on request :' . $date);
 
         $query = Request::find()->where([
             'DATE(update_time)' => $date
-        ])->orderBy('state_id asc');
-
-        $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/report.php', [
-            'query' => $query
+        ])
+            ->andWhere([
+            'NOT IN',
+            'state_id',
+            [
+                Request::STATE_COMPLETED,
+                Request::STATE_INREVIEW,
+                Request::STATE_CLOSED
+            ]
         ]);
 
+        $queryCompleted = Request::find()->where([
+            'DATE(update_time)' => $date
+        ]);
+
+        $queryCompleted->andWhere([
+            'in',
+            'state_id',
+            [
+                Request::STATE_COMPLETED,
+                Request::STATE_INREVIEW
+            ]
+        ]);
+      
+        $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/report.php', [
+            'query' => $query,
+            'queryCompleted' => $queryCompleted
+        ]);
         $subject = '[Report] Test Requests :' . ' [ ' . $date . ' ]';
 
         $to_mails = 'pc@toxsltech.com';

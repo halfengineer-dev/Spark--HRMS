@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use yii\bootstrap4\Alert;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Profile */
 
@@ -26,7 +27,16 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
         </div>
 	</div>
-
+<?php
+if ( is_null($model->identity)) {
+    echo Alert::widget([
+        'options' => [
+            'class' => 'alert-warning'
+        ],
+        'body' => "Kindly add Employee's Identity"
+    ]);
+}
+?>
 	<div class="card">
 		<div class="card-body">
     <?php

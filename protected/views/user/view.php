@@ -4,6 +4,7 @@ use app\models\User;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\bootstrap4\Alert;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\User */
@@ -25,6 +26,18 @@ $this->params['breadcrumbs'][] = (string) $model;
     ]);
     ?>
    </div>
+    	
+	<?php
+if ( is_null($model->profile)) {
+    echo Alert::widget([
+        'options' => [
+            'class' => 'alert-warning'
+        ],
+        'body' => "Kindly add User's Profile"
+    ]);
+}
+?>
+
 	<div class="user-view">
 		<div class="row">
 			<div class="col-md-9">
