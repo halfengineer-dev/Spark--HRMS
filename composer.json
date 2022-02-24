@@ -50,7 +50,8 @@
 		"adldap2/adldap2" : "*",
 		"sjaakp/yii2-telex" : "*",
 		"borales/yii2-phone-input" : "*",
-		"yiisoft/yii2-symfonymailer" : "*"
+		"yiisoft/yii2-symfonymailer" : "*",
+		"webklex/php-imap":"*"
 		},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
