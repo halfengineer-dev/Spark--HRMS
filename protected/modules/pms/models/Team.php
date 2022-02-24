@@ -465,10 +465,8 @@ class Team extends \app\components\TActiveRecord
         $count = 0;
         if ($this->user->isActive()) {
 
-            $platforms = $this->project->getProjectPlatforms()
-                ->active()
-                ->all();
-            foreach ($platforms as $platform) {
+            $platforms = $this->project->getProjectPlatforms()->active();
+            foreach ($platforms->each() as $platform) {
                 if (stristr($platform->type->description, $this->user->department->title)) {
                     if (Node::addMember($platform->repo_url, $this->user, $this->role_id == 1)) {
                         $count ++;
