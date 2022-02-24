@@ -24,6 +24,10 @@ if ($investment && ($investment->total_house_rent != 0)) {
     $paid_hra = $investment->total_house_rent;
     $basic10 = ($package->basic * 12) * 0.1;
     $amount = $paid_hra - $basic10;
+    $amount = $paid_hra - $basic10;
+    if($amount < 0){
+        $amount = 0;
+    }
     if ($hra <= $basic40 && $hra <= $amount) {
         $hra_deduction = $hra;
     } else if ($basic40 <= $hra && $basic40 <= $amount) {
@@ -56,7 +60,7 @@ $taxable_income = round($total_salary - ($hra_deduction + $other_deductions + $s
 $tax_amount = 0;
 $taxable_amount = 0;
 if ($taxable_income > 500000) {
-    $taxable_amount = round(Tax::getTaxAmount($taxable_income));
+    $taxable_amount = round(Tax::getTaxAmount($taxable_income)['total_tax']);
 }
 $tax_amount_ses = round(((($setting) ? ($setting->ses_charge / 100) : 0.04) * $taxable_amount) + $taxable_amount);
 $prev_tds = 0;
@@ -122,6 +126,12 @@ HRA Deduction = <?= $hra_deduction?>
 					<h5>6. Tax Amount</h5>
 					<p> 
 		Taxable Amount = <?= $taxable_income?>  </p>
+		<?php $min_rebate = ($setting) ? ($setting->min_rebate) : 500000;?>
+		<p> Minimum Rebate Amount = <?= $min_rebate?>/-  </p>
+		<?php if($taxable_income < $min_rebate){?>
+		<p>As Taxable income is less than Min. Rebate amount,So calculated Tax will be 0/-</p>
+		<?php }else{?>
+		<?php $tax_data = Tax::getTaxAmount($taxable_income);?>
 					<table class="table-bordered table-sm text-center" width="80%">
 						<tr class="table-primary">
 							<th>Income</th>
@@ -130,34 +140,27 @@ HRA Deduction = <?= $hra_deduction?>
 						</tr>
 						<tr class="table-secondary">
 							<td>0 - 2.5 Lakh</td>
-							<td><?=($setting) ? ($setting->level_one_rate) : 0?>%</td>
-							<td>0</td>
+							<?php $tax = ($setting) ? ($setting->level_one_rate) : 0?> 
+							<td><?=$tax?>%</td>
+							<td><?= isset($tax_data['first']) ? $tax_data['first'] : 0?>/-</td>
 						</tr>
 						<tr class="table-secondary">
 							<td>2.5 - 5 Lakh</td>
 							<?php $tax = ($setting) ? ($setting->level_two_rate) : 5?> 
 							<td><?=$tax?>%</td>
-							<td><?= ($tax/100) * 250000?>/-</td>
+							<td><?= isset($tax_data['second']) ? $tax_data['second'] : 0?>/-</td>
 						</tr>
 						<tr class="table-secondary">
 							<td>5 - 10 Lakh</td>
 							<?php $tax = ($setting) ? ($setting->level_three_rate) : 20?> 
 							<td><?=$tax?>%</td>
-							<?php if($taxable_income < 1000000){?>
-							<td><?= ($tax / 100) * ($taxable_income - 500000)?>/-</td>
-							<?php }else{?>
-							<td><?= ($tax / 100) * 500000?>/-</td>
-							<?php }?>
+							<td><?= isset($tax_data['third']) ? $tax_data['third'] : 0?>/-</td>
 						</tr>
 						<tr class="table-secondary">
 							<td>Above 10 Lakh</td>
 							<?php $tax = ($setting) ? ($setting->level_four_rate) : 30;?>
 							<td><?= $tax?>%</td>
-							<?php if($taxable_income > 1000000){?>
-							<td><?= ($tax / 100) * ($taxable_income - 1000000)?>/-</td>
-							<?php }else{?>
-							<td>0</td>
-							<?php }?>
+							<td><?= isset($tax_data['fourth']) ? $tax_data['fourth'] : 0?>/-</td>
 						</tr>
 						<tr class="table-success">
 							<th>Total</th>
@@ -165,6 +168,7 @@ HRA Deduction = <?= $hra_deduction?>
 							<th><?= $taxable_amount?>/-</th>
 						</tr>
 					</table>
+					<?php }?>
 					<p> Tax Amount = <?=$taxable_amount?>/-
 		</p>
 				</div>

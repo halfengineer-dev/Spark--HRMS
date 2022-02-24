@@ -27,6 +27,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             'level_three_rate',
             'level_four_rate',
             'ses_charge',
+            'min_rebate',
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),

@@ -591,9 +591,11 @@ class Tax extends \app\components\TActiveRecord
         // 5. Calculate taxable amount
         $taxable_income = round($total_salary - ($hra_deduction + $other_deductions + $standard_deduction));
         $tax_amount = 0;
-        // if income greater than 5 lakh
-        if ($taxable_income > 500000) {
-            $tax_amount = self::getTaxAmount($taxable_income);
+
+        // if income greater than min. rebate amount
+        $min_rebate_amount = ($setting) ? $setting->min_rebate : 50000;
+        if ($taxable_income > $min_rebate_amount) {
+            $tax_amount = self::getTaxAmount($taxable_income)['total_tax'];
         }
 
         // 6. Adding SES charge
@@ -654,25 +656,54 @@ class Tax extends \app\components\TActiveRecord
     public static function getTaxAmount($income)
     {
         $setting = Setting::findActive()->one();
-        $min_amount = 500000;
+        $left_income = 0;
+        $data = [];
+
+        // 0-2.5 Lakh slab
+        $tax_per = ($setting) ? ($setting->level_one_rate / 100) : 0;
         if ($income < 250000) {
-            $tax_per = ($setting) ? ($setting->level_one_rate / 100) : 0;
-            return ($tax_per * $income);
-        } else if ($income < $min_amount) {
-            $tax_per = ($setting) ? ($setting->level_two_rate / 100) : 0.05;
-            return ($tax_per * $income);
-        } else if ($income >= $min_amount && $income < 1000000) {
-            $left_amount = $income - $min_amount;
-            $tax = 12500; // 5% of 2.5 lakh
-            $tax += (($setting) ? ($setting->level_three_rate / 100) : 0.2) * $left_amount;
-            return $tax;
+            $tax = $tax_per * $income;
+            $data['first'] = $tax;
+            $data['total_tax'] = $tax;
+            return $data;
+        } else {
+            $tax = $tax_per * 250000;
+            $left_income = $income - 250000;
+            $data['first'] = $tax;
         }
-        $tax = (($setting) ? ($setting->level_two_rate / 100) : 0.05) * $min_amount;
-        $left_amount = $income - $min_amount;
-        $tax += (($setting) ? ($setting->level_three_rate / 100) : 0.2) * $min_amount;
-        $left_amount = $left_amount - $min_amount;
-        $tax += (($setting) ? ($setting->level_three_rate / 100) : 0.3) * $left_amount;
-        return $tax;
+
+        // 2.5-5 lakh slab
+        $tax_per = ($setting) ? ($setting->level_two_rate / 100) : 0.05;
+        if ($left_income < 250000) {
+            $tax += $tax_per * $left_income;
+            $data['second'] = $tax_per * $left_income;
+            $data['total_tax'] = $tax;
+            return $data;
+        } else {
+            $tax += $tax_per * 250000;
+            $left_income = $left_income - 250000;
+            $data['second'] = $tax_per * 250000;
+        }
+
+        // 5-10 lakh Slab
+        $tax_per = ($setting) ? ($setting->level_three_rate / 100) : 0.2;
+        if ($left_income < 500000) {
+            $tax += $tax_per * $left_income;
+            $data['third'] = $tax_per * $left_income;
+            $data['total_tax'] = $tax;
+            return $data;
+        } else {
+            $tax += $tax_per * 500000;
+            $left_income = $left_income - 500000;
+            $data['third'] = $tax_per * 500000;
+        }
+
+        // Above 10 Lakh
+        $tax_per = ($setting) ? ($setting->level_four_rate / 100) : 0.3;
+        $tax += $tax_per * $left_income;
+        $data['fourth'] = $tax_per * $left_income;
+        $data['total_tax'] = $tax;
+        return $data;
     }
 
     public static function getFixedDeductionsFromPackage($package_id)
@@ -795,7 +826,10 @@ class Tax extends \app\components\TActiveRecord
             $paid_hra = $investment->total_house_rent;
             $basic10 = ($package->basic * 12) * 0.1; // 10% of basic
             $amount = $paid_hra - $basic10;
-           
+            if ($amount < 0) {
+                $amount = 0;
+            }
+
             // finding smallest value among three for hra deduction
             if ($hra <= $basic40 && $hra <= $amount) {
                 $hra_deduction = $hra;
