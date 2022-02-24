@@ -63,20 +63,7 @@ echo $form->field($model, 'month_year')->widget(yii\jui\DatePicker::class, [
     ]
 ])?>
 
-<?php
 
-echo $form->field($model, 'goal_id')->widget(Select2::classname(), [
-    'data' => Goal::getGoalUsers(),
-    'options' => [
-        'placeholder' => 'Select a User ...',
-        'multiple' => true
-    ],
-    'pluginOptions' => [
-        'allowClear' => true
-    ]
-]);
-
-?>
 <div class="form-group text-center">
    <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Add') : Yii::t('app', 'Update'), ['id'=> 'monthly-feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
