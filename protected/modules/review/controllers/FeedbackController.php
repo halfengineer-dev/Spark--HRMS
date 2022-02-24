@@ -307,15 +307,9 @@ class FeedbackController extends TController
                 throw new HttpException(403, 'The goal state is completed.');
             }
 
-            if ($month) {
-                $start_date = date('Y-m-01');
-                $end_date = date('Y-m-d');
-            } else {
-                $start_date = date('Y-m-01', strtotime($model->created_on));
-                $end_date = date('Y-m-d', strtotime('+1 month', strtotime($model->created_on)));
-                // $start_date = $goal->start_date;
-                // $end_date = $goal->end_date;
-            }
+            $start_date = date('Y-m-d', strtotime('-1 month'));
+            $end_date = date('Y-m-d');
+
             $model->goal_id = $id;
             $model->month_year = $goal->start_date;
             $model->manager_id = $goal->manager_id;
@@ -323,7 +317,7 @@ class FeedbackController extends TController
             $model->department_id = $goal->user->type_id;
             $LeaveDays = $goal->getLeaveDays($start_date, $end_date, true);
             $AbsentDays = $goal->getAbsentDays($start_date, $end_date, true);
-            if ($AbsentDays && $LeaveDays == 0) {
+            if ($AbsentDays == 0 && $LeaveDays == 0) {
                 $model->punctuality = 10;
             }
             if ($AbsentDays > 3 || $LeaveDays > 5) {
