@@ -63,7 +63,8 @@ class TaxController extends TController
                             'update',
                             'ajax',
                             'calculation',
-                            'detail-view'
+                            'detail-view',
+                            'sync'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -353,6 +354,11 @@ class TaxController extends TController
         ]);
     }
 
+    /**
+     * Renders a view file for all calculations description
+     * @param integer $id
+     * @return string
+     */
     public function actionCalculation($id)
     {
         $model = $this->findModel($id);
@@ -364,6 +370,18 @@ class TaxController extends TController
             'package' => $package,
             'investment' => $investment
         ]);
+    }
+
+    /**
+     * Re-calculates the tax amount
+     * @param integer $id
+     * @return \yii\web\Response
+     */
+    public function actionSync($id)
+    {
+        $model = $this->findModel($id);
+        Tax::calculateTax($model->employee->currentPackage->id);
+        return $this->redirect($model->getUrl());
     }
 
     /**
@@ -468,7 +486,12 @@ class TaxController extends TController
                             ]),
                             'visible' => Tax::getAddVisibility()
                         ];
-
+                        $this->menu['sync'] = [
+                            'label' => '<span class="fas fa-refresh"></span> Sync Tax',
+                            'title' => Yii::t('app', 'Sync Tax'),
+                            'url' => $model->getUrl('sync'),
+                            'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan(5000)
+                        ];
                         $this->menu['calculation'] = [
                             'label' => '<span class="fas fa-eye"></span> Calculations',
                             'title' => Yii::t('app', 'View Calculations'),

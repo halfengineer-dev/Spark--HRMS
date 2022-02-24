@@ -32,6 +32,7 @@ use yii\widgets\Pjax;
             'level_three_rate',
             'level_four_rate',
             'ses_charge',
+            'min_rebate',
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
             /* [

@@ -123,6 +123,7 @@ CREATE TABLE `tbl_ytd_setting` (
   `level_three_rate` varchar(16) NOT NULL DEFAULT 0,
   `level_four_rate` varchar(16) NOT NULL DEFAULT 0,
   `ses_charge` varchar(16) NOT NULL DEFAULT 0,
+  `min_rebate` varchar(16) NOT NULL DEFAULT 0,
   `type_id` int(11) NOT NULL DEFAULT 0,
   `state_id` int(11) NOT NULL DEFAULT 0,
   `created_on` datetime NOT NULL,

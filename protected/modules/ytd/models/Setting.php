@@ -25,6 +25,7 @@ use Yii;
  * @property string $level_three_rate
  * @property string $level_four_rate
  * @property string $ses_charge
+ * @property string $min_rebate
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
@@ -161,7 +162,8 @@ class Setting extends \app\components\TActiveRecord
                     'level_two_rate',
                     'level_three_rate',
                     'level_four_rate',
-                    'ses_charge'
+                    'ses_charge',
+                    'min_rebate'
                 ],
                 'string',
                 'max' => 16
@@ -221,6 +223,7 @@ class Setting extends \app\components\TActiveRecord
             'level_three_rate' => Yii::t('app', 'From 5,00,001 to 10,00,000 (%)'),
             'level_four_rate' => Yii::t('app', 'More than 10,00,000 (%)'),
             'ses_charge' => Yii::t('app', 'SES Charges (%)'),
+            'min_rebate' => Yii::t('app', 'Min. Rebate Amount'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),

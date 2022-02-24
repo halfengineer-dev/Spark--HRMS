@@ -32,6 +32,7 @@ echo $form->errorSummary($model);
 	<div class="col-md-6">
                   <?php echo $form->field($model, 'level_four_rate')->textInput(['maxlength' => 16]) ?>
                               <?php echo $form->field($model, 'ses_charge')->textInput(['maxlength' => 16]) ?>
+                              <?php echo $form->field($model, 'min_rebate')->textInput(['maxlength' => 16]) ?>
                               <?php // echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
                         <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
       <?php }?>         </div>
