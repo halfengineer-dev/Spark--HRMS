@@ -570,7 +570,8 @@ class Income extends \app\components\TActiveRecord
         if ($amount) {
 
             $model = Income::find()->where([
-                'day' => $date
+                'day' => $date,
+                'company_id' => $company_id
             ])->one();
             if ($model == null) {
                 $model = new Income();

@@ -3,12 +3,16 @@ namespace app\modules\finance\commands;
 
 use app\components\TConsoleController;
 use app\modules\finance\models\Income;
-use app\modules\pms\models\Invoice;
 use app\modules\company\models\Company;
 
 class IncomeController extends TConsoleController
 {
 
+    /**
+     * Update income for yesterday
+     *
+     * @param string $date
+     */
     public function actionUpdate($date = null)
     {
         if ($date == null) {
@@ -21,6 +25,12 @@ class IncomeController extends TConsoleController
         }
     }
 
+    /**
+     * Update for full month
+     *
+     * @param string $dateMonth
+     *            2022-02
+     */
     public function actionMonth($dateMonth = null)
     {
         if ($dateMonth == null) {
