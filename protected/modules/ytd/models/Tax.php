@@ -900,7 +900,98 @@ class Tax extends \app\components\TActiveRecord
                 }
             ],
             'year',
+            [
+                'label' => 'Total Income',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    $package = $data->employee->currentPackage;
+                    $total_salary = self::getTotalIncome($package->id);
+                    $investment = Investment::findActive()->andWhere([
+                        'employee_id' => $data->employee_id
+                    ])->one();
+                    if ($investment) {
+                        $total_salary += $investment->getOtherIncomes();
+                    }
+                    return $total_salary;
+                }
+            ],
+            [
+                'label' => 'HRA Deductions',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    $package = $data->employee->currentPackage;
+                    return self::getHraDeduction($package->id);
+                }
+            ],
+            [
+                'label' => 'Other Deductions',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    $investment = Investment::findActive()->andWhere([
+                        'employee_id' => $data->employee_id
+                    ])->one();
+                    $package = $data->employee->currentPackage;
+                    if ($investment == null) {
+                        $other_deductions = 0;
+                    } else {
+                        $other_deductions = $investment->getOtherDeductionsSum();
+                    }
+                    $other_deductions += self::getFixedDeductionsFromPackage($package->id);
+                    return $other_deductions;
+                }
+            ],
+            [
+                'label' => 'Standard Deductions',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    $setting = Setting::findActive()->one();
+                    return ($setting) ? $setting->std_deduction : 50000;
+                }
+            ],
+            [
+                'label' => 'HR Paid',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    $investment = Investment::findActive()->andWhere([
+                        'employee_id' => $data->employee_id
+                    ])->one();
+                    return ($investment) ? $investment->total_house_rent : 0;
+                }
+            ],
             'taxable_amount',
+            [
+                'label' => '0-2.5 Lakh',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    $tax_amount = self::getTaxAmount($data->taxable_amount);
+                    return isset($tax_amount['first']) ? $tax_amount['first'] : 0;
+                }
+            ],
+            [
+                'label' => '2.5-5 Lakh',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    $tax_amount = self::getTaxAmount($data->taxable_amount);
+                    return isset($tax_amount['second']) ? $tax_amount['second'] : 0;
+                }
+            ],
+            [
+                'label' => '5-10 Lakh',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    $tax_amount = self::getTaxAmount($data->taxable_amount);
+                    return isset($tax_amount['third']) ? $tax_amount['third'] : 0;
+                }
+            ],
+            [
+                'label' => 'Above 10 Lakh',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    $tax_amount = self::getTaxAmount($data->taxable_amount);
+                    return isset($tax_amount['fourth']) ? $tax_amount['fourth'] : 0;
+                }
+            ],
+
             'total_tax',
             'apr',
             'may',
