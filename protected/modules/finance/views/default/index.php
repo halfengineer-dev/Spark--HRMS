@@ -87,8 +87,8 @@ echo TBaseDashBox::widget([
 				<div class="col-md-12">
 						<?php
 
-    $expense = Expense::monthly();
-    $income = Income::monthly();
+    $expense = Expense::monthly(null, null, 'due_date');
+    $income = Income::monthly(null, null, 'day');
     $projection_expense = Projection::monthly(Projection::STATE_ACTIVE, 'expense');
     $projection_income = Projection::monthly(Projection::STATE_ACTIVE, 'income');
     echo Highcharts::widget([
