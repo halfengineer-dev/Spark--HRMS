@@ -884,4 +884,36 @@ class Tax extends \app\components\TActiveRecord
         $gross += + $salary_sheet->conveyance_allowance + $salary_sheet->medical + $salary_sheet->other_reimbursement;
         return $gross;
     }
+
+    public static function getExportColumns()
+    {
+        return [
+            [
+                'class' => 'yii\grid\SerialColumn',
+                'header' => '<a>S.No.<a/>'
+            ],
+            [
+                'attribute' => 'employee_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('employee_id');
+                }
+            ],
+            'year',
+            'taxable_amount',
+            'total_tax',
+            'apr',
+            'may',
+            'jun',
+            'jul',
+            'aug',
+            'sep',
+            'oct',
+            'nov',
+            'dec',
+            'jan',
+            'feb',
+            'mar'
+        ];
+    }
 }

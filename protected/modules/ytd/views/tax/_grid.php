@@ -7,6 +7,7 @@ use app\models\User;
 
 use yii\grid\GridView;
 use yii\widgets\Pjax;
+use app\modules\ytd\models\Tax;
 /**
  *
  * @var yii\web\View $this
@@ -23,6 +24,8 @@ use yii\widgets\Pjax;
         'id' => 'tax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => true,
+        'exportColumns' => Tax::getExportColumns(),
         'tableOptions' => [
             'class' => 'table table-bordered'
         ],
@@ -40,7 +43,7 @@ use yii\widgets\Pjax;
             'year',
             'taxable_amount',
             'total_tax',
-           /*  'apr',
+            /* 'apr',
             'may',
             'jun', */
             /* 'jul',*/
