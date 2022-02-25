@@ -227,9 +227,10 @@ class FeedbackController extends TController
 
             $month = $post['Feedback']['month_year'];
             $goal_ids = Goal::getGoalUsers();
-            
-         //   $goal_ids = $post['Feedback']['goal_id'];
-          
+
+            // $goal_ids = $post['Feedback']['goal_id'];
+
+
             foreach ($goal_ids as $goal_id => $value) {
                 $goal = Goal::find()->where([
                     'id' => $goal_id
@@ -243,24 +244,40 @@ class FeedbackController extends TController
                     'MONTH(`t`.`month_year`)' => date('m', strtotime($month))
                 ]);
 
-                $model_count = $query->count();
+                $punctuality = 0;
+                $start_date = date('Y-m-d', strtotime('-1 month'));
+                $end_date = date('Y-m-d');
 
+                $LeaveDays = $goal->getLeaveDays($start_date, $end_date, true);
+                $AbsentDays = $goal->getAbsentDays($start_date, $end_date, true);
+
+                if ($AbsentDays == 0 && $LeaveDays == 0) {
+                    $punctuality = 10;
+                }
+                if ($AbsentDays > 3 || $LeaveDays > 5) {
+                    $punctuality = 5;
+                }
+                if ($AbsentDays > 5) {
+                    $punctuality = 0;
+                }
+
+                $model_count = $query->count();
                 if (! ($model_count > 0)) {
 
-                    $model = new Feedback();
-                    $model->setAttributes($post['Feedback']);
-                    $model->goal_id = $goal->id;
-                    $model->month_year = $post['Feedback']['month_year'];
-                    $model->comment = '-';
-                    $model->skill = 0;
-                    $model->performance = 0;
-                    $model->hardwork = 0;
-                    $model->rating = 0;
-                    $model->attitude = 0;
-                    $model->communication = 0;
-                    $model->punctuality = 0;
-                    $model->department_id = $goal->user->department->id;
-                    $model->save();
+                    $feedback = new Feedback();
+                    $feedback->setAttributes($post['Feedback']);
+                    $feedback->goal_id = $goal->id;
+                    $feedback->month_year = $post['Feedback']['month_year'];
+                    $feedback->comment = '-';
+                    $feedback->skill = 0;
+                    $feedback->performance = 0;
+                    $feedback->hardwork = 0;
+                    $feedback->rating = 0;
+                    $feedback->attitude = 0;
+                    $feedback->communication = 0;
+                    $feedback->punctuality = $punctuality;
+                    $feedback->department_id = $goal->user->department->id;
+                    $feedback->save();
                 }
             }
             return $this->redirect('team-monthly-review');
@@ -316,19 +333,8 @@ class FeedbackController extends TController
             $model->manager_id = $goal->manager_id;
             $model->type_id = $goal->type_id;
             $model->department_id = $goal->user->type_id;
-            $LeaveDays = $goal->getLeaveDays($start_date, $end_date, true);
-            $AbsentDays = $goal->getAbsentDays($start_date, $end_date, true);
-            if ($AbsentDays == 0 && $LeaveDays == 0) {
-                $model->punctuality = 10;
-            }
-            if ($AbsentDays > 3 || $LeaveDays > 5) {
-                $model->punctuality = 5;
-            }
-            if ($AbsentDays > 5) {
-                $model->punctuality = 0;
-            }
-            $model->others = 'Approved Leaves : ' . $LeaveDays . PHP_EOL;
-            $model->others .= 'Unapproved Leaves : ' . $AbsentDays . PHP_EOL;
+            $model->others = 'Approved Leaves : ' . $goal->getLeaveDays($start_date, $end_date, true) . PHP_EOL;
+            $model->others .= 'Unapproved Leaves : ' . $goal->getAbsentDays($start_date, $end_date, true) . PHP_EOL;
             $model->others .= 'Completed Tasks : ' . $goal->getCompletedTasks($start_date, $end_date, 'Task') . PHP_EOL;
             $model->others .= 'Completed Test Requests : ' . $goal->getCompletedTasks($start_date, $end_date, 'Request') . PHP_EOL;
             $model->others .= 'Completed Tickets: ' . $goal->getCompletedTasks($start_date, $end_date, 'Ticket') . PHP_EOL;
@@ -423,7 +429,8 @@ class FeedbackController extends TController
             return TActiveForm::validate($model);
         }
 
-     if ($model->load($post)) {
+        if ($model->load($post)) {
+
             $model->state_id = Feedback::STATE_PENDING_HR_REVIEW;
             $model->created_by_id = Yii::$app->user->identity->id;
             if ($model->save()) {
