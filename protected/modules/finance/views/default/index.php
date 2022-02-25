@@ -114,21 +114,25 @@ echo TBaseDashBox::widget([
             'series' => [
                 [
                     'name' => 'Expense',
-                    'data' => array_values($expense)
+                    'data' => array_values($expense),
+                    'color' => 'red'
                 ],
                 [
                     'name' => 'Income',
-                    'data' => array_values($income)
+                    'data' => array_values($income),
+                    'color' => 'green'
                 ],
                 [
                     'name' => 'Projection Expense',
                     'data' => array_values($projection_expense),
-                    'dashStyle' => 'Dot'
+                    'dashStyle' => 'Dot',
+                    'color' => 'red'
                 ],
                 [
                     'name' => 'Projection Income',
                     'data' => array_values($projection_income),
-                    'dashStyle' => 'Dot'
+                    'dashStyle' => 'Dot',
+                    'color' => 'green'
                 ]
             ]
         ]
