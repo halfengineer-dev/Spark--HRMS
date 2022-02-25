@@ -577,7 +577,10 @@ class Income extends \app\components\TActiveRecord
                 $model = new Income();
                 $model->loadDefaultValues();
             }
-            $model->title = $date;
+
+            $model->company_id = $company_id;
+
+            $model->title = $model->company . ':' . $date;
             $model->currency_id = 1;
             $model->amount = $amount;
             $model->day = $date;
@@ -587,7 +590,6 @@ class Income extends \app\components\TActiveRecord
             foreach ($query->each() as $invoice) {
                 $model->description .= $invoice . "<br>\n";
             }
-            $model->company_id = $company_id;
             if ($model->save()) {
                 self::log('saved :' . $model->id);
             }
