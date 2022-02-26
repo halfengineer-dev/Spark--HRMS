@@ -75,26 +75,27 @@ $this->params['breadcrumbs'][] = (string) $model;
                             '/file/index',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
-                            ->count() . ']', Url::toRoute([
-                            'milestone/index',
-                            'id' => $model->id
-                        ]));
 
                         if (User::hasRankGreaterThan(9000)) {
-
-                            $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
-                                ->count() . ']', Url::toRoute([
-                                'invoice/index',
-                                'id' => $model->id
-                            ]));
+                            if ($model->track_budget) {
+                                $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
+                                    ->count() . ']', Url::toRoute([
+                                        'invoice/index',
+                                        'id' => $model->id
+                                    ]));
 
                             $this->context->addPanelUrl('Agreements [' . $model->getAgreements()
                                 ->count() . ']', Url::toRoute([
                                 'agreement/index',
                                 'id' => $model->id
                             ]));
-
+                            
+                            $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
+                                ->count() . ']', Url::toRoute([
+                                    'milestone/index',
+                                    'id' => $model->id
+                                ]));
+                            }
                             $this->context->addPanelUrl('Reports [' . $model->getProjectReports()
                                 ->count() . ']', Url::toRoute([
                                 'project-report/index',

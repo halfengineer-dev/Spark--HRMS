@@ -55,7 +55,7 @@ use yii\helpers\Url;
                             'data' => $model->getLastPaymentDate() ? $model->getLastPaymentDate()->amount : '',
 
                             'header' => 'Last Payment',
-                            'visible' => User::hasRankGreaterThan(9000)
+                            'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
                         ],
                         [
                             'url' => Url::toRoute([
@@ -64,7 +64,7 @@ use yii\helpers\Url;
 
                             'data' => $model->getMilestonesTotal() . ' USD',
                             'header' => 'Total',
-                            'visible' => User::hasRankGreaterThan(9000)
+                            'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
                         ],
                         [
                             'url' => Url::toRoute([
@@ -73,7 +73,7 @@ use yii\helpers\Url;
 
                             'data' => $model->getPaidInvoices() . ' USD',
                             'header' => 'Paid',
-                            'visible' => User::hasRankGreaterThan(9000)
+                            'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
                         ],
                         [
                             'url' => Url::toRoute([
@@ -82,12 +82,11 @@ use yii\helpers\Url;
 
                             'data' => $model->getPendingInvoices() . ' USD',
                             'header' => 'Expected',
-                            'visible' => User::hasRankGreaterThan(9000)
+                            'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
                         ]
                     ]
                 ]);
                 ?>
-	
 	
 		</div>
 		<div class="row">

@@ -51,7 +51,8 @@
 		"sjaakp/yii2-telex" : "*",
 		"borales/yii2-phone-input" : "*",
 		"yiisoft/yii2-symfonymailer" : "*",
-		"webklex/php-imap":"*"
+		"webklex/php-imap":"*",
+		"yiisoft/yii2-httpclient" : "*"
 		},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
