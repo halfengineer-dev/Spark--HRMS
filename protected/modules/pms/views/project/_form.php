@@ -69,6 +69,7 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
 	 	
 	 	<div class = "row">
 	 	<div class="col-md-3">
+	 	<?php echo $form->field($model, 'track_budget')->checkbox()  ?>
 	 	 <?php echo $form->field($model, 'is_public')->checkbox()  ?>
 	 	</div>
 	 	<div class="col-md-4">
@@ -78,13 +79,13 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
 	 	 <?php echo $form->field($model, 'time_tracker_required')->checkbox()  ?>
 	 	</div>
 	 	</div>	
-<?php
-if (Yii::$app->controller->action->id == 'clone') {
-    echo $form->field($model, 'transfer_task')
-        ->checkbox()
-        ->label('Transfer Task');
-}
-?>
+        <?php
+        if (Yii::$app->controller->action->id == 'clone') {
+            echo $form->field($model, 'transfer_task')
+                ->checkbox()
+                ->label('Transfer Task');
+        }
+        ?>
  		
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		

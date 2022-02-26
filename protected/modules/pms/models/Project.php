@@ -24,7 +24,6 @@ use app\modules\qa\models\Request as TestRequest;
 use yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_pms_project".
@@ -50,6 +49,7 @@ use yii\helpers\ArrayHelper;
  * @property integer $old_project_id
  * @property integer $manager_id
  * @property integer $git_enabled
+ * @property integer $track_budget
  * @property integer $time_tracker_required
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
@@ -180,7 +180,7 @@ class Project extends \app\components\TActiveRecord
 
     public static function getClientOptions()
     {
-        return ArrayHelper::map(Client::findActive()->orderBy('name ASC')->all(), 'id', 'name');
+        return self::listData(Client::findActive()->orderBy('name ASC')->all());
     }
 
     public static function getTypeOptions()
@@ -398,7 +398,8 @@ class Project extends \app\components\TActiveRecord
                     'created_on',
                     'files',
                     'platform',
-                    'transfer_task'
+                    'transfer_task',
+                    'track_budget'
                 ],
                 'safe'
             ],
@@ -523,6 +524,7 @@ class Project extends \app\components\TActiveRecord
             'old_project_id' => Yii::t('app', 'Old Project'),
             'manager_id' => Yii::t('app', 'Manager'),
             'git_enabled' => Yii::t('app', 'Is Git Enabled'),
+            'track_budget' => Yii::t('app', 'Track Budget'),
             'time_tracker_required' => Yii::t('app', 'Is Time Tracker Required'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
@@ -687,7 +689,7 @@ class Project extends \app\components\TActiveRecord
 
         if ($date) {
             $query->onCondition([
-                '>=',
+                '>',
                 'date',
                 date('Y-m-d', strtotime($date))
             ]);
@@ -712,6 +714,8 @@ class Project extends \app\components\TActiveRecord
                 date('Y-m-d', strtotime('-' . $days . ' days'))
             ]);
         }
+      //  VarDumper::dump($query->cache());die;
+        
         return $query->cache();
     }
 
@@ -1067,6 +1071,7 @@ class Project extends \app\components\TActiveRecord
         $json['old_project_id'] = $this->old_project_id;
         $json['manager_id'] = $this->manager_id;
         $json['git_enabled'] = $this->git_enabled;
+        $json['track_budget'] = $this->track_budget;
         $json['time_tracker_required'] = $this->time_tracker_required;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
@@ -1331,7 +1336,7 @@ class Project extends \app\components\TActiveRecord
                     $this->closeReleaseSheetItems();
                     $this->closeTestRequests();
                     $this->cancelMeetings();
-                    // $this->updateStatus();
+                    $this->updateStatus();
                     break;
 
                 case self::STATE_MAINTANCE:
@@ -1460,7 +1465,7 @@ class Project extends \app\components\TActiveRecord
 
     public function updateStatus()
     {
-        $query = $this->getPendingProjectStatuses();
+        $query = $this->getPendingProjectStatuses(true);
         foreach ($query->each() as $model) {
             $model->state_id = ProjectStatus::STATE_REJECTED;
             $model->save(false);
@@ -2142,7 +2147,7 @@ class Project extends \app\components\TActiveRecord
         return implode(',', $list);
     }
 
-    public function getPendingProjectStatuses()
+    public function getPendingProjectStatuses($returnQuery = false)
     {
         $query = $this->getProjectStatuses()->andWhere([
             'in',
@@ -2152,7 +2157,14 @@ class Project extends \app\components\TActiveRecord
                 ProjectStatus::STATE_SUBMITTED
             ]
         ]);
-        return $query;
+
+        if ($returnQuery) {
+            return $query;
+        }
+        //ProjectStatus::logQuery($query);die;
+    // VarDumper::dump($query->count());die;
+        return $query->count();
+        
     }
 
     public function deleteZeroHoursMembers()
