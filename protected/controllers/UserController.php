@@ -295,9 +295,11 @@ class UserController extends TController
             $h = is_numeric($thumbnail) ? $thumbnail : 100;
 
             $thumb_path = UPLOAD_PATH . 'thumbnail_' . basename($file);
-            $img = Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
-            $img->save($thumb_path);
-            $file = $thumb_path;
+            $img = @Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
+            if ($img) {
+                $img->save($thumb_path);
+                $file = $thumb_path;
+            }
         }
         return Yii::$app->response->sendFile($file);
     }
