@@ -37,7 +37,6 @@ if ( is_null($model->profile)) {
     ]);
 }
 ?>
-
 	<div class="user-view">
 		<div class="row">
 			<div class="col-md-9">
@@ -171,12 +170,11 @@ if ( is_null($model->profile)) {
                             'label' => 'Currently',
                             'format' => 'raw',
                             'value' => $model->getCurrentlyStatus()
-                        ],
+                        ],                       
                         [
-                            'attribute' => 'isWFH',
-                            'label' => 'WFH Status',
+                            'label' => 'Working Hours',                          
                             'format' => 'raw',
-                            'value' => $model->getWFHStatus() ? 'Work From Home' : 'Work From Office'
+                            'value' => $model->profile->getWorkingHours()
                         ],
                         [
                             'label' => 'Active Bond',
