@@ -44,7 +44,9 @@ $config = [
             'class' => 'app\components\WebUser'
         ],
 
-        'mailer' => require (MAILER_CONFIG_FILE_PATH),
+        'mailer' => [
+            'class' => 'app\modules\smtp\components\SmtpMailer'
+        ],
         'log' => [
             'traceLevel' => defined('YII_DEBUG') ? 3 : 0,
             'targets' => [
@@ -264,6 +266,9 @@ $config['modules']['employee'] = [
 ];
 $config['modules']['pms'] = [
     'class' => 'app\modules\pms\Module'
+];
+$config['modules']['smtp'] = [
+    'class' => 'app\modules\smtp\Module'
 ];
 $config['modules']['training'] = [
     'class' => 'app\modules\training\Module'

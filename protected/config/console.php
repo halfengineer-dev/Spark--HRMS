@@ -25,7 +25,8 @@ $config = [
         'clear' => 'app\components\commands\ClearController',
         'module' => 'app\components\commands\ModuleController',
         'user' => 'app\components\commands\UserController',
-        'device' => 'app\modules\asset\commands\DeviceController'
+        'device' => 'app\modules\asset\commands\DeviceController',
+        'email-queue' => 'app\components\commands\EmailQueueController'
     ],
     'components' => [
         'urlManager' => [
@@ -58,7 +59,9 @@ $config = [
                 ]
             ]
         ],
-        'mailer' => require (MAILER_CONFIG_FILE_PATH)
+        'mailer' => [
+            'class' => 'app\modules\smtp\components\SmtpMailer'
+        ]
     ],
     'params' => $params,
     'aliases' => [
@@ -147,6 +150,9 @@ $config['modules']['company'] = [
 
 $config['modules']['gitlab'] = [
     'class' => 'app\modules\gitlab\Module'
+];
+$config['modules']['smtp'] = [
+    'class' => 'app\modules\smtp\Module'
 ];
 
 $config['modules']['asset'] = [
