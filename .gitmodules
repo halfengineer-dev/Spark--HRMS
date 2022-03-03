@@ -28,6 +28,9 @@
 [submodule "protected/modules/seo"]
 	path = protected/modules/seo
 	url = http://192.168.10.21/yii2/modules/seo.git
+[submodule "protected/modules/smtp"]
+	path = protected/modules/smtp
+	url = http://192.168.10.21/yii2/modules/smtp.git
 [submodule "protected/modules/wiki"]
 	path = protected/modules/wiki
 	url = http://192.168.10.21/yii2/modules/wiki.git
