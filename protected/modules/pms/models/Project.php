@@ -714,8 +714,7 @@ class Project extends \app\components\TActiveRecord
                 date('Y-m-d', strtotime('-' . $days . ' days'))
             ]);
         }
-      //  VarDumper::dump($query->cache());die;
-        
+
         return $query->cache();
     }
 
@@ -1465,7 +1464,7 @@ class Project extends \app\components\TActiveRecord
 
     public function updateStatus()
     {
-        $query = $this->getPendingProjectStatuses(true);
+        $query = $this->getPendingProjectStatuses();
         foreach ($query->each() as $model) {
             $model->state_id = ProjectStatus::STATE_REJECTED;
             $model->save(false);
@@ -2147,9 +2146,9 @@ class Project extends \app\components\TActiveRecord
         return implode(',', $list);
     }
 
-    public function getPendingProjectStatuses($returnQuery = false)
+    public function getPendingProjectStatuses()
     {
-        $query = $this->getProjectStatuses()->andWhere([
+        return $this->getProjectStatuses()->andWhere([
             'in',
             'state_id',
             [
@@ -2157,14 +2156,6 @@ class Project extends \app\components\TActiveRecord
                 ProjectStatus::STATE_SUBMITTED
             ]
         ]);
-
-        if ($returnQuery) {
-            return $query;
-        }
-        //ProjectStatus::logQuery($query);die;
-    // VarDumper::dump($query->count());die;
-        return $query->count();
-        
     }
 
     public function deleteZeroHoursMembers()
