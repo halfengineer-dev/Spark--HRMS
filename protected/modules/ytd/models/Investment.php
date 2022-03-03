@@ -776,7 +776,7 @@ class Investment extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         if ($this->state_id == self::STATE_ACTIVE) {
-            Tax::calculateTax($this->employee->currentPackage->id);
+            Tax::calculateTax($this);
         }
         return parent::afterSave($insert, $changedAttributes);
     }

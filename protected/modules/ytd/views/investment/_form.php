@@ -13,7 +13,7 @@ use yii\helpers\Html;
    <?php
 
 $form = TActiveForm::begin([
-    //
+    'layout'=> TActiveForm::LAYOUT_HORIZONTAL,
     'id' => 'investment-form',
     'options' => [
         'class' => 'row'

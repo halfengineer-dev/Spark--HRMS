@@ -18,6 +18,7 @@ use app\modules\attendance\models\AccessCard;
 use app\modules\company\models\Company;
 use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
+use app\modules\ytd\models\Investment;
 use Yii;
 use yii\helpers\Url;
 
@@ -307,7 +308,7 @@ class Profile extends \app\components\TActiveRecord
             ],
             [
                 [
-                    //'profile_image',
+                    // 'profile_image',
                     'private_email'
                 ],
                 'string',
@@ -623,6 +624,7 @@ class Profile extends \app\components\TActiveRecord
             'employee_id' => 'id'
         ]);
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -641,6 +643,17 @@ class Profile extends \app\components\TActiveRecord
     public function getIdentity()
     {
         return $this->hasOne(Identity::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getInvestments()
+    {
+        return $this->hasMany(Investment::className(), [
             'employee_id' => 'id'
         ]);
     }
@@ -714,7 +727,7 @@ class Profile extends \app\components\TActiveRecord
     public function getWFHStatus()
     {
         $roaster = $this->getCurrentRoaster(false);
-        if ($roaster) {      
+        if ($roaster) {
             return $roaster->is_on_site;
         }
         return false;
@@ -722,13 +735,13 @@ class Profile extends \app\components\TActiveRecord
 
     public function getWorkingHours()
     {
-        $roaster = $this->getCurrentRoaster(false);     
+        $roaster = $this->getCurrentRoaster(false);
         if ($roaster) {
-          return $roaster->start_time.'-'.$roaster->end_time;
+            return $roaster->start_time . '-' . $roaster->end_time;
         }
         return false;
     }
-    
+
     public function getUser()
     {
         return $this->hasOne(User::className(), [

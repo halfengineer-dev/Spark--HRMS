@@ -195,18 +195,6 @@ class TaxController extends TController
         $model->loadDefaultValues();
         $model->state_id = Tax::STATE_ACTIVE;
 
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
-
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'employee_id' => Profile::class

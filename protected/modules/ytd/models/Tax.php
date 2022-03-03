@@ -552,19 +552,23 @@ class Tax extends \app\components\TActiveRecord
         return true;
     }
 
-    public static function calculateTax($package_id)
+    public static function calculateTax($investment)
     {
         $setting = Setting::findActive()->one();
-        $package = Package::findOne($package_id);
-        if (! $package) {
-            return null;
-        }
-        $investment = Investment::findActive()->andWhere([
-            'employee_id' => $package->employee_id
+
+        $tax = self::find()->where([
+            'employee_id' => $investment->employee_id
         ])->one();
 
+        if ($tax == null) {
+
+            $tax = new self();
+        }
+
+        $package = $investment->employee->currentPackage;
+
         // 1. HRA deductions
-        $hra_deduction = self::getHraDeduction($package_id);
+        $hra_deduction = self::getHraDeduction($package);
 
         // 2. Other deductions
         if ($investment == null) {
@@ -575,13 +579,13 @@ class Tax extends \app\components\TActiveRecord
         }
 
         // deductions of PF,PT and Insurance from employee Package
-        $other_deductions += self::getFixedDeductionsFromPackage($package_id);
+        $other_deductions += self::getFixedDeductionsFromPackage($package);
 
         // 3. Standard deduction
         $standard_deduction = ($setting) ? $setting->std_deduction : 50000;
 
         // 4. Total salary
-        $total_salary = self::getTotalIncome($package_id);
+        $total_salary = self::getTotalIncome($package, $investment);
         // $package->gross * 12;
 
         if ($investment) {
@@ -706,9 +710,8 @@ class Tax extends \app\components\TActiveRecord
         return $data;
     }
 
-    public static function getFixedDeductionsFromPackage($package_id)
+    public static function getFixedDeductionsFromPackage($package)
     {
-        $package = Package::findOne($package_id);
         $data = self::getPaidSalaries($package->employee_id);
         $pt = $data['query']->sum('pt');
         $pf = $data['query']->sum('employee_pf');
@@ -719,15 +722,8 @@ class Tax extends \app\components\TActiveRecord
         return $deductions;
     }
 
-    public static function getTotalIncome($package_id)
+    public static function getTotalIncome($package, $investment = null)
     {
-        $package = Package::findOne($package_id);
-        if (! $package) {
-            return 0;
-        }
-        $investment = Investment::findActive()->andWhere([
-            'employee_id' => $package->employee_id
-        ])->one();
         $data = self::getPaidSalaries($package->employee_id);
         $total_paid_gross = 0;
         foreach ($data['query']->each() as $query) {
@@ -811,9 +807,8 @@ class Tax extends \app\components\TActiveRecord
         return $total_deduction;
     }
 
-    public static function getHraDeduction($package_id)
+    public static function getHraDeduction($package)
     {
-        $package = Package::findOne($package_id);
         $investment = Investment::findActive()->andWhere([
             'employee_id' => $package->employee_id
         ])->one();
@@ -905,10 +900,11 @@ class Tax extends \app\components\TActiveRecord
                 'format' => 'raw',
                 'value' => function ($data) {
                     $package = $data->employee->currentPackage;
-                    $total_salary = self::getTotalIncome($package->id);
                     $investment = Investment::findActive()->andWhere([
                         'employee_id' => $data->employee_id
                     ])->one();
+                    $total_salary = self::getTotalIncome($package, $investment);
+
                     if ($investment) {
                         $total_salary += $investment->getOtherIncomes();
                     }

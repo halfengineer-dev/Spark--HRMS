@@ -431,14 +431,14 @@ abstract class TBaseController extends Controller
                 $nav_left['security'] = \app\modules\security\Module::subNav();
             }
         }
-        // if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
-        // // VarDumper::dump($nav_left[$this->module->id]['items']);
-        // $this->nav_left = $nav_left[$this->module->id]['items'];
-        // if (! empty($this->nav_left)) {
-        // $this->nav_left[] = self::addMenu(Yii::t('app', 'Main Menu'), '/', 'lock', User::isUser());
-        // return $this->nav_left;
-        // }
-        // }
+        if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
+
+            $this->nav_left = $nav_left[$this->module->id]['items'];
+            if (! empty($this->nav_left)) {
+                $this->nav_left[] = self::addMenu(Yii::t('app', 'Main Menu'), '/', 'lock', User::isUser());
+                return $this->nav_left;
+            }
+        }
 
         $this->nav_left = $nav_left;
         return $this->nav_left;

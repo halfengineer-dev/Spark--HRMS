@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         </div>
 	</div>
 <?php
-if ( is_null($model->identity)) {
+if (is_null($model->identity)) {
     echo Alert::widget([
         'options' => [
             'class' => 'alert-warning'
@@ -175,7 +175,7 @@ $this->context->addPanel('Educations', 'educations', 'Education', $model /* ,nul
 $this->context->addPanel('Families', 'families', 'Family', $model /* ,null,true */);
 $this->context->addPanel('Fitnesses', 'fitnesses', 'Fitness', $model /* ,null,true */);
 $this->context->addPanel('HealthCards', 'healthCards', 'HealthCard', $model /* ,null,true */);
-// $this->context->addPanel('Entities', 'entities', 'Identity', $model /* ,null,true */);
+$this->context->addPanel('Investments', 'investments', 'Investment', $model /* ,null,true */);
 $this->context->addPanel('Roasters', 'roasters', 'Roaster', $model /* ,null,true */);
 $this->context->addPanel('References', 'references', 'Reference', $model /* ,null,true */);
 $this->context->addPanel('Relieves', 'relieves', 'Relieve', $model /* ,null,true */);
