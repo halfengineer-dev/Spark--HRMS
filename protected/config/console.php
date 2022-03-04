@@ -37,7 +37,7 @@ $config = [
             'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
         ],
         'settings' => [
-            'class' => 'app\components\Settings'
+            'class' => 'app\modules\settings\components\Keys'
         ],
         'formatter' => [
             'class' => 'app\components\formatter\TFormatter',
@@ -154,7 +154,9 @@ $config['modules']['gitlab'] = [
 $config['modules']['smtp'] = [
     'class' => 'app\modules\smtp\Module'
 ];
-
+$config['modules']['settings'] = [
+    'class' => 'app\modules\settings\Module'
+];
 $config['modules']['asset'] = [
     'class' => 'app\modules\asset\Module'
 ];

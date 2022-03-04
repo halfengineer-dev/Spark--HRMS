@@ -1,7 +1,7 @@
 <?php
 namespace app\modules\pms\models;
 
-use app\modules\emailreader\models\OutgoingServer;
+use app\modules\smtp\models\Account;
 use yii\base\Model;
 use yii\helpers\ArrayHelper;
 
@@ -72,7 +72,7 @@ class ReplyForm extends Model
 
     function getEmailAccountList()
     {
-        return ArrayHelper::map(OutgoingServer::findActive()->all(), 'id', 'email');
+        return ArrayHelper::map(Account::findActive()->all(), 'id', 'email');
     }
 
     /**
