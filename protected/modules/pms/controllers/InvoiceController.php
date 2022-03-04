@@ -19,7 +19,6 @@ use app\components\filters\AccessRule;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
-use app\modules\emailreader\models\OutgoingServer;
 use app\modules\finance\models\Currency;
 use app\modules\paypal\models\Gateway;
 use app\modules\paypal\models\Transaction;
@@ -30,6 +29,7 @@ use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReplyForm;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
+use app\modules\smtp\models\Account;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
@@ -739,7 +739,7 @@ class InvoiceController extends TController
         }
 
         if ($reply->load($post)) {
-            $reply->emailAccount = OutgoingServer::getEmailAccount($reply->emailAccount);
+            $reply->emailAccount = Account::getEmailAccount($reply->emailAccount);
             $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/invoice.php', [
                 'model' => $model,
                 'body' => $reply->body

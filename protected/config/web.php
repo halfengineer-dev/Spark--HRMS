@@ -35,7 +35,7 @@ $config = [
             'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
         ],
         'settings' => [
-            'class' => 'app\components\Settings'
+            'class' => 'app\modules\settings\components\Keys'
         ],
         'session' => [
             'class' => 'app\components\TSession'
@@ -269,6 +269,9 @@ $config['modules']['pms'] = [
 ];
 $config['modules']['smtp'] = [
     'class' => 'app\modules\smtp\Module'
+];
+$config['modules']['settings'] = [
+    'class' => 'app\modules\settings\Module'
 ];
 $config['modules']['training'] = [
     'class' => 'app\modules\training\Module'
