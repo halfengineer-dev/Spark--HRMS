@@ -74,10 +74,11 @@ class EmailQueue extends \app\components\TEmailQueue
     public function getMailer()
     {
         $emailAccount = Account::findByEmail($this->from_email);
-        
+
         if (isset($emailAccount)) {
-            
-            return $emailAccount->getMailer();
+            if (\Yii::$app->mailer->account_id != $emailAccount->id) {
+                return $emailAccount->getMailer();
+            }
         }
         return \Yii::$app->mailer;
     }
