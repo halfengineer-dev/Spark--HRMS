@@ -31,8 +31,19 @@ $config = [
                 '192.168.0.0/20'
             ]
         ],
+//         'cache' => [
+//             'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
+//         ],
         'cache' => [
-            'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
+            'class' => 'yii\caching\MemCache',
+            'servers' => [
+                [
+                    'host' => '127.0.0.1',
+                    'port' => 11211,
+                    'weight' => 100,
+                ],
+            ],
+            'useMemcached' => true,
         ],
         'settings' => [
             'class' => 'app\modules\settings\components\Keys'

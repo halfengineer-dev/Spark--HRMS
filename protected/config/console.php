@@ -33,8 +33,19 @@ $config = [
             'class' => 'app\components\TUrlManager',
             'baseUrl' => (YII_ENV == 'dev') ? 'http://localhost/promis-one-1066/' : 'http://192.168.10.33/'
         ],
+        // 'cache' => [
+        // 'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
+        // ],
         'cache' => [
-            'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
+            'class' => 'yii\caching\MemCache',
+            'servers' => [
+                [
+                    'host' => '127.0.0.1',
+                    'port' => 11211,
+                    'weight' => 100
+                ]
+            ],
+            'useMemcached' => true
         ],
         'settings' => [
             'class' => 'app\modules\settings\components\Keys'
