@@ -61,5 +61,5 @@ if (Yii::$app->hasModule('mailer')) {
 
 cmd($application, '/pms/meeting/reminder');
 
-sleep(30);
+sleep(10);
 
