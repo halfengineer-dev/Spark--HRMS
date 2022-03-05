@@ -1542,7 +1542,7 @@ class Profile extends \app\components\TActiveRecord
         }
         return $query;
     }
-
+    
     /**
      * returns attributes to be exported
      *

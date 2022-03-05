@@ -19,13 +19,13 @@ use app\components\filters\AccessRule;
 use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
-use app\modules\emailreader\models\OutgoingServer;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\modules\employee\models\ReplyForm;
 use app\modules\employee\models\Template;
 use app\modules\employee\models\search\Relieve as RelieveSearch;
+use app\modules\smtp\models\Account;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
@@ -452,7 +452,7 @@ class RelieveController extends TController
         }
         $reply->body = $model->updateContent($template);
         $reply->subject = $template->title;
-        $reply->emailAccount = OutgoingServer::getEmailAccount($eid);
+        $reply->emailAccount = Account::getEmailAccount($eid);
         $reply->email = $model->employee->private_email;
 
         $post = \yii::$app->request->post();
@@ -464,7 +464,7 @@ class RelieveController extends TController
         if ($reply->load($post)) {
             EmailQueue::add([
                 'subject' => $reply->subject,
-                'from' => OutgoingServer::findByEmail($reply->emailAccount),
+                'from' => Account::findByEmail($reply->emailAccount),
                 'to' => $reply->email,
                 'html' => $reply->body
             ], true);
