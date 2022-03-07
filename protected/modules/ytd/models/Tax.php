@@ -639,7 +639,7 @@ class Tax extends \app\components\TActiveRecord
             $attr = $tax->month_arr[$i];
             $tax->$attr = $tax_per_month;
         }
-        if ($tax->save()) {
+        if (! $tax->save()) {
             echo (get_called_class() . ':' . $tax->getErrorsString());
             exit();
         }
