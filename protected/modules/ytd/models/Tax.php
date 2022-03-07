@@ -637,7 +637,7 @@ class Tax extends \app\components\TActiveRecord
                 $tax->$attr = 0;
             }
             $end = $index + $subMonth;
-            for ($i = $index; $i <= $end; $i ++) {
+            for ($i = $index; $i < $end; $i ++) {
                 $attr = $tax->month_arr[$i];
                 $tax->$attr = $tax_per_month;
             }
