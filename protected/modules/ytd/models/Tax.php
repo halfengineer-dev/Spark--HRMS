@@ -644,6 +644,8 @@ class Tax extends \app\components\TActiveRecord
             if ($tax->save()) {
                 return $tax;
             }
+            
+            echo $this->getErrorsString();
         }
         return null;
     }

@@ -191,7 +191,7 @@ class TaxController extends TController
     {
         $investment = Investment::findOne($id);
         if ($investment == null) {
-            throw new NotFoundHttpException('The requested page does not exist.');
+            throw new NotFoundHttpException('The requested Investment does not exist.');
         }
         $model = $investment->tax;
 
