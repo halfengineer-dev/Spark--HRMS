@@ -64,7 +64,7 @@ class Tax extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->employee_id;
+        return (string) $this->employee . ' : ' . $this->year;
     }
 
     public static function getEmployeeOptions()

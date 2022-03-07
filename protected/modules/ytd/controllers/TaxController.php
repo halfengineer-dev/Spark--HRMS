@@ -14,7 +14,6 @@ namespace app\modules\ytd\controllers;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\models\User;
-use app\modules\employee\models\Profile;
 use app\modules\ytd\models\Investment;
 use app\modules\ytd\models\Tax;
 use app\modules\ytd\models\search\Tax as TaxSearch;
@@ -25,7 +24,6 @@ use yii\filters\AccessRule;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\VarDumper;
 
 /**
  * TaxController implements the CRUD actions for Tax model.
@@ -189,37 +187,22 @@ class TaxController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
-        $model = new Tax();
-        $model->loadDefaultValues();
-        $model->state_id = Tax::STATE_ACTIVE;
+        $investment = Investment::findOne($id);
+        if ($investment == null) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
+        $model = $investment->tax;
 
-        $model->checkRelatedData([
-            'created_by_id' => User::class,
-            'employee_id' => Profile::class
-        ]);
-        if (in_array(date('m'), [
-            '1',
-            '2',
-            '3'
-        ])) {
-            $model->year = date('Y', strtotime('-1 year')) . '-' . date('Y');
-        } else {
-            $model->year = date('Y') . '-' . date('Y', strtotime('+1 year'));
+        if ($model == null) {
+            $model = Tax::calculateTax($investment);
         }
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
+
+        if ($model == null) {
+            throw new NotFoundHttpException('The requested page does not exist.');
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
-        }
-        $this->updateMenuItems();
-        return $this->render('add', [
-            'model' => $model
-        ]);
+        return $this->redirect($model->getUrl());
     }
 
     /**
