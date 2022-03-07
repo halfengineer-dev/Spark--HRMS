@@ -25,18 +25,30 @@ $config = [
         'clear' => 'app\components\commands\ClearController',
         'module' => 'app\components\commands\ModuleController',
         'user' => 'app\components\commands\UserController',
-        'device' => 'app\modules\asset\commands\DeviceController'
+        'device' => 'app\modules\asset\commands\DeviceController',
+        'email-queue' => 'app\components\commands\EmailQueueController'
     ],
     'components' => [
         'urlManager' => [
             'class' => 'app\components\TUrlManager',
             'baseUrl' => (YII_ENV == 'dev') ? 'http://localhost/promis-one-1066/' : 'http://192.168.10.33/'
         ],
+        // 'cache' => [
+        // 'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
+        // ],
         'cache' => [
-            'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
+            'class' => 'yii\caching\MemCache',
+            'servers' => [
+                [
+                    'host' => '127.0.0.1',
+                    'port' => 11211,
+                    'weight' => 100
+                ]
+            ],
+            'useMemcached' => true
         ],
         'settings' => [
-            'class' => 'app\components\Settings'
+            'class' => 'app\modules\settings\components\Keys'
         ],
         'formatter' => [
             'class' => 'app\components\formatter\TFormatter',
@@ -58,7 +70,9 @@ $config = [
                 ]
             ]
         ],
-        'mailer' => require (MAILER_CONFIG_FILE_PATH)
+        'mailer' => [
+            'class' => 'app\modules\smtp\components\SmtpMailer'
+        ]
     ],
     'params' => $params,
     'aliases' => [
@@ -148,7 +162,12 @@ $config['modules']['company'] = [
 $config['modules']['gitlab'] = [
     'class' => 'app\modules\gitlab\Module'
 ];
-
+$config['modules']['smtp'] = [
+    'class' => 'app\modules\smtp\Module'
+];
+$config['modules']['settings'] = [
+    'class' => 'app\modules\settings\Module'
+];
 $config['modules']['asset'] = [
     'class' => 'app\modules\asset\Module'
 ];

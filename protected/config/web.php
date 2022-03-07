@@ -31,11 +31,22 @@ $config = [
                 '192.168.0.0/20'
             ]
         ],
+//         'cache' => [
+//             'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
+//         ],
         'cache' => [
-            'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
+            'class' => 'yii\caching\MemCache',
+            'servers' => [
+                [
+                    'host' => '127.0.0.1',
+                    'port' => 11211,
+                    'weight' => 100,
+                ],
+            ],
+            'useMemcached' => true,
         ],
         'settings' => [
-            'class' => 'app\components\Settings'
+            'class' => 'app\modules\settings\components\Keys'
         ],
         'session' => [
             'class' => 'app\components\TSession'
@@ -44,7 +55,9 @@ $config = [
             'class' => 'app\components\WebUser'
         ],
 
-        'mailer' => require (MAILER_CONFIG_FILE_PATH),
+        'mailer' => [
+            'class' => 'app\modules\smtp\components\SmtpMailer'
+        ],
         'log' => [
             'traceLevel' => defined('YII_DEBUG') ? 3 : 0,
             'targets' => [
@@ -264,6 +277,12 @@ $config['modules']['employee'] = [
 ];
 $config['modules']['pms'] = [
     'class' => 'app\modules\pms\Module'
+];
+$config['modules']['smtp'] = [
+    'class' => 'app\modules\smtp\Module'
+];
+$config['modules']['settings'] = [
+    'class' => 'app\modules\settings\Module'
 ];
 $config['modules']['training'] = [
     'class' => 'app\modules\training\Module'

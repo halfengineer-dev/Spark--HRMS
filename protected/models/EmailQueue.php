@@ -6,9 +6,8 @@
  */
 namespace app\models;
 
-use app\modules\emailreader\models\OutgoingServer;
-use Yii;
 use app\modules\pms\models\Client;
+use app\modules\smtp\models\Account;
 
 /**
  * This is the model class for table "tbl_email_queue".
@@ -74,11 +73,12 @@ class EmailQueue extends \app\components\TEmailQueue
 
     public function getMailer()
     {
-        $emailAccount = OutgoingServer::findByEmail($this->from_email);
-        
+        $emailAccount = Account::findByEmail($this->from_email);
+
         if (isset($emailAccount)) {
-            
-            return $emailAccount->getMailer();
+            if (\Yii::$app->mailer->account_id != $emailAccount->id) {
+                return $emailAccount->getMailer();
+            }
         }
         return \Yii::$app->mailer;
     }
@@ -86,7 +86,7 @@ class EmailQueue extends \app\components\TEmailQueue
     public function handleArgs($args = [])
     {
         if (isset($args['email_account_id'])) {
-            $account = OutgoingServer::findOne($args['email_account_id']);
+            $account = Account::findOne($args['email_account_id']);
         }
         if (isset($account)) {
             $this->email_account_id = $account->id;

@@ -421,8 +421,8 @@ class Investment extends \app\components\TActiveRecord
 
     public function checkMaxLimit()
     {
-        if ($this->housing_loan_interest > 30000) {
-            $this->addError('housing_loan_interest', 'Max 30000/- allowed.');
+        if ($this->housing_loan_interest > 200000) {
+            $this->addError('housing_loan_interest', 'Max 200000/- allowed.');
         }
         if ($this->medical_individual > 25000) {
             $this->addError('medical_individual', 'Max 25000/- allowed.');

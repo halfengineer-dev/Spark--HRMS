@@ -12,6 +12,7 @@ use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\modules\employee\models\Roaster;
+use yii\helpers\VarDumper;
 
 class ProfileController extends TConsoleController
 {
@@ -296,6 +297,33 @@ class ProfileController extends TConsoleController
             ], true);
 
             AnnouncementPost::addAnnouncement($title, $message);
+        }
+    }
+
+    public function actionInsurance($m = null)
+    {
+        if ($m === null) {
+            $m = \Yii::$app->settings->insurance_cost_per_card;
+            if ($m == 0) {
+                $m = 400; // default
+                \Yii::$app->settings->insurance_cost_per_card = $m;
+            }
+        }
+        $query = Profile::find()->alias('p')->where([
+            'p.state_id' => Package::STATE_ACTIVE
+        ]);
+        self::log('Packages  Found: ' . $query->count());
+        foreach ($query->each() as $employee) {
+            $count = $employee->getHealthCards()->count();
+           
+            $package = $employee->getCurrentPackage();
+         
+            $package->insurance = $m * $count;
+            $package->updateHistory('Updated Insurance amount');
+            $package->updateAttributes([
+                'insurance'
+            ]);
+               
         }
     }
 }

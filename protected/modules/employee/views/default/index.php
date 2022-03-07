@@ -9,6 +9,7 @@ use app\modules\employee\models\Profile;
 use app\modules\employee\models\Skill;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
+use app\modules\settings\models\Variable;
 
 /* @var $this yii\web\View */
 // $this->title = Yii::t ( 'app', 'Dashboard' );
@@ -55,6 +56,21 @@ $this->params['breadcrumbs'][] = [
 		</a>
 	</div>
 
+<div class="col-md-3">
+		<a href="<?php echo Url::toRoute(['/settings/variable/index']);?>">
+		<div class="bg-primary dashboox widget-overview">
+			<div class="value-view">
+				<h3>
+					<?php echo Variable::find ()->count ();?>
+				</h3>
+			</div>
+			<div class="content-view">
+				Settings
+			</div>
+
+		</div>
+		</a>
+	</div>
 	
 
 		

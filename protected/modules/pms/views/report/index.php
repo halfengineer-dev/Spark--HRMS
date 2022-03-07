@@ -56,6 +56,7 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
+        
 				<div class="col-sm-6">
 					<label>Platform</label>
             <?php

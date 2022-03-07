@@ -28,6 +28,18 @@ function cmd($application, $cmd, $params = [])
     }
 }
 
+if (Yii::$app->hasModule('deployer')) {
+
+    cmd($application, '/deployer/project');
+    cmd($application, '/deployer/command');
+    cmd($application, '/deployer/cron');
+    cmd($application, '/deployer/checklist');
+}
+
+if (Yii::$app->hasModule('smtp')) {
+    cmd($application, '/email-queue/send');
+}
+
 if (Yii::$app->hasModule('finance')) {
 
     cmd($application, '/finance/bank/process', [
@@ -40,22 +52,14 @@ if (Yii::$app->hasModule('finance')) {
 if (Yii::$app->hasModule('emailreader')) {
     cmd($application, '/emailreader/email/sync');
     cmd($application, '/emailreader/email/clean');
-    cmd($application, '/emailreader/email/send');
-} else {
-    cmd($application, '/email/send');
 }
+
 if (Yii::$app->hasModule('mailer')) {
     cmd($application, '/mailer/campaign/process');
 }
 
-if (Yii::$app->hasModule('deployer')) {
 
-    cmd($application, '/deployer/project');
-    cmd($application, '/deployer/command');
-    cmd($application, '/deployer/cron');
-    cmd($application, '/deployer/checklist');
-}
 cmd($application, '/pms/meeting/reminder');
 
-sleep(30);
+sleep(10);
 

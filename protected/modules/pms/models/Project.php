@@ -2377,6 +2377,7 @@ class Project extends \app\components\TActiveRecord
         ]);
 
         $totalSize = 0;
+       
         /*
          * $totalSize += Agreement::deleteRelatedFiles([
          * 'project_id' => $this->id

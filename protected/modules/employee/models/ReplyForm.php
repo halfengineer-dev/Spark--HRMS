@@ -1,9 +1,9 @@
 <?php
 namespace app\modules\employee\models;
 
-use yii\helpers\ArrayHelper;
+use app\modules\smtp\models\Account;
 use yii\base\Model;
-use app\modules\emailreader\models\OutgoingServer;
+use yii\helpers\ArrayHelper;
 
 /**
  * ReplyForm is the model behind the reply form.
@@ -71,7 +71,7 @@ class ReplyForm extends Model
 
     function getEmailList()
     {
-        $list = ArrayHelper::map(OutgoingServer::findActive()->all(), 'id', 'email');
+        $list = ArrayHelper::map(Account::findActive()->all(), 'id', 'email');
 
         return $list;
         
