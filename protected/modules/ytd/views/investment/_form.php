@@ -41,7 +41,7 @@ $form = TActiveForm::begin([
   
       						  
       						    <h5 class="text-center">Deduction u/s 24</h5>
-                              <?php echo $form->field($model, 'housing_loan_interest')->textInput()->label('Interest on Housing Loan (Max: 30000/-)')  ?>
+                              <?php echo $form->field($model, 'housing_loan_interest')->textInput()->label('Interest on Housing Loan (Max: 200000/-)')  ?>
                               <h5 class="text-center">Deduction u/s
 			80CCC</h5>
                               <?php echo $form->field($model, 'pension_funds')->textInput()  ?>

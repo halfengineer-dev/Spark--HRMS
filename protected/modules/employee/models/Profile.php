@@ -658,6 +658,15 @@ class Profile extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getCurrentInvestment()
+    {
+        return Investment::find()->where([
+            'employee_id' => 'employee_id'
+        ])
+            ->orderBy('year DESC')
+            ->one();
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -1542,7 +1551,7 @@ class Profile extends \app\components\TActiveRecord
         }
         return $query;
     }
-    
+
     /**
      * returns attributes to be exported
      *

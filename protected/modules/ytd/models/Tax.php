@@ -556,13 +556,13 @@ class Tax extends \app\components\TActiveRecord
     {
         $setting = Setting::findActive()->one();
 
-        $tax = self::find()->where([
-            'employee_id' => $investment->employee_id
-        ])->one();
+        $tax = $investment->tax;
 
         if ($tax == null) {
 
             $tax = new self();
+            $tax->employee_id = $investment->employee_id;
+            $tax->year = $investment->year;
         }
 
         $package = $investment->employee->currentPackage;
@@ -609,44 +609,35 @@ class Tax extends \app\components\TActiveRecord
         if ($investment) {
             $tax_amount -= $investment->previous_tds;
         }
-        $tax = Tax::find()->where([
-            'employee_id' => $package->employee_id
-        ])->one();
-        if ($tax || ($tax_amount != 0)) {
-            if (! $tax) {
-                $tax = new Tax();
-            }
-            $tax->employee_id = $package->employee_id;
+
+        if ($tax_amount != 0) {
+
             $tax->taxable_amount = $taxable_income;
             $tax->total_tax = round($tax_amount);
 
             // financial year
-            $curr_month = date('m');
-            $current_month = strtolower(date('M'));
-            if (in_array($curr_month, [
-                '1',
-                '2',
-                '3'
-            ])) {
-                $tax->year = date('Y', strtotime('-1 year')) . '-' . date('Y');
-            } else {
-                $tax->year = date('Y') . '-' . date('Y', strtotime('+1 year'));
-            }
+            $monthEndTime = strtotime('-10 days');
+            $curr_month = date('m', $monthEndTime);
+            $current_month = strtolower(date('M', $monthEndTime));
 
             // tax amount divided in months
             if ($curr_month > 3) {
-                $subMonth = $curr_month - 4;
-                $tax_per_month = round($tax->total_tax / (12 - $subMonth));
+                $subMonth = 12 - $curr_month + 4;
             } else {
                 $subMonth = 4 - $curr_month;
-                $tax_per_month = round($tax->total_tax / $subMonth);
             }
+            if ($investment->employee->user->getUserExitInProgress()) {
+                $subMonth = 1;
+            }
+            $tax_per_month = round($tax->total_tax / $subMonth);
+
             $index = array_search($current_month, $tax->month_arr);
             for ($i = 0; $i < $index; $i ++) {
                 $attr = $tax->month_arr[$i];
                 $tax->$attr = 0;
             }
-            for ($i = $index; $i <= 11; $i ++) {
+            $end = $index + $subMonth;
+            for ($i = $index; $i <= $end; $i ++) {
                 $attr = $tax->month_arr[$i];
                 $tax->$attr = $tax_per_month;
             }
@@ -867,8 +858,7 @@ class Tax extends \app\components\TActiveRecord
 
     public function getTaxValue($month_id)
     {
-        $month = self::getLast12Months($month_id);
-        $value = $this->month_arr[$month];
+        $value = $this->month_arr[$month_id];
         return $this->$value;
     }
 
