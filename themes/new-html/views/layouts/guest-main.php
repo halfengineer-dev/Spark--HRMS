@@ -4,6 +4,8 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 
 use app\components\gdpr\Gdpr;
+use app\modules\seo\widgets\ChatScript;
+use app\modules\seo\widgets\LogWidget;
 
 AppAsset::register($this);
 ?>
@@ -240,9 +242,9 @@ AppAsset::register($this);
          }  
          
          });
-         
-         
       </script>
+      <?php echo ChatScript::widget(['visible' => (YII_ENV == 'prod')]);?>
+      <?php echo LogWidget::widget(['visible' => (YII_ENV == 'prod')])?>
       <?php $this->endBody()?>
    </body>
    <?php $this->endPage()?>

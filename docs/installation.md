@@ -74,7 +74,7 @@ php console.php clear/default
 if you have composer.json
 
 ```
-composer install --prefer-dist --prefer-stable
+composer install --prefer-dist
 ```
 
 if you need to update vendor again you can use following commands 
