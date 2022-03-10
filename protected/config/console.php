@@ -33,20 +33,20 @@ $config = [
             'class' => 'app\components\TUrlManager',
             'baseUrl' => (YII_ENV == 'dev') ? 'http://localhost/promis-one-1066/' : 'http://192.168.10.33/'
         ],
-        // 'cache' => [
-        // 'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
-        // ],
         'cache' => [
-            'class' => 'yii\caching\MemCache',
-            'servers' => [
-                [
-                    'host' => '127.0.0.1',
-                    'port' => 11211,
-                    'weight' => 100
-                ]
-            ],
-            'useMemcached' => true
+            'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
         ],
+        // 'cache' => [
+        // 'class' => 'yii\caching\MemCache',
+        // 'servers' => [
+        // [
+        // 'host' => '127.0.0.1',
+        // 'port' => 11211,
+        // 'weight' => 100
+        // ]
+        // ],
+        // 'useMemcached' => true
+        // ],
         'settings' => [
             'class' => 'app\modules\settings\components\Keys'
         ],
@@ -81,7 +81,7 @@ $config = [
     ]
 ];
 
-if (YII_ENV == 'prod') {
+if (defined('ENABLE_LDAP') && YII_ENV == 'prod') {
 
     $config['components']['cache'] = [
 

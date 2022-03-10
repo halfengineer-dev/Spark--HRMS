@@ -569,6 +569,7 @@ class UserController extends TController
     // TODO::Start Here
     public function actionTransfer($id, $softdelete = false)
     {
+        Yii::info('User Transfer action invoked');
         $user = $this->findModel($id);
         $this->updateMenuItems($user);
 

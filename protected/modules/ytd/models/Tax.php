@@ -568,7 +568,7 @@ class Tax extends \app\components\TActiveRecord
         $package = $investment->employee->currentPackage;
 
         // 1. HRA deductions
-        $hra_deduction = self::getHraDeduction($package);
+        $hra_deduction = $tax->getHraDeduction($package);
 
         // 2. Other deductions
         if ($investment == null) {
@@ -579,13 +579,13 @@ class Tax extends \app\components\TActiveRecord
         }
 
         // deductions of PF,PT and Insurance from employee Package
-        $other_deductions += self::getFixedDeductionsFromPackage($package);
+        $other_deductions += $tax->getFixedDeductionsFromPackage($package);
 
         // 3. Standard deduction
         $standard_deduction = ($setting) ? $setting->std_deduction : 50000;
 
         // 4. Total salary
-        $total_salary = self::getTotalIncome($package, $investment);
+        $total_salary = $tax->getTotalIncome($package, $investment);
         // $package->gross * 12;
 
         if ($investment) {
@@ -599,13 +599,14 @@ class Tax extends \app\components\TActiveRecord
         // if income greater than min. rebate amount
         $min_rebate_amount = ($setting) ? $setting->min_rebate : 50000;
         if ($taxable_income > $min_rebate_amount) {
-            $tax_amount = self::getTaxAmount($taxable_income)['total_tax'];
+            $tax_amount = $tax->getTaxAmount($taxable_income)['total_tax'];
         }
 
         // 6. Adding SES charge
         $tax_amount += (($setting) ? ($setting->ses_charge / 100) : 0.04) * $tax_amount;
 
-        // 7.Deducting previous TDS (if any)
+        // 7.Deducting previous TDS (if any)yes
+        
         if ($investment) {
             $tax_amount -= $investment->previous_tds;
         }
@@ -624,7 +625,9 @@ class Tax extends \app\components\TActiveRecord
         } else {
             $subMonth = 4 - $curr_month;
         }
-        if ($investment->employee->user->getUserExitInProgress()) {
+        $user = $investment->employee->user;
+        if ($user->getUserExitInProgress() || $user->state_id == User::STATE_DELETED) {
+            self::log('state_id == getUserExitInProgress or User::STATE_DELETED');
             $subMonth = 1;
         }
         $tax_per_month = round($tax->total_tax / $subMonth);
@@ -636,8 +639,10 @@ class Tax extends \app\components\TActiveRecord
         }
         $end = $index + $subMonth;
         for ($i = $index; $i < $end; $i ++) {
-            $attr = $tax->month_arr[$i];
-            $tax->$attr = $tax_per_month;
+            if (isset($tax->month_arr[$i])) {
+                $attr = $tax->month_arr[$i];
+                $tax->$attr = $tax_per_month;
+            }
         }
         if (! $tax->save()) {
             echo (get_called_class() . ':' . $tax->getErrorsString());
@@ -699,9 +704,9 @@ class Tax extends \app\components\TActiveRecord
         return $data;
     }
 
-    public static function getFixedDeductionsFromPackage($package)
+    public function getFixedDeductionsFromPackage($package)
     {
-        $data = self::getPaidSalaries($package->employee_id);
+        $data = $this->getPaidSalaries();
         $pt = $data['query']->sum('pt');
         $pf = $data['query']->sum('employee_pf');
         $insurance = $data['query']->sum('insurance');
@@ -711,9 +716,9 @@ class Tax extends \app\components\TActiveRecord
         return $deductions;
     }
 
-    public static function getTotalIncome($package, $investment = null)
+    public function getTotalIncome($package, $investment = null)
     {
-        $data = self::getPaidSalaries($package->employee_id);
+        $data = $this->getPaidSalaries();
         $total_paid_gross = 0;
         foreach ($data['query']->each() as $query) {
             $total_paid_gross += self::getSalaryGross($query->id);
@@ -726,46 +731,26 @@ class Tax extends \app\components\TActiveRecord
         return $total_salary;
     }
 
-    public static function getPaidSalaries($employee_id)
+    public function getPaidSalaries()
     {
-        $data = [];
-        if (in_array(date('m'), [
-            '1',
-            '2',
-            '3'
-        ])) {
-            $strt = date('Y-04', strtotime('-1 year'));
-            $end = date('Y-03');
-        } else {
-            $strt = date('Y-04');
-            $end = date('Y-03', strtotime('+1 year'));
-        }
+        list ($startyear, $endYear) = explode('-', $this->year);
+
+        $strtDate = $startyear . '-04';
+        $endDate = $endYear . '-03';
+
         $paid_salaries = SalarySheet::find()->where([
-            'employee_id' => $employee_id
+            'employee_id' => $this->employee_id
         ])->andWhere([
             'between',
             'month',
-            $strt,
-            $end
+            $strtDate,
+            $endDate
         ]);
-        $last_salary_month = date('Y-m');
-        if ($paid_salaries->count() != 0) {
-            $last_salary_month = $paid_salaries->orderBy('id DESC')->one()->month;
-            $month_diff = date_diff(date_create($end), date_create($last_salary_month));
 
-            if ($month_diff->d == 28) {
-                $no_of_months = $month_diff->m + 1;
-            } else {
-                $no_of_months = $month_diff->m;
-            }
-        } else {
-            $no_of_months = 0;
-        }
-        $data['start'] = $strt;
-        $data['end'] = $end;
+        $data['start'] = $strtDate;
+        $data['end'] = $endDate;
         $data['query'] = $paid_salaries;
-        $data['no_of_months'] = $no_of_months;
-        $data['last_salary_month'] = $last_salary_month;
+        $data['no_of_months'] = $paid_salaries->count();
         return $data;
     }
 
@@ -796,11 +781,9 @@ class Tax extends \app\components\TActiveRecord
         return $total_deduction;
     }
 
-    public static function getHraDeduction($package)
+    public function getHraDeduction($package)
     {
-        $investment = Investment::findActive()->andWhere([
-            'employee_id' => $package->employee_id
-        ])->one();
+        $investment = $this->investment;
 
         $amount = 0;
         $hra_deduction = 0;
@@ -860,11 +843,10 @@ class Tax extends \app\components\TActiveRecord
         return $this->$value;
     }
 
-    public static function getSalaryGross($salary_sheet_id)
+    public static function getSalaryGross($salary_sheet)
     {
-        $salary_sheet = SalarySheet::findOne($salary_sheet_id);
         $gross = $salary_sheet->basic + $salary_sheet->hra + $salary_sheet->special_allowance;
-        $gross += + $salary_sheet->conveyance_allowance + $salary_sheet->medical + $salary_sheet->other_reimbursement;
+        $gross += $salary_sheet->conveyance_allowance + $salary_sheet->medical + $salary_sheet->other_reimbursement;
         return $gross;
     }
 

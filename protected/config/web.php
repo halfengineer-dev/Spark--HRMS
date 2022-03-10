@@ -31,20 +31,20 @@ $config = [
                 '192.168.0.0/20'
             ]
         ],
-//         'cache' => [
-//             'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
-//         ],
         'cache' => [
-            'class' => 'yii\caching\MemCache',
-            'servers' => [
-                [
-                    'host' => '127.0.0.1',
-                    'port' => 11211,
-                    'weight' => 100,
-                ],
-            ],
-            'useMemcached' => true,
+            'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
         ],
+        // 'cache' => [
+        // 'class' => 'yii\caching\MemCache',
+        // 'servers' => [
+        // [
+        // 'host' => '127.0.0.1',
+        // 'port' => 11211,
+        // 'weight' => 100,
+        // ],
+        // ],
+        // 'useMemcached' => true,
+        // ],
         'settings' => [
             'class' => 'app\modules\settings\components\Keys'
         ],
@@ -204,7 +204,7 @@ if (YII_ENV == 'dev') {
 if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = @include ('ldap.php');
 }
-if (YII_ENV == 'prod') {
+if (defined('ENABLE_LDAP') && YII_ENV == 'prod') {
 
     $config['components']['cache'] = [
 
