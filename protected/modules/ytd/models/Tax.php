@@ -64,7 +64,7 @@ class Tax extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->employee_id;
+        return (string) $this->employee . ' : ' . $this->year;
     }
 
     public static function getEmployeeOptions()
@@ -610,42 +610,40 @@ class Tax extends \app\components\TActiveRecord
             $tax_amount -= $investment->previous_tds;
         }
 
-        if ($tax_amount != 0) {
+        $tax->taxable_amount = $taxable_income;
+        $tax->total_tax = round($tax_amount);
 
-            $tax->taxable_amount = $taxable_income;
-            $tax->total_tax = round($tax_amount);
+        // financial year
+        $monthEndTime = strtotime('-10 days');
+        $curr_month = date('m', $monthEndTime);
+        $current_month = strtolower(date('M', $monthEndTime));
 
-            // financial year
-            $monthEndTime = strtotime('-10 days');
-            $curr_month = date('m', $monthEndTime);
-            $current_month = strtolower(date('M', $monthEndTime));
-
-            // tax amount divided in months
-            if ($curr_month > 3) {
-                $subMonth = 12 - $curr_month + 4;
-            } else {
-                $subMonth = 4 - $curr_month;
-            }
-            if ($investment->employee->user->getUserExitInProgress()) {
-                $subMonth = 1;
-            }
-            $tax_per_month = round($tax->total_tax / $subMonth);
-
-            $index = array_search($current_month, $tax->month_arr);
-            for ($i = 0; $i < $index; $i ++) {
-                $attr = $tax->month_arr[$i];
-                $tax->$attr = 0;
-            }
-            $end = $index + $subMonth;
-            for ($i = $index; $i <= $end; $i ++) {
-                $attr = $tax->month_arr[$i];
-                $tax->$attr = $tax_per_month;
-            }
-            if ($tax->save()) {
-                return $tax;
-            }
+        // tax amount divided in months
+        if ($curr_month > 3) {
+            $subMonth = 12 - $curr_month + 4;
+        } else {
+            $subMonth = 4 - $curr_month;
         }
-        return null;
+        if ($investment->employee->user->getUserExitInProgress()) {
+            $subMonth = 1;
+        }
+        $tax_per_month = round($tax->total_tax / $subMonth);
+
+        $index = array_search($current_month, $tax->month_arr);
+        for ($i = 0; $i < $index; $i ++) {
+            $attr = $tax->month_arr[$i];
+            $tax->$attr = 0;
+        }
+        $end = $index + $subMonth;
+        for ($i = $index; $i < $end; $i ++) {
+            $attr = $tax->month_arr[$i];
+            $tax->$attr = $tax_per_month;
+        }
+        if (! $tax->save()) {
+            echo (get_called_class() . ':' . $tax->getErrorsString());
+            exit();
+        }
+        return $tax;
     }
 
     public static function getTaxAmount($income)

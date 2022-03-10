@@ -69,7 +69,7 @@ class Investment extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->employee . ' Scheme-' . $this->getSchemeType();
+        return (string) $this->employee . ' Scheme-' . $this->getSchemeType() . ':' . $this->year;
     }
 
     public static function getSchemeTypeOptions()

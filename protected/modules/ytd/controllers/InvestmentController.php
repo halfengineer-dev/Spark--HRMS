@@ -425,11 +425,13 @@ class InvestmentController extends TController
                     ];
                     if ($model != null) {
 
-                        $this->menu['tax/view'] = [
+                        $this->menu['tax/add'] = [
                             'label' => '<span class="fa fa-eye"></span> Tax',
                             'title' => Yii::t('app', 'Tax Distribution'),
-                            'url' => ($model->tax) ? $model->tax->getUrl() : '',
-                            'visible' => isset($model->tax)
+                            'url' => Url::to([
+                                'tax/add',
+                                'id' => $model->id
+                            ])
                         ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
