@@ -84,7 +84,7 @@ abstract class TBaseController extends Controller
             }
         }
 
-        if (YII_ENV == 'prod' && Yii::$app->hasModule('security')) {
+        if (defined('ENABLE_IP_LOCK') && Yii::$app->hasModule('security')) {
             if (! Yii::$app->getModule('security')->ipAccessAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page outside office.'));
             }
