@@ -39,7 +39,7 @@ if (Yii::$app->hasModule('deployer')) {
 if (Yii::$app->hasModule('smtp')) {
     cmd($application, '/email-queue/send');
     cmd($application, '/email-queue/clear', [
-        'm' => 1
+        '1'
     ]);
 }
 
