@@ -362,7 +362,7 @@ class RecordController extends TConsoleController
         ])
             ->andWhere([
             '<',
-            'date_sent',
+            'created_on',
             date('Y-m-d H:i:s', strtotime("-$m months"))
         ])
             ->orderBy('id asc')
