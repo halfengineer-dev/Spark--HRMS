@@ -41,6 +41,7 @@ class EmailQueue extends \app\components\TEmailQueue
         if (parent::sendNow()) {
             if ($this->state_id == self::STATE_SENT) {
                 // Delete emails alreday sent
+                self::log('Deleting email already sent');
                 return $this->delete();
             }
         }
