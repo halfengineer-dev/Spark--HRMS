@@ -38,6 +38,9 @@ if (Yii::$app->hasModule('deployer')) {
 
 if (Yii::$app->hasModule('smtp')) {
     cmd($application, '/email-queue/send');
+    cmd($application, '/email-queue/clear', [
+        'm' => 1
+    ]);
 }
 
 if (Yii::$app->hasModule('finance')) {
@@ -57,7 +60,6 @@ if (Yii::$app->hasModule('emailreader')) {
 if (Yii::$app->hasModule('mailer')) {
     cmd($application, '/mailer/campaign/process');
 }
-
 
 cmd($application, '/pms/meeting/reminder');
 cmd($application, 'attendance/record/clear-events');
