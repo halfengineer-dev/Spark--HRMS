@@ -35,7 +35,7 @@ class RecordController extends TConsoleController
     }
 
     /**
-     * Sync attendance 
+     * Sync attendance
      *
      * @param
      *            -d
@@ -119,7 +119,7 @@ class RecordController extends TConsoleController
             }
         }
         if (! empty($attends)) {
-           
+
             $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/attendence-report.php', [
                 'models' => $attends,
                 'date' => $date
@@ -134,7 +134,7 @@ class RecordController extends TConsoleController
         }
 
         if (! empty($status)) {
-        
+
             $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/status-report.php', [
                 'models' => $status,
                 'date' => $date
@@ -174,7 +174,7 @@ class RecordController extends TConsoleController
                         'user_id' => $user->id
                     ])
                         ->andWhere([
-                                          'between',
+                        'between',
                         'TIME(created_on)',
                         date("13:00:00"),
                         date("14:30:00")
@@ -347,6 +347,39 @@ class RecordController extends TConsoleController
 
         foreach ($list as $record) {
             $record->deleteIfDuplicate();
+        }
+    }
+
+    /**
+     * Clear old events
+     *
+     * @param number $m
+     */
+    public function actionClearEvents($m = 12)
+    {
+        $query = Event::find()->where([
+            'state_id' => Event::STATE_ALLOWED
+        ])
+            ->andWhere([
+            '<',
+            'date_sent',
+            date('Y-m-d H:i:s', strtotime("-$m months"))
+        ])
+            ->orderBy('id asc')
+            ->limit(100);
+
+        Event::log("Cleaning up Events : " . $query->count());
+        foreach ($query->each() as $event) {
+            Event::log("Deleting  Event :" . $event->id . ' - ' . $event);
+            try {
+                $event->delete();
+            } catch (\Exception $e) {
+                echo $e->getMessage();
+                echo $e->getTraceAsString();
+            }
+        }
+        if ($m == 0) {
+            Event::truncate();
         }
     }
 }
