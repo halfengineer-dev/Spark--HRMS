@@ -59,14 +59,15 @@ if (\Yii::$app->hasModule('payroll')) {
 }
 
 // PMS module
-cmd($application, 'pms/timer/summary');
-cmd($application, 'pms/timer/milestones');
-cmd($application, 'pms/client/update-total-paid');
-cmd($application, 'pms/meeting/update');
-cmd($application, 'pms/project/team');
-cmd($application, 'pms/task/assigned-to');
-cmd($application, 'pms/timer/add-target-records');
-
+if (Yii::$app->hasModule('deployer')) {
+    cmd($application, 'pms/timer/summary');
+    cmd($application, 'pms/timer/milestones');
+    cmd($application, 'pms/client/update-total-paid');
+    cmd($application, 'pms/meeting/update');
+    cmd($application, 'pms/project/team');
+    cmd($application, 'pms/task/assigned-to');
+    cmd($application, 'pms/timer/add-target-records');
+}
 // Report
 cmd($application, 'report/timer/summary');
 
@@ -89,3 +90,8 @@ cmd($application, 'training/session/reminder');
 cmd($application, 'backup/timer');
 // clear cache and runtime
 cmd($application, 'clear/index');
+
+if (Yii::$app->hasModule('deployer')) {
+    cmd($application, '/deployer/project/env-check');
+}
+
