@@ -8,6 +8,7 @@ namespace app\commands;
 
 use app\components\TConsoleController;
 use app\models\User;
+use app\models\Feed;
 
 class TestController extends TConsoleController
 {
@@ -90,6 +91,14 @@ class TestController extends TConsoleController
                 $model::addTestData($count);
             }
         }
+    }
+
+    /**
+     * Add data
+     */
+    public function actionPartition($days = 365)
+    {
+        echo Feed::createPartition();
     }
 }
 

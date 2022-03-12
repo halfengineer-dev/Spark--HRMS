@@ -121,6 +121,60 @@ class Feed extends \app\components\TActiveRecord
         return '{{%feed}}';
     }
 
+    public static function array_partial_search($array, $keyword)
+    {
+        $found = [];
+        // Loop through each item and check for a match.
+        foreach ($array as $string) {
+            // If found somewhere inside the string, add.
+            if (strpos($string, $keyword) !== false) {
+                $found[] = $string;
+            }
+        }
+        return $found;
+    }
+
+    public static function tables()
+    {
+        return self::array_partial_search(Yii::$app->db->schema->tableNames, Yii::$app->db->tablePrefix . 'feed');
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public static function tableNameYear($n = 0)
+    {
+        return $n ? date('Y', strtotime("-$n years")) : date('Y');
+    }
+
+    public static function createPartition($days = 365)
+    {
+        $count = self::find()->count();
+
+        if ($count < 100000) // less than 100K
+        {
+            return 'Partition not required';
+        }
+        $table_name_year = self::tableNameYear();
+
+        if (Yii::$app->db->getTableSchema("{{%feed_$table_name_year}}")) {
+            return $table_name_year . ' already there';
+        }
+        $table_name_year_old = self::tableNameYear(1);
+        $cmd = Yii::$app->db->createCommand("CREATE TABLE {{%feed_$table_name_year}} SELECT * FROM {{%feed}} WHERE YEAR(created_on)>=$table_name_year");
+
+        $cmd->execute();
+
+        $cmd = Yii::$app->db->createCommand("RENAME TABLE {{%feed}} TO {{%feed_$table_name_year_old}}");
+        $cmd->execute();
+
+        $cmd = Yii::$app->db->createCommand("RENAME TABLE {{%feed_$table_name_year}} TO {{%feed}} ");
+        $cmd->execute();
+
+        return 'created';
+    }
+
     /**
      *
      * @inheritdoc
