@@ -835,6 +835,21 @@ class Project extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getProjectReportsInLast15Days()
+    {
+        return $this->getProjectReports()
+            ->andWhere([
+            '>',
+            'created_on',
+            date('Y-m-d', strtotime('-15 days'))
+        ])
+            ->orderBy('id DESC');
+    }
+
     public function getEvents()
     {
         return $this->hasMany(Event::className(), [
@@ -2377,7 +2392,7 @@ class Project extends \app\components\TActiveRecord
         ]);
 
         $totalSize = 0;
-       
+
         /*
          * $totalSize += Agreement::deleteRelatedFiles([
          * 'project_id' => $this->id

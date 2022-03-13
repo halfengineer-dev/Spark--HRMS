@@ -15,6 +15,7 @@ use app\modules\pms\models\Project;
 use Yii;
 use yii\data\ActiveDataProvider;
 use app\modules\attendance\models\Record;
+use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_feed".
@@ -121,22 +122,11 @@ class Feed extends \app\components\TActiveRecord
         return '{{%feed}}';
     }
 
-    public static function array_partial_search($array, $keyword)
-    {
-        $found = [];
-        // Loop through each item and check for a match.
-        foreach ($array as $string) {
-            // If found somewhere inside the string, add.
-            if (strpos($string, $keyword) !== false) {
-                $found[] = $string;
-            }
-        }
-        return $found;
-    }
-
     public static function tables()
     {
-        return self::array_partial_search(Yii::$app->db->schema->tableNames, Yii::$app->db->tablePrefix . 'feed');
+        $pattern = '/^' . Yii::$app->db->tablePrefix . 'feed' . '.*/';
+        $m_array = preg_grep($pattern, Yii::$app->db->schema->tableNames);
+        return $m_array;
     }
 
     /**
@@ -150,6 +140,8 @@ class Feed extends \app\components\TActiveRecord
 
     public static function createPartition($days = 365)
     {
+        VarDumper::dump(self::tables());
+
         $count = self::find()->count();
 
         if ($count < 100000) // less than 100K

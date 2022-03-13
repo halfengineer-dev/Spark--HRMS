@@ -48,24 +48,4 @@ class Release extends TBaseWidget
 <?php }?>
 <?php
     }
-
-    protected function getPendingLocks()
-    {
-        $query = Lock::find()->where([
-            'user_id' => Yii::$app->user->id,
-            'state_id' => Lock::STATE_REQUESTED
-        ]);
-
-        return $query->count();
-    }
-
-    protected function getPendingAprovals()
-    {
-        $query = Approval::find()->where([
-            'user_id' => Yii::$app->user->id,
-            'state_id' => Approval::STATE_PENDING
-        ]);
-
-        return $query->count();
-    }
 }

@@ -5,6 +5,8 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
 use app\modules\pms\widgets\Release;
 use yii\helpers\Url;
+use app\modules\pms\widgets\Report;
+use app\modules\pms\widgets\Hold;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
 
@@ -26,22 +28,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
 	<div class="row">
 		<div class="col-md-12">
-		       <?php if($model->state_id == Project::STATE_HOLD){?>
-		       <div class="alert alert-danger"
-				style="text-align: center; color: red;">
-				<h3>ON HOLD</h3>
-				<p>Please contact Business Team regarding this Project</p>
-			</div>
-		   <?php }?>
-		   <?php if($model->is_archived ) {?>
-		     <div class="alert alert-danger"
-				style="text-align: center; color: red;">
-				<h3>ARCHIVED</h3>
-				<p>Please contact Business Team regarding this Project</p>
-				<p>Read Only.Please do not create anything.</p>
-			</div>
-		   <?php }?>
-		  <?php echo Release::widget(['project'=>$model]);?>
+
+ 			<?php echo Hold::widget(['project'=>$model]);?>
+		   	<?php echo Report::widget(['project'=>$model]);?>
+		  	<?php echo Release::widget(['project'=>$model]);?>
            </div>
 	</div>
 
@@ -80,18 +70,18 @@ $this->params['breadcrumbs'][] = (string) $model;
                             if ($model->track_budget) {
                                 $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
                                     ->count() . ']', Url::toRoute([
-                                        'invoice/index',
-                                        'id' => $model->id
-                                    ]));
+                                    'invoice/index',
+                                    'id' => $model->id
+                                ]));
 
-                            $this->context->addPanelUrl('Agreements [' . $model->getAgreements()
-                                ->count() . ']', Url::toRoute([
-                                'agreement/index',
-                                'id' => $model->id
-                            ]));
-                            
-                            $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
-                                ->count() . ']', Url::toRoute([
+                                $this->context->addPanelUrl('Agreements [' . $model->getAgreements()
+                                    ->count() . ']', Url::toRoute([
+                                    'agreement/index',
+                                    'id' => $model->id
+                                ]));
+
+                                $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
+                                    ->count() . ']', Url::toRoute([
                                     'milestone/index',
                                     'id' => $model->id
                                 ]));

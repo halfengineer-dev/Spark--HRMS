@@ -8,6 +8,7 @@ use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
 use app\models\User;
+use app\modules\pms\widgets\Hold;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -32,17 +33,13 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<h4><?= $message ?></h4>
 			</div>
 
-
 		</div>
 	</div>
 	<?php echo Release::widget(['project'=>$model->project]);?>
-		<?php if ($model->project->state_id == Project::STATE_HOLD) {?>
-			<div class="alert alert-danger"
-		style="text-align: center; color: red;">
-		<h3> <?php  echo Html::encode( $model->project ); ?> is ON HOLD state</h3>
-	</div>
-		<?php } ?>
-	<div class="card">
+	<?php echo Hold::widget(['project'=>$model->project]);?>
+
+
+<div class="card">
 		<div class="card-body">
 			<div class="row">
 				<div class="col-sm-6">
@@ -139,14 +136,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 		</div>
 	</div>
-    <?php
+<?php
 
-    echo UserAction::widget([
-        'model' => $model,
-        'attribute' => 'state_id',
-        'states' => $model->getStateOptions()
-    ]);
-    ?>
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 <div class="card">
 		<div class="card-body">
 			<div class="task-panel">
@@ -157,7 +154,7 @@ if (User::isAdmin() || User::hasRankGreaterThan(9000)) {
     $this->context->addPanel('Similar', 'similarTasks', 'Task', $model, null, false);
 }
 $this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */);
-if(isset($model->project->git_enabled) && $model->project->git_enabled){
+if (isset($model->project->git_enabled) && $model->project->git_enabled) {
     $this->context->addPanel('Commits', 'commits', 'Commit', $model /* ,null,true */);
 }
 $this->context->addPanel('Files', 'files', 'File', $model);
