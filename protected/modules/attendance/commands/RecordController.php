@@ -357,10 +357,7 @@ class RecordController extends TConsoleController
      */
     public function actionClearEvents($m = 12)
     {
-        $query = Event::find()->where([
-            'state_id' => Event::STATE_ALLOWED
-        ])
-            ->andWhere([
+        $query = Event::find()->andWhere([
             '<',
             'created_on',
             date('Y-m-d H:i:s', strtotime("-$m months"))
@@ -368,6 +365,7 @@ class RecordController extends TConsoleController
             ->orderBy('id asc')
             ->limit(100);
 
+        //Event::logQuery($query);
         Event::log("Cleaning up Events : " . $query->count());
         foreach ($query->each() as $event) {
             Event::log("Deleting  Event :" . $event->id . ' - ' . $event);
