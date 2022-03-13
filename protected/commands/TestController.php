@@ -9,6 +9,7 @@ namespace app\commands;
 use app\components\TConsoleController;
 use app\models\User;
 use app\models\Feed;
+use app\modules\comment\models\Comment;
 
 class TestController extends TConsoleController
 {
@@ -99,6 +100,52 @@ class TestController extends TConsoleController
     public function actionPartition($days = 365)
     {
         echo Feed::createPartition();
+    }
+
+    /**
+     * Remove orphan data
+     */
+    public function actionFeeds()
+    {
+        $query = Feed::find()->orderBy('id asc');
+
+        // Event::logQuery($query);
+        Feed::log("Cleaning up Feeds : " . $query->count());
+        foreach ($query->batch(100) as $feeds) {
+            foreach ($feeds as $feed) {
+
+                if (is_null($feed->getModel())) {
+                    Feed::log("Deleting  Event :" . $feed->id . ' - ' . $feed);
+                    try {
+                        $feed->delete();
+                    } catch (\Exception $e) {
+                        echo $e->getMessage();
+                        echo $e->getTraceAsString();
+                    }
+                }
+            }
+        }
+    }
+
+    public function actionComments()
+    {
+        $query = Comment::find()->orderBy('id asc');
+
+        // Event::logQuery($query);
+        // Feed::log("Cleaning up Feeds : " . $query->count());
+        foreach ($query->batch(100) as $feeds) {
+            foreach ($feeds as $feed) {
+                if (is_null($feed->getModel())) {
+                    Feed::log("Deleting  feed :" . $feed->id . ' - ' . $feed);
+                    try {
+                        $feed->delete();
+                    } catch (\Exception $e) {
+                        echo $e->getMessage();
+                        echo $e->getTraceAsString();
+                    }
+                }
+            }
+        }
     }
 }
 

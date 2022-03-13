@@ -320,6 +320,7 @@ class Feed extends \app\components\TActiveRecord
             ])
                 ->one();
         }
+        return null;
     }
 
     public static function getHasManyRelations()
