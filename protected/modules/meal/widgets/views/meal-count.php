@@ -32,13 +32,13 @@ use yii\helpers\Url;
 <div class="pull-left">
 
 
-	<span id="timer-run" class="d-flex">
-		<div class="meal-count  text-center">
+	<span id="timer-run" class="d-flex meal-count  text-center">
+		
 			<a
 				href="<?= Url::toRoute(['/meal/default/machine','id'=>$meal->id])?>"
 				class="font12"> Availability for lunch: <span id="data-count"><?= $data['availability']?></span>
 			</a>
-		</div>
+	
 	</span>
 
 
@@ -54,8 +54,8 @@ function updateCount() {
 					$("#data-count").text(response.availability);
 				}
       				});
-      				window.setTimeout(updateCount,10000);
+      				window.setTimeout(updateCount,100000);
 }
-window.setTimeout(updateCount,10000);
+window.setTimeout(updateCount,100000);
 
 </script>
