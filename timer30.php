@@ -56,3 +56,5 @@ cmd($application, 'pms/project/release');
 
 // Helpdesk
 cmd($application, 'helpdesk/timer/reminder');
+cmd($application, 'deployer/project/env-check');
+
