@@ -1,5 +1,4 @@
 <?php
-
 use app\models\User;
 use app\components\TActiveForm;
 use kartik\time\TimePicker;
@@ -28,13 +27,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 	</div>
 
 	<div class="content-section clearfix card">
-<div class="card-body">
+		<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         'id' => 'task-form',
-        'options'=>[
-            'class'=>'row'
+        'options' => [
+            'class' => 'row'
         ]
     ]);
 
@@ -57,11 +56,11 @@ echo $form->field($model, 'description')->widget(app\components\TRichTextEditor:
 ]);
 ?>
 	<div class="row">
-			<div class="col-sm-6">
+					<div class="col-sm-6">
 			 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled' => (!empty($model->project_id))? true : false]) ?>
 		</div>
 
-			<div class="col-sm-6">
+					<div class="col-sm-6">
 				 
          <?php
 
@@ -78,9 +77,9 @@ echo $form->field($model, 'description')->widget(app\components\TRichTextEditor:
         ]);
         ?> 
 </div>
-		</div>
-		<div class="row">
-			<div class="col-sm-6">
+				</div>
+				<div class="row">
+					<div class="col-sm-6">
 		 
 		<?php
 
@@ -95,7 +94,7 @@ echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
     ]
 ])?>
 </div>
-			<div class="col-sm-6">
+					<div class="col-sm-6">
 <?php
 
 echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
@@ -111,12 +110,12 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 ])?>
 		
 </div>
-		</div>
-	 		
- <?php //echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); */ ?>
-
+				</div>
+	<?php if(User::isAdmin()){?> 		
+ <?php echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); */ ?>
+ <?php }?>	
 	</div>
-	<div class="col-md-3">
+			<div class="col-md-3">
 
 <?php echo $form->field($model, 'test_request_id')->textInput(['maxlength' => 256])?>
 
@@ -125,18 +124,20 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 	 	
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '--SELECT--']) ?>
-	 <?php }?>		
+	     <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
+		 <?php }?>		
+
+        <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions()) ?>
 
 
 		 <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '---Select---'])  ?>
 	 
 		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
 		 
-	     <?php //echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
-	
+
 	 			</div>
-	
-		<div class="col-md-12 text-right">
+
+			<div class="col-md-12 text-right">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	
@@ -144,6 +145,4 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
     <?php TActiveForm::end(); ?>
 
 </div>
-</div>
-
-
+	</div>

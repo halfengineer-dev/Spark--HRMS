@@ -59,7 +59,7 @@ class Request extends \app\components\TActiveRecord
     public function __toString()
     {
         $duration = \Yii::$app->formatter->asHours($this->estimated_time, '%02d:%02d') . '=>' . \Yii::$app->formatter->asHours($this->actual_time, '%02d:%02d');
-        return 'TR-' . $this->id . ':' . $this->title . ' [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] '. '  [' . $duration . '] ';
+        return 'TR-' . $this->id . ':' . $this->title . ' [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->end_date)) . '] ' . '  [' . $duration . '] ';
     }
 
     public function getPlatformOptions()
@@ -173,12 +173,14 @@ class Request extends \app\components\TActiveRecord
             self::STATE_ASSIGNED => [
                 self::STATE_INPROGRESS,
                 self::STATE_HOLD,
-                self::STATE_COMPLETED
+                self::STATE_COMPLETED,
+                self::STATE_REJECTED
             ],
             self::STATE_INPROGRESS => [
                 self::STATE_INREVIEW,
                 self::STATE_HOLD,
-                self::STATE_COMPLETED
+                self::STATE_COMPLETED,
+                self::STATE_REJECTED
             ],
             self::STATE_INREVIEW => [
                 self::STATE_ASSIGNED,
