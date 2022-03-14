@@ -69,7 +69,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'amount',
                 'format' => 'raw',
-                'visible' => User::hasRankGreaterThan(9000),
+                'visible' => $model->project->track_budget && User::hasRankGreaterThan(9000),
                 'value' => $model->amountCurrency
             ],
 

@@ -2,7 +2,6 @@
 use app\components\TActiveForm;
 use app\models\User;
 use yii\helpers\Html;
-use kartik\time\TimePicker;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Milestone */
@@ -89,17 +88,15 @@ echo $form->field($model, 'estimated_time')
 // ]
 // ]);
 ?> 
-    <?php echo $form->field($model, 'amount')->textInput() ?>
+    <?php if ( $model->project->track_budget ) echo $form->field($model, 'amount')->textInput() ?>
     	 
 	 <?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
     
-
-			
-	 	   <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
+ 	   <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
 	 		 
 	 		<?php echo $form->field($model, 'is_extended')->checkbox()  ?>
 	 		
-	 			</div>
+	 </div>
 
 	<div class="form-group col-md-12 text-right">
 		        <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'milestone-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
