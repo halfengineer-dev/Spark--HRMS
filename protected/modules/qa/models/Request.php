@@ -173,24 +173,29 @@ class Request extends \app\components\TActiveRecord
             self::STATE_ASSIGNED => [
                 self::STATE_INPROGRESS,
                 self::STATE_HOLD,
-                self::STATE_COMPLETED
+                self::STATE_COMPLETED,
+                self::STATE_REJECTED
             ],
             self::STATE_INPROGRESS => [
                 self::STATE_INREVIEW,
                 self::STATE_HOLD,
-                self::STATE_COMPLETED
+                self::STATE_COMPLETED,
+                self::STATE_REJECTED
             ],
             self::STATE_INREVIEW => [
                 self::STATE_ASSIGNED,
-                self::STATE_COMPLETED
+                self::STATE_COMPLETED,
+                self::STATE_REJECTED
             ],
             self::STATE_COMPLETED => [
                 self::STATE_ASSIGNED,
-                self::STATE_INREVIEW
+                self::STATE_INREVIEW,
+                self::STATE_REJECTED
             ],
             self::STATE_HOLD => [
                 self::STATE_ASSIGNED,
-                self::STATE_COMPLETED
+                self::STATE_COMPLETED,
+                self::STATE_REJECTED
             ],
             self::STATE_CLOSED => []
         ];
