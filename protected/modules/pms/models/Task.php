@@ -323,7 +323,8 @@ class Task extends \app\components\TActiveRecord
                     'project_id',
                     'estimated_time',
                     'assign_to_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'milestone_id'
                 ],
                 'required'
             ],
@@ -781,7 +782,7 @@ class Task extends \app\components\TActiveRecord
                     $this->end_date = date("Y-m-d H:i:s");
                     break;
                 case self::STATE_HOLD:
-                    if (!User::hasRankGreaterThan(1000)) {
+                    if (! User::hasRankGreaterThan(1000)) {
                         return false;
                     }
                     break;
@@ -1276,9 +1277,8 @@ class Task extends \app\components\TActiveRecord
             $month = $date->format('m');
 
             $query->where([
-                "MONTH(t.".$dateAttribute.")" => $month,
-                "YEAR(t.".$dateAttribute.")" => $year
-                
+                "MONTH(t." . $dateAttribute . ")" => $month,
+                "YEAR(t." . $dateAttribute . ")" => $year
             ]);
 
             if ($created_by_id !== null) {
