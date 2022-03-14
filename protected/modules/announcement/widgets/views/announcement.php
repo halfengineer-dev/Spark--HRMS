@@ -22,7 +22,7 @@ $options = [
     'pauseOnHover' => true
 ];
 ?>
-<?=Telex::widget(['dataProvider' => $dataProvider,'bodyAttribute' => 'title','styleAttribute' => 'id','defaultOptions' => $options])?>
+<?php /*Telex::widget(['dataProvider' => $dataProvider,'bodyAttribute' => 'title','styleAttribute' => 'id','defaultOptions' => $options]) */?>
 		</div>
 
 		</div>
