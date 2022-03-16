@@ -184,9 +184,6 @@ class MilestoneController extends TController
                 $model->addError('estimated_time', 'Estimated Time can not be greater than 500');
             }
             if ($model->save()) {
-                $sub = 'New Milestone';
-                $content = 'A new milestone has been created for the project';
-                $model->project->sendMailToTeam($sub, $content, $model);
                 return $this->redirect($model->getUrl());
             }
         }
