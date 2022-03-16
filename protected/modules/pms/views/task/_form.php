@@ -20,7 +20,6 @@ $form = TActiveForm::begin([
         'class' => 'row'
     ]
 ]);
-
 ?>
    <div class="col-md-12">
       <?php
@@ -83,9 +82,9 @@ $form = TActiveForm::begin([
                 ]
             ])?>
                   <?php
-                  echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+                echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
                     'options' => [
-                        'placeholder' => 'Enter estimated time...',
+                        'placeholder' => 'Enter estimated time...'
                     ],
                     'pluginOptions' => [
                         'format' => 'HH:ii',
@@ -97,7 +96,7 @@ $form = TActiveForm::begin([
                 ?> 
 
   <?php if(User::isAdmin()){?> 
-       <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(), ['disabled' => !User::hasRankGreaterThan(10000)]) ?>
+       <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(),['disabled' => !User::hasRankGreaterThan(10000)]) ?>
         <?php echo  $form->field($model, 'conclusion')->textarea(['rows' => '6']);?>
                <?php }?>     
           
@@ -107,7 +106,7 @@ $form = TActiveForm::begin([
             <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '---Select---'])  ?>
             
              <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
-      <?php if(User::isAdmin()){?>   <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
+      <?php if(User::isAdmin()){?>   <?php // echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
       <?php }?>     
 
      

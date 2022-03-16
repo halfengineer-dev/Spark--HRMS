@@ -67,6 +67,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                         ]));
 
                         if (User::hasRankGreaterThan(9000)) {
+                            $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
+                                ->count() . ']', Url::toRoute([
+                                'milestone/index',
+                                'id' => $model->id
+                            ]));
                             if ($model->track_budget) {
                                 $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
                                     ->count() . ']', Url::toRoute([
@@ -79,28 +84,22 @@ $this->params['breadcrumbs'][] = (string) $model;
                                     'agreement/index',
                                     'id' => $model->id
                                 ]));
-
-                                $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
+                                $this->context->addPanelUrl('Reports [' . $model->getProjectReports()
                                     ->count() . ']', Url::toRoute([
-                                    'milestone/index',
+                                    'project-report/index',
+                                    'ProjectReport[project_id]' => $model->id
+                                ]));
+                                $this->context->addPanelUrl('Client Feedback [' . $model->getClientFeedbacks()
+                                    ->count() . ']', Url::toRoute([
+                                    'client-feedback/index',
+                                    'id' => $model->id
+                                ]));
+                                $this->context->addPanelUrl('Client Status [' . $model->getClientStatuses()
+                                    ->count() . ']', Url::toRoute([
+                                    'client-status/index',
                                     'id' => $model->id
                                 ]));
                             }
-                            $this->context->addPanelUrl('Reports [' . $model->getProjectReports()
-                                ->count() . ']', Url::toRoute([
-                                'project-report/index',
-                                'ProjectReport[project_id]' => $model->id
-                            ]));
-                            $this->context->addPanelUrl('Client Feedback [' . $model->getClientFeedbacks()
-                                ->count() . ']', Url::toRoute([
-                                'client-feedback/index',
-                                'id' => $model->id
-                            ]));
-                            $this->context->addPanelUrl('Client Status [' . $model->getClientStatuses()
-                                ->count() . ']', Url::toRoute([
-                                'client-status/index',
-                                'id' => $model->id
-                            ]));
                         }
 
                         $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
