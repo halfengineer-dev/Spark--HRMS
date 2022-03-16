@@ -189,7 +189,7 @@ class ProjectController extends TConsoleController
                 $totalSize += $project->archive(! $this->dryRun);
             }
         }
-        self::log(':Total Size: ' . Yii::$app->formatter->asSize($totalSize));
+        self::log(':Total Size: ' . \Yii::$app->formatter->asSize($totalSize));
     }
 }
 

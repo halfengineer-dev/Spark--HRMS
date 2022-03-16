@@ -85,5 +85,39 @@ class TaskController extends TConsoleController
             }
         }
     }
+
+    public function actionMilestone()
+    {
+        $query = Task::find()->alias('t')
+            ->joinWith('project as p')
+            ->joinWith('createdBy as u')
+            ->joinWith('assignTo as a');
+
+        $query->where([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW,
+                Task::STATE_HOLD
+            ]
+        ]);
+        $query->andWhere([
+            't.milestone_id' => null
+        ]);
+
+        self::log('Tasks not milestone properly : ' . $query->count());
+        foreach ($query->each() as $task) {
+            $list = $task->getMilestoneOptions();
+            if (! empty($list)) {
+                self::log('Task updating: ' . $task);
+                $task->milestone_id = $list[0]['id'];
+                $task->updateAttributes([
+                    'milestone_id'
+                ]);
+            }
+        }
+    }
 }
 

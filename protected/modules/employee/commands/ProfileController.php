@@ -317,7 +317,9 @@ class ProfileController extends TConsoleController
             $count = $employee->getHealthCards()->count();
            
             $package = $employee->getCurrentPackage();
-         
+            if ($package == null) {
+                continue; 
+            }
             $package->insurance = $m * $count;
             $package->updateHistory('Updated Insurance amount');
             $package->updateAttributes([
