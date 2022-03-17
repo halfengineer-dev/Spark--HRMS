@@ -642,4 +642,14 @@ class Package extends \app\components\TActiveRecord
         $this->pt = 200;
         return $this;
     }
+
+    /**
+     */
+    public function calculateInHand()
+    {
+        $this->gross = $this->basic + $this->hra + $this->others + $this->medical + $this->conveyance_allowance;
+        $this->ctc = $this->gross + $this->employer_pf + $this->employer_esi + $this->gratuity + $this->meal_benefits;
+        $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt;
+        $this->in_hand = $this->gross - $this->total;
+    }
 }
