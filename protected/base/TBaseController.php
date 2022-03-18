@@ -209,7 +209,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Logger'), '//logger/log/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Emails'), '//email-queue/', 'envelope', (User::isAdmin())),
+                self::addMenu(Yii::t('app', 'Emails'), '//smtp/email-queue/', 'envelope', (User::isAdmin())),
                 self::addMenu(\Yii::t('app', 'Settings'), '/settings/variable/', 'th-list', User::isUser())
             ]),
             'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::hasAccess(5000, 'HR'), [

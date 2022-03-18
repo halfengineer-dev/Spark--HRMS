@@ -315,17 +315,15 @@ class ProfileController extends TConsoleController
         self::log('Packages  Found: ' . $query->count());
         foreach ($query->each() as $employee) {
             $count = $employee->getHealthCards()->count();
-           
+
             $package = $employee->getCurrentPackage();
             if ($package == null) {
-                continue; 
+                continue;
             }
             $package->insurance = $m * $count;
+            $package->calculateInHand();
             $package->updateHistory('Updated Insurance amount');
-            $package->updateAttributes([
-                'insurance'
-            ]);
-               
+            $package->save();
         }
     }
 }

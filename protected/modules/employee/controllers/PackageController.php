@@ -168,10 +168,7 @@ class PackageController extends TController
         if ($model->load($post) && $model->validate()) {
             // if package added by review-report than skip the calculations
             if (! $goal_id) {
-                $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
-                $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity + $model->meal_benefits;
-                $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;
-                $model->in_hand = $model->gross - $model->total;
+                $model->calculateInHand();
             }
             if (! isset($post['update'])) {
                 $model->save();
