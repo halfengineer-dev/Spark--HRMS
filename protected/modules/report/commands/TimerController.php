@@ -62,7 +62,7 @@ class TimerController extends TConsoleController
         ]);
         $toEmails = [
             'pc@toxsltech.com',
-            'qa@toxsltech.com',
+           // 'qa@toxsltech.com',
             'shiv@toxsltech.com'
         ];
         $sub = '[Report]' . " Daily Summary ";
