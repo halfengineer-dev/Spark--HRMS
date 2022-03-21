@@ -80,7 +80,7 @@ function updateEventStatus() {
 					}
 				}
       				});
-      				window.setTimeout(updateEventStatus,500);
+      				window.setTimeout(updateEventStatus,1000);
 
 }
 
