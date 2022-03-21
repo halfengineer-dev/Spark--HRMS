@@ -26,7 +26,7 @@ $config = [
         'module' => 'app\components\commands\ModuleController',
         'user' => 'app\components\commands\UserController',
         'device' => 'app\modules\asset\commands\DeviceController',
-        'email-queue' => 'app\components\commands\EmailQueueController'
+        'email-queue' => 'app\modules\smtp\commands\EmailQueueController'
     ],
     'components' => [
         'urlManager' => [
