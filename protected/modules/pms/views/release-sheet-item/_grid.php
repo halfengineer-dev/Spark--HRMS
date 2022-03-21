@@ -38,11 +38,14 @@ use app\models\User;
                     return isset($data->milestone) ? $data->milestone : '';
                 }
             ],
-            /* [
-				'attribute' => 'platform_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('platform_id');  },
-				],*/
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('platform_id');
+                }
+            ],
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
