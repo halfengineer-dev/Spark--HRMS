@@ -84,6 +84,6 @@ function updateEventStatus() {
 
 }
 
-window.setTimeout(updateEventStatus,1000);
+window.setTimeout(updateEventStatus,5000);
 
 </script>
