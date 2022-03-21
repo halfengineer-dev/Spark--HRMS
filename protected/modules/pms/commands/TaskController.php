@@ -117,6 +117,9 @@ class TaskController extends TConsoleController
                     'milestone_id'
                 ]);
             }
+            else {
+                self::log('Task NOT updating as milestone missing: ' . $task);
+            }
         }
     }
 }
