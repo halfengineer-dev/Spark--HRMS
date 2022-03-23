@@ -65,13 +65,15 @@ $this->params['breadcrumbs'][] = (string) $model;
                             '/file/index',
                             'id' => $model->id
                         ]));
-
-                        if (User::hasRankGreaterThan(9000)) {
-                            $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
-                                ->count() . ']', Url::toRoute([
+                        
+                        $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
+                            ->count() . ']', Url::toRoute([
                                 'milestone/index',
                                 'id' => $model->id
                             ]));
+
+                        if (User::hasRankGreaterThan(9000)) {
+                            
                             if ($model->track_budget) {
                                 $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
                                     ->count() . ']', Url::toRoute([
@@ -137,8 +139,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'id' => $model->id
                         ]));
                         if (User::isAdmin() || User::hasRankGreaterThan(9000)) {
-                            $this->context->addPanelUrl('Rooms', Url::toRoute([
-                                '/pms/project-room/room/',
+                            $this->context->addPanelUrl('Rooms[' . $model->getRooms()
+                                ->count() . ']', Url::toRoute([
+                                '/pms/project-room/room',
                                 'id' => $model->id
                             ]));
                         }
