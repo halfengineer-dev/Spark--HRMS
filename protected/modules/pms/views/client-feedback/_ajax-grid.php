@@ -49,7 +49,7 @@ if (! empty($menu))
                             },
                             'visible' => empty($menu)
                         ],
-                        // 'content:html',
+                        'content:html',
                         [
                             'attribute' => 'state_id',
                             'format' => 'raw',
