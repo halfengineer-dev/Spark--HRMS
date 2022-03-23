@@ -119,6 +119,7 @@ class ProjectRoomController extends TController
         $model = new ProjectRoom();
         $model->loadDefaultValues();
         $model->state_id = ProjectRoom::STATE_ACTIVE;
+        $model->type_id = ProjectRoom::TYPE_UPWORK;
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);

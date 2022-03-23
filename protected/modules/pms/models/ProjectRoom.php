@@ -129,7 +129,8 @@ class ProjectRoom extends \app\components\TActiveRecord
             }
         } else {}
         $rooms = explode('@', $this->room_id);
-        $this->room_id = $rooms[0];
+        $this->title = $this->room_id = $rooms[0];
+
         return parent::beforeValidate();
     }
 
@@ -153,7 +154,9 @@ class ProjectRoom extends \app\components\TActiveRecord
                 [
                     'title',
                     'project_id',
-                    'created_by_id'
+                    'type_id',
+                    'created_by_id',
+                    'room_id'
                 ],
                 'required'
             ],
@@ -169,7 +172,6 @@ class ProjectRoom extends \app\components\TActiveRecord
             [
                 [
                     'created_on',
-                    'room_id'
                 ],
                 'safe'
             ],
