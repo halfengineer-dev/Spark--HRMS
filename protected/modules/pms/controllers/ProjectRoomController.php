@@ -173,7 +173,13 @@ class ProjectRoomController extends TController
         }
         $dataProvider = $searchModel->search($params);
         $this->updateMenuItems($searchModel);
-
+        if (Yii::$app->request->isAjax ) {
+            return $this->renderAjax('_ajax-grid', [
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                'menu' => $this->menu['add']
+            ]);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider

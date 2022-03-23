@@ -128,6 +128,8 @@ class ProjectRoom extends \app\components\TActiveRecord
                 $this->created_by_id = self::getCurrentUser();
             }
         } else {}
+        $rooms = explode('@', $this->room_id);
+        $this->room_id = $rooms[0];
         return parent::beforeValidate();
     }
 
@@ -404,12 +406,21 @@ class ProjectRoom extends \app\components\TActiveRecord
         if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
             return true;
         }
-
-        return User::isUser();
+        if ($this->project->isAllowed()) {
+            return true;
+        }
+        return false;
     }
 
     public function afterSave($insert, $changedAttributes)
     {
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function getUpworkUrl()
+    {
+        $rooms = explode('@', $this->room_id);
+        $room = $rooms[0];
+        return "https://www.upwork.com/messages/rooms/" . $room;
     }
 }

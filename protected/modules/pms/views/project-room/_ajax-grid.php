@@ -14,7 +14,7 @@ use yii\widgets\Pjax;
 
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 
 
@@ -30,15 +30,21 @@ if (! empty($menu))
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'title',
+            /*'title',
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('project_id');
                 }
+            ],*/
+            [
+                'attribute' => 'room_id',
+                'format' => 'url',
+                'value' => function ($data) {
+                    return $data->getUpworkUrl();
+                }
             ],
-            'room_id',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -54,7 +60,7 @@ if (! empty($menu))
                     return $data->getType();
                 }
             ],
-             'created_on:datetime',
+            'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
