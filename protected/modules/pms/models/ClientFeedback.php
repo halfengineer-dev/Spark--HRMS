@@ -339,6 +339,7 @@ class ClientFeedback extends \app\components\TActiveRecord
         $projects = array_keys(self::getProjectOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
+            $model->loadDefaultValues();
             $model->project_id = $projects[rand(0, count($projects) - 1)];
             $model->content = $faker->text;
             $model->state_id = $states[rand(0, count($states) - 1)];

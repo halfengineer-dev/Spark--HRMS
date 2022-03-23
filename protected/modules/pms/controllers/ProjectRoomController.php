@@ -327,7 +327,7 @@ class ProjectRoomController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add',
-                            'id' => $model->project_id
+                            'id' => $model ? $model->project_id : null
                         ]
                         // 'visible' => User::isAdmin ()
                     ];

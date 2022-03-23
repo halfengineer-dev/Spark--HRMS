@@ -651,7 +651,71 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
 
             return self::parsePaypalEmail($email);
         }
+        if (preg_match('/upwork.com$/', $emailID)) {
+
+            self::log(__FUNCTION__ . ' :  :from_email :' . $emailID);
+            if ($emailID == 'donotreply@upwork.com') {
+                return self::parseUpworkPaymentEmail($email, $emailID);
+            }
+            return self::parseUpworkMessageEmail($email, $emailID);
+        }
         return false;
+    }
+
+    public static function parseUpworkMessageEmail($email, $from_email)
+    {
+        $rooms = explode('@', $from_email);
+        $room = $rooms[0];
+        self::log(__FUNCTION__ . ' :  :room :' . $room);
+
+        $dom = new \DOMDocument();
+        @$dom->loadHTML($email->content);
+        $xpath = new \DOMXPath($dom);
+
+        $xpathQuery = '/html/body/table/tbody/tr/td/div/table[1]/tbody/tr/td/table/tbody/tr/td/table/tbody/tr/td/table/tbody/tr[3]';
+
+        $nodes = $xpath->query($xpathQuery);
+        self::log(__FUNCTION__ . ' :count:' . count($nodes));
+        foreach ($nodes as $node) {
+
+            $content = $node->textContent;
+            self::log(__FUNCTION__ . ' :  :content found:' . $content);
+            if (preg_match('/unread/', $email->subject)) {
+                $room = ProjectRoom::find()->where([
+                    'like',
+                    'room_id',
+                    $room
+                ])->one();
+
+                if ($room) {
+                    self::log(__FUNCTION__ . ' :  :room found:' . $room);
+                    $project = $room->project;
+                    $project->updateClientFeedback($content);
+                    self::log(__FUNCTION__ . ' updateClientFeedback:  :saved:' . $project);
+                }
+            }
+        }
+        return true;
+    }
+
+    public static function parseUpworkPaymentEmail($email, $emailID)
+    {
+        $dom = new \DOMDocument();
+        @$dom->loadHTML($email->content);
+
+        $nodes = $dom->getElementsByTagName('a');
+
+        self::log(__FUNCTION__ . ' :nodes:' . count($nodes));
+
+        foreach ($nodes as $node) {
+            self::log(__FUNCTION__ . 'Not matched:' . $node->textContent);
+            if ($node->textContent != 'proposal') {
+
+                continue;
+            }
+        }
+
+        return true;
     }
 
     public static function parsePaypalEmail($email)

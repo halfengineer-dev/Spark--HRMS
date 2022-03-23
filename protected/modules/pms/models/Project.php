@@ -2477,4 +2477,16 @@ class Project extends \app\components\TActiveRecord
         }
         return $totalSize;
     }
+
+    public function updateClientFeedback($content)
+    {
+        $model = new ClientFeedback();
+        $model->loadDefaultValues();
+        $model->project_id = $this->id;
+        $model->content = $content;
+        $model->state_id = ClientFeedback::STATE_ACTIVE;
+        $model->type_id = 0;
+        $model->created_by_id = User::getCurrentUser();
+        return $model->save();
+    }
 }

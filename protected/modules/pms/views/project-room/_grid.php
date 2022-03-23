@@ -1,13 +1,9 @@
 <?php
-use app\components\grid\TGridView;
-use yii\helpers\Html;
-use yii\helpers\Url;
-
-use app\models\User;
-
-use yii\grid\GridView;
-use yii\widgets\Pjax;
 use app\components\MassAction;
+use app\components\grid\TGridView;
+use app\models\User;
+use yii\helpers\Url;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -16,17 +12,7 @@ use app\components\MassAction;
  */
 
 ?>
-<?php
-if (User::isAdmin()) {
-    echo MassAction::widget([
-        'url' => Url::toRoute([
-            'project-room/mass'
-        ]),
-        'grid_id' => 'client-status-grid-view',
-        'pjax_grid_id' => 'client-status-pjax-grid'
-    ]);
-}
-?>
+
 <?php Pjax::begin(['id'=>'project-room-pjax-grid']); ?>
     <?php
 
