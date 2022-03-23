@@ -801,6 +801,13 @@ class Project extends \app\components\TActiveRecord
         return $this->getMeetings()->count();
     }
 
+    public function getRooms()
+    {
+        return $this->hasMany(ProjectRoom::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+
     public function getUnderReview()
     {
         return $this->getTasks()->andWhere([
