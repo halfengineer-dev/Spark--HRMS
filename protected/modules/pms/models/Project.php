@@ -2500,7 +2500,7 @@ class Project extends \app\components\TActiveRecord
             $model->type_id = 0;
             $model->created_by_id = User::getCurrentUser();
         }
-        $model->content .= $content;
+        $model->content .= $content . "\n<br/>";
         return $model->save();
     }
 }
