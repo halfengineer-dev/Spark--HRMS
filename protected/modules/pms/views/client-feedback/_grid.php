@@ -28,7 +28,7 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('project_id');
                 }
             ],
-            /* 'content:html',*/
+             'content:html',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
