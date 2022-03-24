@@ -33,7 +33,7 @@ class Module extends TModule
     // public $defaultRoute = 'test';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'QA'), '#', 'key ', Module::isAdmin(), [
+        return TController::addMenu(\Yii::t('app', 'QMS'), '#', 'key ', Module::isAdmin(), [
             TController::addMenu(\Yii::t('app', 'Home'), '//qa', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Requests'), '//qa/request', 'lock', Module::isAdmin())
         ]);
