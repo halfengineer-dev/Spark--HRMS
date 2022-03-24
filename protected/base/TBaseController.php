@@ -183,7 +183,6 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Permissions'), '//helpdesk/permission/my', 'lock', User::isUser()),
                 self::addMenu(\Yii::t('app', 'WFH Requests'), '//hris/wfh-request/my', 'th-list', User::isUser()),
                 self::addMenu(\Yii::t('app', 'YTD'), '//ytd/investment/my', 'th-list', User::isUser())
-               
             ]),
             'Team' => self::addMenu(Yii::t('app', 'Team'), '#', 'users', User::hasRankGreaterThan(1000), [
                 self::addMenu(Yii::t('app', 'Rejected Project Status'), '//pms/project-status/rejected', 'ban', User::hasRankGreaterThan(9000)),
@@ -242,6 +241,7 @@ abstract class TBaseController extends Controller
             $nav_left['pms'] = self::addMenu(Yii::t('app', 'PMS'), '#', 'bars ', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Home'), '//pms', 'home', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project', 'th', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Client-Feedbacks'), '//pms/client-feedback', 'th', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Tasks'), '//pms/task', 'th', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'My Managed Tasks'), '//pms/task/managed-tasks', 'list-ul', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Meetings'), '//pms/meeting', 'handshake', User::hasRankGreaterThan(9000)),
@@ -408,7 +408,7 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('help')) {
             $nav_left['help'] = \app\modules\help\Module::subNav();
         }
-        
+
         if (yii::$app->hasModule('helpdesk'))
             $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
 
@@ -436,14 +436,14 @@ abstract class TBaseController extends Controller
                 $nav_left['security'] = \app\modules\security\Module::subNav();
             }
         }
-//         if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
+        // if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
 
-//             $this->nav_left = $nav_left[$this->module->id]['items'];
-//             if (! empty($this->nav_left)) {
-//                 $this->nav_left[] = self::addMenu(Yii::t('app', 'Main Menu'), '/', 'lock', User::isUser());
-//                 return $this->nav_left;
-//             }
-//         }
+        // $this->nav_left = $nav_left[$this->module->id]['items'];
+        // if (! empty($this->nav_left)) {
+        // $this->nav_left[] = self::addMenu(Yii::t('app', 'Main Menu'), '/', 'lock', User::isUser());
+        // return $this->nav_left;
+        // }
+        // }
 
         $this->nav_left = $nav_left;
         return $this->nav_left;
