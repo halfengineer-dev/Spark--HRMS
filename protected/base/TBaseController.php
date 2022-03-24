@@ -260,7 +260,7 @@ abstract class TBaseController extends Controller
             ]);
         }
         if (yii::$app->hasModule('qa')) {
-            $nav_left['qa'] = self::addMenu(Yii::t('app', 'QA'), '#', 'check ', User::isUser(), [
+            $nav_left['qa'] = self::addMenu(Yii::t('app', 'QMS'), '#', 'check ', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Home'), '//qa', 'check', User::isUser()),
                 self::addMenu(Yii::t('app', 'All Requests'), '//qa/request/', 'align-left', User::isUser()),
                 self::addMenu(Yii::t('app', 'InReview Requests'), '//qa/request/inreview', 'list-ul', User::hasRankGreaterThan(5000)),
