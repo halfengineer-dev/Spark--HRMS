@@ -51,8 +51,8 @@ class ClientFeedback extends \app\components\TActiveRecord
     {
         return [
             self::STATE_INACTIVE => "New",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_ACTIVE => "Read",
+            self::STATE_DELETED => "Completed"
         ];
     }
 
@@ -78,8 +78,8 @@ class ClientFeedback extends \app\components\TActiveRecord
     {
         return [
             self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_ACTIVE => "MarkRead",
+            self::STATE_DELETED => "Complete"
         ];
     }
 
