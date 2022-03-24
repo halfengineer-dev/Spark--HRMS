@@ -2490,7 +2490,7 @@ class Project extends \app\components\TActiveRecord
         $model = ClientFeedback::find()->where([
             'DATE(created_on)' => date('Y-m-d'),
             'state_id' => ClientFeedback::STATE_INACTIVE
-        ]);
+        ])->one();
         if ($model == null) {
             $model = new ClientFeedback();
             $model->loadDefaultValues();
