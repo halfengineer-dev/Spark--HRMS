@@ -220,6 +220,13 @@ class Vendor extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'full_name'
+                ],
+                'filter',
+                'filter' => 'ucwords'
+            ],
+            [
+                [
                     'email'
                 ],
                 'email'
@@ -302,7 +309,7 @@ class Vendor extends \app\components\TActiveRecord
             'account' => 'bank_account'
         ]);
     }
-    
+
     public function getExpenses()
     {
         return $this->hasMany(Expense::className(), [
@@ -330,7 +337,7 @@ class Vendor extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-    
+
     public static function getHasOneRelations()
     {
         $relations = [];

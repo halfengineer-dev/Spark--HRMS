@@ -1115,10 +1115,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                     'full_name'
                 ],
                 'filter',
-                'filter' => function ($data) {
-                    return ucwords($data);
-                }
+                'filter' => 'ucwords'
             ],
+
             [
                 [
                     'search',
