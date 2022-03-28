@@ -217,7 +217,8 @@ class Project extends \app\components\TActiveRecord
     public function getProjectPlatformsList()
     {
         $html = '';
-        foreach ($this->projectPlatforms as $pl) {
+        $query = $this->getProjectPlatforms()->active();
+        foreach ($query->each() as $pl) {
             $html .= $pl->type->getTitleBadge();
         }
         return $html;
