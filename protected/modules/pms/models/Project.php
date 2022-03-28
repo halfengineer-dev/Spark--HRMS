@@ -1325,7 +1325,7 @@ class Project extends \app\components\TActiveRecord
                     $this->actual_end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_DEV:
-                    if ($this->git_enabled && $this->getApprovedAgreements()->count() == 0) {
+                    if ($this->git_enabled && $this->track_budget && $this->getApprovedAgreements()->count() == 0) {
                         \Yii::$app->session->setFlash('danger', 'You cannot move project to In-Progress State.!!!');
                         return false;
                     }
