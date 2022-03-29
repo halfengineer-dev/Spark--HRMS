@@ -316,7 +316,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Designations'), '//employee/designation', 'user-plus', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Vehicles'), '//employee/vehicle', 'car', User::hasDepartment("HR") || User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'WFH Requests'), '//hris/wfh-request', 'th-list', User::hasRankGreaterThan(5000)),
+                self::addMenu(Yii::t('app', 'WFH Requests'), '//hris/wfh-request', 'th-list', User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Roasters'), '//employee/roaster', 'file-text-o', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Awards'), '//employee/award/index', 'trophy', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Award Events'), '//employee/award-event/index', 'trophy', User::hasDepartment("HR")),
@@ -334,7 +334,9 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Claims'), '//hris/claim', 'check', ! User::isGuest()),
                 self::addMenu(Yii::t('app', 'Insurance Users'), '//employee/package/insurance-users', 'money', User::hasAccess(1000, 'HR')),
                 self::addMenu(Yii::t('app', 'Fine'), '//hris/fine', 'circle-thin', ! User::isGuest()),
-                self::addMenu(Yii::t('app', 'Categories'), '//announcement/category', 'list-ul', User::isAdmin())
+                self::addMenu(Yii::t('app', 'Categories'), '//announcement/category', 'list-ul', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Policies'), '//policy', 'trophy', ! User::isGuest()),
+                self::addMenu(Yii::t('app', 'Processes'), '//policy/process', 'trophy', ! User::isGuest())
             ]);
         }
 
