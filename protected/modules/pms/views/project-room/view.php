@@ -9,13 +9,16 @@ $this->params['breadcrumbs'][] = [
         '/pms'
     ]
 ];
+
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Project Rooms'),
     'url' => [
         'index'
     ]
 ];
+
 $this->params['breadcrumbs'][] = (string) $model;
+
 ?>
 <div class="wrapper">
 	<div class="card">
@@ -31,14 +34,18 @@ $this->params['breadcrumbs'][] = (string) $model;
             'model' => $model,
             'attributes' => [
                 'id',
-                'title',
+                // 'title',
 
                 [
                     'attribute' => 'project_id',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('project_id',true)
+                    'value' => $model->getRelatedDataLink('project_id', true)
                 ],
-                'room_id',
+                [
+                    'attribute' => 'room_id',
+                    'format' => 'url',
+                    'value' => $model->getUpworkUrl()
+                ],
                 [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
