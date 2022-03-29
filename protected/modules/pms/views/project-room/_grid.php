@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'project-room-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'project-room-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -24,7 +24,7 @@ echo TGridView::widget([
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'title',
+            // 'title',
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
@@ -32,7 +32,13 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('project_id');
                 }
             ],
-            'room_id',
+            [
+                'attribute' => 'room_id',
+                'format' => 'url',
+                'value' => function ($data) {
+                    return $data->getUpworkUrl();
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
