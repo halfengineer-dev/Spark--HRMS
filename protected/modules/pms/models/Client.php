@@ -675,7 +675,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         $xpathQuery = '/html/body/table/tbody/tr/td/div/table[1]/tbody/tr/td/table/tbody/tr/td/table/tbody/tr/td/table/tbody/tr[3]';
 
         $nodes = $xpath->query($xpathQuery);
-        self::log(__FUNCTION__ . ' :count:' . count($nodes));
+        self::log(__FUNCTION__ . ' :count:' . $nodes->count());
         foreach ($nodes as $node) {
 
             $content = $node->textContent;
