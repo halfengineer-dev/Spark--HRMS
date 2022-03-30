@@ -31,7 +31,7 @@ use app\modules\pms\models\Invoice;
             'id',
             [
 
-                'attribute' => 'amountCurrency',
+                'attribute' => 'amount',
                 'format' => 'raw',
                 'footer' => Invoice::getTotalAmount($dataProvider->query)
             ],
@@ -50,9 +50,9 @@ use app\modules\pms\models\Invoice;
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                return $data->getType();
+                    return $data->getType();
                 }
-                ],
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
