@@ -25,7 +25,7 @@ class Invoice extends InvoiceModel
             [
                 [
                     'id',
-                    'amount',
+
                     'currency_type_id',
                     'gst',
                     'transaction_type_id',
@@ -38,6 +38,7 @@ class Invoice extends InvoiceModel
             ],
             [
                 [
+                    'amount',
                     'client_id',
                     'created_by_id',
                     'transaction'
@@ -106,7 +107,7 @@ class Invoice extends InvoiceModel
         }
 
         $query->andFilterWhere([
-            'i.amount' => $this->amount,
+            // 'i.amount' => $this->amount,
             'i.currency_type_id' => $this->currency_type_id,
             'i.gst' => $this->gst,
             'i.transaction_type_id' => $this->transaction_type_id,
@@ -115,7 +116,7 @@ class Invoice extends InvoiceModel
             'i.milestone_id' => $this->milestone_id,
             'i.company_id' => $this->company_id
         ]);
-
+        $query->andFilterCompare('i.amount', $this->amount);
         $query->andFilterWhere([
             'like',
             'i.id',
