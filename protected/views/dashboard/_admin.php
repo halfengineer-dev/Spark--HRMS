@@ -8,7 +8,7 @@ echo TBaseDashBox::widget([
     'items' => [
         [
             'url' => Url::toRoute([
-                '/email-queue'
+                '/smtp/email-queue'
             ]),
 
             'data' => EmailQueue::findActive(0)->count(),
