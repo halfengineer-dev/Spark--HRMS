@@ -34,7 +34,7 @@ class Report extends TBaseWidget
             }
         }
         $this->visible = false;
-        if ($this->project->isActive()) {
+        if ($this->project->isActive() && $this->project->track_budget) {
             $this->reportsQuery = $this->project->getProjectReportsInLast15Days();
             $this->visible = $this->reportsQuery->count() == 0;
         }
