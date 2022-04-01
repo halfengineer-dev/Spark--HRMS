@@ -16,25 +16,6 @@ use app\modules\pms\models\Client;
 class EmailQueue extends \app\modules\smtp\models\EmailQueue
 {
 
-    public static function add($args = [], $trySendNow = true)
-    {
-        $mail = parent::add($args, false);
-
-        return $mail;
-    }
-
-    public function sendNow()
-    {
-        if (parent::sendNow()) {
-            if ($this->state_id == self::STATE_SENT) {
-                // Delete emails alreday sent
-                self::log('Deleting email already sent');
-                return $this->delete();
-            }
-        }
-        return false;
-    }
-
     /**
      *
      * @param
