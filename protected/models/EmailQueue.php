@@ -7,13 +7,14 @@
 namespace app\models;
 
 use app\modules\pms\models\Client;
+use app\modules\smtp\models\EmailQueue as SmtpEmailQueue;
 
 /**
  *
  * @inheritdoc
  *
  */
-class EmailQueue extends \app\modules\smtp\models\EmailQueue
+class EmailQueue extends SmtpEmailQueue
 {
 
     /**
