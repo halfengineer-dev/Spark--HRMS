@@ -12,7 +12,7 @@ DROP TABLE IF EXISTS `tbl_attendance_access_card`;
 CREATE TABLE IF NOT EXISTS `tbl_attendance_access_card` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL DEFAULT '0',
-  `card_id` varchar(30) COLLATE utf8_unicode_ci NOT NULL,
+  `card_id` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
   `issue_date` date NOT NULL,
   `valid_till` date NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_access_card` (
   PRIMARY KEY (`id`),
   KEY `fk_attendance_access_card_user_id` (`user_id`),
   CONSTRAINT `fk_attendance_access_card_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -46,13 +46,13 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_record` (
   `created_by_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),
   INDEX(`state_id`),
-  INDEX(`day
+  INDEX(`day`),
   INDEX(`work_type_id`),
   KEY `fk_attendance_record_user` (`user_id`),
   KEY `fk_attendance_record_created_by` (`created_by_id`),
   CONSTRAINT `fk_attendance_record_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_attendance_record_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_attendance_event`
@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_event` (
   KEY `fk_attendance_event_created_by` (`created_by_id`),
   CONSTRAINT `fk_attendance_event_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_attendance_event_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 DROP TABLE IF EXISTS `tbl_attendance_holiday`;
@@ -98,29 +98,29 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_holiday` (
 DROP TABLE IF EXISTS `tbl_attendance_leave_request`;
 CREATE TABLE IF NOT EXISTS `tbl_attendance_leave_request` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `start_date` text COLLATE utf8_unicode_ci NOT NULL,
+  `start_date` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `end_date` datetime DEFAULT NULL,
   `is_halfday` tinyint(1) NOT NULL DEFAULT '0',
   `is_shortleave` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
-  `description` text COLLATE utf8_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
    PRIMARY KEY (`id`),
   KEY `fk_attendance_leave_created_by` (`created_by_id`),
   CONSTRAINT `fk_attendance_leave_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DROP TABLE IF EXISTS `tbl_attendance_machine`;
 CREATE TABLE IF NOT EXISTS `tbl_attendance_machine` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `gate_no` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) NOT NULL,
-  `ip_address` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `message` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `unique_id` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `ip_address` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `message` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `unique_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
@@ -132,7 +132,7 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_machine` (
   INDEX(`created_by_id`),
   KEY `fk_attendance_machine_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_attendance_machine_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
