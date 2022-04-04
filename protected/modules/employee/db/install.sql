@@ -20,7 +20,7 @@ SET SQL_QUOTE_SHOW_CREATE = 1;
 DROP TABLE IF EXISTS `tbl_employee_designation`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_designation` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) DEFAULT NULL,
@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_designation` (
   KEY `title` (`title`(255)),
   KEY `fk_employee_designation_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_employee_designation_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -40,23 +40,23 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_designation` (
 DROP TABLE IF EXISTS `tbl_employee_profile`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_profile` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `full_name` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
+  `full_name` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
   `designation_id` int(11) NOT NULL,
-  `job_description` text COLLATE utf8_unicode_ci NOT NULL,
+  `job_description` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `joining_date` date NOT NULL,
-  `emp_code` varchar(32) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `profile_image` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `contact_no` varchar(20) COLLATE utf8_unicode_ci NOT NULL,
-  `private_email` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `emp_code` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `profile_image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `contact_no` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `private_email` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `date_of_birth` date NOT NULL,
   `gender_type_id` int(11) NOT NULL,
   `matrial_type_id` int(11) NOT NULL,
   `notice_period_days` int(11) NOT NULL DEFAULT '60',
   `exit_date` date DEFAULT NULL,
-  `alternate_contact` varchar(20) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `alternate_contact` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `time_tracking_required` int(11) NOT NULL DEFAULT '1',
   `working_in_night_shift` tinyint(1) DEFAULT '0',
-  `working_hours` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
+  `working_hours` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
   `resume_id` int(11) DEFAULT NULL,
   `probation_till` date DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_profile` (
   CONSTRAINT `fk_employee_profile_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`),
   CONSTRAINT `fk_employee_profile_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_profile_designation_id` FOREIGN KEY (`designation_id`) REFERENCES `tbl_employee_designation` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -83,12 +83,12 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_profile` (
 DROP TABLE IF EXISTS `tbl_employee_identity`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_identity` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `adhaar_number` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `contact_no` varchar(20) COLLATE utf8_unicode_ci NOT NULL,
-  `passport_no` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `pan_number` varchar(256) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `epf_number` varchar(256) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `esi_number` varchar(256) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `adhaar_number` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `contact_no` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `passport_no` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `pan_number` varchar(256) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `epf_number` varchar(256) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `esi_number` varchar(256) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
@@ -99,7 +99,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_identity` (
   KEY `fk_employee_identity_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_employee_identity_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_identity_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -111,9 +111,9 @@ DROP TABLE IF EXISTS `tbl_employee_vehicle`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_vehicle` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
-  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `vehicle_no` varchar(256) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `description` text COLLATE utf8_unicode_ci DEFAULT NULL,
+  `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `vehicle_no` varchar(256) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) NOT NULL,
   `parking_slot_id` int(11) NOT NULL DEFAULT '0',
@@ -129,7 +129,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_vehicle` (
   CONSTRAINT `fk_employee_vehicle_created_by_id` FOREIGN KEY (`created_by_id`)   REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_vehicle_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_vehicle_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -140,12 +140,12 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_vehicle` (
 DROP TABLE IF EXISTS `tbl_employee_health_card`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_health_card` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `card` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `company` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `card` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `company` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `expiring_on` date DEFAULT NULL,
-  `relation` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `insured_name` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `description` text COLLATE utf8_unicode_ci DEFAULT NULL,
+  `relation` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `insured_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
@@ -156,7 +156,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_health_card` (
   KEY `fk_employee_health_card_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_employee_health_card_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_health_card_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -168,13 +168,13 @@ DROP TABLE IF EXISTS `tbl_employee_fitness`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_fitness` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `blood_group` int(11) DEFAULT NULL,
-  `allergic_to` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `bp` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `sugar` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `eyesight_left` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `eyesight_right` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `disability` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `major_illness` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `allergic_to` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `bp` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `sugar` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `eyesight_left` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `eyesight_right` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `disability` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `major_illness` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,
@@ -185,7 +185,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_fitness` (
   KEY `fk_employee_fitness_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_employee_fitness_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_fitness_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -198,12 +198,12 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_address` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
-  `address1` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `address2` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `address3` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `city` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `state` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `country` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `address1` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address2` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address3` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `city` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `state` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `pin_code` int(10) NOT NULL,
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
@@ -213,7 +213,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_address` (
   KEY `fk_employee_address_employee_id` (`employee_id`),
   CONSTRAINT `fk_employee_address_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_address_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -224,13 +224,13 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_address` (
 DROP TABLE IF EXISTS `tbl_employee_attributes`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_attributes` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `activities` varchar(1024) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `hobbies` varchar(1024) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `intrests` varchar(1024) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `positive_strenghts` varchar(1024) COLLATE utf8_unicode_ci NOT NULL,
-  `negative_strengths` varchar(1024) COLLATE utf8_unicode_ci NOT NULL,
-  `achivements` varchar(1024) COLLATE utf8_unicode_ci NOT NULL,
-  `goal_in_life` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `activities` varchar(1024) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `hobbies` varchar(1024) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `intrests` varchar(1024) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `positive_strenghts` varchar(1024) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `negative_strengths` varchar(1024) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `achivements` varchar(1024) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `goal_in_life` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
@@ -241,7 +241,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_attributes` (
   KEY `fk_employee_attributes_employee_id` (`employee_id`),
   CONSTRAINT `fk_employee_attributes_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_attributes_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -252,10 +252,10 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_attributes` (
 DROP TABLE IF EXISTS `tbl_employee_bank`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_bank` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `account` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `passbook_name` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `ifsc_no` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `name` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `account` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `passbook_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ifsc_no` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
@@ -266,7 +266,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_bank` (
   KEY `fk_employee_bank_employee_id` (`employee_id`),
   CONSTRAINT `fk_employee_bank_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_bank_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -277,12 +277,12 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_bank` (
 DROP TABLE IF EXISTS `tbl_employee_education`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_education` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `course` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `institute` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `university` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `marks` varchar(128) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `course` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `institute` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `university` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `marks` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `stream` int(11) DEFAULT NULL,
-  `remark` text COLLATE utf8_unicode_ci,
+  `remark` text COLLATE utf8mb4_unicode_ci,
   `start_date` date DEFAULT NULL,
   `end_date` date DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
@@ -295,7 +295,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_education` (
   KEY `fk_employee_education_employee_id` (`employee_id`),
   CONSTRAINT `fk_employee_education_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_education_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -306,10 +306,10 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_education` (
 DROP TABLE IF EXISTS `tbl_employee_family`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_family` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `full_name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `relation` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `contact` varchar(128) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `address` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `full_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `relation` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `contact` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `emergency` tinyint(1) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
@@ -321,7 +321,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_family` (
   KEY `fk_employee_family_employee_id` (`employee_id`),
   CONSTRAINT `fk_employee_family_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_family_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -332,11 +332,11 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_family` (
 DROP TABLE IF EXISTS `tbl_employee_reference`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_reference` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `company` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `designation` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `contact` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `relation` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `company` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `designation` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `contact` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `relation` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
@@ -347,7 +347,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_reference` (
   KEY `fk_employee_reference_employee_id` (`employee_id`),
   CONSTRAINT `fk_employee_reference_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_reference_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -358,8 +358,8 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_reference` (
 DROP TABLE IF EXISTS `tbl_employee_document`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_document` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `content` text COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
@@ -370,7 +370,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_document` (
   KEY `fk_employee_document_employee_id` (`employee_id`),
   CONSTRAINT `fk_employee_document_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_document_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -381,14 +381,14 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_document` (
 DROP TABLE IF EXISTS `tbl_employee_work_history`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_work_history` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `company_name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `company_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `is_current_job` tinyint(1) NOT NULL DEFAULT '0',
-  `designation` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `designation` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `relieving_type_id` int(11) NOT NULL,
-  `salary` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `work_description` text COLLATE utf8_unicode_ci,
-  `projects_done` text COLLATE utf8_unicode_ci,
-  `leaving_reason` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `salary` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `work_description` text COLLATE utf8mb4_unicode_ci,
+  `projects_done` text COLLATE utf8mb4_unicode_ci,
+  `leaving_reason` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `start_date` date DEFAULT NULL,
   `end_date` date DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
@@ -401,7 +401,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_work_history` (
   KEY `fk_employee_work_history_employee_id` (`employee_id`),
   CONSTRAINT `fk_employee_work_history_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_work_history_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -412,19 +412,19 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_work_history` (
 DROP TABLE IF EXISTS `tbl_employee_relieve`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_relieve` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
   `employee_id` int(11) NOT NULL,
   `submit_date` date NOT NULL,
-  `reason` text COLLATE utf8_unicode_ci NOT NULL,
+  `reason` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `last_working_date` date NOT NULL,
   `settlement_date` date NOT NULL,
-  `settlement_amount` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `settlement_mode` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `reference_no` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `clearance_list` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `settlement_amount` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `settlement_mode` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `reference_no` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `clearance_list` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
-  `conclusion` text COLLATE utf8_unicode_ci NOT NULL,
+  `conclusion` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
@@ -433,7 +433,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_relieve` (
   KEY `fk_employee_relieve_employee_id` (`employee_id`),
   CONSTRAINT `fk_employee_relieve_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_relieve_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -444,7 +444,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_relieve` (
 DROP TABLE IF EXISTS `tbl_employee_award_type`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_award_type` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,
@@ -453,7 +453,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_award_type` (
   KEY `title` (`title`),
   KEY `fk_employee_award_type_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_employee_award_type_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -464,14 +464,14 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_award_type` (
 DROP TABLE IF EXISTS `tbl_employee_award`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_award` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `content` text COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `employee_id` int(11) NOT NULL,
-  `amount` varchar(128) COLLATE utf8_unicode_ci NOT NULL DEFAULT '0',
+  `amount` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `period_id` int(11) NOT NULL DEFAULT '0',
-  `remark` text COLLATE utf8_unicode_ci,
+  `remark` text COLLATE utf8mb4_unicode_ci,
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
@@ -482,7 +482,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_award` (
   CONSTRAINT `fk_employee_award_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_award_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`),
   CONSTRAINT `fk_employee_award_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_employee_award_type` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -493,13 +493,13 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_award` (
 DROP TABLE IF EXISTS `tbl_employee_warning`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_warning` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `content` text COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `employee_id` int(11) NOT NULL,
   `end_date` datetime DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
-  `remark` text COLLATE utf8_unicode_ci,
+  `remark` text COLLATE utf8mb4_unicode_ci,
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
@@ -508,7 +508,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_warning` (
   KEY `fk_employee_warning_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_employee_warning_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_warning_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -532,7 +532,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_skill` (
   CONSTRAINT `fk_employee_skill_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_skill_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`),
   CONSTRAINT `fk_employee_skill_skill_id` FOREIGN KEY (`skill_id`) REFERENCES `tbl_skill` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -569,7 +569,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_roaster` (
   CONSTRAINT `fk_employee_roaster_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
     CONSTRAINT `fk_employee_roaster_manager` FOREIGN KEY (`manager_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_roaster_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 
@@ -612,7 +612,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_package` (
   KEY `fk_employee_package_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_employee_package_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_package_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 
@@ -622,8 +622,8 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_package` (
 DROP TABLE IF EXISTS `tbl_employee_template`;
 CREATE TABLE `tbl_employee_template` (
 `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `content` text COLLATE utf8_unicode_ci,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `content` text COLLATE utf8mb4_unicode_ci,
   `company_id` int(11) DEFAULT NULL,
   `type_id` int(11) NOT NULL,
   `state_id` int(11) NOT NULL,
@@ -637,7 +637,7 @@ INDEX(`created_on`),
 INDEX(`created_by_id`),
  KEY `fk_employee_template_created_by_id` (`created_by_id`),
  CONSTRAINT `fk_employee_template_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 
@@ -647,11 +647,11 @@ INDEX(`created_by_id`),
 DROP TABLE IF EXISTS `tbl_employee_bond`;
 CREATE TABLE `tbl_employee_bond` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `amount` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
+  `amount` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
   `valid_till` datetime NOT NULL,
-  `cheque_no` varchar(128) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `terms` text COLLATE utf8_unicode_ci DEFAULT NULL,
-  `document_file` varchar(128) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `cheque_no` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `terms` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `document_file` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `employee_id` int(11) NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT 0,
   `state_id` int(11) NOT NULL DEFAULT 0,
@@ -666,7 +666,7 @@ INDEX(`created_by_id`),
  KEY `fk_employee_bond_created_by_id` (`created_by_id`),
  CONSTRAINT `fk_employee_bond_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
  CONSTRAINT `fk_employee_bond_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 
@@ -687,7 +687,7 @@ INDEX(`created_on`),
 INDEX(`created_by_id`),
  KEY `fk_employee_award_event_created_by_id` (`created_by_id`),
  CONSTRAINT `fk_employee_award_event_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -707,7 +707,7 @@ CREATE TABLE `tbl_employee_award_nominee` (
   `overall_rating` int(11) NOT NULL DEFAULT '0', /* calculated rating (attendance + review_rating)*/
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
-  `remark` text COLLATE utf8_unicode_ci DEFAULT NULL,
+  `remark` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
  PRIMARY KEY (`id`),
@@ -728,7 +728,7 @@ INDEX(`created_by_id`),
  CONSTRAINT `fk_employee_award_nominee_recommended_by_id` FOREIGN KEY (`recommended_by_id`) REFERENCES `tbl_employee_profile` (`id`),
  CONSTRAINT `fk_employee_award_nominee_event_id` FOREIGN KEY (`event_id`) REFERENCES `tbl_employee_award_event` (`id`),
  CONSTRAINT `fk_employee_award_nominee_award_type_id` FOREIGN KEY (`award_type_id`) REFERENCES `tbl_employee_award_type` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_employee_bonus`
@@ -737,11 +737,11 @@ DROP TABLE IF EXISTS `tbl_employee_bonus`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_bonus` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `year` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ob_amount` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `pb_amount` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `total_bonus_amount` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `paid_bonus_amount` varchar(128) COLLATE utf8_unicode_ci DEFAULT '0',
-  `install_amount` varchar(128) COLLATE utf8_unicode_ci DEFAULT '0',
+  `ob_amount` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `pb_amount` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `total_bonus_amount` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `paid_bonus_amount` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT '0',
+  `install_amount` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `employee_id` int(11) NOT NULL,
@@ -752,7 +752,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_bonus` (
   KEY `fk_employee_bonus_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_employee_bonus_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_bonus_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 COMMIT;
 -- -------------------------------------------
