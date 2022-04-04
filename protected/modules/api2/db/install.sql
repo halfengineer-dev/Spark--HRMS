@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS `tbl_api_device_detail` (
   PRIMARY KEY (`id`),
   KEY `fk_api_device_detail_create_user` (`created_by_id`),
   CONSTRAINT `fk_api_device_detail_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 -- -------------------------------------------
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
