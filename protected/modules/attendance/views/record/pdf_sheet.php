@@ -10,10 +10,10 @@ use app\modules\attendance\models\LeaveRequest;
 	
 		<table align="center" width="100%" border="1" cellspacing="0" cellpadding="5px" class="table-bordered">
 			<tr bgcolor="#ccc">
-				<td colspan="6" width="100%" style="text-align:center;"><b> <?php echo $company->legal_name; ?> </b></td>
+				<td colspan="7" width="100%" style="text-align:center;"><b> <?php echo $company->legal_name; ?> </b></td>
 			</tr>
 			<tr bgcolor="#ccc">
-				<td colspan="6" width="100%" style="text-align:center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('l',strtotime($date))." )";?></b></td>
+				<td colspan="7" width="100%" style="text-align:center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('l',strtotime($date))." )";?></b></td>
 			</tr>
 			<tr align="center">
 				<td class="subheading centertxt" width="15%">User ID</td>
@@ -22,6 +22,7 @@ use app\modules\attendance\models\LeaveRequest;
 				<td class="subheading centertxt" width="15%">Signature</td>
 				<td class="subheading centertxt" width="15%">Time Out</td>
 				<td class="subheading centertxt" width="15%">Signature</td>
+				<td class="subheading centertxt" width="20%">Shift</td>
 			</tr>
 			<?php foreach($users->each() as $user) {
 			    if($user->role_id != 0){
@@ -48,6 +49,7 @@ use app\modules\attendance\models\LeaveRequest;
 				<td class="centertxt"><?php echo $leave; ?></td>
 				<td class="centertxt"><?php echo $leave; ?></td>
 				<td class="centertxt"><?php echo $leave; ?></td>
+				<td class="centertxt"><?php echo $user->profile->getWorkingHours(); ?></td>
 			</tr>
 			<?php } } 
 			

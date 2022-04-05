@@ -74,10 +74,10 @@ echo Html::button('OK', [
 								<table align="center" width="100%" border="1" cellspacing="0"
 									cellpadding="5px" class="table table-bordered">
 									<tr bgcolor="#ccc">
-										<td colspan="6" class="text-center"><b> <?php echo $company->legal_name; ?> </b></td>
+										<td colspan="7" class="text-center"><b> <?php echo $company->legal_name; ?> </b></td>
 									</tr>
 									<tr bgcolor="#ccc">
-										<td colspan="6" class="text-center"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('l',strtotime($date))." )";?></b></td>
+										<td colspan="7" class="text-center"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('l',strtotime($date))." )";?></b></td>
 									</tr>
 									<tr>
 										<th class="subheading">User ID</th>
@@ -86,6 +86,7 @@ echo Html::button('OK', [
 										<th class="subheading">Signature</th>
 										<th class="subheading">Time Out</th>
 										<th class="subheading">Signature</th>
+										<th class="subheading">Shift</th>
 									</tr>
 			<?php
 
@@ -113,6 +114,7 @@ foreach ($users->each() as $user) {
 										<td><?php echo $leave; ?></td>
 										<td><?php echo $leave; ?></td>
 										<td><?php echo $leave; ?></td>
+										<td><?php echo $user->profile->getWorkingHours(); ?></td>
 									</tr>
 									
 			<?php
