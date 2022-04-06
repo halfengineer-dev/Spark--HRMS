@@ -37,6 +37,8 @@ use app\modules\gitlab\models\Merge;
 class ReleaseSheetItem extends \app\components\TActiveRecord
 {
 
+    public $status;
+    
     const TYPE_MEDIUM = 0;
 
     const TYPE_CRITICAL = 1;
@@ -49,6 +51,11 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     public static function getPlatformOptions()
     {
         return self::listData(Platform::find()->all());
+    }
+    
+    public static function getProjectStateOptions()
+    {
+        return Project::getStateOptions();
     }
 
     public static function getTypeOptions()
@@ -172,7 +179,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'client_date'
+                    'client_date',
+                    'status'
                 ],
                 'safe'
             ],
@@ -247,6 +255,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'milestone_id' => Yii::t('app', 'Milestone'),
             'platform_id' => Yii::t('app', 'Platform'),
             'type_id' => Yii::t('app', 'Type'),
+            'status' => Yii::t('app', 'Project State'),
             'state_id' => Yii::t('app', 'State'),
             'comment' => Yii::t('app', 'Comment'),
             'release_date' => Yii::t('app', 'Release Date'),

@@ -15,7 +15,6 @@ $this->params['breadcrumbs'][] = [
     ]
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
-;
 ?>
 <div class="wrapper">
 	<div class="card">
