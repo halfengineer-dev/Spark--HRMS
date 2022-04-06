@@ -746,7 +746,7 @@ class Profile extends \app\components\TActiveRecord
     {
         $roaster = $this->getCurrentRoaster(false);
         if ($roaster) {
-            return $roaster->start_time . '-' . $roaster->end_time;
+            return date("h:i A", strtotime($roaster->start_time)) . ' - ' . date("h:i A", strtotime($roaster->end_time));
         }
         return false;
     }

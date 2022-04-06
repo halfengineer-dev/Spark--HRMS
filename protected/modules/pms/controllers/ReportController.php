@@ -900,6 +900,10 @@ class ReportController extends TController
         ]);
         $users = [];
         $finalUsers = [];
+        
+        if(empty($maxhours)){
+            $maxhours = 8;
+        }
 
         foreach ($projects->each() as $project) {
             // getting unique team-users of each project

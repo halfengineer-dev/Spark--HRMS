@@ -26,6 +26,7 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
      *
      * @inheritdoc
      */
+
     public function rules()
     {
         return [
@@ -53,7 +54,8 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
                     'client_date',
                     'project_id',
                     'platform_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'status'
                 ],
                 'safe'
             ]
@@ -132,6 +134,11 @@ class ReleaseSheetItem extends ReleaseSheetItemModel
             'like',
             'r.client_date',
             $this->client_date
+        ])
+            ->andFilterWhere([
+            'like',
+            'p.state_id',
+            $this->status
         ]);
         if (is_numeric($this->project_id)) {
             $query->andFilterWhere([

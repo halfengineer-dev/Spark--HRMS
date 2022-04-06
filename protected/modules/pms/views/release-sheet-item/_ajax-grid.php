@@ -43,6 +43,14 @@ if (! empty($menu))
                     return $data->getRelatedDataLink('project_id');
                 }
             ],
+            [
+                'attribute' => 'status',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getProjectStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->project->getState();
+                }
+            ],
             /* 'milestone_id',*/
             [
                 'attribute' => 'platform_id',
@@ -90,12 +98,12 @@ if (! empty($menu))
             ],
 
             'comment:html',
-            [
-                'label' => 'Release Date',
-                'value' => function ($data) {
-                    return $data->release_date;
-                }
-            ],
+            // [
+            // 'label' => 'Release Date',
+            // 'value' => function ($data) {
+            // return $data->release_date;
+            // }
+            // ],
             [
                 'label' => 'Last Release',
                 'value' => function ($data) {

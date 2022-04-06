@@ -12,18 +12,18 @@ use yii\helpers\Url;
 
 				<div class="card">
 					<div class="card-body">
-					<div class="row">
-					<div class="col-md-4">
+						<div class="row">
+							<div class="col-md-4">
 					<?php
 
-$form = TActiveForm::begin([
-    'options'=>[
-        'class'=>'row'
-    ],
-    'id' => 'template-form',
-    'method' => 'GET'
-]);
-?>
+    $form = TActiveForm::begin([
+        'options' => [
+            'class' => 'row'
+        ],
+        'id' => 'template-form',
+        'method' => 'GET'
+    ]);
+    ?>
 <div class="col-md-10">
 <?php
 echo $form->field($model, 'day')
@@ -36,10 +36,11 @@ echo $form->field($model, 'day')
         'changeYear' => true
     ]
 ])
-    ->label('Date');?>
+    ->label('Date');
+?>
 </div>
-<div class="col-md-2">
-  <?php 
+								<div class="col-md-2">
+  <?php
 
 echo Html::button('OK', [
     'class' => 'btn-success btn btn-sm mt-4',
@@ -52,15 +53,16 @@ echo Html::button('OK', [
 </div>
   <?php TActiveForm::end(); ?>
 					</div>
-					<div class="col-md-4 pl-0">
-					  <a href="<?php echo Url::toRoute(['download-pdf','date'=>$date,'id'=> $company->id])?>"
-							class="btn btn-success vd_btn btn-sm text-success mt-4">
-							<i class="fa fa-download append-icon"></i> PDF
-						</a>
-					</div>
-					</div>
+							<div class="col-md-4 pl-0">
+								<a
+									href="<?php echo Url::toRoute(['download-pdf','date'=>$date,'id'=> $company->id])?>"
+									class="btn btn-success vd_btn btn-sm text-success mt-4"> <i
+									class="fa fa-download append-icon"></i> PDF
+								</a>
+							</div>
+						</div>
 
-      
+
 					</div>
 				</div>
 
@@ -74,18 +76,20 @@ echo Html::button('OK', [
 								<table align="center" width="100%" border="1" cellspacing="0"
 									cellpadding="5px" class="table table-bordered">
 									<tr bgcolor="#ccc">
-										<td colspan="6" class="text-center"><b> <?php echo $company->legal_name; ?> </b></td>
+										<td colspan="7" class="text-center"><b> <?php echo $company->legal_name; ?> </b></td>
 									</tr>
 									<tr bgcolor="#ccc">
-										<td colspan="6" class="text-center"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('l',strtotime($date))." )";?></b></td>
+										<td colspan="7" class="text-center"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('l',strtotime($date))." )";?></b></td>
 									</tr>
 									<tr>
-										<th class="subheading">User ID</th>
-										<th class="subheading">Name</th>
-										<th class="subheading">Time In</th>
-										<th class="subheading">Signature</th>
-										<th class="subheading">Time Out</th>
-										<th class="subheading">Signature</th>
+										<th class="subheading" style="padding: 0.5rem">User ID</th>
+										<th class="subheading" style="padding: 0.5rem">Name</th>
+										<th class="subheading" style="padding: 0.5rem" width="15%">Shift</th>
+										<th class="subheading" style="padding: 0.5rem">Time In</th>
+										<th class="subheading" style="padding: 0.5rem">Signature</th>
+										<th class="subheading" style="padding: 0.5rem">Time Out</th>
+										<th class="subheading" style="padding: 0.5rem">Signature</th>
+
 									</tr>
 			<?php
 
@@ -106,13 +110,13 @@ foreach ($users->each() as $user) {
         }
         ?>
 			<tr>
-
-										<td><?php echo $user->id; ?></td>
-										<td><?php echo $user->full_name; ?></td>
-										<td><?php echo $leave; ?></td>
-										<td><?php echo $leave; ?></td>
-										<td><?php echo $leave; ?></td>
-										<td><?php echo $leave; ?></td>
+										<td style="padding: 0.5rem"><?php echo $user->id; ?></td>
+										<td style="padding: 0.5rem"><?php echo $user->full_name; ?></td>
+										<td style="padding: 0.5rem"><?php echo $user->profile->getWorkingHours(); ?></td>
+										<td style="padding: 0.5rem"><?php echo $leave; ?></td>
+										<td style="padding: 0.5rem"><?php echo $leave; ?></td>
+										<td style="padding: 0.5rem"><?php echo $leave; ?></td>
+										<td style="padding: 0.5rem"><?php echo $leave; ?></td>
 									</tr>
 									
 			<?php
