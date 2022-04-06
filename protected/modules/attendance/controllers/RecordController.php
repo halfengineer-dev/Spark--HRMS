@@ -722,7 +722,7 @@ class RecordController extends TController
                     '1'
                 ]
             ])
-                ->orderBy('u.full_name ASC');
+                ->orderBy('u.id ASC');
         }
         $get = \yii::$app->request->get();
         if (\yii::$app->request->isAjax && $model->load($get)) {
@@ -757,7 +757,7 @@ class RecordController extends TController
                 '1'
             ]
         ])
-            ->orderBy('u.full_name ASC');
+            ->orderBy('u.id ASC');
         $mpdf = new TPdfWriter();
         $mpdf->WriteHTML($this->renderPartial('pdf_sheet', [
             'date' => $date,
