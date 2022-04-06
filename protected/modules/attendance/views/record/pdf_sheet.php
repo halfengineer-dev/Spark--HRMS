@@ -18,11 +18,11 @@ use app\modules\attendance\models\LeaveRequest;
 			<tr align="center">
 				<td class="subheading centertxt" width="15%">User ID</td>
 				<td class="subheading centertxt" width="30%">Name</td>
+				<td class="subheading centertxt" width="20%">Shift</td>
 				<td class="subheading centertxt" width="15%">Time In</td>
 				<td class="subheading centertxt" width="15%">Signature</td>
 				<td class="subheading centertxt" width="15%">Time Out</td>
 				<td class="subheading centertxt" width="15%">Signature</td>
-				<td class="subheading centertxt" width="20%">Shift</td>
 			</tr>
 			<?php foreach($users->each() as $user) {
 			    if($user->role_id != 0){
@@ -45,11 +45,11 @@ use app\modules\attendance\models\LeaveRequest;
 			<tr align="center">
 				<td class="centertxt"><?php echo $user->id; ?></td>
 				<td class="centertxt"><?php echo $user->full_name; ?></td>
-				<td class="centertxt"><?php echo $leave; ?></td>
-				<td class="centertxt"><?php echo $leave; ?></td>
-				<td class="centertxt"><?php echo $leave; ?></td>
-				<td class="centertxt"><?php echo $leave; ?></td>
 				<td class="centertxt"><?php echo $user->profile->getWorkingHours(); ?></td>
+				<td class="centertxt"><?php echo $leave; ?></td>
+				<td class="centertxt"><?php echo $leave; ?></td>
+				<td class="centertxt"><?php echo $leave; ?></td>
+				<td class="centertxt"><?php echo $leave; ?></td>
 			</tr>
 			<?php } } 
 			
