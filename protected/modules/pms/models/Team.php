@@ -421,15 +421,16 @@ class Team extends \app\components\TActiveRecord
 
         if ($department->type_id == Department::TYPE_TECHNICAL) {
             $to_mails[] = 'pc@toxsltech.com';
+        } else {
+            $to_mails[] = 'shiv@toxsltech.com';
         }
 
         foreach ($to_mails as $to) {
             $response = EmailQueue::add([
-                'from' => $from,
                 'to' => $to,
                 'subject' => $subject,
                 'html' => $message
-            ], true);
+            ]);
         }
         return $response;
     }
