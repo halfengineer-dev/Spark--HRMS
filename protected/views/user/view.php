@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = (string) $model;
    </div>
     	
 	<?php
-if ( is_null($model->profile)) {
+if (is_null($model->profile)) {
     echo Alert::widget([
         'options' => [
             'class' => 'alert-warning'
@@ -74,7 +74,7 @@ if ( is_null($model->profile)) {
                 $this->context->addPanel('Tickets', 'helpdeskTickets', 'Ticket', $model);
                 $this->context->addPanel('Permissions', 'helpdeskPermissions', 'Permission', $model);
                 if (User::isAdmin() || User::hasDepartment("HR") || User::hasRankGreaterThan(1000)) {
-                $this->context->addPanel('Monthly Feedbacks', 'feedbacks', 'Feedback', $model);
+                    $this->context->addPanel('Monthly Feedbacks', 'feedbacks', 'Feedback', $model);
                 }
                 $this->context->addPanel('Skills', 'skills', 'Skill', $model);
                 $this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
@@ -170,11 +170,11 @@ if ( is_null($model->profile)) {
                             'label' => 'Currently',
                             'format' => 'raw',
                             'value' => $model->getCurrentlyStatus()
-                        ],                       
+                        ],
                         [
-                            'label' => 'Working Hours',                          
+                            'label' => 'Working Hours',
                             'format' => 'raw',
-                            'value' => $model->profile->getWorkingHours()
+                            'value' => ($model->profile) ? $model->profile->getWorkingHours() : ''
                         ],
                         [
                             'label' => 'Active Bond',
@@ -187,7 +187,6 @@ if ( is_null($model->profile)) {
                             'format' => 'date',
                             'value' => ($model->profile && $model->profile->activeBond) ? $model->profile->activeBond->valid_till : null,
                             'visible' => ($model->profile && $model->profile->activeBond)
-                            
                         ],
                         [
                             'attribute' => 'rating',
