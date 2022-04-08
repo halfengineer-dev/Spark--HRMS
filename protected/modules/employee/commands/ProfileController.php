@@ -315,7 +315,9 @@ class ProfileController extends TConsoleController
         self::log('Packages  Found: ' . $query->count());
         foreach ($query->each() as $employee) {
             self::log('Package  checking : ' . $employee);
-            $count = $employee->getHealthCards()->active()->count();
+            $count = $employee->getHealthCards()
+                ->active()
+                ->count();
 
             $package = $employee->getCurrentPackage();
             if ($package == null) {
@@ -326,6 +328,7 @@ class ProfileController extends TConsoleController
             $package->calculateInHand();
             $package->updateHistory('Updated Insurance amount');
             $package->save();
+            self::log($package->insurance . ' :Package  updated : ' . $employee);
         }
     }
 }
