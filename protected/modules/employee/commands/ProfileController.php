@@ -325,6 +325,8 @@ class ProfileController extends TConsoleController
             '>',
             'expiring_on',
             date('Y-m-d')
+        ])->andWhere([
+            'state_id' => HealthCard::STATE_NEW
         ]);
 
         self::log('Package  getHealthCards : ' . $queryCards->count());
@@ -333,7 +335,7 @@ class ProfileController extends TConsoleController
             $card->state_id = HealthCard::STATE_ACTIVE;
             $card->updateHistory('Updated Insurance amount');
             $card->save();
-            self::log($card . ' :Health Card expired : ' . $card->employee);
+            self::log($card . ' :Health Card Activated : ' . $card->employee);
         }
     }
 
