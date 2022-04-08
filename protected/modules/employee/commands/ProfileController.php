@@ -319,6 +319,24 @@ class ProfileController extends TConsoleController
         }
     }
 
+    public function actionHealthCardActivate()
+    {
+        $queryCards = HealthCard::find()->andWhere([
+            '>',
+            'expiring_on',
+            date('Y-m-d')
+        ]);
+
+        self::log('Package  getHealthCards : ' . $queryCards->count());
+
+        foreach ($queryCards->each() as $card) {
+            $card->state_id = HealthCard::STATE_ACTIVE;
+            $card->updateHistory('Updated Insurance amount');
+            $card->save();
+            self::log($card . ' :Health Card expired : ' . $card->employee);
+        }
+    }
+
     public function actionInsurance($m = null)
     {
         if ($m === null) {
