@@ -36,6 +36,14 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => function ($data) {

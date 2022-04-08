@@ -640,6 +640,21 @@ class Profile extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getActiveHealthCards()
+    {
+        return $this->getHealthCards()
+            ->active()
+            ->andWhere([
+            '>',
+            'expiring_on',
+            date('Y-m-d')
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getIdentity()
     {
         return $this->hasOne(Identity::className(), [

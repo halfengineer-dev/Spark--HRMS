@@ -66,7 +66,7 @@ class HealthCard extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DELETED => "Expired"
         ];
     }
 

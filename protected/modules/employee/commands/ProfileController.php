@@ -13,6 +13,7 @@ use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\modules\employee\models\Roaster;
 use yii\helpers\VarDumper;
+use app\modules\employee\models\HealthCard;
 
 class ProfileController extends TConsoleController
 {
@@ -300,6 +301,24 @@ class ProfileController extends TConsoleController
         }
     }
 
+    public function actionHealthCardExpire()
+    {
+        $queryCards = HealthCard::find()->andWhere([
+            '<',
+            'expiring_on',
+            date('Y-m-d')
+        ]);
+
+        self::log('Package  getHealthCards : ' . $queryCards->count());
+
+        foreach ($queryCards->each() as $card) {
+            $card->state_id = HealthCard::STATE_DELETED;
+            $card->updateHistory('Updated Insurance amount');
+            $card->save();
+            self::log($card . ' :Health Card expired : ' . $card->employee);
+        }
+    }
+
     public function actionInsurance($m = null)
     {
         if ($m === null) {
@@ -315,9 +334,7 @@ class ProfileController extends TConsoleController
         self::log('Packages  Found: ' . $query->count());
         foreach ($query->each() as $employee) {
             self::log('Package  checking : ' . $employee);
-            $count = $employee->getHealthCards()
-                ->active()
-                ->count();
+            $count = $employee->getActiveHealthCards()->count();
 
             $package = $employee->getCurrentPackage();
             if ($package == null) {
