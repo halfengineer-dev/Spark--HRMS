@@ -314,7 +314,8 @@ class ProfileController extends TConsoleController
         ]);
         self::log('Packages  Found: ' . $query->count());
         foreach ($query->each() as $employee) {
-            $count = $employee->getHealthCards()->count();
+            $count = $employee->getHealthCards()->active()->count();
+            
 
             $package = $employee->getCurrentPackage();
             if ($package == null) {
