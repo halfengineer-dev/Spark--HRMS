@@ -491,7 +491,7 @@ class HealthCard extends \app\components\TActiveRecord
             $health_card->employee_id = $value[$user_id];
             $health_card->relation = $value[$relation];
             $health_card->type_id = 0;
-            $health_card->state_id = self::STATE_INACTIVE;
+            $health_card->state_id = self::STATE_ACTIVE;
             $health_card->insured_name = $value[$name];
             $health_card->description = 'Grade: ' . $value[$grade] . '<br>' . 'DOJ: ' . date('Y-m-d H:i:s', strtotime($value[$doj])) . '<br>' . 'Age: ' . $value[$age] . '<br>';
             $health_card->description .= 'DOB: ' . date('Y-m-d H:i:s', strtotime($value[$dob])) . '<br>' . 'Gender: ' . $value[$gender] . '<br>' . 'Address: ' . $value[$address] . '<br>' . 'Sum Insured: ' . $value[$sum] . '<br>';

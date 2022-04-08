@@ -88,7 +88,10 @@ class HealthCard extends HealthCardModel
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
-
+        $query->andFilterWhere([
+            'h.type_id' => $this->type_id,
+            'h.state_id' => $this->state_id
+        ]);
         $query->andFilterWhere([
             'like',
             'h.id',
