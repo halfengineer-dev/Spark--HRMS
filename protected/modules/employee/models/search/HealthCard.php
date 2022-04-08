@@ -25,7 +25,9 @@ class HealthCard extends HealthCardModel
         return [
             [
                 [
-                    'id'
+                    'id',
+                    'type_id',
+                    'state_id'
                 ],
                 'integer'
             ],
