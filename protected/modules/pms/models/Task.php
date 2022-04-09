@@ -1686,7 +1686,7 @@ class Task extends \app\components\TActiveRecord
             'user' => $this->assignTo,
             'model' => $this
         ]);
-        $subject = "A New Comment has been added on your Task";
+        $subject = "A New Comment:" . $this;
         EmailQueue::add([
             'to' => $this->createdBy->email,
             'subject' => $subject,
