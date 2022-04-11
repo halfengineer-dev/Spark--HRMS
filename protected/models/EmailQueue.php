@@ -25,19 +25,19 @@ class EmailQueue extends SmtpEmailQueue
     protected function unsubscribeCheck($to)
     {
         $found1 = User::findByEmail($to);
+
+        if ($found1 == null || $found1->hasRank(0, 10)) {
+            $this->discard();
+            return false;
+        }
+
         $found2 = Department::findByEmail($to);
         $found3 = Client::findByEmail($to);
-        if (($found1 && $found1->hasRank(10)) || $found2 || $found3) {
-            return true;
+
+        if ($found2 == null || $found3 == null) {
+            $this->discard();
+            return false;
         }
-        if (! strstr($to, ENABLE_LDAP)) {
-            return true;
-        }
-        $this->state_id = self::STATE_DELETED;
-        self::log($to . ' Unsubscribed and so email Discarded');
-        $this->updateAttributes([
-            'state_id'
-        ]);
-        return false;
+        return parent::unsubscribeCheck($to);
     }
 }
