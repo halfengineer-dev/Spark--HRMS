@@ -33,6 +33,7 @@ class EmailQueue extends SmtpEmailQueue
                 return false;
             }
         }
+
         return parent::unsubscribeCheck($to);
     }
 }
