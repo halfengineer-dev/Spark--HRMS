@@ -26,17 +26,12 @@ class EmailQueue extends SmtpEmailQueue
     {
         $found1 = User::findByEmail($to);
 
-        if ($found1 == null || $found1->hasRank(0, 10)) {
-            $this->discard();
-            return false;
-        }
+        if ($found1) {
+            if ($found1->hasRank(0, 10)) {
 
-        $found2 = Department::findByEmail($to);
-        $found3 = Client::findByEmail($to);
-
-        if ($found2 == null || $found3 == null) {
-            $this->discard();
-            return false;
+                $this->discard();
+                return false;
+            }
         }
         return parent::unsubscribeCheck($to);
     }
