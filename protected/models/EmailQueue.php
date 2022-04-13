@@ -24,13 +24,20 @@ class EmailQueue extends SmtpEmailQueue
      */
     protected function unsubscribeCheck($to)
     {
-        $found1 = User::findByEmail($to);
+        $found2 = Department::findByEmail($to);
+        $found3 = Client::findByEmail($to);
 
-        if ($found1) {
-            if ($found1->hasRank(0, 10)) {
+        // if not group or client then must be user
+        if ($found2 == null && $found3 == null) {
 
-                $this->discard();
-                return false;
+            $found1 = User::findByEmail($to);
+
+            if ($found1) {
+                if ($found1->hasRank(0, 10)) {
+
+                    $this->discard();
+                    return false;
+                }
             }
         }
 
