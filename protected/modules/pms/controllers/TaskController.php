@@ -426,7 +426,10 @@ class TaskController extends TController
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             if (! $project->isActive()) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task wne project is not active'));
+            }
+            if ($project->nextRelease() == 0) {
+                throw new HttpException(403, Yii::t('app', 'You are not create task without next release plan'));
             }
             $model->project_id = $project->id;
             $model->assign_to_id = $project->manager_id;
