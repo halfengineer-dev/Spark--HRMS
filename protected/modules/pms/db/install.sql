@@ -518,6 +518,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project_room` (
   `title` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
   `project_id` int(11) NOT NULL,
   `room_id` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `account` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,

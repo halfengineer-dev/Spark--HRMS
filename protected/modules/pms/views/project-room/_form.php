@@ -21,7 +21,8 @@ echo $form->errorSummary($model);
 <div class="row content-center">
 		<div class="col-md-6">
 		 <?php echo $form->field($model, 'room_id')->textInput(['maxlength' => 128]) ?>
-    
+                 <?php echo $form->field($model, 'account')->textInput(['maxlength' => 64]) ?>
+
                   <?php //echo $form->field($model, 'title')->textInput(['maxlength' => 128]) ?>
                   <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '','disabled'=>'disabled']) ?>
                 

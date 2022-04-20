@@ -39,6 +39,7 @@ use yii\widgets\Pjax;
                     return $data->getUpworkUrl();
                 }
             ],
+            'account',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

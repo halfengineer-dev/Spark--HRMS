@@ -23,6 +23,7 @@ use yii\helpers\ArrayHelper;
  * @property string $title
  * @property integer $project_id
  * @property string $room_id
+ * @property string $account
  * @property integer $state_id
  * @property integer $type_id
  * @property string $created_on
@@ -178,7 +179,8 @@ class ProjectRoom extends \app\components\TActiveRecord
             [
                 [
                     'title',
-                    'room_id'
+                    'room_id',
+                    'account'
                 ],
                 'string',
                 'max' => 128
@@ -208,7 +210,8 @@ class ProjectRoom extends \app\components\TActiveRecord
             [
                 [
                     'title',
-                    'room_id'
+                    'room_id',
+                    'account'
                 ],
                 'trim'
             ],
@@ -240,6 +243,7 @@ class ProjectRoom extends \app\components\TActiveRecord
             'title' => Yii::t('app', 'Title'),
             'project_id' => Yii::t('app', 'Project'),
             'room_id' => Yii::t('app', 'Room'),
+            'account' => Yii::t('app', 'Account'),
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'created_on' => Yii::t('app', 'Created On'),

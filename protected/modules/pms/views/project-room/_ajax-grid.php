@@ -52,7 +52,7 @@ if (! empty($menu))
                 'value' => function ($data) {
                     return $data->getStateBadge();
                 }
-            ],
+            ], 'account',
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,

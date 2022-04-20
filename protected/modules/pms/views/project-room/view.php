@@ -45,7 +45,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'attribute' => 'room_id',
                     'format' => 'url',
                     'value' => $model->getUpworkUrl()
-                ],
+                ], 'account',
                 [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
