@@ -30,7 +30,7 @@ class Release extends TBaseWidget
                 throw new InvalidConfigException(" project cannot be null");
             }
         }
-        $this->todaysReleasesQuery = $this->project->inReleaseToday();
+        $this->todaysReleasesQuery = $this->project->nextRelease();
 
         $this->visible = $this->todaysReleasesQuery->count();
     }
@@ -39,13 +39,15 @@ class Release extends TBaseWidget
     {
         ?>
 <?php
-        if ($this->project->state_id != Project::STATE_CLOSED && $this->project->state_id != Project::STATE_FAILED) {
-            ?>
-<div class="alert alert-danger" style="text-align: center; color: red;">
-	<h3>In Release TODAY</h3>
+        $release = $this->todaysReleasesQuery->one();
+        ?>
+<div
+	class="alert alert-<?php  echo $release->inToday() ? 'danger':'warning'?>"
+	style="text-align: center; color: red;">
+	<h3>Release: <?php echo Yii::$app->formatter->asRelativeTime($release->release_date)?></h3>
 	<p>Please contact project manager for more details.</p>
 </div>
-<?php }?>
+
 <?php
     }
 }

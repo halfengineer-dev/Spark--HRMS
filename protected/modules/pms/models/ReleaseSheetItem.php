@@ -38,7 +38,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 {
 
     public $status;
-    
+
     const TYPE_MEDIUM = 0;
 
     const TYPE_CRITICAL = 1;
@@ -52,7 +52,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     {
         return self::listData(Platform::find()->all());
     }
-    
+
     public static function getProjectStateOptions()
     {
         return Project::getStateOptions();
@@ -425,12 +425,12 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_NOT_RELEASED:
-                    if(! User::hasRankGreaterThan(10000)){
+                    if (! User::hasRankGreaterThan(10000)) {
                         return false;
                     }
                     break;
                 case self::STATE_RELEASED:
-                    if(! User::hasRankGreaterThan(10000)){
+                    if (! User::hasRankGreaterThan(10000)) {
                         return false;
                     }
                     break;
@@ -732,5 +732,10 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             $this->release_date
         ]);
         return $query->count();
+    }
+
+    public function inToday()
+    {
+        return $this->release_date == date('Y-m-d');
     }
 }

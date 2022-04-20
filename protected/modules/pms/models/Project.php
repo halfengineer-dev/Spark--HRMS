@@ -768,13 +768,16 @@ class Project extends \app\components\TActiveRecord
         if ($release_date == null) {
             $release_date = date('Y-m-d');
         }
-        return $this->getReleaseSheetItems()
-            ->andWhere([
+        return $this->getReleaseSheetItems()->andWhere([
             '>=',
             'release_date',
             $release_date
-        ])
-            ->count();
+        ]);
+    }
+
+    public function nextReleaseCount($release_date = null)
+    {
+        return $this->nextRelease($release_date)->count();
     }
 
     /**
