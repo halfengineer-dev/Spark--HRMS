@@ -44,7 +44,7 @@ class Release extends TBaseWidget
 <div
 	class="alert alert-<?php  echo $release->inToday() ? 'danger':'warning'?>"
 	style="text-align: center; color: red;">
-	<h3>Release: <?php echo Yii::$app->formatter->asRelativeTime($release->release_date)?></h3>
+	<h3>Release: <?php echo Yii::$app->formatter->asRelativeTime($release->release_date . ' 17:00:00')?></h3>
 	<p>Please contact project manager for more details.</p>
 </div>
 
