@@ -70,8 +70,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (User::hasRankGreaterThan(5000) && User::hasDepartment('HR')) {
             return true;
         }
-        if (User::hasRankGreaterThan(1000) && Yii::$app->user->identity->type_id == $this->createdBy->type_id) 
-        {
+        if (User::hasRankGreaterThan(1000) && Yii::$app->user->identity->type_id == $this->createdBy->type_id) {
             return true;
         }
         if (User::hasRankGreaterThan(5000) && Yii::$app->user->identity->isManagedUser($this->created_by_id)) {
@@ -255,12 +254,6 @@ class ProjectStatus extends \app\components\TActiveRecord
                 ],
                 'integer'
             ],
-           /*  [
-                [
-                    'project_id'
-                ],
-                'validateProject'
-            ], */
             [
                 [
                     'work_time'

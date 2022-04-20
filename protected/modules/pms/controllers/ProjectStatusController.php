@@ -344,9 +344,9 @@ class ProjectStatusController extends TController
                 $model->addError('work_time', 'Work Time Should Not Be 00:00');
             }
             // Check only if time_tracker_required is true
-            //disabled
-            if (0 && isset($project->time_tracker_required) && $project->time_tracker_required) {
-                if (Yii::$app->user->identity->department->type_id == 0 && ($minute - $work_time) > 30 * 60) {
+            // disabled
+            if (0 && $project->time_tracker_required) {
+                if (($minute - $work_time) > 30 * 60) {
                     // allow only 30 minutes extention
                     if (! User::hasRankGreaterThan(5000)) {
                         $model->addError('work_time', 'Work Time cannot be greater than task time');
@@ -398,7 +398,7 @@ class ProjectStatusController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->work_time = strtotime($post['ProjectStatus']['work_time']) - strtotime("Today");
+            $model->work_time = ProjectStatus::getSeconds($post['ProjectStatus']['work_time']);
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
@@ -759,7 +759,7 @@ class ProjectStatusController extends TController
                                 'clone',
                                 'id' => $model->id
                             ],
-                             'visible' => User::isAdmin ()
+                            'visible' => User::isAdmin()
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',

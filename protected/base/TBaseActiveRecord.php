@@ -42,8 +42,7 @@ class TBaseActiveRecord extends ActiveRecord
         if (class_exists($class)) {
             return $class::isAllowed();
         }
-        
-        
+
         if (User::isAdmin()) {
             return true;
         }
@@ -196,10 +195,12 @@ class TBaseActiveRecord extends ActiveRecord
 
     public static function getSeconds($times)
     {
-        return (strtotime($times) - strtotime('TODAY'));
+        $diff = (strtotime($times) - strtotime('TODAY'));
+        if ($diff < 0) {
+            $diff = 0;
+        }
+        return $diff;
     }
-
-
 
     public function isCreatedInDays(int $days)
     {
