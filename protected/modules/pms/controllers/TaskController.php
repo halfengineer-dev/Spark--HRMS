@@ -581,6 +581,21 @@ class TaskController extends TController
     {
         $old = $this->findModel($id);
 
+        if ($old->project) {
+            $project = $old->project;
+            if ($project == null) {
+                throw new NotFoundHttpException('The requested Project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task wne project is not active'));
+            }
+            if ($project->nextRelease() == 0) {
+                throw new HttpException(403, Yii::t('app', 'You are not create task without next release plan'));
+            }
+        }
         $model = new Task();
         $model->loadDefaultValues();
         $model->state_id = Task::STATE_NEW;
