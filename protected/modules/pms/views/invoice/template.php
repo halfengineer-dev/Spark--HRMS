@@ -53,15 +53,24 @@ $client = $model->client;
 					<b><?= $client->name;?></b>
 				</div> <b><?= $client->company_name;?></b><br>
 							<?=$client->address?><br>
-							Phone: <?=$client->phone?>
-	
+							Phone: <?=$client->phone?><br>
+							
+							<?php if(!empty($client->registration_no)){?>
+							Registration No. : <?= $client->registration_no?><br>
+							<?php }?>
+							
+							<?php if(!empty($client->tax_no)){?>
+							Tax No. : <?= $client->tax_no?>
+							<?php }?>
+							
 						</td>
 			<td style="text-align: right;" width="60%">
 						<?php echo Html::img( $pdf ? $model->project->company->getImagePath():$model->project->company->getImageUrl(true),['width'=>'150']);?>
 						<div>
 
 					<b><?php echo $model->project->company->legal_name?></b><br />
-							<?php echo $model->project->company->address?></div>
+							<?php echo $model->project->company->address?>
+							</div>
 			</td>
 		</tr>
 		<tr>
@@ -131,7 +140,7 @@ $client = $model->client;
 					</tr>
 				<?php if(isset( $model->gst)){?>	<tr>
 						<td style="text-align: right;">GST (<?= $model->gst . '%'?>)</td>
-						<td style="text-align: center;"><?php      echo $model->getTaxAmount(); ?></td>
+						<td style="text-align: center;"><?php echo $model->getTaxAmount(); ?></td>
 
 					</tr><?php }?>
 					<tr>
