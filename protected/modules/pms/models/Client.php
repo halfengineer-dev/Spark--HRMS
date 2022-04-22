@@ -171,7 +171,9 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
                 [
                     'created_on',
                     'total_paid',
-                    'count'
+                    'count',
+                    'tax_no',
+                    'registration_no'
                 ],
                 'safe'
             ],
@@ -181,32 +183,30 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
                     'email',
                     'alternate_email',
                     'skype_id',
-                    'country'
+                    'company_name',
+                     'address'
                 ],
                 'string',
                 'max' => 255
             ],
             [
                 [
-                    'phone'
+                    'phone',
+                    'country',
                 ],
                 'string',
                 'max' => 32
             ],
             [
                 [
-                    'company_name'
+                    'tax_no',
+                    'registration_no',
+                    
                 ],
                 'string',
-                'max' => 512
+                'max' => 64
             ],
-            [
-                [
-                    'address'
-                ],
-                'string',
-                'max' => 128
-            ],
+           
             [
                 [
                     'created_by_id'
@@ -273,6 +273,8 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             'phone' => Yii::t('app', 'Phone'),
             'alternate_email' => Yii::t('app', 'Alternate Email'),
             'company_name' => Yii::t('app', 'Company Name'),
+            'tax_no' => Yii::t('app', 'Tax No./GST'),
+            'registration_no' => Yii::t('app', 'Registration No./CIN'),
             'skype_id' => Yii::t('app', 'Skype'),
             'address' => Yii::t('app', 'Address'),
             'country' => Yii::t('app', 'Country'),
@@ -436,6 +438,8 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         $json['phone'] = $this->phone;
         $json['alternate_email'] = $this->alternate_email;
         $json['company_name'] = $this->company_name;
+        $json['tax_no'] = $this->tax_no;
+        $json['registration_no'] = $this->registration_no;
         $json['skype_id'] = $this->skype_id;
         $json['address'] = $this->address;
         $json['country'] = $this->country;
