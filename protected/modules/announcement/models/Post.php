@@ -55,12 +55,15 @@ class Post extends \app\components\TActiveRecord
 
     const STATE_PUBLISHING = 2;
 
+    const STATE_DELETED = 3;
+
     public static function getStateOptions()
     {
         return [
             self::STATE_DRAFT => "Draft",
             self::STATE_PUBLISHED => "Published",
-            self::STATE_PUBLISHING => "Publishing"
+            self::STATE_PUBLISHING => "Publishing",
+            self::STATE_DELETED => "Deleted"
         ];
     }
 
@@ -75,7 +78,8 @@ class Post extends \app\components\TActiveRecord
         $list = [
             self::STATE_DRAFT => "secondary",
             self::STATE_PUBLISHED => "success",
-            self::STATE_PUBLISHING => "primary"
+            self::STATE_PUBLISHING => "primary",
+            self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -87,7 +91,8 @@ class Post extends \app\components\TActiveRecord
         return [
             self::STATE_DRAFT => "Draft",
             self::STATE_PUBLISHED => "Published",
-            self::STATE_PUBLISHING => "Publishing"
+            self::STATE_PUBLISHING => "Publishing",
+            self::STATE_DELETED => "Delete"
         ];
     }
 
