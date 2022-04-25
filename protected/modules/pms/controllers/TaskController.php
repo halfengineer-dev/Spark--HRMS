@@ -431,6 +431,9 @@ class TaskController extends TController
             if ($project->track_budget && $project->nextReleaseCount() == 0) {
                 throw new HttpException(403, Yii::t('app', 'You are not create task without next release plan'));
             }
+            if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
+                throw new HttpException(403, Yii::t('app', 'You are not create task without project report'));
+            }
             $model->project_id = $project->id;
             $model->assign_to_id = $project->manager_id;
         }
