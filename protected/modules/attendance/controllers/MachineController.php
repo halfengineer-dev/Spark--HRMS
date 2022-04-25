@@ -299,20 +299,12 @@ class MachineController extends TController
             return $response;
         }
 
-        if ($last_event_id) {
-            $last_event = Event::find()->cache()
-                ->where([
-                'id' => $last_event_id
-            ])
-                ->one();
-        } else {
+        $last_event = Event::find()->where([
+            'machine_event_id' => $id
+        ])
+            ->orderBy('id DESC')
+            ->one();
 
-            $last_event = Event::find()->where([
-                'machine_event_id' => $id
-            ])
-                ->orderBy('id DESC')
-                ->one();
-        }
         Yii::debug('$last_event=' . $last_event->id);
         if ($last_event && $last_event->id == $event_id) {
             $response['status'] = 'OK';
