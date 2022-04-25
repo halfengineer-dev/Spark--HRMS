@@ -75,10 +75,10 @@ function updateEventStatus() {
                    url  : "<?=Url::toRoute(['machine/last-event','id' => $model->id,'event_id' => $last_event->id])?>",
                 	type : "GET",
                    success : function( response ) {
-					if ( response.status == "NOK" ) {
-						window.location.reload();
-					}
-				}
+        					if ( response.status == "NOK" ) {
+        						window.location.reload();
+        					}
+        				}
       				});
       				window.setTimeout(updateEventStatus,1000);
 
