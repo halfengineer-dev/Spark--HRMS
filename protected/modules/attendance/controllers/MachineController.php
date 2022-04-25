@@ -286,10 +286,23 @@ class MachineController extends TController
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
 
+        if ($event_id == null) {
+            return $response;
+        }
+
         $last_event_id = Yii::$app->cache->get('Last_event_' . $id);
 
+        if ($event_id == $last_event_id) {
+            $response['status'] = 'OK';
+            return $response;
+        }
+
         if (! is_null($last_event_id)) {
-            $last_event = Event::find()->cache()->one();
+            $last_event = Event::find()->cache()
+                ->where([
+                'id' => $last_event_id
+            ])
+                ->one();
         } else {
 
             $last_event = Event::find()->where([
@@ -299,18 +312,8 @@ class MachineController extends TController
                 ->one();
         }
 
-        if (! is_null($event_id)) {
-
-            $event = Event::find()->where([
-                'machine_event_id' => $id,
-                'id' => $event_id
-            ])->one();
-        }
-
-        if ($last_event && $last_event->id == $event->id) {
+        if ($last_event && $last_event->id == $event_id) {
             $response['status'] = 'OK';
-        } else {
-            $response['status'] = 'NOK';
         }
         return $response;
     }
