@@ -78,9 +78,13 @@ function updateEventStatus() {
         					if ( response.status == "NOK" ) {
         						window.location.reload();
         					}
+        					else
+        					{
+        						window.setTimeout(updateEventStatus,2000);
+        					}
         				}
       				});
-      				window.setTimeout(updateEventStatus,1000);
+      				
 
 }
 
