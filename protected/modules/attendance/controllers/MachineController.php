@@ -285,14 +285,16 @@ class MachineController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-
+        Yii::debug(' $event_id =' . $event_id);
         if ($event_id == null) {
+            Yii::debug('event_id  is null');
             return $response;
         }
 
         $last_event_id = Yii::$app->cache->get('Last_event' . $id);
-
+        Yii::debug(' $last_event_id =' . $last_event_id);
         if ($event_id == $last_event_id) {
+            Yii::debug('$event_id == $last_event_id  is null');
             $response['status'] = 'OK';
             return $response;
         }
@@ -311,7 +313,7 @@ class MachineController extends TController
                 ->orderBy('id DESC')
                 ->one();
         }
-
+        Yii::debug('$last_event=' . $last_event->id);
         if ($last_event && $last_event->id == $event_id) {
             $response['status'] = 'OK';
         }
