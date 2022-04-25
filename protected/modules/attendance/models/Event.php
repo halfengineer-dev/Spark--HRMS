@@ -317,6 +317,10 @@ class Event extends \app\components\TActiveRecord
                     break;
             }
         }
+        if ( $insert) {
+            Yii::$app->cache->set('Last_event' . $this->machine_event_id , $this->id);
+        }
+        
         return parent::afterSave($insert, $changedAttributes);
     }
 

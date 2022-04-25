@@ -286,11 +286,18 @@ class MachineController extends TController
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
 
-        $last_event = Event::find()->where([
-            'machine_event_id' => $id
-        ])
-            ->orderBy('id DESC')
-            ->one();
+        $last_event_id = Yii::$app->cache->get('Last_event_' . $id);
+
+        if (! is_null($last_event_id)) {
+            $last_event = Event::find()->cache()->one();
+        } else {
+
+            $last_event = Event::find()->where([
+                'machine_event_id' => $id
+            ])
+                ->orderBy('id DESC')
+                ->one();
+        }
 
         if (! is_null($event_id)) {
 
