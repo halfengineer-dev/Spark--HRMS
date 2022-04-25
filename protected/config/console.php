@@ -34,7 +34,7 @@ $config = [
             'baseUrl' => (YII_ENV == 'dev') ? 'http://localhost/promis-one-1066/' : 'http://192.168.10.33/'
         ],
         'cache' => [
-            'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
+            'class' => 'yii\caching\FileCache'
         ],
         // 'cache' => [
         // 'class' => 'yii\caching\MemCache',
