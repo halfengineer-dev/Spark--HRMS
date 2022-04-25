@@ -297,7 +297,7 @@ class MachineController extends TController
             return $response;
         }
 
-        if (! is_null($last_event_id)) {
+        if ($last_event_id) {
             $last_event = Event::find()->cache()
                 ->where([
                 'id' => $last_event_id
