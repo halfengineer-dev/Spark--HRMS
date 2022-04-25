@@ -429,10 +429,10 @@ class TaskController extends TController
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to create task wne project is not active'));
             }
             if ($project->track_budget && $project->nextReleaseCount() == 0) {
-                throw new HttpException(403, Yii::t('app', 'You are not create task without next release plan'));
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
             }
             if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
-                throw new HttpException(403, Yii::t('app', 'You are not create task without project report'));
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
             }
             $model->project_id = $project->id;
             $model->assign_to_id = $project->manager_id;
@@ -596,10 +596,10 @@ class TaskController extends TController
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to create task wne project is not active'));
             }
             if ($project->track_budget && $project->nextReleaseCount() == 0) {
-                throw new HttpException(403, Yii::t('app', 'You are not create task without next release plan'));
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
             }
             if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
-                throw new HttpException(403, Yii::t('app', 'You are not create task without project report'));
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
             }
         }
         $model = new Task();
