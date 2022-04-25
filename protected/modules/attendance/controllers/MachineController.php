@@ -307,7 +307,7 @@ class MachineController extends TController
         if ($last_event) {
 
             Yii::debug('$last_event=' . $last_event->id);
-            Yii::$app->cache->set('Last_event' . $this->machine_event_id, $last_event->id);
+            Yii::$app->cache->set('Last_event' . $id, $last_event->id);
 
             if ($last_event->id == $event_id) {
                 $response['status'] = 'OK';
