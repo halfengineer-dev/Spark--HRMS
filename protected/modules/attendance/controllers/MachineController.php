@@ -289,7 +289,7 @@ class MachineController extends TController
         $last_event = Event::find()->where([
             'machine_event_id' => $id
         ])
-            ->orderBy('created_on DESC')
+            ->orderBy('id DESC')
             ->one();
 
         if (! is_null($event_id)) {
