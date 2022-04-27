@@ -272,7 +272,7 @@ class Department extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'manager_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -281,9 +281,9 @@ class Department extends \app\components\TActiveRecord
      */
     public function getParent()
     {
-        return $this->hasOne(Department::className(), [
-            'id' => 'parent_id'
-        ]);
+        return self::find()->where([
+            'id' => $this->parent_id
+        ])->cache();
     }
 
     /**
@@ -303,8 +303,8 @@ class Department extends \app\components\TActiveRecord
      */
     public function getSubDepartments()
     {
-        return $this->hasMany(self::className(), [
-            'parent_id' => 'id'
+        return self::find()->where([
+            'parent_id' => $this->id
         ]);
     }
 
