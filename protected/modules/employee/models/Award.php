@@ -509,7 +509,7 @@ class Award extends \app\components\TActiveRecord
 
     public function getCertificateMsg()
     {
-        $type = AwardType::findOne($this->type->title);
+        $type = AwardType::findOne($this->type);
 
         switch ($this->type->title) {
             case 'Best Team of the Year':
