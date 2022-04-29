@@ -59,9 +59,9 @@ class Award extends \app\components\TActiveRecord
     const STATE_APPROVED = 3;
 
     const STATE_COMPLETED = 4;
-    
+
     const PERIOD_QUARTERLY = 0;
-    
+
     const PERIOD_YEARLY = 1;
 
     public static function getStateOptions()
@@ -138,13 +138,13 @@ class Award extends \app\components\TActiveRecord
             self::PERIOD_YEARLY => "Yearly"
         ];
     }
-    
+
     public function getPeriod()
     {
         $list = self::getPeriodOptions();
         return isset($list[$this->period_id]) ? $list[$this->period_id] : 'Not Defined';
     }
-    
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -506,10 +506,10 @@ class Award extends \app\components\TActiveRecord
         ]);
         return $query;
     }
-    
+
     public function getCertificateMsg()
     {
-        $type = AwardType::findOne($this->type);
+        $type = AwardType::findOne($this->type_id);
         switch ($type->title) {
             case 'Best Team of the Year':
                 $msg['title'] = 'Award of Best Team';
