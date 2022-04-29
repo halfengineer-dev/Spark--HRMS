@@ -509,15 +509,15 @@ class Award extends \app\components\TActiveRecord
 
     public function getCertificateMsg()
     {
-        $type = AwardType::findOne($this->type);
+        $type = AwardType::findOne($this->type_id);
 
-        switch ($this->type->title) {
+        switch ($type->title) {
             case 'Best Team of the Year':
                 $msg['title'] = 'Award of Best Team';
                 $msg['msg'] = 'in recognition of outstanding contribution to achieve the milestone as a team for the period of';
                 break;
             case 'Rising Star Award':
-                $msg['title'] = 'Rising Star Award';
+                $msg['title'] = 'Rising Star';
                 $msg['msg'] = 'in recognition of the excellent performance demonstrated for the period of';
                 break;
             case 'Innovation Award':
