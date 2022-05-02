@@ -96,7 +96,7 @@ if (! empty($menu))
                         [
                             'attribute' => 'amountCurrency',
                             'format' => 'raw',
-                            'visible' => $searchModel->project->track_budget && User::hasRankGreaterThan(9000),
+                            'visible' => isset($searchModel) ? $searchModel->showAmount() : false,
                             'footer' => Milestone::getTotalAmount($dataProvider->query)
                         ],
                         [
