@@ -12,8 +12,19 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_meeting-grid"])?>
-<?php Pjax::begin(['id'=>'meeting-pjax-grid']); ?>
+<?php
+
+if (User::isAdmin())
+    echo Html::a('', '#', [
+        'class' => 'multiple-delete glyphicon glyphicon-trash',
+        'id' => "bulk_delete_meeting-grid"
+    ])?>
+<?php
+
+Pjax::begin([
+    'id' => 'meeting-pjax-grid'
+]);
+?>
     <?php
 
     echo TGridView::widget([
@@ -69,6 +80,13 @@ use yii\widgets\Pjax;
                     return $data->getType();
                 }
             ],
+            [
+                'attribute' => 'client_id',
+                'filter' => isset($searchModel) ? $searchModel->getMeetingOptions() : null,
+                'value' => function ($data) {
+                    return $data->getMeeting();
+                }
+            ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
@@ -85,8 +103,11 @@ use yii\widgets\Pjax;
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
-<script> 
+<?php
+
+Pjax::end();
+?>
+<script>
 $('#bulk_delete_meeting-grid').click(function(e) {
 	e.preventDefault();
 	 var keys = $('#meeting-grid-view').yiiGridView('getSelectedRows');
@@ -96,7 +117,13 @@ $('#bulk_delete_meeting-grid').click(function(e) {
 
 		if( ok ) {
 			$.ajax({
-				url  : '<?php echo Url::toRoute(['meeting/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
+				url  : '<?php
+
+    echo Url::toRoute([
+        'meeting/mass',
+        'action' => 'delete',
+        'model' => get_class($searchModel)
+    ])?>',
 				type : "POST",
 				data : {
 					ids : keys,

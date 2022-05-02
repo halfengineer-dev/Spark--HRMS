@@ -22,7 +22,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class="card">
 		<div class="meeting-view">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php
+
+echo \app\components\PageHeader::widget([
+    'model' => $model
+]);
+?>
         </div>
 	</div>
 
@@ -40,7 +45,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id' , true)
+                'value' => $model->getRelatedDataLink('project_id', true)
             ],
             'date:datetime',
             [
@@ -56,13 +61,13 @@ $this->params['breadcrumbs'][] = (string) $model;
                     return $data->getPriority();
                 }
             ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
+            ],
+            [
+                'attribute' => 'client_id',
+                'value' => $model->getMeeting()
             ],
             'created_on:datetime',
             [
@@ -73,11 +78,14 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 
-<?php  echo $model->description;?>
+<?php
+
+echo $model->description;
+?>
 
 		</div>
 	</div>
-	
+
 	<?php
 
 echo UserAction::widget([
@@ -88,7 +96,7 @@ echo UserAction::widget([
 ]);
 
 ?>
-	
+
 	<div class="card">
 		<div class="card-body">
 			<div class="meeting-panel">
@@ -101,6 +109,11 @@ $this->context->endPanel();
 				</div>
 		</div>
 	</div>
-<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+<?php
+
+echo CommentsWidget::widget([
+    'model' => $model
+]);
+?>
 
 </div>

@@ -184,7 +184,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
                     'alternate_email',
                     'skype_id',
                     'company_name',
-                     'address'
+                    'address'
                 ],
                 'string',
                 'max' => 255
@@ -192,7 +192,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             [
                 [
                     'phone',
-                    'country',
+                    'country'
                 ],
                 'string',
                 'max' => 32
@@ -200,13 +200,12 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             [
                 [
                     'tax_no',
-                    'registration_no',
-                    
+                    'registration_no'
                 ],
                 'string',
                 'max' => 64
             ],
-           
+
             [
                 [
                     'created_by_id'
@@ -343,6 +342,17 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getLeads()
+    {
+        return $this->hasMany(Lead::className(), [
+            'client_id' => 'id'
+        ])->cache();
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getCompletedProjects()
     {
         return $this->getProjects()->andWhere([
@@ -380,6 +390,12 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             'feeds',
             'Feed',
             'model_id'
+        ];
+        $relations['Leads'] = [
+            'leads',
+            'Lead',
+            'id',
+            'client_id'
         ];
         return $relations;
     }

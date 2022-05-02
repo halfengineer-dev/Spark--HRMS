@@ -11,13 +11,10 @@
  */
 namespace app\modules\pms\models;
 
-use Yii;
-use app\models\Feed;
-use app\modules\notification\models\Notification;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
-use yii\helpers\ArrayHelper;
+use Yii;
 
 /**
  * This is the model class for table "tbl_pms_meeting".
@@ -29,6 +26,7 @@ use yii\helpers\ArrayHelper;
  * @property string $date
  * @property integer $room_id
  * @property integer $priority_id
+ * @property integer $client_id
  * @property integer $state_id
  * @property integer $type_id
  * @property string $created_on
@@ -46,6 +44,10 @@ class Meeting extends \app\components\TActiveRecord
     const PRIORITY_HIGH = 2;
 
     const PRIORITY_CRITICAL = 3;
+
+    const MEETING_CLIENT = 1;
+
+    const MEETING_INTERNAL = 2;
 
     public function __toString()
     {
@@ -92,6 +94,20 @@ class Meeting extends \app\components\TActiveRecord
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
     }
 
+    public static function getMeetingOptions()
+    {
+        return [
+            self::MEETING_CLIENT => "Client",
+            self::MEETING_INTERNAL => "Internal"
+        ];
+    }
+
+    public function getMeeting()
+    {
+        $list = self::getMeetingOptions();
+        return isset($list[$this->client_id]) ? $list[$this->client_id] : 'Not Defined';
+    }
+
     const STATE_NEW = 0;
 
     const STATE_SCHEDULED = 1;
@@ -101,13 +117,12 @@ class Meeting extends \app\components\TActiveRecord
     const STATE_CANCELLED = 3;
 
     const STATE_ESCALATED = 4;
-    
+
     const TYPE_REVIEW = 0;
-    
+
     const TYPE_PLANNING = 1;
-    
+
     const TYPE_CLIENT_UPDATES = 2;
-    
 
     public static function getStateOptions()
     {
@@ -219,14 +234,16 @@ class Meeting extends \app\components\TActiveRecord
                     'priority_id',
                     'state_id',
                     'type_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'client_id'
                 ],
                 'integer'
             ],
             [
                 [
                     'date',
-                    'created_on'
+                    'created_on',
+                    'client_id'
                 ],
                 'safe'
             ],
@@ -296,6 +313,7 @@ class Meeting extends \app\components\TActiveRecord
             'date' => Yii::t('app', 'Date'),
             'room_id' => Yii::t('app', 'Room'),
             'priority_id' => Yii::t('app', 'Priority'),
+            'client_id' => Yii::t('app', 'Client'),
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -408,7 +426,7 @@ class Meeting extends \app\components\TActiveRecord
                     'html' => $content
                 ], true);
             }
-           // $this->updateHistory($sub);
+            // $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
@@ -516,15 +534,13 @@ class Meeting extends \app\components\TActiveRecord
 
         if ($this->project->manager_id == Yii::$app->user->identity->id)
             return true;
-        
-           
 
         if ($this->hasAttribute('created_by_id')) {
             return ($this->created_by_id == Yii::$app->user->id);
         }
         return false;
     }
-    
+
     public function sendReminderToManager()
     {
         $sub = 'Reminder : ' . $this;
@@ -538,7 +554,7 @@ class Meeting extends \app\components\TActiveRecord
             'html' => $content
         ], true);
     }
-    
+
     public function sendReminderToTeam()
     {
         $sub = 'Reminder : ' . $this;
@@ -546,7 +562,7 @@ class Meeting extends \app\components\TActiveRecord
             'model' => $this,
             'user' => 'Team'
         ]);
-        
+
         foreach ($this->project->getTeamListQuery()->each() as $user) {
             EmailQueue::add([
                 'to' => $user->email,
@@ -555,5 +571,4 @@ class Meeting extends \app\components\TActiveRecord
             ], true);
         }
     }
-    
 }
