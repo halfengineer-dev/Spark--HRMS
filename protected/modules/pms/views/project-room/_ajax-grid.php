@@ -11,15 +11,35 @@ use yii\widgets\Pjax;
  */
 
 ?>
+<div class="wrapper">
+		<div class="card">
+			<div class="meeting-index">
+			<?=\app\components\PageHeader::widget();?>
+			</div>
 
+		</div>
+		<div class="card">
+			<header class="card-header">   <?php
+
+echo strtoupper(Yii::$app->controller->action->id);
+?> </header>
+			<div class="card-body">
+				<div class="content-section">
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
+// echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
 
 
 
-<?php Pjax::begin(['id'=>'project-room-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php
+
+Pjax::begin([
+    'id' => 'project-room-pjax-ajax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
     echo TGridView::widget([
@@ -52,7 +72,8 @@ if (! empty($menu))
                 'value' => function ($data) {
                     return $data->getStateBadge();
                 }
-            ], 'account',
+            ],
+            'account',
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -76,5 +97,12 @@ if (! empty($menu))
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
+<?php
 
+Pjax::end();
+?>
+
+</div>
+</div>
+</div>
+</div>

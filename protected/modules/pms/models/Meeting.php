@@ -48,6 +48,10 @@ class Meeting extends \app\components\TActiveRecord
 
     const PRIORITY_CRITICAL = 3;
 
+    const MEETING_CLIENT = 1;
+
+    const MEETING_INTERNAL = 2;
+
     public function __toString()
     {
         return (string) 'Meeting: ' . $this->title . ' for : ' . $this->project;
@@ -91,6 +95,20 @@ class Meeting extends \app\components\TActiveRecord
     {
         $list = self::getPriorityOptions();
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
+    }
+
+    public static function getMeetingOptions()
+    {
+        return [
+            self::MEETING_CLIENT => "Client",
+            self::MEETING_INTERNAL => "Internal"
+        ];
+    }
+
+    public function getMeeting()
+    {
+        $list = self::getMeetingOptions();
+        return isset($list[$this->client_id]) ? $list[$this->client_id] : 'Not Defined';
     }
 
     const STATE_NEW = 0;
