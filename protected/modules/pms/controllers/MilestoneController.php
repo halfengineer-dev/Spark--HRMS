@@ -107,6 +107,7 @@ class MilestoneController extends TController
 
         $dataProvider = $searchModel->search($params);
 
+
         $this->updateMenuItems($searchModel);
 
         if (\yii::$app->request->isAjax && $id != null) {
