@@ -47,7 +47,7 @@ echo $form->field($model, 'description')->widget(app\components\TRichTextEditor:
 <?php
 
 echo $form->field($model, 'client_id')->dropDownList($model->getMeetingOptions(), [
-    'prompt' => ''
+    'prompt' => 'Select..'
 ])?>
 </div>
 	<div class="col-sm-3">

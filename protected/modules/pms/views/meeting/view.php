@@ -61,10 +61,6 @@ echo \app\components\PageHeader::widget([
                     return $data->getPriority();
                 }
             ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()

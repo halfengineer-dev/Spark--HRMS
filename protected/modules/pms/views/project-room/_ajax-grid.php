@@ -25,10 +25,6 @@ echo strtoupper(Yii::$app->controller->action->id);
 ?> </header>
 			<div class="card-body">
 				<div class="content-section">
-<?php
-if (! empty($menu))
-// echo Html::a($menu['label'], $menu['url'], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
-?>
 
 
 

@@ -11,13 +11,10 @@
  */
 namespace app\modules\pms\models;
 
-use Yii;
-use app\models\Feed;
-use app\modules\notification\models\Notification;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
-use yii\helpers\ArrayHelper;
+use Yii;
 
 /**
  * This is the model class for table "tbl_pms_meeting".
