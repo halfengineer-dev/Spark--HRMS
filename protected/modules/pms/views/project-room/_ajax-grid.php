@@ -12,19 +12,19 @@ use yii\widgets\Pjax;
 
 ?>
 <div class="wrapper">
-		<div class="card">
-			<div class="meeting-index">
+	<div class="card">
+		<div class="meeting-index">
 			<?=\app\components\PageHeader::widget();?>
 			</div>
 
-		</div>
-		<div class="card">
-			<header class="card-header">   <?php
+	</div>
+	<div class="card">
+		<header class="card-header">   <?php
 
 echo strtoupper(Yii::$app->controller->action->id);
 ?> </header>
-			<div class="card-body">
-				<div class="content-section">
+		<div class="card-body">
+			<div class="content-section">
 
 
 
@@ -99,6 +99,6 @@ Pjax::end();
 ?>
 
 </div>
-</div>
-</div>
+		</div>
+	</div>
 </div>
