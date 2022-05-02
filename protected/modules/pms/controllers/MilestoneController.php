@@ -107,7 +107,6 @@ class MilestoneController extends TController
 
         $dataProvider = $searchModel->search($params);
 
-
         $this->updateMenuItems($searchModel);
 
         if (\yii::$app->request->isAjax && $id != null) {
@@ -164,6 +163,7 @@ class MilestoneController extends TController
 
             $model->project_id = $id;
             $model->is_extended = $project->client->getProjects()->count() > 1 ? 1 : 0;
+            $model->is_extended = $model->project->getMilestonesCompleted()->count() > 1 ? 1 : 0;
         }
 
         $model->planned_start_date = date('Y-m-d');
