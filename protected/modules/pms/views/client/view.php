@@ -19,7 +19,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class="card">
 		<div class="client-view">
-    			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
+    			<?php
+
+    echo BasePageHeader::widget([
+        'model' => $model
+    ]);
+    ?>
         </div>
 	</div>
 
@@ -75,7 +80,9 @@ $this->params['breadcrumbs'][] = (string) $model;
     ])?>
 
 
-<?php  ?>
+<?php
+
+?>
 </div>
 	</div>
 	<div class="card">
@@ -99,7 +106,7 @@ echo UserAction::widget([
 <?php
 $this->context->startPanel();
 // $this->context->addPanel('Agreements', 'agreements', 'Agreement', $model /* ,null,true */);
-
+$this->context->addPanel('Leads', 'leads', 'Lead', $model /* ,null,true */);
 $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model /* ,null,true */);
 $this->context->addPanel('Projects', 'projects', 'Project', $model /* ,null,true */);
 $this->context->addPanel('Emails', 'inboxEmails', 'Email', $model /* ,null,true */);
@@ -111,6 +118,11 @@ $this->context->endPanel();
 				</div>
 		</div>
 	</div>
-<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+<?php
+
+echo CommentsWidget::widget([
+    'model' => $model
+]);
+?>
 
 </div>

@@ -13,14 +13,14 @@ namespace app\modules\pms\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Lead;
 use app\modules\pms\models\search\Lead as LeadSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -60,8 +60,8 @@ class LeadController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'ranks' => [
+                            '>=9000'
                         ]
                     ]
                 ]
@@ -106,12 +106,19 @@ class LeadController extends TController
      *
      * @return mixed
      */
-    public function actionAdd()
+    public function actionAdd($id = null)
     {
         $model = new Lead();
         $model->loadDefaultValues();
         $model->state_id = Lead::STATE_ACTIVE;
+        if (is_numeric($id)) {
+            $client = Client::findOne($id);
+            if ($client == null) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
 
+            $model->client_id = $id;
+        }
         $model->checkRelatedData([
             'client_id' => Client::class,
             'company_id' => Company::class,
@@ -272,8 +279,8 @@ class LeadController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                 }
                 break;
@@ -284,8 +291,8 @@ class LeadController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => false
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',

@@ -40,7 +40,7 @@ echo $form->field($model, 'title')->textInput([
    <?php
 
 echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), [
-    'prompt' => ''
+    'prompt' => 'Select..'
 ])?>
                               <?php
 

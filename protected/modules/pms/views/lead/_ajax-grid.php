@@ -39,13 +39,23 @@ Pjax::begin([
             'id',
             'title',
             /* 'description:html',*/
+
             [
-                'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'attribute' => 'company_id',
+                'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getType();
+                    return $data->getRelatedDataLink('company_id');
                 }
             ],
+
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
+            'created_on:datetime',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -54,29 +64,6 @@ Pjax::begin([
                     return $data->getStateBadge();
                 }
             ],
-            [
-                'attribute' => 'client_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('client_id');
-                }
-            ],
-            [
-                'attribute' => 'company_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('company_id');
-                }
-            ],
-            /* 'created_on:datetime',*/
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('created_by_id');
-                }
-            ],
-
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
