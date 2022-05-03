@@ -1,6 +1,5 @@
 <?php
 use app\components\TActiveForm;
-use app\components\World;
 use app\models\User;
 use yii\helpers\Html;
 
@@ -41,8 +40,8 @@ $form = TActiveForm::begin([
               <?php echo $form->field($model, 'country')->dropDownList($model->getCountryOptions(), ['prompt' => '']) ?>
               <?php echo $form->field($model, 'registration_no')->textInput(['maxlength' => 255])  ?>
               <?php echo $form->field($model, 'tax_no')->textInput(['maxlength' => 255])  ?>
-              <?php echo $form->field($model, 'total_paid')->textInput(['maxlength' => 32]) ?>
-              <?php //echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions()) ?>
+              <?php //echo $form->field($model, 'total_paid')->textInput(['maxlength' => 32]) ?>
+              <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions()) ?>
 	</div>
 
 	<div class="form-group col-md-12 text-right">
