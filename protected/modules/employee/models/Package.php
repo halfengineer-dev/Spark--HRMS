@@ -53,8 +53,6 @@ class Package extends \app\components\TActiveRecord
 
     const TYPE_APPRAISAL = 1;
 
-    const MEAL_BENEFITS = 1500;
-
     public function __toString()
     {
         return (string) $this->ctc;
@@ -637,9 +635,10 @@ class Package extends \app\components\TActiveRecord
     public function loadDefaultValues($skipIfSet = true)
     {
         parent::loadDefaultValues($skipIfSet);
-        $this->meal_benefits = 1500;
+        $this->meal_benefits = 2000;
         $this->insurance = 400;
         $this->pt = 200;
+        $this->state_id = Package::STATE_INACTIVE;
         return $this;
     }
 

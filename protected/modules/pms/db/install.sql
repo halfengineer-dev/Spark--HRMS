@@ -499,6 +499,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_meeting` (
   `date` datetime NOT NULL,
   `room_id` int(11) NOT NULL,
   `priority_id` int(11) NOT NULL DEFAULT '0',
+  `client_id` int(11) DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
@@ -506,8 +507,10 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_meeting` (
   PRIMARY KEY (`id`),
   KEY `fk_pms_meeting_project` (`project_id`),
   KEY `fk_pms_meeting_created_by_id` (`created_by_id`),
+  KEY `fk_pms_meeting_client_id` (`client_id`),
   CONSTRAINT `fk_pms_meeting_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_pms_meeting_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
+  CONSTRAINT `fk_pms_meeting_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`),
+  CONSTRAINT `fk_pms_meeting_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -531,6 +534,31 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project_room` (
   CONSTRAINT `fk_pms_project_room_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_pms_project_room_project` FOREIGN KEY (`project_id`) REFERENCES `tbl_pms_project` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- -------------------------------------------
+-- TABLE `tbl_pms_lead`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_pms_lead`;
+CREATE TABLE IF NOT EXISTS `tbl_pms_lead` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `client_id` int(11) NOT NULL,
+  `company_id` int(11) NOT NULL,
+  `created_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_pms_lead_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_pms_lead_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  KEY `fk_pms_lead_client_id` (`client_id`),
+  CONSTRAINT `fk_pms_lead_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`),
+  KEY `fk_pms_lead_company_id` (`company_id`),
+  CONSTRAINT `fk_pms_lead_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;

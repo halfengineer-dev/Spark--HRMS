@@ -285,25 +285,33 @@ class MachineController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
+        Yii::debug(' $event_id =' . $event_id);
+        if ($event_id == null) {
+            Yii::debug('event_id  is null');
+            return $response;
+        }
+
+        $last_event_id = Yii::$app->cache->get('Last_event' . $id);
+        Yii::debug(' $last_event_id =' . $last_event_id);
+        if ($event_id == $last_event_id) {
+            Yii::debug('$event_id == $last_event_id  is null');
+            $response['status'] = 'OK';
+            return $response;
+        }
 
         $last_event = Event::find()->where([
             'machine_event_id' => $id
         ])
-            ->orderBy('created_on DESC')
+            ->orderBy('id DESC')
             ->one();
+        if ($last_event) {
 
-        if (! is_null($event_id)) {
+            Yii::debug('$last_event=' . $last_event->id);
+            Yii::$app->cache->set('Last_event' . $id, $last_event->id);
 
-            $event = Event::find()->where([
-                'machine_event_id' => $id,
-                'id' => $event_id
-            ])->one();
-        }
-
-        if ($last_event && $last_event->id == $event->id) {
-            $response['status'] = 'OK';
-        } else {
-            $response['status'] = 'NOK';
+            if ($last_event->id == $event_id) {
+                $response['status'] = 'OK';
+            }
         }
         return $response;
     }

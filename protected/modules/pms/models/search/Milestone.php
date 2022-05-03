@@ -8,6 +8,7 @@ namespace app\modules\pms\models\search;
 use app\modules\pms\models\Milestone as MilestoneModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use app\models\User;
 
 /**
  * Milestone represents the model behind the search form about `app\modules\pms\models\Milestone`.
@@ -176,5 +177,16 @@ class Milestone extends MilestoneModel
             ]);
         }
         return $dataProvider;
+    }
+
+    public function showAmount()
+    {
+        if (User::hasRankGreaterThan(9000)) {
+            if (isset($this->project)) {
+                return $this->project->track_budget;
+            }
+            return true;
+        }
+        return false;
     }
 }

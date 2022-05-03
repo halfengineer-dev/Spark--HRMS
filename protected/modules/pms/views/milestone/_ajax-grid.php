@@ -72,7 +72,8 @@ if (! empty($menu))
                             'format' => 'raw',
                             'visible' => User::hasRankGreaterThan(9000),
                             'value' => function ($data) {
-                            return \Yii::$app->formatter->asHours($data->getTask()->sum('actual_time'));
+                                return \Yii::$app->formatter->asHours($data->getTask()
+                                    ->sum('actual_time'));
                             }
                         ],
                         'planned_end_date:date',
@@ -95,7 +96,7 @@ if (! empty($menu))
                         [
                             'attribute' => 'amountCurrency',
                             'format' => 'raw',
-                            'visible' => User::hasRankGreaterThan(10000),
+                            'visible' => isset($searchModel) ? $searchModel->showAmount() : false,
                             'footer' => Milestone::getTotalAmount($dataProvider->query)
                         ],
                         [

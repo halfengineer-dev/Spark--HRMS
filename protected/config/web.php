@@ -32,7 +32,7 @@ $config = [
             ]
         ],
         'cache' => [
-            'class' => (YII_ENV == 'dev') ? 'yii\caching\DummyCache' : 'yii\caching\FileCache'
+            'class' =>  'yii\caching\FileCache'
         ],
 
         'settings' => [

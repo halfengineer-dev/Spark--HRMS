@@ -109,7 +109,7 @@ if (User::isAdmin()) {
 
                 'attribute' => 'amountCurrency',
                 'format' => 'raw',
-                'visible' => User::hasRankGreaterThan(10000),
+                'visible' => isset($searchModel) ? $searchModel->showAmount() : false,
                 'footer' => Milestone::getTotalAmount($dataProvider->query)
             ],
             'created_on:datetime',

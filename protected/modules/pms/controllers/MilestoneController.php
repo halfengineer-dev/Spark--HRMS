@@ -94,9 +94,9 @@ class MilestoneController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
-//             if (! $project->isActive()) {
-//                 throw new NotFoundHttpException('The requested Project is not in a valid state.');
-//             }
+            // if (! $project->isActive()) {
+            // throw new NotFoundHttpException('The requested Project is not in a valid state.');
+            // }
             if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
@@ -163,6 +163,7 @@ class MilestoneController extends TController
 
             $model->project_id = $id;
             $model->is_extended = $project->client->getProjects()->count() > 1 ? 1 : 0;
+            $model->is_extended = $model->project->getMilestonesCompleted()->count() > 1 ? 1 : 0;
         }
 
         $model->planned_start_date = date('Y-m-d');
@@ -204,7 +205,7 @@ class MilestoneController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        if ($model->state_id >= Milestone::STATE_COMPLETED) {
+        if (! User::isAdmin() && $model->state_id >= Milestone::STATE_COMPLETED) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
         $post = \yii::$app->request->post();

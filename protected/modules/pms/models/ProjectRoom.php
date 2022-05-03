@@ -157,7 +157,8 @@ class ProjectRoom extends \app\components\TActiveRecord
                     'project_id',
                     'type_id',
                     'created_by_id',
-                    'room_id'
+                    'room_id',
+                    'account'
                 ],
                 'required'
             ],
@@ -172,7 +173,7 @@ class ProjectRoom extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'created_on',
+                    'created_on'
                 ],
                 'safe'
             ],

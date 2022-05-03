@@ -23,15 +23,35 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class="card">
 		<div class="project-view">
-			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
+			<?php
+
+echo BasePageHeader::widget([
+    'model' => $model
+]);
+?>
         </div>
 	</div>
 	<div class="row">
 		<div class="col-md-12">
 
- 			<?php echo Hold::widget(['project'=>$model]);?>
-		   	<?php echo Report::widget(['project'=>$model]);?>
-		  	<?php echo Release::widget(['project'=>$model]);?>
+ 			<?php
+
+    echo Hold::widget([
+        'project' => $model
+    ]);
+    ?>
+		   	<?php
+
+    echo Report::widget([
+        'project' => $model
+    ]);
+    ?>
+		  	<?php
+
+    echo Release::widget([
+        'project' => $model
+    ]);
+    ?>
            </div>
 	</div>
 
@@ -65,15 +85,15 @@ $this->params['breadcrumbs'][] = (string) $model;
                             '/file/index',
                             'id' => $model->id
                         ]));
-                        
+
                         $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
                             ->count() . ']', Url::toRoute([
-                                'milestone/index',
-                                'id' => $model->id
-                            ]));
+                            'milestone/index',
+                            'id' => $model->id
+                        ]));
 
                         if (User::hasRankGreaterThan(9000)) {
-                            
+
                             if ($model->track_budget) {
                                 $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
                                     ->count() . ']', Url::toRoute([
@@ -138,6 +158,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             '/pms/meeting/project/',
                             'id' => $model->id
                         ]));
+
                         if (User::isAdmin() || User::hasRankGreaterThan(9000)) {
                             $this->context->addPanelUrl('Rooms[' . $model->getRooms()
                                 ->count() . ']', Url::toRoute([
@@ -156,8 +177,13 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
 	<!-- comment start here -->
 
-<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+<?php
 
-	
+echo CommentsWidget::widget([
+    'model' => $model
+]);
+?>
+
+
 	<!-- comment end here -->
 </div>
