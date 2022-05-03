@@ -333,7 +333,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
      */
     public function getProjects()
     {
-        return $this->hasMany(Project::className(), [
+        return $this->hasMany(Project::class, [
             'client_id' => 'id'
         ])->cache();
     }
@@ -344,7 +344,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
      */
     public function getLeads()
     {
-        return $this->hasMany(Lead::className(), [
+        return $this->hasMany(Lead::class, [
             'client_id' => 'id'
         ])->cache();
     }
