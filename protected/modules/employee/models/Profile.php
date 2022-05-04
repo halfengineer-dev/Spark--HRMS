@@ -503,7 +503,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Bank::className(), [
             'employee_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     public function getActiveBank()
