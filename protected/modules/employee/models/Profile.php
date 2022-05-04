@@ -448,7 +448,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Address::className(), [
             'employee_id' => 'id'
-        ]);
+        ])->cache(300);
     }
 
     /**
@@ -459,7 +459,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Attributes::className(), [
             'employee_id' => 'id'
-        ]);
+        ])->cache(60);
     }
 
     /**
@@ -470,7 +470,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(AwardNominee::className(), [
             'employee_id' => 'id'
-        ]);
+        ])->cache(60);
     }
 
     /**
@@ -481,7 +481,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(AwardNominee::className(), [
             'recommended_by_id' => 'id'
-        ]);
+        ])->cache(60);
     }
 
     /**
@@ -492,7 +492,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Award::className(), [
             'employee_id' => 'id'
-        ]);
+        ])->cache(60);
     }
 
     /**
@@ -503,7 +503,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Bank::className(), [
             'employee_id' => 'id'
-        ])->cache();
+        ])->cache(60);
     }
 
     public function getActiveBank()
