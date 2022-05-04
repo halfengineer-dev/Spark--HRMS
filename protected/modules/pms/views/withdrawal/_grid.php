@@ -7,7 +7,6 @@ use yii\widgets\Pjax;
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\pms\models\search\Withdrawal $searchModel
  */
-
 ?>
 
 <?php Pjax::begin(['id'=>'withdrawal-pjax-grid']); ?>
@@ -40,13 +39,6 @@ use yii\widgets\Pjax;
             ],
             /* 'detail:html',*/
             /* 'converted_on:datetime',*/
-            /* [
-                'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
-                'value' => function ($data) {
-                    return $data->getType();
-                }
-            ], */
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

@@ -1,7 +1,6 @@
 <?php
 use app\components\grid\TGridView;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -9,7 +8,6 @@ use yii\widgets\Pjax;
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\pms\models\search\Withdrawal $searchModel
  */
-
 ?>
 
 <?php

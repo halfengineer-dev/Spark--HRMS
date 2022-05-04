@@ -1,8 +1,7 @@
 <?php
-use app\components\useraction\UserAction;
+use app\components\TActiveForm;
 use app\modules\comment\widgets\CommentsWidget;
 use yii\helpers\Html;
-use app\components\TActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Withdrawal */
 $this->params['breadcrumbs'][] = [
@@ -31,7 +30,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
          <?php
 
-echo \app\components\TDetailView::widget([
+        echo \app\components\TDetailView::widget([
             'id' => 'withdrawal-detail-view',
             'model' => $model,
             'options' => [
@@ -71,7 +70,7 @@ echo \app\components\TDetailView::widget([
          <?php  ?>
          <?php
 
-$form = TActiveForm::begin([
+        $form = TActiveForm::begin([
             'id' => 'withdrawal-form',
             'options' => [
                 'class' => 'row'

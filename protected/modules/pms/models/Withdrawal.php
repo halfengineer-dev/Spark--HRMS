@@ -9,6 +9,7 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+
 namespace app\modules\pms\models;
 
 use app\models\User;

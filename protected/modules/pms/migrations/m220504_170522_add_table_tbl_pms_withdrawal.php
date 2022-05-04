@@ -40,6 +40,7 @@ class m220504_170522_add_table_tbl_pms_withdrawal extends Migration
               KEY `fk_pms_withdrawal_company_id` (`company_id`),
               CONSTRAINT `fk_pms_withdrawal_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
             ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
+            
         }
     }
 

@@ -148,12 +148,14 @@ img {
 							<table style="width: 100%;" class="top-table">
 								<tbody>
 									<tr>
-										<td align="left" class="logo-td"><?php echo Html::img( $pdf ? $model->company->getImagePath():$model->company->getImageUrl(true),['width'=>'150']);?></td>
+										<td align="left" class="logo-td">
+									<?php echo Html::img( $pdf ? $model->company->getImagePath():$model->company->getImageUrl(true),['width'=>'100']);?></td>
 										<td align="right" style="width: 74%;">
 
 											<ul
-												style="display: flex; flex-wrap: wrap; list-style: none; padding-left: 0; margin: 0;">
-												<li style="margin-right: 21px; color: #fff;"><i
+												style="display: flex; flex-wrap: wrap; padding-left: 0; margin: 0;">
+												<li
+													style="margin-right: 21px; color: #fff; list-style: none;"><i
 													class="fa fa-phone" style="color: #fff; margin-right: 3px;"></i>
 													+91 956 912 7788</li>
 												<li style="margin-right: 21px; color: #fff;"><i
@@ -172,8 +174,8 @@ img {
 							</table>
 						</td>
 					</tr>
-					<tr align="center">
-						<td>
+					<tr>
+						<td align="center">
 							<h2 style="font-weight: 500;">INVOICE</h2>
 						</td>
 					</tr>
@@ -185,7 +187,7 @@ img {
 								<tbody>
 									<tr>
                                 <?php
-                                    $client = $model->client;
+                                $client = $model->client;
                                 ?>
                                         <td align="left">
 
@@ -335,7 +337,7 @@ img {
 									<tr>
 										<td colspan="" style="text-align: right;">Grand Total</td>
 										<td
-											style="text-align: center; border-right: 1px solid #e9ecef;"><?php echo $model->getAmountWithTax(); ?></td>
+											style="text-align: center; border-right: 1px solid #e9ecef;"><?php echo $model>getAmountWithTax(); ?></td>
 									</tr>
 								</tbody>
 							</table>
