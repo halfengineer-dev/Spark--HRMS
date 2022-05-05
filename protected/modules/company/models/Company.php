@@ -291,7 +291,7 @@ class Company extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -324,7 +324,7 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
