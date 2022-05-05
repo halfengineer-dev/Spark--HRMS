@@ -110,7 +110,7 @@ class WithdrawalController extends TController
     {
         $model = new Withdrawal();
         $model->loadDefaultValues();
-        $model->state_id = Withdrawal::STATE_RECIEVED;
+        $model->state_id = Withdrawal::STATE_PENDING;
 
         /*
          * if (is_numeric($id)) {
@@ -180,7 +180,7 @@ class WithdrawalController extends TController
 
         $model = new Withdrawal();
         $model->loadDefaultValues();
-        $model->state_id = Withdrawal::STATE_RECIEVED;
+        $model->state_id = Withdrawal::STATE_PENDING;
 
         // $model->id = $old->id;
         $model->amount = $old->amount;

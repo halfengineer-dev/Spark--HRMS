@@ -43,8 +43,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'format' => 'raw',
                     'value' => $model->getRelatedDataLink('company_id')
                 ],
-                // 'detail:html',
-                'converted_on:datetime',
                 /* [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
@@ -62,7 +60,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ]
             ]
         ])?>
-         <?php  ?>
+         <?php  echo $model->detail; ?>
          <?php
 
         echo UserAction::widget([

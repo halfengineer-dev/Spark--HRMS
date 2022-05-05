@@ -26,20 +26,6 @@ $form = TActiveForm::begin([
 			</div>
 		<div class="col-md-6">
 	               <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
-            	  <?php
-
-            echo $form->field($model, 'converted_on')->widget(yii\jui\DatePicker::class, [
-                // 'dateFormat' => 'php:Y-m-d',
-                'options' => [
-                    'class' => 'form-control'
-                ],
-                'clientOptions' => [
-                    'minDate' => \date('Y-m-d'),
-                    'maxDate' => \date('Y-m-d', strtotime('+30 days')),
-                    'changeMonth' => true,
-                    'changeYear' => true
-                ]
-            ])?>
               <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
             <?php if(User::isAdmin()){?>   
                        <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
