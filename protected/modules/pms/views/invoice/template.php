@@ -1,5 +1,6 @@
 <?php
 use yii\helpers\Html;
+use app\modules\company\models\Bank;
 
 ?>
 <!DOCTYPE html>
@@ -36,7 +37,7 @@ table {
 }
 
 td {
-	padding: 0;
+	padding: 2px;
 }
 
 img {
@@ -126,7 +127,14 @@ img {
 	top: -1px;
 	left: 40px;
 }
-
+.payment-table td {
+	border: 0.8px solid #777;
+	margin: 10px;
+}
+.pagebreak {
+	clear: both;
+	page-break-after: always;
+}
 @media ( max-width :767px) {
 }
 
@@ -135,39 +143,52 @@ img {
 </style>
 
 </head>
-
 <body>
 	<center class="wrapper">
 		<div class="webkit">
 			<table class="outer" align="center">
 				<tbody>
 					<tr>
-						<td
+						<td align="center"
 							style="background-image: url(<?= $this->theme->getUrl('img/pdf-img/my.svg')?>); background-repeat: no-repeat; height: 53px;"
 							class="templet-head">
 							<table style="width: 100%;" class="top-table">
 								<tbody>
 									<tr>
-										<td align="left" class="logo-td">
+										<td align="center" class="logo-td " style="padding-top: 20px;">
 									<?php echo Html::img( $pdf ? $model->company->getImagePath():$model->company->getImageUrl(true),['width'=>'100']);?></td>
-										<td align="right" style="width: 74%;">
+										<td align="right" style="width: 73%;">
+											<table cellspacing="0" cellpadding="0"
+												style="width: 100%, height:100%;">
+												<tr>
+													<td
+														style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
+														<img
+														src="<?= $this->theme->getUrl('img/pdf-img/phone-call.svg')?>"
+														width="15px" style="padding-right: 5px;"><?= !empty($model->company->contact->mobile_no)?$model->company->contact->mobile_no:'+919569127788'?>
+													</td>
+													<td
+														style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
+														<img
+														src="<?= $this->theme->getUrl('img/pdf-img/phone-call.svg')?>"
+														width="15px" style="padding-right: 5px;"><?= !empty($model->company->contact->landline_no)?$model->company->contact->landline_no:'+918047190082'?>
+													</td>
+													<?php if(isset( $model->company->contact->email)){?><td
+														style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
+														<img
+														src="<?= $this->theme->getUrl('img/pdf-img/email.svg')?> "
+														width="15px" style="padding-right: 5px;"><?= $model->company->contact->email?>
+													</td>
+													<?php }?>
+													<td
+														style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
+														<img
+														src="<?= $this->theme->getUrl('img/pdf-img/web.svg')?> "
+														width="15px" style="padding-right: 5px;"><?= $model->company->entity->website?>
+													</td>
+												</tr>
+											</table>
 
-											<ul
-												style="display: flex; flex-wrap: wrap; padding-left: 0; margin: 0;">
-												<li
-													style="margin-right: 21px; color: #fff; list-style: none;"><i
-													class="fa fa-phone" style="color: #fff; margin-right: 3px;"></i>
-													+91 956 912 7788</li>
-												<li style="margin-right: 21px; color: #fff;"><i
-													class="fa fa-phone" style="color: #fff; margin-right: 3px;"></i>
-													+91 804 719 0082</li>
-												<li style="margin-right: 21px; color: #fff;"><i
-													class="fa fa-envelope"
-													style="color: #fff; margin-right: 3px;"></i> info@toxsl.com</li>
-												<li style="margin-right: 21px; color: #fff;"><i
-													class="fa fas fa-globe"
-													style="color: #fff; margin-right: 3px;"></i> www.toxsl.com</li>
-											</ul>
 										</td>
 									</tr>
 								</tbody>
@@ -175,7 +196,8 @@ img {
 						</td>
 					</tr>
 					<tr>
-						<td align="center">
+						<td align="center"
+							style="padding-bottom: 17px; padding-top: 27px; border-bottom: 1px solid #e2e1e3; width: 78%; color: #444;">
 							<h2 style="font-weight: 500;">INVOICE</h2>
 						</td>
 					</tr>
@@ -192,7 +214,7 @@ img {
                                         <td align="left">
 
 											<p
-												style="color: #0083eb; margin-bottom: 8px; font-weight: 500;">INVOICE
+												style="color: #0083eb; margin-bottom: 8px; font-weight: 800; font-size: 14px;">INVOICE
 												TO</p>
 
 											<p><?= $client->name;?></p>
@@ -208,13 +230,16 @@ img {
 							<?php }?>
 										</td>
 
-										<td align="right">
+										<td align="right" style="vertical-align: top;">
 
 											<p
-												style="color: #0083eb; margin-bottom: 8px; font-weight: 500;">PAY
+												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; font-size: 14px;">PAY
 												TO</p>
 											<p><?php echo $model->company->legal_name?></p>
 											<p><?php echo $model->company->address?></p>
+											<p><?php if(!empty($model->company->entity->registration_no)){?>
+							Registration No. : <?= $model->company->entity->registration_no?><br>
+							<?php }?></p>
 										</td>
 
 									</tr>
@@ -232,67 +257,46 @@ img {
 									<tr>
 
 										<td align="left"
-											style="border-top: 1px solid #e9ecef; border-left: 1px solid #e9ecef; padding: 17px; border-right: 1px solid #e9ecef;">
-											<p
-												style="color: #0083eb; font-weight: 500; font-size: 15px; margin-bottom: -5px;">
+											style="border-top: 1px solid #e9ecef; border-left: 1px solid #e9ecef; padding: 17px; border-right: 1px solid #e9ecef; vertical-align: top; width: 25%;">
+											<p style="color: #0083eb; font-weight: 500; font-size: 14px;">
 												INVOICE NO</p>
 											<p style="font-size: 15px;"><?= $model->code?></p>
 
 
 										</td>
 
-										<td align="left"
-											style="border-right: 1px solid #e9ecef; border-top: 1px solid #e9ecef; padding: 17px; border-right: 1px solid #e9ecef;">
+										<?php if(isset( $model->transaction)){?><td align="left"
+											style="border-right: 1px solid #e9ecef; border-top: 1px solid #e9ecef; padding: 17px; border-right: 1px solid #e9ecef; vertical-align: top; width: 25%;">
 											<p
-												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; font-size: 15px; margin-bottom: -5px;">
+												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; font-size: 14px; margin-bottom: -5px;">
 												TRANSACTION NO</p>
 											<p style="font-size: 15px"><?= $model->transaction?></p>
-
-
-										</td>
-										<td align="left"
-											style="padding: 17px;; border-top: 1px solid #e9ecef; border-right: 1px solid #e9ecef;">
+										</td><?php }?>
+										<?php if(isset( $model->gst)){?><td align="left"
+											style="padding: 17px; padding-top: 20px; border-top: 1px solid #e9ecef; border-right: 1px solid #e9ecef; vertical-align: top; width: 25%;">
 											<p
-												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; font-size: 15px; margin-bottom: -5px;">
+												style="color: #0083eb; font-weight: 500; font-size: 14px; margin-bottom: -5px;">
+												GST</p>
+											<p style="font-size: 15px"><?= $model->gst?></p>
+										</td><?php }?>
+										<td align="left"
+											style="padding: 17px; padding-top: 20px; border-top: 1px solid #e9ecef; border-right: 1px solid #e9ecef; vertical-align: top; width: 25%;">
+											<p
+												style="color: #0083eb; font-weight: 500; font-size: 14px; margin-bottom: -5px;">
 												DATE</p>
 											<p style="font-size: 15px"><?= \Yii::$app->formatter->asDate($model->invoiced_on, 'medium');?></p>
-
-
 										</td>
 
-										<td align="left"
-											style="border-right: 1px solid #e9ecef; padding: 17px;; border-top: 1px solid #e9ecef;">
+										<?php if(isset( $model->type)){?><td align="left"
+											style="border-right: 1px solid #e9ecef; padding: 17px;; border-top: 1px solid #e9ecef; vertical-align: top; width: 25%;">
 											<p
-												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; font-size: 15px; margin-bottom: -5px;">
+												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; font-size: 14px; margin-bottom: -5px;">
 												PAYMENT METHOD</p>
 											<p style="font-size: 15px"><?= $model->getTransactionType()?></p>
-
-
-										</td>
+										</td><?php }?>
 
 									</tr>
-									<!-- <tr>
 
-                                        <td align="left" style="padding: 17px;">
-                                            <p
-                                                style="color:#0083eb;margin-bottom: 8px;font-weight: 500;font-size:15px;margin-bottom:-5px;">
-                                                DATE</p>
-                                            <p style="font-size:15px">Due Date:24/08/2022</p>
-
-
-                                        </td>
-
-                                        <td align="right" style="border-right: 1px solid #e9ecef;padding: 17px;">
-                                            <p
-                                                style="color:#0083eb;margin-bottom: 8px;font-weight: 500;font-size:15px;margin-bottom:-5px;">
-                                                PAYMENT METHOD</p>
-                                            <p style="font-size:15px">Credit Card</p>
-
-
-                                        </td>
-
-                                  
-                                        </tr>-->
 								</tbody>
 							</table>
 						</td>
@@ -305,10 +309,10 @@ img {
 									style="background-image: linear-gradient(to bottom, #5bb1ef, #0083eb);">
 									<tr>
 										<th
-											style="text-align: left; padding: 10px 20px; font-size: 15px; font-weight: 500;">
+											style="text-align: left; padding: 10px 20px; font-size: 15px; font-weight: 500; background-image: linear-gradient(to bottom, #5bb1ef, #0083eb);">
 											DESCRIPTION</th>
 										<th
-											style="text-align: right; padding: 10px 20px; font-size: 15px; text-align: center; font-weight: 500;">
+											style="text-align: right; padding: 10px 20px; font-size: 15px; text-align: center; font-weight: 500; background-image: linear-gradient(to bottom, #5bb1ef, #0083eb);">
 											AMOUNT</th>
 
 									</tr>
@@ -317,7 +321,7 @@ img {
 									<tr>
 										<td><?php echo $model->project?>
 											<p
-												style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; font-size: 14px; text-align: left;">
+												style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; font-size: 14px; text-align: left;">
 												<?php echo $model->description?></p></td>
 
 										<td
@@ -328,16 +332,17 @@ img {
 										<td
 											style="text-align: center; border-right: 1px solid #e9ecef;"><?= $model->amountCurrency?></td>
 									</tr>
-									</tr>
-				<?php if(isset( $model->gst)){?>	<tr>
-										<td style="text-align: right;">GST (<?= $model->gst . '%'?>)</td>
-										<td style="text-align: center;"><?php echo $model->getTaxAmount(); ?></td>
-
-									</tr><?php }?>
-									<tr>
-										<td colspan="" style="text-align: right;">Grand Total</td>
+									<?php if(isset( $model->gst)){?><tr>
+										<td colspan="" style="text-align: right;">GST (<?= $model->gst . '%'?>)</td>
 										<td
-											style="text-align: center; border-right: 1px solid #e9ecef;"><?php echo $model>getAmountWithTax(); ?></td>
+											style="text-align: center; border-right: 1px solid #e9ecef;"><?php echo $model->getTaxAmount(); ?></td>
+									</tr><?php }?>
+									</tr>
+									<tr>
+										<td colspan="" style="text-align: right; padding: 10px 20px;">Grand
+											Total</td>
+										<td
+											style="text-align: center; border-right: 1px solid #e9ecef;"><?php   echo $model->getAmountWithTax(); ?></td>
 									</tr>
 								</tbody>
 							</table>
@@ -351,18 +356,15 @@ img {
 									<tr>
 
 										<td align="left" style="width: 50%;">
-											<p
-												style="color: #0083eb; margin-bottom: 8px; font-weight: 500;">PAYMENT
-												INFO</p>
+											<p style="color: #0083eb; font-weight: 500;">PAYMENT INFO</p>
 											<p>Paypal: paypal.me/toxsl</p>
-											<p>Account Holder name: toxsltech</p>
+											<p>Account Holder name: <?php echo $model->company->legal_name?></p>
 
 										</td>
 
 										<td align="left" style="width: 50%; vertical-align: top;">
-											<p
-												style="color: #0083eb; margin-bottom: 8px; font-weight: 500;">TERMS
-												AND CONDITIONS</p>
+											<p style="color: #0083eb; font-weight: 500;">TERMS AND
+												CONDITIONS</p>
 											<p>Once order done, money can't refund. Delivery might delay
 												due to some external</p>
 
@@ -375,14 +377,72 @@ img {
 							</table>
 						</td>
 					</tr>
-
-
-
 				</tbody>
 			</table>
 		</div>
-	</center>
+
+		<div class="pagebreak"></div>
+		<center class="wrapper">
+			<div class="webkit">
+				<table style="margin: 0 auto;" width="900" cellspacing="0"
+					cellpadding="0" border="0" bgcolor="" class="payment-table outer"
+					align="center">
+					<tbody>
+						<tr style=" padding: 37px 100px;"
+							class="templet-head">
+							<td style="padding: 10px;"><b>Payment Options</b> <br> <br> <span
+								style="font-size: 12px;">1. Online/Paypal:</span>
+								<p style="font-size: 14px;">
+					<?php // echo $model->getAbsoluteUrl('payment') ?>
+					<?php echo Html::a($model->getExtUrl($model->getUrl('pay')),$model->getExtUrl($model->getUrl('pay'))) ?>
+				</p> <span style="font-size: 12px;">2. ACH: </span>
+			 <?php
+    $banksQuery = $model->company->getBanks()->andWhere([
+        'state_id' => Bank::STATE_ACTIVE
+    ]);
+
+    foreach ($banksQuery->each() as $bank) {
+        echo \app\components\TDetailView::widget([
+            'id' => 'bank-detail-view',
+            'model' => $bank,
+            'attributes' => [
+                'debit_account_no',
+                'swift_code',
+                'ifsc_code',
+                'bank_name',
+                'address'
+            ]
+        ]);
+    }
+    ?>
+     <span style="font-size: 12px; padding-bottom: 10px">3. SWIFT: </span>
+    <?php
+    $banksQuery = $model->company->getBanks()->andWhere([
+        'state_id' => Bank::STATE_ACTIVE
+    ]);
+
+    foreach ($banksQuery->each() as $bank) {
+        echo \app\components\TDetailView::widget([
+            'id' => 'bank-detail-view',
+            'model' => $bank,
+            'attributes' => [
+                'debit_account_no',
+                'swift_code',
+                'ifsc_code',
+                'bank_name',
+                'address'
+            ]
+        ]);
+    }
+    ?>
+   </td>
+						</tr>
+					</tbody>
+
+				</table>
+		
+		</center>
 
 </body>
-
 </html>
+
