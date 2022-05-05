@@ -127,14 +127,17 @@ img {
 	top: -1px;
 	left: 40px;
 }
+
 .payment-table td {
 	border: 0.8px solid #777;
 	margin: 10px;
 }
+
 .pagebreak {
 	clear: both;
 	page-break-after: always;
 }
+
 @media ( max-width :767px) {
 }
 
@@ -180,12 +183,12 @@ img {
 														width="15px" style="padding-right: 5px;"><?= $model->company->contact->email?>
 													</td>
 													<?php }?>
-													<td
+													<?php if(isset( $model->company->entity->website)){?><td
 														style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
 														<img
 														src="<?= $this->theme->getUrl('img/pdf-img/web.svg')?> "
 														width="15px" style="padding-right: 5px;"><?= $model->company->entity->website?>
-													</td>
+													</td><?php }?>
 												</tr>
 											</table>
 
@@ -388,8 +391,7 @@ img {
 					cellpadding="0" border="0" bgcolor="" class="payment-table outer"
 					align="center">
 					<tbody>
-						<tr style=" padding: 37px 100px;"
-							class="templet-head">
+						<tr style="padding: 37px 100px;" class="templet-head">
 							<td style="padding: 10px;"><b>Payment Options</b> <br> <br> <span
 								style="font-size: 12px;">1. Online/Paypal:</span>
 								<p style="font-size: 14px;">
