@@ -305,6 +305,7 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
