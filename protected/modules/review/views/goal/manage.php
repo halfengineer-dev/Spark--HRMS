@@ -1,5 +1,6 @@
 <?php
 use yii\jui\Tabs;
+use yii\helpers\Url;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\review\models\search\Goal */
@@ -18,7 +19,7 @@ $this->params['breadcrumbs'][] = [
 	<div class="user-index">
 		<div class="card">
 			<div class="goal-index">
-				<?=  \app\components\PageHeader::widget(['title' =>'Review']); ?>
+				<?=\app\components\PageHeader::widget(['title' => 'Review']);?>
 			</div>
 		</div>
 		<div class="card ">
@@ -26,31 +27,29 @@ $this->params['breadcrumbs'][] = [
 				<div class="content-section">
 
 <?php
+$this->context->startPanel();
 
-echo Tabs::widget([
-    'items' => [
-        [
-            'label' => 'Pending Goals',
-            'url' => $searchModel->getUrl('pending-goals')
-        ],
-        [
-            'label' => 'Expired Goals',
-            'url' => $searchModel->getUrl('expired-goals')
-        ],
-        [
-            'label' => 'All Reviews',
-            'url' => $searchModel->getUrl('all-reviews')
-        ],
-        [
-            'label' => 'Pending HR Review',
-            'url' => $searchModel->getUrl('hr-review')
-        ],
-        [
-            'label' => 'Self Feedback',
-            'url' => $searchModel->getUrl('self-feedback')
-        ]
-    ]
-]);
+$this->context->addPanelUrl('Pending Goals', Url::toRoute([
+    'goal/pending-goals'
+]));
+
+$this->context->addPanelUrl('Expired Goals', Url::toRoute([
+    'goal/expired-goals'
+]));
+
+$this->context->addPanelUrl('All Reviews', Url::toRoute([
+    'goal/all-reviews'
+]));
+
+$this->context->addPanelUrl('HR Review', Url::toRoute([
+    'goal/hr-review'
+]));
+
+$this->context->addPanelUrl('Self Feedback', Url::toRoute([
+    'goal/self-feedback'
+]));
+
+$this->context->endPanel();
 ?>
 </div>
 			</div>
