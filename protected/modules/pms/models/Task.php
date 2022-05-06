@@ -584,6 +584,13 @@ class Task extends \app\components\TActiveRecord
         return $query;
     }
 
+    public static function getPendingTaskTime()
+    {
+        $query = self::getPendingTask();
+        $time = $query->sum('estimated_time');
+        return \Yii::$app->formatter->asHours($time);
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -1270,7 +1277,9 @@ class Task extends \app\components\TActiveRecord
 
         $date->modify('-1 year');
         $count = [];
-        $query = self::find()->alias('t')->joinWith('project as p');
+        $query = self::find()->cache()
+            ->alias('t')
+            ->joinWith('project as p');
         for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
             $year = $date->format('Y');
@@ -1303,6 +1312,28 @@ class Task extends \app\components\TActiveRecord
             }
 
             $count[$month] = (int) $query->count();
+        }
+        return $count;
+    }
+
+    public static function monthlyTime($timeAttribute = 'estimated_time')
+    {
+        $date = new \DateTime(date('Y-m'));
+
+        $date->modify('-1 year');
+        $count = [];
+        $query = self::find()->cache()->alias('t');
+        for ($i = 1; $i <= 12; $i ++) {
+            $date->modify('+1 months');
+            $year = $date->format('Y');
+            $month = $date->format('m');
+
+            $query->where([
+                "MONTH(t.created_on)" => $month,
+                "YEAR(t.created_on)" => $year
+            ]);
+
+            $count[$month] = floor($query->sum($timeAttribute) / 3600);
         }
         return $count;
     }

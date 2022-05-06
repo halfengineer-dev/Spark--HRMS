@@ -50,11 +50,11 @@ echo TBaseDashBox::widget([
         ],
         [
             'url' => Url::toRoute([
-                '/pms/task/index'
+                '/pms/task/pending'
             ]),
 
-            'data' => Task::find()->count(),
-            'header' => Task::label(2)
+            'data' => Task::getPendingTaskTime(),
+            'header' => "Pending" . Task::label(2) . ' Time'
         ]
     ]
 ]);
@@ -77,7 +77,12 @@ echo TBaseDashBox::widget([
 		<div class="card-body">
 			<div class="col-md-12">
 <?php
-$data = Project::monthly();
+
+//$projects = Project::monthly();
+$tasks = Task::monthly();
+$tasksTimeEstimated = Task::monthlyTime();
+$tasksTimeActual = Task::monthlyTime('actual_time');
+
 echo Highcharts::widget([
     'options' => [
         'credits' => array(
@@ -91,7 +96,7 @@ echo Highcharts::widget([
             'type' => 'spline'
         ],
         'xAxis' => [
-            'categories' => array_keys($data)
+            'categories' => array_keys($tasks)
         ],
         'yAxis' => [
             'title' => [
@@ -99,9 +104,24 @@ echo Highcharts::widget([
             ]
         ],
         'series' => [
-            [
+           /*  [
                 'name' => 'Projects',
-                'data' => array_values($data)
+                'data' => array_values($projects)
+            ], */
+            [
+                'name' => 'Tasks',
+                'data' => array_values($tasks)
+            ],
+
+            [
+                'name' => 'Estiomated Task Time',
+                'data' => array_values($tasksTimeEstimated),
+                'color' => 'green'
+            ],
+            [
+                'name' => 'Actaul Task Time',
+                'data' => array_values($tasksTimeActual),
+                'color' => 'red'
             ]
         ]
     ]
@@ -155,5 +175,5 @@ echo TDashboard::widget([
       </div>
 
 	</div>
-	
+
 </div>
