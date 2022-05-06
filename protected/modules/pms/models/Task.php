@@ -794,7 +794,12 @@ class Task extends \app\components\TActiveRecord
                     }
                     break;
                 case self::STATE_CLOSED:
-                    if (! User::isAdmin()) {
+                    if (empty($this->conclusion)) {
+                        Yii::$app->response->redirect($this->getUrl('conclusion'))
+                            ->send();
+                        return false;
+                    }
+                    if (! User::hasRankGreaterThan(9000)) {
                         return false;
                     }
                     break;
