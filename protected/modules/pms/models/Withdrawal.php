@@ -9,13 +9,13 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
 namespace app\modules\pms\models;
 
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use Yii;
+use app\models\EmailQueue;
 
 /**
  * This is the model class for table "tbl_pms_withdrawal".
@@ -36,6 +36,14 @@ use Yii;
  */
 class Withdrawal extends \app\components\TActiveRecord
 {
+
+    const TYPE_ADVANCE = 0;
+
+    const TYPE_MILESTONE = 1;
+
+    const TYPE_RECOVERY = 2;
+
+    const TYPE_SEO = 3;
 
     public function __toString()
     {
@@ -61,9 +69,10 @@ class Withdrawal extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::TYPE_ADVANCE => "Advance",
+            self::TYPE_MILESTONE => "Milestone",
+            self::TYPE_RECOVERY => "Recovery",
+            self::TYPE_SEO => "SEO/Bonus"
         ];
     }
 
@@ -193,6 +202,12 @@ class Withdrawal extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'transaction'
+                ],
+                'unique'
+            ],
+            [
+                [
                     'company_id'
                 ],
                 'exist',
@@ -253,7 +268,7 @@ class Withdrawal extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'amount' => Yii::t('app', 'Amount'),
             'currency_type_id' => Yii::t('app', 'Currency Type'),
-            'transaction' => Yii::t('app', 'Transaction'),
+            'transaction' => Yii::t('app', 'Transaction Number'),
             'company_id' => Yii::t('app', 'Company'),
             'detail' => Yii::t('app', 'Detail'),
             'converted_on' => Yii::t('app', 'Converted On'),
@@ -330,7 +345,36 @@ class Withdrawal extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
+        if (\Yii::$app instanceof yii\console\Application) {
+            return true;
+        }
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
 
+        if ($old_state == self::STATE_RECIEVED && ! User::isAdmin()) {
+            $this->addError('amount', 'Cannot be updated in received state.');
+            return false;
+        }
+
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_RECIEVED:
+                    if (! User::hasRankGreaterThan(10000)) {
+                        return false;
+                    }
+                    if (empty($this->transaction)) {
+                        Yii::$app->response->redirect($this->getUrl('transaction'))
+                            ->send();
+                        return false;
+                    }
+                    $this->converted_on = date('Y-m-d H:i:s');
+                    return true;
+                    break;
+                case self::STATE_PENDING:
+                case self::STATE_CANCELLED:
+                    $this->converted_on = null;
+                    break;
+            }
+        }
         return true;
     }
 
@@ -434,11 +478,12 @@ class Withdrawal extends \app\components\TActiveRecord
     {
         if (User::isAdmin())
             return true;
-        if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+
+        if (User::hasRankGreaterThan(10000)) {
             return true;
         }
 
-        return User::isUser();
+        return false;
     }
 
     public function afterSave($insert, $changedAttributes)
