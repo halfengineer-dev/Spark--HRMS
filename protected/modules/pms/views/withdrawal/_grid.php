@@ -9,7 +9,12 @@ use yii\widgets\Pjax;
  */
 ?>
 
-<?php Pjax::begin(['id'=>'withdrawal-pjax-grid']); ?>
+<?php
+
+Pjax::begin([
+    'id' => 'withdrawal-pjax-grid'
+]);
+?>
     <?php
 
     echo TGridView::widget([
@@ -38,13 +43,20 @@ use yii\widgets\Pjax;
                 }
             ],
             /* 'detail:html',*/
-            /* 'converted_on:datetime',*/
+            'converted_on:datetime',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
                     return $data->getStateBadge();
+                }
+            ],
+            [
+                'attribute' => 'type_id',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getType();
                 }
             ],
             'created_on:datetime',
@@ -63,4 +75,7 @@ use yii\widgets\Pjax;
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
+<?php
+
+Pjax::end();
+?>
