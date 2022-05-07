@@ -3,6 +3,7 @@ use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
 use app\models\User;
+use app\modules\review\models\Goal;
 /**
  *
  * @var yii\web\View $this
@@ -19,12 +20,22 @@ if (! empty($menu))
 
 
 
-<?php Pjax::begin(['id'=>'goal-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php
+$id = (! empty($id)) ? $id : '';
+Pjax::begin([
+    'id' => 'goal-pjax-ajax-grid' . $id,
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
-echo TGridView::widget([
-        'id' => 'goal-ajax-grid-view',
+    echo TGridView::widget([
+        'id' => 'goal-ajax-grid-view' . $id,
         'dataProvider' => $dataProvider,
+        'exportable' => true,
+        'exportColumns' => Goal::getExportColumn(),
+        'emptyCell' => '',
         'filterModel' => $searchModel,
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
@@ -40,10 +51,10 @@ echo TGridView::widget([
                 'attribute' => 'final_rating',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getFinalRating();
+                    return $data->getFinalRating();
                 },
                 'visible' => User::hasDepartment('HR')
-                ],
+            ],
             /* 'comments:html',*/
             [
                 'attribute' => 'state_id',
@@ -67,17 +78,21 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('manager_id');
                 }
             ],
-            /* [
-				'attribute' => 'user_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('user_id');  },
-				],*/
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
-             'created_on:datetime',
+            [
+                'attribute' => 'user_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('user_id');
+                }
+            ],
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
+            'created_on:datetime',
 
             [
                 'class' => 'app\components\TActionColumn',
@@ -86,5 +101,8 @@ echo TGridView::widget([
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
+<?php
+
+Pjax::end();
+?>
 

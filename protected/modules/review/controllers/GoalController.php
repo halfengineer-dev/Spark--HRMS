@@ -131,30 +131,9 @@ class GoalController extends TController
 
     public function actionManage()
     {
-        $searchModel = new GoalSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
-        $searchModelFeedback = new FeedbackSearch();
-        $dataProviderFeedback = $searchModelFeedback->search(Yii::$app->request->queryParams);
-
-        $searchModelMy = new MySearch();
-        $dataProviderMy = $searchModelMy->search(Yii::$app->request->queryParams);
-
-        $userModel = new UserSearch();
-        $dataProviderUser = $searchModelMy->search(Yii::$app->request->queryParams);
-
         $this->updateMenuItems();
 
-        return $this->render('manage', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-            'searchModelFeedback' => $searchModelFeedback,
-            'dataProviderFeedback' => $dataProviderFeedback,
-            'searchModelMy' => $searchModelMy,
-            'dataProviderMy' => $dataProviderMy,
-            'userModel' => $userModel,
-            'dataProviderUser' => $dataProviderUser
-        ]);
+        return $this->render('manage');
     }
 
     /**
@@ -261,7 +240,7 @@ class GoalController extends TController
             $model->secondary_targets = isset($post['Goal']['secondary_targets']) ? $post['Goal']['secondary_targets'] : "";
 
             if ($model->save()) {
-                $model->sendGoalMailtoManger();              
+                $model->sendGoalMailtoManger();
                 return $this->redirect($model->getUrl('view', $model->id));
             } else {
                 $model->getErrors();
@@ -744,7 +723,7 @@ class GoalController extends TController
             'content' => $content
         ]);
     }
-    
+
     public function actionHrReview()
     {
         $searchModel = new FeedbackSearch();
