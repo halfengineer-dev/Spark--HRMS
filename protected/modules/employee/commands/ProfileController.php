@@ -220,6 +220,28 @@ class ProfileController extends TConsoleController
     }
 
     /**
+     * State marked as Deleted for all active roasters
+     */
+    public function actionRoastersUpdate()
+    {
+        $query = User::find();
+        self::log('Roasters Found: ' . $query->count());
+        foreach ($query->each() as $user) {
+            self::log(' user: ' . $user);
+            if ($user->profile && $user->role->rank_id == 10) {
+                $roaster = $user->profile->getCurrentRoaster();
+
+                if ($roaster && $roaster->no_saturday_working == 0) {
+
+                    self::log('Update Roaster: ' . $roaster->id . ' [ ' . $roaster->user . ' ]');
+                    $roaster->no_saturday_working = 2;
+                    $roaster->save();
+                }
+            }
+        }
+    }
+
+    /**
      * Mark User Banned if Absent continuously from N days
      */
     public function actionAutoBan($days = 7)
