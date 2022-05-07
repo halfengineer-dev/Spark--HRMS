@@ -732,7 +732,7 @@ class Profile extends \app\components\TActiveRecord
             $this->_roaster = $this->getRoasters()
                 ->active()
                 ->one();
-            if ($this->_roaster == null && $autoAdd) {
+            if ($this->user->isActive() && $this->_roaster == null && $autoAdd) {
                 $this->_roaster = Roaster::add($this->user);
             }
         }
@@ -1053,12 +1053,6 @@ class Profile extends \app\components\TActiveRecord
 
     public function softDelete()
     {
-        foreach ($this->getRoasters()->each() as $roaster) {
-            $roaster->state_id = Roaster::STATE_DELETED;
-            $roaster->updateAttributes([
-                'state_id'
-            ]);
-        }
         $this->state_id = Profile::STATE_DELETED;
         $this->exit_date = date('Y-m-d');
 
