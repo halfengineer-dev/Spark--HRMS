@@ -285,7 +285,8 @@ class TaskController extends TController
             'in',
             't.state_id',
             [
-                Task::STATE_ASSIGNED
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS
             ]
         ]);
 
