@@ -101,6 +101,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
+$this->context->addPanel('Roasters', 'previous', 'Roaster', $model, null, false);
 $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();

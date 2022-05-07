@@ -629,4 +629,23 @@ class Roaster extends \app\components\TActiveRecord
         $model->save();
         return $model;
     }
+
+    /**
+     * Returns Previous Attendance Records
+     *
+     * @return
+     */
+    public function getPrevious()
+    {
+        $query = self::find()->where([
+            'user_id' => $this->user_id
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+        return $query;
+    }
 }
