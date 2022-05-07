@@ -736,6 +736,9 @@ class Profile extends \app\components\TActiveRecord
                 $this->_roaster = Roaster::add($this->user);
             }
         }
+        if ($this->_roaster == null) {
+            $this->_roaster = $this->getRoasters()->one();
+        }
         return $this->_roaster;
     }
 
