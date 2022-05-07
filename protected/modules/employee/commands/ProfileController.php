@@ -228,14 +228,29 @@ class ProfileController extends TConsoleController
         self::log('Roasters Found: ' . $query->count());
         foreach ($query->each() as $user) {
             self::log(' user: ' . $user);
-            if ($user->profile && $user->role->rank_id == 10) {
-                $roaster = $user->profile->getCurrentRoaster();
+            if ($user->profile) {
+                if ($user->role->rank_id == 10) {
 
-                if ($roaster && $roaster->no_saturday_working == 0) {
+                    $roaster = $user->profile->getCurrentRoaster();
 
-                    self::log('Update Roaster: ' . $roaster->id . ' [ ' . $roaster->user . ' ]');
-                    $roaster->no_saturday_working = 2;
-                    $roaster->save();
+                    if ($roaster && $roaster->no_saturday_working == 0) {
+
+                        self::log('Update Roaster: ' . $roaster->id . ' [ ' . $roaster->user . ' ]');
+                        $roaster->no_saturday_working = 2;
+                        $roaster->save();
+                    }
+                }
+
+                if ($user->role->rank_id > 10) {
+
+                    $roaster = $user->profile->getCurrentRoaster();
+
+                    if ($roaster && $roaster->no_saturday_working == 0 && $roaster->is_payable = 0) {
+
+                        self::log('Update Roaster: ' . $roaster->id . ' [ ' . $roaster->user . ' ]');
+                        $roaster->is_payable = 1;
+                        $roaster->save();
+                    }
                 }
             }
         }
