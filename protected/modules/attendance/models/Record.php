@@ -35,7 +35,7 @@ use yii\data\ActiveDataProvider;
  * @property integer $total_time
  * @property integer $actual_time
  * @property integer $is_verified
- * @property integer $is_night_shift
+ * @property integer $shift_type_id
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
@@ -193,6 +193,27 @@ class Record extends \app\components\TActiveRecord
         ];
     }
 
+    const SHIFT_TYPE_DAY = 0;
+
+    const SHIFT_TYPE_EVENING = 1;
+
+    const SHIFT_TYPE_NIGHT = 2;
+
+    public static function getShiftTypeOptions()
+    {
+        return [
+            self::SHIFT_TYPE_DAY => "DayShift",
+            self::SHIFT_TYPE_EVENING => "Evening",
+            self::SHIFT_TYPE_NIGHT => "Night"
+        ];
+    }
+
+    public function getShiftType()
+    {
+        $list = self::getShiftTypeOptions();
+        return isset($list[$this->shift_type_id]) ? $list[$this->shift_type_id] : 'Not Defined';
+    }
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -251,7 +272,7 @@ class Record extends \app\components\TActiveRecord
                     'total_time',
                     'actual_time',
                     'is_verified',
-                    'is_night_shift',
+                    'shift_type_id',
                     'created_by_id'
                 ],
                 'integer'
@@ -335,7 +356,7 @@ class Record extends \app\components\TActiveRecord
             'total_time' => Yii::t('app', 'Total Time'),
             'actual_time' => Yii::t('app', 'Actual Time'),
             'is_verified' => Yii::t('app', 'Is Verified'),
-            'is_night_shift' => Yii::t('app', 'Is Night Shift'),
+            'shift_type_id' => Yii::t('app', 'Is Night Shift'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
@@ -435,7 +456,7 @@ class Record extends \app\components\TActiveRecord
         $json['total_time'] = $this->total_time;
         $json['actual_time'] = $this->actual_time;
         $json['is_verified'] = $this->is_verified;
-        $json['is_night_shift'] = $this->is_night_shift;
+        $json['shift_type_id'] = $this->shift_type_id;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
@@ -517,13 +538,32 @@ class Record extends \app\components\TActiveRecord
         return $query;
     }
 
+    public function updateShiftType()
+    {
+        $roaster = $this->getRoaster();
+
+        $in_time = strtotime($roaster->start_time);
+
+        $hin = date('G', $in_time);
+
+        if ($hin > 18 && $hin < 20) {
+            $this->shift_type_id = self::SHIFT_TYPE_NIGHT;
+        }
+
+        if ($hin > 12 && $hin < 14) {
+            $this->shift_type_id = self::SHIFT_TYPE_EVENING;
+        }
+
+        return $this->shift_type_id;
+    }
+
     public function getInTimeOptions()
     {
         $event = $this->getEvents(Event::TYPE_IN)
             ->orderBy('created_on ASC')
             ->one();
         if ($event != null) {
-            $this->in_time = strtotime($event->date . " " . $event->time);
+            $this->in_time = strtotime($event->created_on);
         }
 
         return $this->in_time;
@@ -535,7 +575,7 @@ class Record extends \app\components\TActiveRecord
             ->orderBy('created_on DESC')
             ->one();
         if ($event != null) {
-            $this->out_time = strtotime($event->date . " " . $event->time);
+            $this->out_time = strtotime($event->created_on);
         }
         return $this->out_time;
     }
@@ -902,7 +942,7 @@ class Record extends \app\components\TActiveRecord
             self::log("Check-in Time :$active_user  Time : " . Yii::$app->formatter->asTime($in));
 
             $attendence->state_id = $attendence->updateAttendanceState();
-
+            $attendence->updateShiftType();
             $attendence->save();
         } else {
             $attendence->getInTimeOptions();
