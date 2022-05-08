@@ -86,7 +86,7 @@ class Record extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->user . " " . $this->day . " [ " . date('l', strtotime($this->day)) . " ] ";
+        return (string) $this->user . " " . $this->day . " [ " . date('l', strtotime($this->day)) . " ] :" . $this->getShiftType();
     }
 
     public static function getUserOptions()
@@ -546,11 +546,9 @@ class Record extends \app\components\TActiveRecord
 
         $hin = date('G', $in_time);
 
-        if ($hin > 18 && $hin < 20) {
+        if ($hin > 18 && $hin < 21 || $roaster->working_in_night_shift) {
             $this->shift_type_id = self::SHIFT_TYPE_NIGHT;
-        }
-
-        if ($hin > 12 && $hin < 14) {
+        } else if ($hin > 12 && $hin < 14) {
             $this->shift_type_id = self::SHIFT_TYPE_EVENING;
         }
 
@@ -945,15 +943,16 @@ class Record extends \app\components\TActiveRecord
             $attendence->updateShiftType();
             $attendence->save();
         } else {
-            $attendence->getInTimeOptions();
-            $attendence->getOutTimeOptions();
-            $attendence->getTotalTime();
-            $attendence->getActualTime();
 
             if ($attendence->type_id == self::TYPE_MANUAL || $attendence->is_verified) {
                 self::log("MANUAL or Verified so skipping  user :$active_user  Attandance date: " . $date);
+                $attendence->updateShiftType();
             } else {
-
+                $attendence->getInTimeOptions();
+                $attendence->getOutTimeOptions();
+                $attendence->getTotalTime();
+                $attendence->getActualTime();
+                $attendence->updateShiftType();
                 $attendence->state_id = $attendence->updateAttendanceState();
 
                 // Lets mark weekend absent
@@ -983,11 +982,11 @@ class Record extends \app\components\TActiveRecord
                         }
                     }
                 }
-                $attendence->save();
             }
+            $attendence->save();
         }
 
-        self::log($attendence . "Checking Attandance : " . $attendence->getState());
+        self::log($attendence . ": Checking Attandance state: " . $attendence->getState());
     }
 
     public function syncUserAttendance()
