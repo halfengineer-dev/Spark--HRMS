@@ -180,10 +180,10 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'attribute' => 'work_type_id',
-                'filter' => isset($searchModel) ? $searchModel->getWorkTypeOptions() : null,
+                'attribute' => 'shift_type_id',
+                'filter' => isset($searchModel) ? $searchModel->getShiftTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getWorkType();
+                    return $data->getShiftType();
                 }
             ],
             [
@@ -216,7 +216,6 @@ $form = TActiveForm::begin([
                 }
             ],
             'is_verified:boolean',
-            'is_night_shift:boolean',
             [
                 'header' => '<a>User Status</a>',
                 'format' => 'raw',
