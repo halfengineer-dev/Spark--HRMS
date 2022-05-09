@@ -35,7 +35,7 @@ class RecordController extends TConsoleController
     }
 
     /**
-     * Sync attendance
+     * Sync attendance for a date
      *
      * @param
      *            -d
@@ -54,6 +54,14 @@ class RecordController extends TConsoleController
         Record::sync($date);
     }
 
+    /**
+     * Sync Single user attendance for date
+     * specifiy date as -d=2022-05-05
+     *
+     * @param integer $user
+     *            id
+     * @example php console.php attendance/record/sync-user 3 -d=2019-06-26
+     */
     public function actionSyncUser($user = null)
     {
         $date = $this->date != null ? $this->date : date('Y-m-d');
@@ -203,6 +211,12 @@ class RecordController extends TConsoleController
         }
     }
 
+    /**
+     * Sync month attendance
+     *
+     * @param string $ym
+     * @example php console attendance/record/sync-month 2022-04
+     */
     public function actionSyncMonth($ym = null)
     {
         $today = date('Y-m-d');
@@ -222,6 +236,11 @@ class RecordController extends TConsoleController
         self::log("Updated Attendence for month :" . $ym);
     }
 
+    /**
+     * Unlock Attendence for a date -d=2022-05-05
+     *
+     * @example php console attendance/record/unlock -d=2022-04-04
+     */
     public function actionUnlock()
     {
         $date = $this->date != null ? $this->date : date('Y-m-d', strtotime('-1 days'));
@@ -246,6 +265,13 @@ class RecordController extends TConsoleController
         }
     }
 
+    /**
+     * Unlock for a month
+     *
+     * @param string $ym
+     *            = 2022-05 default : date('Y-m')
+     * @example php console attendance/record/unlock-month 2022-04
+     */
     public function actionUnlockMonth($ym = null)
     {
         if ($ym == null) {
@@ -259,7 +285,8 @@ class RecordController extends TConsoleController
      * Lock month attendance
      *
      * @param string $ym
-     *            = 2020-06
+     *            = 2020-06, default : date('Y-m')
+     * @example php console attendance/record/lock-month 2022-04
      */
     public function actionLockMonth($ym = null)
     {
@@ -365,7 +392,7 @@ class RecordController extends TConsoleController
             ->orderBy('id asc')
             ->limit(100);
 
-        //Event::logQuery($query);
+        // Event::logQuery($query);
         Event::log("Cleaning up Events : " . $query->count());
         foreach ($query->each() as $event) {
             Event::log("Deleting  Event :" . $event->id . ' - ' . $event);

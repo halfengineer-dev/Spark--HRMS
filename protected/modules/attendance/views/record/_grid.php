@@ -135,12 +135,12 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'attribute' => 'work_type_id',
-                'filter' => isset($searchModel) ? $searchModel->getWorkTypeOptions() : null,
+                'attribute' => 'shift_type_id',
+                'filter' => isset($searchModel) ? $searchModel->geShiftTypeOptions() : null,
                 'value' => function ($data) {
-                return $data->getWorkType();
+                    return $data->getShiftType();
                 }
-                ],
+            ],
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -158,9 +158,9 @@ $form = TActiveForm::begin([
                 'attribute' => 'in_time',
                 'format' => 'time',
                 'value' => function ($data) {
-                return $data->getFirstIn();
+                    return $data->getFirstIn();
                 }
-             ],
+            ],
             'out_time:time',
             'is_verified:boolean',
             [

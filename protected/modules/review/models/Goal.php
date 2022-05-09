@@ -940,7 +940,7 @@ class Goal extends \app\components\TActiveRecord
             'html' => $message
         ], true);
     }
-    
+
     public function sendGoalMailtoCurrentUser()
     {
         $sub = '[Review]' . " :Change State to " . $this->getState();
@@ -1353,7 +1353,7 @@ class Goal extends \app\components\TActiveRecord
      */
     public function getExpectedPackage()
     {
-        $current = $this->user->profile->currentPackage->ctc;
+        $current = (! empty($this->user->profile->currentPackage->ctc)) ? $this->user->profile->currentPackage->ctc : 0;
         $rating = ($this->final_rating != 0) ? $this->final_rating : $this->getFinalRating();
         switch ($rating) {
             case '3':
@@ -1468,14 +1468,14 @@ class Goal extends \app\components\TActiveRecord
                 'label' => 'CTC',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->user->profile->currentPackage->ctc;
+                    return (! empty($data->user->profile->currentPackage->ctc)) ? $data->user->profile->currentPackage->ctc : '';
                 }
             ],
             [
                 'label' => 'NTH',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->user->profile->currentPackage->in_hand;
+                    return (! empty($data->user->profile->currentPackage->in_hand)) ? $data->user->profile->currentPackage->in_hand : '';
                 }
             ],
             [

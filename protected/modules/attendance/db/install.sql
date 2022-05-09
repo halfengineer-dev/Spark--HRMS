@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_record` (
   `total_time` int(11) DEFAULT NULL ,
   `actual_time` int(11) DEFAULT NULL,
   `is_verified` int(11) NOT NULL DEFAULT '0',
-  `is_night_shift` tinyint(1) NOT NULL DEFAULT '0',
+  `shift_type_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`),

@@ -196,18 +196,58 @@ class ProfileController extends TConsoleController
      */
     public function actionDeleteRoasters()
     {
-        $query = Roaster::findActive()->andWhere([
-            'working_in_night_shift' => false
-        ]);
+        $query = User::find();
         self::log('Roasters Found: ' . $query->count());
-        foreach ($query->each() as $roaster) {
-            self::log($roaster->user);
-            $roaster->state_id = Roaster::STATE_DELETED;
-            if (! $roaster->save()) {
-                $roaster->getErrorsString();
+        foreach ($query->each() as $user) {
+            self::log(' user: ' . $user);
+            if ($user->profile) {
+                $roastersQuery = $user->profile->getRoasters();
+                $count = $roastersQuery->count();
+                self::log(' Roasters Count: ' . $count);
+                foreach ($roastersQuery->each() as $roaster) {
+
+                    self::log($count . ' :Roaster: ' . $roaster->id . ' [ ' . $user . ' ]');
+                    if (! $roaster->isActive() && $count > 1) {
+
+                        self::log('Deleted Roaster: ' . $roaster->id . ' [ ' . $roaster->user . ' ]');
+                        $roaster->delete();
+                    }
+
+                    $count --;
+                }
+            }
+        }
+    }
+
+    /**
+     * State marked as Deleted for all active roasters
+     */
+    public function actionRoastersUpdate()
+    {
+        $query = User::find();
+        self::log('Roasters Found: ' . $query->count());
+        foreach ($query->each() as $user) {
+            self::log(' user: ' . $user);
+            if (! $user->profile) {
                 continue;
             }
-            self::log('Deleted Roaster: ' . $roaster->id . ' [ ' . $roaster->user . ' ]');
+
+            $roaster = $user->profile->getCurrentRoaster();
+
+            if ($roaster && empty($roaster->no_saturday_working)) {
+                if ($user->role->rank_id == 10) {
+                    self::log('Update Roaster: ' . $roaster->id . ' [ ' . $roaster->user . ' ]');
+                    $roaster->no_saturday_working = 2;
+                    $roaster->save();
+                }
+
+                if ($user->role->rank_id > 10) {
+
+                    self::log('Update Roaster: ' . $roaster->id . ' [ ' . $roaster->user . ' ]');
+                    $roaster->is_payable = 1;
+                    $roaster->save();
+                }
+            }
         }
     }
 

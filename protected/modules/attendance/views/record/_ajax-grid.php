@@ -59,10 +59,10 @@ if (! empty($menu))
             ],
             'is_verified:boolean',
             [
-                'attribute' => 'work_type_id',
-                'filter' => isset($searchModel) ? $searchModel->getWorkTypeOptions() : null,
+                'attribute' => 'shift_type_id',
+                'filter' => isset($searchModel) ? $searchModel->geShiftTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getWorkType();
+                    return $data->getShiftType();
                 }
             ],
             [

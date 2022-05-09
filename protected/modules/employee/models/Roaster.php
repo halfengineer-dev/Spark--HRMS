@@ -562,9 +562,9 @@ class Roaster extends \app\components\TActiveRecord
             $model->no_saturday_working = isset($item['no_saturday_working']) ? $item['no_saturday_working'] : $faker->text(10);
 
             $model->is_on_site = isset($item['is_on_site']) ? $item['is_on_site'] : $faker->boolean;
-            
+
             $model->is_status_required = isset($item['is_status_required']) ? $item['is_status_required'] : $faker->boolean;
-            
+
             $model->is_attendance_required = isset($item['is_attendance_required']) ? $item['is_attendance_required'] : $faker->boolean;
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
@@ -597,20 +597,55 @@ class Roaster extends \app\components\TActiveRecord
 
     public static function add($user)
     {
-        $old_record = self::find()->where([
+        if (! $user->isActive()) {
+            // dont create new if user is inactive
+            return null;
+        }
+        $old = self::find()->where([
             'user_id' => $user->id
         ])
-        ->orderBy('id DESC')
-        ->one();
+            ->orderBy('id DESC')
+            ->one();
+
         $model = new self();
         $model->loadDefaultValues();
+
+        if ($old) {
+            $model->start_time = $old->start_time;
+            $model->lunch_start_time = $old->lunch_start_time;
+            $model->lunch_end_time = $old->lunch_end_time;
+            $model->end_time = $old->end_time;
+            $model->working_in_night_shift = $old->working_in_night_shift;
+            $model->time_tracking_required = $old->time_tracking_required;
+            $model->working_hours = $old->working_hours;
+            $model->leaves_allowed = $old->leaves_allowed;
+            $model->no_saturday_working = $old->no_saturday_working;
+            $model->is_on_site = $old->is_on_site;
+        }
         $model->user_id = $user->id;
-        // update is_payable as per old roaster
-        $model->is_payable = ($old_record) ? $old_record->is_payable : 0;
         $model->effective_from_date = date('Y-m-d');
-        $model->state_id = $user->isActive() ? Roaster::STATE_ACTIVE : Roaster::STATE_DELETED;
+        $model->state_id = Roaster::STATE_ACTIVE;
         $model->manager_id = $user->department->manager_id;
         $model->save();
         return $model;
+    }
+
+    /**
+     * Returns Previous Attendance Records
+     *
+     * @return
+     */
+    public function getPrevious()
+    {
+        $query = self::find()->where([
+            'user_id' => $this->user_id
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+        return $query;
     }
 }

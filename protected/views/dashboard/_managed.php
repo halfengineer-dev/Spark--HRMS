@@ -13,7 +13,7 @@ if ($query->count() > 0) {
         'items' => [
             [
                 'url' => Url::toRoute([
-                    '/pms/project/my'
+                    '/pms/project/managed'
                 ]),
                 'color' => 'green',
                 'data' => $query->count(),

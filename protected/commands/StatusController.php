@@ -88,7 +88,7 @@ class StatusController extends TConsoleController
 
                 $user = $dayStatus->createdBy;
                 if (! empty($user->profile)) {
-                    $roaster = $user->profile->getCurrentRoaster();
+                    $roaster = $user->profile->getCurrentRoaster(false);
                     if ($roaster && $roaster->is_on_site) {
                         // DO Nothing
                         $dayStatus->type_id = $roaster->is_on_site ? UserStatus::TYPE_WFH : UserStatus::TYPE_WFO;
