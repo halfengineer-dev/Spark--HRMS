@@ -67,7 +67,7 @@ if (Yii::$app->hasModule('deployer')) {
     cmd($application, 'pms/project/team');
     cmd($application, 'pms/task/assigned-to');
     cmd($application, 'pms/timer/add-target-records');
-    cmd($application, 'pms/task/milestone');
+    cmd($application, 'pms/task/milestone-time');
 }
 // Report
 cmd($application, 'report/timer/summary');

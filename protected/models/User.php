@@ -286,7 +286,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public static function getActiveUsers()
     {
         return self::listData(User::findActive()->orderBy('full_name ASC')
-            ->cache(100)
+            ->cache()
             ->all());
     }
 
@@ -3214,6 +3214,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ->orderBy('full_name ASC');
 
         return $query;
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        Yii::$app->cache->flush();
+        parent::afterSave($insert, $changedAttributes);
     }
 
     public function beforeSave($insert)

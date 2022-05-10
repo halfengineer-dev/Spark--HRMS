@@ -5,6 +5,7 @@ use app\components\TConsoleController;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
 use app\models\User;
+use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Task;
 
 class TaskController extends TConsoleController
@@ -86,13 +87,30 @@ class TaskController extends TConsoleController
         }
     }
 
+    public function actionMilestoneTime()
+    {
+        $query = Milestone::find()->alias('t')->joinWith('project as p');
+
+        $query->where([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_INPROGRESS
+            ]
+        ]);
+        self::log('milestones: ' . $query->count());
+        foreach ($query->each() as $milestone) {
+            $milestone->updateActualTime();
+        }
+    }
+
     public function actionMilestone()
     {
         $query = Task::find()->alias('t')
-        ->joinWith('project as p')
-        ->joinWith('createdBy as u')
-        ->joinWith('assignTo as a');
-        
+            ->joinWith('project as p')
+            ->joinWith('createdBy as u')
+            ->joinWith('assignTo as a');
+
         $query->where([
             'in',
             't.state_id',
@@ -106,7 +124,7 @@ class TaskController extends TConsoleController
         $query->andWhere([
             't.milestone_id' => null
         ]);
-        
+
         self::log('Tasks not milestone properly : ' . $query->count());
         foreach ($query->each() as $task) {
             $list = $task->getMilestoneOptions();
@@ -116,8 +134,7 @@ class TaskController extends TConsoleController
                 $task->updateAttributes([
                     'milestone_id'
                 ]);
-            }
-            else {
+            } else {
                 self::log('Task NOT updating as milestone missing: ' . $task);
             }
         }
