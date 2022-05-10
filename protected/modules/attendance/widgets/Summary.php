@@ -81,7 +81,7 @@ class Summary extends TBaseWidget
             ]
         ]);
 
-        return $query->count();
+        return $query->cache()->count();
     }
 
     protected function getStatusSubmitted()
