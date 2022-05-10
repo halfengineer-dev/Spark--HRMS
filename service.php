@@ -63,5 +63,9 @@ if (Yii::$app->hasModule('mailer')) {
 
 cmd($application, '/pms/meeting/reminder');
 
+if (Yii::$app->hasModule('attendance')) {
+    cmd($application, 'attendance/record/clear-events');
+}
+
 sleep(10);
 

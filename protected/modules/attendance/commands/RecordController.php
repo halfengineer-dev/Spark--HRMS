@@ -390,7 +390,7 @@ class RecordController extends TConsoleController
             date('Y-m-d H:i:s', strtotime("-$m months"))
         ])
             ->orderBy('id asc')
-            ->limit(100);
+            ->limit(1000);
 
         // Event::logQuery($query);
         Event::log("Cleaning up Events : " . $query->count());
