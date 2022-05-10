@@ -1297,6 +1297,7 @@ class Goal extends \app\components\TActiveRecord
             $model = new Package();
             $model->loadDefaultValues();
             $model->state_id = Package::STATE_INACTIVE;
+            $model->type_id = Package::TYPE_APPRAISAL;
             $model->employee_id = $this->user_id;
             if ($percent != 0) {
                 $in_hand = round($active_package->in_hand + ($percent / 100 * $active_package->in_hand));

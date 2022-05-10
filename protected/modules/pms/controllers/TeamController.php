@@ -199,7 +199,9 @@ class TeamController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         $dataProvider->query->andWhere([
-            'c.type_id' => Yii::$app->user->identity->type_id
+            'in',
+            'c.type_id',
+            Yii::$app->user->identity->department->getSubDepartmentsIds()
         ]);
 
         return $this->render('project-status', [
