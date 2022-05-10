@@ -56,10 +56,12 @@ class EventController extends ApiTxController
             'status' => '400',
             'count' => 0
         ];
-        $card = AccessCard::find()->where([
+        $card = AccessCard::find()->cache()
+            ->where([
             'card_id' => $cid,
             'state_id' => AccessCard::STATE_ACTIVE
-        ])->one();
+        ])
+            ->one();
 
         if (empty($card)) {
             $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
@@ -75,9 +77,11 @@ class EventController extends ApiTxController
             $model->type_id = Event::TYPE_OUT;
         }
 
-        $gate = Machine::findActive()->andWhere([
+        $gate = Machine::findActive()->cache()
+            ->andWhere([
             'ip_address' => \yii::$app->request->userIP
-        ])->one();
+        ])
+            ->one();
 
         if (empty($gate)) {
 
@@ -102,8 +106,7 @@ class EventController extends ApiTxController
                 }
             }
             $response['status'] = '400';
-        } 
-        elseif ($card->state_id == AccessCard::STATE_ACTIVE) {
+        } elseif ($card->state_id == AccessCard::STATE_ACTIVE) {
             $model->state_id = Event::STATE_ALLOWED;
             $response['status'] = 200;
             $response['card'] = $card->asJson();
@@ -163,9 +166,11 @@ class EventController extends ApiTxController
             'action' => $this->action->id,
             'status' => '400'
         ];
-        $gate = Machine::findActive()->andWhere([
+        $gate = Machine::findActive()->cache()
+            ->andWhere([
             'ip_address' => \yii::$app->request->userIP
-        ])->one();
+        ])
+            ->one();
         $record = MealRecord::find()->where([
             'day' => date('Y-m-d')
         ])->one();
