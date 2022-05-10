@@ -382,7 +382,7 @@ class RecordController extends TConsoleController
      *
      * @param number $m
      */
-    public function actionClearEvents($m = 12)
+    public function actionClearEvents($m = 6)
     {
         $query = Event::find()->andWhere([
             '<',
