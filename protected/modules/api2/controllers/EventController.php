@@ -61,14 +61,8 @@ class EventController extends ApiTxController
             'state_id' => AccessCard::STATE_ACTIVE
         ])->one();
 
-        if (empty($card) || ! $card->user->isActive()) {
+        if (empty($card)) {
             $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
-            if (! empty($card)) {
-                $response['msg'] = 'Your user account is banned. Please contact HR department';
-                if ($card->user->state_id == User::STATE_INACTIVE) {
-                    $response['msg'] = 'Your user account is inactive. Please contact HR department';
-                }
-            }
             $response['status'] = '400';
             return $response;
         }
@@ -98,7 +92,18 @@ class EventController extends ApiTxController
         }
         $model->machine_event_id = $gate->id;
 
-        if ($card && $card->state_id == AccessCard::STATE_ACTIVE) {
+        if (! $card->user->isActive()) {
+            $model->state_id = Event::STATE_NOT_ALLOWED;
+            $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
+            if (! empty($card)) {
+                $response['msg'] = 'Your user account is banned. Please contact HR department';
+                if ($card->user->state_id == User::STATE_INACTIVE) {
+                    $response['msg'] = 'Your user account is inactive. Please contact HR department';
+                }
+            }
+            $response['status'] = '400';
+        } 
+        elseif ($card->state_id == AccessCard::STATE_ACTIVE) {
             $model->state_id = Event::STATE_ALLOWED;
             $response['status'] = 200;
             $response['card'] = $card->asJson();
@@ -120,27 +125,28 @@ class EventController extends ApiTxController
         $response['msg'] = 'Welcome';
         if (! empty($prev)) {
             $response['prev'] = $prev;
-        } else {
-            $model->time = date('H:i:s');
-            $model->date = date("Y-m-d");
-
-            if (! $model->save()) {
-                $response['error'] = 'This operation is not allowed';
-                $response['status'] = '400';
-            }
-
-            $response['record'] = Record::updateAttendance($model);
-            if (\Yii::$app->hasModule('meal')) {
-                $out = Consumer::handleEvent($model);
-                if (! empty($out)) {
-                    $response['msg'] = '';
-                } else if ($model->type_id == Event::TYPE_OUT) {
-                    $response['msg'] = 'Thank You';
-                }
-            }
-
-            $response['event'] = $model;
+            return $response;
         }
+        $model->time = date('H:i:s');
+        $model->date = date("Y-m-d");
+
+        if (! $model->save()) {
+            $response['msg'] = 'Event not saved';
+            $response['status'] = '400';
+        }
+
+        $response['record'] = Record::updateAttendance($model);
+        if (\Yii::$app->hasModule('meal')) {
+            $out = Consumer::handleEvent($model);
+            if (! empty($out)) {
+                $response['msg'] = '';
+            } else if ($model->type_id == Event::TYPE_OUT) {
+                $response['msg'] = 'Thank You';
+            }
+        }
+
+        $response['event'] = $model;
+
         return $response;
     }
 
