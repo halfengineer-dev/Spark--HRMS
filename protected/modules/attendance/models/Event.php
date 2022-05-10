@@ -173,17 +173,6 @@ class Event extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'created_by_id'
-                ],
-                'exist',
-                'skipOnError' => true,
-                'targetClass' => User::className(),
-                'targetAttribute' => [
-                    'created_by_id' => 'id'
-                ]
-            ],
-            [
-                [
                     'user_id'
                 ],
                 'exist',
@@ -317,10 +306,10 @@ class Event extends \app\components\TActiveRecord
                     break;
             }
         }
-        if ( $insert) {
-            Yii::$app->cache->set('Last_event' . $this->machine_event_id , $this->id);
+        if ($insert) {
+            Yii::$app->cache->set('Last_event' . $this->machine_event_id, $this->id);
         }
-        
+
         return parent::afterSave($insert, $changedAttributes);
     }
 
