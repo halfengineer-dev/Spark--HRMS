@@ -62,10 +62,15 @@ class Claim extends \app\components\TActiveRecord
         return self::listData(User::findActive()->all(), 'id', 'full_name');
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getUser()
     {
-        $list = self::getUserOptions();
-        return isset($list[$this->user_id]) ? $list[$this->user_id] : 'Not Defined';
+        return $this->hasOne(User::className(), [
+            'id' => 'user_id'
+        ])->cache();
     }
 
     public static function getStateOptions()
@@ -507,7 +512,7 @@ class Claim extends \app\components\TActiveRecord
             $model->benefit_id = isset($item['benefit_id']) ? $item['benefit_id'] : 1;
 
             $model->date = isset($item['date']) ? $item['date'] : $faker->date($format = 'Y-m-d', $max = 'now');
-            
+
             $model->for_date = isset($item['for_date']) ? $item['for_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
 
             $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;

@@ -18,4 +18,5 @@ return [
     //'domain' => 'promis.one',
     //'extBaseUrl' => 'http://192.168.10.33/',
     'bug-report-link' => 'http://192.168.10.33/helpdesk/ticket/category/6',
+    'enableTabsCount' => 1,
 ];

@@ -773,7 +773,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'id'
-        ])->cache(10);
+        ])->cache();
     }
 
     /**

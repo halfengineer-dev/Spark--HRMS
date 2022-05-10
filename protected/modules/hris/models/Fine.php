@@ -118,10 +118,15 @@ class Fine extends \app\components\TActiveRecord
         return self::listData(User::findActive()->all(), 'id', 'full_name');
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getUser()
     {
-        $list = self::getUserOptions();
-        return isset($list[$this->user_id]) ? $list[$this->user_id] : 'Not Defined';
+        return $this->hasOne(User::className(), [
+            'id' => 'user_id'
+        ])->cache();
     }
 
     public function beforeValidate()
