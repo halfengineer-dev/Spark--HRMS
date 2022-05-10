@@ -49,7 +49,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'in_time',
                 'format' => 'time',
                 'value' => function ($data) {
-                return $data->getFirstIn();
+                    return $data->getFirstIn();
                 }
             ],
             'out_time:time',
@@ -68,8 +68,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                 }
             ],
             [
-                'attribute' => 'work_type_id',
-                'value' => $model->getWorkType()
+                'attribute' => 'shift_type_id',
+                'value' => $model->getShiftType()
             ],
             [
                 'attribute' => 'type_id',

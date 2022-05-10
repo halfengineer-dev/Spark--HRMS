@@ -356,7 +356,7 @@ class Record extends \app\components\TActiveRecord
             'total_time' => Yii::t('app', 'Total Time'),
             'actual_time' => Yii::t('app', 'Actual Time'),
             'is_verified' => Yii::t('app', 'Is Verified'),
-            'shift_type_id' => Yii::t('app', 'Is Night Shift'),
+            'shift_type_id' => Yii::t('app', 'Shift Type'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
