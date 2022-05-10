@@ -139,7 +139,7 @@ class Project extends \app\components\TActiveRecord
         if ($user_id == null) {
             $user_id = \Yii::$app->user->identity->id;
         }
-        $query = Team::find()->where([
+        $query = Team::find()->cache()->where([
             'user_id' => $user_id,
             'project_id' => $this->id
         ]);

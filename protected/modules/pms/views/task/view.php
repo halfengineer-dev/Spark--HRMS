@@ -9,6 +9,7 @@ use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
 use app\models\User;
 use app\modules\pms\widgets\Hold;
+use app\models\Feed;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -158,7 +159,7 @@ if (isset($model->project->git_enabled) && $model->project->git_enabled) {
     $this->context->addPanel('Commits', 'commits', 'Commit', $model /* ,null,true */);
 }
 $this->context->addPanel('Files', 'files', 'File', $model);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+$this->context->addPanelUrl('Feeds', Feed::getModelUrl($model));
 
 $this->context->endPanel();
 ?>

@@ -20,6 +20,7 @@ use app\models\search\Feed as FeedSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\data\ActiveDataProvider;
 
 /**
  * FeedController implements the CRUD actions for Feed model.
@@ -41,7 +42,8 @@ class FeedController extends TController
                             'view',
                             'ajax',
                             'more',
-                            'module'
+                            'module',
+                            'get'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -239,12 +241,44 @@ class FeedController extends TController
 
         if ($id != Yii::$app->id) {
             $conditions = [
-                '=',
-                'model_type',
-                $id
+                'model_type' => $id
             ];
         }
         $dataProvider = Feed::getRecentFeedsWhere($conditions);
+        return $this->render('more', [
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionGet($model, $id, $u = null, $q = null)
+    {
+        if (! class_exists($model)) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
+
+        $object = $model::findOne($id);
+
+        if ($object == null) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
+
+        if (! $object->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $object->getFeeds(),
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+        $dataProvider->query->andFilterWhere([
+            'created_by' => $u
+        ]);
+
+        $this->updateMenuItems();
         return $this->render('more', [
             'dataProvider' => $dataProvider
         ]);
