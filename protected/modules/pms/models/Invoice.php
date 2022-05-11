@@ -376,6 +376,7 @@ class Invoice extends \app\components\TActiveRecord
             'id' => 'client_id'
         ]);
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -386,7 +387,7 @@ class Invoice extends \app\components\TActiveRecord
             'id' => 'company_id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -807,7 +808,7 @@ class Invoice extends \app\components\TActiveRecord
         if (User::isAdmin())
             return true;
 
-        if (User::hasRankGreaterThan(10000)) {
+        if (User::hasRankGreaterThan(9000)) {
             return true;
         }
 
@@ -948,7 +949,7 @@ class Invoice extends \app\components\TActiveRecord
             }
         }
     }
-    
+
     public function getPdfFile()
     {
         $html = \Yii::$app->controller->renderPartial('template', [
@@ -956,7 +957,7 @@ class Invoice extends \app\components\TActiveRecord
             'pdf' => true
         ]);
         $mpdf = new TPdfWriter();
-        
+
         $mpdf->WriteHTML($html);
         $path = TFileHelper::getTempDirectory() . '/' . $this->id . '.pdf';
         $mpdf->Output($path, 'F');
