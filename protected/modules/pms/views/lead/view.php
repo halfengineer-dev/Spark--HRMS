@@ -1,5 +1,6 @@
 <?php
 use app\components\useraction\UserAction;
+use app\components\WorldClock;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Lead */
 $this->params['breadcrumbs'][] = [
@@ -63,6 +64,15 @@ $this->params['breadcrumbs'][] = (string) $model;
          <?php
 
         echo $model->description;
+        ?>
+        <?php
+
+        echo WorldClock::widget([
+            'countries' => [
+                $model->client->country => $model->client->getCountry()
+            ],
+            'title' => true
+        ]);
         ?>
          <?php
 
