@@ -50,6 +50,7 @@
 		"adldap2/adldap2" : "*",
 		"sjaakp/yii2-telex" : "*",
 		"borales/yii2-phone-input" : "*",
+                "powerkernel/yii2-flag-icon-css" : "*",
 		"yiisoft/yii2-symfonymailer" : "*",
 		"webklex/php-imap":"*",
 		"yiisoft/yii2-httpclient" : "*"

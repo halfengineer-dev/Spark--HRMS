@@ -25,6 +25,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
 use yii\helpers\StringHelper;
+use borales\extensions\phoneInput\PhoneInputValidator;
 
 /**
  * This is the model class for table "tbl_pms_client".
@@ -176,6 +177,12 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
                     'registration_no'
                 ],
                 'safe'
+            ],
+            [
+                [
+                    'phone'
+                ],
+                PhoneInputValidator::className()
             ],
             [
                 [
