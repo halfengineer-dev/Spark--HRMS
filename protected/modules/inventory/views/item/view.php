@@ -79,7 +79,7 @@ echo UserAction::widget([
 $this->context->startPanel();
 $this->context->addPanel('Consumes', 'consumes', 'Consume', $model /* ,null,true */);
 $this->context->addPanel('Orders', 'orders', 'Order', $model /* ,null,true */);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>

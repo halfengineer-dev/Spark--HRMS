@@ -104,7 +104,7 @@ $year = date('Y-m-d');
                 'summary',
                 'id' => $model->employee_id
             ]));
-            $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+            $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
          </div>

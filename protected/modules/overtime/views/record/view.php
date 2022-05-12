@@ -74,7 +74,7 @@ echo InvitationWidget::widget([
             $this->context->startPanel();
             $this->context->addPanel('Employees', 'addedEmployees', 'Employee', $model /* ,null,true */);
             $this->context->addPanel('Requested Employees', 'requestedEmployees', 'Employee', $model, null, false);
-            $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+            $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
          </div>

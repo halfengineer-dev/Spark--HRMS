@@ -118,7 +118,7 @@ echo UserAction::widget([
 $this->context->startPanel();
 $this->context->addPanel('Previous', 'previousAll', 'Package', $model /* ,null,true */);
 $this->context->addPanel('Increment Document', 'documents', 'Document', $model, null, false);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
 				</div>

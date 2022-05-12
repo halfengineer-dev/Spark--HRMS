@@ -75,7 +75,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'id' => $model->id
                 ]));
             }
-            $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+            $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
          </div>

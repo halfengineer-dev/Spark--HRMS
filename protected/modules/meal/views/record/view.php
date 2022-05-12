@@ -257,7 +257,7 @@ if (User::hasDepartment("HR") || User::hasDepartment("Trainings")) {
                 'id' => $model->id
             ]));
             $this->context->addPanel('Feedback', 'feedback', 'Feedback', $model, null, false);
-            $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+            $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
          </div>

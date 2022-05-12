@@ -7,7 +7,7 @@
    
    /* $this->title = Yii::t('app', 'Index'); */
    $this->params['breadcrumbs'][] = [
-       'label' => Yii::t('app', 'Feeds'),
+       'label' => Yii::t('app', 'Activities'),
        'url' => [
            'index'
        ]

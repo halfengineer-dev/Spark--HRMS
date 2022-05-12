@@ -159,7 +159,7 @@ if (isset($model->project->git_enabled) && $model->project->git_enabled) {
     $this->context->addPanel('Commits', 'commits', 'Commit', $model /* ,null,true */);
 }
 $this->context->addPanel('Files', 'files', 'File', $model);
-$this->context->addPanelUrl('Feeds', Feed::getModelUrl($model));
+$this->context->addPanelUrl('Activities', Feed::getModelUrl($model));
 
 $this->context->endPanel();
 ?>

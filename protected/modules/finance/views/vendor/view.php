@@ -76,7 +76,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             $this->context->startPanel();
             $this->context->addPanel('Transactions', 'transactions', 'Transaction', $model /* ,null,true */);
             $this->context->addPanel('Expenses', 'expenses', 'Expense', $model /* ,null,true */);
-            $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+            $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
          </div>

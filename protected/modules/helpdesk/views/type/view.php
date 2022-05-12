@@ -93,7 +93,7 @@ $this->context->startPanel();
 $this->context->addPanel('Permissions', 'permissions', 'Permission', $model /* ,null,true */);
 $this->context->addPanel('Tickets', 'tickets', 'Ticket', $model /* ,null,true */);
 $this->context->addPanel('TicketTypes', 'ticketTypes', 'TicketType', $model /* ,null,true */);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
