@@ -845,9 +845,7 @@ class Task extends \app\components\TActiveRecord
                     break;
                 case self::STATE_CLOSED:
                     $sendEmail = false;
-                    Timer::deleteRelatedAll([
-                        'task_id' => $this->id
-                    ]);
+                    $this->archive();
                     break;
             }
             if ($sendEmail) {
