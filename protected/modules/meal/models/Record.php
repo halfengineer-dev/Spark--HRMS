@@ -238,7 +238,7 @@ class Record extends \app\components\TActiveRecord
     {
         return $this->hasMany(Consumer::className(), [
             'record_id' => 'id'
-        ]);
+        ])->cache(100);
     }
 
     public function getFeedback()
@@ -468,7 +468,9 @@ class Record extends \app\components\TActiveRecord
         return Record::find()->where([
             'state_id' => Record::STATE_ACTIVE,
             'day' => date('Y-m-d')
-        ])->cache()->one();
+        ])
+            ->cache()
+            ->one();
     }
 
     /**
