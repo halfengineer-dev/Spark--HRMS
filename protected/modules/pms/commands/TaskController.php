@@ -110,7 +110,8 @@ class TaskController extends TConsoleController
         ]);
 
         self::log('Tasks closed : ' . $query->count());
-
+        $query->orderBy('t.id ASC');
+        $query->limit(100);
         foreach ($query->each() as $task) {
             $task->archive();
             self::log($task->id . ' :archived  :');

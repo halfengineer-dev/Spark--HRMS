@@ -59,7 +59,7 @@ if (\Yii::$app->hasModule('payroll')) {
 }
 
 // PMS module
-if (Yii::$app->hasModule('deployer')) {
+if (Yii::$app->hasModule('pms')) {
     cmd($application, 'pms/timer/summary');
     cmd($application, 'pms/timer/milestones');
     cmd($application, 'pms/client/update-total-paid');
