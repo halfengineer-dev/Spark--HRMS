@@ -121,7 +121,7 @@ $this->context->addPanel('BankSummaries', 'bankSummaries', 'BankSummary', $model
 $this->context->addPanel('Expenses', 'expenses', 'Expense', $model, null, false);
 $this->context->addPanel('Incomes', 'incomes', 'Income', $model, null, false);
 $this->context->addPanel('Projections', 'projections', 'Projection', $model, null, false);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model, null, false);
+$this->context->addPanel('Activities', 'feeds', 'Feed', $model, null, false);
 
 $this->context->endPanel();
 ?>

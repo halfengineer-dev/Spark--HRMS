@@ -15,7 +15,7 @@
 > Finance projection
 > PMS-clients
 > PMS-projects
-> Feeds
+> Activities
 
 3. Banks: In this we can add bank details which are linked to company.
 

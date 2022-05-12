@@ -111,7 +111,7 @@ if (User::hasRankGreaterThan(500)) {
         "month" => 12
     ]));
     $this->context->addPanel('Team Leaves', 'teamLeaves', 'LeaveRequest', $model, null, false);
-    $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+    $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
     $this->context->endPanel();
 }
 ?>

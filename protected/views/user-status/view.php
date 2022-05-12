@@ -128,7 +128,7 @@ $this->context->addPanel('Project Status', 'currentProjectStatus', 'ProjectStatu
 $this->context->addPanel('GitMerges', 'gitMerges', 'Merge', $model);
 $this->context->addPanel('GitEvents', 'gitEvents', 'Event', $model);
 $this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>

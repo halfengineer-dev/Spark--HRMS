@@ -77,7 +77,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             class="record-panel">
             <?php
             $this->context->startPanel();
-                        $this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+                        $this->context->addPanel('Activities', 'feeds', 'Feed',$model /*,null,true*/);
                         $this->context->endPanel();
             ?>
          </div>
