@@ -116,7 +116,7 @@ class TimerController extends TConsoleController
 
         self::log('timers closed : ' . $query->count());
 
-        $query->orderBy('id ASC');
+        $query->orderBy('t.id ASC');
         $query->limit(100);
 
         foreach ($query->each() as $timer) {
