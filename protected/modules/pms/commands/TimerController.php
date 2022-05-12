@@ -7,6 +7,8 @@ use app\models\EmailQueue;
 use app\modules\pms\models\Invoice;
 use app\models\User;
 use app\modules\pms\models\Milestone;
+use app\modules\pms\models\Timer;
+use app\modules\pms\models\Task;
 
 class TimerController extends TConsoleController
 {
@@ -76,7 +78,8 @@ class TimerController extends TConsoleController
      * Add target records of users based on invoices paid in a month
      * pass month as argument
      *
-     * @param string $date [ 2021-09-01]
+     * @param string $date
+     *            [ 2021-09-01]
      */
     public function actionAddTargetRecordMonth($date = null)
     {
@@ -96,6 +99,29 @@ class TimerController extends TConsoleController
             self::log('addTargetRecords : ' . $targetDate);
 
             Invoice::addTargetRecords($targetDate);
+        }
+    }
+
+    public function actionCleanup()
+    {
+        $query = Timer::find()->alias('t')->joinWith('task as p');
+
+        $query->where([
+            'in',
+            'p.state_id',
+            [
+                Task::STATE_CLOSED
+            ]
+        ]);
+
+        self::log('timers closed : ' . $query->count());
+
+        $query->orderBy('id ASC');
+        $query->limit(100);
+
+        foreach ($query->each() as $timer) {
+            $timer->delete();
+            self::log($timer . ' :deleted  :');
         }
     }
 }

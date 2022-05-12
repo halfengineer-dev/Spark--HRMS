@@ -7,6 +7,7 @@ use app\models\EmailQueue;
 use app\models\User;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Task;
+use app\modules\pms\models\Project;
 
 class TaskController extends TConsoleController
 {
@@ -84,6 +85,35 @@ class TaskController extends TConsoleController
             if ($task->save(false)) {
                 $task->project->addTeam($task->assignTo, 0);
             }
+        }
+    }
+
+    public function actionArchive()
+    {
+        $query = Task::find()->alias('t')->joinWith('project as p');
+
+        $query->where([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_CLOSED
+            ]
+        ]);
+
+        $query->andWhere([
+            'in',
+            'p.state_id',
+            [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED
+            ]
+        ]);
+
+        self::log('Tasks closed : ' . $query->count());
+
+        foreach ($query->each() as $task) {
+            $task->archive();
+            self::log($task->id . ' :archived  :');
         }
     }
 

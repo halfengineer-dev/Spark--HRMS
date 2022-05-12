@@ -66,6 +66,6 @@ cmd($application, '/pms/meeting/reminder');
 if (Yii::$app->hasModule('attendance')) {
     cmd($application, 'attendance/record/clear-events');
 }
-
-sleep(10);
+cmd($application, '/pms/timer/cleanup');
+sleep(5);
 
