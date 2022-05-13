@@ -502,7 +502,14 @@ class ProjectStatusController extends TController
     public function actionTeamStatus()
     {
         $user = \Yii::$app->user->identity;
-        $managedProject = $user->getProjectsManaged()->select('id');
+
+        $queryManagedUsers = $this->getManagedUsers();
+        return ProjectStatus::find()->where([
+            'in',
+            'created_by_id',
+            $query->select('id')
+        ]);
+
         $searchModel = new ProjectStatusSearch();
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
@@ -515,8 +522,8 @@ class ProjectStatusController extends TController
             ]
         ])->andWhere([
             'in',
-            'project_id',
-            $managedProject
+            'created_by_id',
+            $queryManagedUsers->select('id')
         ]);
         $this->updateMenuItems();
         return $this->render('rejected', [
