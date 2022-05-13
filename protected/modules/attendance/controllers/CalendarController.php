@@ -262,7 +262,7 @@ class CalendarController extends TController
                 // For Actual time
                 $event = new Event();
                 $event->id = $record->id;
-                $event->title = 'Actual Time:  ' . \Yii::$app->formatter->asHours($record->actual_time); // . ' [ IN- ' . $record->getRecordEvents(AttendanceEvent::TYPE_IN)->count() . ' OUT- ' . $record->getRecordEvents(AttendanceEvent::TYPE_OUT)->count() . ' ]';
+                $event->title = 'Actual Time:  ' . \Yii::$app->formatter->asHours($record->actual_time); // . ' [ IN- ' . $record->in_count . ' OUT- ' . $record->out_count . ' ]';
                 $event->url = $record->url;
                 $event->start = $record->day;
                 $event->backgroundColor = $color;
@@ -354,7 +354,7 @@ class CalendarController extends TController
                 // For Actual time
                 $event = new Event();
                 $event->id = $record->id;
-                $event->title = 'Actual Time:  ' . \Yii::$app->formatter->asHours($record->actual_time) . ' [ IN- ' . $record->getRecordEvents(AttendanceEvent::TYPE_IN)->count() . ' OUT- ' . $record->getRecordEvents(AttendanceEvent::TYPE_OUT)->count() . ' ]';
+                $event->title = 'Actual Time:  ' . \Yii::$app->formatter->asHours($record->actual_time) . ' [ IN- ' . $record->in_count . ' OUT- ' . $record->out_count . ' ]';
                 $event->url = $record->url;
                 $event->start = $record->day;
                 $event->backgroundColor = $color;

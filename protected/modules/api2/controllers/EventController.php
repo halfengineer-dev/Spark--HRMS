@@ -76,7 +76,6 @@ class EventController extends ApiTxController
         } else {
             $model->type_id = Event::TYPE_OUT;
         }
-
         $gate = Machine::findActive()->cache()
             ->andWhere([
             'ip_address' => \yii::$app->request->userIP
@@ -132,7 +131,6 @@ class EventController extends ApiTxController
         }
         $model->time = date('H:i:s');
         $model->date = date("Y-m-d");
-
         if (! $model->save()) {
             $response['msg'] = 'Event not saved';
             $response['status'] = '400';
