@@ -65,25 +65,29 @@ echo BasePageHeader::widget([
 
                         $this->context->addPanelPage('Activities', $model, '_home');
                         $this->context->addPanelPage('Details', $model, '_detail');
-                        $this->context->addPanelUrl('Tasks', Url::toRoute([
+                        $this->context->addPanelUrl('Tasks [' . $model->getTasksCount() . ']', Url::toRoute([
                             'task/project',
                             'id' => $model->id
                         ]));
 
-                        $this->context->addPanelUrl('Team Memebrs', Url::toRoute([
+                        $this->context->addPanelUrl('Team [' . $model->getTeams()
+                            ->count() . ']', Url::toRoute([
                             'team/project',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('Platforms', Url::toRoute([
+                        $this->context->addPanelUrl('Platform [' . $model->getProjectPlatforms()
+                            ->count() . ']', Url::toRoute([
                             'project-platform/index',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('Files', Url::toRoute([
+                        $this->context->addPanelUrl('Files [' . $model->getFiles()
+                            ->count() . ']', Url::toRoute([
                             '/file/index',
                             'id' => $model->id
                         ]));
 
-                        $this->context->addPanelUrl('Milestones', Url::toRoute([
+                        $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
+                            ->count() . ']', Url::toRoute([
                             'milestone/index',
                             'id' => $model->id
                         ]));
@@ -91,62 +95,73 @@ echo BasePageHeader::widget([
                         if (User::hasRankGreaterThan(9000)) {
 
                             if ($model->track_budget) {
-                                $this->context->addPanelUrl('Invoices', Url::toRoute([
+                                $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
+                                    ->count() . ']', Url::toRoute([
                                     'invoice/index',
                                     'id' => $model->id
                                 ]));
 
-                                $this->context->addPanelUrl('Agreements', Url::toRoute([
+                                $this->context->addPanelUrl('Agreements [' . $model->getAgreements()
+                                    ->count() . ']', Url::toRoute([
                                     'agreement/index',
                                     'id' => $model->id
                                 ]));
-                                $this->context->addPanelUrl('Reports', Url::toRoute([
+                                $this->context->addPanelUrl('Reports [' . $model->getProjectReports()
+                                    ->count() . ']', Url::toRoute([
                                     'project-report/index',
                                     'ProjectReport[project_id]' => $model->id
                                 ]));
-                                $this->context->addPanelUrl('Client Feedbacks', Url::toRoute([
+                                $this->context->addPanelUrl('Client Feedback [' . $model->getClientFeedbacks()
+                                    ->count() . ']', Url::toRoute([
                                     'client-feedback/index',
                                     'id' => $model->id
                                 ]));
-                                $this->context->addPanelUrl('Client Status', Url::toRoute([
+                                $this->context->addPanelUrl('Client Status [' . $model->getClientStatuses()
+                                    ->count() . ']', Url::toRoute([
                                     'client-status/index',
                                     'id' => $model->id
                                 ]));
                             }
                         }
 
-                        $this->context->addPanelUrl('TestRequests', Url::toRoute([
+                        $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
+                            ->count() . ']', Url::toRoute([
                             '/qa/request/project',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('Project Status', Url::toRoute([
+                        $this->context->addPanelUrl('Project Status [' . $model->getProjectStatuses()
+                            ->count() . ']', Url::toRoute([
                             'project-status/project',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('ReleaseSheets', Url::toRoute([
+                        $this->context->addPanelUrl('ReleaseSheets [' . $model->getReleaseSheetItems()
+                            ->count() . ']', Url::toRoute([
                             'release-sheet-item/project',
                             'id' => $model->id
                         ]));
                         if (isset($model->git_enabled) && $model->git_enabled) {
-                            $this->context->addPanelUrl('GIT Events', Url::toRoute([
+                            $this->context->addPanelUrl('GIT Events[' . $model->getEvents()
+                                ->count() . ']', Url::toRoute([
                                 '/gitlab/event/index',
                                 'id' => $model->id
                             ]));
                         }
                         if (User::hasRankGreaterThan('1000')) {
-                            $this->context->addPanelUrl('Skills', Url::toRoute([
+                            $this->context->addPanelUrl('Skills [' . $model->getSkillProjects()
+                                ->count() . ']', Url::toRoute([
                                 'skill-project/index',
                                 'id' => $model->id
                             ]));
                         }
 
-                        $this->context->addPanelUrl('Meetings', Url::toRoute([
+                        $this->context->addPanelUrl('Meetings [' . $model->getMeetingsCount() . ']', Url::toRoute([
                             '/pms/meeting/project/',
                             'id' => $model->id
                         ]));
 
                         if (User::isAdmin() || User::hasRankGreaterThan(9000)) {
-                            $this->context->addPanelUrl('Chat Rooms', Url::toRoute([
+                            $this->context->addPanelUrl('Rooms[' . $model->getRooms()
+                                ->count() . ']', Url::toRoute([
                                 '/pms/project-room/room',
                                 'id' => $model->id
                             ]));

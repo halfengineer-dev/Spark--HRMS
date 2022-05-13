@@ -3413,10 +3413,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getTeamPendingProjectStatus()
     {
-        $query = $this->getProjectsManaged();
+        $query = $this->getManagedUsers();
         return ProjectStatus::find()->where([
             'in',
-            'project_id',
+            'created_by_id',
             $query->select('id')
         ])
             ->andWhere([
