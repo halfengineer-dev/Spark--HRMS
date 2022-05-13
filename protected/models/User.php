@@ -2907,7 +2907,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $d = $this->managedDepartment;
         if ($d == null) {
-            return null;
+            return $this->departement->getUsers();
         }
         return $d->getUsers();
     }
