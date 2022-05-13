@@ -273,7 +273,8 @@ class MachineController extends TController
         $last_event = Event::find()->where([
             'machine_event_id' => $id
         ])
-            ->orderBy('created_on DESC')
+            ->orderBy('id DESC')
+            ->limit(1)
             ->one();
 
         return $this->render('display', [
