@@ -7,7 +7,7 @@ use app\base\TPageHeader;
 
 /* $this->title = Yii::t('app', 'Add'); */
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Feeds'),
+    'label' => Yii::t('app', 'Activities'),
     'url' => [
         'index'
     ]

@@ -56,7 +56,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="category-panel student-view">
             <?php
             $this->context->startPanel();
-            $this->context->addPanel('Feeds', 'feeds', 'Feed', $model);
+            $this->context->addPanel('Activities', 'feeds', 'Feed', $model);
 
             $this->context->endPanel();
             ?>

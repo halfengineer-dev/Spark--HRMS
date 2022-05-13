@@ -106,7 +106,7 @@ echo $form->errorSummary($model);
 $this->context->startPanel();
 	$this->context->addPanel('Feedbacks', 'feedbacks', 'Feedback',$model /*,null,true*/);
 	$this->context->addPanel('Mies', 'mies', 'My',$model /*,null,true*/);
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+	$this->context->addPanel('Activities', 'feeds', 'Feed',$model /*,null,true*/);
 
 $this->context->endPanel();
 ?>

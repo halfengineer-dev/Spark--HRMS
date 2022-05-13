@@ -8,7 +8,7 @@ use app\modules\workflow\widgets\UserAction;
 
 /* $this->title = $model->label() .' : ' . $model->id; */
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Feeds'),
+    'label' => Yii::t('app', 'Activities'),
     'url' => [
         'index'
     ]

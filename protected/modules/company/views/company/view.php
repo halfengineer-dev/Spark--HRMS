@@ -83,7 +83,7 @@
                	$this->context->addPanel('PmsProjects', 'pmsProjects', 'Project',$model /*,null,true*/);
                	$this->context->addPanel('AssetDevices', 'assetDevices', 'Device',$model /*,null,true*/);	
                	$this->context->addPanel('Files', 'files', 'File',$model /*,null,true*/);
-               	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+               	$this->context->addPanel('Activities', 'feeds', 'Feed',$model /*,null,true*/);
                
                $this->context->endPanel();
                ?>

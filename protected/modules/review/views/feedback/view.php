@@ -226,7 +226,7 @@ if (User::isAdmin() || User::isManager()) {
         $this->context->addPanel('Previous Feedbacks', 'previousAll', 'Feedback', $model /* ,null,true */);
         $this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model, null, false);
         $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model, null, false);
-        $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+        $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
         $this->context->endPanel();
         ?>
         </div>

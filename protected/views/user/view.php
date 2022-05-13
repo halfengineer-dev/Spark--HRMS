@@ -87,7 +87,7 @@ if (is_null($model->profile)) {
                 }
                 $this->context->addPanel('WFH', 'hrisWfhRequests', 'WfhRequest', $model);
                 $this->context->addPanel('Vaccinations', 'vaccinations', 'Record', $model);
-                $this->context->addPanel('Feeds', 'myFeeds', 'Feed', $model);
+                $this->context->addPanel('Activities', 'myFeeds', 'Feed', $model);
                 $this->context->endPanel();
                 ?>
                </div>

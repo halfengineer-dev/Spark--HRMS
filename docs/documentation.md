@@ -42,9 +42,9 @@ User can see the reviews of its performance on monthly basis.
 User can be added and password link will be sent on user's email.
 Admin can view, edit, add profile, delete.
 
-2. Feed
+2. Activities
 
-Feeds will be visible, VIEW & DELETE should be there not add or edit.
+Activities will be visible, VIEW & DELETE should be there not add or edit.
 
 3. Files
 
@@ -116,7 +116,7 @@ Company can be created as well as:
 > Finance projection
 > PMS-clients
 > PMS-projects
-> Feeds
+> Activities
 
 4. In this section, we can add several types of various modules:
 

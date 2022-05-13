@@ -82,7 +82,7 @@ echo UserAction::widget([
 				<div class="card-body">
 <?php
 $this->context->startPanel();
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model);
+	$this->context->addPanel('Activities', 'feeds', 'Feed',$model);
 
 $this->context->endPanel();
 ?>
