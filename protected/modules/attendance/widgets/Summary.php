@@ -95,9 +95,7 @@ class Summary extends TBaseWidget
             'created_by_id' => Yii::$app->user->id
         ])
             ->andWhere([
-            'like',
-            'date',
-            date('Y-m-d', strtotime('-1 day'))
+            'date' => date('Y-m-d', strtotime('-1 day'))
         ]);
 
         return $query->count();
@@ -106,7 +104,8 @@ class Summary extends TBaseWidget
     protected function getPendingTeamProjectStatus()
     {
         $query = \Yii::$app->user->identity->getProjectsManaged();
-        return ProjectStatus::find()->where([
+        return ProjectStatus::find()->cache()
+            ->where([
             'in',
             'project_id',
             $query->select('id')
