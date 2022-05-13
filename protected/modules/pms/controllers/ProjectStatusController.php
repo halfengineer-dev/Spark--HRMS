@@ -503,12 +503,7 @@ class ProjectStatusController extends TController
     {
         $user = \Yii::$app->user->identity;
 
-        $queryManagedUsers = $this->getManagedUsers();
-        return ProjectStatus::find()->where([
-            'in',
-            'created_by_id',
-            $query->select('id')
-        ]);
+        $queryManagedUsers = $user->getManagedUsers();
 
         $searchModel = new ProjectStatusSearch();
         $params = Yii::$app->request->queryParams;
