@@ -3348,20 +3348,21 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getLatestRating()
     {
-        $goal = Goal::find()->where([
+        $goal = Goal::find()->cache()
+            ->where([
             'user_id' => $this->id
         ])
             ->orderBy('id DESC')
             ->one();
         if ($goal) {
-            $feedback = Feedback::find()->Where([
+            $feedback = Feedback::find()->cache()
+                ->Where([
                 'goal_id' => $goal->id
             ])
                 ->orderBy('id DESC')
                 ->one();
             if ($feedback) {
-                $overall = intval(($feedback->skill + $feedback->hardwork + $feedback->performance + $feedback->attitude + $feedback->communication + $feedback->punctuality) / 6);
-                return $overall;
+                return $feedback->getOverallRate();
             }
         }
         return null;

@@ -822,6 +822,12 @@ class Record extends \app\components\TActiveRecord
 
             $roaster = Roaster::add($this->user);
         }
+        $rating = $this->user->getLatestRating();
+
+        if ($rating > 0 && $rating <= 3) {
+            $roaster->no_saturday_working = 4;
+            $roaster->is_payable = false;
+        }
         return $roaster;
     }
 
