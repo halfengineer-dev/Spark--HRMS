@@ -21,6 +21,7 @@ use app\modules\review\models\Goal;
 use app\modules\ytd\models\Investment;
 use Yii;
 use yii\helpers\Url;
+use app\models\EmailQueue;
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -1564,6 +1565,24 @@ class Profile extends \app\components\TActiveRecord
         return $query;
     }
 
+    public function getEmailsOut()
+    {
+        return EmailQueue::find()->where([
+            'like',
+            'to',
+            $this->private_email
+        ])->cache(10);
+    }
+
+    public function getEmailsIn()
+    {
+        return EmailQueue::find()->where([
+            'like',
+            'from',
+            $this->private_email
+        ])->cache(10);
+    }
+
     /**
      * returns attributes to be exported
      *
@@ -1615,5 +1634,16 @@ class Profile extends \app\components\TActiveRecord
                 }
             ]
         ];
+    }
+
+    public function updateContent($template)
+    {
+        return preg_replace_callback('/{(\w+)}/', function ($matches) {
+            $name = $matches[1];
+            if ($this->hasProperty($name)) {
+                return $this->{$name};
+            }
+            return $name;
+        }, $template->content);
     }
 }

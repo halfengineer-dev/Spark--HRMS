@@ -24,7 +24,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 
 		<div class="profile-view">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php
+
+echo \app\components\PageHeader::widget([
+    'model' => $model
+]);
+?>
         </div>
 	</div>
 <?php
@@ -106,9 +111,14 @@ if (is_null($model->identity)) {
 
 
 
-<?php  ?>
+<?php
 
-<?php  echo $model->job_description;?>
+?>
+
+<?php
+
+echo $model->job_description;
+?>
 
 		</div>
 	</div>
@@ -186,6 +196,8 @@ $this->context->addPanel('Packages', 'packages', 'Package', $model /* ,null,true
 $this->context->addPanel('WorkHistories', 'workHistories', 'WorkHistory', $model /* ,null,true */);
 $this->context->addPanel('Access Card', 'accessCard', 'AccessCard', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
+$this->context->addPanel('Emails In', 'EmailsIn', 'EmailQueue', $model, 'smtp' /* ,null,true */);
+$this->context->addPanel('Emails Out', 'EmailsOut', 'EmailQueue', $model, 'smtp' /* ,null,true */);
 $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
@@ -193,7 +205,12 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-<?php echo CommentsWidget::widget(['model'=>$model]); ?>
-	
+<?php
+
+echo CommentsWidget::widget([
+    'model' => $model
+]);
+?>
+
 
 </div>

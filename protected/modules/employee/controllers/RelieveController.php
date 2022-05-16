@@ -462,9 +462,11 @@ class RelieveController extends TController
         }
 
         if ($reply->load($post)) {
+            $fromEmail = Account::findByEmail($reply->emailAccount);
+            $fromEmail = ! empty($fromEmail) ? $fromEmail->email : null;
             EmailQueue::add([
                 'subject' => $reply->subject,
-                'from' => Account::findByEmail($reply->emailAccount),
+                'from' => $fromEmail,
                 'to' => $reply->email,
                 'html' => $reply->body
             ], true);
