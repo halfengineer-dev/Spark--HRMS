@@ -263,7 +263,7 @@ class Project extends \app\components\TActiveRecord
 
     public static function getStateWorkflow()
     {
-        return [
+        $states = [
             self::STATE_NSY => [
                 self::STATE_PLAN,
                 self::STATE_FAILED
@@ -304,6 +304,10 @@ class Project extends \app\components\TActiveRecord
                 self::STATE_CLOSED
             ]
         ];
+        if (User::isAdmin()) {
+            $states[self::STATE_HOLD][] = self::STATE_PLAN;
+        }
+        return $states;
     }
 
     public function getActionOptions()
