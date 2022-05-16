@@ -26,6 +26,11 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
+use app\modules\employee\models\ReplyForm;
+use app\modules\employee\models\Template;
+use app\modules\smtp\models\Account;
+use app\models\EmailQueue;
+use yii\helpers\Url;
 
 /**
  * ProfileController implements the CRUD actions for Profile model.
@@ -62,7 +67,9 @@ class ProfileController extends TController
                             'export-pdf',
                             'user-confirmation',
                             'probation-pending',
-                            'ajax'
+                            'ajax',
+                            'select-account',
+                            'send-email'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -168,15 +175,15 @@ class ProfileController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionProbationPending()
     {
         $searchModel = new ProfileSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->where([
-                '>',
-                'DATE(probation_till)',
-                date('Y-m-d')
+            '>',
+            'DATE(probation_till)',
+            date('Y-m-d')
         ]);
         $this->updateMenuItems();
         return $this->render('probation-pending', [
@@ -279,6 +286,94 @@ class ProfileController extends TController
         $this->updateMenuItems($model);
         return $this->render('update', [
             'model' => $model
+        ]);
+    }
+
+    public function actionSelectAccount($id)
+    {
+        $model = $this->findModel($id);
+        $reply = new ReplyForm();
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $reply->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($reply);
+        }
+        if ($reply->load($post)) {
+
+            return $this->redirect([
+                'send-email',
+                'id' => $model->id,
+                'eid' => $reply->emailAccount,
+                't' => $reply->template_id
+            ]);
+        }
+        $this->updateMenuItems($model);
+        return $this->render('/relieve/select-account', [
+            'model' => $model,
+            'reply' => $reply
+        ]);
+    }
+
+    public function actionSendEmail($id, $eid, $t = null, $template_id = null)
+    {
+        $model = $this->findModel($id);
+        $searchModel = new \app\modules\employee\models\search\Template();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $reply = new ReplyForm();
+        if ($template_id != null) {
+            $template = Template::findOne($template_id);
+        } else if ($t != null) {
+            $template = Template::find()->where([
+                'type_id' => $t
+            ])->one();
+        }
+        // by default template if there is no template for selected Type
+        if ($template == null) {
+            $template = Template::find()->where([
+                'type_id' => Template::TYPE_HR
+            ])->one();
+        } else {
+            if ($t != null) {
+                $dataProvider->query->andWhere([
+                    'r.type_id' => $t
+                ]);
+            }
+        }
+        $reply->body = $model->updateContent($template);
+        $reply->subject = $template->title;
+        $reply->emailAccount = Account::getEmailAccount($eid);
+        $reply->email = $model->private_email;
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $reply->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($reply);
+        }
+
+        if ($reply->load($post)) {
+            $fromEmail = Account::findByEmail($reply->emailAccount);
+            $fromEmail = ! empty($fromEmail) ? $fromEmail->email : null;
+            EmailQueue::add([
+                'subject' => $reply->subject,
+                'from' => $fromEmail,
+                'to' => $reply->email,
+                'html' => $reply->body
+            ], true);
+            Yii::$app->session->setFlash('success', 'Confirmation Email sent successfully.');
+            return $this->redirect([
+                'view',
+                'id' => $model->id
+            ]);
+        }
+
+        $this->updateMenuItems($model);
+        return $this->render('/relieve/send-email', [
+            'model' => $model,
+            'reply' => $reply,
+            't' => $t,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -430,6 +525,15 @@ class ProfileController extends TController
                         'url' => [
                             'index'
                         ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['send-email'] = [
+                        'label' => '<span class="glyphicon glyphicon-send"></span> Email',
+                        'title' => Yii::t('app', 'Send Confirmation Email'),
+                        'url' => Url::toRoute([
+                            'select-account',
+                            'id' => $model->id
+                        ])
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
