@@ -14,13 +14,15 @@ use yii\db\Migration;
 /**
  * php console.php module/migrate
  */
-class m220420_170136_update_room_table extends Migration
+class m220510_150414_add_index extends Migration
 {
 
     public function safeUp()
     {
-        $this->addColumn('{{%pms_project_room}}', 'account', $this->string(64)
-            ->null());
+        $this->execute("
+ALTER TABLE `tbl_pms_task` ADD INDEX(`milestone_id`);
+ALTER TABLE `tbl_pms_task` ADD INDEX(`test_request_id`);
+");
     }
 
     public function safeDown()

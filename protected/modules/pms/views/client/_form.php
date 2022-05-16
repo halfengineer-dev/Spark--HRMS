@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use app\models\User;
 use yii\helpers\Html;
+use borales\extensions\phoneInput\PhoneInput;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Client */
@@ -28,7 +29,19 @@ $form = TActiveForm::begin([
 	<div class="col-md-6">
           <?php echo $form->field($model, 'name')->textInput(['maxlength' => 255]) ?>
           <?php echo $form->field($model, 'email')->textInput(['maxlength' => 255]) ?>
-          <?php echo $form->field($model, 'phone')->textInput(['maxlength' => 32]) ?>
+          <?php
+        echo $form->field($model, 'phone')->widget(PhoneInput::className(), [
+            'jsOptions' => [
+                'separateDialCode' => true,
+                'autoPlaceholder' => 'off',
+                'nationalMode' => false
+            ],
+            'defaultOptions' => [
+                'class' => 'form-group',
+                'style' => 'width: 664px;'
+            ]
+        ]);
+        ?>
           <?php echo $form->field($model, 'skype_id')->textInput(['maxlength' => 128]) ?>
           <?php echo $form->field($model, 'alternate_email')->textInput(['maxlength' => 255])  ?>
           <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>

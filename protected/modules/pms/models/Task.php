@@ -225,7 +225,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(Request::className(), [
             'id' => 'test_request_id'
-        ]);
+        ])->cache();
     }
 
     public function getMilestone()
@@ -545,7 +545,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -735,11 +735,9 @@ class Task extends \app\components\TActiveRecord
         Commit::deleteRelatedAll([
             'task_id' => $this->id
         ]);
-        Comment::deleteRelatedAll([
-            'model_id' => $this->id,
-            'model_type' => get_class($this)
-        ]);
-
+        Comment::deleteRelatedAll($this->getComments());
+        File::deleteRelatedAll($this->getFiles());
+        Feed::deleteRelatedAll($this->getFeeds());
         return true;
     }
 
@@ -847,6 +845,7 @@ class Task extends \app\components\TActiveRecord
                     break;
                 case self::STATE_CLOSED:
                     $sendEmail = false;
+                    $this->archive();
                     break;
             }
             if ($sendEmail) {

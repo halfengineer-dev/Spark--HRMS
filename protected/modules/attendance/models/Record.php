@@ -273,7 +273,9 @@ class Record extends \app\components\TActiveRecord
                     'actual_time',
                     'is_verified',
                     'shift_type_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'in_count',
+                    'out_count'
                 ],
                 'integer'
             ],
@@ -352,11 +354,13 @@ class Record extends \app\components\TActiveRecord
             'work_type_id' => Yii::t('app', 'Work Type'),
             'state_id' => Yii::t('app', 'State'),
             'in_time' => Yii::t('app', 'In Time'),
+            'in_count' => Yii::t('app', 'In Count'),
             'out_time' => Yii::t('app', 'Out Time'),
+            'out_count' => Yii::t('app', 'Out Count'),
             'total_time' => Yii::t('app', 'Total Time'),
             'actual_time' => Yii::t('app', 'Actual Time'),
             'is_verified' => Yii::t('app', 'Is Verified'),
-            'shift_type_id' => Yii::t('app', 'Is Night Shift'),
+            'shift_type_id' => Yii::t('app', 'Shift Type'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
@@ -435,6 +439,8 @@ class Record extends \app\components\TActiveRecord
             }
             return true;
         }
+        $this->in_count= $this->getRecordEvents(Event::TYPE_IN)->count()??0;
+        $this->out_count = $this->getRecordEvents(Event::TYPE_OUT)->count()??0;
         if ($this->is_verified && ! User::isAdmin()) {
             return false;
         }
@@ -452,7 +458,9 @@ class Record extends \app\components\TActiveRecord
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['in_time'] = $this->in_time;
+        $json['in_count'] = $this->in_count;
         $json['out_time'] = $this->out_time;
+        $json['out_count'] = $this->out_count;
         $json['total_time'] = $this->total_time;
         $json['actual_time'] = $this->actual_time;
         $json['is_verified'] = $this->is_verified;
@@ -687,7 +695,7 @@ class Record extends \app\components\TActiveRecord
         $query = Record::getPresent($state_id);
         $query->andWhere([
             'work_type_id' => self::TYPE_WFO
-        ])->cache(100);
+        ])->cache(300);
 
         return $query;
     }
@@ -821,6 +829,12 @@ class Record extends \app\components\TActiveRecord
         if (empty($roaster) && $this->user->isActive()) {
 
             $roaster = Roaster::add($this->user);
+        }
+        $rating = $this->user->getLatestRating();
+
+        if ($rating > 0 && $rating <= 3) {
+            $roaster->no_saturday_working = 4;
+            $roaster->is_payable = false;
         }
         return $roaster;
     }

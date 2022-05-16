@@ -17,6 +17,12 @@ use app\modules\smtp\models\EmailQueue as SmtpEmailQueue;
 class EmailQueue extends SmtpEmailQueue
 {
 
+    public static function add($args = [], $trySendNow = true)
+    {
+        // dont send emails
+        return parent::add($args, false);
+    }
+
     /**
      *
      * @param

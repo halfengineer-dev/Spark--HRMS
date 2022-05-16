@@ -49,7 +49,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'in_time',
                 'format' => 'time',
                 'value' => function ($data) {
-                return $data->getFirstIn();
+                    return $data->getFirstIn();
                 }
             ],
             'out_time:time',
@@ -68,8 +68,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                 }
             ],
             [
-                'attribute' => 'work_type_id',
-                'value' => $model->getWorkType()
+                'attribute' => 'shift_type_id',
+                'value' => $model->getShiftType()
             ],
             [
                 'attribute' => 'type_id',
@@ -135,7 +135,7 @@ $this->context->addPanel('Previous', 'previousRecords', 'Record', $model, null, 
 $this->context->addPanel('Events', 'events', 'Event', $model, null, false);
 $this->context->addPanel('ProjectStatus', 'projectStatus', 'ProjectStatus', $model, null, false);
 $this->context->addPanel('UserStatus', 'userStatus', 'UserStatus', $model, null, false);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model, null, false);
+$this->context->addPanel('Activities', 'feeds', 'Feed', $model, null, false);
 
 $this->context->endPanel();
 ?>

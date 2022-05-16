@@ -370,7 +370,7 @@ class Roaster extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'user_id'
-        ]);
+        ])->cache();
     }
 
     public function isAllowed()

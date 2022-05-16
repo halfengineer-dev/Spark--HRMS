@@ -558,6 +558,8 @@ class Feedback extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
+        parent::afterSave($insert, $changedAttributes);
+
         // updates the rating attribute after saving feedback
         if ($this->state_id != self::STATE_DELETED) {
             $this->rating = $this->getOverallRate();
@@ -589,13 +591,7 @@ class Feedback extends \app\components\TActiveRecord
 
     public function getOverallRate()
     {
-        $skill = $this->skill;
-        $hardwork = $this->hardwork;
-        $performance = $this->performance;
-        $attitude = $this->attitude;
-        $communication = $this->communication;
-        $punctuality = $this->punctuality;
-        $overall = intval(($skill + $hardwork + $performance + $attitude + $communication + $punctuality) / 6);
+        $overall = intval(($this->skill + $this->hardwork + $this->performance + $this->attitude + $this->communication + $this->punctuality) / 6);
         return $overall;
     }
 

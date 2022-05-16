@@ -120,9 +120,9 @@ class InvoiceController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested project does not exist.');
             }
-//             if (! $project->isActive()) {
-//                 throw new NotFoundHttpException('The requested Project is not in a valid state.');
-//             }
+            // if (! $project->isActive()) {
+            // throw new NotFoundHttpException('The requested Project is not in a valid state.');
+            // }
             if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
@@ -665,21 +665,20 @@ class InvoiceController extends TController
                         ]
                     ];
                     if ($model != null) {
+                        $this->menu['transaction'] = array(
+                            'label' => '<span class="fa fa-money"></span> Transaction',
+                            'title' => Yii::t('app', 'Transaction'),
+                            'url' => $model->getUrl('transaction')
+                        );
                         $this->menu['pay'] = array(
                             'label' => '<span class="fa fa-money"></span> Pay',
                             'title' => Yii::t('app', 'Pay'),
-                            'url' => [
-                                'pay',
-                                'id' => $model->id
-                            ]
+                            'url' => $model->getUrl('pay')
                         );
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ]
+                            'url' => $model->getUrl('clone')
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
@@ -694,12 +693,12 @@ class InvoiceController extends TController
                         $this->menu['export-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span>',
                             'title' => Yii::t('app', 'Print'),
-                            'url' => $model->getUrl('export-pdf', $model->id)
+                            'url' => $model->getUrl('export-pdf')
                         ];
                         $this->menu['export-hours-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span> PDF',
                             'title' => Yii::t('app', 'PDF with Working Hours'),
-                            'url' => $model->getUrl('export-hours-pdf', $model->id)
+                            'url' => $model->getUrl('export-hours-pdf')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
@@ -742,7 +741,7 @@ class InvoiceController extends TController
             $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/invoice.php', [
                 'model' => $model,
                 'body' => $reply->body
-            ]);         
+            ]);
             EmailQueue::add([
                 'subject' => $reply->subject,
                 'from' => $reply->emailAccount,

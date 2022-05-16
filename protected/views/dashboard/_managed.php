@@ -24,7 +24,7 @@ if ($query->count() > 0) {
                     '/pms/project-status/team-status'
                 ]),
                 'color' => 'orange',
-                'data' => $user->getTeamPendingProjectStatus()->count(),
+                'data' => $user->getTeamPendingProjectStatus() ? $user->getTeamPendingProjectStatus()->count() : 0,
                 'header' => "Pending Status"
             ],
             [

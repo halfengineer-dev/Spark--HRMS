@@ -98,20 +98,11 @@ class AccessCard extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    public static function getCreateUserOptions()
-    {
-        return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
-        ];
-    }
-
     public function getCreateUser()
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     public function beforeValidate()
@@ -243,7 +234,7 @@ class AccessCard extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'user_id'
-        ]);
+        ])->cache();
     }
 
     public static function getHasManyRelations()

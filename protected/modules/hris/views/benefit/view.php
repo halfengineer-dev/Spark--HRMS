@@ -90,11 +90,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 if (User::isAdmin() || User::hasDepartment('HR')) {
     $this->context->startPanel();
     $this->context->addPanel('Claims', 'claim', 'Claim', $model, null, false);
-    $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+    $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
     $this->context->endPanel();
 }
 $this->context->startPanel();
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 $this->context->endPanel();
 ?>
 				</div>

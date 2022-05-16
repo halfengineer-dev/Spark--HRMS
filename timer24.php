@@ -46,7 +46,6 @@ cmd($application, 'attendance/record/time-report');
 cmd($application, 'attendance/record/break-report');
 cmd($application, 'attendance/record/verify');
 cmd($application, 'attendance/record/cancel-leave');
-cmd($application, 'attendance/record/clear-events');
 
 // Finance
 if (Yii::$app->hasModule('finance')) {
@@ -60,7 +59,7 @@ if (\Yii::$app->hasModule('payroll')) {
 }
 
 // PMS module
-if (Yii::$app->hasModule('deployer')) {
+if (Yii::$app->hasModule('pms')) {
     cmd($application, 'pms/timer/summary');
     cmd($application, 'pms/timer/milestones');
     cmd($application, 'pms/client/update-total-paid');
@@ -68,7 +67,7 @@ if (Yii::$app->hasModule('deployer')) {
     cmd($application, 'pms/project/team');
     cmd($application, 'pms/task/assigned-to');
     cmd($application, 'pms/timer/add-target-records');
-    cmd($application, 'pms/task/milestone');
+    cmd($application, 'pms/task/milestone-time');
 }
 // Report
 cmd($application, 'report/timer/summary');

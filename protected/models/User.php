@@ -286,7 +286,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public static function getActiveUsers()
     {
         return self::listData(User::findActive()->orderBy('full_name ASC')
-            ->cache(100)
+            ->cache()
             ->all());
     }
 
@@ -2907,7 +2907,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $d = $this->managedDepartment;
         if ($d == null) {
-            return null;
+            return self::findActive()->andWhere([
+                'id' => $this->id
+            ]);
         }
         return $d->getUsers();
     }
@@ -3216,6 +3218,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $query;
     }
 
+    public function afterSave($insert, $changedAttributes)
+    {
+        Yii::$app->cache->flush();
+        parent::afterSave($insert, $changedAttributes);
+    }
+
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
@@ -3342,20 +3350,21 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getLatestRating()
     {
-        $goal = Goal::find()->where([
+        $goal = Goal::find()->cache()
+            ->where([
             'user_id' => $this->id
         ])
             ->orderBy('id DESC')
             ->one();
         if ($goal) {
-            $feedback = Feedback::find()->Where([
+            $feedback = Feedback::find()->cache()
+                ->Where([
                 'goal_id' => $goal->id
             ])
                 ->orderBy('id DESC')
                 ->one();
             if ($feedback) {
-                $overall = intval(($feedback->skill + $feedback->hardwork + $feedback->performance + $feedback->attitude + $feedback->communication + $feedback->punctuality) / 6);
-                return $overall;
+                return $feedback->getOverallRate();
             }
         }
         return null;
@@ -3407,10 +3416,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getTeamPendingProjectStatus()
     {
-        $query = $this->getProjectsManaged();
+        $query = $this->getManagedUsers();
         return ProjectStatus::find()->where([
             'in',
-            'project_id',
+            'created_by_id',
             $query->select('id')
         ])
             ->andWhere([

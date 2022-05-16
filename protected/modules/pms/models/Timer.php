@@ -35,7 +35,7 @@ class Timer extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->work_time;
+        return (string) $this->id . ':' . $this->task;
     }
 
     public static function getTaskOptions()
@@ -203,7 +203,7 @@ class Timer extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -214,7 +214,7 @@ class Timer extends \app\components\TActiveRecord
     {
         return $this->hasOne(Task::className(), [
             'id' => 'task_id'
-        ]);
+        ])->cache();
     }
 
     public static function getHasManyRelations()

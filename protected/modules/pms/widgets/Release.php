@@ -32,7 +32,7 @@ class Release extends TBaseWidget
         }
         $this->todaysReleasesQuery = $this->project->nextRelease();
 
-        $this->visible = $this->todaysReleasesQuery->count();
+        $this->visible = $this->todaysReleasesQuery->count() && $this->project->isActive();
     }
 
     public function renderHtml()

@@ -337,6 +337,19 @@ class Package extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getPreviousAll()
+    {
+        return self::find()->where([
+            'employee_id' => $this->employee_id
+        ])->andWhere([
+            'not in',
+            'id',
+            [
+                $this->id
+            ]
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];

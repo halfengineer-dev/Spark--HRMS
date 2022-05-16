@@ -30,6 +30,7 @@ use Yii;
  * @property integer $state_id
  * @property integer $type_id
  * @property integer $estimated_time
+ * @property integer $actual_time
  * @property integer $currency_type_id
  * @property integer $amount
  * @property integer $is_extended
@@ -150,6 +151,7 @@ class Milestone extends \app\components\TActiveRecord
                     'created_by_id',
                     'is_extended',
                     'estimated_time',
+                    'actual_time',
                     'code'
                 ],
                 'integer'
@@ -264,6 +266,7 @@ class Milestone extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'estimated_time' => Yii::t('app', 'Estimated Time'),
+            'actual_time' => Yii::t('app', 'Actual Time'),
             'currency_type_id' => Yii::t('app', 'Currency Type'),
             'amount' => Yii::t('app', 'Amount'),
             'code' => Yii::t('app', 'Code'),
@@ -821,8 +824,7 @@ class Milestone extends \app\components\TActiveRecord
      */
     public function isDelayed()
     {
-        $actual_time = $this->getTask()->sum('actual_time');
-        if ($actual_time > $this->estimated_time) {
+        if ($this->actual_time > $this->estimated_time) {
             return true;
         }
         return false;
@@ -831,5 +833,14 @@ class Milestone extends \app\components\TActiveRecord
     public function isActive()
     {
         return ($this->state_id == $this::STATE_ONGOING);
+    }
+
+    public function updateActualTime()
+    {
+        $this->actual_time = (int) $this->getTask()->sum('actual_time');
+        self::log($this . ': time: ' . $this->actual_time);
+        $this->updateAttributes([
+            'actual_time'
+        ]);
     }
 }

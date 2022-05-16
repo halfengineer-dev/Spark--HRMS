@@ -139,7 +139,7 @@ class Project extends \app\components\TActiveRecord
         if ($user_id == null) {
             $user_id = \Yii::$app->user->identity->id;
         }
-        $query = Team::find()->where([
+        $query = Team::find()->cache()->where([
             'user_id' => $user_id,
             'project_id' => $this->id
         ]);
@@ -263,7 +263,7 @@ class Project extends \app\components\TActiveRecord
 
     public static function getStateWorkflow()
     {
-        return [
+        $states = [
             self::STATE_NSY => [
                 self::STATE_PLAN,
                 self::STATE_FAILED
@@ -304,6 +304,10 @@ class Project extends \app\components\TActiveRecord
                 self::STATE_CLOSED
             ]
         ];
+        if (User::isAdmin()) {
+            $states[self::STATE_HOLD][] = self::STATE_PLAN;
+        }
+        return $states;
     }
 
     public function getActionOptions()
@@ -762,7 +766,7 @@ class Project extends \app\components\TActiveRecord
         return $this->hasMany(ReleaseSheetItem::className(), [
             'project_id' => 'id'
         ])
-            ->cache()
+            ->cache(60)
             ->orderBy('release_date DESC');
     }
 

@@ -97,7 +97,7 @@ $this->context->startPanel();
 	$this->context->addPanel('FinanceProjections', 'financeProjections', 'FinanceProjection',$model /*,null,true*/);
 	$this->context->addPanel('PmsClients', 'pmsClients', 'PmsClient',$model /*,null,true*/);
 	$this->context->addPanel('PmsProjects', 'pmsProjects', 'PmsProject',$model /*,null,true*/);
-	$this->context->addPanel('Feeds', 'feeds', 'Feed',$model /*,null,true*/);
+	$this->context->addPanel('Activities', 'feeds', 'Feed',$model /*,null,true*/);
 
 $this->context->endPanel();
 ?>

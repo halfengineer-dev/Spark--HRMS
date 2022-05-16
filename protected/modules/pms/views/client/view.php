@@ -3,6 +3,7 @@ use app\base\BasePageHeader;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use app\models\User;
+use app\components\WorldClock;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Client */
 
@@ -82,6 +83,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <?php
 
+echo WorldClock::widget([
+    'countries' => [
+        $model->country => $model->getCountry()
+    ],
+    'title' => true
+]);
 ?>
 </div>
 	</div>
@@ -111,7 +118,7 @@ $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model /* ,null,true
 $this->context->addPanel('Projects', 'projects', 'Project', $model /* ,null,true */);
 $this->context->addPanel('Emails', 'inboxEmails', 'Email', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model);
-$this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>

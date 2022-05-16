@@ -55,11 +55,13 @@ class Summary extends TBaseWidget
 
     protected function getUserWorkingHour()
     {
-        $query = Record::find()->where([
+        $query = Record::find()->cache()
+            ->where([
             'user_id' => Yii::$app->user->id,
             'state_id' => Record::STATE_PRESENT,
             'day' => date('Y-m-d', strtotime('-1 day', strtotime(date("Y-m-d"))))
-        ])->one();
+        ])
+            ->one();
 
         if ($query) {
             return $query->total_time;
@@ -70,9 +72,11 @@ class Summary extends TBaseWidget
 
     protected function getSubmittedProjectSatus()
     {
-        $query = ProjectStatus::find()->where([
+        $query = ProjectStatus::find()->cache()
+            ->where([
             'created_by_id' => Yii::$app->user->id
-        ])->andWhere([
+        ])
+            ->andWhere([
             'in',
             'state_id',
             [
@@ -81,17 +85,17 @@ class Summary extends TBaseWidget
             ]
         ]);
 
-        return $query->count();
+        return $query->cache()->count();
     }
 
     protected function getStatusSubmitted()
     {
-        $query = UserStatus::find()->where([
+        $query = UserStatus::find()->cache()
+            ->where([
             'created_by_id' => Yii::$app->user->id
-        ])->andWhere([
-            'like',
-            'date',
-            date('Y-m-d', strtotime('-1 day'))
+        ])
+            ->andWhere([
+            'date' => date('Y-m-d', strtotime('-1 day'))
         ]);
 
         return $query->count();
@@ -100,7 +104,8 @@ class Summary extends TBaseWidget
     protected function getPendingTeamProjectStatus()
     {
         $query = \Yii::$app->user->identity->getProjectsManaged();
-        return ProjectStatus::find()->where([
+        return ProjectStatus::find()->cache()
+            ->where([
             'in',
             'project_id',
             $query->select('id')

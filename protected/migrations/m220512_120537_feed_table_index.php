@@ -14,16 +14,17 @@ use yii\db\Migration;
 /**
  *   php console.php module/migrate 
  */
-class m201012_111042_tbl_employee_vehicle extends Migration{
+class m220512_120537_feed_table_index extends Migration{
     public function safeUp()
 	{
-                                    $this->execute("ALTER TABLE `tbl_employee_vehicle` ADD `company_id` INT(11) NOT NULL AFTER `type_id`;");
+                                    $this->execute("ALTER TABLE `tbl_feed` ADD INDEX(`created_by_id`);
+ALTER TABLE `tbl_feed` ADD INDEX(`model_id`);");
                                 }
                 
 	public function safeDown()
 	{
 
-		echo "m201012_111042_tbl_employee_vehicle migrating down by doing nothing....\n";
+		echo "m220512_120537_feed_table_index migrating down by doing nothing....\n";
 
 	}
 }

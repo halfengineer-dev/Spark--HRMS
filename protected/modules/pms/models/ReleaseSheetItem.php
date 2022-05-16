@@ -609,12 +609,11 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'project_id' => $this->project_id,
             'platform_id' => $this->platform_id
         ])->andWhere([
-            'not in',
+            'in',
             'state_id',
             [
-                Request::STATE_COMPLETED,
-                Request::STATE_CLOSED,
-                Request::STATE_HOLD
+                Request::STATE_ASSIGNED,
+                Request::STATE_INPROGRESS
             ]
         ]);
         return $query->count();
