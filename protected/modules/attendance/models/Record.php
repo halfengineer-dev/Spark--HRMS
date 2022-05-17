@@ -439,8 +439,8 @@ class Record extends \app\components\TActiveRecord
             }
             return true;
         }
-        $this->in_count= $this->getRecordEvents(Event::TYPE_IN)->count()??0;
-        $this->out_count = $this->getRecordEvents(Event::TYPE_OUT)->count()??0;
+        $this->in_count = $this->getRecordEvents(Event::TYPE_IN)->count() ?? 0;
+        $this->out_count = $this->getRecordEvents(Event::TYPE_OUT)->count() ?? 0;
         if ($this->is_verified && ! User::isAdmin()) {
             return false;
         }
@@ -1121,7 +1121,7 @@ class Record extends \app\components\TActiveRecord
     {
         if ($event->type_id == Event::TYPE_IN) {
 
-            $query = Event::find()->where([
+            $query = Event::findActive()->andWhere([
                 'user_id' => $event->user_id,
                 'date' => date('Y-m-d')
             ]);

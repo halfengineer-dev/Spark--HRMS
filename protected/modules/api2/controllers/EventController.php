@@ -124,7 +124,6 @@ class EventController extends ApiTxController
         $query = $model->lastEvent(); // last 1 minute
 
         $prev = $query->one();
-        $response['msg'] = 'Welcome';
         if (! empty($prev)) {
             $response['prev'] = $prev;
             return $response;
@@ -135,7 +134,10 @@ class EventController extends ApiTxController
             $response['msg'] = 'Event not saved';
             $response['status'] = '400';
         }
-
+        if ($model->state_id == Event::STATE_NOT_ALLOWED) {
+            return $response;
+        }
+        $response['msg'] = 'Welcome !!!';
         $response['record'] = Record::updateAttendance($model);
         if (\Yii::$app->hasModule('meal')) {
             $out = Consumer::handleEvent($model);

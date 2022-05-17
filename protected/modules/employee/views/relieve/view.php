@@ -21,7 +21,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class="card">
 		<div class="relieve-view">
-         <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+         <?php
+
+        echo \app\components\PageHeader::widget([
+            'model' => $model
+        ]);
+        ?>
       </div>
 	</div>
 	<div class="card">
@@ -49,7 +54,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
-                ], 
+                ],
                     /* [
                     'attribute' => 'state_id',
                     'format'=>'raw',
@@ -79,12 +84,18 @@ echo UserAction::widget([
             $this->context->startPanel();
             $this->context->addPanel('Salary', 'salary', 'SalarySheet', $model /* ,null,true */);
             $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
+            $this->context->addPanel('Emails In', 'EmailsIn', 'EmailQueue', $model->employee, 'smtp' /* ,null,true */);
+            $this->context->addPanel('Emails Out', 'EmailsOut', 'EmailQueue', $model->employee, 'smtp' /* ,null,true */);
             $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
-
             $this->context->endPanel();
             ?>
          </div>
 		</div>
 	</div>
-   <?php echo CommentsWidget::widget(['model'=>$model]); ?>
+   <?php
+
+echo CommentsWidget::widget([
+    'model' => $model
+]);
+?>
 </div>
