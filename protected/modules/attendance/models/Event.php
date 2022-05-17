@@ -407,7 +407,7 @@ class Event extends \app\components\TActiveRecord
 
     public function lastEvent($m = 1)
     {
-        return Event::find()->where([
+        return Event::findActive()->andWhere([
             'user_id' => $this->user_id,
             'type_id' => $this->type_id,
             'machine_event_id' => $this->machine_event_id
