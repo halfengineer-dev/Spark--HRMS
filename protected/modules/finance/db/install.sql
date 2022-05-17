@@ -212,7 +212,11 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_bank_summary` (
   CONSTRAINT `fk_finance_bank_summary_currency_id` FOREIGN KEY (`currency_id`) REFERENCES `tbl_finance_currency` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- -------------------------------------------
 
+-- TABLE `tbl_finance_transaction`
+
+-- -------------------------------------------
 DROP TABLE IF EXISTS `tbl_finance_transaction`;
 CREATE TABLE IF NOT EXISTS `tbl_finance_transaction` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -231,6 +235,7 @@ CREATE TABLE IF NOT EXISTS `tbl_finance_transaction` (
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,
+  `due_on` date NOT NULL,
   `completed_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
