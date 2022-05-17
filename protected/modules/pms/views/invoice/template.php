@@ -241,7 +241,7 @@ img {
 											<p><?php if(!empty($model->company->entity->registration_no)){?>
 							Registration No./CIN : <?= $model->company->entity->registration_no?><br>
 							<?php }?></p>
-							<p><?php if(!empty($model->company->entity->registration_no)){?>
+											<p><?php if(!empty($model->company->entity->gst)){?>
 							Tax No./GST : <?= $model->company->entity->gst?><br>
 							<?php }?></p>
 
@@ -468,7 +468,10 @@ img {
 											<td>1. Online/Paypal:
 												<p
 													style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; font-size: 14px; text-align: left;">
-											<?php echo Html::a($model->getExtUrl($model->getUrl('pay')),$model->getExtUrl($model->getUrl('pay'))) ?></p>
+											<?php
+
+$link = $model->getAbsoluteUrl('pay');
+        echo Html::a($link, $link)?></p>
 											</td>
 
 
