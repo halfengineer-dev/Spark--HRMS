@@ -481,6 +481,7 @@ $client = $model->client;
             'd' => $model . ''
         ]);
         echo Html::a($link, $link);
+        echo '<barcode code="' . $link . '" size="1.0" type="QR" error="M" class="barcode" />';
 
         echo '<hr>';
         ?></p></td>
