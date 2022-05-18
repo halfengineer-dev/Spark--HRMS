@@ -49,6 +49,11 @@ use app\modules\pms\models\Task;
                         ],
                         [
                             'url' => $model->getUrl('tasks'),
+                            'data' => $model->getPendingTaskHours(),
+                            'header' => 'Pending Hours'
+                        ],
+                        [
+                            'url' => $model->getUrl('tasks'),
                             'data' => $model->getPendingTasks(Task::TYPE_ISSUE),
                             'header' => 'Pending Issues'
                         ],

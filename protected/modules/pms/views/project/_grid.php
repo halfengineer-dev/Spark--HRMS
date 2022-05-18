@@ -26,7 +26,7 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'manager_id',
                 'format' => 'raw',
-            //    'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
+                // 'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('manager_id');
                 }
@@ -37,6 +37,20 @@ use yii\widgets\Pjax;
                 // 'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
                 'value' => function ($data) {
                     return $data->getProjectPlatformsList();
+                }
+            ],
+            [
+                'header' => 'Pending Tasks',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingTasks();
+                }
+            ],
+            [
+                'header' => 'Pending Hours',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingTaskHours();
                 }
             ],
             'created_on:datetime',
