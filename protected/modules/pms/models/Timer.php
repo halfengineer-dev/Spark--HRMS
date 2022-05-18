@@ -430,35 +430,13 @@ class Timer extends \app\components\TActiveRecord
                 $this->save();
             }
 
-            $model = Task::find()->where([
-                'id' => $this->task_id
-            ])->one();
+            $model = $this->task;
 
-            $time = self::getTotalWorkTime($model);
             if ($model) {
 
-                $model->updateAttributes([
-                    'actual_time' => $time
-                ]);
+                $model->updateActualTime();
             }
         }
-    }
-
-    public static function getTotalWorkTime($model)
-    {
-        $work_time = 0;
-        $time = 0;
-        $query = self::find()->where([
-            'task_id' => $model->id
-        ]);
-
-        if ($query != null) {
-            foreach ($query->each() as $timer) {
-                $time = $work_time + $timer->work_time;
-                $work_time = $time;
-            }
-        }
-        return $work_time;
     }
 
     public function getWorkTime()
