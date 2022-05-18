@@ -292,6 +292,20 @@ class Company extends \app\components\TActiveRecord
         ]);
     }
     
+    public function getContact()
+    {
+        return $this->hasOne(Contact::className(), [
+            'company_id' => 'id'
+        ]);
+    }
+    
+    public function getEntity()
+    {
+        return $this->hasOne(Identity::className(), [
+            'company_id' => 'id'
+        ]);
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
