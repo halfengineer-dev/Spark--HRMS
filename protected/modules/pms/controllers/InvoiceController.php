@@ -397,7 +397,17 @@ class InvoiceController extends TController
             'model' => $model,
             'pdf' => true
         ]);
-        $mpdf = new TPdfWriter(['margin_left' => 0,'margin_right' => 0,'margin_top' => 0,'margin_bottom' => 0,'margin_header' => 0,'margin_footer' => 0]);
+        // echo $html;
+        $mpdf = new TPdfWriter([
+            'margin_left' => 0,
+            'margin_right' => 0,
+            'margin_top' => 0,
+            'margin_bottom' => 0,
+            'margin_header' => 0,
+            'margin_footer' => 0,
+            'default_font_size' => 9,
+            'default_font' => 'dejavusans'
+        ]);
         $mpdf->WriteHTML($html);
 
         $mpdf->Output($model . '.pdf', 'D');

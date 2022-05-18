@@ -2,6 +2,7 @@
 use app\modules\company\models\Bank;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
+use yii\helpers\Url;
 
 ?>
 <!DOCTYPE html>
@@ -13,31 +14,25 @@ use yii\widgets\DetailView;
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <!--<![endif]-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title></title>
-<link
-	href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&amp;family=Roboto:wght@100;300;400;500;700;900&amp;family=Sacramento&amp;display=swap"
-	rel="stylesheet">
-<link rel="stylesheet"
-	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-	integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA=="
-	crossorigin="anonymous" referrerpolicy="no-referrer" />
+<title>Invoice</title>
+
+
 <style type="text/css">
 /* Basics */
 body {
 	Margin: 0;
 	padding: 0;
 	min-width: 100%;
-	font-family: 'Roboto', sans-serif;
+	line-height: 1.5;
 }
 
 table {
 	border-spacing: 0;
-	font-family: 'Roboto', sans-serif;
 	color: #222;
 }
 
 td {
-	padding: 2px;
+	padding: 15px;
 }
 
 img {
@@ -211,8 +206,8 @@ $client = $model->client;
 					<tr>
 						<td align="center"
 							style="padding-bottom: 17px; padding-top: 27px; border-bottom: 1px solid #e2e1e3; width: 78%; color: #444;">
-							<br> <br> <br> <br> <br>
-							<h2 style="font-weight: 500;">INVOICE</h2>
+							<br> <br> <br>
+							<h2 style="font-weight: 500;">INVOICE</h2> <br>
 						</td>
 					</tr>
 					<tr>
@@ -231,7 +226,7 @@ $client = $model->client;
 											<p><?= $client->name;?></p>
 											<p><?= $client->company_name;?></p>
 											<p><?=$client->address?></p>
-											<p>Phone: <?=$client->phone?></p>
+											
 											<?php if(!empty($client->registration_no)){?>
 							Registration No./CIN : <?= $client->registration_no?><br>
 							<?php }?>
@@ -245,8 +240,7 @@ $client = $model->client;
 
 											<p
 												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; font-size: 14px;">PAY
-												TO</p>
-												<br>
+												TO</p> <br>
 											<p><?php echo $model->company->legal_name?></p>
 											<p><?php echo $model->company->address?></p>
 											<p><?php if(!empty($entity->registration_no)){?>
@@ -274,41 +268,40 @@ $client = $model->client;
 
 										<td align="left"
 											style="border-top: 1px solid #e9ecef; border-left: 1px solid #e9ecef; padding: 17px; border-right: 1px solid #e9ecef; vertical-align: top; width: 25%;">
-											<p style="color: #0083eb; font-weight: 500; font-size: 14px;">
-												INVOICE NO</p>
-											<p style="font-size: 15px;"><?= $model->code?></p>
+											<p style="color: #0083eb; font-weight: 500;">INVOICE NO</p>
+											<p><?= $model->code?></p>
 
 
 										</td>
 
 										<?php if(isset( $model->transaction)){?><td align="left"
-											style="border-right: 1px solid #e9ecef; border-top: 1px solid #e9ecef; padding: 17px; border-right: 1px solid #e9ecef; vertical-align: top; width: 25%;">
+											style="padding: 17px; padding-top: 20px; border-top: 1px solid #e9ecef; border-right: 1px solid #e9ecef; vertical-align: top; width: 25%;">
 											<p
-												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; font-size: 14px; margin-bottom: -5px;">
+												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; margin-bottom: -5px;">
 												TRANSACTION NO</p>
-											<p style="font-size: 15px"><?= $model->transaction?></p>
+											<p><?= $model->transaction?></p>
 										</td><?php }?>
 										<?php if(isset( $model->gst)){?><td align="left"
 											style="padding: 17px; padding-top: 20px; border-top: 1px solid #e9ecef; border-right: 1px solid #e9ecef; vertical-align: top; width: 25%;">
 											<p
-												style="color: #0083eb; font-weight: 500; font-size: 14px; margin-bottom: -5px;">
+												style="color: #0083eb; font-weight: 500; margin-bottom: -5px;">
 												GST</p>
-											<p style="font-size: 15px"><?= $model->gst?></p>
+											<p><?= $model->gst?></p>
 										</td><?php }?>
 										<td align="left"
 											style="padding: 17px; padding-top: 20px; border-top: 1px solid #e9ecef; border-right: 1px solid #e9ecef; vertical-align: top; width: 25%;">
 											<p
-												style="color: #0083eb; font-weight: 500; font-size: 14px; margin-bottom: -5px;">
+												style="color: #0083eb; font-weight: 500; margin-bottom: -5px;">
 												DATE</p>
-											<p style="font-size: 15px"><?= \Yii::$app->formatter->asDate($model->invoiced_on, 'medium');?></p>
+											<p><?= \Yii::$app->formatter->asDate($model->invoiced_on, 'medium');?></p>
 										</td>
 
 										<?php if(isset( $model->type)){?><td align="left"
 											style="border-right: 1px solid #e9ecef; padding: 17px;; border-top: 1px solid #e9ecef; vertical-align: top; width: 25%;">
 											<p
-												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; font-size: 14px; margin-bottom: -5px;">
+												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; margin-bottom: -5px;">
 												PAYMENT METHOD</p>
-											<p style="font-size: 15px"><?= $model->getTransactionType()?></p>
+											<p><?= $model->getTransactionType()?></p>
 										</td><?php }?>
 
 									</tr>
@@ -355,10 +348,10 @@ $client = $model->client;
 									</tr><?php }?>
 									</tr>
 									<tr>
-										<td colspan="" style="text-align: right; padding: 10px 20px;">Grand
-											Total</td>
+										<td colspan="" style="text-align: right; font-size: 15px;"><b>Grand
+												Total</b></td>
 										<td
-											style="text-align: center; border-right: 1px solid #e9ecef;"><?php   echo $model->getAmountWithTax(); ?></td>
+											style="text-align: center; border-right: 1px solid #e9ecef; font-size: 15px;"><?php   echo $model->getAmountWithTax(); ?></td>
 									</tr>
 								</tbody>
 							</table>
@@ -378,7 +371,7 @@ $client = $model->client;
 							<tr>
 
 								<td align="left" style="width: 50%;">
-								
+
 									<p><?php echo $model->company->legal_name?></p>
 
 								</td>
@@ -387,7 +380,8 @@ $client = $model->client;
 									style="width: 50%; vertical-align: top; padding-left: 50px;">
 									<p style="color: #0083eb; font-weight: 500;">TERMS AND
 										CONDITIONS</p>
-									<p>Payment for services already provided. Refund not possible.</p>
+									<p>Invoice for IT services already provided so refund is not
+										allowed.</p>
 
 
 								</td>
@@ -476,10 +470,16 @@ $client = $model->client;
 										<tr>
 											<td><b>1. Online/Paypal:</b>
 												<p
-													style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; font-size: 14px; text-align: left;">
+													style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; text-align: left;">
 											<?php
         echo '<hr>';
         $link = $model->getAbsoluteUrl('pay');
+        $link = $entity->website . Url::to([
+            '/payment',
+            'a' => $model->amount,
+            'c' => $model->currency . '',
+            'd' => $model . ''
+        ]);
         echo Html::a($link, $link);
 
         echo '<hr>';
@@ -492,7 +492,9 @@ $client = $model->client;
 										<tr>
 											<td><b>2. ACH ( USA )</b>
 
-												<div>
+												<p
+													style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; font-size: 8px; text-align: left;">
+										
 			 <?php
     echo '<hr>';
     $banksQuery = $model->company->getBanks()->andWhere([
@@ -513,14 +515,14 @@ $client = $model->client;
             ]
         ]);
     }
-    ?></div></td>
+    ?></p></td>
 										</tr>
 
 										<tr>
 											<td><b>3. Wire Transfer/ SWIFT:</b></td>
 
 											<p
-												style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; font-size: 14px; text-align: left;">
+												style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; font-size: 8px; text-align: left;">
 											<?php
         echo '<hr>';
         $banksQuery = $model->company->getBanks()->andWhere([
