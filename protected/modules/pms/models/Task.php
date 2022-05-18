@@ -747,6 +747,8 @@ class Task extends \app\components\TActiveRecord
             return false;
         }
 
+        $this->updateActualTime();
+
         if (\Yii::$app instanceof yii\console\Application)
             return true;
 
@@ -1386,7 +1388,6 @@ class Task extends \app\components\TActiveRecord
             'title' => $this->title,
             'project_id' => $this->project_id
         ])->one();
-
         if (! empty($task)) {
             $resendActivationLink = Html::a($task->id, Url::toRoute([
                 '/pms/task/view',
@@ -1403,24 +1404,38 @@ class Task extends \app\components\TActiveRecord
         return Yii::$app->formatter->asHours($this->estimated_time);
     }
 
+    public function updateActualTime()
+    {
+        $this->actual_time = $this->getTimers()
+            ->andWhere([
+            'state_id' => Timer::STATE_STOP
+        ])
+            ->sum('work_time');
+
+        if (is_null($this->actual_time)) {
+            $this->actual_time = 0;
+        }
+        $this->updateAttributes([
+            'actual_time'
+        ]);
+    }
+
     public function getActualTime()
     {
-        if ($this->state_id == Task::STATE_INPROGRESS) {
-            $this->actual_time = $this->getTimers()
-                ->andWhere([
-                'state_id' => Timer::STATE_STOP
-            ])
-                ->sum('work_time');
-
-            if (is_null($this->actual_time)) {
-                $this->actual_time = 0;
-            }
-            $this->updateAttributes([
-                'actual_time'
-            ]);
-        }
-
         return Yii::$app->formatter->asHours($this->actual_time);
+    }
+
+    public function hasTimerOverRun()
+    {
+        $factor = 1.5;
+        // if time is 1.5 time the estimaed time
+
+        $limit = floor($this->estimated_time * $factor);
+
+        if ($this->actual_time > $limit)
+            return true;
+
+        return false;
     }
 
     public function isDelayed()

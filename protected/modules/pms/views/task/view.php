@@ -39,7 +39,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<?php echo Release::widget(['project'=>$model->project]);?>
 	<?php echo Hold::widget(['project'=>$model->project]);?>
 
-
 <div class="card">
 		<div class="card-body">
 			<div class="row">

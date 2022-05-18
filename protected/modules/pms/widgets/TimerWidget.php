@@ -30,22 +30,21 @@ class TimerWidget extends TBaseWidget
         if (in_array($this->model->state_id, [
             Task::STATE_ASSIGNED,
             Task::STATE_INPROGRESS
-        ]) && ($this->model->assign_to_id == \Yii::$app->user->id)) {
+        ]) && ($this->model->assign_to_id == \Yii::$app->user->id) && ! $this->model->hasTimerOverRun()) {
             $this->readOnly = false;
         }
-
     }
 
     public function renderHtml()
     {
-        
         $work_time = $this->model->getActualTime();
-        
+
         if ($this->readOnly) {
-            return $work_time;
+            return $work_time . ' Timer run not allowed on this task';
         }
 
         $class = ($this->model->actual_time > $this->model->estimated_time) ? 'btn btn-danger' : 'btn btn-primary';
+
         return $this->render('_view', [
             'model' => $this->model,
             'work_time' => $work_time,
