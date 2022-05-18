@@ -291,20 +291,6 @@ class Company extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-    
-    public function getContact()
-    {
-        return $this->hasOne(Contact::className(), [
-            'company_id' => 'id'
-        ]);
-    }
-    
-    public function getEntity()
-    {
-        return $this->hasOne(Identity::className(), [
-            'company_id' => 'id'
-        ]);
-    }
 
     /**
      *
@@ -338,7 +324,7 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery

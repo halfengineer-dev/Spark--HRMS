@@ -1,6 +1,7 @@
 <?php
 use app\modules\company\models\Bank;
 use yii\helpers\Html;
+use yii\widgets\DetailView;
 
 ?>
 <!DOCTYPE html>
@@ -145,6 +146,12 @@ img {
 
 </head>
 <body>
+
+<?php
+$contact = $model->company->contacts[0];
+$entity = $model->company->entities[0];
+$client = $model->client;
+?>
 	<center class="wrapper">
 		<div class="webkit">
 			<table class="outer" align="center">
@@ -157,7 +164,12 @@ img {
 								<tbody>
 									<tr>
 										<td align="center" class="logo-td " style="padding-top: 20px;">
-									<?php echo Html::img( $pdf ? $model->company->getImagePath():$model->company->getImageUrl(true),['width'=>'100']);?></td>
+									<?php
+        $imgUrl = $pdf ? $model->company->getImagePath() : $model->company->getImageUrl(true);
+        echo Html::img($imgUrl, [
+            'width' => '100'
+        ]);
+        ?></td>
 										<td align="right" style="width: 73%;">
 											<table cellspacing="0" cellpadding="0"
 												style="width: 100%, height:100%;">
@@ -166,26 +178,26 @@ img {
 														style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
 														<img
 														src="<?= $this->theme->getUrl('img/pdf-img/phone-call.svg')?>"
-														width="15px" style="padding-right: 5px;"><?= !empty($model->company->contact->mobile_no)?$model->company->contact->mobile_no:'+919569127788'?>
+														width="15px" style="padding-right: 5px;"><?= $contact->mobile_no?>
 													</td>
 													<td
 														style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
 														<img
 														src="<?= $this->theme->getUrl('img/pdf-img/phone-call.svg')?>"
-														width="15px" style="padding-right: 5px;"><?= !empty($model->company->contact->landline_no)?$model->company->contact->landline_no:'+918047190082'?>
+														width="15px" style="padding-right: 5px;"><?= $contact->landline_no?>
 													</td>
-													<?php if(isset( $model->company->contact->email)){?><td
+													<?php if(isset( $contact->email)){?><td
 														style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
 														<img
 														src="<?= $this->theme->getUrl('img/pdf-img/email.svg')?> "
-														width="15px" style="padding-right: 5px;"><?= $model->company->contact->email?>
+														width="15px" style="padding-right: 5px;"><?= $contact->email?>
 													</td>
 													<?php }?>
-													<?php if(isset( $model->company->entity->website)){?><td
+													<?php if(isset( $entity->website)){?><td
 														style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
 														<img
 														src="<?= $this->theme->getUrl('img/pdf-img/web.svg')?> "
-														width="15px" style="padding-right: 5px;"><?= $model->company->entity->website?>
+														width="15px" style="padding-right: 5px;"><?= $entity->website?>
 													</td><?php }?>
 												</tr>
 											</table>
@@ -199,6 +211,7 @@ img {
 					<tr>
 						<td align="center"
 							style="padding-bottom: 17px; padding-top: 27px; border-bottom: 1px solid #e2e1e3; width: 78%; color: #444;">
+							<br> <br> <br> <br> <br>
 							<h2 style="font-weight: 500;">INVOICE</h2>
 						</td>
 					</tr>
@@ -209,15 +222,12 @@ img {
 							<table style="width: 100%;" class="billed-table">
 								<tbody>
 									<tr>
-                                <?php
-                                $client = $model->client;
-                                ?>
-                                        <td align="left">
+
+										<td align="left">
 
 											<p
 												style="color: #0083eb; margin-bottom: 8px; font-weight: 800; font-size: 14px;">INVOICE
-												TO</p>
-
+												TO</p> <br>
 											<p><?= $client->name;?></p>
 											<p><?= $client->company_name;?></p>
 											<p><?=$client->address?></p>
@@ -236,13 +246,14 @@ img {
 											<p
 												style="color: #0083eb; margin-bottom: 8px; font-weight: 500; font-size: 14px;">PAY
 												TO</p>
+												<br>
 											<p><?php echo $model->company->legal_name?></p>
 											<p><?php echo $model->company->address?></p>
-											<p><?php if(!empty($model->company->entity->registration_no)){?>
-							Registration No./CIN : <?= $model->company->entity->registration_no?><br>
+											<p><?php if(!empty($entity->registration_no)){?>
+							Registration No./CIN : <?= $entity->registration_no?><br>
 							<?php }?></p>
-											<p><?php if(!empty($model->company->entity->gst)){?>
-							Tax No./GST : <?= $model->company->entity->gst?><br>
+											<p><?php if(!empty($entity->gst)){?>
+							Tax No./GST : <?= $entity->gst?><br>
 							<?php }?></p>
 
 										</td>
@@ -367,9 +378,8 @@ img {
 							<tr>
 
 								<td align="left" style="width: 50%;">
-									<p style="color: #0083eb; font-weight: 500;">PAYMENT INFO</p>
-									<p>Paypal: paypal.me/toxsl</p>
-									<p>Account Holder name: <?php echo $model->company->legal_name?></p>
+								
+									<p><?php echo $model->company->legal_name?></p>
 
 								</td>
 
@@ -377,8 +387,7 @@ img {
 									style="width: 50%; vertical-align: top; padding-left: 50px;">
 									<p style="color: #0083eb; font-weight: 500;">TERMS AND
 										CONDITIONS</p>
-									<p>Once order done, money can't refund. Delivery might delay
-										due to some external</p>
+									<p>Payment for services already provided. Refund not possible.</p>
 
 
 								</td>
@@ -416,26 +425,26 @@ img {
 															style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
 															<img
 															src="<?= $this->theme->getUrl('img/pdf-img/phone-call.svg')?>"
-															width="15px" style="padding-right: 5px;"><?= !empty($model->company->contact->mobile_no)?$model->company->contact->mobile_no:'+919569127788'?>
+															width="15px" style="padding-right: 5px;"><?= $contact->mobile_no?>
 													</td>
 														<td
 															style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
 															<img
 															src="<?= $this->theme->getUrl('img/pdf-img/phone-call.svg')?>"
-															width="15px" style="padding-right: 5px;"><?= !empty($model->company->contact->landline_no)?$model->company->contact->landline_no:'+918047190082'?>
+															width="15px" style="padding-right: 5px;"><?= $contact->landline_no?>
 													</td>
-													<?php if(isset( $model->company->contact->email)){?><td
+													<?php if(isset( $contact->email)){?><td
 															style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
 															<img
 															src="<?= $this->theme->getUrl('img/pdf-img/email.svg')?> "
-															width="15px" style="padding-right: 5px;"><?= $model->company->contact->email?>
+															width="15px" style="padding-right: 5px;"><?= $contact->email?>
 													</td>
 													<?php }?>
-													<?php if(isset( $model->company->entity->website)){?><td
+													<?php if(isset( $entity->website)){?><td
 															style="color: #fff; list-style: none; font-size: 12px; padding-right: 15px;">
 															<img
 															src="<?= $this->theme->getUrl('img/pdf-img/web.svg')?> "
-															width="15px" style="padding-right: 5px;"><?= $model->company->entity->website?>
+															width="15px" style="padding-right: 5px;"><?= $entity->website?>
 													</td><?php }?>
 												</tr>
 												</table>
@@ -465,26 +474,30 @@ img {
 									</thead>
 									<tbody>
 										<tr>
-											<td>1. Online/Paypal:
+											<td><b>1. Online/Paypal:</b>
 												<p
 													style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; font-size: 14px; text-align: left;">
 											<?php
+        echo '<hr>';
+        $link = $model->getAbsoluteUrl('pay');
+        echo Html::a($link, $link);
 
-$link = $model->getAbsoluteUrl('pay');
-        echo Html::a($link, $link)?></p>
-											</td>
+        echo '<hr>';
+        ?></p></td>
 
 
 
 										</tr>
 
 										<tr>
-											<td>2. ACH:
+											<td><b>2. ACH ( USA )</b>
 
-												<p>
+												<div>
 			 <?php
+    echo '<hr>';
     $banksQuery = $model->company->getBanks()->andWhere([
-        'state_id' => Bank::STATE_ACTIVE
+        'state_id' => Bank::STATE_ACTIVE,
+        'type_id' => Bank::TYPE_ACH
     ]);
 
     foreach ($banksQuery->each() as $bank) {
@@ -500,21 +513,23 @@ $link = $model->getAbsoluteUrl('pay');
             ]
         ]);
     }
-    ?></p>
-											</td>
+    ?></div></td>
 										</tr>
 
 										<tr>
-											<td>3. SWIFT:</td>
+											<td><b>3. Wire Transfer/ SWIFT:</b></td>
+
 											<p
 												style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; font-size: 14px; text-align: left;">
 											<?php
+        echo '<hr>';
         $banksQuery = $model->company->getBanks()->andWhere([
-            'state_id' => Bank::STATE_ACTIVE
+            'state_id' => Bank::STATE_ACTIVE,
+            'type_id' => Bank::TYPE_WIRE
         ]);
 
         foreach ($banksQuery->each() as $bank) {
-            echo \app\components\TDetailView::widget([
+            echo DetailView::widget([
                 'id' => 'bank-detail-view',
                 'model' => $bank,
                 'attributes' => [
@@ -525,6 +540,7 @@ $link = $model->getAbsoluteUrl('pay');
                     'address'
                 ]
             ]);
+            echo '<hr>';
         }
         ?></p>
 										</tr>

@@ -44,13 +44,18 @@ class Bank extends \app\components\TActiveRecord
     {
         return (string) $this->title . '[' . $this->company . ']';
     }
-
+    const TYPE_WIRE = 0;
+    
+    const TYPE_ACH = 1;
+    
+    const TYPE_OTHERS = 2;
+    
     public static function getTypeOptions()
     {
         return [
-            "Current",
-            "Saving",
-            "CreditCard"
+            "WireTransfer/NEFT",
+            "Payoneer ACH ( USA)",
+            "Others"
         ];
     }
 
@@ -250,7 +255,7 @@ class Bank extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'title' => Yii::t('app', 'Title'),
-            'debit_account_no' => Yii::t('app', 'Current Account No'),
+            'debit_account_no' => Yii::t('app', 'Account No'),
             'swift_code' => Yii::t('app', 'SWIFT Code'),
             'ifsc_code' => Yii::t('app', 'IFSC Code'),
             'bank_key' => Yii::t('app', 'Bank Key'),
