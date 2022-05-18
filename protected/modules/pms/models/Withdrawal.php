@@ -358,14 +358,16 @@ class Withdrawal extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_RECIEVED:
-                    if (! User::hasRankGreaterThan(10000)) {
+                    if (! User::isAdmin()) {
                         return false;
                     }
-                    if (empty($this->transaction)) {
-                        Yii::$app->response->redirect($this->getUrl('transaction'))
-                            ->send();
-                        return false;
-                    }
+                    /*
+                     * if (empty($this->transaction)) {
+                     * Yii::$app->response->redirect($this->getUrl('transaction'))
+                     * ->send();
+                     * return false;
+                     * }
+                     */
                     $this->converted_on = date('Y-m-d H:i:s');
                     return true;
                     break;
