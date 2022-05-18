@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use app\models\User;
 use yii\helpers\Html;
+use kartik\select2\Select2;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
@@ -63,7 +64,17 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
         'changeYear' => true
     ]
 ])?>
-			 <?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---'])  ?>
+			 <?php 
+			 echo $form->field($model, 'client_id')->widget(Select2::classname(), [
+			     'data' => $model->getClientOptions(),
+			     'options' => [
+			         'placeholder' => '---SELECT---'
+			      ],
+			     'pluginOptions' => [
+			         'allowClear' => true
+			     ],
+			 ]);
+			 ?>
 	 		
  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
 	 	

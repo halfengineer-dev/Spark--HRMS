@@ -85,9 +85,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 echo WorldClock::widget([
     'countries' => [
-        $model->country => $model->getCountry()
-    ],
-    'title' => true
+        $model->getCountry()
+    ]
 ]);
 ?>
 </div>

@@ -2863,3 +2863,11 @@ div#attendance-grid-view table td:last-child {
 .progress-bar-danger {
 	background-color: #dc3545 !important;
 }
+.text-dark {
+  color: #343a40 !important;
+}
+#client-form .iti{
+	width:100%;
+}
+	
+}
