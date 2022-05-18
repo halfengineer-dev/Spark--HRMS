@@ -36,10 +36,6 @@ $form = TActiveForm::begin([
                 'autoPlaceholder' => 'off',
                 'nationalMode' => false
             ],
-            'defaultOptions' => [
-                'class' => 'form-group',
-                'style' => 'width: 664px;'
-            ]
         ]);
         ?>
           <?php echo $form->field($model, 'skype_id')->textInput(['maxlength' => 128]) ?>
