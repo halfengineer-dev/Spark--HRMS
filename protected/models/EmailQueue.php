@@ -8,6 +8,7 @@ namespace app\models;
 
 use app\modules\pms\models\Client;
 use app\modules\smtp\models\EmailQueue as SmtpEmailQueue;
+use app\modules\employee\models\Profile;
 
 /**
  *
@@ -32,9 +33,10 @@ class EmailQueue extends SmtpEmailQueue
     {
         $found2 = Department::findByEmail($to);
         $found3 = Client::findByEmail($to);
+        $found4 = Profile::findByEmail($to);
 
         // if not group or client then must be user
-        if ($found2 == null && $found3 == null) {
+        if ($found2 == null && $found3 == null && $found4 == null) {
 
             $found1 = User::findByEmail($to);
 
