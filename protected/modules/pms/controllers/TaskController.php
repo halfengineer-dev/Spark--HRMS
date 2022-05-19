@@ -90,7 +90,8 @@ class TaskController extends TController
                             'conclusion',
                             'ajax',
                             'my',
-                            'add'
+                            'add',
+                            'extend-timer'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -574,6 +575,32 @@ class TaskController extends TController
         ]);
     }
 
+    public function actionExtendTimer($id, $time = Task::FIFTEEN)
+    {
+        $model = $this->findModel($id);
+        $project = $model->project;
+
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        if (! $project->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to create task wne project is not active'));
+        }
+        if (! $model->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        if (! $model->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to update task'));
+        }
+
+        $model->estimated_time += $time * 60;
+        if ($model->save()) {
+            \Yii::$app->session->setFlash('info', "$time minutes added to estimated time");
+        }
+
+        $this->redirect(\Yii::$app->request->referrer);
+    }
+
     /**
      * Clone an existing Task model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -800,6 +827,26 @@ class TaskController extends TController
                                 'url' => [
                                     'add',
                                     'id' => $model->project_id
+                                ]
+                                // 'visible' => User::isAdmin ()
+                            ];
+                            $this->menu['extend-fifteen'] = [
+                                'label' => '<span class="glyphicon glyphicon-time "><b>15<b/>+</span>',
+                                'title' => Yii::t('app', 'Add 15 Minutes'),
+                                'url' => [
+                                    'extend-timer',
+                                    'id' => $model->id,
+                                    'time' => Task::FIFTEEN
+                                ]
+                                // 'visible' => User::isAdmin ()
+                            ];
+                            $this->menu['extend-thirty'] = [
+                                'label' => '<span class="glyphicon glyphicon-time "><b>30<b/>+</span>',
+                                'title' => Yii::t('app', 'Add 30 Minutes'),
+                                'url' => [
+                                    'extend-timer',
+                                    'id' => $model->id,
+                                    'time' => Task::THIRTY
                                 ]
                                 // 'visible' => User::isAdmin ()
                             ];

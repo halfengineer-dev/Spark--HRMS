@@ -94,6 +94,10 @@ class Task extends \app\components\TActiveRecord
 
     const TYPE_ISSUE = 1;
 
+    const FIFTEEN = 15;
+
+    const THIRTY = 30;
+
     public function __toString()
     {
         $duration = \Yii::$app->formatter->asHours($this->estimated_time, '%02d:%02d') . '=>' . \Yii::$app->formatter->asHours($this->actual_time, '%02d:%02d');
@@ -1730,6 +1734,15 @@ class Task extends \app\components\TActiveRecord
         }
 
         return false;
+    }
+
+    public function isActive()
+    {
+        return in_array($this->state_id, [
+            self::STATE_ASSIGNED,
+            self::STATE_INPROGRESS,
+            self::STATE_NEW
+        ]);
     }
 
     public function onComment()
