@@ -51,8 +51,12 @@ if ($hr > 8 && $hr < 20 && ($dayName != 'Sunday')) {
 cmd($application, 'status/auto-status-attendance');
 cmd($application, 'status/user-status');
 cmd($application, 'status/reject');
-cmd($application, 'pms/project/update-status');
-cmd($application, 'pms/project/release');
+
+if (Yii::$app->hasModule('pms')) {
+    cmd($application, 'pms/timer/stop-when-out');
+    cmd($application, 'pms/project/update-status');
+    cmd($application, 'pms/project/release');
+}
 
 // Helpdesk
 cmd($application, 'helpdesk/timer/reminder');

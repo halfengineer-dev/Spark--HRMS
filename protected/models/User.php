@@ -2790,7 +2790,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return null;
     }
 
-    public function getCurrentlyStatus()
+    public function getCurrentlyStatus($boolInOut = false)
     {
         $date = date('Y-m-d');
 
@@ -2800,6 +2800,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ])->orderBy('created_on DESC');
 
         $event = $query->one();
+
+        if ($boolInOut) {
+            return $event && ($event->type_id == Event::TYPE_IN);
+        }
 
         $status = "Unknown";
         $class = "default";

@@ -124,4 +124,28 @@ class TimerController extends TConsoleController
             self::log($timer . ' :deleted  :');
         }
     }
+
+    public function actionStopWhenOut()
+    {
+        $query = Timer::find()->alias('t');
+
+        $query->where([
+            'in',
+            't.state_id',
+            [
+                Timer::STATE_START
+            ]
+        ]);
+
+        self::log('timers running : ' . $query->count());
+
+        $query->orderBy('t.id ASC');
+
+        foreach ($query->each() as $timer) {
+            if (! $timer->createdBy->getCurrentlyStatus(true)) {
+                $timer->stopTimer();
+                self::log($timer . ' :stopTimer  :');
+            }
+        }
+    }
 }
