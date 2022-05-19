@@ -1427,10 +1427,12 @@ class Task extends \app\components\TActiveRecord
 
     public function hasTimerOverRun()
     {
-        $factor = 1.5;
         // if time is 1.5 time the estimaed time
+        $factor = 1.5;
 
         $limit = floor($this->estimated_time * $factor);
+
+        Yii::warning(' Timer : Actual: ' . $this->actual_time . ' and Limit : ' . $limit);
 
         if ($this->actual_time > $limit)
             return true;

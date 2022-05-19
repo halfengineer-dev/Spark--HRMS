@@ -1146,7 +1146,7 @@ class Record extends \app\components\TActiveRecord
             if (! $firstEvent && $query->count() == 0) {
                 // out for longer time than 45 minutes
                 $to = $event->user->email;
-                $sub = '[Attendance]' . "Longer break - " . $event->user;
+                $sub = 'Warning: [Attendance]' . "Longer break - " . $event->user;
                 $oldEvents = $event->getPreviousEvents()->all();
                 $message = TEmailTemplateHelper::renderFile('@app/modules/attendance/template/break-over.php', [
                     'events' => array_merge($oldEvents, [

@@ -7,7 +7,7 @@
 		<h3
 			style="margin: 0; font-weight: 700; font-size: 20px; margin-bottom: 20px;">Hello</h3>
 		<p style="text-align: left;">
-			Following is the Attendance Report of Day - <b><?php echo $date; ?></b>.
+			This is warning for longer break in Attendance Report of Day - <b><?php echo $date; ?></b>.
 		</p>
 		<table cellspacing="0" cellpadding="0" border="1"
 			class="release_sheet">
