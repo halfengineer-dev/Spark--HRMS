@@ -1646,4 +1646,18 @@ class Profile extends \app\components\TActiveRecord
             return $name;
         }, $template->content);
     }
+
+    /**
+     * Finds user by email
+     *
+     * @param string $email
+     * @return static|null
+     */
+    public static function findByEmail($email)
+    {
+        return self::findOne([
+            'private_email' => $email,
+            'state_id' => self::STATE_ACTIVE
+        ]);
+    }
 }
