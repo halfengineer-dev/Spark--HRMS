@@ -60,7 +60,7 @@ if (! empty($menu))
             'is_verified:boolean',
             [
                 'attribute' => 'shift_type_id',
-                'filter' => isset($searchModel) ? $searchModel->geShiftTypeOptions() : null,
+                'filter' => isset($searchModel) ? $searchModel->getShiftTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getShiftType();
                 }

@@ -31,6 +31,9 @@ function cmd($application, $cmd)
         dlog($ex->getTraceAsString());
     }
 }
+
+cmd($application, 'cache/flush-all');
+
 $hr = date('H');
 $min = date('i');
 if ($hr == '09' || $argc > 2) {
