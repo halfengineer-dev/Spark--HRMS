@@ -849,7 +849,10 @@ class TaskController extends TController
         }
         if ($model->load($post)) {
             $model->state_id = Task::STATE_UNDERREVIEW;
-            $model->actual_time = strtotime($post['Task']['actual_time']) - strtotime("TODAY");
+            $model->actual_time = strtotime($model->actual_time) - strtotime("TODAY");
+            if ($model->actual_time > 2 * $model->getOldAttribute('actual_time')) {
+                $model->addError('actual_time', 'Increasing actual time not allowed');
+            }
             if ($model->save()) {
                 $model->updateHistory('Marked in-Review');
                 return $this->redirect($model->getUrl());
