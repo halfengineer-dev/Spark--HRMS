@@ -97,7 +97,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                     [
                         'attribute' => 'manager_id',
                         'format' => 'raw',
-                        'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
+                       // 'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
                         'value' => function ($data) {
                             return $data->getRelatedDataLink('manager_id');
                         }
