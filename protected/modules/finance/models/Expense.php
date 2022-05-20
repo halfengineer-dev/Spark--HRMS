@@ -606,6 +606,7 @@ class Expense extends \app\components\TActiveRecord
         $model->day = $day;
 
         $model->type_id = 8;
+        $model->check_id = PAYMENT_ONLINE;
         $model->state_id = self::STATE_PAID;
         $model->description = $title;
         $model->company_id = $company_id;
@@ -659,7 +660,7 @@ class Expense extends \app\components\TActiveRecord
             $date->modify('+1 months');
             $year = $date->format('Y');
             $month = $date->format('m');
-            
+
             $query->where([
                 "MONTH($dateAttribute)" => $month,
                 "YEAR($dateAttribute)" => $year
