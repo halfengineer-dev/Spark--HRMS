@@ -802,20 +802,20 @@ class RecordController extends TController
             ]
         ])
             ->select('u.id');
-            
+
         // finding users of having night shift OR start_time greater than current time in roaster
         $night_users = User::find()->alias('us')
-        ->joinWith('profile.roasters as rs')
-        ->andWhere([
+            ->joinWith('profile.roasters as rs')
+            ->andWhere([
             'us.state_id' => User::STATE_ACTIVE,
             'rs.state_id' => Roaster::STATE_ACTIVE
         ])
-        ->andWhere([
-               '>',
-               'rs.start_time',
-               date('H:i:s')
+            ->andWhere([
+            '>',
+            'rs.start_time',
+            date('H:i:s')
         ])
-           ->select('us.id');
+            ->select('us.id');
         $users = Record::find()->alias('r')
             ->joinWith('user as u')
             ->where([
@@ -833,8 +833,9 @@ class RecordController extends TController
             'r.user_id',
             $subQuery
         ])
+            ->
         // except users having night shift
-            ->andWhere([
+        andWhere([
             'not in',
             'r.user_id',
             $night_users
@@ -1061,6 +1062,8 @@ class RecordController extends TController
 
     public function actionCalendarEvents($date, $user_id)
     {
+        \Yii::$app->response->format = 'json';
+
         $start_date = date('Y-m-d', $date);
         $end_date = date('Y-m-t', $date);
 
@@ -1077,16 +1080,15 @@ class RecordController extends TController
             'day',
             $end_date
         ]);
-        $events = $query->all();
 
-        foreach ($events as $event) {
+        foreach ($query->each() as $event) {
             $data[] = [
                 'title' => $event->getState() . ' ( ' . $event->getTotalWorkHours() . ' )',
                 'start' => $event->day,
                 'backgroundColor' => $this->getAttendenceColor($event->state_id)
             ];
         }
-        echo json_encode($data);
+        return $data;
     }
 
     public function getAttendenceColor($event)
