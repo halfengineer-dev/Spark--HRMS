@@ -40,7 +40,7 @@ class TBaseDashBox extends TDashBox
         foreach ($this->items as $key => &$item) {
 
             $key = $key % count($this->color);
-            
+
             if (! isset($item['color'])) {
 
                 $item['color'] = $this->color[$key];
@@ -81,7 +81,7 @@ class TBaseDashBox extends TDashBox
 				</h3>
 			</div>
 			<div class="content-view">
-					<?php echo $item['header']?>
+				<h5><?php echo $item['header']?></h5>
 				<a href="<?php echo $item['url']?>"> </a>
 			</div>
 

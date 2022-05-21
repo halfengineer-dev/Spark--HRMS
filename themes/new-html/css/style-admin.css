@@ -1103,13 +1103,17 @@ a.dropdown-toggle.user-drop {
 }
 
 .widget-overview .value-view {
-	width: 40%;
-	border-right: 1px solid #f0f0f0a6;
+	width: 35%;
+	border-right: 1px solid #ffffff;
+	text-align: right;
+	padding-right: 15px;
 }
 
 .widget-overview .content-view {
-	width: 58%;
+	width: 65%;
 	text-align: center;
+	text-align: justify;
+	padding-left: 15px;
 }
 
 .state-overview .panel {
@@ -2860,14 +2864,15 @@ div#attendance-grid-view table td:last-child {
 #feedback-progress-view tr th:first-child {
 	width: 30% !important;
 }
+
 .progress-bar-danger {
 	background-color: #dc3545 !important;
 }
+
 .text-dark {
-  color: #343a40 !important;
+	color: #343a40 !important;
 }
-#client-form .iti{
-	width:100%;
-}
-	
+
+#client-form .iti {
+	width: 100%;
 }
