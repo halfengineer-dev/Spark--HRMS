@@ -45,12 +45,13 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'value' => $model->email,
                 'visible' => User::isAdmin()
             ],
-            [
+            'phone:clickToCall',
+           /*  [
                 'attribute' => 'phone',
                 'format' => 'raw',
                 'value' => $model->phone,
                 'visible' => User::isAdmin()
-            ],
+            ], */
             [
                 'attribute' => 'alternate_email',
                 'format' => 'email',

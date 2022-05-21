@@ -208,4 +208,7 @@ $config['modules']['overtime'] = [
 $config['modules']['ytd'] = [
     'class' => 'app\modules\ytd\Module'
 ];
+$config['modules']['calling'] = [
+    'class' => 'app\modules\calling\Module',
+];
 return $config;
