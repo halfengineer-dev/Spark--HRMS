@@ -439,6 +439,9 @@ abstract class TBaseController extends Controller
             if (yii::$app->hasModule('security')) {
                 $nav_left['security'] = \app\modules\security\Module::subNav();
             }
+            if (yii::$app->hasModule('calling')) {
+                $nav_left['calling'] = \app\modules\calling\Module::subNav();
+            }
         }
         // if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
 

@@ -61,7 +61,7 @@ if (is_null($model->identity)) {
             'joining_date:date',
             'exit_date:date',
             'profile_image',
-            'contact_no',
+            'contact_no:clickToCall',
             'alternate_contact',
             'private_email:email',
             'date_of_birth:date',

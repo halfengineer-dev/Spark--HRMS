@@ -53,7 +53,8 @@
                 "powerkernel/yii2-flag-icon-css" : "*",
 		"yiisoft/yii2-symfonymailer" : "*",
 		"webklex/php-imap":"*",
-		"yiisoft/yii2-httpclient" : "*"
+		"yiisoft/yii2-httpclient" : "*",
+                "twilio/sdk" : "*"
 		},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
