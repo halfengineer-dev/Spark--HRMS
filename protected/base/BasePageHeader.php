@@ -17,7 +17,6 @@ use yii\helpers\Inflector;
 use app\modules\favorite\widgets\Favorite;
 use app\components\TBaseWidget;
 
-
 class BasePageHeader extends TBaseWidget
 {
 
@@ -31,8 +30,10 @@ class BasePageHeader extends TBaseWidget
 
     public $showAdd = true;
 
-    public function run()
+    public function init()
     {
+        parent::init();
+
         if ($this->title === null) {
             if ($this->model != null) {
                 $this->title = (string) $this->model;
@@ -45,9 +46,7 @@ class BasePageHeader extends TBaseWidget
 
             $this->subtitle = Inflector::camel2words(Yii::$app->controller->action->id);
         }
-        if ($this->visible) {
-            $this->renderHtml();
-        }
+        $this->showActions = ! User::isGuest();
     }
 
     public function renderHtml()
@@ -57,26 +56,28 @@ class BasePageHeader extends TBaseWidget
 
 <div class="page-head">
 	<h1><?php echo \yii\helpers\Html::encode($this->title);?></h1>
-	
+
 	<div class="row">
 		<div class="col-sm-4 mt15">
            <?php if ($this->model != null) echo $this->model->getStateBadge();?>
-            <?php 
-            if (yii::$app->hasModule('favorite')){
-                if ($this->model != null)
-                    echo Favorite::widget(['model'=>$this->model]);
-            }
-           
-            ?>
+            <?php
+        if (yii::$app->hasModule('favorite') && $this->model != null) {
+
+            echo Favorite::widget([
+                'model' => $this->model
+            ]);
+        }
+
+        ?>
          </div>
-    	<div class="col-sm-8">
-			<?php if($this->showActions):?>
+		<div class="col-sm-8">
+			<?php if($this->showActions){?>
 			<div class="state-information">
 		
-		       <?php if (!User::isGuest())  echo \app\components\TToolButtons::widget(); ?>
+		       <?php echo \app\components\TToolButtons::widget(); ?>
 				
 			</div>
-			<?php endif;?>
+			<?php }?>
 		</div>
 	</div>
 </div>
