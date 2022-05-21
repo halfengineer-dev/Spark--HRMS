@@ -26,7 +26,14 @@ if (! empty($menu))
 		</div>
 
 		<div class="col-sm-12">
-            <?php Pjax::begin(['id'=>'milestone-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+            <?php
+
+            Pjax::begin([
+                'id' => 'milestone-pjax-ajax-grid',
+                'enablePushState' => false,
+                'enableReplaceState' => false
+            ]);
+            ?>
                 <?php
 
                 echo TGridView::widget([
@@ -52,7 +59,7 @@ if (! empty($menu))
                         'id',
                         'title',
                         'code',
-                     
+
                       /*   [
                             'attribute' => 'project_id',
                             'format' => 'raw',
@@ -79,13 +86,14 @@ if (! empty($menu))
                         'planned_end_date:date',
                         'actual_start_date:datetime',
                         'actual_end_date:datetime',
-                       /* [
+                        [
                             'attribute' => 'Total Tasks',
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getTask()->count();
                             }
                         ],
+                       /*
                         [
                             'attribute' => 'Pending Tasks',
                             'format' => 'raw',
@@ -131,7 +139,10 @@ if (! empty($menu))
                     ]
                 ]);
                 ?>
-            <?php Pjax::end(); ?>
+            <?php
+
+            Pjax::end();
+            ?>
 		</div>
 	</div>
 </div>
