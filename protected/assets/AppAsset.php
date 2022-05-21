@@ -6,30 +6,31 @@
  * @license http://www.yiiframework.com/license/
  */
 namespace app\assets;
+
 use yii\web\AssetBundle;
 
 /**
- *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
- *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * @copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ * @author : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-class AppAsset extends AssetBundle {
-	public $basePath = '@webroot';
-	public $baseUrl = '@web';
-	public $css = [ ];
-	public $jsOptions = [ 
-			'position' => \yii\web\View::POS_HEAD 
-	];
-	/*
-	 * public $js = [
-	 * 'http://ads.toxsl.com/banner.js'
-	 * ];
-	 */
-	public $depends = [ 
-			'yii\web\YiiAsset',
-			'yii\bootstrap4\BootstrapAsset',
-			'yii\bootstrap4\BootstrapPluginAsset',
+class AppAsset extends AssetBundle
+{
 
-			//'yii\bootstrap4\BootstrapAsset',
-			//'yii\bootstrap4\BootstrapPluginAsset',
-	];
+    public $basePath = '@webroot';
+
+    public $baseUrl = '@web';
+
+    public $css = [];
+
+    public $jsOptions = [
+        'position' => \yii\web\View::POS_END,
+        'async' => 'async'
+    ];
+
+    public $depends = [
+        'yii\web\YiiAsset',
+        'yii\bootstrap4\BootstrapAsset',
+        'yii\bootstrap4\BootstrapPluginAsset'
+    ];
 }

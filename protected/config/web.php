@@ -32,7 +32,7 @@ $config = [
             ]
         ],
         'cache' => [
-            'class' =>  'yii\caching\FileCache'
+            'class' => 'yii\caching\FileCache'
         ],
 
         'settings' => [
@@ -178,12 +178,15 @@ if (YII_ENV == 'dev') {
     $config['bootstrap'][] = 'debug';
     $config['modules']['debug'] = [
         'class' => 'yii\debug\Module',
-        'historySize' =>500,
+        'historySize' => 500,
         'allowedIPs' => [
             '127.0.0.1',
             '::1',
             '192.168.10.*'
-        ]
+        ],
+        'checkAccessCallback' => function ($app) {
+            return Yii::$app->controller && Yii::$app->controller->module->id == 'debug';
+        }
     ];
     $config['modules']['tugii'] = [
         'class' => 'app\modules\tugii\Module'
