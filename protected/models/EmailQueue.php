@@ -34,7 +34,7 @@ class EmailQueue extends SmtpEmailQueue
         $found2 = Department::findByEmail($to);
         $found3 = Client::findByEmail($to);
         $found4 = Profile::findByEmail($to);
-
+        self::log("$found2 :$found3:$found4 ");
         // if not group or client then must be user
         if ($found2 == null && $found3 == null && $found4 == null) {
 
