@@ -1080,7 +1080,7 @@ class RecordController extends TController
             'day',
             $end_date
         ]);
-
+        $data = [];
         foreach ($query->each() as $event) {
             $data[] = [
                 'title' => $event->getState() . ' ( ' . $event->getTotalWorkHours() . ' )',
