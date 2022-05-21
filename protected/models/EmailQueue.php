@@ -31,16 +31,15 @@ class EmailQueue extends SmtpEmailQueue
      */
     protected function unsubscribeCheck($to)
     {
+        $found1 = User::findByEmail($to);
         $found2 = Department::findByEmail($to);
         $found3 = Client::findByEmail($to);
         $found4 = Profile::findByEmail($to);
-        self::log("$found2 :$found3:$found4 ");
+
+        self::log("$found1 :$found2 :$found3:$found4 ");
         // if not group or client then must be user
-        if ($found2 == null && $found3 == null && $found4 == null) {
+        if ($found2 == null && $found3 == null && ($found4 == null || $found4->private_email == $found1->email)) {
 
-            $found1 = User::findByEmail($to);
-
-            self::log('User Found: ' . $found1);
             if ($found1 == null || $found1->hasRank(0, 10)) {
 
                 $this->discard();
