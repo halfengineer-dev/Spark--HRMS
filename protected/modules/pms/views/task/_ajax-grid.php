@@ -17,16 +17,25 @@ use yii\widgets\Pjax;
 		<div class="row mr0">
 			<div class="col-md-12">
 <?php
+
 if (! empty($menu))
     echo Html::a($menu['label'], $menu['url'], [
         'class' => ' btn btn-success'
     ]);
+
 ?>
 </div>
 		</div>
 
 		<div class="col-sm-12">
-<?php Pjax::begin(['id'=>'task-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php
+
+Pjax::begin([
+    'id' => 'task-pjax-ajax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
     echo TGridView::widget([
@@ -131,8 +140,11 @@ if (! empty($menu))
         ]
     ]);
     ?>
- 
-<?php Pjax::end(); ?>
+
+<?php
+
+Pjax::end();
+?>
 </div>
 	</div>
 </div>
