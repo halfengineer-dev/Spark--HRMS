@@ -526,6 +526,21 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
+    public function getProjectsManagedActive()
+    {
+        return $this->hasMany(Project::className(), [
+            'manager_id' => 'id'
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Project::STATE_PLAN,
+                Project::STATE_DEV,
+                Project::STATE_MAINTANCE
+            ]
+        ]);
+    }
+
     public function myReleases($dates = null)
     {
         if ($dates == null) {
@@ -537,7 +552,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return ReleaseSheetItem::find()->andWhere([
             'in',
             'project_id',
-            $this->getProjectsManaged()
+            $this->getProjectsManagedActive()
                 ->select('id')
         ])
             ->andWhere([

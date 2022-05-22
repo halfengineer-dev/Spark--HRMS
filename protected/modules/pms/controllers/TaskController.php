@@ -140,7 +140,7 @@ class TaskController extends TController
     public function actionManagedTasks()
     {
         $user = \Yii::$app->user->identity;
-        $managedProject = $user->getProjectsManaged()->select('id');
+        $managedProject = $user->getProjectsManagedActive()->select('id');
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
@@ -300,7 +300,7 @@ class TaskController extends TController
     public function actionTeamTasks()
     {
         $user = \Yii::$app->user->identity;
-        $managedProject = $user->getProjectsManaged()->select('id');
+        $managedProject = $user->getProjectsManagedActive()->select('id');
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);

@@ -6,7 +6,7 @@ use app\modules\qa\models\Request;
 use yii\helpers\Url;
 
 $user = Yii::$app->user->identity;
-$query = $user->getProjectsManaged();
+$query = $user->getProjectsManagedActive();
 
 if ($query->count() > 0) {
     echo TBaseDashBox::widget([
