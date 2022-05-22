@@ -577,11 +577,11 @@ class ReportController extends TController
         if ($date == null) {
             $date = date('Y-m-d', strtotime('-' . ($duration - 1) . ' days'));
         }
-        
+
         $d_end = new \DateTime($date);
-        
+
         // Cannot add +1 day in end_date for daily record
-        if($duration > 1){
+        if ($duration > 1) {
             $d_end->modify('+' . $duration . ' day');
         }
         $asc_dates = [];
@@ -595,11 +595,11 @@ class ReportController extends TController
         $pcs = $dep->getUsers();
 
         $series = [];
-       
+
         foreach ($pcs->each() as $pc) {
             $series[$pc->id]['id'] = $pc->id;
             $series[$pc->id]['name'] = $pc->linkify() . $pc->getPresent();
-            $series[$pc->id]['projects'] = $pc->getProjectsManaged()->count();
+            $series[$pc->id]['projects'] = $pc->getProjectsManagedActive()->count();
             $series[$pc->id]['releases'] = $pc->myReleases($asc_dates)->count();
             $series[$pc->id]['TR'] = Request::getManaged($pc->id, $asc_dates)->count();
             $series[$pc->id]['new'] = Invoice::getExpectedTotal($asc_dates, $company_id, $pc->id);
@@ -900,8 +900,8 @@ class ReportController extends TController
         ]);
         $users = [];
         $finalUsers = [];
-        
-        if(empty($maxhours)){
+
+        if (empty($maxhours)) {
             $maxhours = 8;
         }
 
@@ -959,7 +959,7 @@ class ReportController extends TController
             'task_count' => 0
         ]);
 
-       if (! empty($minhours)) {
+        if (! empty($minhours)) {
             $dataProvider->query->orHaving([
                 'between',
                 'work_time',
@@ -997,12 +997,12 @@ class ReportController extends TController
                 'p.company_id' => $company_id
             ]);
         }
-        
-//         $dataProvider->pagination->pageSize = 50;
-        
-//         User::logQuery($dataProvider->query);
-//         exit();
-        
+
+        // $dataProvider->pagination->pageSize = 50;
+
+        // User::logQuery($dataProvider->query);
+        // exit();
+
         return $this->render('assignment', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
