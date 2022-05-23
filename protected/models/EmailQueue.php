@@ -38,7 +38,7 @@ class EmailQueue extends SmtpEmailQueue
 
         self::log("$found1 :$found2 :$found3:$found4 ");
         // if not group or client then must be user
-        if ($found2 == null && $found3 == null && ($found4 == null || $found4->private_email == $found1->email)) {
+        if ($found2 == null && $found3 == null && $found4 == null) {
 
             if ($found1 == null || $found1->hasRank(0, 10)) {
 
