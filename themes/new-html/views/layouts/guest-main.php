@@ -1,11 +1,10 @@
 <?php
 use app\assets\AppAsset;
-use yii\helpers\Url;
-use yii\helpers\Html;
-
 use app\components\gdpr\Gdpr;
-use app\modules\seo\widgets\ChatScript;
+use app\modules\contact\widgets\ChatScript;
 use app\modules\seo\widgets\LogWidget;
+use yii\helpers\Html;
+use yii\helpers\Url;
 
 AppAsset::register($this);
 ?>
