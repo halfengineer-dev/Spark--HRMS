@@ -527,16 +527,16 @@ class ProfileController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['send-email'] = [
-                        'label' => '<span class="glyphicon glyphicon-send"></span> Email',
-                        'title' => Yii::t('app', 'Send Confirmation Email'),
-                        'url' => Url::toRoute([
-                            'select-account',
-                            'id' => $model->id
-                        ])
-                        // 'visible' => User::isAdmin ()
-                    ];
                     if ($model != null) {
+                        $this->menu['send-email'] = [
+                            'label' => '<span class="glyphicon glyphicon-send"></span> Email',
+                            'title' => Yii::t('app', 'Send Confirmation Email'),
+                            'url' => Url::toRoute([
+                                'select-account',
+                                'id' => $model->id
+                            ])
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
