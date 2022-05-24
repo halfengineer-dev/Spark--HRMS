@@ -26,7 +26,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="col-md-12">
 		       <?php
 
-        if ($actual_time > $model->estimated_time) {
+        if ($model->isDelayed()) {
             ?>
 		       <div class="alert alert-danger"
 				style="text-align: center; color: red;">
