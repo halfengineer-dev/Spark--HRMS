@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="row">
 		<div class="col-md-12">
 		       <?php
-        $actual_time = $model->getTask()->sum('actual_time');
+
         if ($actual_time > $model->estimated_time) {
             ?>
 		       <div class="alert alert-danger"
