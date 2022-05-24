@@ -87,7 +87,6 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'label' => 'Actual Time',
                 'format' => 'raw',
-                'visible' => User::hasRankGreaterThan(9000),
                 'value' => \Yii::$app->formatter->asHours($model->actual_time)
             ],
             /* [
