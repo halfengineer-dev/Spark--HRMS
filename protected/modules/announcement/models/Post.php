@@ -441,7 +441,9 @@ class Post extends \app\components\TActiveRecord
         if (User::hasRankGreaterThan(10000)) {
             return true;
         }
-
+        if (User::hasRankGreaterThan(100)) {
+            return true;
+        }
         return false;
     }
 
