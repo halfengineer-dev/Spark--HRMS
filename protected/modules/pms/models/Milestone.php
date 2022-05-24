@@ -766,7 +766,7 @@ class Milestone extends \app\components\TActiveRecord
             return true;
         }
 
-        if (User::hasRankGreaterThan('5000')) {
+        if (User::hasRankGreaterThan(1000)) {
             return true;
         }
         return false;
