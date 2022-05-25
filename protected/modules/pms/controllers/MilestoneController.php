@@ -164,6 +164,11 @@ class MilestoneController extends TController
             $model->project_id = $id;
             $model->is_extended = $project->client->getProjects()->count() > 1 ? 1 : 0;
             $model->is_extended = $model->project->getMilestonesCompleted()->count() > 1 ? 1 : 0;
+            $last_code = $model->project->getMilestones()
+                ->select('code')
+                ->orderBy('code DESC')
+                ->scalar();
+            $model->code = $last_code + 1;
         }
 
         $model->planned_start_date = date('Y-m-d');
