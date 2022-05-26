@@ -165,7 +165,9 @@ class FeedbackController extends TController
         ]);
         if (! User::isAdmin()) {
             $dataProvider->query->andFilterWhere([
-                'f.department_id' => Yii::$app->user->identity->type_id
+                'in',
+                'f.department_id',
+                Yii::$app->user->identity->department->getSubDepartmentsIds()
             ]);
             $dataProvider->query->andWhere([
                 '!=',
@@ -229,7 +231,6 @@ class FeedbackController extends TController
             $goal_ids = Goal::getGoalUsers();
 
             // $goal_ids = $post['Feedback']['goal_id'];
-
 
             foreach ($goal_ids as $goal_id => $value) {
                 $goal = Goal::find()->where([
