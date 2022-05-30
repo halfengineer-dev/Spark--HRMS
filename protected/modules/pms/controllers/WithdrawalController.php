@@ -26,7 +26,6 @@ use yii\web\NotFoundHttpException;
 /**
  * WithdrawalController implements the CRUD actions for Withdrawal model.
  */
-
 class WithdrawalController extends TController
 {
 
@@ -60,9 +59,9 @@ class WithdrawalController extends TController
                             'mass'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=10000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRankGreaterThan(10000) || (User::hasDepartment("HR") && User::hasRankGreaterThan(5000));
+                        }
                     ]
                 ]
             ]

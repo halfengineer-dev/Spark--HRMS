@@ -478,13 +478,17 @@ class Withdrawal extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::isAdmin())
+        if (User::isAdmin()) {
             return true;
+        }
 
         if (User::hasRankGreaterThan(10000)) {
             return true;
         }
 
+        if (User::hasDepartment("HR") && User::hasRankGreaterThan(5000)) {
+            return true;
+        }
         return false;
     }
 
