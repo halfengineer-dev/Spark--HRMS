@@ -1,6 +1,8 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use yii\helpers\Html;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Invoice */
 
@@ -46,7 +48,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id' , true)
+                'value' => $model->getRelatedDataLink('project_id', true)
             ],
             [
                 'attribute' => 'milestone_id',
@@ -97,8 +99,28 @@ echo UserAction::widget([
 
 
 </div>
+	<div class="card">
+		<div class="card-body">
 
-
+			<b>1. Online/Paypal:</b>
+			<p
+				style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; text-align: left;">
+											<?php
+        echo '<hr>';
+        $entity = $model->company->entities[0];
+        //$link = $model->getAbsoluteUrl('pay');
+        $link = $entity->website . Url::to([
+            '/payment',
+            'a' => $model->amount,
+            'c' => $model->currency . '',
+            'd' => $model . ''
+        ]);
+        echo Html::a($link, $link);
+ 
+        echo '<hr>';
+        ?></p>
+		</div>
+	</div>
 
 	<div class="card">
 		<div class="card-body">
