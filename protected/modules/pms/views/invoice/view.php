@@ -108,15 +108,15 @@ echo UserAction::widget([
 											<?php
         echo '<hr>';
         $entity = $model->company->entities[0];
-        //$link = $model->getAbsoluteUrl('pay');
+        // $link = $model->getAbsoluteUrl('pay');
         $link = $entity->website . Url::to([
             '/payment',
             'a' => $model->amount,
             'c' => $model->currency . '',
-            'd' => $model . ''
+            'd' => str_replace(':', ' ', $model)
         ]);
         echo Html::a($link, $link);
- 
+
         echo '<hr>';
         ?></p>
 		</div>
