@@ -240,6 +240,7 @@ abstract class TBaseController extends Controller
         if (Yii::$app->hasModule('pms')) {
             $nav_left['pms'] = self::addMenu(Yii::t('app', 'PMS'), '#', 'bars ', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Home'), '//pms', 'home', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Project Rooms'), '//pms/project-room', 'th', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project', 'th', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Client-Feedbacks'), '//pms/client-feedback', 'th', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Tasks'), '//pms/task', 'th', User::isAdmin()),
@@ -276,7 +277,7 @@ abstract class TBaseController extends Controller
 
         $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'table ', User::hasRankGreaterThan(5000), [
             self::addMenu(Yii::t('app', 'Projects Report'), '//pms/report', 'file', User::hasRankGreaterThan(9000)),
-            self::addMenu(Yii::t('app', 'Hold Report'), '//pms/report/hold', 'book', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'Hold Report'), '//pms/report/hold', 'book', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Inhouse Report'), '//pms/report/' . Client::INHOUSE, 'table', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Missing Payments Report'), '//pms/report/missing', 'server', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Performance Report'), '//pms/report/performance', 'file-text-o', User::hasRankGreaterThan(10000)),
@@ -287,7 +288,6 @@ abstract class TBaseController extends Controller
             self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'align-justify', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'balance-scale', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Missing Invoices'), '//pms/report/missing-invoices', 'money', User::hasRankGreaterThan(10000)),
-
             self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'history', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Test Requests'), '//qa/report', 'outdent', User::hasRankGreaterThan(10000)),
