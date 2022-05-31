@@ -51,7 +51,8 @@ class CurrencyController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'Directors'
+                            'Directors',
+                            'Finance',
                         ]
                     ]
                 ]

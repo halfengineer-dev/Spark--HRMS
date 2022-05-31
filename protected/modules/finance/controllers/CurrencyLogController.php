@@ -52,7 +52,8 @@ class CurrencyLogController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'Directors'
+                            'Directors',
+                            'Finance',
                         ]
                     ]
                 ]
