@@ -492,7 +492,7 @@ class Transaction extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::isAdmin() || User::hasDepartment("HR")) {
+        if (User::isAdmin() || User::hasDepartment("Finance")) {
             return true;
         }
         return false;

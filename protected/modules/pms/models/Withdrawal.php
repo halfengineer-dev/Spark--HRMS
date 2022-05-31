@@ -486,7 +486,7 @@ class Withdrawal extends \app\components\TActiveRecord
             return true;
         }
 
-        if (User::hasDepartment("HR") && User::hasRankGreaterThan(5000)) {
+        if (User::hasDepartment("Finance") && User::hasRankGreaterThan(5000)) {
             return true;
         }
         return false;
