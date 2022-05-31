@@ -259,7 +259,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/index', 'calendar-o', (User::hasRankGreaterThan(9000))),
                 self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'history', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Calendar'), '//pms/project/calendar', 'calendar', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money ', User::hasRankGreaterThan(10000))
+                self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money ', User::hasRankGreaterThan(9000))
             ]);
         }
         if (yii::$app->hasModule('qa')) {
@@ -353,7 +353,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'money', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Expenses'), '//finance/expense', 'life-ring', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'money', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money', User::isAdmin() || User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money', User::isAdmin() || User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building-o', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'credit-card ', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'credit-card ', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
