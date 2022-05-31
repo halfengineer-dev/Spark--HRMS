@@ -358,7 +358,7 @@ class Withdrawal extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_RECIEVED:
-                    if (! User::isAdmin()) {
+                    if (! User::isAdmin() && ! (User::hasDepartment("Finance") && User::hasRankGreaterThan(5000))) {
                         return false;
                     }
                     /*
