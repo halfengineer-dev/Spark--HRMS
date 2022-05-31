@@ -71,7 +71,7 @@ class ExpenseController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'HR',
+                            'Finance',
                             'Directors'
                         ]
                     ]

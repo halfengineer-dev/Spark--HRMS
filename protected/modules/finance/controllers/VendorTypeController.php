@@ -59,7 +59,7 @@ class VendorTypeController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'HR',
+                            'Finance',
                             'Directors'
                         ]
                     ]
@@ -180,7 +180,7 @@ class VendorTypeController extends TController
         $model->loadDefaultValues();
 
         $model->title = $old->title;
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -243,7 +243,7 @@ class VendorTypeController extends TController
     {
         \Yii::$app->response->format = 'json';
         $response['status'] = 'NOK';
-        
+
         $status = VendorType::massDelete('delete');
         if ($status == true) {
             $response['status'] = 'OK';
