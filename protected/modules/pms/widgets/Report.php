@@ -19,6 +19,14 @@ class Report extends TBaseWidget
 
     public $reportsQuery = null;
 
+    public $remainingDaysMSG = null;
+
+    public $alertClass = 'danger';
+
+    const REPORT_REQUIRED_MAX_DAYS = 15;
+
+    const ALERT_LIMIT = 4;
+
     public function init()
     {
         parent::init();
@@ -36,19 +44,33 @@ class Report extends TBaseWidget
         $this->visible = false;
         if ($this->project->isActive() && $this->project->track_budget) {
             $this->reportsQuery = $this->project->getProjectReportsInLast15Days();
-            $this->visible = $this->reportsQuery->count() == 0;
+
+            if ($this->reportsQuery->count() == 0) {
+                $this->visible = true;
+                $this->remainingDaysMSG = "Project Report Missing";
+            } else {
+                $this->reportsQuery = $this->reportsQuery->one();
+                $d1 = new \DateTime($this->reportsQuery->created_on);
+                $d2 = new \DateTime(date('Y-m-d'));
+                $diff = $d1->diff($d2);
+                $remainingDays = self::REPORT_REQUIRED_MAX_DAYS - $diff->d;
+                if ($remainingDays < self::ALERT_LIMIT) {
+                    $this->alertClass = 'warning';
+                    $this->remainingDaysMSG = "Submit Project Report In $remainingDays Days";
+                    $this->visible = true;
+                }
+            }
         }
     }
 
     public function renderHtml()
     {
         ?>
-
-<div class="alert alert-danger" style="text-align: center; color: red;">
-	<h3>Project Report Missing</h3>
-	<p>Please create project report now. <?php echo Html::a('Report',Url::to(['/pms/project-report/add/','id'=>$this->project->id]))?></p>
+<div class="alert alert-<?=$this->alertClass?>"
+	style="text-align: center; color: red;">
+	<h3><?=$this->remainingDaysMSG?></h3>
+	<p>Please create project report now. <?=Html::a('Report', Url::to(['/pms/project-report/add/','id' => $this->project->id]))?></p>
 </div>
-
 <?php
     }
 }
