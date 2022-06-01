@@ -20,6 +20,8 @@ use app\modules\employee\models\Roaster;
 use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
+use app\modules\company\models\Company;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -45,6 +47,8 @@ class Record extends \app\components\TActiveRecord
 {
 
     public $events;
+
+    public $company_id;
 
     const TYPE_AUTO = 0;
 
@@ -212,6 +216,11 @@ class Record extends \app\components\TActiveRecord
     {
         $list = self::getShiftTypeOptions();
         return isset($list[$this->shift_type_id]) ? $list[$this->shift_type_id] : 'Not Defined';
+    }
+
+    public function getCompanyDropdown()
+    {
+        return ArrayHelper::map(Company::findActive()->all(), 'id', 'title');
     }
 
     public function beforeValidate()

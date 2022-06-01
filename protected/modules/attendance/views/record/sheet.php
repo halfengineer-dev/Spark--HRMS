@@ -3,6 +3,8 @@ use app\components\TActiveForm;
 use app\modules\attendance\models\LeaveRequest;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\helpers\ArrayHelper;
+use app\modules\company\models\Company;
 ?>
 
 <div class="wrapper">
@@ -14,48 +16,62 @@ use yii\helpers\Url;
 					<div class="card-body">
 						<div class="row">
 							<div class="col-md-4">
-					<?php
+                                <?php
+                                $form = TActiveForm::begin([
+                                    'options' => [
+                                        'class' => 'row'
+                                    ],
+                                    'action' => Url::current(),
+                                    'id' => 'template-form',
+                                    'method' => 'GET'
+                                ]);
+                                ?>
+                                <div class="col-md-5">
+                                <?php
+                                echo $form->field($model, 'day')
+                                    ->widget(yii\jui\DatePicker::class, [
+                                    'options' => [
+                                        'class' => 'form-control'
+                                    ],
+                                    'clientOptions' => [
+                                        'changeMonth' => true,
+                                        'changeYear' => true
+                                    ]
+                                ])
+                                    ->label('Date');
+                                ?>
+                                </div>
+                                <div class="col-md-5">
+                                <?php
+                                echo $form->field($model, 'company_id')
+                                    ->dropDownList($model->getCompanyDropdown())
+                                    ->label("Company")?>
 
-    $form = TActiveForm::begin([
-        'options' => [
-            'class' => 'row'
-        ],
-        'id' => 'template-form',
-        'method' => 'GET'
-    ]);
-    ?>
-<div class="col-md-10">
-<?php
-echo $form->field($model, 'day')
-    ->widget(yii\jui\DatePicker::class, [
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])
-    ->label('Date');
-?>
-</div>
+								</div>
 								<div class="col-md-2">
+                                    <?php
+                                    echo Html::button('OK', [
+                                        'class' => 'btn-success btn btn-sm mt-4',
+                                        'id' => 'mark-btn',
+                                        'name' => 'ok',
+                                        'type' => 'submit'
+                                    ]);
+                                    ?>
+								</div>
   <?php
 
-echo Html::button('OK', [
-    'class' => 'btn-success btn btn-sm mt-4',
-    'id' => 'mark-btn',
-    'name' => 'ok',
-    'type' => 'submit'
-]);
-
+TActiveForm::end();
 ?>
-</div>
-  <?php TActiveForm::end(); ?>
 					</div>
 							<div class="col-md-4 pl-0">
 								<a
-									href="<?php echo Url::toRoute(['download-pdf','date'=>$date,'id'=> $company->id])?>"
+									href="<?php
+
+        echo Url::toRoute([
+            'download-pdf',
+            'date' => $date,
+            'id' => $company->id
+        ])?>"
 									class="btn btn-success vd_btn btn-sm text-success mt-4"> <i
 									class="fa fa-download append-icon"></i> PDF
 								</a>
@@ -76,10 +92,16 @@ echo Html::button('OK', [
 								<table align="center" width="100%" border="1" cellspacing="0"
 									cellpadding="5px" class="table table-bordered">
 									<tr bgcolor="#ccc">
-										<td colspan="7" class="text-center"><b> <?php echo $company->legal_name; ?> </b></td>
+										<td colspan="7" class="text-center"><b> <?php
+
+        echo $company->legal_name;
+        ?> </b></td>
 									</tr>
 									<tr bgcolor="#ccc">
-										<td colspan="7" class="text-center"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('l',strtotime($date))." )";?></b></td>
+										<td colspan="7" class="text-center"><b>Date : <?php
+
+        echo date('d F Y', strtotime($date)) . " ( " . date('l', strtotime($date)) . " )";
+        ?></b></td>
 									</tr>
 									<tr>
 										<th class="subheading" style="padding: 0.5rem">User ID</th>
@@ -110,15 +132,36 @@ foreach ($users->each() as $user) {
         }
         ?>
 			<tr>
-										<td style="padding: 0.5rem"><?php echo $user->id; ?></td>
-										<td style="padding: 0.5rem"><?php echo $user->full_name; ?></td>
-										<td style="padding: 0.5rem"><?php echo $user->profile->getWorkingHours(); ?></td>
-										<td style="padding: 0.5rem"><?php echo $leave; ?></td>
-										<td style="padding: 0.5rem"><?php echo $leave; ?></td>
-										<td style="padding: 0.5rem"><?php echo $leave; ?></td>
-										<td style="padding: 0.5rem"><?php echo $leave; ?></td>
+										<td style="padding: 0.5rem"><?php
+
+        echo $user->id;
+        ?></td>
+										<td style="padding: 0.5rem"><?php
+
+        echo $user->full_name;
+        ?></td>
+										<td style="padding: 0.5rem"><?php
+
+        echo $user->profile->getWorkingHours();
+        ?></td>
+										<td style="padding: 0.5rem"><?php
+
+        echo $leave;
+        ?></td>
+										<td style="padding: 0.5rem"><?php
+
+        echo $leave;
+        ?></td>
+										<td style="padding: 0.5rem"><?php
+
+        echo $leave;
+        ?></td>
+										<td style="padding: 0.5rem"><?php
+
+        echo $leave;
+        ?></td>
 									</tr>
-									
+
 			<?php
     }
 }

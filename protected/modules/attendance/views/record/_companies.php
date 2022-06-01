@@ -20,113 +20,38 @@ use Symfony\Component\VarDumper\Cloner\VarCloner;
  */
 
 ?>
-<?php
-if (User::isAdmin()) {
-    echo MassAction::widget([
-        'url' => Url::toRoute([
-            'record/mass'
-        ]),
-        'grid_id' => 'record-grid-view',
-        'pjax_grid_id' => 'record-pjax-grid'
-    ]);
-}
-?>
 <div class="row">
 	<div class="col-md-3">
-		<?php
-$form = TActiveForm::begin([
-    'id' => 'my-submit-form',
-    'action' => [
-        'index',
-        'company_id' => $searchModel->company_id
-    ],
-    'method' => "GET"
-]);
-?>
+        <?php
+        $form = TActiveForm::begin([
+            'id' => 'my-submit-form',
+            'action' => [
+                'index',
+                'company_id' => $searchModel->company_id
+            ],
+            'method' => "GET"
+        ]);
+        ?>
             <?php
             echo $form->field($searchModel, 'company_id')
-                ->dropDownList(ArrayHelper::map(Company::findActive()->all(), 'id', 'title'))
+                ->dropDownList($searchModel->getCompanyDropdown(), [
+                'prompt' => 'Select company'
+            ])
                 ->label("Company")?>
-          
-           
-            <?php TActiveForm::end(); ?>
-                      
      </div>
-	<div class="col-md-9">
-            	 <?php
-            $form = TActiveForm::begin([
-                'id' => 'my-submit-form',
-                'options' => [
-                    'class' => 'row'
-                ],
-                'action' => [
-                    'export',
-                    'company_id' => $searchModel->company_id,
-                    'export' => 1
-                ]
-            ]);
-            ?>
-            
-            <div class="col-md-4">
-			<label>Month&nbsp;&nbsp;</label>
-               <?php
-
-            echo DatePicker::widget([
-                'name' => 'date',
-                'attribute' => 'date',
-                'value' => date('Y-m'),
-                'dateFormat' => 'yyyy-MM',
-                'options' => [
-                    'autoclose' => true,
-                    'endDate' => date("Y-m"),
-                    'minViewMode' => 'months'
-                ],
-                'clientOptions' => [
-                    'maxDate' => 'yyyy-MM',
-                    'changeYear' => true
-                ]
-            ]);
-            ?>
-            
-            </div>
-		<div class="col-md-3 mt-4">
-    		 <?php
-
-    echo '&nbsp; &nbsp';
-    echo Html::submitButton(Yii::t('app', 'Export'), [
-        'id' => 'my-submit-form-submit',
-        'class' => 'btn btn-success'
-    ]);
-    ?>
-    		</div>
-
-
-
-	</div>
 </div>
-<?php TActiveForm::end(); ?>
+<?php
 
+TActiveForm::end();
+?>
+<?php
 
-<div class="state-information">
-
-	<ul class="btn-group list-inline">
-		<li> <?php echo Html::a('<i class="glyphicon glyphicon-download"></i> Attendance Sheet',Url::toRoute(['sheet','company_id' => $searchModel->company_id]),['class'=>'btn btn-warning attendance'])?>
-					</li>
-		<li><?php echo Html::a('<i class="glyphicon glyphicon-file"></i> Export Monthly',Url::toRoute(['export','export'=>1,'company_id' => $searchModel->company_id]),['class'=>'btn btn-warning export'])?>
-					</li>
-		<li><?php echo Html::a('<i class="glyphicon glyphicon-download"></i> Mark Attendance',Url::toRoute(['mark','cid' => $searchModel->company_id]),['class'=>' btn btn-warning mark'])?>
-					</li>
-		<li><?php echo Html::a('<i class="glyphicon glyphicon-download"></i> Today Attendance',Url::toRoute(['today','company_id' => $searchModel->company_id]),['class'=>'btn btn-warning today'])?>
-					</li>
-
-		<li><?php echo Html::a('Event List',Url::toRoute(['event-list','company_id' => $searchModel->company_id]),['class'=>'btn btn-warning'])?>
-					</li>
-	</ul>
-
-
-
-</div>
-<?php Pjax::begin(['id'=>'record-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+Pjax::begin([
+    'id' => 'record-pjax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
     echo TGridView::widget([
@@ -143,11 +68,6 @@ $form = TActiveForm::begin([
         },
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
 
             'id',
             [
@@ -259,12 +179,19 @@ $form = TActiveForm::begin([
    });
 });");
     ?>
-<?php Pjax::end(); ?>
+<?php
+
+Pjax::end();
+?>
 <script>
-$('#record-company_id').on('change', function (e) { 
+$('#record-company_id').on('change', function (e) {
     var optionSelected = $("option:selected", this);
     var valueSelected = this.value;
-    var newUrl = "<?php echo Url::toRoute(['record/index?company_id='])?>"+valueSelected;
+    var newUrl = "<?php
+
+    echo Url::toRoute([
+        'record/index?company_id='
+    ])?>"+valueSelected;
     window.location.href = newUrl;
 });
 </script>

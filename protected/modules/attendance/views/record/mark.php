@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use yii\helpers\Html;
+use yii\helpers\Url;
 use yii\widgets\Pjax;
 ?>
 
@@ -13,67 +14,87 @@ use yii\widgets\Pjax;
 					<div class="card-header">
 						<h3 class="card-title">
 							<span class="menu-icon"> <i class="fa fa-th-large"></i>
-							</span><?php echo "Mark attendance : ".$date; ?>
-						
+							</span><?php
+
+    echo "Mark attendance : " . $date;
+    ?>
+
 					</h3>
 					</div>
-
 					<div class="card-body">
+					<div class="row mt-3">
+					<div class="col-sm-3">
+                        <?php
+                        $form = TActiveForm::begin([
+                            'id' => 'my-submit-form'
+                        ]);
+                        echo $form->field($searchModel, 'company_id')
+                            ->dropDownList($searchModel->getCompanyDropdown(), [
+                            'prompt' => 'Select company'
+                        ])
+                            ->label(false)?>
 
+
+                        <?php
+
+                        TActiveForm::end();
+                        ?>
+            	</div>
+					<div class="col-sm-9">
+                         <?php
+                        $form = TActiveForm::begin([
+                            'id' => 'mark-record-form'
+                        ]);
+                        ?>
+						<div class="d-flex">
+							<label>Days&nbsp;&nbsp;</label>
+                        <?php
+                        echo $form->field($model, 'day')
+                            ->widget(yii\jui\DatePicker::class, [
+                            // 'dateFormat' => 'php:Y-m-d',
+                            'options' => [
+                                'class' => 'form-control'
+                            ],
+                            'clientOptions' => [
+                                'maxDate' => date("Y-m-d")
+                            ]
+                        ])
+                            ->label(false);
+
+                        echo '&nbsp; &nbsp';
+                        echo Html::submitButton(Yii::t('app', 'Mark'), [
+                            'id' => 'mark-record-form-submit',
+                            'class' => 'btn btn-success'
+                        ]);
+                        echo '&nbsp';
+
+                        echo Html::submitButton('Sync', [
+                            'class' => 'btn-success btn btn-sm',
+                            'id' => 'mark-record-form-submit',
+                            'name' => 'sync',
+                            'type' => 'submit'
+                        ]);
+                        echo '&nbsp';
+                        echo Html::submitButton('Mark Holiday', [
+                            'class' => 'btn-success btn btn-sm',
+                            'id' => 'mark-record-form-submit',
+                            'name' => 'mark_holiday ',
+                            'type' => 'submit'
+                        ]);
+                        ?>
+				</div>
+			</div>
+		</div>
+        <?php
+        TActiveForm::end();
+        ?>
+</div>
 <?php
-$form = TActiveForm::begin([
-    'id' => 'mark-record-form'
+
+Pjax::begin([
+    'id' => 'record-pjax-grid'
 ]);
 ?>
-
-<div class="row">
-							<div class="col-sm-9">
-								<div class="d-flex">
-
-									<label>Days&nbsp;&nbsp;</label>
-    <?php
-
-    echo $form->field($model, 'day')
-        ->widget(yii\jui\DatePicker::class, [
-        // 'dateFormat' => 'php:Y-m-d',
-        'options' => [
-            'class' => 'form-control'
-        ],
-        'clientOptions' => [
-            'maxDate' => date("Y-m-d")
-        ]
-    ])
-        ->label(false);
-
-    echo '&nbsp; &nbsp';
-    echo Html::submitButton(Yii::t('app', 'Mark'), [
-        'id' => 'mark-record-form-submit',
-        'class' => 'btn btn-success'
-    ]);
-    echo '&nbsp';
-
-    echo Html::submitButton('Sync', [
-        'class' => 'btn-success btn btn-sm',
-        'id' => 'mark-record-form-submit',
-        'name' => 'sync',
-        'type' => 'submit'
-    ]);
-    echo '&nbsp';
-    echo Html::submitButton('Mark Holiday', [
-        'class' => 'btn-success btn btn-sm',
-        'id' => 'mark-record-form-submit',
-        'name' => 'mark_holiday ',
-        'type' => 'submit'
-    ]);
-
-    ?>
-</div>
-							</div>
-
-						</div>
-  <?php TActiveForm::end(); ?>
-</div>
-<?php Pjax::begin(['id'=>'record-pjax-grid']); ?>
 <?php
 
 echo TGridView::widget([
@@ -120,7 +141,7 @@ echo TGridView::widget([
                     } else {
                         $icon = "<span class='fa fa-times''></span>";
                     }
-                    
+
                     return Html::a($icon, [
                         'record/verify',
                         'id' => $model->id
@@ -128,11 +149,11 @@ echo TGridView::widget([
                 }
             ]
         ],
-//         [
-//             'class' => 'app\components\ToggleColumn',
-//             'attribute' => 'is_verified',
-//             'format' => 'boolean',
-//             ],
+        // [
+        // 'class' => 'app\components\ToggleColumn',
+        // 'attribute' => 'is_verified',
+        // 'format' => 'boolean',
+        // ],
         [
             'class' => 'app\components\TActionColumn',
             'header' => '<a>Actions</a>',
@@ -141,11 +162,24 @@ echo TGridView::widget([
     ]
 ]);
 ?>
-<?php 
- Pjax::end();?>
+<?php
+Pjax::end();
+?>
 
 			</div>
 			</div>
 		</div>
 	</div>
 </div>
+<script>
+$('#record-company_id').on('change', function (e) {
+    var optionSelected = $("option:selected", this);
+    var valueSelected = this.value;
+    var newUrl = "<?php
+
+    echo Url::toRoute([
+        'record/mark?cid='
+    ])?>"+valueSelected;
+    window.location.href = newUrl;
+});
+</script>
