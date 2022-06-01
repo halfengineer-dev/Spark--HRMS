@@ -23,6 +23,10 @@ use app\modules\attendance\models\Holiday;
 use app\base\RandomColor;
 use app\models\UserStatus;
 use app\modules\attendance\models\Event as AttendanceEvent;
+use app\modules\employee\models\Profile;
+use app\modules\company\models\Company;
+use app\components\TPdfWriter;
+use yii\web\HttpException;
 
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
@@ -54,7 +58,8 @@ class CalendarController extends TController
                         'actions' => [
                             'my',
                             'holiday',
-                            'user'
+                            'user',
+                            'download-pdf'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -211,6 +216,7 @@ class CalendarController extends TController
 
     public function actionMy($y = null, $id = null)
     {
+        $cid = null;
         if ($y == null) {
             $y = date('Y-m');
         }
@@ -287,12 +293,67 @@ class CalendarController extends TController
             $status_event->backgroundColor = $color;
             $events[] = $status_event;
         }
-
-        $this->updateItems($y);
+        $model = Profile::findOne($id);
+        if ($model) {
+            $cid = $model->company_id;
+        }
+        $this->updateItems($y, $id, $cid);
         return $this->render('my', [
             'events' => $events,
             'y' => $y
         ]);
+    }
+
+    public function actionDownloadPdf($date, $id, $user_id)
+    {
+        $company = Company::findOne($id);
+        $users = User::find()->alias('u')
+            ->joinWith('profile as p')
+            ->andWhere([
+            'u.state_id' => User::STATE_ACTIVE,
+            'p.company_id' => $id
+        ])
+            ->andWhere([
+            'not in',
+            'u.role_id',
+            [
+                '1'
+            ]
+        ])
+            ->andWhere([
+            'u.id' => $user_id
+        ])
+            ->orderBy('u.id ASC')
+            ->one();
+        if ($users) {
+            $record = Record::find()->where([
+                'AND',
+                [
+                    'user_id' => $user_id
+                ],
+                [
+                    'like',
+                    'day',
+                    $date
+                ]
+            ]);
+        } else {
+            \Yii::$app->session->setFlash('danger', 'No data found for download!!!');
+            return $this->redirect(\Yii::$app->request->referrer);
+        }
+        if (! $users->isAllowed()) {
+            throw new HttpException(403, \Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        $mpdf = new TPdfWriter();
+        $mpdf->WriteHTML($this->renderPartial('record_export', [
+            'date' => date('F Y', strtotime($date)),
+            'users' => $users,
+            'company' => $company,
+            'record' => $record
+        ]));
+        $filename = 'Atendance Sheet' . date('Y-m-d') . '.pdf';
+        $mpdf->Output($filename, 'D');
+        exit();
     }
 
     /**
@@ -378,15 +439,18 @@ class CalendarController extends TController
             $status_event->backgroundColor = $color;
             $events[] = $status_event;
         }
-
-        $this->updateItems($y);
+        $model = Profile::findOne($id);
+        if ($model) {
+            $cid = $model->company_id;
+        }
+        $this->updateItems($y, $id, $cid);
         return $this->render('my', [
             'events' => $events,
             'y' => $y
         ]);
     }
 
-    protected function updateItems($y = null)
+    protected function updateItems($y = null, $uid = null, $cid = null)
     {
         $current = $y !== null ? strtotime($y . '-01') : time();
 
@@ -407,6 +471,17 @@ class CalendarController extends TController
                 'y' => $next
             ])
             // 'visible' => User::isAdmin ()
+        );
+        $this->menu['sheet'] = array(
+            'label' => '<span class="glyphicon glyphicon-download"></span>',
+            'title' => \Yii::t('app', 'download'),
+            'url' => Url::toRoute([
+                'download-pdf',
+                'id' => $cid,
+                'date' => $y,
+                'user_id' => $uid
+            ]),
+            'visible' => $cid != null
         );
     }
 }
