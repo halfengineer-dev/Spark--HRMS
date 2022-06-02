@@ -15,7 +15,14 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php Pjax::begin(['id'=>'relieve-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php
+
+Pjax::begin([
+    'id' => 'relieve-pjax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
     echo TGridView::widget([
@@ -71,4 +78,7 @@ use yii\widgets\Pjax;
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
+<?php
+
+Pjax::end();
+?>

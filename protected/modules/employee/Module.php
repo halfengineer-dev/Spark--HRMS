@@ -31,7 +31,8 @@ class Module extends TModule
             TController::addMenu(\Yii::t('app', 'Home'), '//employee', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Profile'), '//employee/profile', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Address'), '//employee/address', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Designation'), '//employee/designation', 'lock', Module::isAdmin())
+            TController::addMenu(\Yii::t('app', 'Designation'), '//employee/designation', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Gratuity'), '//employee/gratuity', 'lock', Module::isAdmin())
         ]);
     }
 
