@@ -305,7 +305,7 @@ class Department extends \app\components\TActiveRecord
     {
         return self::find()->where([
             'parent_id' => $this->id
-        ]);
+        ])->cache();
     }
 
     public function isAllowedSubDepartments($id)
