@@ -532,50 +532,50 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    /*
-                     * $this->menu['attendance'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-download"> Attendance Sheet</span>',
-                     * 'title' => Yii::t('app', 'Attendance'),
-                     * 'url' => [
-                     * 'sheet'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     *
-                     * $this->menu['export'] = array(
-                     * 'label' => '<span class="glyphicon glyphicon-file">Export Monthly Sheet</span>',
-                     * 'title' => Yii::t('app', 'Export'),
-                     * 'url' => [
-                     * 'export',
-                     * 'export' => 1
-                     * ]
-                     * );
-                     * $this->menu['mark'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-download"> Mark Attendance</span>',
-                     * 'title' => Yii::t('app', 'Attendance'),
-                     * 'url' => [
-                     * 'mark'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     *
-                     * $this->menu['today'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-download"> Today Attendance</span>',
-                     * 'title' => Yii::t('app', 'Attendance'),
-                     * 'url' => [
-                     * 'today'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     * $this->menu['calendar'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-calendar"></span>',
-                     * 'title' => Yii::t('app', 'Calendar'),
-                     * 'url' => [
-                     * 'calendar'
-                     * ],
-                     * 'visible' => User::isAdmin ()
-                     * ];
-                     */
+
+                    $this->menu['attendance'] = [
+                        'label' => '<span class="glyphicon glyphicon-download"> Attendance Sheet</span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'sheet'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+
+                    $this->menu['export'] = array(
+                        'label' => '<span class="glyphicon glyphicon-file">Export Monthly Sheet</span>',
+                        'title' => Yii::t('app', 'Export'),
+                        'url' => [
+                            'export',
+                            'export' => 1
+                        ]
+                    );
+                    $this->menu['mark'] = [
+                        'label' => '<span class="glyphicon glyphicon-download"> Mark Attendance</span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'mark'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+
+                    $this->menu['today'] = [
+                        'label' => '<span class="glyphicon glyphicon-download"> Today Attendance</span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'today'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['calendar'] = [
+                        'label' => '<span class="glyphicon glyphicon-calendar"></span>',
+                        'title' => Yii::t('app', 'Calendar'),
+                        'url' => [
+                            'calendar'
+                        ],
+                        'visible' => User::isAdmin()
+                    ];
+
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
