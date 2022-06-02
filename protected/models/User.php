@@ -1908,6 +1908,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($department == null)
             return false;
 
+        Yii::info($user . ' checking if part of group ' . $department);
         return $department->isAllowedSubDepartments($user->type_id);
     }
 
