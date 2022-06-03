@@ -726,9 +726,7 @@ class RecordController extends TController
             ]
         ])
             ->orderBy('u.id ASC');
-        $mpdf = new TPdfWriter([
-            'margin_top' => 1
-        ]);
+        $mpdf = new TPdfWriter();
         $mpdf->setFooter('Page {PAGENO}');
         $mpdf->WriteHTML($this->renderPartial('pdf_sheet', [
             'date' => $date,
