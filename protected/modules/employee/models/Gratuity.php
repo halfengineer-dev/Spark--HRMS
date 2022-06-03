@@ -564,7 +564,7 @@ class Gratuity extends \app\components\TActiveRecord
         if ($this->duration >= 5) {
             $salary = $this->salary;
             if ($salary) {
-                $amount = round(($salary->gross * $this->duration * 15) / 26);
+                $amount = round(($salary->basic * $this->duration * 15) / 26);
                 return $amount;
             }
         }

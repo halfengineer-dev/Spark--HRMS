@@ -13,7 +13,6 @@ use yii\helpers\Html;
     <?php
     $form = TActiveForm::begin([
         'id' => 'gratuity-form',
-        'layout' => TActiveForm::LAYOUT_HORIZONTAL,
         'options' => [
             'class' => 'row'
         ]
