@@ -479,9 +479,8 @@ class Gratuity extends \app\components\TActiveRecord
 
     public function getSalary()
     {
-        return SalarySheet::find()->where([
-            'employee_id' => $this->employee_id,
-            'state_id' => SalarySheet::STATE_ACTIVE
+        return SalarySheet::findActive()->where([
+            'employee_id' => $this->employee_id
         ])->orderBy('id DESC');
     }
 
@@ -517,7 +516,7 @@ class Gratuity extends \app\components\TActiveRecord
         if ($month == null) {
             $month = date('Y-m');
         }
-        $salary = $this->getSalary()->one();
+        $salary = $this->salary;
         $company = $this->employee->company;
         $transfer = Transfer::find()->where([
             'month' => $month,
@@ -563,9 +562,7 @@ class Gratuity extends \app\components\TActiveRecord
     public function getAmount()
     {
         if ($this->duration >= 5) {
-            $salary = SalarySheet::findOne([
-                'employee_id' => $this->employee_id
-            ]);
+            $salary = $this->salary;
             if ($salary) {
                 $amount = round(($salary->gross * $this->duration * 15) / 26);
                 return $amount;
