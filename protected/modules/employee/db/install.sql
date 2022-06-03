@@ -754,6 +754,30 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_bonus` (
   CONSTRAINT `fk_employee_bonus_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+
+-- -------------------------------------------
+-- TABLE `tbl_employee_gratuity`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_employee_gratuity`;
+CREATE TABLE IF NOT EXISTS `tbl_employee_gratuity` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `amount` int(11) NOT NULL,
+  `employee_id` int(11) NOT NULL,
+  `duration` int(11) NOT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '1',
+  `type_id` int(11) NOT NULL DEFAULT '0',
+  `from_date` date DEFAULT NULL,
+  `to_date` date DEFAULT NULL,
+  `paid_on` date DEFAULT NULL,
+  `transaction_no` int(11) DEFAULT NULL,
+  `created_on` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_employee_gratuity_employee_id` (`employee_id`),
+  KEY `fk_employee_gratuity_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_employee_gratuity_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_employee_gratuity_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 COMMIT;
 -- -------------------------------------------
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

@@ -528,6 +528,15 @@ class ProfileController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['gratuity'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Add Gratuity',
+                            'title' => Yii::t('app', 'Add Gratuity'),
+                            'url' => Url::toRoute([
+                                'gratuity/add',
+                                'id' => $model->id
+                            ])
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['send-email'] = [
                             'label' => '<span class="glyphicon glyphicon-send"></span> Email',
                             'title' => Yii::t('app', 'Send Confirmation Email'),

@@ -78,8 +78,8 @@ class RecordController extends TController
                             'preview-report',
                             'absent-report',
                             'attendance-record',
-                            'event-list',
-                            'updation-report'
+                            'updation-report',
+                            'export-monthly-report'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -119,14 +119,13 @@ class RecordController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($company_id = 1)
+    public function actionIndex($company_id = null)
     {
         $searchModel = new RecordSearch();
 
         $searchModel->company_id = $company_id;
 
         $dataProvider = $searchModel->searchAttendance(Yii::$app->request->queryParams);
-
         $this->updateMenuItems();
 
         return $this->render('companies', [
@@ -157,27 +156,6 @@ class RecordController extends TController
         $this->updateMenuItems();
 
         return $this->render('user', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
-        ]);
-    }
-
-    /**
-     * Lists all Record models.
-     *
-     * @return mixed
-     */
-    public function actionEventList($company_id = 1)
-    {
-        $searchModel = new RecordSearch();
-
-        $searchModel->company_id = $company_id;
-
-        $dataProvider = $searchModel->searchAttendance(Yii::$app->request->queryParams);
-
-        $this->updateMenuItems();
-
-        return $this->render('event-list', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
@@ -502,7 +480,7 @@ class RecordController extends TController
         }
     }
 
-    protected function updateMenuItems($model = null)
+    protected function updateMenuItems($model = null, $company_id = null)
     {
         switch (\Yii::$app->controller->action->id) {
 
@@ -532,41 +510,42 @@ class RecordController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+
+                    $this->menu['attendance'] = [
+                        'label' => '<span class="glyphicon glyphicon-download">Attendance Sheet</span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'sheet'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+
+                    $this->menu['export'] = array(
+                        'label' => '<span class="glyphicon glyphicon-file">Export Monthly Sheet</span>',
+                        'title' => Yii::t('app', 'Export'),
+                        'url' => [
+                            'export-monthly-report'
+                        ]
+                    );
+                    $this->menu['mark'] = [
+                        'label' => '<span class="glyphicon glyphicon-download"> Mark Attendance</span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'mark'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+
+                    $this->menu['today'] = [
+                        'label' => '<span class="glyphicon glyphicon-download"> Today Attendance</span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'today'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+
                     /*
-                     * $this->menu['attendance'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-download"> Attendance Sheet</span>',
-                     * 'title' => Yii::t('app', 'Attendance'),
-                     * 'url' => [
-                     * 'sheet'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     *
-                     * $this->menu['export'] = array(
-                     * 'label' => '<span class="glyphicon glyphicon-file">Export Monthly Sheet</span>',
-                     * 'title' => Yii::t('app', 'Export'),
-                     * 'url' => [
-                     * 'export',
-                     * 'export' => 1
-                     * ]
-                     * );
-                     * $this->menu['mark'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-download"> Mark Attendance</span>',
-                     * 'title' => Yii::t('app', 'Attendance'),
-                     * 'url' => [
-                     * 'mark'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     *
-                     * $this->menu['today'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-download"> Today Attendance</span>',
-                     * 'title' => Yii::t('app', 'Attendance'),
-                     * 'url' => [
-                     * 'today'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
                      * $this->menu['calendar'] = [
                      * 'label' => '<span class="glyphicon glyphicon-calendar"></span>',
                      * 'title' => Yii::t('app', 'Calendar'),
@@ -697,42 +676,31 @@ class RecordController extends TController
     {
         $model = new Record();
         $date = date('Y-m-d');
-        // $users = User::findActive()->orderBy([
-        // 'full_name' => SORT_ASC
-        // ])
-        // ->cache()
-        // ->all();
-
         $model->day = date('Y-m-d');
-        $company = Company::findOne([
-            'state_id' => Company::STATE_ACTIVE
-        ]);
-        if ($company_id) {
-            $company = Company::findOne($company_id);
-            $users = User::find()->alias('u')
-                ->joinWith('profile as p')
-                ->andWhere([
-                'u.state_id' => User::STATE_ACTIVE,
-                'p.company_id' => $company_id
-            ])
-                ->andWhere([
-                'not in',
-                'u.role_id',
-                [
-                    '1'
-                ]
-            ])
-                ->orderBy('u.id ASC');
-        }
         $get = \yii::$app->request->get();
         if (\yii::$app->request->isAjax && $model->load($get)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($get)) {
+            $company_id = $model->company_id;
             $date = $get['Record']['day'];
         }
-
+        $company = Company::findOne($company_id);
+        $users = User::find()->alias('u')
+            ->joinWith('profile as p')
+            ->andWhere([
+            'p.company_id' => $company_id,
+            'u.state_id' => User::STATE_ACTIVE
+        ])
+            ->andWhere([
+            'not in',
+            'u.role_id',
+            [
+                '1'
+            ]
+        ])
+            ->orderBy('u.id ASC');
         return $this->render('sheet', [
             'date' => $date,
             'users' => $users,
@@ -759,6 +727,7 @@ class RecordController extends TController
         ])
             ->orderBy('u.id ASC');
         $mpdf = new TPdfWriter();
+        $mpdf->setFooter('Page {PAGENO}');
         $mpdf->WriteHTML($this->renderPartial('pdf_sheet', [
             'date' => $date,
             'users' => $users,
@@ -772,9 +741,10 @@ class RecordController extends TController
     public function actionToday($company_id = null, $email = null)
     {
         $model = new Record();
-        if ($company_id === null) {
+        if ($company_id == null) {
             $company_id = Company::findActive()->one();
         }
+        $model->company_id = $company_id;
         $model->day = date('Y-m-d');
         $output = $this->previewReport($model->day, $company_id, true, $email);
         return $this->render('today-report', [
@@ -875,45 +845,63 @@ class RecordController extends TController
             return $output;
     }
 
-    public function actionExport($company_id = 1, $date = null)
+    public function actionExportMonthlyReport()
+    {
+        $model = new Record();
+        $company_id = null;
+        $get = Yii::$app->request->get();
+        if ($model->load($get)) {
+            $company_id = $model->company_id;
+        }
+        return $this->render('export-monthly-report', [
+            'model' => $model,
+            'company_id' => $company_id
+        ]);
+    }
+
+    public function actionExport($company_id = null, $date = null, $user_id = null)
     {
         $date = Yii::$app->request->post('date', $date);
         if ($date == null) {
             $date = date('Y-m', strtotime("last month"));
         }
-
         $ndate = $date . '-01';
         $month = date('m', strtotime($ndate));
         $year = date('Y', strtotime($ndate));
 
         $result = [];
         $data = [];
-        if ($company_id) {
-            $profile = Profile::find()->alias('p')
-                ->joinWith('user as u')
-                ->andWhere([
-                'company_id' => $company_id,
-                'u.state_id' => User::STATE_ACTIVE
-            ]);
-            $profile->andWhere([
-                '!=',
-                'u.role_id',
-                User::ROLE_ADMIN
-            ]);
-            $profile->andWhere([
-                'or',
-                [
-                    '>=',
-                    'exit_date',
-                    date('Y-m', strtotime($date)) . '-01'
-                ],
-                [
+        $profile = Profile::find()->alias('p')
+            ->joinWith('user as u')
+            ->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ])
+            ->andFilterWhere([
+            'company_id' => $company_id
+        ]);
+        $profile->andWhere([
+            '!=',
+            'u.role_id',
+            User::ROLE_ADMIN
+        ]);
+        $profile->andWhere([
+            'or',
+            [
+                '>=',
+                'exit_date',
+                date('Y-m', strtotime($date)) . '-01'
+            ],
+            [
 
-                    'exit_date' => null
-                ]
-            ]);
+                'exit_date' => null
+            ]
+        ])->andFilterWhere([
+            'u.id' => $user_id
+        ]);
+        if ($profile->count() < 1) {
+            \Yii::$app->session->setFlash('warning', 'No data found');
+            return $this->redirect(\Yii::$app->request->referrer);
         }
-
         foreach ($profile->each() as $user) {
             $result['user_id'] = $user->id != null ? $user->id : "";
             $result['emp_code'] = $user != null ? $user->emp_code : "";
@@ -983,7 +971,7 @@ class RecordController extends TController
         $this->redirect($model->getUrl());
     }
 
-    public function actionMark($date = null, $user_id = null, $cid = 1)
+    public function actionMark($date = null, $user_id = null, $cid = null)
     {
         $model = new Record();
         $searchModel = new RecordSearch();
@@ -1012,7 +1000,7 @@ class RecordController extends TController
         }
         if ($date != null) {
             $model->day = $date;
-            $profile = Profile::findActive()->andWhere([
+            $profile = Profile::findActive()->andFilterWhere([
                 'company_id' => $cid
             ]);
             if (! empty($profile)) {
