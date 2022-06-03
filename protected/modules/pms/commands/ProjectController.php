@@ -187,7 +187,7 @@ class ProjectController extends TConsoleController
 
     public function actionArchive()
     {
-        self::log(__FUNCTION__ . ' Archive Projects dryRun=' . $this->dryRun);
+        self::log(' Archive Projects dryRun=' . $this->dryRun);
         $query = Project::find()->where([
             'in',
             'state_id',
@@ -196,18 +196,12 @@ class ProjectController extends TConsoleController
                 Project::STATE_FAILED
             ]
         ])->andWhere([
-            '<=',
-            'actual_end_date',
-            date('Y-m-d', strtotime('-1 year'))
+            'is_archived' => 1
         ]);
-
-        $totalSize = 0;
         foreach ($query->each() as $project) {
-            if ($project->is_archived != 2) {
-                $totalSize += $project->archive(! $this->dryRun);
-            }
+            self::log(' Archive Project :' . $project);
+            $project->archiveAndClose(true);
         }
-        self::log(':Total Size: ' . \Yii::$app->formatter->asSize($totalSize));
     }
 }
 

@@ -59,6 +59,7 @@ if (Yii::$app->hasModule('pms')) {
     cmd($application, 'pms/timer/stop-when-out');
     cmd($application, 'pms/project/update-status');
     cmd($application, 'pms/project/release');
+    cmd($application, 'pms/project/archive');
 }
 
 // Helpdesk

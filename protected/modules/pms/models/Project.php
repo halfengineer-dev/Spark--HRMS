@@ -1389,14 +1389,9 @@ class Project extends \app\components\TActiveRecord
             $sub = $this->getSubject();
             $content = $this->getBodyContent($old_state);
             switch ($this->state_id) {
+                case self::STATE_FAILED:
                 case self::STATE_CLOSED:
-                    $this->closeTasks();
-                    $this->closeMilestones();
-                    $this->closeInvoices();
-                    $this->closeReleaseSheetItems();
-                    $this->closeTestRequests();
-                    $this->cancelMeetings();
-                    $this->updateStatus();
+                    $this->archiveAndClose();
                     break;
 
                 case self::STATE_MAINTANCE:
@@ -1405,14 +1400,6 @@ class Project extends \app\components\TActiveRecord
                 case self::STATE_HOLD:
                     $this->getProgressTasks();
                     $this->closeReleaseSheetItems();
-                    break;
-                case self::STATE_FAILED:
-                    $this->closeTasks();
-                    $this->closeMilestones();
-                    $this->closeInvoices();
-                    $this->closeReleaseSheetItems();
-                    $this->closeTestRequests();
-                    $this->cancelMeetings();
                     break;
 
                 case self::STATE_PLAN:
@@ -1425,6 +1412,29 @@ class Project extends \app\components\TActiveRecord
             // $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function archiveAndClose($close = false)
+    {
+        if ($close) {
+            $this->closeTasks();
+            $this->closeMilestones();
+            $this->closeInvoices();
+            $this->closeReleaseSheetItems();
+            $this->closeTestRequests();
+            $this->cancelMeetings();
+            $this->updateStatus();
+
+            $this->is_archived = 2;
+            $this->updateAttributes([
+                'is_archived'
+            ]);
+        } else {
+            $this->is_archived = 1;
+            $this->updateAttributes([
+                'is_archived'
+            ]);
+        }
     }
 
     public function getSubject()
