@@ -1532,7 +1532,7 @@ class Profile extends \app\components\TActiveRecord
         if (User::hasRankGreaterThan(10000)) {
             return true;
         }
-        if (\Yii::$app->user->identity->type_id == '5' && \Yii::$app->user->identity->hasRank(1000)) {
+        if (\Yii::$app->user->identity->hasAccess(1000, 'HR')) {
             return true;
         }
 

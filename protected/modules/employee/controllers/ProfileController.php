@@ -31,6 +31,7 @@ use app\modules\employee\models\Template;
 use app\modules\smtp\models\Account;
 use app\models\EmailQueue;
 use yii\helpers\Url;
+use yii\helpers\VarDumper;
 
 /**
  * ProfileController implements the CRUD actions for Profile model.
@@ -119,6 +120,8 @@ class ProfileController extends TController
                     'id' => $id
                 ]);
             }
+            echo $e->getTraceAsString();
+            exit();
         }
         $this->updateMenuItems($model);
         return $this->render('view', [
