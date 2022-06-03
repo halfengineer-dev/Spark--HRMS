@@ -834,6 +834,13 @@ class Profile extends \app\components\TActiveRecord
         return null;
     }
 
+    public function getGratuity()
+    {
+        return $this->hasMany(Gratuity::className(), [
+            'employee_id' => 'id'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];

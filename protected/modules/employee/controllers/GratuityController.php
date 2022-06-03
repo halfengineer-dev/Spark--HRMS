@@ -146,7 +146,6 @@ class GratuityController extends TController
             }
             $model->employee_id = $id;
         }
-
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'employee_id' => Profile::class
@@ -157,6 +156,29 @@ class GratuityController extends TController
         $model->from_date = ! empty($latsGratuity) ? $latsGratuity->paid_on : date('Y-m-d', strtotime($profile->created_on));
         if (! empty($profile->exit_date)) {
             $model->to_date = date('Y-m-d', strtotime($profile->exit_date));
+        }
+        $gratuity = Gratuity::find()->Where([
+            'OR',
+            [
+                'between',
+                'DATE(to_date)',
+                $model->from_date,
+                $model->to_date
+            ],
+            [
+                'between',
+                'DATE(from_date)',
+                $model->from_date,
+                $model->to_date
+            ]
+        ])
+            ->andWhere([
+            'employee_id' => $model->employee_id
+        ])
+            ->one();
+        if ($gratuity) {
+            \Yii::$app->session->setFlash('danger', 'Gratuity already added for this time period !!!');
+            return $this->redirect(Yii::$app->request->referrer);
         }
         $model->duration = $model->getDuration();
         $model->amount = $model->getAmount();

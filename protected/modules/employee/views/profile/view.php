@@ -184,6 +184,7 @@ $this->context->addPanel('Documents', 'documents', 'Document', $model /* ,null,t
 $this->context->addPanel('Educations', 'educations', 'Education', $model /* ,null,true */);
 $this->context->addPanel('Families', 'families', 'Family', $model /* ,null,true */);
 $this->context->addPanel('Fitnesses', 'fitnesses', 'Fitness', $model /* ,null,true */);
+$this->context->addPanel('Gratuity', 'gratuity', 'Gratuity', $model /* ,null,true */);
 $this->context->addPanel('HealthCards', 'healthCards', 'HealthCard', $model /* ,null,true */);
 $this->context->addPanel('Investments', 'investments', 'Investment', $model /* ,null,true */);
 $this->context->addPanel('Roasters', 'roasters', 'Roaster', $model /* ,null,true */);
