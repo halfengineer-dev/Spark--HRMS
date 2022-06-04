@@ -1250,11 +1250,11 @@ class Record extends \app\components\TActiveRecord
         ])
             ->one();
 
-        if ($leave) {
+        $total_time = (int) $this->total_time;
+
+        if ($leave && $total_time == 0) {
             $state_id = $leave->is_halfday ? self::STATE_HALFDAY : self::STATE_LEAVE;
         }
-
-        $total_time = (int) $this->total_time;
 
         if ($total_time == 0) {
             self::log(' total_time:' . $total_time);
@@ -1276,7 +1276,10 @@ class Record extends \app\components\TActiveRecord
         }
 
         $extra_payable = false;
-        if ($state_id != self::STATE_ABSENT && $roaster->is_payable) {
+        if (in_array($state_id, [
+            Record::STATE_WEEKLY_OFF,
+            Record::STATE_OFFICIAL_OFF
+        ]) && $roaster->is_payable) {
             // when weekend off or officialoff or leave
             $extra_payable = true;
         }
