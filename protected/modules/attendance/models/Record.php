@@ -1218,6 +1218,7 @@ class Record extends \app\components\TActiveRecord
 
         if ($this->isWeekendSunday() && ! $offinWeekMore) {
             $state_id = Record::STATE_WEEKLY_OFF;
+            self::log('Only if sunday off allowed STATE_WEEKLY_OFF');
         }
         if ($this->isWeekendSaturday()) {
             $state_id = Record::STATE_WEEKLY_OFF;
@@ -1227,8 +1228,9 @@ class Record extends \app\components\TActiveRecord
                     // alternate saturday case
                     $lastStaturday = $this->getPrevious(7);
                     if ($lastStaturday && ($lastStaturday->state_id == Record::STATE_WEEKLY_OFF || $lastStaturday->state_id == Record::STATE_OFFICIAL_OFF)) {
-                        // Only if saturdayoff allowed
+                        // Only if saturday off allowed
                         $state_id = self::STATE_ABSENT;
+                        self::log('Only if saturday off allowed Absent');
                     }
                 }
             }
@@ -1268,16 +1270,18 @@ class Record extends \app\components\TActiveRecord
         }
 
         $extra_payable = false;
+
+        self::log($state_id . '  :extra_payable=:' . $extra_payable);
+
         if (in_array($state_id, [
             Record::STATE_WEEKLY_OFF,
             Record::STATE_OFFICIAL_OFF
         ]) && $roaster->is_payable) {
             // when weekend off or official off
             $extra_payable = true;
-            self::log(' when weekend off or official off :$extra_payable:' . $extra_payable);
         }
 
-        // It means total_time > 0
+        self::log($state_id . '  :extra_payable=:' . $extra_payable);
 
         // / if current day is joining day than present
         if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
@@ -1285,7 +1289,7 @@ class Record extends \app\components\TActiveRecord
             self::log(' joining_date == case :' . $state_id);
             return $state_id;
         }
-
+        // It means total_time > 0
         // // mark short leave in moring hour are less than 7:30 hours
         if ($total_time >= 18900 && $total_time < 27000) {
             if ($leave) {
