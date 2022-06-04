@@ -1272,7 +1272,7 @@ class Record extends \app\components\TActiveRecord
         $extra_payable = false;
 
         self::log($state_id . '  :extra_payable=:' . $extra_payable);
-
+        self::log($state_id . '  :roaster->is_payable=:' . $roaster->is_payable);
         if (in_array($state_id, [
             Record::STATE_WEEKLY_OFF,
             Record::STATE_OFFICIAL_OFF
