@@ -1267,21 +1267,23 @@ class Record extends \app\components\TActiveRecord
             return $state_id;
         }
 
-        // It means total_time > 0
-
-        // / if current day is joining day than present
-        if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
-            $state_id = self::STATE_PRESENT;
-            return $state_id;
-        }
-
         $extra_payable = false;
         if (in_array($state_id, [
             Record::STATE_WEEKLY_OFF,
             Record::STATE_OFFICIAL_OFF
         ]) && $roaster->is_payable) {
-            // when weekend off or officialoff or leave
+            // when weekend off or official off
             $extra_payable = true;
+            self::log(' when weekend off or official off :$extra_payable:' . $extra_payable);
+        }
+
+        // It means total_time > 0
+
+        // / if current day is joining day than present
+        if (strtotime($this->day) == strtotime($this->user->profile->joining_date)) {
+            $state_id = self::STATE_PRESENT;
+            self::log(' joining_date == case :' . $state_id);
+            return $state_id;
         }
 
         // // mark short leave in moring hour are less than 7:30 hours
@@ -1291,7 +1293,6 @@ class Record extends \app\components\TActiveRecord
             } else {
                 $state_id = $extra_payable ? self::STATE_EPH : self::STATE_UNAPPROVED_HD;
             }
-            return $state_id;
         } // /// if working hours are greater than 7:30 than and less than 9:30 than short leave
         elseif ($total_time >= 27000 && $total_time < 34200) {
 
@@ -1304,11 +1305,12 @@ class Record extends \app\components\TActiveRecord
             $state_id = $extra_payable ? self::STATE_EXTRA_PAYABLE : self::STATE_PRESENT;
         }
 
-        // / mark absent in moring hour are less than 5:15 hours
+        // / mark absent in morning hour are less than 5:15 hours
         if ($total_time < 18900 && $extra_payable == false) {
             $state_id = self::STATE_ABSENT;
+            self::log(' mark absent in morning hour are less than 5:15 hours:' . $state_id);
         }
-
+        self::log(' final:' . $state_id);
         return $state_id;
     }
 
