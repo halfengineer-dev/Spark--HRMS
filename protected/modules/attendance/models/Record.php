@@ -842,6 +842,7 @@ class Record extends \app\components\TActiveRecord
         if ($rating > 0 && $rating <= 3) {
             $roaster->no_saturday_working = 4;
             $roaster->is_payable = false;
+            self::log(':roster changed due to ratings:' . $roaster->is_payable);
         }
         return $roaster;
     }
@@ -1271,14 +1272,15 @@ class Record extends \app\components\TActiveRecord
 
         $extra_payable = false;
 
-        self::log($state_id . '  :extra_payable=:' . $extra_payable);
         self::log($state_id . '  :roaster->is_payable=:' . $roaster->is_payable);
+
         if (in_array($state_id, [
             Record::STATE_WEEKLY_OFF,
             Record::STATE_OFFICIAL_OFF
         ]) && $roaster->is_payable) {
             // when weekend off or official off
             $extra_payable = true;
+            self::log($state_id . '  :when weekend off or official off=:' . $extra_payable);
         }
 
         self::log($state_id . '  :extra_payable=:' . $extra_payable);
