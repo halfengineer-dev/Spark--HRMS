@@ -51,7 +51,12 @@ use yii\helpers\Html;
                     'changeYear' => true
                 ]
             ])?>
-</div>
+	</div>
+  	<div class="col-md-4 ">
+      	<p ><strong>Basic Pay : </strong><?=$model->basic?></p>
+       	<p><strong>Job Tenure : </strong> <?="$model->duration Year"?></p>
+       	<p><strong>Calculation : </strong> <?="($model->basic * $model->duration * 15) / 26"?></p>
+	</div>
 	<div class="col-md-12 text-center">
  	 <?=Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'gratuity-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'])?>
 </div>
