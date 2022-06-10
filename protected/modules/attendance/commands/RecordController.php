@@ -49,9 +49,21 @@ class RecordController extends TConsoleController
 
         self::log(__FUNCTION__ . ' command  :' . $date);
         // sync for yesterday as well
-        $previousDay = date('Y-m-d', strtotime('-1 day ', strtotime($date)));
+
         Record::sync($previousDay);
         Record::sync($date);
+    }
+
+    /**
+     * Sync from last
+     */
+    public function actionSyncFromLast()
+    {
+        $date = $this->date != null ? $this->date : date('Y-m-d');
+
+        self::log(__FUNCTION__ . ' command  :' . $date);
+        // sync for yesterday as well
+        Record::syncFromLast($date);
     }
 
     /**
@@ -71,6 +83,33 @@ class RecordController extends TConsoleController
         self::log($active_user . ' :actionSyncUser  :' . $date);
 
         Record::syncUser($active_user, $date);
+    }
+
+    /**
+     * Sync month attendance
+     *
+     * @param string $ym
+     * @example php console attendance/record/sync-month 2022-04
+     */
+    public function actionSyncUserMonth($ym = null, $user = null)
+    {
+        $today = date('Y-m-d');
+        if ($ym == null) {
+            $ym = date('Y-m');
+        }
+        $active_user = User::findOne($user);
+
+        self::log($active_user . ' :actionSyncUserMonth  :' . $ym);
+
+        for ($i = 1; $i <= 31; $i ++) {
+            $date = sprintf("%s-%02d", $ym, $i);
+            self::log("Updating Attendence for date :" . $date);
+            if ($date == $today) {
+                break;
+            }
+            Record::syncUser($active_user, $date);
+        }
+        self::log("Updated Attendence for month :" . $ym);
     }
 
     /**
@@ -272,13 +311,14 @@ class RecordController extends TConsoleController
      *            = 2022-05 default : date('Y-m')
      * @example php console attendance/record/unlock-month 2022-04
      */
-    public function actionUnlockMonth($ym = null)
+    public function actionUnlockMonth($ym = null, $user = null)
     {
         if ($ym == null) {
             $ym = date('Y-m');
         }
-        self::log(__FUNCTION__ . ' UnLocking month Attendance' . $ym);
-        Record::lockUnlockMonth($ym, Record::IS_NOT_VERIFED);
+
+        self::log($user . ' UnLocking month Attendance' . $ym);
+        Record::lockUnlockMonth($ym, Record::IS_NOT_VERIFED, $user);
     }
 
     /**

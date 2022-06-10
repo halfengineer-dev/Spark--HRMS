@@ -561,9 +561,9 @@ class Record extends \app\components\TActiveRecord
 
         $hin = date('G', $in_time);
 
-        if ($hin > 18 && $hin < 21 || $roaster->working_in_night_shift) {
+        if ($hin >= 18 && $hin < 21 || $roaster->working_in_night_shift) {
             $this->shift_type_id = self::SHIFT_TYPE_NIGHT;
-        } else if ($hin > 12 && $hin < 14) {
+        } else if ($hin >= 12 && $hin < 14) {
             $this->shift_type_id = self::SHIFT_TYPE_EVENING;
         }
 
@@ -978,7 +978,6 @@ class Record extends \app\components\TActiveRecord
                 $attendence->state_id = $attendence->updateAttendanceState();
 
                 // Lets mark weekend absent
-                // Disabled for now
                 if ($attendence->state_id == Record::STATE_ABSENT && $attendence->dayName() == 'Monday') {
                     self::log(" :Mark Weekend   : " . $attendence->getState());
                     $sunday = $attendence->getPrevious(1); // 'Sunday'
@@ -1240,6 +1239,14 @@ class Record extends \app\components\TActiveRecord
                 $state_id = self::STATE_ABSENT;
             }
             $state_id = $offinWeekMore ? self::STATE_ABSENT : $state_id;
+        }
+
+        if (! $roaster->is_attendance_required) {
+            if ($state_id == self::STATE_ABSENT) {
+                $state_id = self::STATE_PRESENT;
+            }
+            self::log(' is_attendance_required == case :' . $state_id);
+            return $state_id;
         }
 
         $leave = LeaveRequest::find()->cache()
@@ -1611,14 +1618,18 @@ class Record extends \app\components\TActiveRecord
         }
     }
 
-    public static function lockUnlockMonth($ym, $verified)
+    public static function lockUnlockMonth($ym, $verified, $user_id = null)
     {
         $records = Record::find()->where([
             'is_verified' => $verified ? Record::IS_NOT_VERIFED : Record::IS_VERIFIED
-        ])->andWhere([
+        ])
+            ->andWhere([
             'like',
             'day',
             $ym
+        ])
+            ->andFilterWhere([
+            'user_id' => $user_id
         ]);
 
         self::log('updating Record for user ' . $records->count());
@@ -1689,5 +1700,28 @@ class Record extends \app\components\TActiveRecord
             ->orderBy('created_on ASC')
             ->one();
         return ($event) ? $event->time : null;
+    }
+
+    public static function syncFromLast($date, $previousDay = null)
+    {
+        $attendenceQuery = Record::find()->where([
+            'day' => $date
+        ]);
+
+        foreach ($attendenceQuery->each() as $record) {
+            self::log($record . '  Attendance original:' . $record->total_time);
+            $last = $record->getPrevious();
+            if ($last ) {
+                self::log($record . '  Attendance Last:' . $last->total_time);
+                $record->total_time = $last->total_time;
+                $record->state_id = $record->updateAttendanceState();
+                $record->updateAttributes([
+                    'out_time',
+                    'total_time',
+                    'state_id'
+                ]);
+                self::log($record . '  Attendance final:' . $record->total_time);
+            }
+        }
     }
 }
