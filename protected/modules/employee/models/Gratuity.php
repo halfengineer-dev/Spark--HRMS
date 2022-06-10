@@ -498,8 +498,9 @@ class Gratuity extends \app\components\TActiveRecord
         if ($transfer) {
             $this->state_id = self::STATE_COMPLETED;
             $comment = "Final Gratuity amount : " . $transfer->amount . " transfered to bank :" . $transfer->bank_account;
-            $this->updateHistory($comment);
+
             if ($this->save()) {
+                $this->updateHistory($comment);
                 return true;
             }
         }
@@ -511,65 +512,58 @@ class Gratuity extends \app\components\TActiveRecord
         if ($month == null) {
             $month = date('Y-m');
         }
-        $transaction = Yii::$app->db->beginTransaction();
-        try {
-            $company = $this->employee->company;
-            $transfer = Transfer::find()->where([
-                'month' => $month,
-                'due_on' => date('Y-m-d'),
-                'company_id' => $company->id
-            ])->one();
-            if (empty($transfer)) {
-                $transfer = new Transfer();
-                $transfer->title = $company . ':Gratuity Transfer :' . $month;
-                $transfer->month = $month;
-                $transfer->due_on = date('Y-m-d');
-                $transfer->state_id = Transfer::STATE_INIT;
-                $transfer->company_id = $company->id;
-                $transfer->save();
-            }
-            $salarySheet = new SalarySheet();
-            $salarySheet->loadDefaultValues();
-            $salarySheet->employee_id = $this->employee_id;
-            $salarySheet->gratuity = $this->amount;
-            $salarySheet->state_id = 1;
-            $salarySheet->ctc = 0;
-            $salarySheet->basic = 0;
-            $salarySheet->month = $month;
-            if ($salarySheet->save()) {
-                self::log('TransferItem : new');
-                $model = new TransferItem();
-                $model->loadDefaultValues();
-                $model->month = $month;
 
-                $model->state_id = TransferItem::STATE_PENDING;
-                $model->employee_id = $this->employee_id;
-
-                $model->transfer_id = $transfer->id;
-                $model->amount = $this->amount;
-                $model->type_id = 1;
-                $bank = $this->employee->getActiveBank();
-                if ($bank == null) {
-                    \Yii::$app->session->setFlash('danger', 'Bank detail is missing');
-                    return null;
-                }
-                $model->bank_account = $bank->account;
-                $model->bank_ifsc = $bank->getIFSC();
-                $model->salary_sheet_id = $salarySheet->id;
-                if (! $model->save()) {
-                    \Yii::$app->session->setFlash('danger', $model->getErrorsString());
-                    return false;
-                }
-                $transaction->commit();
-                return $model;
-            } else {
-                \Yii::$app->session->setFlash('danger', $salarySheet->getErrorsString());
-                return false;
-            }
-        } catch (Exception $e) {
-            $transaction->rollBack();
-            return false;
+        $company = $this->employee->company;
+        $transfer = Transfer::find()->where([
+            'month' => $month,
+            'due_on' => date('Y-m-d'),
+            'company_id' => $company->id
+        ])->one();
+        if (empty($transfer)) {
+            $transfer = new Transfer();
+            $transfer->title = $company . ':Gratuity Transfer :' . $month;
+            $transfer->month = $month;
+            $transfer->due_on = date('Y-m-d');
+            $transfer->state_id = Transfer::STATE_INIT;
+            $transfer->company_id = $company->id;
+            $transfer->save();
         }
+        $salarySheet = new SalarySheet();
+        $salarySheet->loadDefaultValues();
+        $salarySheet->employee_id = $this->employee_id;
+        $salarySheet->gratuity = $this->amount;
+        $salarySheet->state_id = 1;
+        $salarySheet->ctc = 0;
+        $salarySheet->basic = 0;
+        $salarySheet->month = $month;
+        if (! $salarySheet->save()) {
+            self::log('SalarySheet not saved');
+            return null;
+        }
+        self::log('TransferItem : new');
+        $model = new TransferItem();
+        $model->loadDefaultValues();
+        $model->month = $month;
+
+        $model->state_id = TransferItem::STATE_PENDING;
+        $model->employee_id = $this->employee_id;
+
+        $model->transfer_id = $transfer->id;
+        $model->amount = $this->amount;
+        $model->type_id = 1;
+        $bank = $this->employee->getActiveBank();
+        if ($bank == null) {
+            self::log('Bank detail is missing');
+            return null;
+        }
+        $model->bank_account = $bank->account;
+        $model->bank_ifsc = $bank->getIFSC();
+        $model->salary_sheet_id = $salarySheet->id;
+        if (! $model->save()) {
+            self::log('Bank detail is missing');
+            return null;
+        }
+        return $model;
     }
 
     public function getAmount()

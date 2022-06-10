@@ -37,8 +37,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 			</header>
 		<div class="card-body">
 			<div class="content-section clearfix">
-			<input type="button" class="btn btn-info pull-right"
-					value="Process Gratuity Payment" id="gratuity-btn">
+			
 					<?php
 
     echo $this->render('_grid', [
@@ -50,12 +49,4 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		</div>
 	</div>
 </div>
-<script>
 
-$('#gratuity-btn').click(function(){
-    var keys = $('#gratuity-grid-view').yiiGridView('getSelectedRows');
-    $.post("<?=Url::toRoute(['process-gratuity']);?>", {ids: keys}, function(result){
-       window.location.reload();
-    });
-});
-</script>

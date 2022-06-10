@@ -86,30 +86,19 @@ class GratuityController extends TController
         ]);
     }
 
-    public function actionProcessGratuity($id = null)
+    public function actionProcessGratuity($id)
     {
-        if ($id == null) {
-            $post = \yii::$app->request->post();
-            if (! empty($post) && isset($post['ids'])) {
-                if (is_array($post['ids'])) {
-                    $model = Gratuity::findOne($post['ids']);
-                    $model->settlement();
-                }
-                return false;
-            }
-        } else {
-            $model = Gratuity::findOne($id);
-            if ($model->state_id != Gratuity::STATE_APPROVED) {
-                \Yii::$app->session->setFlash('danger', 'Gratuity Not Approved !!!');
-                return $this->redirect(Yii::$app->request->referrer);
-            }
-            if ($model->settlement()) {
-                \Yii::$app->session->setFlash('danger', 'Gratuity Processed Successfully !!!');
-            } else {
-                \Yii::$app->session->setFlash('warning', 'Gratuity Not Processed !!!');
-            }
+        $model = $this->findModel($id);
+        if ($model->state_id != Gratuity::STATE_APPROVED) {
+            \Yii::$app->session->setFlash('danger', 'Gratuity Not Approved !!!');
             return $this->redirect(Yii::$app->request->referrer);
         }
+        if ($model->settlement()) {
+            \Yii::$app->session->setFlash('danger', 'Gratuity Processed Successfully !!!');
+        } else {
+            \Yii::$app->session->setFlash('warning', 'Gratuity Not Processed !!!');
+        }
+        return $this->redirect(Yii::$app->request->referrer);
     }
 
     /**
@@ -400,9 +389,7 @@ class GratuityController extends TController
                         $this->menu['gratuity'] = [
                             'label' => '<span class="glyphicon glyphicon-refresh">Gratuity payment</span>',
                             'title' => Yii::t('app', 'Gratuity payment'),
-                            'url' => $model->getUrl('process-gratuity', [
-                                'id' => $model->id
-                            ])
+                            'url' => $model->getUrl('process-gratuity')
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['clone'] = [
