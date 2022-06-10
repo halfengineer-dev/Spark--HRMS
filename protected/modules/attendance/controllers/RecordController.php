@@ -196,8 +196,11 @@ class RecordController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            $model->roaster_id = ! empty($model->user->profile->getCurrentRoaster()) ? $model->user->profile->getCurrentRoaster()->id : null;
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems();
         return $this->render('add', [
