@@ -36,6 +36,7 @@ use app\modules\company\models\Company;
  * @property string $out_time
  * @property integer $total_time
  * @property integer $actual_time
+ * @property integer $roaster_id
  * @property integer $is_verified
  * @property integer $shift_type_id
  * @property string $created_on
@@ -223,6 +224,15 @@ class Record extends \app\components\TActiveRecord
         return ArrayHelper::map(Company::findActive()->all(), 'id', 'title');
     }
 
+    public function getUserWorkingHours()
+    {
+        $roaster = $this->userRoaster;
+        if ($roaster) {
+            return date("h:i A", strtotime($roaster->start_time)) . ' - ' . date("h:i A", strtotime($roaster->end_time));
+        }
+        return false;
+    }
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -284,7 +294,8 @@ class Record extends \app\components\TActiveRecord
                     'shift_type_id',
                     'created_by_id',
                     'in_count',
-                    'out_count'
+                    'out_count',
+                    'roaster_id'
                 ],
                 'integer'
             ],
@@ -368,6 +379,7 @@ class Record extends \app\components\TActiveRecord
             'out_count' => Yii::t('app', 'Out Count'),
             'total_time' => Yii::t('app', 'Total Time'),
             'actual_time' => Yii::t('app', 'Actual Time'),
+            'roaster_id' => Yii::t('app', 'Roaster'),
             'is_verified' => Yii::t('app', 'Is Verified'),
             'shift_type_id' => Yii::t('app', 'Shift Type'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -394,6 +406,13 @@ class Record extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'user_id'
+        ])->cache();
+    }
+
+    public function getUserRoaster()
+    {
+        return $this->hasOne(Roaster::className(), [
+            'id' => 'roaster_id'
         ])->cache();
     }
 
@@ -472,6 +491,7 @@ class Record extends \app\components\TActiveRecord
         $json['out_count'] = $this->out_count;
         $json['total_time'] = $this->total_time;
         $json['actual_time'] = $this->actual_time;
+        $json['roaster_id'] = $this->roaster_id;
         $json['is_verified'] = $this->is_verified;
         $json['shift_type_id'] = $this->shift_type_id;
         $json['created_on'] = $this->created_on;

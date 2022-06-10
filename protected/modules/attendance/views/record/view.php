@@ -20,7 +20,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 
 		<div class="record-view">
-			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
+			<?php
+
+echo BasePageHeader::widget([
+    'model' => $model
+]);
+?>
         </div>
 	</div>
 
@@ -39,7 +44,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('user_id')
             ],
-           
+
             /* [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -67,6 +72,14 @@ $this->params['breadcrumbs'][] = (string) $model;
                     return $data->getActualWorkingHours();
                 }
             ],
+            [
+                'attribute' => 'roaster_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getUserWorkingHours();
+                }
+            ],
+
             [
                 'attribute' => 'shift_type_id',
                 'value' => $model->getShiftType()
@@ -143,8 +156,13 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	
-<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+
+<?php
+
+echo CommentsWidget::widget([
+    'model' => $model
+]);
+?>
 
 </div>
 <?php
