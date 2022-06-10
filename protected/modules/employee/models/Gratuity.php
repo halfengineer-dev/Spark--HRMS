@@ -550,15 +550,21 @@ class Gratuity extends \app\components\TActiveRecord
                 $model->type_id = 1;
                 $bank = $this->employee->getActiveBank();
                 if ($bank == null) {
+                    \Yii::$app->session->setFlash('danger', 'Bank detail is missing');
                     return null;
                 }
                 $model->bank_account = $bank->account;
                 $model->bank_ifsc = $bank->getIFSC();
                 $model->salary_sheet_id = $salarySheet->id;
-                if ($model->save()) {
-                    $transaction->commit();
-                    return $model;
+                if (! $model->save()) {
+                    \Yii::$app->session->setFlash('danger', $model->getErrorsString());
+                    return false;
                 }
+                $transaction->commit();
+                return $model;
+            } else {
+                \Yii::$app->session->setFlash('danger', $salarySheet->getErrorsString());
+                return false;
             }
         } catch (Exception $e) {
             $transaction->rollBack();
