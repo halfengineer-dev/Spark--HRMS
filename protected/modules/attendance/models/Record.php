@@ -994,45 +994,7 @@ class Record extends \app\components\TActiveRecord
             $attendence->save();
         } else {
 
-            if ($attendence->type_id == self::TYPE_MANUAL || $attendence->is_verified) {
-                self::log("MANUAL or Verified so skipping  user :$active_user  Attandance date: " . $date);
-                $attendence->updateShiftType();
-            } else {
-                $attendence->getInTimeOptions();
-                $attendence->getOutTimeOptions();
-                $attendence->getTotalTime();
-                $attendence->getActualTime();
-                $attendence->updateShiftType();
-                $attendence->state_id = $attendence->updateAttendanceState();
-
-                // Lets mark weekend absent
-                if ($attendence->state_id == Record::STATE_ABSENT && $attendence->dayName() == 'Monday') {
-                    self::log(" :Mark Weekend   : " . $attendence->getState());
-                    $sunday = $attendence->getPrevious(1); // 'Sunday'
-                    if ($sunday != null) {
-
-                        self::log($sunday . " :Sunday Attandance : " . $sunday->getState());
-
-                        if ($sunday->state_id == Record::STATE_WEEKLY_OFF) {
-                            // update
-                            $sunday->state_id = Record::STATE_ABSENT;
-                            $sunday->save();
-                        }
-                    }
-                    $saturday = $attendence->getPrevious(2); // 'Saturday'
-                    if ($saturday != null) {
-
-                        self::log($saturday . " :Saturday Attandance : " . $saturday->getState());
-
-                        if ($saturday->state_id == Record::STATE_WEEKLY_OFF) {
-                            // update
-                            $saturday->state_id = Record::STATE_ABSENT;
-                            $saturday->save();
-                        }
-                    }
-                }
-            }
-            $attendence->save();
+            $attendence->syncUserAttendance();
         }
 
         self::log($attendence . ": Checking Attandance state: " . $attendence->getState());
@@ -1040,17 +1002,45 @@ class Record extends \app\components\TActiveRecord
 
     public function syncUserAttendance()
     {
-        if ($this->type_id != self::TYPE_MANUAL && ! $this->is_verified) {
-
+        if ($this->type_id == self::TYPE_MANUAL || $this->is_verified) {
+            self::log("MANUAL or Verified so skipping  Attandance date: " . $this);
+            $this->updateShiftType();
+        } else {
             $this->getInTimeOptions();
             $this->getOutTimeOptions();
             $this->getTotalTime();
-
+            $this->getActualTime();
+            $this->updateShiftType();
             $this->state_id = $this->updateAttendanceState();
 
-            $this->save();
+            // Lets mark weekend absent
+            if ($this->state_id == Record::STATE_ABSENT && $this->dayName() == 'Monday') {
+                self::log(" :Mark Weekend   : " . $this->getState());
+                $sunday = $this->getPrevious(1); // 'Sunday'
+                if ($sunday != null) {
+
+                    self::log($sunday . " :Sunday Attandance : " . $sunday->getState());
+
+                    if ($sunday->state_id == Record::STATE_WEEKLY_OFF) {
+                        // update
+                        $sunday->state_id = Record::STATE_ABSENT;
+                        $sunday->save();
+                    }
+                }
+                $saturday = $this->getPrevious(2); // 'Saturday'
+                if ($saturday != null) {
+
+                    self::log($saturday . " :Saturday Attandance : " . $saturday->getState());
+
+                    if ($saturday->state_id == Record::STATE_WEEKLY_OFF) {
+                        // update
+                        $saturday->state_id = Record::STATE_ABSENT;
+                        $saturday->save();
+                    }
+                }
+            }
         }
-        return $this;
+        return $this->save();
     }
 
     public static function getRecordCount($userId, $state, $date)
