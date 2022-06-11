@@ -251,7 +251,10 @@ class Record extends \app\components\TActiveRecord
             if (empty($this->actual_time)) {
                 $this->actual_time = 0;
             }
-        } else {}
+        }
+        if (empty($this->roaster_id)) {
+            $this->roaster_id = $this->user->profile->getCurrentRoaster()->id;
+        }
         return parent::beforeValidate();
     }
 
@@ -579,6 +582,8 @@ class Record extends \app\components\TActiveRecord
 
         $in_time = strtotime($roaster->start_time);
 
+        Yii::debug('Roaster timings: in_time: ' . $in_time);
+
         $hin = date('G', $in_time);
 
         if ($hin >= 18 && $hin < 21 || $roaster->working_in_night_shift) {
@@ -852,10 +857,13 @@ class Record extends \app\components\TActiveRecord
 
     public function getRoaster()
     {
-        $roaster = $this->user->profile->getCurrentRoaster();
-        if (empty($roaster) && $this->user->isActive()) {
+        $roaster = $this->userRoaster;
+        if ($roaster == null) {
+            $roaster = $this->user->profile->getCurrentRoaster();
+            if (empty($roaster) && $this->user->isActive()) {
 
-            $roaster = Roaster::add($this->user);
+                $roaster = Roaster::add($this->user);
+            }
         }
         $rating = $this->user->getLatestRating();
 
@@ -1731,7 +1739,7 @@ class Record extends \app\components\TActiveRecord
         foreach ($attendenceQuery->each() as $record) {
             self::log($record . '  Attendance original:' . $record->total_time);
             $last = $record->getPrevious();
-            if ($last ) {
+            if ($last) {
                 self::log($record . '  Attendance Last:' . $last->total_time);
                 $record->total_time = $last->total_time;
                 $record->state_id = $record->updateAttendanceState();
