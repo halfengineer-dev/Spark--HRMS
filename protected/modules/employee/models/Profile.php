@@ -22,6 +22,7 @@ use app\modules\ytd\models\Investment;
 use Yii;
 use yii\helpers\Url;
 use app\models\EmailQueue;
+use app\modules\calling\models\Log;
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -206,6 +207,13 @@ class Profile extends \app\components\TActiveRecord
     public static function getCompanyOptions()
     {
         return self::listData(Company::findActive()->all());
+    }
+
+    public function getCallHistory()
+    {
+        return Log::find()->where([
+            'to_mobile' => $this->contact_no
+        ])->cache(10);
     }
 
     public function beforeValidate()

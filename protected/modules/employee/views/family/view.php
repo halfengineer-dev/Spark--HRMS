@@ -23,7 +23,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 
 		<div class="family-view">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php
+
+echo \app\components\PageHeader::widget([
+    'model' => $model
+]);
+?>
 
 
 
@@ -34,7 +39,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'family-detail-view',
         'model' => $model,
         'attributes' => [
@@ -44,7 +49,7 @@ echo \app\components\TDetailView::widget([
                 'attribute' => 'relation',
                 'value' => $model->getFamilyRelation()
             ],
-            'contact',
+            'contact:clickToCall',
             'address',
             'emergency:boolean',
             [
@@ -68,11 +73,6 @@ echo \app\components\TDetailView::widget([
             ]
         ]
     ])?>
-
-
-<?php  ?>
-
-
 		<?php
 
 echo UserAction::widget([
@@ -93,8 +93,8 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */
-);
+$this->context->addPanel('Call History', 'callHistory', 'Log', $model, null, false);
+$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
 ?>
@@ -104,6 +104,11 @@ $this->context->endPanel();
 
 
 
-<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+<?php
+
+echo CommentsWidget::widget([
+    'model' => $model
+]);
+?>
 
 </div>

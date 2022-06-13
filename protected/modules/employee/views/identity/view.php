@@ -23,7 +23,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 
 		<div class="identity-view card-body">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php
+
+echo \app\components\PageHeader::widget([
+    'model' => $model
+]);
+?>
 
 
 
@@ -34,13 +39,13 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'identity-detail-view',
         'model' => $model,
         'attributes' => [
             'id',
             // 'adhaar_number',
-            'contact_no',
+            'contact_no:clickToCall',
             'passport_no',
             'pan_number',
             'epf_number',
@@ -66,13 +71,7 @@ echo \app\components\TDetailView::widget([
             ]
         ]
     ])?>
-
-
-<?php  ?>
-
-
 		<?php
-
 echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
@@ -91,6 +90,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
+$this->context->addPanel('Call History', 'callHistory', 'Log', $model, null, false);
 $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();
@@ -100,6 +100,11 @@ $this->context->endPanel();
 	</div>
 
 
-		<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+		<?php
+
+echo CommentsWidget::widget([
+    'model' => $model
+]);
+?>
 
 </div>
