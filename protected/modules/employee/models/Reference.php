@@ -13,6 +13,7 @@ namespace app\modules\employee\models;
 
 use app\models\User;
 use Yii;
+use app\modules\calling\models\Log;
 
 /**
  * This is the model class for table "tbl_employee_reference".
@@ -98,6 +99,13 @@ class Reference extends \app\components\TActiveRecord
     public static function getEmployeeOptions()
     {
         return self::listData(Profile::findActive()->all());
+    }
+
+    public function getCallHistory()
+    {
+        return Log::find()->where([
+            'to_mobile' => $this->contact
+        ])->cache(10);
     }
 
     public function beforeValidate()
@@ -405,7 +413,7 @@ class Reference extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {

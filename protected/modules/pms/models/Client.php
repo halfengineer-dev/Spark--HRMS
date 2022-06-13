@@ -26,6 +26,7 @@ use yii\data\ActiveDataProvider;
 use yii\db\Expression;
 use yii\helpers\StringHelper;
 use borales\extensions\phoneInput\PhoneInputValidator;
+use app\modules\calling\models\Log;
 
 /**
  * This is the model class for table "tbl_pms_client".
@@ -973,5 +974,12 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             'joinCallLink' => 'Video Call URL',
             'actions' => 'Actions links such as a Yes/No'
         ];
+    }
+
+    public function getCallHistory()
+    {
+        return Log::find()->where([
+            'to_mobile' => $this->phone
+        ])->cache(10);
     }
 }

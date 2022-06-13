@@ -13,6 +13,7 @@ namespace app\modules\finance\models;
 
 use app\models\User;
 use Yii;
+use app\modules\calling\models\Log;
 
 /**
  * This is the model class for table "tbl_finance_vendor".
@@ -315,6 +316,13 @@ class Vendor extends \app\components\TActiveRecord
         return $this->hasMany(Expense::className(), [
             'vendor_id' => 'id'
         ]);
+    }
+
+    public function getCallHistory()
+    {
+        return Log::find()->where([
+            'to_mobile' => $this->contact_no
+        ])->cache(10);
     }
 
     public static function getHasManyRelations()

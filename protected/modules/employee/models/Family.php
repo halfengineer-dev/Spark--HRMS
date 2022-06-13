@@ -13,6 +13,7 @@ namespace app\modules\employee\models;
 
 use app\models\User;
 use Yii;
+use app\modules\calling\models\Log;
 
 /**
  * This is the model class for table "tbl_employee_family".
@@ -303,6 +304,13 @@ class Family extends \app\components\TActiveRecord
         return $relations;
     }
 
+    public function getCallHistory()
+    {
+        return Log::find()->where([
+            'to_mobile' => $this->contact
+        ])->cache(10);
+    }
+
     public static function getHasOneRelations()
     {
         $relations = [];
@@ -432,7 +440,7 @@ class Family extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {

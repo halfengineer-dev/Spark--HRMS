@@ -20,7 +20,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class="card">
 		<div class="vendor-view">
-         <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+         <?php
+
+        echo \app\components\PageHeader::widget([
+            'model' => $model
+        ]);
+        ?>
       </div>
 	</div>
 	<div class="card">
@@ -34,7 +39,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'id',
             /*'title',*/
             'full_name',
-                'contact_no',
+                'contact_no:clickToCall',
                 'email:email',
             /*'description:html',*/
             'bank_account',
@@ -57,18 +62,21 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ]
             ]
         ])?>
-         <?php  echo $model->description;?>
-        
+         <?php
+
+        echo $model->description;
+        ?>
+
       </div>
 	</div>
 	 <?php
 
-        echo UserAction::widget([
-            'model' => $model,
-            'attribute' => 'state_id',
-            'states' => $model->getStateOptions()
-        ]);
-        ?>
+echo UserAction::widget([
+    'model' => $model,
+    'attribute' => 'state_id',
+    'states' => $model->getStateOptions()
+]);
+?>
 	<div class="card">
 		<div class="card-body">
 			<div class="vendor-panel">
@@ -76,11 +84,17 @@ $this->params['breadcrumbs'][] = (string) $model;
             $this->context->startPanel();
             $this->context->addPanel('Transactions', 'transactions', 'Transaction', $model /* ,null,true */);
             $this->context->addPanel('Expenses', 'expenses', 'Expense', $model /* ,null,true */);
+            $this->context->addPanel('Call History', 'callHistory', 'Log', $model, null, false);
             $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
          </div>
 		</div>
 	</div>
-      <?php echo CommentsWidget::widget(['model'=>$model]); ?>
+      <?php
+
+    echo CommentsWidget::widget([
+        'model' => $model
+    ]);
+    ?>
 </div>
