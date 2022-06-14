@@ -525,6 +525,8 @@ class Milestone extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
+        parent::afterSave($insert, $changedAttributes);
+
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             $subject = $this->getSubject();
@@ -550,7 +552,6 @@ class Milestone extends \app\components\TActiveRecord
             'subject' => $insert ? 'Created: ' . $this : 'Modified: ' . $this,
             'html' => $this->getChangedContent($changedAttributes) . '<br>' . $this->linkify(null, true)
         ]);
-        return parent::afterSave($insert, $changedAttributes);
     }
 
     public function getSubject()
