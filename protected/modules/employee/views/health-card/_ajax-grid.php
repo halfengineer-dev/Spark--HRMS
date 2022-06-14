@@ -26,6 +26,7 @@ if (! empty($menu))
         'id' => 'health-card-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => true, 
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
