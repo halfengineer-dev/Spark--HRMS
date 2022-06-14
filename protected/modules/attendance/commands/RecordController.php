@@ -49,7 +49,7 @@ class RecordController extends TConsoleController
 
         self::log(__FUNCTION__ . ' command  :' . $date);
         // sync for yesterday as well
-
+        $previousDay = date('Y-m-d', strtotime('-1 day ', strtotime($date)));
         Record::sync($previousDay);
         Record::sync($date);
     }
