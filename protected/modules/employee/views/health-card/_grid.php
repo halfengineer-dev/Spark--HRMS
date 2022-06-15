@@ -15,13 +15,21 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php Pjax::begin(['id'=>'health-card-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php
+
+Pjax::begin([
+    'id' => 'health-card-pjax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
     echo TGridView::widget([
         'id' => 'health-card-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => true,
         'columns' => [
             'id',
             'card',
@@ -59,4 +67,7 @@ use yii\widgets\Pjax;
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
+<?php
+
+Pjax::end();
+?>
