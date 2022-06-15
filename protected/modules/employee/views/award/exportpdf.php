@@ -1,4 +1,5 @@
 <?php
+use yii\helpers\Html;
 
 ?>
 <!DOCTYPE HTML>
@@ -44,10 +45,10 @@
                                                             <tr>
                                                                <td><img src="<?php
 
-echo $this->theme->getUrl('img/pdf-img/10_years.svg')?>" width="90" alt="year logo"></td>
+                                                            echo $this->theme->getUrl('img/pdf-img/10_years.svg')?>" width="90" alt="year logo"></td>
                                                                <td align="right"><img src="<?php
 
-echo $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="company logo"></td>
+                                                            echo $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="company logo"></td>
                                                             </tr>
                                                          </tbody>
                                                       </table>
@@ -57,6 +58,12 @@ echo $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="company logo"></
                                                 <!---------- body content tr start---------------->
                                                 <tr>
                                                    <td align="center">
+                                                    <?php
+                                                    echo Html::img($model->employee->user->getImageUrl(250), [
+                                                        'class' => 'img-fluid',
+                                                        'alt' => $model->employee->user,
+                                                        'width' => '15%'
+                                                    ])?>
                                                       <p style="font-family: z003;color: #ff0000;text-align: center;font-size: 65px;margin: 0;"><?=$msg['title']?></p>
                                                       <br>
                                                       <br>
@@ -140,16 +147,16 @@ echo $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="company logo"></
                                                                         <tr>
                                                                            <td><img src="<?php
 
-echo $this->theme->getUrl('img/pdf-img/iso9001.png')?> " alt="iso-9001"></td>
+                                                                        echo $this->theme->getUrl('img/pdf-img/iso9001.png')?> " alt="iso-9001"></td>
                                                                            <td><img src="<?php
 
-echo $this->theme->getUrl('img/pdf-img/iso27001.png')?>" alt="iso-27001"></td>
+                                                                        echo $this->theme->getUrl('img/pdf-img/iso27001.png')?>" alt="iso-27001"></td>
                                                                            <td><img src="<?php
 
-echo $this->theme->getUrl('img/pdf-img/nasscom.png')?>" alt="nasscom"></td>
+                                                                        echo $this->theme->getUrl('img/pdf-img/nasscom.png')?>" alt="nasscom"></td>
                                                                            <td><img src="<?php
 
-echo $this->theme->getUrl('img/pdf-img/cii.png')?>" alt="cii"></td>
+                                                                        echo $this->theme->getUrl('img/pdf-img/cii.png')?>" alt="cii"></td>
                                                                         </tr>
                                                                         <tr>
                                                                         </tr>
