@@ -59,11 +59,14 @@ use yii\helpers\Html;
                                                 <tr>
                                                    <td align="center">
                                                     <?php
-                                                    echo Html::img($model->employee->user->getImageUrl(250), [
-                                                        'class' => 'img-fluid',
-                                                        'alt' => $model->employee->user,
-                                                        'width' => '15%'
-                                                    ])?>
+                                                    if (! empty($model->employee->profile_image)) {
+                                                        echo Html::img($model->employee->user->getImageUrl(250), [
+                                                            'class' => 'img-fluid',
+                                                            'alt' => $model->employee->user,
+                                                            'width' => '15%'
+                                                        ]);
+                                                    }
+                                                    ?>
                                                       <p style="font-family: z003;color: #ff0000;text-align: center;font-size: 65px;margin: 0;"><?=$msg['title']?></p>
                                                       <br>
                                                       <br>
