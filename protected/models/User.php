@@ -3471,4 +3471,26 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return null;
     }
+
+    public function getProfileImagePath()
+    {
+        $image = $this->profile->profileImage;
+
+        if ($image != null) {
+            $file = $image->getFullPath();
+        }
+
+        if (! is_file($file)) {
+            $images = $this->profile->profileImage;
+            if (! empty($images) && $images instanceof File) {
+                $file = $images->getFullPath();
+            } elseif (! empty($images) && is_array($images)) {
+                $file = $images[0]->getFullPath();
+            }
+            if (! is_file($file)) {
+                $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
+            }
+        }
+        return $file;
+    }
 }

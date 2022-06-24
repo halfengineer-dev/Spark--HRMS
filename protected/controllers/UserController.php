@@ -274,23 +274,7 @@ class UserController extends TController
             throw new \yii\web\HttpException(404, Yii::t('app', 'Missing user profile page'));
         }
 
-        $image = $model->profile->profileImage;
-
-        if ($image != null) {
-            $file = $image->getFullPath();
-        }
-
-        if (! is_file($file)) {
-            $images = $model->profile->profileImage;
-            if (! empty($images) && $images instanceof File) {
-                $file = $images->getFullPath();
-            } elseif (! empty($images) && is_array($images)) {
-                $file = $images[0]->getFullPath();
-            }
-            if (! is_file($file)) {
-                $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
-            }
-        }
+        $file = $model->getProfileImagePath();
         if ($thumbnail) {
             $h = is_numeric($thumbnail) ? $thumbnail : 100;
 
