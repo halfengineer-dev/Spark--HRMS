@@ -56,10 +56,6 @@ class Award extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
 
-    const STATE_APPROVED = 3;
-
-    const STATE_COMPLETED = 4;
-
     const PERIOD_QUARTERLY = 0;
 
     const PERIOD_YEARLY = 1;
@@ -67,11 +63,9 @@ class Award extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_INACTIVE => "New",
+            self::STATE_INACTIVE => "Draft",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted",
-            self::STATE_APPROVED => "Approved",
-            self::STATE_COMPLETED => "Completed"
+            self::STATE_DELETED => "Deleted"
         ];
     }
 
@@ -86,49 +80,11 @@ class Award extends \app\components\TActiveRecord
         $list = [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger",
-            self::STATE_APPROVED => "primary",
-            self::STATE_COMPLETED => "success"
+            self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
-    }
-
-    public function getActionOptions()
-    {
-        $states = self::getStateOptions();
-        $allowed_states = [];
-        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
-            $allowed_states[$id] = $states[$id];
-        }
-
-        return $allowed_states;
-    }
-
-    public static function getStateWorkflow()
-    {
-        return [
-            self::STATE_INACTIVE => [
-                self::STATE_ACTIVE,
-                self::STATE_APPROVED,
-                self::STATE_DELETED
-            ],
-            self::STATE_ACTIVE => [
-                self::STATE_APPROVED,
-                self::STATE_DELETED
-            ],
-            self::STATE_DELETED => [
-                self::STATE_INACTIVE,
-                self::STATE_ACTIVE
-            ],
-            self::STATE_APPROVED => [
-                self::STATE_COMPLETED
-            ],
-            self::STATE_COMPLETED => [
-                self::STATE_INACTIVE
-            ]
-        ];
     }
 
     public static function getPeriodOptions()
