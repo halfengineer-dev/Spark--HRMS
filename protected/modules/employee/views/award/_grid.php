@@ -15,10 +15,17 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php Pjax::begin(['id'=>'award-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php
+
+Pjax::begin([
+    'id' => 'award-pjax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'award-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -53,7 +60,15 @@ echo TGridView::widget([
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getPeriodOptions() : null,
                 'value' => function ($data) {
-                return $data->getPeriod();
+                    return $data->getPeriod();
+                }
+            ],
+            [
+                'attribute' => 'event_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getEventOptions() : null,
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('event_id');
                 }
             ],
             /* 'remark:html',*/
@@ -73,4 +88,7 @@ echo TGridView::widget([
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
+<?php
+
+Pjax::end();
+?>

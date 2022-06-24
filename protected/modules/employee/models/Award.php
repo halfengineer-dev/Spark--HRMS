@@ -26,6 +26,7 @@ use Yii;
  * @property integer $state_id
  * @property integer $period_id
  * @property string $remark
+ * @property string $event_id
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
@@ -37,7 +38,7 @@ class Award extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title;
+        return (string) $this->title . ":" . $this->employee;
     }
 
     public static function getEmployeeOptions()
@@ -154,7 +155,8 @@ class Award extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'created_by_id',
-                    'period_id'
+                    'period_id',
+                    'event_id'
                 ],
                 'integer'
             ],
@@ -248,6 +250,7 @@ class Award extends \app\components\TActiveRecord
             'amount' => Yii::t('app', 'Amount'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
+            'event_id' => Yii::t('app', 'Event'),
             'period_id' => Yii::t('app', 'Period'),
             'remark' => Yii::t('app', 'Remark'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -288,6 +291,18 @@ class Award extends \app\components\TActiveRecord
         ]);
     }
 
+    public static function getEventOptions()
+    {
+        return self::listData(AwardEvent::findActive()->all());
+    }
+
+    public function getEvent()
+    {
+        return $this->hasOne(AwardEvent::className(), [
+            'id' => 'event_id'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -311,6 +326,11 @@ class Award extends \app\components\TActiveRecord
         $relations['employee_id'] = [
             'employee',
             'Profile',
+            'id'
+        ];
+        $relations['event_id'] = [
+            'event',
+            'AwardEvent',
             'id'
         ];
         $relations['type_id'] = [
@@ -350,6 +370,7 @@ class Award extends \app\components\TActiveRecord
         $json['amount'] = $this->amount;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
+        $json['event_id'] = $this->event_id;
         $json['period_id'] = $this->period_id;
         $json['remark'] = $this->remark;
         $json['created_on'] = $this->created_on;

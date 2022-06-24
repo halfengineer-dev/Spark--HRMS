@@ -445,6 +445,7 @@ DROP TABLE IF EXISTS `tbl_employee_award_type`;
 CREATE TABLE IF NOT EXISTS `tbl_employee_award_type` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `remark` text COLLATE utf8mb4_unicode_ci,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,
@@ -472,6 +473,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_award` (
   `state_id` int(11) NOT NULL DEFAULT '0',
   `period_id` int(11) NOT NULL DEFAULT '0',
   `remark` text COLLATE utf8mb4_unicode_ci,
+  `event_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
