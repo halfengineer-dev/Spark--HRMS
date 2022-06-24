@@ -145,6 +145,7 @@ class AwardController extends TController
                 $model->period_id = $nominee->event->type_id;
                 $model->title = $nominee->awardType->title;
                 $model->content = $nominee->remark;
+                $model->event_id = $nominee->event_id;
             }
         } else {
             if (is_numeric($id)) {
@@ -195,7 +196,7 @@ class AwardController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->employee->getUrl());
+            return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
