@@ -165,11 +165,7 @@ use yii\helpers\Html;
 
                         echo $this->theme->getUrl('img/pdf-img/nasscom.png')?>"
 																									alt="nasscom"></td>
-																								<td><img
-																									src="<?php
-
-                        echo $this->theme->getUrl('img/pdf-img/cii.png')?>"
-																									alt="cii"></td>
+																								<td></td>
 																							</tr>
 																							<tr>
 																							</tr>
