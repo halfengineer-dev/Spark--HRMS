@@ -70,13 +70,13 @@ use yii\helpers\Html;
 																		style="font-family: z003; color: #ff0000; text-align: center; font-size: 65px; margin: 0;"><?=$msg['title']?></p>
 																	<br>
                                                        <?php
-                                                    if (! empty($model->employee->profile_image)) {
-                                                        echo Html::img($model->employee->user->getImageUrl(250), [
-                                                            'class' => 'img-fluid',
-                                                            'alt' => $model->employee->user,
-                                                            'width' => '15%'
-                                                        ]);
-                                                    }
+
+                                                    echo Html::img($model->employee->user->getProfileImagePath(), [
+                                                        'class' => 'img-fluid',
+                                                        'alt' => $model->employee->user,
+                                                        'width' => '15%'
+                                                    ]);
+
                                                     ?>
                                                       <br> <br>
 																	<table style="margin: auto">
