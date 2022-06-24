@@ -13,20 +13,19 @@ namespace app\modules\employee\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\employee\models\AwardEvent;
 use app\modules\employee\models\AwardNominee;
 use app\modules\employee\models\AwardType;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\search\AwardNominee as AwardNomineeSearch;
+use app\modules\pms\models\Team;
 use Yii;
+use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\employee\models\Award;
-use yii\helpers\VarDumper;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
-use app\modules\pms\models\Team;
 
 /**
  * AwardNomineeController implements the CRUD actions for AwardNominee model.
@@ -271,32 +270,18 @@ class AwardNomineeController extends TController
     public function actionApproved($id)
     {
         $nominee = $this->findModel($id);
-        $model = new Award();
-        $model->loadDefaultValues();
-        $model->state_id = Award::STATE_ACTIVE;
-        $model->type_id = $nominee->award_type_id;
-        $model->employee_id = $nominee->employee_id;
-        $model->period_id = $nominee->event->type_id;
-        $model->title = $nominee->awardType->title;
-        $model->checkRelatedData([
-            'created_by_id' => User::class,
-            'employee_id' => Profile::class,
-            'type_id' => AwardType::class
-        ]);
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
+
+        if ($nominee->state_id != AwardNominee::STATE_APPROVED) {
+            $nominee->state_id = AwardNominee::STATE_APPROVED;
+            $nominee->save();
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
-        }
-        $this->updateMenuItems();
-        return $this->render('/award/add', [
-            'model' => $model
-        ]);
+
+        return $this->redirect(Url::toRoute([
+            '/employee/award/add',
+            'n' => $nominee->id
+        ]));
     }
-    
+
     public function actionSummary($id, $date = null)
     {
         $models = [
@@ -312,24 +297,24 @@ class AwardNomineeController extends TController
             'Tasks' => 'Tasks',
             'Tickets' => 'Tickets'
         ];
-        
+
         $user = User::findOne($id);
         $dataArray = [];
-        
+
         $week_start = date('Y-m-d');
-        
+
         $month = date('Y-m-d', strtotime($week_start . ' -30 days'));
-        
+
         $new = date('');
-        
+
         $year = date('Y-m-d');
-        
+
         foreach ($models as $key => $value) {
             $columns = array();
             $columns['id'] = $value;
-            
+
             switch ($key) {
-                
+
                 case 'Absent':
                     $columns['Overall'] = $user->getAbsentDays($new, $year, true);
                     $columns['30 Days'] = $user->getAbsentDays($month, $year, true);
@@ -374,7 +359,7 @@ class AwardNomineeController extends TController
             }
             $dataArray[] = $columns;
         }
-        
+
         return $this->render('userPerformance', [
             'items' => $dataArray,
             'month' => $month,
@@ -476,8 +461,8 @@ class AwardNomineeController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['approved'] = [
-                            'label' => '<span class="glyphicon glyphicon-ok"></span> Award',
-                            'title' => Yii::t('app', 'Approved'),
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Award',
+                            'title' => Yii::t('app', '+Award'),
                             'url' => $model->getUrl('approved'),
                             'visible' => (User::hasDepartment('HR') || User::hasRankGreaterThan('9000')) && $model->state_id == AwardNominee::STATE_APPROVED
                         ];

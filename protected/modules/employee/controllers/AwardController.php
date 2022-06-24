@@ -28,6 +28,7 @@ use app\components\TPdfWriter;
 use Mpdf\Config\ConfigVariables;
 use Mpdf\Config\FontVariables;
 use app\modules\company\models\Company;
+use app\modules\employee\models\AwardNominee;
 
 /**
  * AwardController implements the CRUD actions for Award model.
@@ -129,14 +130,27 @@ class AwardController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id = null, $n = null)
     {
         $model = new Award();
         $model->loadDefaultValues();
         $model->state_id = Award::STATE_ACTIVE;
 
-        if (is_numeric($id)) {
-            $employee = Profile::findOne($id);
+        if (is_numeric($n)) {
+            $nominee = AwardNominee::findOne($n);
+        }
+        if ($nominee) {
+
+            $employee = $nominee->employee;
+            $model->type_id = $nominee->award_type_id;
+            $model->employee_id = $nominee->employee_id;
+            $model->period_id = $nominee->event->type_id;
+            $model->title = $nominee->awardType->title;
+            $model->content = $nominee->remark;
+        } else {
+            if (is_numeric($id)) {
+                $employee = Profile::findOne($id);
+            }
         }
         if (! isset($employee)) {
             throw new NotFoundHttpException('The requested employee does not exist.');
@@ -157,7 +171,7 @@ class AwardController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            return $this->redirect($employee->getUrl());
+            return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
         return $this->render('add', [
