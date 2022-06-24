@@ -63,6 +63,11 @@ $this->params['breadcrumbs'][] = (string) $model;
             'address',
             'country',
             [
+                'attribute' => 'rating_id',
+                'format' => 'raw',
+                'value' => $model->getRatingBadge()
+            ],
+            [
                 'attribute' => 'amount',
                 'format' => 'raw',
                 'value' => $model->getTotalSpend()

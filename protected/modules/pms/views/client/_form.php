@@ -9,7 +9,10 @@ use borales\extensions\phoneInput\PhoneInput;
 /* @var $form yii\widgets\ActiveForm */
 ?>
 <header class="card-header">
-   <?php echo strtoupper(Yii::$app->controller->action->id); ?>
+   <?php
+
+echo strtoupper(Yii::$app->controller->action->id);
+?>
 </header>
 <div class="card-body">
    <?php
@@ -27,35 +30,88 @@ $form = TActiveForm::begin([
     ?>
     </div>
 	<div class="col-md-6">
-          <?php echo $form->field($model, 'name')->textInput(['maxlength' => 255]) ?>
-          <?php echo $form->field($model, 'email')->textInput(['maxlength' => 255]) ?>
+          <?php
+
+echo $form->field($model, 'name')->textInput([
+            'maxlength' => 255
+        ])?>
+          <?php
+
+echo $form->field($model, 'email')->textInput([
+            'maxlength' => 255
+        ])?>
           <?php
         echo $form->field($model, 'phone')->widget(PhoneInput::className(), [
             'jsOptions' => [
                 'separateDialCode' => true,
                 'autoPlaceholder' => 'off',
                 'nationalMode' => false
-            ],
+            ]
         ]);
         ?>
-          <?php echo $form->field($model, 'skype_id')->textInput(['maxlength' => 128]) ?>
-          <?php echo $form->field($model, 'alternate_email')->textInput(['maxlength' => 255])  ?>
-          <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
-              <?php }?>	
+          <?php
+
+echo $form->field($model, 'skype_id')->textInput([
+            'maxlength' => 128
+        ])?>
+          <?php
+
+echo $form->field($model, 'alternate_email')->textInput([
+            'maxlength' => 255
+        ])?>
+          <?php
+
+if (User::isAdmin()) {
+            ?>	 <?php
+
+echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions())?>
+              <?php
+
+}
+        ?>
+              <?php
+
+echo $form->field($model, 'rating_id')->dropDownList($model->getRatingOptions())?>
 </div>
 	<div class="col-md-6">
-	          <?php echo $form->field($model, 'company_name')->textInput(['maxlength' => 512])  ?>
-              <?php echo $form->field($model, 'address')->textInput(['maxlength' => 128]) ?>
-              <?php echo $form->field($model, 'country')->dropDownList($model->getCountryOptions(), ['prompt' => '']) ?>
-              <?php echo $form->field($model, 'registration_no')->textInput(['maxlength' => 255])  ?>
-              <?php echo $form->field($model, 'tax_no')->textInput(['maxlength' => 255])  ?>
-              <?php //echo $form->field($model, 'total_paid')->textInput(['maxlength' => 32]) ?>
-              <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions()) ?>
+	          <?php
+
+echo $form->field($model, 'company_name')->textInput([
+            'maxlength' => 512
+        ])?>
+              <?php
+
+echo $form->field($model, 'address')->textInput([
+                'maxlength' => 128
+            ])?>
+              <?php
+
+echo $form->field($model, 'country')->dropDownList($model->getCountryOptions(), [
+                'prompt' => ''
+            ])?>
+              <?php
+
+echo $form->field($model, 'registration_no')->textInput([
+                'maxlength' => 255
+            ])?>
+              <?php
+
+echo $form->field($model, 'tax_no')->textInput([
+                'maxlength' => 255
+            ])?>
+              <?php
+// echo $form->field($model, 'total_paid')->textInput(['maxlength' => 32]) ?>
+              <?php
+
+echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions())?>
 	</div>
 
 	<div class="form-group col-md-12 text-right">
-         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'client-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+         <?=Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'client-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'])?>
      </div>
-<?php TActiveForm::end(); ?>
+<?php
+
+TActiveForm::end();
+?>
 </div>
 

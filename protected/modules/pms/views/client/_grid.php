@@ -13,8 +13,21 @@ use yii\widgets\Pjax;
 
 ?>
 
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_client-grid"])?>
-<?php Pjax::begin(['id'=>'client-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php
+
+if (User::isAdmin())
+    echo Html::a('', '#', [
+        'class' => 'multiple-delete glyphicon glyphicon-trash',
+        'id' => "bulk_delete_client-grid"
+    ])?>
+<?php
+
+Pjax::begin([
+    'id' => 'client-pjax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
     echo TGridView::widget([
@@ -39,6 +52,14 @@ use yii\widgets\Pjax;
             /* 'skype_id',*/
             /*'address',*/
              'country',
+            [
+                'attribute' => 'rating_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getRatingOptions() : null,
+                'value' => function ($data) {
+                    return $data->getRatingBadge();
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -71,8 +92,11 @@ use yii\widgets\Pjax;
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
-<script> 
+<?php
+
+Pjax::end();
+?>
+<script>
 $('#bulk_delete_client-grid').click(function(e) {
 	e.preventDefault();
 	 var keys = $('#client-grid-view').yiiGridView('getSelectedRows');
@@ -82,7 +106,13 @@ $('#bulk_delete_client-grid').click(function(e) {
 
 		if( ok ) {
 			$.ajax({
-				url  : '<?php echo Url::toRoute(['client/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
+				url  : '<?php
+
+    echo Url::toRoute([
+        'client/mass',
+        'action' => 'delete',
+        'model' => get_class($searchModel)
+    ])?>',
 				type : "POST",
 				data : {
 					ids : keys,
