@@ -216,7 +216,7 @@ class AwardType extends \app\components\TActiveRecord
      */
     public function getAwardNominees()
     {
-        return $this->hasMany(Award::className(), [
+        return $this->hasMany(AwardNominee::className(), [
             'award_type_id' => 'id'
         ]);
     }
