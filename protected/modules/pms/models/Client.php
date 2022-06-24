@@ -14,6 +14,7 @@ namespace app\modules\pms\models;
 use app\components\World;
 use app\components\helpers\TRegExHelper;
 use app\models\User;
+use app\modules\calling\models\Log;
 use app\modules\company\models\Company;
 use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\emailreader\models\Email;
@@ -21,12 +22,12 @@ use app\modules\emailreader\models\Rule;
 use app\modules\finance\models\Currency;
 use app\modules\mailer\helpers\CampaignHelper;
 use app\modules\mailer\models\Contact;
+use borales\extensions\phoneInput\PhoneInputValidator;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
+use yii\helpers\Html;
 use yii\helpers\StringHelper;
-use borales\extensions\phoneInput\PhoneInputValidator;
-use app\modules\calling\models\Log;
 
 /**
  * This is the model class for table "tbl_pms_client".
@@ -41,6 +42,7 @@ use app\modules\calling\models\Log;
  * @property string $skype_id
  * @property string $address
  * @property string $country
+ * @property string $rating_id
  * @property integer $state_id
  * @property integer $company_id
  * @property integer $created_by_id
@@ -73,6 +75,16 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
     const STATE_DELETED = 2;
 
     const INHOUSE = 1;
+
+    const RATING_BAD = 1;
+
+    const RATING_NOT_GOOD = 2;
+
+    const RATING_AVERAGE = 3;
+
+    const RATING_GOOD = 4;
+
+    const RATING_EXCELLENT = 5;
 
     public static function getStateOptions()
     {
@@ -165,7 +177,8 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
                     'state_id',
                     'company_id',
                     'total_paid',
-                    'created_by_id'
+                    'created_by_id',
+                    'rating_id'
                 ],
                 'integer'
             ],
@@ -285,6 +298,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             'skype_id' => Yii::t('app', 'Skype'),
             'address' => Yii::t('app', 'Address'),
             'country' => Yii::t('app', 'Country'),
+            'rating_id' => Yii::t('app', 'Rating'),
             'state_id' => Yii::t('app', 'State'),
             'company_id' => Yii::t('app', 'Company'),
             'created_by_id' => Yii::t('app', 'Created By'),
@@ -467,6 +481,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         $json['skype_id'] = $this->skype_id;
         $json['address'] = $this->address;
         $json['country'] = $this->country;
+        $json['rating_id'] = $this->rating_id;
         $json['state_id'] = $this->state_id;
         $json['company_id'] = $this->company_id;
         $json['created_by_id'] = $this->created_by_id;
@@ -981,5 +996,36 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         return Log::find()->where([
             'to_mobile' => $this->phone
         ])->cache(10);
+    }
+
+    public function getRatingOptions()
+    {
+        return [
+            self::RATING_BAD => "Bad",
+            self::RATING_NOT_GOOD => "Not Good",
+            self::RATING_AVERAGE => "Average",
+            self::RATING_GOOD => "Good",
+            self::RATING_EXCELLENT => "Excellent"
+        ];
+    }
+
+    public function getRatingBadge()
+    {
+        $list = [
+            self::RATING_BAD => "danger",
+            self::RATING_NOT_GOOD => "warning",
+            self::RATING_AVERAGE => "primary",
+            self::RATING_GOOD => "info",
+            self::RATING_EXCELLENT => "success"
+        ];
+        return isset($list[$this->rating_id]) ? Html::tag('span', $this->getRating(), [
+            'class' => 'badge badge-' . $list[$this->rating_id]
+        ]) : 'Not Defined';
+    }
+
+    public function getRating()
+    {
+        $list = self::getRatingOptions();
+        return isset($list[$this->rating_id]) ? $list[$this->rating_id] : 'Not Defined';
     }
 }

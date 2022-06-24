@@ -48,7 +48,8 @@ class Client extends ClientModel
                     'skype_id',
                     'address',
                     'country',
-                    'created_on'
+                    'created_on',
+                    'rating_id'
                 ],
                 'safe'
             ]
@@ -99,7 +100,8 @@ class Client extends ClientModel
 
         $query->andFilterWhere([
             'c.state_id' => $this->state_id,
-            'c.company_id' => $this->company_id
+            'c.company_id' => $this->company_id,
+            'c.rating_id' => $this->rating_id
         ]);
 
         $query->andFilterCompare('c.total_paid', $this->total_paid);
