@@ -58,7 +58,9 @@ use yii\helpers\Html;
                                                 <!---------- body content tr start---------------->
                                                 <tr>
                                                    <td align="center">
-                                                    <?php
+                                                      <p style="font-family: z003;color: #ff0000;text-align: center;font-size: 65px;margin: 0;"><?=$msg['title']?></p>
+                                                      <br>
+                                                       <?php
                                                     if (! empty($model->employee->profile_image)) {
                                                         echo Html::img($model->employee->user->getImageUrl(250), [
                                                             'class' => 'img-fluid',
@@ -67,8 +69,15 @@ use yii\helpers\Html;
                                                         ]);
                                                     }
                                                     ?>
-                                                      <p style="font-family: z003;color: #ff0000;text-align: center;font-size: 65px;margin: 0;"><?=$msg['title']?></p>
                                                       <br>
+                                                      <br>
+                                                      <table style="margin: auto">
+                                                         <tbody>
+                                                            <tr>
+                                                               <td style="width:400px;font-size: 25px;" align="center"><span style="color:#022a5e"><b><?=isset($model) ? $model->employee->full_name : $form->employee?></b></span></td>
+                                                            </tr>
+                                                         </tbody>
+                                                      </table>
                                                       <br>
                                                       <br>
                                                       <table style="margin: auto">
@@ -84,18 +93,7 @@ use yii\helpers\Html;
                                                       </table>
                                                       <br>
                                                       <br>
-                                                      <table style="margin: auto">
-                                                         <tbody>
-                                                            <tr>
-                                                               <td style="font-size: 20px;height: 19px;">
-                                                                  <p style="margin:0;height: 19px;font-size: 20px;">To</p>
-                                                               </td>
-                                                               <td style="border-bottom: 2px solid #7f7d7e;width:400px;font-size: 25px;" align="center"><span style="color:#022a5e"><b><?=isset($model) ? $model->employee->full_name : $form->employee?></b></span></td>
-                                                            </tr>
-                                                         </tbody>
-                                                      </table>
-                                                      <br>
-                                                      <br>
+
                                                       <table style="margin: auto">
                                                          <tbody>
                                                             <tr>
@@ -123,7 +121,7 @@ use yii\helpers\Html;
                                                          <tbody>
                                                             <tr>
                                                                <td colspan="2"  align="center">
-                                                                  <p style="font-size: 20px;margin: 0;height: 30px">We sincerely recognize and appreciate your outstanding contribution in making our company </p>
+                                                                  <p style="font-size: 20px;margin: 0;height: 30px">We sincerely recognize and appreciate your outstanding contributions in making our company </p>
                                                                   <p style="font-size: 20px;margin:0">
                                                                      as successful as we are today.
                                                                   </p>
