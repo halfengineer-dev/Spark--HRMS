@@ -220,7 +220,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'newspaper-o', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Polls'), '//poll/type/index', 'ioxhost', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Features'), '//feature/type/index', 'briefcase', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Awards'), '//employee/award-type/index', 'user', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Awards'), '//employee/award-type/index', 'user', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Expenses'), '//finance/expense-type', 'briefcase', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Income'), '//finance/income-type', 'money', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Assets'), '//asset/type/index', 'bars', User::isAdmin()),
