@@ -134,19 +134,18 @@ class AwardController extends TController
     {
         $model = new Award();
         $model->loadDefaultValues();
-        $model->state_id = Award::STATE_ACTIVE;
+        $model->state_id = Award::STATE_INACTIVE;
 
         if (is_numeric($n)) {
             $nominee = AwardNominee::findOne($n);
-        }
-        if ($nominee) {
-
-            $employee = $nominee->employee;
-            $model->type_id = $nominee->award_type_id;
-            $model->employee_id = $nominee->employee_id;
-            $model->period_id = $nominee->event->type_id;
-            $model->title = $nominee->awardType->title;
-            $model->content = $nominee->remark;
+            if ($nominee) {
+                $employee = $nominee->employee;
+                $model->type_id = $nominee->award_type_id;
+                $model->employee_id = $nominee->employee_id;
+                $model->period_id = $nominee->event->type_id;
+                $model->title = $nominee->awardType->title;
+                $model->content = $nominee->remark;
+            }
         } else {
             if (is_numeric($id)) {
                 $employee = Profile::findOne($id);
