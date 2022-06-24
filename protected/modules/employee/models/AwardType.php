@@ -19,6 +19,7 @@ use Yii;
  *
  * @property integer $id
  * @property string $title
+ * @property integer $description
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
@@ -151,6 +152,12 @@ class AwardType extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'description'
+                ],
+                'string'
+            ],
+            [
+                [
                     'created_by_id'
                 ],
                 'exist',
@@ -192,6 +199,7 @@ class AwardType extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'title' => Yii::t('app', 'Title'),
+            'description' => Yii::t('app', 'Description'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -288,6 +296,7 @@ class AwardType extends \app\components\TActiveRecord
         $json = [];
         $json['id'] = $this->id;
         $json['title'] = $this->title;
+        $json['description'] = $this->description;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['created_on'] = $this->created_on;

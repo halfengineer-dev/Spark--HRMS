@@ -23,7 +23,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 
 		<div class="award-type-view">
-			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+			<?php
+
+echo \app\components\PageHeader::widget([
+    'model' => $model
+]);
+?>
 		</div>
 	</div>
 
@@ -50,14 +55,9 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]
     ])?>
 
-
-<?php  ?>
-
-
-		
-
 		</div>
 	</div>
+	<?=$model->description;?>
  <?php
 
 echo UserAction::widget([
@@ -83,7 +83,12 @@ $this->context->endPanel();
 		</div>
 	</div>
 
-	
-		<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+
+		<?php
+
+echo CommentsWidget::widget([
+    'model' => $model
+]);
+?>
 
 </div>

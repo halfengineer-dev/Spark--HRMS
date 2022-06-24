@@ -1,5 +1,4 @@
 <?php
-
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
@@ -9,36 +8,63 @@ use app\models\User;
 /* @var $form yii\widgets\ActiveForm */
 ?>
 <header class="card-header">
-                            <?php echo strtoupper(Yii::$app->controller->action->id); ?>
+                            <?php
+
+                            echo strtoupper(Yii::$app->controller->action->id);
+                            ?>
                         </header>
 <div class="card-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
-						'id'	=> 'award-type-form',
-						'options'=>[
-							'class'=>'row'
-						]
-						]);
-?>
+    <?php
+    $form = TActiveForm::begin([
+        // 'layout' => 'horizontal',
+        'id' => 'award-type-form',
+        'options' => [
+            'class' => 'row'
+        ]
+    ]);
+    ?>
 
 
 <div class="col-md-6 offset-md-3">
-	<?php					
-						
-echo $form->errorSummary($model);	
+	<?php
+
+echo $form->errorSummary($model);
 ?>
- <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
- <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-	 		
-<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
-	 <?php }?>		
+ <?php
+
+echo $form->field($model, 'title')->textInput([
+    'maxlength' => 255
+])?>
+  <?php
+echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
+    'options' => [
+        'rows' => 6
+    ],
+    'preset' => 'basic'
+]); //
+?>
+ <?php
+
+echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions())?>
+
+<?php
+
+if (User::isAdmin()) {
+    ?>	 <?php
+
+    echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions())?>
+	 <?php
+}
+?>
  <div class="form-group text-center">
-<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'award-type-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+<?=Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'award-type-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'])?>
     </div>
 	</div>
 
-    <?php TActiveForm::end(); ?>
+    <?php
+
+    TActiveForm::end();
+    ?>
 
 </div>
