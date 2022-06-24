@@ -214,6 +214,17 @@ class AwardType extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getAwardNominees()
+    {
+        return $this->hasMany(Award::className(), [
+            'award_type_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getCreatedBy()
     {
         return $this->hasOne(User::className(), [
@@ -344,7 +355,7 @@ class AwardType extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
