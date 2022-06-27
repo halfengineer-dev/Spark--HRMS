@@ -3474,7 +3474,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getProfileImagePath()
     {
-        $file = mull;
+        $file = null;
         $image = $this->profile->profileImage;
 
         if ($image != null) {
