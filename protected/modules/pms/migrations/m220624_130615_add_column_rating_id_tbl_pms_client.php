@@ -23,7 +23,7 @@ class m220624_130615_add_column_rating_id_tbl_pms_client extends Migration
         if (! isset($table->columns['rating_id'])) {
             $this->addColumn('{{%pms_client}}', 'rating_id', $this->integer()
                 ->null()
-                ->after('company_registration_show'));
+                ->after('tax_no'));
         }
     }
 
