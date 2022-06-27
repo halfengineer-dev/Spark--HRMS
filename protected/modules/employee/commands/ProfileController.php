@@ -14,6 +14,7 @@ use app\modules\employee\models\Relieve;
 use app\modules\employee\models\Roaster;
 use yii\helpers\VarDumper;
 use app\modules\employee\models\HealthCard;
+use app\modules\employee\models\Award;
 
 class ProfileController extends TConsoleController
 {
@@ -407,6 +408,20 @@ class ProfileController extends TConsoleController
             $package->save();
             self::log($package->insurance . ' :Package  updated : ' . $employee);
         }
+    }
+
+    public function actionUpdateAwardState()
+    {
+        $awards = Award::find()->where([
+            'state_id' => 4
+        ]);
+        self::log('Award Found in Completed State : ' . $awards->count());
+
+        Award::updateAll([
+            'state_id' => Award::STATE_ACTIVE
+        ], [
+            'state_id' => 4
+        ]);
     }
 }
 
