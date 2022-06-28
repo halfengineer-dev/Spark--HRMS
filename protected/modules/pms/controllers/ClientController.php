@@ -201,6 +201,9 @@ class ClientController extends TController
         }
 
         if ($model->load($post) && $model->save()) {
+            if (is_numeric($id)) {
+                $model->updateHistory('Lead Client id: ' . $id);
+            }
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
