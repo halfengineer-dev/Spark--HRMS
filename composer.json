@@ -54,7 +54,8 @@
 		"yiisoft/yii2-symfonymailer" : "*",
 		"webklex/php-imap":"*",
 		"yiisoft/yii2-httpclient" : "*",
-                "twilio/sdk" : "*"
+                "twilio/sdk" : "*",
+		"kartik-v/yii2-widget-rating": "dev-master"
 		},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
