@@ -4,6 +4,7 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use app\models\User;
 use app\components\WorldClock;
+use kartik\rating\StarRating;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Client */
 
@@ -63,9 +64,21 @@ $this->params['breadcrumbs'][] = (string) $model;
             'address',
             'country',
             [
-                'attribute' => 'rating_id',
+                'attribute' => 'rating',
                 'format' => 'raw',
-                'value' => $model->getRatingBadge()
+                'value' => StarRating::widget([
+                    'name' => 'rating_id',
+                    'value' => $model->rating_id,
+                    'pluginOptions' => [
+                        'disabled' => true,
+                        'showClear' => false,
+                        'size' => 'sm',
+                        'stars' => 5,
+                        'min' => 0,
+                        'max' => 5,
+                        'starCaptions' => $model->getRatingOptions()
+                    ]
+                ])
             ],
             [
                 'attribute' => 'amount',

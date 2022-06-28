@@ -3,6 +3,7 @@ use app\components\TActiveForm;
 use app\models\User;
 use yii\helpers\Html;
 use borales\extensions\phoneInput\PhoneInput;
+use kartik\rating\StarRating;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Client */
@@ -32,12 +33,12 @@ $form = TActiveForm::begin([
 	<div class="col-md-6">
           <?php
 
-echo $form->field($model, 'name')->textInput([
+        echo $form->field($model, 'name')->textInput([
             'maxlength' => 255
         ])?>
           <?php
 
-echo $form->field($model, 'email')->textInput([
+        echo $form->field($model, 'email')->textInput([
             'maxlength' => 255
         ])?>
           <?php
@@ -51,59 +52,67 @@ echo $form->field($model, 'email')->textInput([
         ?>
           <?php
 
-echo $form->field($model, 'skype_id')->textInput([
+        echo $form->field($model, 'skype_id')->textInput([
             'maxlength' => 128
         ])?>
           <?php
 
-echo $form->field($model, 'alternate_email')->textInput([
+        echo $form->field($model, 'alternate_email')->textInput([
             'maxlength' => 255
         ])?>
           <?php
 
-if (User::isAdmin()) {
+        if (User::isAdmin()) {
             ?>	 <?php
 
-echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions())?>
+            echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions())?>
               <?php
-
-}
+        }
         ?>
-              <?php
-
-echo $form->field($model, 'rating_id')->dropDownList($model->getRatingOptions())?>
+        <?php
+        echo $form->field($model, 'rating_id')->widget(StarRating::class, [
+            'pluginOptions' => [
+                'size' => 'sm',
+                'stars' => 5,
+                'min' => 0,
+                'max' => 5,
+                'step' => 1,
+                'starCaptions' => $model->getRatingOptions()
+            ]
+        ]);
+        ?>
 </div>
 	<div class="col-md-6">
 	          <?php
 
-echo $form->field($model, 'company_name')->textInput([
+        echo $form->field($model, 'company_name')->textInput([
             'maxlength' => 512
         ])?>
               <?php
 
-echo $form->field($model, 'address')->textInput([
+            echo $form->field($model, 'address')->textInput([
                 'maxlength' => 128
             ])?>
               <?php
 
-echo $form->field($model, 'country')->dropDownList($model->getCountryOptions(), [
+            echo $form->field($model, 'country')->dropDownList($model->getCountryOptions(), [
                 'prompt' => ''
             ])?>
               <?php
 
-echo $form->field($model, 'registration_no')->textInput([
+            echo $form->field($model, 'registration_no')->textInput([
                 'maxlength' => 255
             ])?>
               <?php
 
-echo $form->field($model, 'tax_no')->textInput([
+            echo $form->field($model, 'tax_no')->textInput([
                 'maxlength' => 255
             ])?>
               <?php
-// echo $form->field($model, 'total_paid')->textInput(['maxlength' => 32]) ?>
+            // echo $form->field($model, 'total_paid')->textInput(['maxlength' => 32]) ?>
               <?php
 
-echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions())?>
+            echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions())?>
 	</div>
 
 	<div class="form-group col-md-12 text-right">
