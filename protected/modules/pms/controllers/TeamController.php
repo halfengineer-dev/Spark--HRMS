@@ -461,8 +461,11 @@ class TeamController extends TController
             'state_id' => User::STATE_ACTIVE
         ]);
         if (! User::isAdmin() || ! User::hasRole("GeneralManager")) {
+
             $dataProvider->query->andWhere([
-                'type_id' => Yii::$app->user->identity->type_id
+                'in',
+                'u.type_id',
+                Yii::$app->user->identity->type->getSubDepartmentsIds()
             ]);
         }
         Team::todo($dataProvider->query);
