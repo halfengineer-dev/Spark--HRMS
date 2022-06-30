@@ -181,7 +181,7 @@ class RelieveController extends TController
         $dataProvider->query->andWhere([
             'AND',
             [
-                '<',
+                '<=',
                 'DATE(r.settlement_date)',
                 date('Y-m-d')
             ],
@@ -238,7 +238,7 @@ class RelieveController extends TController
         $dataProvider->query->andWhere([
             'AND',
             [
-                '<',
+                '<=',
                 'DATE(r.settlement_date)',
                 date('Y-m-d')
             ],
