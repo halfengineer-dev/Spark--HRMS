@@ -232,9 +232,9 @@ class RelieveController extends TController
         $searchModel = new RelieveSearch();
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
-        $dataProvider->query->andWhere([
-            'r.type_id' => RelieveSearch::TYPE_FORMAL
-        ]);
+//         $dataProvider->query->andWhere([
+//             'r.type_id' => RelieveSearch::TYPE_FORMAL
+//         ]);
         $dataProvider->query->andWhere([
             'AND',
             [
