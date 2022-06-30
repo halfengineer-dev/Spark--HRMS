@@ -202,9 +202,6 @@ class Permission extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-            if (empty($this->assign_to_id)) {
-                $this->assign_to_id = $this->getManagerId();
-            }
         } else {
             if (empty($this->planned_start_date)) {
                 $this->planned_start_date = date('Y-m-d', strtotime($this->start_date));
@@ -213,21 +210,17 @@ class Permission extends \app\components\TActiveRecord
                 $this->planned_end_date = date('Y-m-d', strtotime($this->end_date));
             }
         }
+        $this->assign_to_id = $this->getManagerId();
         return parent::beforeValidate();
     }
 
     public function getManagerId()
     {
-        if ($this->helpdesk->manager->isActive()) {
-            return $this->helpdesk->manager_id;
+        if (! $this->helpdesk->manager->isActive()) {
+            $this->helpdesk->manager_id = self::getCurrentUser();
+            $this->helpdesk->save();
         }
-        $department = Department::find()->where([
-            'title' => $this->helpdesk->title
-        ])->one();
-        if ($department != null) {
-            return $department->manager_id;
-        }
-        return self::getCurrentUser();
+        return $this->helpdesk->manager_id;
     }
 
     /**
@@ -809,7 +802,7 @@ class Permission extends \app\components\TActiveRecord
         if ($this->helpdesk->manager_id == Yii::$app->user->id) {
             return true;
         }
-        
+
         if (User::hasRankGreaterThan(5000) && Yii::$app->user->identity->isManagedUser($this->created_by_id)) {
             return true;
         }
