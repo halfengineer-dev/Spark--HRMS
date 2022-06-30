@@ -190,7 +190,8 @@ class RelieveController extends TController
                 'r.state_id',
                 [
                     Relieve::STATE_EXIT,
-                    Relieve::STATE_CANCELLED
+                    Relieve::STATE_CANCELLED,
+                    Relieve::STATE_REJECTED
                 ]
             ]
         ]);
