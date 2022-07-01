@@ -1728,13 +1728,12 @@ class Record extends \app\components\TActiveRecord
 
         foreach ($attendenceQuery->each() as $record) {
             self::log($record . '  Attendance original:' . $record->total_time);
-            $last = $record->getPrevious();
+            $last = $record->getNext();
             if ($last) {
                 self::log($record . '  Attendance Last:' . $last->total_time);
                 $record->total_time = $last->total_time;
                 $record->state_id = $record->updateAttendanceState();
                 $record->updateAttributes([
-                    'out_time',
                     'total_time',
                     'state_id'
                 ]);
