@@ -1722,13 +1722,17 @@ class Record extends \app\components\TActiveRecord
 
     public static function syncFromLast($date, $previousDay = null)
     {
-        $attendenceQuery = Record::find()->where([
+        $attendenceQuery = self::find()->where([
             'day' => $date
         ]);
 
         foreach ($attendenceQuery->each() as $record) {
             self::log($record . '  Attendance original:' . $record->total_time);
-            $last = $record->getNext();
+            $last = $record->getPrevious();
+            if ($last && $last->state_id != self::STATE_PRESENT) {
+                $last = $record->getNext();
+            }
+
             if ($last) {
                 self::log($record . '  Attendance Last:' . $last->total_time);
                 $record->total_time = $last->total_time;
