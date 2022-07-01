@@ -627,8 +627,8 @@ class Record extends \app\components\TActiveRecord
     public function getTotalTime()
     {
         if ($this->type_id == Record::TYPE_AUTO) {
-            $in_time = $this->getInTimeOptions();
-            $out_time = $this->getOutTimeOptions();
+            $in_time = $this->in_time;
+            $out_time = $this->out_time;
 
             if ($out_time > $in_time) {
                 $this->total_time = (integer) $out_time - (integer) $in_time;
@@ -1732,10 +1732,12 @@ class Record extends \app\components\TActiveRecord
             if ($last) {
                 self::log($record . '  Attendance Last:' . $last->total_time);
                 $record->total_time = $last->total_time;
+                $record->type_id == Record::TYPE_MANUAL;
                 $record->state_id = $record->updateAttendanceState();
                 $record->updateAttributes([
                     'total_time',
-                    'state_id'
+                    'state_id',
+                    'type_id'
                 ]);
                 self::log($record . '  Attendance final:' . $record->total_time);
             }
