@@ -142,8 +142,9 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             $this->created_by_id = User::getCurrentUser();
 
             $this->created_on = date('Y-m-d H:i:s');
-
-            $this->rating_id = 3;
+        }
+        if (empty($this->rating_id)) {
+            $this->rating_id = self::RATING_AVERAGE;
         }
         return parent::beforeValidate();
     }
@@ -1029,8 +1030,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             'pluginOptions' => [
                 'displayOnly' => true,
                 'stars' => 5,
-                'filledStar' => $this->rating_id,
-
+                'filledStar' => $this->rating_id
             ]
         ]);
     }
