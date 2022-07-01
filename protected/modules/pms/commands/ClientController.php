@@ -20,7 +20,7 @@ class ClientController extends TConsoleController
             $client->total_paid = $client->getTotalSpendAmount();
 
             if (empty($client->rating_id)) {
-                $client->rating_id = self::RATING_AVERAGE;
+                $client->rating_id = Client::RATING_AVERAGE;
                 self::log(__FUNCTION__ . 'Updating rating ' . $client);
 
                 $client->updateAttributes([
