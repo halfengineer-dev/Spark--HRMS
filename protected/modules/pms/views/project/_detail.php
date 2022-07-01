@@ -10,19 +10,21 @@ use app\models\User;
 		<?php if( $model->description != null || $model->conclusion != null){?>
 		
 			<div class="col-md-6">
-                <div class="card-header">
-                    <h4>Conclusion</h4>
-                </div>
-                <div class="card-body">
+				<div class="card-header">
+					<h4>Conclusion</h4>
+				</div>
+				<div class="card-body">
                     <?php echo $model->conclusion; ?>
                 </div>
-				
+
 				<hr />
-                <div class="card-header"><h4>Description</h4></div>
-                <div class="card-body">
+				<div class="card-header">
+					<h4>Description</h4>
+				</div>
+				<div class="card-body">
                     <?php echo $model->description; ?> 
                 </div>
-				
+
 			</div>
 
 			<div class="col-md-6">
@@ -68,18 +70,10 @@ use app\models\User;
             
             /* 'description:html', */
             
-            'is_public',
-                [
-                    'attribute' => 'git_enabled',
-                    'format' => 'raw',
-                    'value' => (isset($model->git_enabled) && $model->git_enabled == 1) ? 'True' : 'False'
-                ],
-                [
-                    'attribute' => 'time_tracker_required',
-                    'format' => 'raw',
-                    'value' => (isset($model->time_tracker_required) && $model->time_tracker_required == 1) ? 'True' : 'False'
-                ],
-                // 'is_archived:boolean',
+                'is_public:boolean',
+                'git_enabled:boolean',
+                'time_tracker_required',
+                'is_archived:boolean',
 
                 /*
                  * [
@@ -110,7 +104,7 @@ use app\models\User;
         ])?>
 
 			</div>
+			</div>
 		</div>
+		<br>
 	</div>
-	<br>
-</div>
