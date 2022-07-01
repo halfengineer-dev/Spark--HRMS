@@ -26,6 +26,8 @@ class BasePageHeader extends TBaseWidget
 
     public $model;
 
+    public $extra;
+
     public $showActions = true;
 
     public $showAdd = true;
@@ -67,8 +69,10 @@ class BasePageHeader extends TBaseWidget
                 'model' => $this->model
             ]);
         }
+        echo $this->extra;
 
         ?>
+        
          </div>
 		<div class="col-sm-8">
 			<?php if($this->showActions){?>

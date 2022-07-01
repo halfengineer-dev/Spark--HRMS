@@ -19,28 +19,20 @@ class ClientController extends TConsoleController
             $total_paid = $client->total_paid;
             $client->total_paid = $client->getTotalSpendAmount();
 
+            if (empty($client->rating_id)) {
+                $client->rating_id = 3;
+                self::log(__FUNCTION__ . 'Updating rating ' . $client);
+            }
             if ($total_paid == $client->total_paid) {
-                //skip if nothing changed
+                // skip if nothing changed
                 continue;
             }
             self::log($client . ' ==>Total Paid: ' . ($client->total_paid - $total_paid));
-            $updateAttributes = [
+
+            $client->updateAttributes([
+                'rating_id',
                 'total_paid'
-            ];
-            /*
-             * $invoice = $client->getLastPaymentDate();
-             * if ($invoice) {
-             * $paidTime = strtotime($invoice->paid_on);
-             * $paidTime = strtotime('+1 year', $paidTime);
-             * if ($paidTime < time()) {
-             * $client->state_id = Client::STATE_DELETED;
-             * $updateAttributes[] = 'state_id';
-             * }
-             * }else {
-             *
-             * }
-             */
-            $client->updateAttributes($updateAttributes);
+            ]);
         }
     }
 }

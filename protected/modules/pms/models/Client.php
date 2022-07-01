@@ -28,6 +28,7 @@ use yii\data\ActiveDataProvider;
 use yii\db\Expression;
 use yii\helpers\Html;
 use yii\helpers\StringHelper;
+use kartik\rating\StarRating;
 
 /**
  * This is the model class for table "tbl_pms_client".
@@ -141,7 +142,9 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             $this->created_by_id = User::getCurrentUser();
 
             $this->created_on = date('Y-m-d H:i:s');
-        } else {}
+
+            $this->rating_id = 3;
+        }
         return parent::beforeValidate();
     }
 
@@ -1021,6 +1024,15 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         return isset($list[$this->rating_id]) ? Html::tag('span', $this->getRating(), [
             'class' => 'badge badge-' . $list[$this->rating_id]
         ]) : 'Not Defined';
+        return StarRating::widget([
+            'name' => 'rating_19',
+            'pluginOptions' => [
+                'displayOnly' => true,
+                'stars' => 5,
+                'filledStar' => $this->rating_id,
+
+            ]
+        ]);
     }
 
     public function getRating()

@@ -26,9 +26,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<?php
 
 echo BasePageHeader::widget([
-    'model' => $model
+    'model' => $model,
+    'extra' => $model->client->getRatingBadge()
 ]);
-?>
+
+?>   
         </div>
 	</div>
 	<div class="row">
@@ -52,6 +54,7 @@ echo BasePageHeader::widget([
         'project' => $model
     ]);
     ?>
+
            </div>
 	</div>
 

@@ -20,11 +20,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class="card">
-		<div class="client-view">
+		<div class="client-view ">
     			<?php
 
     echo BasePageHeader::widget([
-        'model' => $model
+        'model' => $model,
+        'extra' => $model->getRatingBadge()
     ]);
     ?>
         </div>

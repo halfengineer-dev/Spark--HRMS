@@ -46,9 +46,7 @@ class ClientController extends TController
                             'active',
                             'spend',
                             'country',
-                            'update',
-                            'clone',
-                            'index'
+                            'clone'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -59,7 +57,9 @@ class ClientController extends TController
                         'actions' => [
                             'add',
                             'view',
-                            'ajax'
+                            'ajax',
+                            'update',
+                            'index'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {

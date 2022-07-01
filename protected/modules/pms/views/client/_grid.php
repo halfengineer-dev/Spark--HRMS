@@ -13,13 +13,7 @@ use yii\widgets\Pjax;
 
 ?>
 
-<?php
 
-if (User::isAdmin())
-    echo Html::a('', '#', [
-        'class' => 'multiple-delete glyphicon glyphicon-trash',
-        'id' => "bulk_delete_client-grid"
-    ])?>
 <?php
 
 Pjax::begin([
@@ -36,11 +30,6 @@ Pjax::begin([
         'filterModel' => $searchModel,
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
 
             'id',
             'name',
@@ -96,38 +85,5 @@ Pjax::begin([
 
 Pjax::end();
 ?>
-<script>
-$('#bulk_delete_client-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#client-grid-view').yiiGridView('getSelectedRows');
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php
-
-    echo Url::toRoute([
-        'client/mass',
-        'action' => 'delete',
-        'model' => get_class($searchModel)
-    ])?>',
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#client-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 
