@@ -1736,7 +1736,7 @@ class Record extends \app\components\TActiveRecord
             if ($last) {
                 self::log($record . '  Attendance Last:' . $last->total_time);
                 $record->total_time = $last->total_time;
-                $record->type_id == Record::TYPE_MANUAL;
+                $record->type_id = Record::TYPE_MANUAL;
                 $record->state_id = $record->updateAttendanceState();
                 $record->updateAttributes([
                     'total_time',
