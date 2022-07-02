@@ -28,6 +28,7 @@ use Yii;
  * @property string $remark
  * @property string $event_id
  * @property string $created_on
+ * @property string $paid_on
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  * @property Profile $employee
@@ -162,7 +163,8 @@ class Award extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'created_on'
+                    'created_on',
+                    'paid_on'
                 ],
                 'safe'
             ],
@@ -254,6 +256,7 @@ class Award extends \app\components\TActiveRecord
             'period_id' => Yii::t('app', 'Period'),
             'remark' => Yii::t('app', 'Remark'),
             'created_on' => Yii::t('app', 'Created On'),
+            'paid_on' => Yii::t('app', 'Paid On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
@@ -374,6 +377,7 @@ class Award extends \app\components\TActiveRecord
         $json['period_id'] = $this->period_id;
         $json['remark'] = $this->remark;
         $json['created_on'] = $this->created_on;
+        $json['paid_on'] = $this->paid_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createdBy

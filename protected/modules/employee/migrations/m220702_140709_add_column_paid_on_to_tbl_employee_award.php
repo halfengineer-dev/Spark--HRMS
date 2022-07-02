@@ -14,14 +14,16 @@ use yii\db\Migration;
 /**
  * php console.php module/migrate
  */
-class m220624_170655_add_column_remark_employee_award_type extends Migration
+class m220702_140709_add_column_paid_on_to_tbl_employee_award extends Migration
 {
 
     public function safeUp()
     {
-        $table = Yii::$app->db->schema->getTableSchema('{{%employee_award_type}}');
-        if (! isset($table->columns['description'])) {
-            $this->execute("ALTER TABLE {{%employee_award_type}} ADD `description` TEXT NULL AFTER `title`;");
+        $table = Yii::$app->db->getTableSchema('{{%employee_award}}');
+        if (! isset($table->columns['paid_on'])) {
+            $this->addColumn('{{%employee_award}}', 'paid_on', $this->dateTime()
+                ->null()
+                ->after('created_on'));
         }
     }
 
