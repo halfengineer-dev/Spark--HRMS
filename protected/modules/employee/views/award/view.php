@@ -76,6 +76,7 @@ echo \app\components\PageHeader::widget([
 			'value' => $model->getStateBadge(),],*/
            // 'remark:html',
             'created_on:datetime',
+            'paid_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
