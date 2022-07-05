@@ -412,16 +412,18 @@ class ProfileController extends TConsoleController
 
     public function actionUpdateAwardState()
     {
-        $awards = Award::find()->where([
-            'state_id' => 4
+        $awardsQuery = Award::find()->andWhere([
+            '<',
+            'created_on',
+            date('Y-m-d', strtotime('-1 month'))
         ]);
-        self::log('Award Found in Completed State : ' . $awards->count());
 
-        Award::updateAll([
-            'state_id' => Award::STATE_ACTIVE
-        ], [
-            'state_id' => 4
-        ]);
+        self::log('Award Found in Completed State : ' . $awardsQuery->count());
+
+        foreach ($awardsQuery->each() as $award) {
+            $award->paid_on = $award->created_on;
+            $award->save();
+        }
     }
 }
 
