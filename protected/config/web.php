@@ -97,7 +97,7 @@ $config = [
                 '<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view',
                 '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<controller>/<action>',
-                '<action:about|contact|privacy|settings|guidelines|copyright|notice|faq|terms|pricing>' => 'site/<action>'
+                '<action:about|contact|privacy|guidelines|copyright|notice|faq|terms|pricing>' => 'site/<action>'
             ]
         ],
 
