@@ -218,6 +218,9 @@ class Ticket extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
+            if (empty($this->assign_to_id)) {
+                $this->assign_to_id = $this->getManagerId();
+            }
         } else {
             if (empty($this->planned_start_date)) {
                 $this->planned_start_date = date('Y-m-d', strtotime($this->start_date));
@@ -226,7 +229,6 @@ class Ticket extends \app\components\TActiveRecord
                 $this->planned_end_date = date('Y-m-d', strtotime($this->end_date));
             }
         }
-        $this->assign_to_id = $this->getManagerId();
         return parent::beforeValidate();
     }
 
