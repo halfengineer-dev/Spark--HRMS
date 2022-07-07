@@ -413,6 +413,8 @@ class ProfileController extends TConsoleController
     public function actionUpdateAwardState()
     {
         $awardsQuery = Award::find()->andWhere([
+            'paid_on' => null
+        ])->andWhere([
             '<',
             'created_on',
             date('Y-m-d', strtotime('-1 month'))
@@ -422,7 +424,11 @@ class ProfileController extends TConsoleController
 
         foreach ($awardsQuery->each() as $award) {
             $award->paid_on = $award->created_on;
-            $award->save();
+            $award->state_id = Award::STATE_ACTIVE;
+            $award->updateAttributes([
+                'state_id',
+                'paid_on'
+            ]);
         }
     }
 }
