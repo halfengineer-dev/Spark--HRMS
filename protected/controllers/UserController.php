@@ -18,21 +18,20 @@ use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\EmailQueue;
 use app\models\LoginForm;
+use app\models\User;
 use app\models\UserRole;
 use app\models\UserTransferForm;
 use app\models\search\User as UserSearch;
+use app\modules\helpdesk\models\Ticket;
+use app\modules\helpdesk\models\TicketType;
+use app\modules\helpdesk\models\Type;
+use app\modules\pms\models\Team;
 use Yii;
+use yii\helpers\Url;
 use yii\imagine\Image;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
-use app\models\User;
-use app\modules\pms\models\Team;
-use yii\helpers\Url;
-use app\modules\helpdesk\models\Ticket;
-use app\modules\helpdesk\models\Type;
-use app\modules\helpdesk\models\TicketType;
-use app\models\File;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -589,6 +588,12 @@ class UserController extends TController
                 $user->softdelete();
             }
             \Yii::$app->getSession()->setFlash('success', "Transfer successfull !!!!");
+
+            $previous = Url::previous('relieve');
+            if ($previous) {
+                Yii::$app->getSession()->remove('relieve');
+                return $this->redirect($previous);
+            }
             return $this->redirect([
                 'user/view',
                 'id' => $id

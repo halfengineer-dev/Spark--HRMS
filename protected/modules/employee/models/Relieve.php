@@ -19,6 +19,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use app\modules\payroll\models\SalarySheet;
 use yii\helpers\VarDumper;
+use yii\helpers\Url;
 
 /**
  * This is the model class for table "tbl_employee_relieve".
@@ -653,6 +654,10 @@ class Relieve extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_UNDERCLEARANCE:
+                    $user = $this->employee->user;
+                    $user->state_id = User::STATE_DELETED;
+                    Url::remember($this->getUrl(), 'relieve');
+                    $user->save();
                 case self::STATE_EXIT:
                     $this->feedback();
                     break;
