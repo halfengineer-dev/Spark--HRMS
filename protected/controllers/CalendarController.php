@@ -192,63 +192,52 @@ class CalendarController extends TController
 
             case 'add':
                 {
-                    $this->menu['index'] = array(
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
                         ]
                         // 'visible' => User::isAdmin ()
-                    );
+                    ];
                 }
                 break;
             case 'index':
-                {
-                    /*
-                     * $this->menu ['add'] = array (
-                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                     * 'title' => Yii::t ( 'app', 'Add' ),
-                     * 'url' => [
-                     * 'add'
-                     * ],
-                     * // 'visible' => User::isAdmin ()
-                     * );
-                     */
-                }
+                {}
                 break;
             case 'update':
                 {
-                    $this->menu['add'] = array(
+                    $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'add'),
                         'url' => [
                             'add'
                         ]
                         // 'visible' => User::isAdmin ()
-                    );
-                    $this->menu['index'] = array(
+                    ];
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
                         ]
                         // 'visible' => User::isAdmin ()
-                    );
+                    ];
                 }
                 break;
             default:
             case 'view':
                 {
-                    $this->menu['index'] = array(
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
                         ]
                         // 'visible' => User::isAdmin ()
-                    );
+                    ];
                     if ($model != null) {
-                        $this->menu['update'] = array(
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => [
@@ -256,8 +245,8 @@ class CalendarController extends TController
                                 'id' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()
-                        );
-                        $this->menu['delete'] = array(
+                        ];
+                        $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => [
@@ -265,7 +254,7 @@ class CalendarController extends TController
                                 'id' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()
-                        );
+                        ];
                     }
                 }
         }

@@ -21,6 +21,7 @@ use app\models\search\Page as PageSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\filters\VerbFilter;
 
 /**
  * PageController implements the CRUD actions for Page model.
@@ -64,7 +65,7 @@ class PageController extends TController
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::class,
+                'class' => VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
@@ -233,61 +234,61 @@ class PageController extends TController
 
             case 'add':
                 {
-                    $this->menu['index'] = array(
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
                         ]
                         // 'visible' => User::isAdmin ()
-                    );
+                    ];
                 }
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = array(
+                    $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
                         ]
                         // 'visible' => User::isAdmin ()
-                    );
+                    ];
                 }
                 break;
             case 'update':
                 {
-                    $this->menu['add'] = array(
+                    $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'add'),
                         'url' => [
                             'add'
                         ]
                         // 'visible' => User::isAdmin ()
-                    );
-                    $this->menu['index'] = array(
+                    ];
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
                         ]
                         // 'visible' => User::isAdmin ()
-                    );
+                    ];
                 }
                 break;
             default:
             case 'view':
                 {
                     if ($model != null) {
-                        $this->menu['index'] = array(
+                        $this->menu['index'] = [
                             'label' => '<span class="glyphicon glyphicon-list"></span>',
                             'title' => Yii::t('app', 'Manage'),
                             'url' => [
                                 'index'
                             ]
                             // 'visible' => User::isAdmin ()
-                        );
-                        $this->menu['update'] = array(
+                        ];
+                        $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => [
@@ -295,8 +296,8 @@ class PageController extends TController
                                 'id' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()
-                        );
-                        $this->menu['delete'] = array(
+                        ];
+                        $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => [
@@ -304,7 +305,7 @@ class PageController extends TController
                                 'id' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()
-                        );
+                        ];
                     }
                 }
         }

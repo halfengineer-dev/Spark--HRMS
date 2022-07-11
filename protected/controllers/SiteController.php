@@ -155,26 +155,26 @@ class SiteController extends TController
         switch ($this->action->id) {
             case 'add':
                 {
-                    $this->menu['index'] = array(
+                    $this->menu['index'] = [
                         'label' => Yii::t('app', 'Manage'),
-                        'url' => array(
+                        'url' => [
                             'index'
-                        ),
+                        ],
                         'visible' => User::isAdmin()
-                    );
+                    ];
                 }
                 break;
             default:
             case 'view':
                 {
-                    $this->menu['index'] = array(
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>Manage',
                         'title' => 'Manage',
-                        'url' => array(
+                        'url' => [
                             'index'
-                        ),
+                        ],
                         'visible' => User::isAdmin()
-                    );
+                    ];
                 }
                 break;
         }

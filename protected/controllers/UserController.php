@@ -27,6 +27,7 @@ use app\modules\helpdesk\models\TicketType;
 use app\modules\helpdesk\models\Type;
 use app\modules\pms\models\Team;
 use Yii;
+use yii\filters\VerbFilter;
 use yii\helpers\Url;
 use yii\imagine\Image;
 use yii\web\HttpException;
@@ -53,9 +54,6 @@ class UserController extends TController
                             'view',
                             'logout',
                             'changepassword',
-                            'toggle',
-                            'image-manager',
-                            'image-upload',
                             'theme-param',
                             'ajax',
                             'image'
@@ -123,7 +121,7 @@ class UserController extends TController
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::class,
+                'class' => VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
