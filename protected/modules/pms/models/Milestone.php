@@ -333,7 +333,7 @@ class Milestone extends \app\components\TActiveRecord
     {
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
-        ])->cache();
+        ])->cache(60);
     }
 
     public static function getHasManyRelations()
