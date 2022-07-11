@@ -21,6 +21,7 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use yii\filters\VerbFilter;
 
 /**
  * SettingController implements the CRUD actions for Setting model.
@@ -47,8 +48,7 @@ class SettingController extends TController
                             'update',
                             'delete',
                             'ajax-update',
-                            'ajax',
-                            'mass'
+                            'ajax'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -58,7 +58,7 @@ class SettingController extends TController
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::class,
+                'class' => VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
@@ -138,7 +138,6 @@ class SettingController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $config = [];
             if (! empty($post['Setting']['keyName'])) {
                 foreach ($post['Setting']['keyName'] as $key => $name) {
                     $live[$name] = [

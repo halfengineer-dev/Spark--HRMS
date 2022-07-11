@@ -11,7 +11,6 @@
  */
 namespace app\controllers;
 
-use alexantr\elfinder\CKEditorAction;
 use alexantr\elfinder\ConnectorAction;
 use alexantr\elfinder\InputFileAction;
 use app\components\TActiveForm;
@@ -21,11 +20,12 @@ use app\components\filters\AccessRule;
 use app\models\File;
 use app\models\User;
 use app\models\search\File as FileSearch;
+use app\modules\pms\models\Project;
 use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Project;
+use yii\filters\VerbFilter;
 
 /**
  * FileController implements the CRUD actions for File model.
@@ -60,17 +60,18 @@ class FileController extends TController
             'input' => [
                 'class' => InputFileAction::class,
                 'connectorRoute' => 'connector'
-            ],
-           /* 'ckeditor' => [
-                'class' => CKEditorAction::class,
-                'connectorRoute' => 'connector'
-            ] 
-               * ,
-               * 'tinymce' => [
-               * 'class' => TinyMCEAction::class,
-               * 'connectorRoute' => 'connector',
-               * ],
-               */
+            ]
+            /*
+         * 'ckeditor' => [
+         * 'class' => CKEditorAction::class,
+         * 'connectorRoute' => 'connector'
+         * ]
+         * ,
+         * 'tinymce' => [
+         * 'class' => TinyMCEAction::class,
+         * 'connectorRoute' => 'connector',
+         * ],
+         */
         ];
     }
 
@@ -92,7 +93,6 @@ class FileController extends TController
                             'files',
                             'connector',
                             'input',
-                            'ckeditor',
                             'files',
                             'view'
                         ],
@@ -115,7 +115,7 @@ class FileController extends TController
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::class,
+                'class' => VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
@@ -311,14 +311,14 @@ class FileController extends TController
 
             case 'add':
                 {
-                    $this->menu['index'] = array(
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
                         ]
                         // 'visible' => User::isAdmin ()
-                    );
+                    ];
                 }
                 break;
             case 'index':
@@ -326,22 +326,22 @@ class FileController extends TController
                 break;
             case 'update':
                 {
-                    $this->menu['add'] = array(
+                    $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'add'),
                         'url' => [
                             'add'
                         ]
                         // 'visible' => User::isAdmin ()
-                    );
-                    $this->menu['index'] = array(
+                    ];
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
                         ]
                         // 'visible' => User::isAdmin ()
-                    );
+                    ];
                 }
                 break;
             default:

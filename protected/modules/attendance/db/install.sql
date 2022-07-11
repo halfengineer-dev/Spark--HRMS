@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_record` (
   `out_count` int(11) NOT NULL DEFAULT '0',
   `total_time` int(11) DEFAULT NULL ,
   `actual_time` int(11) DEFAULT NULL,
+  `roaster_id` int(11) DEFAULT NULL,
   `is_verified` int(11) NOT NULL DEFAULT '0',
   `shift_type_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,

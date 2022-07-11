@@ -103,14 +103,6 @@
 	.breadcrumb-wrapper, .search-content {
 		display: none;
 	}
-	.profile-timeline ul li .avatar-desk .gallery a {
-		margin-bottom: 10px;
-	}
-	.profile-follow, .profile-value-info {
-		text-align: center;
-		position: static;
-		margin-bottom: 10px;
-	}
 }
 @media screen and (max-width: 480px) {
 	.user-drop 
@@ -140,16 +132,6 @@
 	}
 	.login-social-link a.facebook {
 		margin-right: 20px;
-	}
-	.profile-timeline ul li .avatar-desk .gallery a {
-		margin-bottom: 10px;
-	}
-	.profile-follow, .profile-value-info {
-		text-align: center;
-		position: static;
-	}
-	.profile-intro {
-		padding: 20px 0;
 	}
 	.notification-menu .info-number {
 		padding: 0px 10px;

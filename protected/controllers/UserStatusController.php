@@ -19,11 +19,9 @@ use app\models\User;
 use app\models\UserStatus;
 use app\models\search\UserStatus as UserStatusSearch;
 use app\modules\attendance\models\LeaveRequest;
-use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\models\Department;
 
 /**
  * UserStatusController implements the CRUD actions for UserStatus model.
@@ -245,7 +243,7 @@ class UserStatusController extends TController
         $worktime_minutes = gmdate('H:i', $time);
 
         if ($model->load($post)) {
-            
+
             // Doesn't allow to add user status if project status not added
             if ($worktime_minutes == '00:00') {
                 $model->addError('work_time', 'Please submit your project status first.');
@@ -253,7 +251,6 @@ class UserStatusController extends TController
                     'model' => $model
                 ]);
             }
-            
 
             $query = LeaveRequest::find()->andWhere([
                 'created_by_id' => Yii::$app->user->id,
@@ -275,9 +272,9 @@ class UserStatusController extends TController
             }
             $model->work_time = UserStatus::getSeconds($worktime_minutes);
             $extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
-            
+
             // Allow only 1 hour(3600 seconds) in extra time
-            if($extra_time > 3600){
+            if ($extra_time > 3600) {
                 $model->addError('extra_time', 'Extra time cannot be greater than 1 hour');
                 return $this->render('add', [
                     'model' => $model
@@ -332,9 +329,9 @@ class UserStatusController extends TController
             if (isset($post['UserStatus']['extra_time'])) {
                 $model->extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
             }
-          
+
             // Allow only 1 hour(3600 seconds) in extra time
-            if($model->extra_time > 3600){
+            if ($model->extra_time > 3600) {
                 $model->addError('extra_time', 'Extra time cannot be greater than 1 hour');
                 return $this->render('update', [
                     'model' => $model

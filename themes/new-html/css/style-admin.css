@@ -2747,10 +2747,6 @@ div#attendance-grid-view table td:last-child {
 	font-size: 20px;
 }
 
-.workflow-wrapper .wrapper {
-	padding-bottom: 0 !important
-}
-
 .mainicon span.badge {
 	padding: 0.3em 0.63em 0.3em 0.6em !important;
 }
@@ -2765,26 +2761,6 @@ div#attendance-grid-view table td:last-child {
 
 #agreement-form .custom-control-label::after {
 	content: "" !important;
-}
-
-#tool-btn-lock {
-	background-color: #1fae66;
-	border-color: #1fae66;
-}
-
-#tool-btn-lock:hover {
-	background-color: #3dcc84;
-	border-color: #3dcc84;
-}
-
-#tool-btn-unlock {
-	background-color: #dc3545;
-	border-color: #dc3545;
-}
-
-#tool-btn-unlock:hover {
-	background-color: #f55867;
-	border-color: #f55867;
 }
 
 .message-create .page-head {

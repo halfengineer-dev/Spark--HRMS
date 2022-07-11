@@ -21,6 +21,7 @@ use app\models\search\LoginHistory as LoginHistorySearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\filters\VerbFilter;
 
 /**
  * LoginHistoryController implements the CRUD actions for LoginHistory model.
@@ -55,7 +56,7 @@ class LoginHistoryController extends TController
                 ]
             ],
             'verbs' => [
-                'class' => \yii\filters\VerbFilter::class,
+                'class' => VerbFilter::class,
                 'actions' => [
                     'delete' => [
                         'post'
@@ -207,7 +208,7 @@ class LoginHistoryController extends TController
 
             case 'index':
                 {
-                    $this->menu['clear'] = array(
+                    $this->menu['clear'] = [
                         'label' => '<span class=" glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
                         'htmlOptions' => [
@@ -217,12 +218,12 @@ class LoginHistoryController extends TController
                             'clear'
                         ],
                         'visible' => User::isAdmin()
-                    );
+                    ];
                 }
                 break;
             default:
                 {
-                    $this->menu['security/rule/add-history'] = array(
+                    $this->menu['security/rule/add-history'] = [
                         'label' => '<span class=" glyphicon glyphicon-cog"></span>',
                         'title' => Yii::t('app', 'Add Rule'),
                         'url' => [
@@ -230,7 +231,7 @@ class LoginHistoryController extends TController
                             'id' => $model->id
                         ],
                         'visible' => User::isAdmin()
-                    );
+                    ];
                 }
                 break;
         }

@@ -14,14 +14,13 @@ namespace app\controllers;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\models\User;
-use app\modules\pms\models\Project;
-use Yii;
-use yii\helpers\StringHelper;
-use yii\helpers\VarDumper;
-use app\modules\pms\models\Task;
-use app\modules\qa\models\Request;
 use app\modules\finance\models\Vendor;
 use app\modules\helpdesk\models\Ticket;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\Task;
+use app\modules\qa\models\Request;
+use Yii;
+use yii\helpers\StringHelper;
 
 class SearchController extends TController
 {
@@ -145,14 +144,14 @@ class SearchController extends TController
             // 'description'
             // ],
             'app\models\Department' => [
-                'title',
+                'title'
             ],
             // 'app\modules\skill\models\Type' => [
             // 'title',
             // 'description'
             // ],
             'app\modules\skill\models\Skill' => [
-                'title',
+                'title'
             ],
             'app\modules\training\models\Session' => [
                 'title',
@@ -216,77 +215,42 @@ class SearchController extends TController
         ]);
     }
 
-    public function actionContact()
-    {
-        return $this->render('contact');
-    }
-
-    public function actionAbout()
-    {
-        $this->layout = 'guest-main';
-        return $this->render('about');
-    }
-
-    public function actionFeatures()
-    {
-        $this->layout = 'guest-main';
-        return $this->render('features');
-    }
-
-    public function actionPricing()
-    {
-        $this->layout = 'guest-main';
-        return $this->render('pricing');
-    }
-
-    public function actionPrivacy()
-    {
-        $this->layout = 'guest-main';
-        return $this->render('privacy');
-    }
-
-    public function actionTerms()
-    {
-        $this->layout = 'guest-main';
-        return $this->render('terms');
-    }
-
     protected function updateMenuItems($model = null)
     {
         // create static model if model is null
         switch ($this->action->id) {
             case 'add':
                 {
-                    $this->menu['index'] = array(
+                    $this->menu['index'] = [
                         'label' => Yii::t('app', 'Manage'),
-                        'url' => array(
+                        'url' => [
                             'index'
-                        ),
+                        ],
                         'visible' => User::isAdmin()
-                    );
+                    ];
                 }
                 break;
             default:
             case 'view':
                 {
-                    $this->menu['index'] = array(
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>Manage',
                         'title' => 'Manage',
-                        'url' => array(
+                        'url' => [
                             'index'
-                        ),
+                        ],
                         'visible' => User::isAdmin()
-                    );
+                    ];
 
                     if ($model != null)
-                        $this->menu['update'] = array(
+                        $this->menu['update'] = [
                             'label' => Yii::t('app', 'Update'),
-                            'url' => array(
+                            'url' => [
                                 'update',
                                 'id' => $model->id
-                            ),
+                            ],
                             'visible' => ! User::isAdmin()
-                        );
+                        ];
                 }
                 break;
         }
