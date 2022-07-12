@@ -370,12 +370,12 @@ class EventController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
+                        $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
-                        );
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

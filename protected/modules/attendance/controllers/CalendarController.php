@@ -194,7 +194,7 @@ class CalendarController extends TController
         if ($y == null) {
             $y = date('Y-m');
         }
-        $holidays = Holiday::findActive()->where([
+        $holidays = Holiday::findActive()->andWhere([
             'is_working' => Holiday::IS_NOT_WORKING
         ]);
         $events = [];
@@ -456,23 +456,23 @@ class CalendarController extends TController
 
         $prev = date('Y-m', strtotime('-1 month', $current));
         $next = date('Y-m', strtotime('+1 month', $current));
-        $this->menu['prev/'] = array(
+        $this->menu['prev/'] = [
             'label' => '<span class="glyphicon glyphicon-chevron-left"></span>',
             'title' => \Yii::t('app', $prev),
             'url' => Url::current([
                 'y' => $prev
             ])
             // 'visible' => User::isAdmin ()
-        );
-        $this->menu['next/'] = array(
+        ];
+        $this->menu['next/'] = [
             'label' => '<span class="glyphicon glyphicon-chevron-right"></span>',
             'title' => \Yii::t('app', $next),
             'url' => Url::current([
                 'y' => $next
             ])
             // 'visible' => User::isAdmin ()
-        );
-        $this->menu['sheet'] = array(
+        ];
+        $this->menu['sheet'] = [
             'label' => '<span class="glyphicon glyphicon-download"></span>',
             'title' => \Yii::t('app', 'download'),
             'url' => Url::toRoute([
@@ -482,7 +482,7 @@ class CalendarController extends TController
                 'user_id' => $uid
             ]),
             'visible' => $cid != null
-        );
+        ];
     }
 }
 

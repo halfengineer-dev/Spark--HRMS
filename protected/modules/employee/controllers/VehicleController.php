@@ -123,7 +123,7 @@ class VehicleController extends TController
         $dataProvider->query->andWhere([
             'user_id' => Yii::$app->user->id
         ]);
-        
+
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -179,7 +179,7 @@ class VehicleController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        if (! (User::isAdmin()|| User::hasDepartment("HR")) && $model->state_id == Vehicle::STATE_ACTIVE) {
+        if (! (User::isAdmin() || User::hasDepartment("HR")) && $model->state_id == Vehicle::STATE_ACTIVE) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
         $post = \yii::$app->request->post();
@@ -201,7 +201,7 @@ class VehicleController extends TController
         $vehicles = Vehicle::find()->where([
             'state_id' => Vehicle::STATE_INACTIVE
         ]);
-        
+
         foreach ($vehicles->each() as $vehicle) {
             $vehicle->state_id = Vehicle::STATE_ACTIVE;
             $vehicle->updateAttributes([
@@ -212,13 +212,13 @@ class VehicleController extends TController
             'index'
         ]);
     }
-    
+
     public function actionUnLock()
     {
         $vehicles = Vehicle::find()->where([
             'state_id' => Vehicle::STATE_ACTIVE
         ]);
-        
+
         foreach ($vehicles->each() as $vehicle) {
             $vehicle->state_id = Vehicle::STATE_INACTIVE;
             $vehicle->updateAttributes([
@@ -229,17 +229,17 @@ class VehicleController extends TController
             'index'
         ]);
     }
-    
+
     public function actionExportPdf()
     {
-        $model = Vehicle::findActive()->where([
+        $model = Vehicle::findActive()->andWhere([
             'in',
             'type_id',
             [
                 Vehicle::TYPE_TWO_WHEELER
             ]
         ]);
-        $vehicle = Vehicle::findActive()->where([
+        $vehicle = Vehicle::findActive()->andWhere([
             'in',
             'type_id',
             [

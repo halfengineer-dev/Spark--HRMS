@@ -51,7 +51,7 @@ class Skill extends \app\components\TActiveRecord
         ])
             ->select('skill_id')
             ->column();
-        return self::listData(SkillModel::findActive()->where([
+        return self::listData(SkillModel::findActive()->andWhere([
             'not in',
             'id',
             $ids
@@ -149,17 +149,17 @@ class Skill extends \app\components\TActiveRecord
                 'integer',
                 'max' => 10
             ]
-//             [
-//                 [
-//                     'employee_id'
-//                 ],
-//                 'exist',
-//                 'skipOnError' => true,
-//                 'targetClass' => Profile::className(),
-//                 'targetAttribute' => [
-//                     'employee_id' => 'id'
-//                 ]
-//             ]
+            // [
+            // [
+            // 'employee_id'
+            // ],
+            // 'exist',
+            // 'skipOnError' => true,
+            // 'targetClass' => Profile::className(),
+            // 'targetAttribute' => [
+            // 'employee_id' => 'id'
+            // ]
+            // ]
             /*
          * [
          * [
@@ -229,7 +229,6 @@ class Skill extends \app\components\TActiveRecord
         return $request;
     }
 
-    
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -245,7 +244,7 @@ class Skill extends \app\components\TActiveRecord
     public function getProgressContext()
     {
         $per = $this->level_id;
-        if ($per > 7 && $per <=10) {
+        if ($per > 7 && $per <= 10) {
             $context = 'progress-bar-success';
         } elseif ($per < 5) {
             $context = 'progress-bar-warning';
@@ -254,14 +253,14 @@ class Skill extends \app\components\TActiveRecord
         }
         return $context;
     }
-    
+
     public function getCreatedBy()
     {
         return $this->hasOne(User::className(), [
-             'id' => 'created_by_id'
+            'id' => 'created_by_id'
         ]);
     }
-     
+
     public static function getHasOneRelations()
     {
         $relations = [];
