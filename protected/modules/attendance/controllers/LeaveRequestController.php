@@ -624,16 +624,6 @@ class LeaveRequestController extends TController
                 break;
             case 'update':
                 {
-                    /*
-                     * $this->menu['add'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                     * 'title' => Yii::t('app', 'add'),
-                     * 'url' => [
-                     * 'add'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     */
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -670,15 +660,15 @@ class LeaveRequestController extends TController
                         'visible' => User::isAdmin()
                     ];
                     if ($model != null) {
-                        $this->menu['cancel'] = array(
+                        $this->menu['cancel'] = [
                             'label' => 'Cancel Leave',
                             'title' => Yii::t('app', 'Cancel Leave'),
                             'url' => $model->getUrl('cancel'),
                             'class' => 'btn btn-danger',
                             'visible' => ($model->state_id == LeaveRequest::STATE_PENDING && $model->my())
-                        );
+                        ];
 
-                        $this->menu['clone'] = array(
+                        $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
@@ -686,7 +676,7 @@ class LeaveRequestController extends TController
                                 'id' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()
-                        );
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

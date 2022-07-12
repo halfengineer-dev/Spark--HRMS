@@ -37,7 +37,7 @@ class ReportController extends TConsoleController
     public function actionAssignment()
     {
         self::log(__FUNCTION__ . ' Send Assignment report');
-        $department = Department::findActive()->where([
+        $department = Department::findActive()->andWhere([
             'type_id' => Department::TYPE_TECHNICAL
         ]);
         foreach ($department->each() as $department) {
@@ -58,13 +58,13 @@ class ReportController extends TConsoleController
         ]);
         $users = [];
         $finalUsers = [];
-        
+
         foreach ($projects->each() as $project) {
             // getting unique team-users of each project
             $users += ArrayHelper::index($project->getTeamListQuery()->all(), 'id');
         }
         foreach ($users as $user) {
-            
+
             $gitProjects = $user->getPmsProjects()->andWhere([
                 't.git_enabled' => true
             ]);
@@ -74,7 +74,7 @@ class ReportController extends TConsoleController
             }
             array_push($finalUsers, $user->id);
         }
-        
+
         $minhours = 0;
         $maxhours = 8;
 
@@ -137,21 +137,21 @@ class ReportController extends TConsoleController
             'r.rank_id',
             1
         ]);
-        
+
         // Except users of Director role (having role id = 1)
         $query->andWhere([
             '!=',
             'u.role_id',
             1
         ]);
-        
+
         // remove users having git_enabled false projects
         $query->andWhere([
             'not in',
             'u.id',
             $finalUsers
         ]);
-        
+
         if (! empty($company_id)) {
             $query->andWhere([
                 'p.company_id' => $company_id
