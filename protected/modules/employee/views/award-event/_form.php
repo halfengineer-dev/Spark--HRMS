@@ -7,7 +7,10 @@ use yii\helpers\Html;
 /* @var $form yii\widgets\ActiveForm */
 ?>
 <header class="card-header">
-   <?php echo strtoupper(Yii::$app->controller->action->id); ?>
+   <?php
+
+echo strtoupper(Yii::$app->controller->action->id);
+?>
 </header>
 <div class="card-body">
    <?php
@@ -36,12 +39,29 @@ echo $form->errorSummary($model);
                         'changeYear' => true
                     ]
                 ])?>
-                              <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-                        <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-      <?php }?>          
+                              <?php
+
+echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), [
+                                'prompt' => ''
+                            ])?>
+                        <?php
+
+if (User::isAdmin()) {
+                            ?>      <?php
+
+echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), [
+                                'prompt' => ''
+                            ])?>
+      <?php
+
+}
+                        ?>
       </div>
-	<div class="col-md-12 text-right">
-      <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'award-event-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+	<div class="col-md-12 text-center">
+      <?=Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'award-event-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'])?>
    </div>
-   <?php TActiveForm::end(); ?>
+   <?php
+
+TActiveForm::end();
+?>
 </div>
