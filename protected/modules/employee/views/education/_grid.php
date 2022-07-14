@@ -12,8 +12,14 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_education-grid"])?>
-<?php Pjax::begin(['id'=>'education-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php
+
+Pjax::begin([
+    'id' => 'education-pjax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
     echo TGridView::widget([
@@ -22,12 +28,6 @@ use yii\widgets\Pjax;
         'filterModel' => $searchModel,
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'course',
@@ -78,33 +78,8 @@ use yii\widgets\Pjax;
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_education-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#education-grid-view').yiiGridView('getSelectedRows');
+<?php
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['education/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#education-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
+Pjax::end();
+?>
 
