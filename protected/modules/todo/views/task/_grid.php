@@ -13,21 +13,20 @@ use kartik\date\DatePicker;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_task-grid"])?>
-<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id'=>'task-pjax-grid']); ?>
-    <?php
+<?php
 
-echo TGridView::widget([
+Pjax::begin([
+    "enablePushState" => false,
+    "enableReplaceState" => false,
+    'id' => 'task-pjax-grid'
+]);
+?>
+    <?php
+    echo TGridView::widget([
         'id' => 'task-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             'title',
             [
@@ -61,33 +60,6 @@ echo TGridView::widget([
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_task-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#task-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['task/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#task-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
-
+<?php
+Pjax::end();
+?>

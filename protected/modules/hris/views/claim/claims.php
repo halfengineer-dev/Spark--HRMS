@@ -26,28 +26,29 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <div class="wrapper">
 	<div class="card">
 		<div class="claim-index">
-				<?=  \app\components\PageHeader::widget(); ?>
+				<?=\app\components\PageHeader::widget();?>
 				</div>
 
 	</div>
 	<div class="card">
-		<header class="card-header">   <?php echo strtoupper(Yii::$app->controller->action->id); ?> </header>
+		<header class="card-header">   <?php
+
+echo strtoupper(Yii::$app->controller->action->id);
+?> </header>
 		<div class="card-body">
 			<div class="content-section">
-		<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_claim-grid"])?>
-    <?php Pjax::begin(['id'=>'claim-pjax-grid']); ?>
+    <?php
+
+Pjax::begin([
+        'id' => 'claim-pjax-grid'
+    ]);
+    ?>
       <?php
     echo TGridView::widget([
         'id' => 'claim-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
             'id',
             'title',
             [
@@ -90,7 +91,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
+<?php
+
+Pjax::end();
+?>
 
 </div>
 		</div>

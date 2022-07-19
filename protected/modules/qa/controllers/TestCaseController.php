@@ -55,7 +55,6 @@ class TestCaseController extends TController
                             'add',
                             'update',
                             'clone',
-                            'view',
                             'ajax'
                         ],
                         'allow' => true,

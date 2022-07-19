@@ -66,7 +66,6 @@ class PermissionController extends TController
                     [
                         'actions' => [
                             'my',
-
                             'add',
                             'view',
                             'update',
@@ -163,16 +162,16 @@ class PermissionController extends TController
             'model' => $model
         ]);
     }
-    
+
     public function actionAllPermissions()
     {
         $searchModel = new PermissionSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        
+
         $dataProvider->query->andWhere([
             'helpdesk_id' => 6
         ]);
-        
+
         $dataProvider->query->andWhere([
             'not in',
             't.state_id',
@@ -180,7 +179,7 @@ class PermissionController extends TController
                 Permission::STATE_FIXED
             ]
         ]);
-        
+
         $this->updateMenuItems();
         return $this->render('all-permissions', [
             'searchModel' => $searchModel,
@@ -339,15 +338,15 @@ class PermissionController extends TController
 
         $model->type_id = $old->type_id;
 
-     // $model->state_id = $old->state_id;
+        // $model->state_id = $old->state_id;
 
-     // $model->conclusion = $old->conclusion;
+        // $model->conclusion = $old->conclusion;
 
         $model->priority_id = $old->priority_id;
 
         $model->start_date = $old->start_date;
 
-     // $model->end_date = $old->end_date;
+        // $model->end_date = $old->end_date;
 
         $model->expired_date = $old->expired_date;
 
@@ -445,7 +444,7 @@ class PermissionController extends TController
     public function actionReassign($id, $assign_to_id = null)
     {
         $model = $this->findModel($id);
-        
+
         if ($assign_to_id) {
             $model->assign_to_id = $assign_to_id;
             $model->state_id = Permission::STATE_ASSIGNED;
@@ -456,7 +455,7 @@ class PermissionController extends TController
                 return $this->redirect($model->getUrl());
             }
         }
-        
+
         $model->assign_to_id = $model->assign_to_id;
         $searchModel = new \app\models\search\User();
         $params = Yii::$app->request->queryParams;
@@ -581,12 +580,12 @@ class PermissionController extends TController
                     ];
 
                     if ($model != null) {
-                        $this->menu['clone'] = array(
+                        $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
-                        );
+                        ];
                         $this->menu['convert'] = [
                             'label' => '<span class="glyphicon glyphicon-list"></span> Convert',
                             'title' => Yii::t('app', 'Convert To Ticket'),

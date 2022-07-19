@@ -3,7 +3,6 @@ use app\components\MassAction;
 use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use app\models\User;
-use app\modules\attendance\models\Record;
 use app\modules\company\models\Company;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -17,17 +16,6 @@ use yii\widgets\Pjax;
  * @var app\modules\attendance\models\search\Record $searchModel
  */
 
-?>
-<?php
-if (User::isAdmin()) {
-    echo MassAction::widget([
-        'url' => Url::toRoute([
-            'record/mass'
-        ]),
-        'grid_id' => 'record-grid-view',
-        'pjax_grid_id' => 'record-pjax-grid'
-    ]);
-}
 ?>
 <?php
 $form = TActiveForm::begin([
@@ -76,16 +64,16 @@ $form = TActiveForm::begin([
                     ?>>
         </div>
 			<div class="col-md-3">
-        
+
         	<?php
 
         echo Html::submitButton(Yii::t('app', 'Export'), [
             'id' => 'my-submit-form-submit',
             'class' => 'btn btn-success'
         ]);
-        ?>   
-              
-        
+        ?>
+
+
         	</div>
 
 		</div>
@@ -93,10 +81,20 @@ $form = TActiveForm::begin([
 
 	</div>
 </div>
-<?php TActiveForm::end(); ?>
-        
+<?php
 
-<?php Pjax::begin(['id'=>'record-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+TActiveForm::end();
+?>
+
+
+<?php
+
+Pjax::begin([
+    'id' => 'record-pjax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
     echo TGridView::widget([
@@ -104,13 +102,6 @@ $form = TActiveForm::begin([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'user_id',
@@ -184,6 +175,9 @@ $form = TActiveForm::begin([
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
+<?php
+
+Pjax::end();
+?>
 
 

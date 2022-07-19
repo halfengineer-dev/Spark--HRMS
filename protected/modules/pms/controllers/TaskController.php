@@ -440,7 +440,7 @@ class TaskController extends TController
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             if (! $project->isActive()) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task wne project is not active'));
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
             }
             if ($project->track_budget && $project->nextReleaseCount() == 0) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
@@ -558,7 +558,7 @@ class TaskController extends TController
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
         if (! $project->isActive()) {
-            throw new HttpException(403, Yii::t('app', 'You are not allowed to create task wne project is not active'));
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
         }
         if (! $model->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
@@ -595,7 +595,7 @@ class TaskController extends TController
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
             if (! $project->isActive()) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task wne project is not active'));
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
             }
             if ($project->track_budget && $project->nextReleaseCount() == 0) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));

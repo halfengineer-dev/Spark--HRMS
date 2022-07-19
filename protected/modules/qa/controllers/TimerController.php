@@ -287,7 +287,7 @@ class TimerController extends TController
         Timer::start($model);
         $timer = Timer::getCurrentTimer();
         $response['html'] = '<div class="left-data">' . $timer->task->linkify() . '</div>
-            
+
 									 	<input type="hidden" id="model-id"
 										value="' . $timer->request_id . '"><a
 										class="search-submit" id="stop-btn"> <i
@@ -356,16 +356,6 @@ class TimerController extends TController
                 break;
             case 'index':
                 {
-                    /*
-                     * $this->menu['add'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                     * 'title' => Yii::t('app', 'Add'),
-                     * 'url' => [
-                     * 'add'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     */
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
