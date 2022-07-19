@@ -53,18 +53,6 @@ class IssueController extends TController
                     [
                         'actions' => [
                             'index',
-                            'add',
-                            'update',
-                            'clone'
-                        ],
-                        'allow' => true,
-                        'ranks' => [
-                            '>=9000'
-                        ]
-                    ],
-                    [
-                        'actions' => [
-                            'index',
                             'clone',
                             'view',
                             'add',
@@ -315,16 +303,6 @@ class IssueController extends TController
                 break;
             case 'index':
                 {
-                    /*
-                     * $this->menu['add'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                     * 'title' => Yii::t('app', 'Add'),
-                     * 'url' => [
-                     * 'add'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     */
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

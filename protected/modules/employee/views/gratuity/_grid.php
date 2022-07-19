@@ -29,10 +29,6 @@ Pjax::begin([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            [
-                'class' => 'yii\grid\CheckboxColumn',
-                'name' => 'id'
-            ],
             'id',
             'amount',
             [

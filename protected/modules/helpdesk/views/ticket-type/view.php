@@ -1,5 +1,6 @@
 <?php
 use app\base\BasePageHeader;
+use app\components\TDetailView;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\HtmlPurifier;
@@ -26,7 +27,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 
 		<div class="ticket-type-view">
-			<?php echo BasePageHeader::widget(['model'=>$model]); ?>
+			<?php
+
+echo BasePageHeader::widget([
+    'model' => $model
+]);
+?>
        </div>
 	</div>
 
@@ -34,18 +40,16 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
             <div class="row">
 			<div class="col-md-6">
-		<?php  echo HtmlPurifier::process($model->description);?>
-		</div>
-
+				<?=HtmlPurifier::process($model->description);?>
+			</div>
 			<div class="col-md-6">
     <?php
-
-echo \app\components\TDetailView::widget([
+    echo TDetailView::widget([
         'id' => 'ticket-type-detail-view',
         'model' => $model,
         'attributes' => [
             'id',
-            /*'title',*/
+            'title',
             /*'description:html',*/
             [
                 'attribute' => 'type_id',
@@ -69,16 +73,13 @@ echo \app\components\TDetailView::widget([
 
 		</div>
 	</div>
-	
-			<?php
-
-            echo UserAction::widget([
-                'model' => $model,
-                'attribute' => 'state_id',
-                'states' => $model->getStateOptions()
-            ]);
-            ?>
-	
+    <?php
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions()
+    ]);
+    ?>
 	<div class="card">
 		<div class="card-body">
 			<div class="ticket-type-panel">
@@ -96,6 +97,11 @@ $this->context->endPanel();
 	</div>
 
 
-<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+<?php
+
+echo CommentsWidget::widget([
+    'model' => $model
+]);
+?>
 
 </div>

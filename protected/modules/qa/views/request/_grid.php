@@ -13,8 +13,14 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_request-grid"])?>
-<?php Pjax::begin(['id'=>'request-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php
+
+Pjax::begin([
+    'id' => 'request-pjax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
     echo TGridView::widget([
@@ -38,21 +44,14 @@ use yii\widgets\Pjax;
                 ];
         },
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'title',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->title . " " . $data->getTimerStatus();
+                    return $data->title . " " . $data->getTimerStatus();
                 }
-                ],
+            ],
             /* 'description:html',*/
             //'build_path',
             /* 'build_access:html',*/
@@ -99,9 +98,9 @@ use yii\widgets\Pjax;
                 'label' => 'Est. Time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getEstimatedTime();
+                    return $data->getEstimatedTime();
                 }
-                ],
+            ],
             /* 'priority_id',*/
             /* 'check_date:datetime',*/
             [
@@ -143,33 +142,7 @@ use yii\widgets\Pjax;
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_request-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#request-grid-view').yiiGridView('getSelectedRows');
+<?php
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['request/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#request-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
-
+Pjax::end();
+?>

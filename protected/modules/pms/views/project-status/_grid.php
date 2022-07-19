@@ -13,17 +13,12 @@ use yii\widgets\Pjax;
 
 ?>
 <?php
-if (User::isAdmin()) {
-    echo MassAction::widget([
-        'url' => Url::toRoute([
-            'project-status/mass'
-        ]),
-        'grid_id' => 'project-status-grid-view',
-        'pjax_grid_id' => 'project-status-pjax-grid'
-    ]);
-}
+Pjax::begin([
+    'id' => 'project-status-pjax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
 ?>
-<?php Pjax::begin(['id'=>'project-status-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
     echo TGridView::widget([
@@ -31,13 +26,6 @@ if (User::isAdmin()) {
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'project_id',
@@ -97,6 +85,6 @@ if (User::isAdmin()) {
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
-
-
+<?php
+Pjax::end();
+?>

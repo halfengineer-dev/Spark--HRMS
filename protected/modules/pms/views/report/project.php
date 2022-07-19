@@ -1,11 +1,10 @@
 <?php
 use app\components\TActiveForm;
 use app\modules\company\models\Company;
-use app\modules\pms\models\Project;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use yii\jui\Tabs;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -24,7 +23,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Projects');
 <div class="wrapper">
 	<div class="user-index">
 		<div class="card">
-			<header class="card-header"> <?php echo Yii::t('app','Projects');?> </header>
+			<header class="card-header"> <?php
+
+echo Yii::t('app', 'Projects');
+?> </header>
 			<div class="task-index card-body">
 
 				<div class="mb-20">
@@ -33,10 +35,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Projects');
             'method' => "GET",
             'options' => [
                 'class' => 'row'
-            ]
+            ],
+            'action' => Url::Current()
         ]);
         ?>
-     	
+
 			<div class="col-sm-6">
 						<label>Company</label>
             <?php
@@ -68,8 +71,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Projects');
             ]);
             ?>
         </div>
-<?php TActiveForm::end(); ?>
-        
+<?php
+
+TActiveForm::end();
+?>
+
 </div>
 <?php
 

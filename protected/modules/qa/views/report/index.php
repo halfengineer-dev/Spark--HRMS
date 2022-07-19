@@ -4,6 +4,7 @@ use app\modules\company\models\Company;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+use yii\helpers\Url;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -28,18 +29,22 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Test Request');
 <div class="wrapper">
 	<div class="user-index">
 		<div class="card">
-			<header class="card-header"> <?php echo Yii::t('app','Test Request');?> </header>
+			<header class="card-header"> <?php
+
+echo Yii::t('app', 'Test Request');
+?> </header>
 			<div class="task-index card-body">
 				<div class="mb-20">
 							 <?php
         $form = TActiveForm::begin([
             'method' => "GET",
-              'options'=>[
-                'class'=>'row'
-            ]
+            'options' => [
+                'class' => 'row'
+            ],
+            'action' => Url::Current()
         ]);
         ?>
-     	
+
 			<div class="col-sm-6">
 						<label>Company</label>
             <?php
@@ -52,9 +57,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Test Request');
             ]);
             ?>
         </div>
-		
-<?php TActiveForm::end(); ?>
-        
+
+<?php
+
+TActiveForm::end();
+?>
+
 </div>
 			<?php
 

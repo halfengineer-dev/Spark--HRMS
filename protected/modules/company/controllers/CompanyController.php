@@ -60,9 +60,7 @@ class CompanyController extends TController
                     [
                         'actions' => [
                             'index',
-                            'view',
-                            'ajax',
-                            'image'
+                            'ajax'
                         ],
                         'allow' => true,
                         'groups' => [

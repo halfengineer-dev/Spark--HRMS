@@ -20,11 +20,17 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Work Summary');
 ?>
 <div class="wrapper">
 	<div class="card">
-		<header class="card-header"> <?php echo Yii::t('app','Work Summary');?> </header>
+		<header class="card-header"> <?php
+
+echo Yii::t('app', 'Work Summary');
+?> </header>
 		<div class="task-index card-body">
 			<ul class="nav nav-tabs">
 
-				<li class="active"><a href="<?php echo Url::toRoute(['work'])?>">All</a></li>
+				<li class="active"><a href="<?php
+    echo Url::toRoute([
+        'work'
+    ])?>">All</a></li>
 			</ul>
 
 			<div class="mb-20 mt-20">
@@ -34,7 +40,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Work Summary');
             'method' => "GET",
             'options' => [
                 'class' => 'row'
-            ]
+            ],
+            'action' => Url::current()
         ]);
 
         ?>
@@ -58,10 +65,13 @@ echo DatePicker::widget([
 </div>
 
 				<div class="col-md-1">
-        <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'daily-form-submit','class' =>  'btn btn-success' ]) ?>
+        <?=Html::submitButton(Yii::t('app', 'Ok'), ['id' => 'daily-form-submit','class' => 'btn btn-success'])?>
     </div>
 
- <?php TActiveForm::end(); ?>
+ <?php
+
+TActiveForm::end();
+?>
 
 
 		</div>

@@ -253,7 +253,9 @@ class Record extends \app\components\TActiveRecord
             }
         }
         if (empty($this->roaster_id)) {
-            $this->roaster_id = $this->user->profile->getCurrentRoaster()->id;
+            if ($this->user->profile->getCurrentRoaster()) {
+                $this->roaster_id = $this->user->profile->getCurrentRoaster()->id;
+            }
         }
         return parent::beforeValidate();
     }

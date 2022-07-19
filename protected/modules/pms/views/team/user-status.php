@@ -16,30 +16,28 @@ use yii\widgets\Pjax;
 	<div class="card">
         <div class="project-status-view card-body">
 			<h3>
-			<?php echo Yii::t('app','User Status')?>
-			
+			<?php
+
+echo Yii::t('app', 'User Status')?>
+
 			</h3>
 		</div>
 	</div>
 
 	<div class="card">
 		<div class="card-body">
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_user-status-grid"])?>
-<?php Pjax::begin(['id'=>'user-status-pjax-grid']); ?>
-    <?php
+<?php
 
+Pjax::begin([
+    'id' => 'user-status-pjax-grid'
+]);
+?>
+    <?php
     echo TGridView::widget([
         'id' => 'user-status-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             'date:date',
             /* 'work_done:html',*/
@@ -80,35 +78,10 @@ use yii\widgets\Pjax;
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_user-status-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#user-status-grid-view').yiiGridView('getSelectedRows');
+<?php
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['user-status/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#user-status-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
+Pjax::end();
+?>
 		</div>
 	</div>
 </div>
