@@ -77,6 +77,7 @@ cmd($application, 'report/timer/summary');
 cmd($application, 'qa/request/report');
 
 // review
+cmd($application, 'review/rating/approve');
 cmd($application, 'review/timer/pending-reviews');
 
 // Helpdesk

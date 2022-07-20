@@ -9,14 +9,17 @@ use app\models\EmailQueue;
 class RatingController extends TConsoleController
 {
 
-    public function actionRating()
+    /**
+     * Auto approve after 15 days
+     */
+    public function actionApprove()
     {
         $query = Feedback::find()->where([
             'state_id' => Feedback::STATE_PENDING_HR_REVIEW
         ])->andWhere([
-            '>',
+            '<',
             'DATE(created_on)',
-            date('Y-m-d', strtotime('-7 days'))
+            date('Y-m-d', strtotime('-15 days'))
         ]);
 
         foreach ($query->each() as $feedback) {
