@@ -15,10 +15,17 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php Pjax::begin(['id'=>'currency-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php
+
+Pjax::begin([
+    'id' => 'currency-pjax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'currency-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -46,4 +53,7 @@ echo TGridView::widget([
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
+<?php
+
+Pjax::end();
+?>

@@ -25,7 +25,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 <div class="wrapper">
 	<div class="card">
 
-		<header class="card-header"> <?php echo Yii::t('app','Performance Report');?> </header>
+		<header class="card-header"> <?php
+
+echo Yii::t('app', 'Performance Report');
+?> </header>
 
 		<div class="project-index card-body">
 
@@ -35,10 +38,11 @@ $form = TActiveForm::begin([
     'method' => "GET",
     'options' => [
         'class' => 'row'
-    ]
+    ],
+    'action' => url::current()
 ]);
 ?>
-     	
+
 			<div class="col-sm-6">
 					<label>Company</label>
             <?php
@@ -49,30 +53,38 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
-
-				<div class="col-sm-2">
-                        <?php
-
-                        echo Html::submitButton(Yii::t('app', 'Ok'), [
-                            'id' => 'my-submit-form-submit',
-                            'class' => 'btn btn-success mt-20'
-                        ]);
-                        ?>  
-                    </div>
-<?php TActiveForm::end(); ?>
-                 <ul class="nav nav-tabs">
-					<li <?php if($duration == '30'){?> class="active" <?php }?>><a
-						href="<?=Url::to(['performance', 'duration' => '30','company_id'=> $company_id])?>">Monthly</a></li>
-
-					<li <?php if($duration == '90'){?> class="active" <?php }?>><a
-						href="<?=Url::to(['performance', 'duration' => '90','company_id'=> $company_id])?>">Quaterly</a></li>
-				</ul>
-			</div>
-
-			<div class="content-section">
-		<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id'=>'project-pjax-grid']); ?>
+        <?php
+        TActiveForm::end();
+        ?>
+     <ul class="nav nav-tabs">
+		<li
+            <?php
+            if ($duration == '30') {
+                ?> class="active" <?php
+            }
+            ?>
+            ><a href="<?=Url::to(['performance','duration' => '30','company_id' => $company_id])?>">Monthly</a>
+        </li>
+		<li
+            <?php
+            if ($duration == '90') {
+                ?> class="active"
+                        						<?php
+            }
+            ?>
+			><a href="<?=Url::to(['performance','duration' => '90','company_id' => $company_id])?>">Quaterly</a>
+    	</li>
+	</ul>
+    </div>
+    <div class="content-section">
     <?php
-
+    Pjax::begin([
+        "enablePushState" => false,
+        "enableReplaceState" => false,
+        'id' => 'project-pjax-grid'
+    ]);
+    ?>
+    <?php
     echo TGridView::widget([
         'id' => 'project-grid-view',
         'dataProvider' => $dataProvider,
@@ -189,7 +201,10 @@ $form = TActiveForm::begin([
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
+<?php
+
+Pjax::end();
+?>
 
 				</div>
 		</div>

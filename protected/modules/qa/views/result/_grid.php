@@ -12,22 +12,20 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_result-grid"])?>
-<?php Pjax::begin(['id'=>'result-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+<?php
+Pjax::begin([
+    'id' => 'result-pjax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'result-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'state_id',
@@ -62,33 +60,7 @@ echo TGridView::widget([
         ]
     ]);
     ?>
-<?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_result-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#result-grid-view').yiiGridView('getSelectedRows');
+<?php
 
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['result/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#result-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
-
+Pjax::end();
+?>

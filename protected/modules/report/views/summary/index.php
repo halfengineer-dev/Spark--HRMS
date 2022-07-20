@@ -20,27 +20,31 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 ?>
 <div class="wrapper">
 		<div class="card">
-			<header class="card-header"> <?php echo Yii::t('app','Summary Report');?> </header>
+			<header class="card-header"> <?php
+
+echo Yii::t('app', 'Summary Report');
+?> </header>
 			<div class="task-index card-body">
 				<ul class="nav nav-tabs">
-						<li class="active"><a href="<?php echo Url::toRoute(['index'])?>">Daily
+						<li class="active"><a href="<?=Url::toRoute(['index'])?>">Daily
 								Summary</a></li>
-						<li><a class="" href="<?php echo Url::toRoute(['weekly'])?>">Weekly
+						<li><a class="" href="<?=Url::toRoute(['weekly'])?>">Weekly
 								Summary</a></li>
-						<li><a class="" href="<?php echo Url::toRoute(['monthly'])?>">Monthly
+						<li><a class="" href="<?=Url::toRoute(['monthly'])?>">Monthly
 								Summary</a></li>
-						<li><a class="" href="<?php echo Url::toRoute(['yearly'])?>">Yearly
+						<li><a class="" href="<?=Url::toRoute(['yearly'])?>">Yearly
 								Summary</a></li>
 					</ul>
-			
+
 				<div class="mb-20 mt-20">
 									 <?php
         $form = TActiveForm::begin([
             'id' => 'daily-form',
             'method' => "GET",
-            'options'=>[
-            	'class'=>'row'
-            ]
+            'options' => [
+                'class' => 'row'
+            ],
+            'action' => Url::current()
         ]);
 
         ?>
@@ -64,17 +68,23 @@ echo DatePicker::widget([
 </div>
 
 					<div class="col-md-1">
-        <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'daily-form-submit','class' =>  'btn btn-success' ]) ?>
+        <?=Html::submitButton(Yii::t('app', 'Ok'), ['id' => 'daily-form-submit','class' => 'btn btn-success'])?>
     </div>
 
- <?php TActiveForm::end(); ?>
+ <?php
+
+TActiveForm::end();
+?>
 
 
 		</div>
 				<div class="row">
 					<div class="col-md-12">
 						<strong>
-							<p>Data of :  <?php echo isset($date)?$date: date('Y-m-d'); ?></p>
+							<p>Data of :  <?php
+
+    echo isset($date) ? $date : date('Y-m-d');
+    ?></p>
 						</strong>
 					</div>
 				</div>
@@ -82,7 +92,7 @@ echo DatePicker::widget([
 
 echo TGridView::widget([
     'id' => 'export-grid-view',
-    'enableRowClick' =>false,
+    'enableRowClick' => false,
     'dataProvider' => new ArrayDataProvider([
         'allModels' => $items,
         'pagination' => [

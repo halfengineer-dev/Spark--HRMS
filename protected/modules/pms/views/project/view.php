@@ -2,11 +2,10 @@
 use app\base\BasePageHeader;
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
-use app\modules\pms\models\Project;
-use app\modules\pms\widgets\Release;
-use yii\helpers\Url;
-use app\modules\pms\widgets\Report;
 use app\modules\pms\widgets\Hold;
+use app\modules\pms\widgets\Release;
+use app\modules\pms\widgets\Report;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
 
@@ -27,10 +26,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 echo BasePageHeader::widget([
     'model' => $model,
-    'extra' => $model->client->getRatingBadge()
+    'extra' => $model->client ? $model->client->getRatingBadge() : ''
 ]);
 
-?>   
+?>
         </div>
 	</div>
 	<div class="row">
