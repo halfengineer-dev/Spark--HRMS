@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
   `client_id` int(11) NOT NULL,
   `is_public` int(11) DEFAULT '0',
   `is_archived` tinyint(1) DEFAULT '0',
+  `priority_id` int(11) DEFAULT '1',
   `planned_start_date` date DEFAULT NULL,
   `planned_end_date` date DEFAULT NULL,
   `actual_start_date` datetime DEFAULT NULL,

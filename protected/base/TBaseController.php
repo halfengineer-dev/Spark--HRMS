@@ -242,6 +242,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Home'), '//pms', 'home', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Project Rooms'), '//pms/project-room', 'th', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project', 'th', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'High Priority Projects'), '//pms/project/high-priority', 'th', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Client-Feedbacks'), '//pms/client-feedback', 'th', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Tasks'), '//pms/task', 'th', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'My Managed Tasks'), '//pms/task/managed-tasks', 'list-ul', User::hasRankGreaterThan(9000)),

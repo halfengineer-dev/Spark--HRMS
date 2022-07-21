@@ -110,6 +110,12 @@ class Project extends \app\components\TActiveRecord
 
     const IS_PRIVATE = 1;
 
+    const PRIORITY_LOW = 0;
+
+    const PRIORITY_MEDIUM = 1;
+
+    const PRIORITY_HIGH = 2;
+
     public function __toString()
     {
         return 'Project-' . $this->id . ':' . $this->title;
@@ -186,6 +192,21 @@ class Project extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return self::listData(ProjectType::findActive()->all());
+    }
+
+    public static function getPriorityOptions()
+    {
+        return [
+            self::PRIORITY_LOW => "Low",
+            self::PRIORITY_MEDIUM => "Medium",
+            self::PRIORITY_HIGH => "High"
+        ];
+    }
+
+    public function getPriority()
+    {
+        $list = self::getPriorityOptions();
+        return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
     }
 
     public function getTeamListQuery()
@@ -385,6 +406,7 @@ class Project extends \app\components\TActiveRecord
                     'state_id',
                     'company_id',
                     'progress_id',
+                    'priority_id',
                     'lead_id',
                     'old_project_id',
                     'manager_id',
@@ -524,6 +546,7 @@ class Project extends \app\components\TActiveRecord
             'company_id' => Yii::t('app', 'Company'),
             'progress_id' => Yii::t('app', 'Progress'),
             'avg_rate' => Yii::t('app', 'Avg Rate'),
+            'priority_id' => Yii::t('app', 'Priority'),
             'total_time' => Yii::t('app', 'Total Time'),
             'lead_id' => Yii::t('app', 'Lead'),
             'old_project_id' => Yii::t('app', 'Old Project'),

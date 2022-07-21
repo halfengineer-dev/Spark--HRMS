@@ -53,6 +53,14 @@ use yii\widgets\Pjax;
                     return $data->getPendingTaskHours();
                 }
             ],
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPriority();
+                }
+            ],
             'created_on:datetime',
             'planned_end_date:date',
             [
