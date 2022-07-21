@@ -2587,4 +2587,38 @@ class Project extends \app\components\TActiveRecord
         $model->content .= $content . "\n<br/>";
         return $model->save();
     }
+
+    public function getRecentFeeds($page = 20)
+    {
+        $query = Feed::find()->cache();
+
+        if (! User::hasRankGreaterThan(9000)) {
+
+            $query->where([
+                'created_by_id' => \Yii::$app->user->id
+            ])->orWhere([
+                'not in',
+                'model_type',
+                [
+                    Milestone::class,
+                    Invoice::class
+                ]
+            ]);
+        }
+
+        $query->andWhere([
+            'project_id' => $this->id
+        ]);
+        return new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => $page
+            ],
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+    }
 }
