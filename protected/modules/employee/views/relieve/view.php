@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\modules\employee\widgets\UserExit;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Relieve */
 
@@ -29,6 +30,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ?>
       </div>
 	</div>
+	<?php echo UserExit::widget(['model' => $model]); ?>
 	<div class="card">
 		<div class="card-body">
          <?php
