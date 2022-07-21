@@ -214,7 +214,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasOne(UserRole::className(), [
             'id' => 'role_id'
-        ]);
+        ])->cache();
     }
 
     public static function getDepartmentOptions()
