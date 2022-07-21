@@ -25,7 +25,7 @@ use app\modules\pms\models\Task;
      * ]);
      */
     echo ListView::widget([
-        'dataProvider' => Feed::getRecentFeeds($model->id, 5),
+        'dataProvider' => $model->getRecentFeeds(5),
         'layout' => "{summary}\n\n{items}",
         'itemView' => '//feed/_list'
     ]);
