@@ -97,10 +97,18 @@ $form = TActiveForm::begin([
                 'attribute' => 'manager_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('manager_id');
+                    return $data->getRelatedDataLink('manager_id');
                 }
             ],
 
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPriorityBadge();
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -116,7 +124,7 @@ $form = TActiveForm::begin([
                     return $data->getPerformance();
                 }
             ],
-             [
+            [
                 'attribute' => 'platform_id',
                 'format' => 'raw',
                 // 'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,

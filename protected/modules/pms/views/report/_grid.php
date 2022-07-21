@@ -38,6 +38,14 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPriorityBadge();
+                }
+            ],
             'conclusion',
             [
                 'attribute' => 'manager_id',
