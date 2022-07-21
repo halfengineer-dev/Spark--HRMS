@@ -334,8 +334,10 @@ class FeedbackController extends TController
             $model->manager_id = $goal->manager_id;
             $model->type_id = $goal->type_id;
             $model->department_id = $goal->user->type_id;
+            $absent = $goal->getAbsentDays($start_date, $end_date, true);
+            $absent = (int) ceil($absent);
             $model->others = 'Approved Leaves : ' . $goal->getLeaveDays($start_date, $end_date, true) . PHP_EOL;
-            $model->others .= 'Unapproved Leaves : ' . $goal->getAbsentDays($start_date, $end_date, true) . PHP_EOL;
+            $model->others .= 'Unapproved Leaves : ' . $absent . PHP_EOL;
             $model->others .= 'Completed Tasks : ' . $goal->getCompletedTasks($start_date, $end_date, 'Task') . PHP_EOL;
             $model->others .= 'Completed Test Requests : ' . $goal->getCompletedTasks($start_date, $end_date, 'Request') . PHP_EOL;
             $model->others .= 'Completed Tickets: ' . $goal->getCompletedTasks($start_date, $end_date, 'Ticket') . PHP_EOL;
@@ -343,6 +345,12 @@ class FeedbackController extends TController
             $model->others .= 'Not Sent Status : ' . $goal->getUserStatusNotSent($goal->user_id, $start_date, $end_date) . PHP_EOL;
             $model->others .= 'Attendance : ' . $goal->getUserReviewAttendances($goal->user_id, $start_date, $end_date, true) . PHP_EOL;
             $model->others .= 'Working Hour : ' . $goal->getReviewWorkingHours($goal->user_id, $start_date, $end_date) . PHP_EOL;
+        }
+
+        $model->punctuality = (10 - $absent);
+
+        if ($model->punctuality <= 0) {
+            $model->punctuality = 1;
         }
 
         $model->checkRelatedData([
