@@ -118,7 +118,7 @@ class Project extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Project-' . $this->id . ':' . $this->title;
+        return 'Project-' . $this->id . ':' . $this->title . '[' . $this->getPriority() . ']';
     }
 
     public function addOwner()
@@ -207,6 +207,18 @@ class Project extends \app\components\TActiveRecord
     {
         $list = self::getPriorityOptions();
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
+    }
+
+    public function getPriorityBadge()
+    {
+        $list = [
+            self::PRIORITY_LOW => "secondary",
+            self::PRIORITY_MEDIUM => "success",
+            self::PRIORITY_HIGH => "warning"
+        ];
+        return isset($list[$this->priority_id]) ? \yii\helpers\Html::tag('span', $this->getPriority(), [
+            'class' => 'badge badge-' . $list[$this->priority_id]
+        ]) : 'Not Defined';
     }
 
     public function getTeamListQuery()

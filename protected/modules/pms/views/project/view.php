@@ -23,10 +23,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 		<div class="project-view">
 			<?php
+$extra = 'Priority:' . $model->getPriorityBadge();
+$extra .= $model->client ? ' Client:' . $model->client->getRatingBadge() : '';
 
 echo BasePageHeader::widget([
     'model' => $model,
-    'extra' => $model->client ? $model->client->getRatingBadge() : ''
+    'extra' => $extra
 ]);
 
 ?>
@@ -60,7 +62,7 @@ echo BasePageHeader::widget([
 
 	<div class="card">
 		<div class="card-body">
-			<div class="project-panel">
+			<div class="project-panel bg-primary">
 
                         <?php
                         $this->context->startPanel();

@@ -58,7 +58,7 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
                 'value' => function ($data) {
-                    return $data->getPriority();
+                return $data->getPriorityBadge();
                 }
             ],
             'created_on:datetime',
