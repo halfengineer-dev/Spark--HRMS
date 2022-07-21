@@ -265,7 +265,7 @@ class ProfileController extends TConsoleController
         ])
             ->select('user_id')
             ->column();
-        
+
         $users->andWhere([
             'not in',
             'id',
@@ -273,7 +273,7 @@ class ProfileController extends TConsoleController
         ]);
         self::log('Users Found: ' . $users->count());
         foreach ($users->each() as $user) {
-            self::log('User: ' . $user);
+            self::log($user->id . ':User: ' . $user);
             $absent_count = 0;
             $records = $user->getAttendanceRecordsUser()
                 ->andWhere([
