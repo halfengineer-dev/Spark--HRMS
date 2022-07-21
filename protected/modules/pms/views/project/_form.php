@@ -82,9 +82,11 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
 	 	<div class="col-md-3">
 	 	<?php echo $form->field($model, 'track_budget')->checkbox()  ?>
 	 	 <?php echo $form->field($model, 'is_public')->checkbox()  ?>
+	 	 
 	 	</div>
 	 	<div class="col-md-4">
 	 	 <?php echo $form->field($model, 'git_enabled')->checkbox()  ?>
+	 	 
 	 	</div>
 	 	<div class="col-md-5">
 	 	 <?php echo $form->field($model, 'time_tracker_required')->checkbox()  ?>
@@ -97,7 +99,7 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
                 ->label('Transfer Task');
         }
         ?>
- 		
+ 		<?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 

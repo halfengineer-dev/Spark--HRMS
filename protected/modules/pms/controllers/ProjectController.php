@@ -73,7 +73,8 @@ class ProjectController extends TController
                             'tasks',
                             'clone',
                             'conclusion',
-                            'git-sync'
+                            'git-sync',
+                            'high-priority'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -273,6 +274,29 @@ class ProjectController extends TController
             Team::managedProjects()
         ]);
         return $this->render('managed-project', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all Project models.
+     *
+     * @return mixed
+     */
+    public function actionHighPriority()
+    {
+        $searchModel = new ProjectSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'in',
+            't.priority_id',
+            [
+                Project::PRIORITY_HIGH
+            ]
+        ]);
+        $this->updateMenuItems();
+        return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);

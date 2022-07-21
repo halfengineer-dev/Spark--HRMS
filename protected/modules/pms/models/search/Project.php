@@ -33,6 +33,7 @@ class Project extends ProjectModel
                     'old_project_id',
                     'state_id',
                     'company_id',
+                    'priority_id',
                     'progress_id',
                     'created_by_id'
                 ],
@@ -127,6 +128,7 @@ class Project extends ProjectModel
             't.client_id' => $this->client_id,
             't.is_public' => $this->is_public,
             't.lead_id' => $this->lead_id,
+            't.priority_id' => $this->priority_id,
             't.old_project_id' => $this->old_project_id,
             't.state_id' => $this->state_id,
             't.progress_id' => $this->progress_id

@@ -3,13 +3,12 @@ use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use app\models\User;
 use app\modules\company\models\Company;
+use app\modules\pms\models\Platform;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\ReleaseSheetItem;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
-use app\modules\pms\models\Project;
-use app\modules\pms\models\ReleaseSheetItem;
-use app\modules\pms\models\Platform;
-use yii\helpers\Url;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Project */
@@ -46,7 +45,7 @@ $form = TActiveForm::begin([
 ]);
 ?>
      	
-			<div class="col-sm-6">
+			<div class="col-sm-4">
 					<label>Company</label>
             <?php
             echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
@@ -56,12 +55,22 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
-        
-				<div class="col-sm-6">
+
+				<div class="col-sm-4">
 					<label>Platform</label>
             <?php
             echo Html::dropDownList('platform_id', Html::encode($platform_id), ArrayHelper::map(Platform::findActive()->all(), 'id', 'title'), [
                 'prompt' => '---Select Platform---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+				<div class="col-sm-4">
+					<label>Priority</label>
+            <?php
+            echo Html::dropDownList('priority_id', Html::encode($priority_id), Project::getPriorityOptions(), [
+                'prompt' => '---Select Priority---',
                 'class' => 'form-control',
                 'onchange' => 'this.form.submit()'
             ]);
@@ -108,7 +117,7 @@ $form = TActiveForm::begin([
             [
                 'attribute' => 'manager_id',
                 'format' => 'raw',
-               // 'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
+                // 'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('manager_id');
                 }
