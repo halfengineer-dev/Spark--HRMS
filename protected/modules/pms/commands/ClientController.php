@@ -33,6 +33,13 @@ class ClientController extends TConsoleController
             }
             self::log($client . ' ==>Total Paid: ' . ($client->total_paid - $total_paid));
 
+            if ($client->total_paid > 100000) {
+
+                $client->rating_id = $client->total_paid > 500000 ? Client::RATING_EXCELLENT : Client::RATING_GOOD;
+                $client->updateAttributes([
+                    'rating_id'
+                ]);
+            }
             $client->updateAttributes([
                 'total_paid'
             ]);
