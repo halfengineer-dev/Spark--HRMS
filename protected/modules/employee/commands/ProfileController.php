@@ -265,6 +265,7 @@ class ProfileController extends TConsoleController
         ])
             ->select('user_id')
             ->column();
+        
         $users->andWhere([
             'not in',
             'id',

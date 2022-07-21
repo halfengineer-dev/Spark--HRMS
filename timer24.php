@@ -51,7 +51,7 @@ cmd($application, 'attendance/record/cancel-leave');
 if (Yii::$app->hasModule('finance')) {
     cmd($application, 'finance/currency/sync');
     cmd($application, 'finance/bank/sync-all');
-    cmd($application, '/finance/income/update');
+    cmd($application, 'finance/income/update');
 }
 
 if (\Yii::$app->hasModule('payroll')) {
