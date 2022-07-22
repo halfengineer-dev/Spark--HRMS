@@ -19,7 +19,7 @@ class UserExit extends TBaseWidget
 
         if ($current_package) {
             $lock_date = $current_package->lock_date;
-            $exit_date = $this->model->settlement_date;
+            $exit_date = $this->model->submit_date;
             if ($exit_date >= $lock_date) {
                 $this->visible = false;
             }
