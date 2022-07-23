@@ -145,7 +145,7 @@ class ReportController extends TController
         $dataProvider->query->andFilterWhere([
             't.company_id' => $company_id
         ]);
-        
+
         $dataProvider->query->andFilterWhere([
             't.priority_id' => $priority_id
         ]);
@@ -177,7 +177,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionHold($company_id = null, $id = null, $platform_id = null)
+    public function actionHold($company_id = null, $id = null, $platform_id = null, $priority_id = null)
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -212,6 +212,9 @@ class ReportController extends TController
             't.company_id' => $company_id
         ]);
 
+        $dataProvider->query->andFilterWhere([
+            't.priority_id' => $priority_id
+        ]);
         if ($id != null) {
             $dataProvider->query->andWhere([
                 'in',
@@ -234,7 +237,8 @@ class ReportController extends TController
             'dataProvider' => $dataProvider,
             'company_id' => $company_id,
             'client_id' => $id,
-            'platform_id' => $platform_id
+            'platform_id' => $platform_id,
+            'priority_id' => $priority_id
         ]);
     }
 
