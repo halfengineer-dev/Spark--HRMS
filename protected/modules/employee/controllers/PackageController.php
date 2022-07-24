@@ -71,6 +71,17 @@ class PackageController extends TController
                             'HR',
                             'Directors'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'api'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '?',
+                            '@',
+                            '*'
+                        ]
                     ]
                 ]
             ]
@@ -531,5 +542,38 @@ class PackageController extends TController
                     }
                 }
         }
+    }
+
+    /**
+     * Provide gate machine status along with cafeteria mode
+     *
+     * @return string[]|boolean[]|NULL[]
+     */
+    public function actionApi($gross = 0)
+    {
+        \Yii::$app->response->format = 'json';
+        $response = [
+            'controller' => $this->id,
+            'action' => $this->action->id,
+            'status' => '400'
+        ];
+        if (! is_numeric($gross) || $gross == 0) {
+            $response['error'] = ' Gross amount invalid :' . $gross;
+            return $response;
+        }
+
+        $model = new Package();
+        $model->loadDefaultValues();
+        $model->state_id = Package::STATE_INACTIVE;
+        $model->type_id = Package::TYPE_APPRAISAL;
+
+        $model->gross = (int) $gross;
+
+        $model->calculateSalary();
+        $response['data'] = $model->asJson();
+
+        $response['status'] = '200';
+
+        return $response;
     }
 }

@@ -585,10 +585,11 @@ class Package extends \app\components\TActiveRecord
 
     public function calculateBasic()
     {
-        if ($this->gross <= 22000) {
-            $this->basic = $this->gross;
+        $gross = $this->gross - $this->meal_benefits;
+        if ($gross <= 22000) {
+            $this->basic = $gross;
         } else {
-            $basic = $this->gross * 40 / 100;
+            $basic = $gross * 40 / 100;
             if ($basic < 22000) {
                 $this->basic = 22000;
             } else {
@@ -642,8 +643,8 @@ class Package extends \app\components\TActiveRecord
         // new formula
         $gratuity = floor($this->basic / 12);
         $this->gratuity = $gratuity;
-        $this->ctc = floor($this->gross + $gratuity + $this->employer_pf + $this->employer_esi + $this->meal_benefits);
-        $this->in_hand = floor($this->gross - $this->pf - $this->esi - $this->pt - $this->insurance - $this->loyalty_bonus);
+        $this->ctc = floor($this->gross + $this->gratuity + $this->employer_pf + $this->employer_esi);
+        $this->in_hand = floor($this->gross - $this->pf - $this->esi - $this->pt - $this->insurance - $this->loyalty_bonus - $this->meal_benefits);
     }
 
     public function loadDefaultValues($skipIfSet = true)
