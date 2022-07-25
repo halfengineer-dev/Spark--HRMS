@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<?php
 $extra = 'Priority:' . $model->getPriorityBadge();
 $extra .= $model->client ? ' Client:' . $model->client->getRatingBadge() : '';
-
+$extra .= "\n<br\>Managed:" . $model->getManagedByBadge();
 echo BasePageHeader::widget([
     'model' => $model,
     'extra' => $extra

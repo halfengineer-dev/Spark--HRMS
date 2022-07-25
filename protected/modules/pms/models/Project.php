@@ -221,6 +221,13 @@ class Project extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
+    public function getManagedByBadge()
+    {
+        return \yii\helpers\Html::tag('span', $this->manager, [
+            'class' => 'badge badge-success'
+        ]);
+    }
+
     public function getTeamListQuery()
     {
         $query = User::find()->alias('u')
