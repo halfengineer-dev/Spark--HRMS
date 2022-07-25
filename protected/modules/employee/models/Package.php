@@ -716,7 +716,7 @@ class Package extends \app\components\TActiveRecord
 
     public function getTotalDeductions()
     {
-        $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt;
+        $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt + $this->meal_benefits;
         return $this->total;
     }
 
