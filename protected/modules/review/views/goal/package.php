@@ -54,6 +54,13 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Select');
 </div>
 	</div>
 	<div>
-	<?php echo $content?>
+	<?php
+
+echo $this->render('package-review', [
+    'goal' => $goal,
+    'package' => $package,
+    'revised' => $revised
+]);
+?>
 	</div>
 </div>

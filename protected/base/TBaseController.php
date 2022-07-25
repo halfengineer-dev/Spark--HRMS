@@ -234,9 +234,7 @@ abstract class TBaseController extends Controller
         if (Yii::$app->hasModule('company')) {
             $nav_left['company'] = \app\modules\company\Module::subNav();
         }
-        if (Yii::$app->hasModule('paypal')) {
-            $nav_left['paypal'] = \app\modules\paypal\Module::subNav();
-        }
+
         if (Yii::$app->hasModule('pms')) {
             $nav_left['pms'] = self::addMenu(Yii::t('app', 'PMS'), '#', 'bars ', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Home'), '//pms', 'home', User::isAdmin()),
@@ -346,6 +344,40 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('meal'))
             $nav_left['meal'] = \app\modules\meal\Module::subNav();
 
+        if (yii::$app->hasModule('attendance')) {
+            $nav_left['attendance'] = self::addMenu(Yii::t('app', 'Attendance'), '#', 'clock-o ', User::hasDepartment("HR"), [
+                self::addMenu(Yii::t('app', 'Home'), '//attendance/', 'home', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Access-Cards'), '//attendance/access-card', 'id-card', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Events'), '//attendance/event', 'calendar-check-o', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Holidays'), '//attendance/holiday', 'calendar-minus-o', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Records'), '//attendance/record', 'file', User::hasDepartment("HR")),
+                self::addMenu(\Yii::t('app', 'Machines'), '//attendance/machine', 'industry', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-minus-o', User::hasDepartment("HR")),
+                self::addMenu(\Yii::t('app', 'Absent Reports'), '//attendance/record/absent-report', 'bars', User::hasDepartment("HR")),
+                self::addMenu(\Yii::t('app', 'Updation Reports'), '//attendance/record/updation-report', 'list-ul', User::hasDepartment("HR")),
+                self::addMenu(\Yii::t('app', 'Calendar'), '//attendance/calendar', 'calendar-times-o', User::hasDepartment("HR"))
+            ]);
+        }
+
+        if (yii::$app->hasModule('review'))
+            $nav_left['review'] = \app\modules\review\Module::subNav();
+        if (yii::$app->hasModule('vaccination'))
+            $nav_left['vaccination'] = \app\modules\vaccination\Module::subNav();
+        if (yii::$app->hasModule('overtime'))
+            $nav_left['overtime'] = \app\modules\overtime\Module::subNav();
+        if (yii::$app->hasModule('training'))
+            $nav_left['training'] = \app\modules\training\Module::subNav();
+
+        if (yii::$app->hasModule('target')) {
+            $nav_left['target'] = self::addMenu(\Yii::t('app', 'Targets'), '#', 'key ', User::hasRankGreaterThan(9000), [
+                self::addMenu(\Yii::t('app', 'Home'), '//target', 'tachometer', User::hasRankGreaterThan(10000)),
+                self::addMenu(\Yii::t('app', 'Types'), '//target/type', 'envelope-o', User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Goals'), '//target/goal', 'tasks', User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Records'), '//target/record', 'money', User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Summary'), '//target/report/summary', 'tasks', User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Month-wise Summary'), '//target/report/monthly-summary', 'tasks', User::hasRankGreaterThan(9000))
+            ]);
+        }
         if (yii::$app->hasModule('finance')) {
             $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money ', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000), [
                 self::addMenu(Yii::t('app', 'Home'), '//finance', 'home', User::isAdmin()),
@@ -364,45 +396,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money ', User::hasDepartment("Finance") && User::hasRankGreaterThan(5000))
             ]);
         }
-
-        if (yii::$app->hasModule('attendance')) {
-            $nav_left['attendance'] = self::addMenu(Yii::t('app', 'Attendance'), '#', 'clock-o ', User::hasDepartment("HR"), [
-                self::addMenu(Yii::t('app', 'Home'), '//attendance/', 'home', User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Access-Cards'), '//attendance/access-card', 'id-card', User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Events'), '//attendance/event', 'calendar-check-o', User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Holidays'), '//attendance/holiday', 'calendar-minus-o', User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Records'), '//attendance/record', 'file', User::hasDepartment("HR")),
-                self::addMenu(\Yii::t('app', 'Machines'), '//attendance/machine', 'industry', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-minus-o', User::hasDepartment("HR")),
-                self::addMenu(\Yii::t('app', 'Absent Reports'), '//attendance/record/absent-report', 'bars', User::hasDepartment("HR")),
-                self::addMenu(\Yii::t('app', 'Updation Reports'), '//attendance/record/updation-report', 'list-ul', User::hasDepartment("HR")),
-                self::addMenu(\Yii::t('app', 'Calendar'), '//attendance/calendar', 'calendar-times-o', User::hasDepartment("HR"))
-            ]);
-        }
-
-        if (yii::$app->hasModule('review'))
-            $nav_left['review'] = \app\modules\review\Module::subNav();
-
-        if (yii::$app->hasModule('target')) {
-            $nav_left['target'] = self::addMenu(\Yii::t('app', 'Targets'), '#', 'key ', User::hasRankGreaterThan(9000), [
-                self::addMenu(\Yii::t('app', 'Home'), '//target', 'tachometer', User::hasRankGreaterThan(10000)),
-                self::addMenu(\Yii::t('app', 'Types'), '//target/type', 'envelope-o', User::hasRankGreaterThan(9000)),
-                self::addMenu(\Yii::t('app', 'Goals'), '//target/goal', 'tasks', User::hasRankGreaterThan(9000)),
-                self::addMenu(\Yii::t('app', 'Records'), '//target/record', 'money', User::hasRankGreaterThan(9000)),
-                self::addMenu(\Yii::t('app', 'Summary'), '//target/report/summary', 'tasks', User::hasRankGreaterThan(9000)),
-                self::addMenu(\Yii::t('app', 'Month-wise Summary'), '//target/report/monthly-summary', 'tasks', User::hasRankGreaterThan(9000))
-            ]);
-        }
-
         if (yii::$app->hasModule('payroll'))
             $nav_left['payroll'] = \app\modules\payroll\Module::subNav();
-        if (yii::$app->hasModule('training'))
-            $nav_left['training'] = \app\modules\training\Module::subNav();
-        if (yii::$app->hasModule('vaccination'))
-            $nav_left['vaccination'] = \app\modules\vaccination\Module::subNav();
-        if (yii::$app->hasModule('overtime'))
-            $nav_left['overtime'] = \app\modules\overtime\Module::subNav();
-
         if (yii::$app->hasModule('ytd'))
             $nav_left['ytd'] = \app\modules\ytd\Module::subNav();
 
@@ -443,6 +438,9 @@ abstract class TBaseController extends Controller
             }
             if (yii::$app->hasModule('calling')) {
                 $nav_left['calling'] = \app\modules\calling\Module::subNav();
+            }
+            if (Yii::$app->hasModule('paypal')) {
+                $nav_left['paypal'] = \app\modules\paypal\Module::subNav();
             }
         }
         // if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
