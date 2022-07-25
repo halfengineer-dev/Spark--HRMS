@@ -12,30 +12,81 @@ use app\modules\pms\models\Task;
 ?>
 <div class="card">
 	<div class="card-body">
-		<div class="row">
-			<div class="col-md-6 admin-comments">
-				<div class="activity-table">
-					<ul class="list-group">
-					<?php
-    /*
-     * Pjax::begin([
-     * 'id' => 'feed-list-view-project',
-     * 'enablePushState' => false,
-     * 'enableReplaceState' => false
-     * ]);
-     */
-    echo ListView::widget([
-        'dataProvider' => $model->getRecentFeeds(5),
-        'layout' => "{summary}\n\n{items}",
-        'itemView' => '//feed/_list'
-    ]);
-    // Pjax::end();
-    ?>	
-				</ul>
-				</div>
-				<br /> <span><?=Html::a('Show More ... ', Url::toRoute(['/feed/more','id'=>$model->id]), ['class' => 'btn btn-success']);?></span>
 
-			</div>
+
+		<div class="row">
+			<div class="col-md-6">
+		 <?php
+echo \app\components\TDetailView::widget([
+    'id' => 'project-detail-view',
+    'model' => $model,
+    'attributes' => [
+        'id',
+        // 'title',
+
+        [
+            'attribute' => 'type_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('type_id')
+        ],
+        'planned_start_date:date',
+        'planned_end_date:date',
+        'actual_start_date:date',
+        'actual_end_date:date',
+        [
+            'attribute' => 'company_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('company_id')
+        ],
+        [
+            'attribute' => 'manager_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('manager_id')
+        ],
+        [
+            'attribute' => 'client_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('client_id', true),
+            'visible' => User::hasRole("Manager")
+        ],
+            
+            /* 'description:html', */
+            
+                'is_public:boolean',
+        'git_enabled:boolean',
+        'time_tracker_required',
+        'is_archived:boolean',
+
+                /*
+                 * [
+                 * 'attribute' => 'state_id',
+                 * 'format' => 'raw',
+                 * 'value' => $model->getStateBadge()
+                 * ],
+                 */
+
+                // 'progress_id',
+                // 'avg_rate',
+                // 'total_time:datetime',
+                // 'lead_id',
+                // 'old_project_id',
+
+                'created_on:datetime',
+        [
+            'attribute' => 'created_by_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('created_by_id')
+        ],
+        [
+            'attribute' => 'skills',
+            'format' => 'raw',
+            'value' => $model->getskills()
+        ]
+    ]
+])?>
+		</div>
+
+
 
 			<div class="col-md-6 project-card">
                 	<?php
@@ -109,6 +160,48 @@ use app\modules\pms\models\Task;
                     ]);
                     ?>
     				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-6">
+				<div class="card-header">
+					<h4>Conclusion</h4>
+				</div>
+				<div class="card-body">
+                    <?php echo $model->conclusion; ?>
+                </div>
+
+				<hr />
+				<div class="card-header">
+					<h4>Description</h4>
+				</div>
+				<div class="card-body">
+                    <?php echo $model->description; ?> 
+                </div>
+
+			</div>
+			<div class="col-md-6 admin-comments">
+				<div class="activity-table">
+					<ul class="list-group">
+					<?php
+    /*
+     * Pjax::begin([
+     * 'id' => 'feed-list-view-project',
+     * 'enablePushState' => false,
+     * 'enableReplaceState' => false
+     * ]);
+     */
+    echo ListView::widget([
+        'dataProvider' => $model->getRecentFeeds(5),
+        'layout' => "{summary}\n\n{items}",
+        'itemView' => '//feed/_list'
+    ]);
+    // Pjax::end();
+    ?>	
+				</ul>
+				</div>
+				<br /> <span><?=Html::a('Show More ... ', Url::toRoute(['/feed/more','id'=>$model->id]), ['class' => 'btn btn-success']);?></span>
+
 			</div>
 		</div>
 	</div>

@@ -68,7 +68,7 @@ echo BasePageHeader::widget([
                         $this->context->startPanel();
 
                         $this->context->addPanelPage('Activities', $model, '_home');
-                        $this->context->addPanelPage('Details', $model, '_detail');
+                        //$this->context->addPanelPage('Details', $model, '_detail');
                         $this->context->addPanelUrl('Tasks [' . $model->getTasksCount() . ']', Url::toRoute([
                             'task/project',
                             'id' => $model->id
