@@ -77,6 +77,15 @@ class ProfileController extends TController
                             'HR',
                             'Directors'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'view'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
                     ]
                 ]
             ]
@@ -106,7 +115,6 @@ class ProfileController extends TController
      * @return mixed
      */
     public function actionView($id = null)
-
     {
         if ($id == null) {
             $id = Yii::$app->user->id;
@@ -527,8 +535,8 @@ class ProfileController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasDepartment('HR')
                     ];
                     if ($model != null) {
                         $this->menu['gratuity'] = [
@@ -537,8 +545,8 @@ class ProfileController extends TController
                             'url' => Url::toRoute([
                                 'gratuity/add',
                                 'id' => $model->id
-                            ])
-                            // 'visible' => User::isAdmin ()
+                            ]),
+                            'visible' => User::hasDepartment('HR')
                         ];
                         $this->menu['send-email'] = [
                             'label' => '<span class="glyphicon glyphicon-send"></span> Email',
@@ -546,8 +554,8 @@ class ProfileController extends TController
                             'url' => Url::toRoute([
                                 'select-account',
                                 'id' => $model->id
-                            ])
-                            // 'visible' => User::isAdmin ()
+                            ]),
+                            'visible' => User::hasDepartment('HR')
                         ];
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
@@ -555,8 +563,8 @@ class ProfileController extends TController
                             'url' => [
                                 'clone',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::hasDepartment('HR')
                         );
 
                         $this->menu['identity/add'] = [
@@ -566,7 +574,8 @@ class ProfileController extends TController
                             'url' => [
                                 'identity/add',
                                 'id' => $model->id
-                            ]
+                            ],
+                            'visible' => User::hasDepartment('HR')
                         ];
                         $this->menu['profile/update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
@@ -575,9 +584,9 @@ class ProfileController extends TController
                             'url' => [
                                 'profile/update',
                                 'id' => $model->id
-                            ]
+                            ],
 
-                            // 'visible' => User::isAdmin ()
+                            'visible' => User::hasDepartment('HR')
                         ];
 
                         $this->menu['export-pdf'] = [
@@ -586,15 +595,15 @@ class ProfileController extends TController
                             'url' => [
                                 'export-pdf',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::hasDepartment('HR')
                         ];
 
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::hasDepartment('HR')
                         ];
                     }
                 }
