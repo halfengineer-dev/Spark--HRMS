@@ -64,7 +64,8 @@ class PackageController extends TController
                             'ajax',
                             'view',
                             'clone',
-                            'insurance-users'
+                            'insurance-users',
+                            'pending-packages'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -81,6 +82,16 @@ class PackageController extends TController
                             '?',
                             '@',
                             '*'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'approval',
+                            'new-package'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
                         ]
                     ]
                 ]
@@ -145,7 +156,7 @@ class PackageController extends TController
     {
         $model = new Package();
         $model->loadDefaultValues();
-        $model->state_id = Package::STATE_ACTIVE;
+        $model->state_id = Package::STATE_INACTIVE;
         $model->ctc = 0;
         $model->total = 0;
         if (is_numeric($id)) {
@@ -183,30 +194,73 @@ class PackageController extends TController
             }
             if (! isset($post['update'])) {
                 $model->save();
-
-                $employee->designation_id = $model->designation_id;
-                $employee->updateAttributes([
-                    'designation_id'
-                ]);
-                Package::updateAll([
-                    'state_id' => Package::STATE_DELETED
-                ], [
-                    'AND',
-                    [
-                        'employee_id' => $model->employee_id
-                    ],
-                    [
-                        '!=',
-                        'id',
-                        $model->id
-                    ]
-                ]);
                 return $this->redirect($model->getUrl());
             }
         }
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
+        ]);
+    }
+
+    public function actionNewPackage($id, $type = false)
+    {
+        $model = Package::findOne($id);
+        $in_hand_percent = 0;
+        $ctc_percent = 0;
+        $gross_percent = 0;
+        if ($type) {
+            $revised_package = $model->reviewPackage;
+        } else {
+            $revised_package = $model->newPackage;
+        }
+        $package = $model->employee->currentPackage;
+        if ($revised_package) {
+            $in_hand_percent = round(($revised_package->in_hand - $package->in_hand) / $package->in_hand * 100);
+            $ctc_percent = round(($revised_package->ctc - $package->ctc) / $package->ctc * 100);
+            $gross_percent = round(($revised_package->gross - $package->gross) / $package->gross * 100);
+        }
+        return $this->render('new-package', [
+            'package' => $package,
+            'revised_package' => $revised_package,
+            'in_hand_percent' => $in_hand_percent,
+            'ctc_percent' => $ctc_percent,
+            'gross_percent' => $gross_percent
+        ]);
+    }
+
+    public function actionApproval($id, $approval)
+    {
+        if (is_numeric($id)) {
+            $package = Package::findOne($id);
+
+            if ($package == null || $package->state_id == Package::STATE_ACTIVE) {
+                throw new NotFoundHttpException('You are not allowed to update session');
+            }
+        }
+        if ($package) {
+            $package->state_id = $approval;
+            if ($package->save()) {
+                if (Package::STATE_APPROVED == $approval) {
+                    return $this->redirect($package->getUrl());
+                }
+                \Yii::$app->session->setFlash('success', 'Thank you for your Confirmation!');
+            }
+        }
+        return $this->goHome();
+    }
+
+    public function actionPendingPackages()
+    {
+        $searchModel = new PackageSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'p.state_id' => Package::STATE_INACTIVE
+        ]);
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -514,6 +568,16 @@ class PackageController extends TController
                             'url' => $model->getUrl('update')
                             // 'visible' => User::isAdmin ()
                         ];
+                        $this->menu['difference'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Difference',
+                            'title' => Yii::t('app', 'Difference'),
+                            'url' => Url::toRoute([
+                                'new-package',
+                                'id' => $model->id,
+                                'type' => true
+                            ])
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['bond/add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span> Bond',
                             'title' => Yii::t('app', 'Add Bond'),
@@ -529,8 +593,8 @@ class PackageController extends TController
                             'url' => [
                                 'export-pdf',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => $model->state_id == Package::STATE_ACTIVE
                         ];
 
                         $this->menu['delete'] = [

@@ -11,8 +11,12 @@
  */
 namespace app\modules\employee\models;
 
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\EmailQueue;
 use app\models\User;
 use Yii;
+use yii\helpers\Html;
+use app\modules\review\models\Goal;
 
 /**
  * This is the model class for table "tbl_employee_package".
@@ -39,6 +43,7 @@ use Yii;
  * @property integer $state_id
  * @property integer $type_id
  * @property integer $employee_id
+ * @property string $next_review_date
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
@@ -64,12 +69,46 @@ class Package extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
 
+    const STATE_APPROVED = 3;
+
+    const STATE_REJECTED = 4;
+
     public static function getStateOptions()
     {
         return [
             self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
-            self::STATE_DELETED => "Deleted"
+            self::STATE_DELETED => "Deleted",
+            self::STATE_APPROVED => "Approved",
+            self::STATE_REJECTED => "Rejected"
+        ];
+    }
+
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_INACTIVE => [
+                self::STATE_DELETED,
+                self::STATE_APPROVED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_ACTIVE => [
+                self::STATE_DELETED,
+                self::STATE_APPROVED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE
+            ],
+            self::STATE_APPROVED => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE,
+                self::STATE_REJECTED
+            ],
+            self::STATE_REJECTED => [
+                self::STATE_INACTIVE,
+                self::STATE_APPROVED
+            ]
         ];
     }
 
@@ -95,20 +134,25 @@ class Package extends \app\components\TActiveRecord
         $list = [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
-            self::STATE_DELETED => "danger"
+            self::STATE_DELETED => "danger",
+            self::STATE_APPROVED => "success",
+            self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
     {
-        return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
-        ];
+        $states = self::getStateOptions();
+
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+
+        return $allowed_states;
     }
 
     public static function getTypeOptions()
@@ -140,6 +184,10 @@ class Package extends \app\components\TActiveRecord
                 $this->created_by_id = self::getCurrentUser();
             }
         } else {}
+
+        if (empty($this->lock_date)) {
+            $this->lock_date = $this->next_review_date;
+        }
         return parent::beforeValidate();
     }
 
@@ -325,6 +373,28 @@ class Package extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getNewPackage()
+    {
+        return self::find()->where([
+            'state_id' => Package::STATE_APPROVED
+        ])
+            ->andWhere([
+            'employee_id' => $this->employee_id
+        ])
+            ->one();
+    }
+
+    public function getReviewPackage()
+    {
+        return self::find()->where([
+            'employee_id' => $this->employee_id
+        ])
+            ->andwhere([
+            'id' => $this->id
+        ])
+            ->one();
+    }
+
     public function getDocuments()
     {
         return $this->hasOne(Document::className(), [
@@ -392,8 +462,16 @@ class Package extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
-
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                Case self::STATE_APPROVED:
+                    if (! User::hasRankGreaterThan(10000)) {
+                        return false;
+                    }
+                    break;
+            }
+        }
         return true;
     }
 
@@ -405,6 +483,12 @@ class Package extends \app\components\TActiveRecord
                 case self::STATE_INACTIVE:
                     break;
                 case self::STATE_ACTIVE:
+                    $employee = Profile::findOne($this->employee_id);
+                    $employee->designation_id = $this->designation_id;
+                    $employee->updateAttributes([
+                        'designation_id'
+                    ]);
+
                     Package::updateAll([
                         'state_id' => Package::STATE_DELETED
                     ], [
@@ -419,9 +503,70 @@ class Package extends \app\components\TActiveRecord
                         ]
                     ]);
                     break;
+                case self::STATE_APPROVED:
+                    if ($this->getPreviousAll()->count() > 0) {
+                        $this->userMail();
+                    }
+                    break;
             }
         }
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function getPackageUrl()
+    {
+        return \Yii::$app->request->getUrl('new-package');
+    }
+
+    public function userMail()
+    {
+        $sub = 'Package Approval';
+        $link = $this->getPackageUrl();
+        $message = TEmailTemplateHelper::renderFile('@app/modules/employee/template/approval.php', [
+            'model' => $this,
+            'link' => $link
+        ]);
+        $to_mail = $this->employee->user->email;
+        if (! empty($to_mail)) {
+            EmailQueue::add([
+                'to' => $to_mail,
+                'subject' => $sub,
+                'html' => $message,
+                'model' => $this
+            ], false);
+        }
+    }
+
+    public function getActions()
+    {
+        $approvalLink = $this->getUrl('approval', [
+            'id' => $this->id,
+            'approval' => self::STATE_ACTIVE
+        ], true);
+
+        $rejectionLink = $this->getUrl('approval', [
+            'id' => $this->id,
+            'approval' => self::STATE_REJECTED
+        ], true);
+
+        $approveLink = $this->getUrl('approval', [
+            'id' => $this->id,
+            'approval' => self::STATE_APPROVED
+        ], true);
+
+        $out = "<h4> Please share your decision : </h4>";
+        $out .= '<p style="padding:20px">' . Html::a('Accept', $approvalLink, [
+            'class' => 'accept'
+        ]);
+        $out .= Html::a('Reject', $rejectionLink, [
+            'class' => 'reject'
+        ]);
+        if (User::isAdmin() && $this->state_id != Package::STATE_APPROVED) {
+            $out .= Html::a('Approve', $approveLink, [
+                'class' => 'approve'
+            ]) . '</p>';
+        }
+        return $out;
     }
 
     public function asJson($with_relations = false)

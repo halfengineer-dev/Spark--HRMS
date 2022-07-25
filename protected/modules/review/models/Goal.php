@@ -27,6 +27,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Query;
 use app\modules\employee\models\Package;
+use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_review_goal".
@@ -1299,6 +1300,7 @@ class Goal extends \app\components\TActiveRecord
             $model->state_id = Package::STATE_INACTIVE;
             $model->type_id = Package::TYPE_APPRAISAL;
             $model->employee_id = $this->user_id;
+            $model->next_review_date = $this->updateEndDate();
             if ($percent != 0) {
                 $in_hand = round($active_package->in_hand + ($percent / 100 * $active_package->in_hand));
             }
@@ -1345,6 +1347,13 @@ class Goal extends \app\components\TActiveRecord
             return $package->effective_from_date;
         }
         return '-';
+    }
+
+    public function getGoalUser()
+    {
+        return self::find()->where([
+            'user_id' => $this->user_id
+        ])->one();
     }
 
     /**
@@ -1487,5 +1496,41 @@ class Goal extends \app\components\TActiveRecord
                 }
             ]
         ];
+    }
+
+    public function cloneFrom()
+    {
+        $model = new Goal();
+        $model->loadDefaultValues();
+        $model->state_id = Goal::STATE_INACTIVE;
+
+        // $model->id = $old->id;
+        $model->title = $this->title;
+        $model->start_date = $this->end_date;
+        $model->end_date = $this->updateEndDate();
+        $model->primary_targets = $this->primary_targets;
+        $model->secondary_targets = $this->secondary_targets;
+        $model->other_targets = $this->other_targets;
+        $model->final_rating = $this->final_rating;
+        $model->comments = $this->comments;
+        $model->type_id = $this->type_id;
+        $model->user_id = $this->goalUser->user_id;
+        $model->manager_id = $this->goalUser->manager_id;
+
+        $model->save();
+        return $model;
+    }
+
+    public function updateEndDate()
+    {
+        $start = strtotime($this->start_date);
+        $end = strtotime('+1 year -1 day', $start);
+        $m = date('n', $end);
+        $offset = 3 - $m % 3;
+
+        $quaterEnd = strtotime("last day of +{$offset} month midnight", $end);
+        $end_date = date('Y-m-d', $quaterEnd);
+        // VarDumper::dump($this);
+        return $end_date;
     }
 }

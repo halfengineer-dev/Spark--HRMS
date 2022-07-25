@@ -75,7 +75,8 @@ class GoalController extends TController
                             'add',
                             'update',
                             'active-goals',
-                            'review-package',
+                            'package',
+                            'complete',
                             'sync-rating',
                             'hr-review'
                         ],
@@ -168,8 +169,8 @@ class GoalController extends TController
 
         // $model->id = $old->id;
         $model->title = $old->title;
-        $model->start_date = $old->start_date;
-        $model->end_date = $old->end_date;
+        $model->start_date = $old->end_date;
+        $model->end_date = $old->updateEndDate();
         $model->primary_targets = $old->primary_targets;
         $model->secondary_targets = $old->secondary_targets;
         $model->other_targets = $old->other_targets;
@@ -627,7 +628,7 @@ class GoalController extends TController
 
     public function actionPdf($id)
     {
-        $goal = Goal::findOne($id);
+        $goal = $this->findModel($id);
         $mpdf = new TPdfWriter();
         $filename = Goal::convertToFilename($goal->title) . '.pdf';
         $output = self::Preview($id, true);
@@ -659,34 +660,47 @@ class GoalController extends TController
         ]);
     }
 
+    public function actionComplete($id, $gross, $designation_id)
+    {
+        $goal = $this->findModel($id);
+        $revised = $goal->getUpdatedPackage(null, $gross);
+        $revised->designation_id = $designation_id;
+        if ($revised->save()) {
+            $goal->state_id = Goal::STATE_COMPLETED;
+            $goal->save();
+            $goal->cloneFrom();
+            // $this->redirect($newGoal->getUrl());
+        }
+        $this->redirect($goal->getUrl());
+    }
+
     /**
      * Renders the view to compare existing and revised package
      *
      * @param integer $id
      * @return array|array[]|string
      */
-    public function actionReviewPackage($id = null)
+    public function actionPackage($id)
     {
-        $model = new ReviewForm();
         $goal = $this->findModel($id);
-        $percent = $avg_percent = $in_hand = $ctc = $gross_amount = 0;
-        $content = '';
+
+        $package = Package::findActive()->andWhere([
+            'employee_id' => $goal->user_id
+        ])->one();
+
         if ($goal) {
             $percent = $goal->getAveragePercentage();
         }
-        // $model->avg_percent = $percent;
+        $model = new ReviewForm();
+        $model->type_id = 1;
+        $model->avg_percent = $percent;
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        $package = Package::findActive()->andWhere([
-            'employee_id' => $goal->user_id
-        ])->one();
-        $content = $this->renderPartial('package-review', [
-            'goal' => $goal,
-            'package' => $package
-        ]);
+        $revised = null;
         if ($model->load($post)) {
             $type = $post['ReviewForm']['type_id'];
             if ($type == 0) {
@@ -695,32 +709,17 @@ class GoalController extends TController
             } else if ($type == 1) {
                 $gross_amount = $post['ReviewForm']['avg_percent'];
                 $revised = $goal->getUpdatedPackage(null, $gross_amount);
-            } else if ($type == 2) {
+            } else {
                 $in_hand = $post['ReviewForm']['avg_percent'];
                 $revised = $goal->getUpdatedPackage(null, null, $in_hand);
-            } else {
-                $ctc = $post['ReviewForm']['avg_percent'];
             }
-            $in_hand_percent = round(($revised->in_hand - $package->in_hand) / $package->in_hand * 100);
-            $ctc_percent = round(($revised->ctc - $package->ctc) / $package->ctc * 100);
-            $gross_percent = round(($revised->gross - $package->gross) / $package->gross * 100);
-
-            $content = $this->renderPartial('package-review', [
-                'goal' => $goal,
-                'percent' => $avg_percent,
-                'gross_amount' => $revised->gross,
-                'package' => $package,
-                'revised_package' => $revised,
-                'in_hand_percent' => $in_hand_percent,
-                'ctc_percent' => $ctc_percent,
-                'gross_percent' => $gross_percent
-            ]);
         }
         $this->updateMenuItems();
-        return $this->render('review-form', [
+        return $this->render('package', [
+            'goal' => $goal,
             'model' => $model,
-            'percent' => $percent,
-            'content' => $content
+            'package' => $package,
+            'revised' => $revised
         ]);
     }
 
@@ -867,10 +866,10 @@ class GoalController extends TController
                 break;
             case 'review':
                 {
-                    $this->menu['review-package'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span> Review Package',
-                        'title' => Yii::t('app', 'Review Package'),
-                        'url' => $model->getUrl('review-package')
+                    $this->menu['package'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span> Package',
+                        'title' => Yii::t('app', 'Package'),
+                        'url' => $model->getUrl('package')
                     ];
 
                     $this->menu['pdf'] = [

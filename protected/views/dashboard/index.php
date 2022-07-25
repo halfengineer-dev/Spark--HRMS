@@ -22,6 +22,7 @@ use app\models\User;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\qa\models\Request;
 use app\modules\todo\widgets\TodoFormListWidget;
+use app\modules\review\widgets\ReviewPackage;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Dashboard')
@@ -29,8 +30,8 @@ $this->params['breadcrumbs'][] = [
 ?>
 
 <div class="wrapper">
+<?= ReviewPackage::widget()?>
 	<div class="card">
-
 		<div class="card-body">
 			Welcome <strong>
 				<?php echo Yii::$app->user->identity->full_name; ?>
