@@ -86,6 +86,8 @@ class PackageController extends TController
                     ],
                     [
                         'actions' => [
+                            'view',
+                            'ajax',
                             'approval',
                             'new-package'
                         ],
@@ -274,6 +276,9 @@ class PackageController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        if ($model->state_id == Package::STATE_APPROVED && ! User::isAdmin()) {
+            throw new NotFoundHttpException('You cannot update approved package');
+        }
         $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
         $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity + $model->meal_benefits;
         $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;
@@ -552,21 +557,21 @@ class PackageController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasDepartment("HR")
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('clone'),
+                            'visible' => User::isAdmin()
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::hasDepartment("HR")
                         ];
                         $this->menu['difference'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span> Difference',
@@ -575,8 +580,8 @@ class PackageController extends TController
                                 'new-package',
                                 'id' => $model->id,
                                 'type' => true
-                            ])
-                            // 'visible' => User::isAdmin ()
+                            ]),
+                            'visible' => User::hasDepartment("HR")
                         ];
                         $this->menu['bond/add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span> Bond',
@@ -585,7 +590,7 @@ class PackageController extends TController
                                 'bond/add',
                                 'id' => $model->employee_id
                             ]),
-                            'visible' => ($model->state_id == Package::STATE_ACTIVE)
+                            'visible' => ($model->state_id == Package::STATE_ACTIVE) && User::hasDepartment("HR")
                         ];
                         $this->menu['export-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-user"></span>Salary Sheet',
@@ -600,8 +605,8 @@ class PackageController extends TController
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::isAdmin()
                         ];
                     }
                 }

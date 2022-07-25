@@ -904,7 +904,7 @@ class UserController extends TController
                             '/employee/profile/view',
                             'id' => $model->id
                         ],
-                        'visible' => User::isAdmin() || User::hasDepartment('HR')
+                        //'visible' => User::isAdmin() || User::hasDepartment('HR')
                     ];
                     $this->menu['changepassword'] = [
                         'label' => '<span class="glyphicon glyphicon-paste"></span>',

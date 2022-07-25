@@ -2,6 +2,7 @@
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap4\Alert;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Profile */
 
@@ -179,7 +180,11 @@ $this->context->addPanel('Addresses', 'addresses', 'Address', $model /* ,null,tr
 $this->context->addPanel('Attributes', 'attributes0', 'Attributes', $model /* ,null,true */);
 $this->context->addPanel('Awards', 'awards', 'Award', $model /* ,null,true */);
 $this->context->addPanel('Banks', 'banks', 'Bank', $model /* ,null,true */);
-$this->context->addPanel('Bonds', 'bonds', 'Bond', $model /* ,null,true */);
+if (User::hasDepartment("HR")) {
+    $this->context->addPanel('Bonds', 'bonds', 'Bond', $model /* ,null,true */);
+} else {
+    $this->context->addPanel('Bonds', 'bonds', 'Bond', $model, null, false);
+}
 $this->context->addPanel('Call History', 'callHistory', 'Log', $model, null, false);
 $this->context->addPanel('Documents', 'documents', 'Document', $model /* ,null,true */);
 $this->context->addPanel('Educations', 'educations', 'Education', $model /* ,null,true */);
@@ -187,14 +192,20 @@ $this->context->addPanel('Families', 'families', 'Family', $model /* ,null,true 
 $this->context->addPanel('Fitnesses', 'fitnesses', 'Fitness', $model /* ,null,true */);
 $this->context->addPanel('Gratuity', 'gratuity', 'Gratuity', $model /* ,null,true */);
 $this->context->addPanel('HealthCards', 'healthCards', 'HealthCard', $model /* ,null,true */);
-$this->context->addPanel('Investments', 'investments', 'Investment', $model /* ,null,true */);
+if (User::hasDepartment("HR")) {
+    $this->context->addPanel('Investments', 'investments', 'Investment', $model /* ,null,true */);
+}
 $this->context->addPanel('Roasters', 'roasters', 'Roaster', $model /* ,null,true */);
 $this->context->addPanel('References', 'references', 'Reference', $model /* ,null,true */);
 $this->context->addPanel('Relieves', 'relieves', 'Relieve', $model /* ,null,true */);
 $this->context->addPanel('Skills', 'skills', 'Skill', $model /* ,null,true */);
-$this->context->addPanel('Bonus', 'bonus', 'Bonus', $model /* ,null,true */);
+$this->context->addPanel('Bonus', 'bonus', 'Bonus', $model, null, false);
 $this->context->addPanel('Warnings', 'warnings', 'Warning', $model /* ,null,true */);
-$this->context->addPanel('Packages', 'packages', 'Package', $model /* ,null,true */);
+if (User::hasDepartment("HR")) {
+    $this->context->addPanel('Packages', 'packages', 'Package', $model /* ,null,true */);
+} else {
+    $this->context->addPanel('Packages', 'activePackages', 'Package', $model, null, false);
+}
 $this->context->addPanel('WorkHistories', 'workHistories', 'WorkHistory', $model /* ,null,true */);
 $this->context->addPanel('Access Card', 'accessCard', 'AccessCard', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);

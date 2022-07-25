@@ -702,6 +702,18 @@ class Profile extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getActivePackages()
+    {
+        return $this->getPackages()->onCondition([
+            'AND',
+            [
+                '!=',
+                'state_id',
+                Package::STATE_INACTIVE
+            ]
+        ]);
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -1550,7 +1562,9 @@ class Profile extends \app\components\TActiveRecord
         if (\Yii::$app->user->identity->hasAccess(1000, 'HR')) {
             return true;
         }
-
+        if (\Yii::$app->user->id == $this->id) {
+            return true;
+        }
         return false;
     }
 
