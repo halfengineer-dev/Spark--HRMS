@@ -1504,10 +1504,9 @@ class Goal extends \app\components\TActiveRecord
         $model->loadDefaultValues();
         $model->state_id = Goal::STATE_INACTIVE;
 
-        // $model->id = $old->id;
         $model->title = $this->title;
-        $model->start_date = $this->end_date;
-        $model->end_date = $this->updateEndDate();
+        $model->start_date = self::updateStartDate($this->end_date);
+        $model->end_date = self::updateEndDate($model->start_date);
         $model->primary_targets = $this->primary_targets;
         $model->secondary_targets = $this->secondary_targets;
         $model->other_targets = $this->other_targets;
@@ -1521,9 +1520,17 @@ class Goal extends \app\components\TActiveRecord
         return $model;
     }
 
-    public function updateEndDate()
+    public static function updateStartDate($date)
     {
-        $start = strtotime($this->start_date);
+        $start = strtotime($date);
+        $quaterStart = strtotime('+1 day', $start);
+
+        return date('Y-m-d', $quaterStart);
+    }
+
+    public static function updateEndDate($date)
+    {
+        $start = strtotime($date);
         $end = strtotime('+1 year -1 day', $start);
         $m = date('n', $end);
         $offset = 3 - $m % 3;
