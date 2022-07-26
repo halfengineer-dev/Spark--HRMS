@@ -138,15 +138,23 @@ $form = TActiveForm::begin([
                     return $data->getStateBadge();
                 }
             ],
-           /*  'created_on:datetime',
+           /*  'created_on:datetime',*/
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('company_id');
                 }
-            ], 
+            ],
             [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPriorityBadge();
+                }
+            ],
+           /* [
                 'attribute' => 'progress_id',
                 'value' => function ($data) {
                     return $data->progress_id;
