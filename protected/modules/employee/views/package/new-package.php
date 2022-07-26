@@ -77,9 +77,9 @@ echo \app\components\TDetailView::widget([
             'value' => $package->getDesignation()
         ],
         'basic',
-        'pf',
+
         'hra',
-        'esi',
+
         'others',
         'pt',
         'conveyance_allowance',
@@ -91,14 +91,16 @@ echo \app\components\TDetailView::widget([
             'value' => isset($package->meal_benefits) ? $package->meal_benefits : 0
         ],
         'loyalty_bonus',
-        'gross',
         'insurance',
         'gratuity',
-        'totalDeductions',
+        'gross',
         'ctc',
         'in_hand',
+        'pf',
         'employer_pf',
+        'esi',
         'employer_esi',
+        'totalDeductions',
         'effective_from_date',
         'lock_date',
         'created_on'
@@ -131,9 +133,8 @@ echo \app\components\TDetailView::widget([
                 'value' => $revised_package->getDesignation()
             ],
             'basic',
-            'pf',
             'hra',
-            'esi',
+
             'others',
             'pt',
             'conveyance_allowance',
@@ -145,14 +146,18 @@ echo \app\components\TDetailView::widget([
                 'value' => isset($revised_package->meal_benefits) ? $revised_package->meal_benefits : 0
             ],
             'loyalty_bonus',
-            'gross',
+
             'insurance',
             'gratuity',
-            'totalDeductions',
+            'gross',
             'ctc',
             'in_hand',
+            'pf',
             'employer_pf',
+            'esi',
             'employer_esi',
+
+            'totalDeductions',
             'effective_from_date',
             'lock_date',
             'created_on'
@@ -169,13 +174,14 @@ echo \app\components\TDetailView::widget([
 	<div class="card">
 		<div class="card-body">
 			<table width="100%" border="1" cellspacing="0" cellpadding="10"
-				class="table-bordered" style="border-collapse: collapse; font-size:14px">
+				class="table-bordered"
+				style="border-collapse: collapse; font-size: 16px">
 				<tr>
-					<td><b>Percentage increase in In-Hand </b></td>
+					<td><b>Increase in In-Hand </b></td>
 					<td><?= $in_hand_percent?>%</td>
-					<td><b> Percentage increase in CTC</b></td>
+					<td><b>Increase in CTC</b></td>
 					<td><?= $ctc_percent?>%</td>
-					<td><b> Percentage increase in Gross</b></td>
+					<td><b>Increase in Gross</b></td>
 					<td><?= $gross_percent?>%</td>
 				</tr>
 			</table>

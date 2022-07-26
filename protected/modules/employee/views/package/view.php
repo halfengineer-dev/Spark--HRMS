@@ -45,10 +45,10 @@ echo Yii::$app->formatter->asCurrency($model->ctc * 12, 'INR');
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('employee_id')
             ],
+            'designation',
             'basic',
-            'pf',
             'hra',
-            'esi',
+
             'others',
             'pt',
             'conveyance_allowance',
@@ -66,6 +66,17 @@ echo Yii::$app->formatter->asCurrency($model->ctc * 12, 'INR');
             'totalDeductions',
             'ctc',
             'in_hand',
+
+            'pf',
+            'employer_pf',
+            'esi',
+            'employer_esi',
+            [
+                'attribute' => 'type_id',
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
             'effective_from_date:date',
             'lock_date:date',
             'next_review_date:date',
@@ -74,15 +85,8 @@ echo Yii::$app->formatter->asCurrency($model->ctc * 12, 'INR');
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('created_by_id')
             ],
-            'employer_pf',
-            'created_on:datetime',
-            'employer_esi',
-            [
-                'attribute' => 'type_id',
-                'value' => function ($data) {
-                    return $data->getType();
-                }
-            ]
+
+            'created_on:datetime'
             /*
          * [
          * 'attribute' => 'type_id',
