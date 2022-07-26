@@ -279,6 +279,9 @@ class PackageController extends TController
         if ($model->state_id == Package::STATE_APPROVED && ! User::isAdmin()) {
             throw new NotFoundHttpException('You cannot update approved package');
         }
+        if ($model->state_id == Package::STATE_ACTIVE && ! User::isAdmin()) {
+            throw new NotFoundHttpException('You cannot update active package');
+        }
         $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
         $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity + $model->meal_benefits;
         $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;
@@ -599,7 +602,7 @@ class PackageController extends TController
                                 'export-pdf',
                                 'id' => $model->id
                             ],
-                            'visible' => $model->state_id == Package::STATE_ACTIVE
+                            'visible' => $model->state_id == Package::STATE_ACTIVE && User::hasDepartment("HR")
                         ];
 
                         $this->menu['delete'] = [

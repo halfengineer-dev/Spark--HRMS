@@ -1300,7 +1300,7 @@ class Goal extends \app\components\TActiveRecord
             $model->state_id = Package::STATE_INACTIVE;
             $model->type_id = Package::TYPE_APPRAISAL;
             $model->employee_id = $this->user_id;
-            $model->next_review_date = $this->updateEndDate();
+            $model->next_review_date = self::updateEndDate($this->start_date);
             if ($percent != 0) {
                 $in_hand = round($active_package->in_hand + ($percent / 100 * $active_package->in_hand));
             }
