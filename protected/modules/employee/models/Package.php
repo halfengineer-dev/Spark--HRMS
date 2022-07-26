@@ -554,7 +554,7 @@ class Package extends \app\components\TActiveRecord
             'approval' => self::STATE_APPROVED
         ], true);
 
-        $out = "<h4> Please share your decision : </h4>";
+        $out = "<h4>You have 7 Days to accept your new package : </h4>";
         $out .= '<p style="padding:20px">' . Html::a('Accept', $approvalLink, [
             'class' => 'accept'
         ]);
@@ -723,6 +723,9 @@ class Package extends \app\components\TActiveRecord
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
+            return true;
+        }
+        if (\Yii::$app->user->id == $this->employee_id && $this->state_id != Package::STATE_INACTIVE) {
             return true;
         }
         return parent::isAllowed();
