@@ -748,7 +748,7 @@ class Package extends \app\components\TActiveRecord
         if ($gross <= 22000) {
             $this->basic = $gross;
         } else {
-            $basic = $gross * 40 / 100;
+            $basic = $gross * 51 / 100;
             if ($basic < 22000) {
                 $this->basic = 22000;
             } else {
@@ -762,11 +762,8 @@ class Package extends \app\components\TActiveRecord
         if ($this->basic == 0) {
             $this->calculateBasic();
         }
-        $gross_amount = floor($this->gross * 51 / 100);
-        if ($gross_amount > 22000) {
-            $this->basic = $gross_amount;
-        }
-        $diff = $this->gross - $this->basic;
+
+        $diff = $this->gross - $this->basic - $this->meal_benefits;
         $gr = floor($this->gross * 30 / 100);
         $this->hra = ($diff > $gr) ? $gr : $diff;
         $sum = $this->basic + $this->hra;
@@ -781,7 +778,7 @@ class Package extends \app\components\TActiveRecord
         $this->conveyance_allowance = $balance < 5000 ? $balance : 5000;
 
         $bal = $c + $this->conveyance_allowance;
-        $this->conveyance_allowance = floor($this->gross - $bal);
+        $this->others = floor($this->gross - $bal);
 
         if ($this->basic <= 15000) {
             $this->employer_pf = floor($this->basic * 12 / 100);
@@ -800,10 +797,8 @@ class Package extends \app\components\TActiveRecord
         }
 
         // new formula
-        $gratuity = floor($this->basic / 12);
-        $this->gratuity = $gratuity;
-        $this->ctc = floor($this->gross + $this->gratuity + $this->employer_pf + $this->employer_esi);
-        $this->in_hand = floor($this->gross - $this->pf - $this->esi - $this->pt - $this->insurance - $this->loyalty_bonus - $this->meal_benefits);
+        $this->gratuity = floor($this->basic / 12);
+        $this->calculateInHand();
     }
 
     public function loadDefaultValues($skipIfSet = true)
@@ -820,9 +815,9 @@ class Package extends \app\components\TActiveRecord
      */
     public function calculateInHand()
     {
-        $this->gross = $this->basic + $this->hra + $this->others + $this->medical + $this->conveyance_allowance;
-        $this->ctc = $this->gross + $this->employer_pf + $this->employer_esi + $this->gratuity + $this->meal_benefits;
-        $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt;
+        // $this->gross = $this->basic + $this->hra + $this->others + $this->medical + $this->conveyance_allowance + $this->meal_benefits;
+        $this->ctc = $this->gross + $this->employer_pf + $this->employer_esi + $this->gratuity;
+        $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt + $this->meal_benefits;
         $this->in_hand = $this->gross - $this->total;
     }
 }

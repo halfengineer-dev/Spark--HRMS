@@ -290,10 +290,7 @@ class PackageController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance + $model->meal_benefits;
-            $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity;
-            $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt + $model->meal_benefits;
-            $model->in_hand = $model->gross - $model->total;
+            $model->calculateInHand();
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
