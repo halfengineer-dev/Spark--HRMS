@@ -42,6 +42,19 @@ $this->registerCss("
 ?>
 <div class="wrapper">
 	<div class="row">
+		<div class="col-md-12">
+<?php if($revised_package->state_id == Package::STATE_APPROVED || User::isAdmin()){?>
+	<div class="card">
+				<div class="card-body text-center">
+				<?php echo $revised_package->getActions()?>
+			</div>
+			</div>
+		</div>
+<?php }?>
+
+
+</div>
+	<div class="row">
 		<div class="col-md-6">
 			<h4 class="text-center" align="center">
 				<strong><u>Current Package <?php if(User::isAdmin()){?>[Package Id : <?= $package->id?>][State : <?= $package->state?>]<?php }?></u></strong>
@@ -156,7 +169,7 @@ echo \app\components\TDetailView::widget([
 	<div class="card">
 		<div class="card-body">
 			<table width="100%" border="1" cellspacing="0" cellpadding="10"
-				class="table-bordered" style="border-collapse: collapse;">
+				class="table-bordered" style="border-collapse: collapse; font-size:14px">
 				<tr>
 					<td><b>Percentage increase in In-Hand </b></td>
 					<td><?= $in_hand_percent?>%</td>
@@ -168,9 +181,5 @@ echo \app\components\TDetailView::widget([
 			</table>
 		</div>
 	</div>
-<?php if($revised_package->state_id == Package::STATE_APPROVED || User::isAdmin()){?>
-<div class="container card text-center p-5">
-<?php echo $revised_package->getActions()?>
-</div>
-<?php }}?>
+<?php }?>
 </div>
