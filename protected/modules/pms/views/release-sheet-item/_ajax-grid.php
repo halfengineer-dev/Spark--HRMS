@@ -44,6 +44,13 @@ if (! empty($menu))
                 }
             ],
             [
+                'attribute' => 'manager',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->project->manager;
+                }
+            ],
+            [
                 'attribute' => 'status',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getProjectStateOptions() : null,

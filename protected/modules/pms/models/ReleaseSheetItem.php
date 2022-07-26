@@ -569,7 +569,9 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'state_id',
             [
                 Task::STATE_ASSIGNED,
-                Task::STATE_INPROGRESS
+                Task::STATE_INPROGRESS,
+                Task::STATE_UNDERREVIEW,
+                Task::STATE_FIXED
             ]
         ]);
         $query->orderBy('priority_id  DESC');
