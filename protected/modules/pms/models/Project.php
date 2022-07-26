@@ -1737,8 +1737,6 @@ class Project extends \app\components\TActiveRecord
         return Invoice::getTotalAmount($query);
     }
 
- 
-
     public function getPaidInvoiceAmmountWithStates($states = [
         Invoice::STATE_PAID
     ])
@@ -1794,9 +1792,9 @@ class Project extends \app\components\TActiveRecord
             'in',
             'state_id',
             [
-                self::STATE_ASSIGNED,
-                self::STATE_INPROGRESS,
-                self::STATE_NEW
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_NEW
             ]
         ])->count();
     }
