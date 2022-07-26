@@ -259,6 +259,8 @@ class PackageController extends TController
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
             'p.state_id' => Package::STATE_INACTIVE
+        ])->orWhere([
+            'p.state_id' => Package::STATE_APPROVED
         ]);
         return $this->render('index', [
             'searchModel' => $searchModel,
