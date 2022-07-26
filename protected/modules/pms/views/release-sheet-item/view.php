@@ -115,7 +115,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="release-sheet-item-panel">
             <?php
             $this->context->startPanel();
-            $this->context->addPanel('Tasks', 'projectTasksQuery', 'Task', $model, null, false);
+            $this->context->addPanel('Tasks', 'projectTasksQueryAll', 'Task', $model, null, false);
             $this->context->addPanel('Previous', 'releases', 'Release-sheet-item', $model, null, false);
             $this->context->addPanel('Test Requests', 'releaseTestRequests', 'Request', $model, null, false);
             $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);

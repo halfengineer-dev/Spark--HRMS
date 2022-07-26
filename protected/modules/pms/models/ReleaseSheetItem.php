@@ -558,7 +558,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         }
     }
 
-    public function getProjectTasksQuery()
+    public function getProjectTasksQueryAll()
     {
         $query = Task::find()->where([
             'project_id' => $this->project_id
@@ -572,6 +572,29 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 Task::STATE_INPROGRESS,
                 Task::STATE_UNDERREVIEW,
                 Task::STATE_FIXED
+            ]
+        ]);
+        $query->orderBy('priority_id  DESC');
+
+        $query->andWhere([
+            'platform_id' => $this->platform_id
+        ]);
+
+        return $query;
+    }
+
+    public function getProjectTasksQuery()
+    {
+        $query = Task::find()->where([
+            'project_id' => $this->project_id
+        ]);
+
+        $query->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS
             ]
         ]);
         $query->orderBy('priority_id  DESC');
