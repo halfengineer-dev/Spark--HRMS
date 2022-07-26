@@ -1300,7 +1300,8 @@ class Goal extends \app\components\TActiveRecord
             $model->state_id = Package::STATE_INACTIVE;
             $model->type_id = Package::TYPE_APPRAISAL;
             $model->employee_id = $this->user_id;
-            $model->next_review_date = $this->updateEndDate();
+            $model->effective_from_date = self::updateStartDate($this->end_date);
+            $model->next_review_date = self::updateEndDate($model->effective_from_date);
             if ($percent != 0) {
                 $in_hand = round($active_package->in_hand + ($percent / 100 * $active_package->in_hand));
             }
@@ -1504,23 +1505,21 @@ class Goal extends \app\components\TActiveRecord
         $model->loadDefaultValues();
         $model->state_id = Goal::STATE_INACTIVE;
 
-        $model->title = $this->title;
         $model->start_date = self::updateStartDate($this->end_date);
         $model->end_date = self::updateEndDate($model->start_date);
-        $model->primary_targets = $this->primary_targets;
-        $model->secondary_targets = $this->secondary_targets;
-        $model->other_targets = $this->other_targets;
-        $model->final_rating = $this->final_rating;
-        $model->comments = $this->comments;
+
+        $model->title = ' Goal - ' . $this->user->full_name . ':' . date('Y-m', strtotime($model->end_date));
+        $model->primary_targets = "";
+        $model->secondary_targets = "";
         $model->type_id = $this->type_id;
         $model->user_id = $this->goalUser->user_id;
-        $model->manager_id = $this->goalUser->manager_id;
+        $model->manager_id = $this->user->department->manager_id;
 
         $model->save();
         return $model;
     }
 
-    public static function updateStartDate($date)
+    public static function updateStartDate($date = null)
     {
         $start = strtotime($date);
         $quaterStart = strtotime('+1 day', $start);
@@ -1528,14 +1527,23 @@ class Goal extends \app\components\TActiveRecord
         return date('Y-m-d', $quaterStart);
     }
 
-    public static function updateEndDate($date)
+    public static function updateEndDate($date = null)
     {
         $start = strtotime($date);
-        $end = strtotime('+1 year -1 day', $start);
+        $end = strtotime('+ 1 year -1 day', $start);
         $m = date('n', $end);
-        $offset = 3 - $m % 3;
 
-        $quaterEnd = strtotime("last day of +{$offset} month midnight", $end);
+        $offset = $m % 3;
+
+        if ($offset == 1) {
+            $offset = - 1;
+        } elseif ($offset == 2) {
+            $offset = 1;
+        }
+
+        self::log($m . ': m => offset: ' . $offset);
+
+        $quaterEnd = strtotime("last day of {$offset} month midnight", $end);
         $end_date = date('Y-m-d', $quaterEnd);
         // VarDumper::dump($this);
         return $end_date;

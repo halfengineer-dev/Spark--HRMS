@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Package */
 
@@ -109,7 +110,6 @@ echo UserAction::widget([
 ?>
 </div>
 	</div>
-
 	<div class="card">
 		<div class="card-body">
 			<div class="package-panel">
@@ -118,7 +118,9 @@ echo UserAction::widget([
 $this->context->startPanel();
 $this->context->addPanel('Previous', 'previousAll', 'Package', $model /* ,null,true */);
 $this->context->addPanel('Increment Document', 'documents', 'Document', $model, null, false);
-$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
+if (User::hasAccess(5000, 'HR')) {
+    $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
+}
 $this->context->endPanel();
 ?>
 				</div>

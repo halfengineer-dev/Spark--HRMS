@@ -1,7 +1,8 @@
 <?php
 use app\components\useraction\UserAction;
-use app\modules\comment\widgets\CommentsWidget;
 use app\models\File;
+use app\models\User;
+use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Bond */
 $this->params['breadcrumbs'][] = [
@@ -40,7 +41,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'employee_id',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('employee_id',true)
+                    'value' => $model->getRelatedDataLink('employee_id', true)
                 ],
                 [
                     'attribute' => 'type_id',
@@ -74,16 +75,18 @@ $this->params['breadcrumbs'][] = (string) $model;
         ?>
       </div>
 	</div>
+	<?php if (User::hasAccess(5000, 'HR')) {?>
 	<div class="card">
 		<div class="card-body">
 			<div class="bond-panel">
             <?php
-            $this->context->startPanel();
-            $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
-            $this->context->endPanel();
-            ?>
+    $this->context->startPanel();
+    $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
+    $this->context->endPanel();
+    ?>
          </div>
 		</div>
 	</div>
+	<?php }?>
       <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 </div>

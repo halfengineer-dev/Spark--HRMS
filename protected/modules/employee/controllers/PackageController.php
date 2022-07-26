@@ -217,7 +217,7 @@ class PackageController extends TController
             $revised_package = $model->newPackage;
         }
         $package = $model->employee->currentPackage;
-        if ($revised_package) {
+        if ($revised_package && $package) {
             $in_hand_percent = round(($revised_package->in_hand - $package->in_hand) / $package->in_hand * 100);
             $ctc_percent = round(($revised_package->ctc - $package->ctc) / $package->ctc * 100);
             $gross_percent = round(($revised_package->gross - $package->gross) / $package->gross * 100);
@@ -259,6 +259,8 @@ class PackageController extends TController
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
             'p.state_id' => Package::STATE_INACTIVE
+        ])->orWhere([
+            'p.state_id' => Package::STATE_APPROVED
         ]);
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -278,6 +280,9 @@ class PackageController extends TController
         $model = $this->findModel($id);
         if ($model->state_id == Package::STATE_APPROVED && ! User::isAdmin()) {
             throw new NotFoundHttpException('You cannot update approved package');
+        }
+        if ($model->state_id == Package::STATE_ACTIVE && ! User::isAdmin()) {
+            throw new NotFoundHttpException('You cannot update active package');
         }
         $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
         $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity + $model->meal_benefits;
@@ -599,7 +604,7 @@ class PackageController extends TController
                                 'export-pdf',
                                 'id' => $model->id
                             ],
-                            'visible' => $model->state_id == Package::STATE_ACTIVE
+                            'visible' => $model->state_id == Package::STATE_ACTIVE && User::hasDepartment("HR")
                         ];
 
                         $this->menu['delete'] = [

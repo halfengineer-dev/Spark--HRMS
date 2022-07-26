@@ -62,7 +62,7 @@ class Bond extends \app\components\TActiveRecord
     const STATE_ACTIVE = 1;
 
     const STATE_DELETED = 2;
-    
+
     const STATE_EXPIRED = 3;
 
     public static function getStateOptions()
@@ -306,7 +306,9 @@ class Bond extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        if (! User::hasAccess(5000, 'HR')) {
+            return false;
+        }
 
         return true;
     }
@@ -412,6 +414,9 @@ class Bond extends \app\components\TActiveRecord
         if (User::isAdmin())
             return true;
         if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+            return true;
+        }
+        if (\Yii::$app->user->id == $this->employee_id) {
             return true;
         }
 
