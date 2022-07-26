@@ -30,6 +30,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class="card">
 		<div class="card-body">
+			<h2> Annual Package CTC:<?php
+echo Yii::$app->formatter->asCurrency($model->ctc * 12, 'INR');
+?></h2>
+			<b>All the details below are per month basis.</b>
     <?php
     echo \app\components\TDetailView::widget([
         'id' => 'package-detail-view',
