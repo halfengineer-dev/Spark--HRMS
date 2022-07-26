@@ -1737,6 +1737,25 @@ class Project extends \app\components\TActiveRecord
         return Invoice::getTotalAmount($query);
     }
 
+    public function getPendingTaskHours()
+    {
+        $query = Task::find()->where([
+            'project_id' => $this->id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_NEW,
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS
+            ]
+        ]);
+
+        $sec = $query->sum('estimated_time');
+        $hours = $sec / 3600;
+        return round($hours);
+    }
+
     public function getPaidInvoiceAmmountWithStates($states = [
         Invoice::STATE_PAID
     ])
