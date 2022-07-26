@@ -284,22 +284,19 @@ class PackageController extends TController
         if ($model->state_id == Package::STATE_ACTIVE && ! User::isAdmin()) {
             throw new NotFoundHttpException('You cannot update active package');
         }
-        $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
-        $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity + $model->meal_benefits;
-        $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;
-        $model->in_hand = $model->gross - $model->total;
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance;
-            $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity + $model->meal_benefits;
-            $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt;
+            $model->gross = $model->basic + $model->hra + $model->others + $model->medical + $model->conveyance_allowance + $model->meal_benefits;
+            $model->ctc = $model->gross + $model->employer_pf + $model->employer_esi + $model->gratuity;
+            $model->total = $model->pf + $model->esi + $model->loyalty_bonus + $model->tds + $model->insurance + $model->pt + $model->meal_benefits;
             $model->in_hand = $model->gross - $model->total;
-            $model->save();
-            return $this->redirect($model->getUrl());
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [

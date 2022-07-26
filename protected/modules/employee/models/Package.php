@@ -61,7 +61,7 @@ class Package extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->employee . ' =>Package - CTC:' . $this->ctc;
+        return (string) $this->employee . ' =>Package - CTC:' . $this->ctc * 12;
     }
 
     const STATE_INACTIVE = 0;
