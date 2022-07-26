@@ -17,6 +17,7 @@ use app\models\User;
 use Yii;
 use yii\helpers\Html;
 use app\modules\review\models\Goal;
+use yii\helpers\Url;
 
 /**
  * This is the model class for table "tbl_employee_package".
@@ -521,15 +522,10 @@ class Package extends \app\components\TActiveRecord
         return parent::afterSave($insert, $changedAttributes);
     }
 
-    public function getPackageUrl()
-    {
-        return \Yii::$app->request->getUrl('new-package');
-    }
-
     public function userMail()
     {
         $sub = 'Package Approval';
-        $link = $this->getPackageUrl();
+        $link = $this->getAbsoluteUrl('new-package');
         $message = TEmailTemplateHelper::renderFile('@app/modules/employee/template/approval.php', [
             'model' => $this,
             'link' => $link
@@ -562,7 +558,11 @@ class Package extends \app\components\TActiveRecord
             'approval' => self::STATE_APPROVED
         ], true);
 
-        $out = "<h4>You have 7 Days to accept your new package : </h4>";
+        $ticketLink = Url::toRoute([
+            '/helpdesk/ticket/my'
+        ]);
+
+        $out = " <h4>You have 7 Days to accept your new package. If you have any query raise a ticket.</h4><h5 class='text-danger'>Warning : Sharing your package details other than HR is not allowed.</h5>";
         $out .= '<p style="padding:20px">' . Html::a('Accept', $approvalLink, [
             'class' => 'accept'
         ]);
@@ -574,6 +574,9 @@ class Package extends \app\components\TActiveRecord
                 'class' => 'approve'
             ]) . '</p>';
         }
+        $out .= Html::a('<span class="fa fa-plus"></span> Raise Ticket', $ticketLink, [
+            'class' => 'approve'
+        ]);
         return $out;
     }
 

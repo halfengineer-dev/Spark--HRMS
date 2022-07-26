@@ -217,7 +217,7 @@ class PackageController extends TController
             $revised_package = $model->newPackage;
         }
         $package = $model->employee->currentPackage;
-        if ($revised_package) {
+        if ($revised_package && $package) {
             $in_hand_percent = round(($revised_package->in_hand - $package->in_hand) / $package->in_hand * 100);
             $ctc_percent = round(($revised_package->ctc - $package->ctc) / $package->ctc * 100);
             $gross_percent = round(($revised_package->gross - $package->gross) / $package->gross * 100);
