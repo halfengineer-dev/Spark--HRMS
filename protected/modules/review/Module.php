@@ -35,6 +35,7 @@ class Module extends TModule
             TController::addMenu(\Yii::t('app', 'Pending Team Goals'), '//review/goal/team-pending', 'bullseye', User::hasRankGreaterThan('5000')),
             TController::addMenu(\Yii::t('app', 'Missing Goals'), '//review/goal/pending-goals', 'bullseye', User::hasDepartment('HR')),
             TController::addMenu(\Yii::t('app', 'Pending Appraisals'), '//review/goal/expired-goals', 'bullseye', User::hasDepartment('HR')),
+            TController::addMenu(\Yii::t('app', 'Pending Packages'), '//employee/package/pending-packages', 'bullseye', User::hasAccess(5000, 'HR')),
             TController::addMenu(\Yii::t('app', 'Feedbacks'), '//review/feedback', 'comments-o', User::hasRankGreaterThan('1000')),
             TController::addMenu(\Yii::t('app', 'Low Performance'), '//review/feedback/low-performance', 'comments', User::hasRankGreaterThan('1000')),
             TController::addMenu(\Yii::t('app', 'Team Feedbacks'), '//review/feedback/team-monthly-review', 'comments', User::hasRankGreaterThan('1000'))
