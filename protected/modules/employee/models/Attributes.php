@@ -13,6 +13,7 @@ namespace app\modules\employee\models;
 
 use app\models\User;
 use Yii;
+
 /**
  * This is the model class for table "tbl_employee_attributes".
  *
@@ -99,7 +100,7 @@ class Attributes extends \app\components\TActiveRecord
 
     public static function getEmployeeOptions()
     {
-       return self::listData(Profile::findActive()->all());
+        return self::listData(Profile::findActive()->all());
     }
 
     public function beforeValidate()
@@ -276,7 +277,7 @@ class Attributes extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -315,8 +316,10 @@ class Attributes extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
-        
+        if (! User::hasAccess(5000, 'HR')) {
+            return false;
+        }
+
         return true;
     }
 
@@ -339,7 +342,7 @@ class Attributes extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -351,7 +354,7 @@ class Attributes extends \app\components\TActiveRecord
             }
             // employee
             $list = $this->employee;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -377,7 +380,7 @@ class Attributes extends \app\components\TActiveRecord
         $employee = array_keys(self::getEmployeeOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-            
+
             $model->activities = $faker->text(10);
             $model->hobbies = $faker->text(10);
             $model->intrests = $faker->text(10);
@@ -386,8 +389,8 @@ class Attributes extends \app\components\TActiveRecord
             $model->achivements = $faker->text(10);
             $model->goal_in_life = $faker->text(10);
             $model->type_id = 0;
-            $model->state_id = $states[rand(0, count($states)-1)];
-            $model->employee_id = $employee[rand(0, count($employee)-1)];
+            $model->state_id = $states[rand(0, count($states) - 1)];
+            $model->employee_id = $employee[rand(0, count($employee) - 1)];
             $model->save();
         }
     }
@@ -399,32 +402,35 @@ class Attributes extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->activities = isset($item['activities']) ? $item['activities'] : $faker->text(10);
-            
+
             $model->hobbies = isset($item['hobbies']) ? $item['hobbies'] : $faker->text(10);
-            
+
             $model->intrests = isset($item['intrests']) ? $item['intrests'] : $faker->text(10);
-            
+
             $model->positive_strenghts = isset($item['positive_strenghts']) ? $item['positive_strenghts'] : $faker->text(10);
-            
+
             $model->negative_strengths = isset($item['negative_strengths']) ? $item['negative_strengths'] : $faker->text(10);
-            
+
             $model->achivements = isset($item['achivements']) ? $item['achivements'] : $faker->text(10);
-            
+
             $model->goal_in_life = isset($item['goal_in_life']) ? $item['goal_in_life'] : $faker->text(10);
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
-            
+
             $model->employee_id = isset($item['employee_id']) ? $item['employee_id'] : 1;
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
+            return true;
+        }
+        if (\Yii::$app->user->id == $this->employee_id) {
             return true;
         }
         return parent::isAllowed();

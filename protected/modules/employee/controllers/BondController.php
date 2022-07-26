@@ -11,20 +11,20 @@
  */
 namespace app\modules\employee\controllers;
 
-use Yii;
-use app\modules\employee\models\Bond;
-use app\modules\employee\models\search\Bond as BondSearch;
+use app\components\TActiveForm;
 use app\components\TController;
-use yii\web\NotFoundHttpException;
+use app\components\TPdfWriter;
+use app\models\File;
+use app\models\User;
+use app\modules\employee\models\Bond;
+use app\modules\employee\models\Profile;
+use app\modules\employee\models\search\Bond as BondSearch;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\modules\employee\models\Profile;
+use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
-use app\models\File;
-use app\components\TPdfWriter;
 
 /**
  * BondController implements the CRUD actions for Bond model.
@@ -64,6 +64,17 @@ class BondController extends TController
                             'export-document',
                             'active',
                             'expired'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -441,8 +452,8 @@ class BondController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasAccess(5000, 'HR')
                     ];
                     if ($model != null) {
                         $this->menu['export-pdf'] = [
@@ -451,7 +462,8 @@ class BondController extends TController
                             'url' => [
                                 'export-pdf',
                                 'id' => $model->id
-                            ]
+                            ],
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                         $this->menu['export-document'] = [
                             'label' => '<span class="fa fa-file-pdf-o">Document</span>',
@@ -459,25 +471,26 @@ class BondController extends TController
                             'url' => [
                                 'export-document',
                                 'id' => $model->id
-                            ]
+                            ],
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('clone'),
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                     }
                 }

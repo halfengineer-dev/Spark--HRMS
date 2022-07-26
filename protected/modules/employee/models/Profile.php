@@ -508,6 +508,22 @@ class Profile extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getActiveAwards()
+    {
+        return $this->getAwards()->onCondition([
+            'AND',
+            [
+                '!=',
+                'state_id',
+                Award::STATE_INACTIVE
+            ]
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getBanks()
     {
         return $this->hasMany(Bank::className(), [
