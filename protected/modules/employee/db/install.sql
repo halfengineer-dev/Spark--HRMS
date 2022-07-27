@@ -609,6 +609,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_package` (
   `type_id` int(11) NOT NULL DEFAULT '0',
   `employee_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
+  `updated_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_employee_package_employee_id` (`employee_id`),
