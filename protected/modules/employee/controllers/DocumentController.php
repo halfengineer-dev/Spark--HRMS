@@ -67,6 +67,16 @@ class DocumentController extends TController
                             'HR',
                             'Directors'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
                     ]
                 ]
             ]
@@ -420,8 +430,8 @@ class DocumentController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasAccess(5000, 'HR')
                     ];
                     if ($model != null) {
                         $this->menu['export-pdf'] = [
@@ -430,8 +440,8 @@ class DocumentController extends TController
                             'url' => [
                                 'export-pdf',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                         $this->menu['export-document'] = [
                             'label' => '<span class="fa fa-file-pdf-o">Document</span>',
@@ -439,8 +449,8 @@ class DocumentController extends TController
                             'url' => [
                                 'export-document',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
@@ -448,20 +458,20 @@ class DocumentController extends TController
                             'url' => [
                                 'clone',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::hasAccess(5000, 'HR')
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                     }
                 }

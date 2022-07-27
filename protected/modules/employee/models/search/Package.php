@@ -41,6 +41,7 @@ class Package extends PackageModel
                     'loyalty_bonus',
                     'tds',
                     'insurance',
+                    'designation_id',
                     'pt',
                     'gratuity',
                     'state_id',
@@ -89,8 +90,8 @@ class Package extends PackageModel
     public function search($params)
     {
         $query = PackageModel::find()->alias('p')
-        ->joinWith('employee as emp')
-        ->joinWith('createdBy as cb');
+            ->joinWith('employee as emp')
+            ->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -106,23 +107,24 @@ class Package extends PackageModel
         }
 
         $query->andFilterWhere([
-            'ctc' => $this->ctc,
-            'basic' => $this->basic,
-            'in_hand' => $this->in_hand,
-            'hra' => $this->hra,
-            'others' => $this->others,
-            'conveyance_allowance' => $this->conveyance_allowance,
-            'medical' => $this->medical,
-            'gross' => $this->gross,
-            'pf' => $this->pf,
-            'esi' => $this->esi,
-            'employer_pf' => $this->employer_pf,
-            'employer_esi' => $this->employer_esi,
-            'loyalty_bonus' => $this->loyalty_bonus,
-            'tds' => $this->tds,
-            'insurance' => $this->insurance,
-            'pt' => $this->pt,
-            'gratuity' => $this->gratuity,
+            'p.ctc' => $this->ctc,
+            'p.basic' => $this->basic,
+            'p.in_hand' => $this->in_hand,
+            'p.hra' => $this->hra,
+            'p.others' => $this->others,
+            'p.conveyance_allowance' => $this->conveyance_allowance,
+            'p.medical' => $this->medical,
+            'p.gross' => $this->gross,
+            'p.pf' => $this->pf,
+            'p.esi' => $this->esi,
+            'p.employer_pf' => $this->employer_pf,
+            'p.designation_id' => $this->designation_id,
+            'p.employer_esi' => $this->employer_esi,
+            'p.loyalty_bonus' => $this->loyalty_bonus,
+            'p.tds' => $this->tds,
+            'p.insurance' => $this->insurance,
+            'p.pt' => $this->pt,
+            'p.gratuity' => $this->gratuity,
             'p.state_id' => $this->state_id,
             'p.type_id' => $this->type_id
         ]);
@@ -142,19 +144,18 @@ class Package extends PackageModel
             'p.created_on',
             $this->created_on
         ]);
-            
-       
-            if (is_numeric($this->employee_id)) {
-                $query->andFilterWhere([
-                    'emp.id' => $this->employee_id
-                ]);
-            } else {
-                $query->andFilterWhere([
-                    'like',
-                    'emp.full_name',
-                    $this->employee_id
- ]);
-            }
+
+        if (is_numeric($this->employee_id)) {
+            $query->andFilterWhere([
+                'emp.id' => $this->employee_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'emp.full_name',
+                $this->employee_id
+            ]);
+        }
 
         return $dataProvider;
     }
