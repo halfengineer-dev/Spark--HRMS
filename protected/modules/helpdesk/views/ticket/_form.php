@@ -82,25 +82,11 @@ if (User::hasDepartment('HR') || User::hasDepartment('IT')) {
 }
 ?>
   <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---']) ?>
-	 <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => !User::isAdmin()]) ?>
+ <?php echo $form->field($model, 'helpdesk_id')->dropDownList($model->getHelpdeskOptions(), ['prompt' => '', 'disabled' => !User::isAdmin()]) ?>
 	
  <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
 	 		
- <?php
-/*
- * echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
- * 'options' => [
- * 'placeholder' => 'Enter actual time...'
- * ],
- * 'pluginOptions' => [
- * 'format' => 'HH:ii',
- * 'autoclose' => true,
- * 'showMeridian' => false,
- * // 'defaultTime' => '00:30'
- * ]
- * ]);
- */
-?>
+ 
 	 		<?php //echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
 		
 
