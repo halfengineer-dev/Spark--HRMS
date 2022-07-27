@@ -207,15 +207,13 @@ class PackageController extends TController
 
     public function actionNewPackage($id, $type = false)
     {
-        $model = Package::findOne($id);
+        $model = $this->findModel($id);
         $in_hand_percent = 0;
         $ctc_percent = 0;
         $gross_percent = 0;
-        if ($type) {
-            $revised_package = $model->reviewPackage;
-        } else {
-            $revised_package = $model->newPackage;
-        }
+
+        $revised_package = $model;
+
         $package = $model->employee->currentPackage;
         if ($revised_package && $package) {
             $in_hand_percent = round(($revised_package->in_hand - $package->in_hand) / $package->in_hand * 100);
@@ -233,23 +231,19 @@ class PackageController extends TController
 
     public function actionApproval($id, $approval)
     {
-        if (is_numeric($id)) {
-            $package = Package::findOne($id);
+        $package = $this->findModel($id);
 
-            if ($package == null || $package->state_id == Package::STATE_ACTIVE) {
-                throw new NotFoundHttpException('You are not allowed to update session');
-            }
+        if ($package->state_id != Package::STATE_APPROVED) {
+            throw new NotFoundHttpException('You are not allowed to update session');
         }
-        if ($package) {
-            $package->state_id = $approval;
-            if ($package->save()) {
-                if (Package::STATE_APPROVED == $approval) {
-                    return $this->redirect($package->getUrl());
-                }
-                \Yii::$app->session->setFlash('success', 'Thank you for your Confirmation!');
-            }
+
+        $package->state_id = $approval;
+        if ($package->save()) {
+
+            \Yii::$app->session->setFlash('success', 'Thank you for your Confirmation!');
         }
-        return $this->goHome();
+
+        return $this->redirect($package->getUrl());
     }
 
     public function actionPendingPackages()
