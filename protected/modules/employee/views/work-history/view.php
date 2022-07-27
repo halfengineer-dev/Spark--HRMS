@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\WorkHistory */
 
@@ -23,7 +24,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
          <?php
 
-echo \app\components\TDetailView::widget([
+        echo \app\components\TDetailView::widget([
             'id' => 'work-history-detail-view',
             'model' => $model,
             'attributes' => [
@@ -69,17 +70,18 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
+<?php if(User::hasAccess(1000,'HR')){?>
    <div class="card">
 		<div class="card-body">
 			<div class="work-history-panel">
             <?php
-            $this->context->startPanel();
-            $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
-
-            $this->context->endPanel();
-            ?>
+    $this->context->startPanel();
+    $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
+    $this->context->endPanel();
+    ?>
          </div>
 		</div>
 	</div>
+	<?php }?>
    <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 </div>

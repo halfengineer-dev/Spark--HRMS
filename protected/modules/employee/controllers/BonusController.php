@@ -18,10 +18,10 @@ use app\modules\employee\models\Bonus;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\search\Bonus as BonusSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * BonusController implements the CRUD actions for Bonus model.
@@ -57,6 +57,17 @@ class BonusController extends TController
                             'clone',
                             'ajax',
                             'mass'
+                        ],
+                        'allow' => true,
+                        'groups' => [
+                            'HR',
+                            'Directors'
+                        ]
+                    ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -109,7 +120,7 @@ class BonusController extends TController
     {
         $model = new Bonus();
         $model->loadDefaultValues();
-        $model->state_id = Bonus::STATE_INACTIVE;
+        $model->state_id = Bonus::STATE_DRAFT;
         $model->year = date('Y') . '-' . date('Y', strtotime('+1 year'));
 
         if ($id && is_numeric($id)) {
@@ -338,27 +349,27 @@ class BonusController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasAccess(1000, 'HR')
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('clone'),
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                     }
                 }

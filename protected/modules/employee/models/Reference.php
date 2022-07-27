@@ -314,7 +314,9 @@ class Reference extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        if (! User::hasAccess(1000, 'HR')) {
+            return false;
+        }
 
         return true;
     }
@@ -416,7 +418,10 @@ class Reference extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
+        if (User::hasAccess(1000, 'HR')) {
+            return true;
+        }
+        if (\Yii::$app->user->id == $this->employee_id) {
             return true;
         }
         return parent::isAllowed();

@@ -1,5 +1,6 @@
 <?php
 use app\components\useraction\UserAction;
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Roaster */
@@ -94,22 +95,21 @@ echo UserAction::widget([
 ]);
 ?>
 
-
+<?php if(User::hasAccess(1000,'HR')){?>
 	<div class="card">
 		<div class="card-body">
 			<div class="roaster-panel">
 
 <?php
-$this->context->startPanel();
-$this->context->addPanel('Roasters', 'previous', 'Roaster', $model, null, false);
-$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
-
-$this->context->endPanel();
-?>
+    $this->context->startPanel();
+    $this->context->addPanel('Roasters', 'previous', 'Roaster', $model, null, false);
+    $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
+    $this->context->endPanel();
+    ?>
 				</div>
 		</div>
 	</div>
-
+<?php }?>
 
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>

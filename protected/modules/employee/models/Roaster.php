@@ -381,6 +381,9 @@ class Roaster extends \app\components\TActiveRecord
         if (User::hasDepartment("HR")) {
             return true;
         }
+        if (\Yii::$app->user->id == $this->user_id) {
+            return true;
+        }
         return false;
     }
 
@@ -431,7 +434,9 @@ class Roaster extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        if (! User::hasAccess(1000, 'HR')) {
+            return false;
+        }
 
         return true;
     }

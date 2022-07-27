@@ -342,7 +342,9 @@ class Bonus extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        if (! User::hasAccess(1000, 'HR')) {
+            return false;
+        }
 
         return true;
     }
@@ -452,6 +454,9 @@ class Bonus extends \app\components\TActiveRecord
         if (User::isAdmin())
             return true;
         if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+            return true;
+        }
+        if (\Yii::$app->user->id == $this->employee_id) {
             return true;
         }
 
