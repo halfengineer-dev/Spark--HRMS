@@ -16,27 +16,32 @@ use yii\widgets\Pjax;
         'id' => 'package-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => true,
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
             'ctc',
             'basic',
-            /* 'in_hand',*/
-            /* 'hra',*/
-            /* 'others',*/
-            /* 'conveyance_allowance',*/
-            /* 'medical',*/
-            /* 'gross',*/
-            /* 'pf',*/
-            /* 'esi',*/
-            /* 'employer_pf',*/
-            /* 'employer_esi',*/
-            /* 'loyalty_bonus',*/
-            /* 'tds',*/
+            'in_hand',
+            'hra',
+            'others',
+            'conveyance_allowance',
+            'medical',
+            'gross',
+            'pf',
+            'esi',
+            'employer_pf',
+            'employer_esi',
+            'loyalty_bonus',
+            'meal_benefits',
+            'tds',
             'insurance',
             'pt',
             'gratuity',
+            'effective_from_date',
+            'next_review_date',
+            'lock_date',
             [
                 'attribute' => 'designation_id',
                 'format' => 'raw',
@@ -84,5 +89,3 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
-
-
