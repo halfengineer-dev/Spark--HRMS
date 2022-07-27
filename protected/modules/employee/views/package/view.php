@@ -118,23 +118,22 @@ echo UserAction::widget([
 ?>
 </div>
 	</div>
+	<?php if (User::hasAccess(5000, 'HR')){?>
 	<div class="card">
 		<div class="card-body">
 			<div class="package-panel">
 
 <?php
-$this->context->startPanel();
-$this->context->addPanel('Previous', 'previousAll', 'Package', $model /* ,null,true */);
-$this->context->addPanel('Increment Document', 'documents', 'Document', $model, null, false);
-if (User::hasAccess(5000, 'HR')) {
+    $this->context->startPanel();
+    $this->context->addPanel('Previous', 'previousAll', 'Package', $model /* ,null,true */);
+    $this->context->addPanel('Increment Document', 'documents', 'Document', $model, null, false);
     $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
-}
-$this->context->endPanel();
-?>
+    $this->context->endPanel();
+    ?>
 				</div>
 		</div>
 	</div>
-
+<?php }?>
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
 
 </div>
