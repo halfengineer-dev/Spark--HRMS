@@ -25,10 +25,10 @@ use app\modules\employee\models\Package;
             'ctc',
             'in_hand',
             'gross',
-            'tds',
+          /*   'tds',
             'insurance',
             'pt',
-            'gratuity',
+            'gratuity', */
             'effective_from_date',
             'next_review_date',
             'lock_date',
