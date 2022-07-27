@@ -57,7 +57,7 @@ $this->registerCss("
 	<div class="row">
 		<div class="col-md-6">
 			<h4 class="text-center" align="center">
-				<strong><u>Current Package <?php if(User::isAdmin()){?>[Package Id : <?= $package->id?>][State : <?= $package->state?>]<?php }?></u></strong>
+				<strong><u>Current Package </u></strong>
 			</h4>
 			<div class="card">
 				<div class="card-body">
@@ -66,6 +66,12 @@ echo \app\components\TDetailView::widget([
     'id' => 'package-detail-view',
     'model' => $package,
     'attributes' => [
+        'id',
+        [
+            'attribute' => 'state_id',
+            'format' => 'raw',
+            'value' => $package->getStateBadge()
+        ],
         [
             'attribute' => 'employee_id',
             'format' => 'raw',
@@ -112,8 +118,7 @@ echo \app\components\TDetailView::widget([
 	<?php if(isset($revised_package)){?>
 	<div class="col-md-6">
 			<h4 class="text-center" align="center">
-				<strong><u>New Package<?php if(User::isAdmin() || $revised_package->state_id != Package::STATE_APPROVED){?> [Package Id : <?= $revised_package->id?>][State : <?= $revised_package->state?>]
-			<?php }?></u></strong>
+				<strong><u>New Package</u></strong>
 			</h4>
 			<div class="card">
 				<div class="card-body">
@@ -122,6 +127,12 @@ echo \app\components\TDetailView::widget([
         'id' => 'package-detail-view',
         'model' => $revised_package,
         'attributes' => [
+            'id',
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'value' => $revised_package->getStateBadge()
+            ],
             [
                 'attribute' => 'employee_id',
                 'format' => 'raw',
@@ -170,7 +181,18 @@ echo \app\components\TDetailView::widget([
 
 	</div>
 
+<?php
 
+    $in_hand_percent = 0;
+    $ctc_percent = 0;
+    $gross_percent = 0;
+    if ($revised_package && $package) {
+
+        $in_hand_percent = round(($revised_package->in_hand - $package->in_hand) / $package->in_hand * 100);
+        $ctc_percent = round(($revised_package->ctc - $package->ctc) / $package->ctc * 100);
+        $gross_percent = round(($revised_package->gross - $package->gross) / $package->gross * 100);
+    }
+    ?>
 	<div class="card">
 		<div class="card-body">
 			<table width="100%" border="1" cellspacing="0" cellpadding="10"

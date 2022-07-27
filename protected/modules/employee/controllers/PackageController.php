@@ -207,25 +207,13 @@ class PackageController extends TController
 
     public function actionNewPackage($id, $type = false)
     {
-        $model = $this->findModel($id);
-        $in_hand_percent = 0;
-        $ctc_percent = 0;
-        $gross_percent = 0;
+        $revised_package = $this->findModel($id);
 
-        $revised_package = $model;
+        $package = $revised_package->employee->currentPackage;
 
-        $package = $model->employee->currentPackage;
-        if ($revised_package && $package) {
-            $in_hand_percent = round(($revised_package->in_hand - $package->in_hand) / $package->in_hand * 100);
-            $ctc_percent = round(($revised_package->ctc - $package->ctc) / $package->ctc * 100);
-            $gross_percent = round(($revised_package->gross - $package->gross) / $package->gross * 100);
-        }
         return $this->render('new-package', [
             'package' => $package,
-            'revised_package' => $revised_package,
-            'in_hand_percent' => $in_hand_percent,
-            'ctc_percent' => $ctc_percent,
-            'gross_percent' => $gross_percent
+            'revised_package' => $revised_package
         ]);
     }
 
