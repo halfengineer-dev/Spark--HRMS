@@ -377,25 +377,10 @@ class Package extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getNewPackage()
+    public function getOldPackage()
     {
-        return self::find()->where([
-            'state_id' => Package::STATE_APPROVED
-        ])
-            ->andWhere([
-            'employee_id' => $this->employee_id
-        ])
-            ->one();
-    }
-
-    public function getReviewPackage()
-    {
-        return self::find()->where([
-            'employee_id' => $this->employee_id
-        ])
-            ->andwhere([
-            'id' => $this->id
-        ])
+        return $this->getPreviousAll()
+            ->orderBy('id DESC')
             ->one();
     }
 

@@ -211,6 +211,10 @@ class PackageController extends TController
 
         $package = $revised_package->employee->currentPackage;
 
+        if ($package->id == $revised_package->id) {
+            $package = $revised_package->getOldPackage();
+        }
+
         return $this->render('new-package', [
             'package' => $package,
             'revised_package' => $revised_package
