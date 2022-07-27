@@ -63,6 +63,16 @@ class FitnessController extends TController
                             'HR',
                             'Directors'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
                     ]
                 ]
             ]

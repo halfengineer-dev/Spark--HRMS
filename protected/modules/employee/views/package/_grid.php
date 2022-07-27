@@ -38,6 +38,14 @@ use yii\widgets\Pjax;
             'pt',
             'gratuity',
             [
+                'attribute' => 'designation_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getDesignationOptions() : null,
+                'value' => function ($data) {
+                    return $data->getDesignation();
+                }
+            ],
+            [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,

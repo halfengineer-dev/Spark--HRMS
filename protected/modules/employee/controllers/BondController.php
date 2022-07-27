@@ -20,11 +20,11 @@ use app\modules\employee\models\Bond;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\search\Bond as BondSearch;
 use Yii;
-use yii\filters\AccessControl;
-use yii\filters\AccessRule;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 
 /**
  * BondController implements the CRUD actions for Bond model.

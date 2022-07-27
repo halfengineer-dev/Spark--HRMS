@@ -39,7 +39,7 @@ class Fitness extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->blood_group;
+        return (string) $this->getBlood();
     }
 
     public static function getBloodOptions()
@@ -337,7 +337,9 @@ class Fitness extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        if (! User::hasAccess(5000, 'HR')) {
+            return false;
+        }
 
         return true;
     }
@@ -448,10 +450,13 @@ class Fitness extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
+            return true;
+        }
+        if (\Yii::$app->user->id == $this->employee_id) {
             return true;
         }
         return parent::isAllowed();
