@@ -46,6 +46,7 @@ use yii\helpers\Url;
  * @property integer $employee_id
  * @property string $next_review_date
  * @property string $created_on
+ * @property string $updated_on
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  * @property Profile $employee
@@ -184,7 +185,8 @@ class Package extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+        }
+        $this->updated_on = date('Y-m-d H:i:s');
 
         if (empty($this->lock_date)) {
             $this->lock_date = $this->next_review_date;
@@ -265,6 +267,7 @@ class Package extends \app\components\TActiveRecord
             [
                 [
                     'created_on',
+                    'updated_on',
                     'gratuity',
                     'total'
                 ],
@@ -562,7 +565,10 @@ class Package extends \app\components\TActiveRecord
             '/helpdesk/ticket/my'
         ]);
 
-        $out = " <h4>You have 7 Days to accept your new package. If you have any query raise a ticket.</h4><h5 class='text-danger'>Warning : Sharing your package details other than HR is not allowed.</h5>";
+        $updated_date = date('Y-m-d', strtotime($this->created_on . ' + 7 days'));
+
+        $interval = Yii::$app->formatter->asRelativeTime($updated_date . ' 23:59:00');
+        $out = " <h4>You have <b> $interval </b>to accept your new package. If you have any query raise a ticket.</h4><h5 class='text-danger'>Warning : Sharing your package details other than HR is not allowed.</h5>";
         $out .= '<p style="padding:20px">' . Html::a('Accept', $approvalLink, [
             'class' => 'accept'
         ]);
@@ -763,7 +769,7 @@ class Package extends \app\components\TActiveRecord
             $this->calculateBasic();
         }
 
-        $diff = $this->gross - $this->basic ;
+        $diff = $this->gross - $this->basic;
         $gr = floor($this->gross * 30 / 100);
         $this->hra = ($diff > $gr) ? $gr : $diff;
         $sum = $this->basic + $this->hra;
@@ -815,7 +821,7 @@ class Package extends \app\components\TActiveRecord
      */
     public function calculateInHand()
     {
-        //$this->gross = $this->basic + $this->hra + $this->others + $this->medical + $this->conveyance_allowance + $this->meal_benefits;
+        // $this->gross = $this->basic + $this->hra + $this->others + $this->medical + $this->conveyance_allowance + $this->meal_benefits;
         $this->ctc = $this->gross + $this->employer_pf + $this->employer_esi + $this->gratuity;
         $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt + $this->meal_benefits;
         $this->in_hand = $this->gross - $this->total;
