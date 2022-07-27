@@ -1,7 +1,6 @@
 <?php
 use app\components\grid\TGridView;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -22,7 +21,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'bonus-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'bonus-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -44,13 +43,13 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            [
+            /* [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ],
+            ], */
             [
                 'attribute' => 'employee_id',
                 'format' => 'raw',
@@ -67,6 +66,7 @@ echo TGridView::widget([
 
             [
                 'class' => 'app\components\TActionColumn',
+                'template' => '{view}',
                 'header' => '<a>Actions</a>'
             ]
         ]

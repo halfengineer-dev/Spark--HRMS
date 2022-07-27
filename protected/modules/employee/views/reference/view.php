@@ -1,4 +1,5 @@
 <?php
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
@@ -21,7 +22,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class="card">
-	<div class="reference-view">
+		<div class="reference-view">
 			<?php
 
 echo \app\components\PageHeader::widget([
@@ -83,26 +84,24 @@ echo UserAction::widget([
 ?>
 
 		</div>
-</div>
+	</div>
 
 
-
+<?php if(User::hasAccess(1000,'HR')){?>
 	<div class="card">
-				<div class="card-body">
-					<div
-						class="reference-panel">
+		<div class="card-body">
+			<div class="reference-panel">
 
 <?php
-$this->context->startPanel();
-$this->context->addPanel('Call History', 'callHistory', 'Log', $model, null, false);
-$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
-
-$this->context->endPanel();
-?>
+    $this->context->startPanel();
+    $this->context->addPanel('Call History', 'callHistory', 'Log', $model, null, false);
+    $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
+    $this->context->endPanel();
+    ?>
 				</div>
-				</div>
-			</div>
-
+		</div>
+	</div>
+<?php }?>
 
 <?php
 
