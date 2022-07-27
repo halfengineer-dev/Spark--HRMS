@@ -37,7 +37,7 @@ cmd($application, 'employee/profile/birthday-post');
 cmd($application, 'employee/profile/user-confirmation');
 cmd($application, 'employee/profile/auto-ban');
 cmd($application, 'employee/profile/work-anniversary');
-cmd($application, 'employee/profile/accept-packages');
+cmd($application, 'employee/package/auto-accept');
 // overtime
 cmd($application, 'overtime/employee/auto');
 

@@ -763,7 +763,7 @@ class Package extends \app\components\TActiveRecord
             $this->calculateBasic();
         }
 
-        $diff = $this->gross - $this->basic - $this->meal_benefits;
+        $diff = $this->gross - $this->basic ;
         $gr = floor($this->gross * 30 / 100);
         $this->hra = ($diff > $gr) ? $gr : $diff;
         $sum = $this->basic + $this->hra;
@@ -815,7 +815,7 @@ class Package extends \app\components\TActiveRecord
      */
     public function calculateInHand()
     {
-        // $this->gross = $this->basic + $this->hra + $this->others + $this->medical + $this->conveyance_allowance + $this->meal_benefits;
+        //$this->gross = $this->basic + $this->hra + $this->others + $this->medical + $this->conveyance_allowance + $this->meal_benefits;
         $this->ctc = $this->gross + $this->employer_pf + $this->employer_esi + $this->gratuity;
         $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt + $this->meal_benefits;
         $this->in_hand = $this->gross - $this->total;

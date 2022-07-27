@@ -381,35 +381,6 @@ class ProfileController extends TConsoleController
         }
     }
 
-    public function actionInsurance($m = null)
-    {
-        if ($m === null) {
-            $m = \Yii::$app->settings->insurance_cost_per_card;
-            if ($m == 0) {
-                $m = 400; // default
-                \Yii::$app->settings->insurance_cost_per_card = $m;
-            }
-        }
-        $query = Profile::find()->alias('p')->where([
-            'p.state_id' => Package::STATE_ACTIVE
-        ]);
-        self::log('Packages  Found: ' . $query->count());
-        foreach ($query->each() as $employee) {
-            self::log('Package  checking : ' . $employee);
-            $count = $employee->getActiveHealthCards()->count();
-
-            $package = $employee->getCurrentPackage();
-            if ($package == null) {
-                self::log('Package  NOT Found: ' . $employee);
-                continue;
-            }
-            $package->insurance = $m * $count;
-            $package->calculateInHand();
-            $package->updateHistory('Updated Insurance amount');
-            $package->save();
-            self::log($package->insurance . ' :Package  updated : ' . $employee);
-        }
-    }
 
     public function actionUpdateAwardState()
     {
@@ -430,28 +401,6 @@ class ProfileController extends TConsoleController
                 'state_id',
                 'paid_on'
             ]);
-        }
-    }
-
-    /**
-     * Packages Auto accepted after seven days
-     */
-    public function actionAcceptPackages()
-    {
-        $query = Package::find()->where([
-            'state_id' => Package::STATE_APPROVED
-        ])->andWhere([
-            '<',
-            'created_on',
-            date('Y-m-d', strtotime('-7 days'))
-        ]);
-
-        self::log('Packages Found: ' . $query->count());
-
-        foreach ($query->each() as $package) {
-            $package->state_id = Package::STATE_ACTIVE;
-            $package->updateHistory('AI Accepted after 7 days.');
-            $package->save();
         }
     }
 }
