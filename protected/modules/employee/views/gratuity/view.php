@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Gratuity */
 $this->params['breadcrumbs'][] = [
@@ -73,23 +74,19 @@ $this->params['breadcrumbs'][] = (string) $model;
         ?>
       </div>
 	</div>
+	<?php if(User::hasAccess(5000,'HR')){?>
 	<div class="card">
 		<div class="card-body">
 			<div class="gratuity-panel">
             <?php
-            $this->context->startPanel();
-            $this->context->addPanel('Previous', 'previousevents', 'Gratuity', $model, null, false);
-            $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
-            $this->context->endPanel();
-            ?>
+    $this->context->startPanel();
+    $this->context->addPanel('Previous', 'previousevents', 'Gratuity', $model, null, false);
+    $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+    $this->context->endPanel();
+    ?>
          </div>
 		</div>
 	</div>
-
-  <?php
-
-echo CommentsWidget::widget([
-    'model' => $model
-]);
-?>
+<?php }?>
+  <?=CommentsWidget::widget(['model' => $model]);?>
   </div>

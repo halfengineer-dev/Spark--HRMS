@@ -63,6 +63,16 @@ class WorkHistoryController extends TController
                             'HR',
                             'Directors'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
                     ]
                 ]
             ]
@@ -315,8 +325,8 @@ class WorkHistoryController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasAccess(1000, 'HR')
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
@@ -325,20 +335,20 @@ class WorkHistoryController extends TController
                             'url' => [
                                 'clone',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::hasAccess(1000, 'HR')
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                     }
                 }

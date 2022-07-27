@@ -33,7 +33,7 @@ class AccessCard extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->user_id;
+        return (string) $this->user;
     }
 
     public static function getUserOptions()
@@ -279,7 +279,9 @@ class AccessCard extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        if (! User::hasAccess(1000, 'HR')) {
+            return false;
+        }
 
         return true;
     }
@@ -390,6 +392,9 @@ class AccessCard extends \app\components\TActiveRecord
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
+            return true;
+        }
+        if (\Yii::$app->user->id == $this->user_id) {
             return true;
         }
         return parent::isAllowed();

@@ -62,8 +62,18 @@ class GratuityController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::hasDepartment('HR') && User::hasRankGreaterThan(5000);
+                            return User::hasAccess(5000, 'HR');
                         }
+                    ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
                     ]
                 ]
             ]
@@ -382,33 +392,33 @@ class GratuityController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasAccess(5000, 'HR')
                     ];
                     if ($model != null) {
                         $this->menu['gratuity'] = [
                             'label' => '<span class="glyphicon glyphicon-refresh">Gratuity payment</span>',
                             'title' => Yii::t('app', 'Gratuity payment'),
-                            'url' => $model->getUrl('process-gratuity')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('process-gratuity'),
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('clone'),
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::hasAccess(5000, 'HR')
                         ];
                     }
                 }

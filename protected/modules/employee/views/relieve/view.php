@@ -2,6 +2,7 @@
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use app\modules\employee\widgets\UserExit;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Relieve */
 
@@ -79,21 +80,23 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
+<?php if(User::hasAccess(1000,'HR')){?>
    <div class="card">
 		<div class="card-body">
 			<div class="relieve-panel">
             <?php
-            $this->context->startPanel();
-            $this->context->addPanel('Salary', 'salary', 'SalarySheet', $model /* ,null,true */);
-            $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
-            $this->context->addPanel('Emails In', 'EmailsIn', 'EmailQueue', $model->employee, 'smtp' /* ,null,true */);
-            $this->context->addPanel('Emails Out', 'EmailsOut', 'EmailQueue', $model->employee, 'smtp' /* ,null,true */);
-            $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
-            $this->context->endPanel();
-            ?>
+    $this->context->startPanel();
+    $this->context->addPanel('Salary', 'salary', 'SalarySheet', $model /* ,null,true */);
+    $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
+    $this->context->addPanel('Emails In', 'EmailsIn', 'EmailQueue', $model->employee, 'smtp' /* ,null,true */);
+    $this->context->addPanel('Emails Out', 'EmailsOut', 'EmailQueue', $model->employee, 'smtp' /* ,null,true */);
+    $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
+    $this->context->endPanel();
+    ?>
          </div>
 		</div>
 	</div>
+	<?php }?>
    <?php
 
 echo CommentsWidget::widget([

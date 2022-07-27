@@ -85,6 +85,16 @@ class RelieveController extends TController
                         'matchCallback' => function () {
                             return User::hasDepartment('HR') && User::hasRankGreaterThan(5000);
                         }
+                    ],
+                    [
+                        'actions' => [
+                            'view',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '@'
+                        ]
                     ]
                 ]
             ]
@@ -232,9 +242,9 @@ class RelieveController extends TController
         $searchModel = new RelieveSearch();
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
-//         $dataProvider->query->andWhere([
-//             'r.type_id' => RelieveSearch::TYPE_FORMAL
-//         ]);
+        // $dataProvider->query->andWhere([
+        // 'r.type_id' => RelieveSearch::TYPE_FORMAL
+        // ]);
         $dataProvider->query->andWhere([
             'AND',
             [
@@ -593,27 +603,27 @@ class RelieveController extends TController
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::hasAccess(1000, 'HR')
                     ];
                     if ($model != null) {
                         $this->menu['settlement'] = [
                             'label' => '<span class="glyphicon glyphicon-usd"></span>',
                             'title' => Yii::t('app', 'Settlement'),
                             'url' => $model->getUrl('settlement'),
-                            'visible' => $model->state_id == Relieve::STATE_UNDERCLEARANCE
+                            'visible' => ($model->state_id == Relieve::STATE_UNDERCLEARANCE) && User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['send-email'] = [
                             'label' => '<span class="glyphicon glyphicon-send"></span> Email',
                             'title' => Yii::t('app', 'Send Confirmation Email'),
-                            'url' => $model->getUrl('select-account')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('select-account'),
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['feedback'] = [
                             'label' => '<span class="glyphicon glyphicon-star"></span>',
                             'title' => Yii::t('app', 'employeepast feedback'),
-                            'url' => $model->getUrl('feedback')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('feedback'),
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
@@ -621,14 +631,14 @@ class RelieveController extends TController
                             'url' => [
                                 'clone',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['user/create-ticket'] = [
                             'label' => '<span class="fas fa-ticket-alt"></span>',
@@ -637,8 +647,8 @@ class RelieveController extends TController
                                 '/user/create-ticket',
                                 'id' => $model->employee_id,
                                 'remove_user' => true
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['export-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-user"></span> User Exit Checklist',
@@ -646,15 +656,15 @@ class RelieveController extends TController
                             'url' => [
                                 'export-pdf',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
 
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                     }
                 }
