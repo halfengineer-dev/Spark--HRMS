@@ -824,4 +824,68 @@ class Package extends \app\components\TActiveRecord
         $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt + $this->meal_benefits;
         $this->in_hand = $this->gross - $this->total;
     }
+
+    public static function exportColumns()
+    {
+        return [
+
+            'id',
+            'ctc',
+            'basic',
+            'in_hand',
+            'hra',
+            'others',
+            'conveyance_allowance',
+            'medical',
+            'gross',
+            'pf',
+            'esi',
+            'employer_pf',
+            'employer_esi',
+            'loyalty_bonus',
+            'meal_benefits',
+            'tds',
+            'insurance',
+            'pt',
+            'gratuity',
+            'effective_from_date',
+            'next_review_date',
+            'lock_date',
+            [
+                'attribute' => 'designation_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getDesignation();
+                }
+            ],
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            [
+                'attribute' => 'type_id',
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
+            [
+                'attribute' => 'employee_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('employee_id');
+                }
+            ],
+            'created_on:datetime',
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ]
+        ];
+    }
 }

@@ -1,6 +1,7 @@
 <?php
 use app\components\grid\TGridView;
 use yii\widgets\Pjax;
+use app\modules\employee\models\Package;
 /**
  *
  * @var yii\web\View $this
@@ -17,24 +18,13 @@ use yii\widgets\Pjax;
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'exportable' => true,
+        'exportColumns' => Package::exportColumns(),
         'columns' => [
-            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
             'ctc',
-            'basic',
             'in_hand',
-            'hra',
-            'others',
-            'conveyance_allowance',
-            'medical',
             'gross',
-            'pf',
-            'esi',
-            'employer_pf',
-            'employer_esi',
-            'loyalty_bonus',
-            'meal_benefits',
             'tds',
             'insurance',
             'pt',
