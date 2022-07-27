@@ -137,8 +137,8 @@ class Package extends \app\components\TActiveRecord
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger",
-            self::STATE_APPROVED => "success",
-            self::STATE_REJECTED => "danger"
+            self::STATE_APPROVED => "warning",
+            self::STATE_REJECTED => "primary"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
