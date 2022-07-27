@@ -744,7 +744,7 @@ class Package extends \app\components\TActiveRecord
 
     public function calculateBasic()
     {
-        $gross = $this->gross - $this->meal_benefits;
+        $gross = $this->gross ;
         if ($gross <= 22000) {
             $this->basic = $gross;
         } else {
