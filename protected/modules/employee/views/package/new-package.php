@@ -43,7 +43,7 @@ $this->registerCss("
 <div class="wrapper">
 	<div class="row">
 		<div class="col-md-12">
-<?php if($revised_package->state_id == Package::STATE_APPROVED || User::isAdmin()){?>
+<?php if($revised_package->state_id == Package::STATE_APPROVED ){?>
 	<div class="card">
 				<div class="card-body text-center">
 				<?php echo $revised_package->getActions()?>
