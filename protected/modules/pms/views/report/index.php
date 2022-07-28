@@ -125,7 +125,7 @@ $form = TActiveForm::begin([
             [
                 'attribute' => 'platform_id',
                 'format' => 'raw',
-                // 'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
+                'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
                 'value' => function ($data) {
                     return $data->getProjectPlatformsList();
                 }
@@ -231,6 +231,17 @@ $form = TActiveForm::begin([
                         'state_id' => ReleaseSheetItem::STATE_RELEASED
                     ])->one();
                     return $lastRelease ? $lastRelease->release_date : '';
+                }
+            ],
+            [
+                'header' => '<a>Next Releases</a>',
+                'filter' => false,
+                'value' => function ($data) {
+                    $query = $data->getLastReleases(true)->query;
+                    $nextRelease = $query->andWhere([
+                        'state_id' => ReleaseSheetItem::STATE_PENDING
+                    ])->one();
+                    return $nextRelease ? $nextRelease->release_date : '';
                 }
             ],
             User::hasRankGreaterThan(9000) ? [
