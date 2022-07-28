@@ -73,7 +73,7 @@ class PackageController extends TConsoleController
      * Updates the meal_benefits and CTC in Employee Package
      * run only one time
      */
-    public function actionUpdatePending()
+    public function actionUpdateOldPending()
     {
         // finding active packages with meal benefit = 0 and employee joined before 01 June,2021
         $query = Package::find()->alias('p')
@@ -82,16 +82,17 @@ class PackageController extends TConsoleController
             'p.state_id' => Package::STATE_INACTIVE
         ])
             ->andWhere([
-            'e.state_id' => Profile::STATE_ACTIVE
+            'not in',
+            'e.state_id',
+            [
+                Profile::STATE_ACTIVE
+            ]
         ]);
         self::log('Packages  Found: ' . $query->count());
         foreach ($query->each() as $package) {
             self::log(' Old:' . $package);
-            $package->calculateSalary();
-            if (! $package->save()) {
-                continue;
-            }
-            self::log('Updated Package: ' . $package);
+            $package->state_id = Package::STATE_DELETED;
+            $package->save();
         }
     }
 
