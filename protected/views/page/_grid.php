@@ -1,8 +1,5 @@
 <?php
 use app\components\grid\TGridView;
-use app\models\User;
-use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -27,8 +24,8 @@ echo TGridView::widget([
     'columns' => [
         'id',
         'title',
-            /* 'description:html',*/
-            [
+        /* 'description:html',*/
+        [
             'attribute' => 'state_id',
             'format' => 'raw',
             'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
@@ -44,18 +41,16 @@ echo TGridView::widget([
             }
         ],
         'created_on:datetime',
-            /* 'updated_on:datetime',*/
-            [
+        /* 'updated_on:datetime',*/
+        [
             'attribute' => 'created_by_id',
             'format' => 'raw',
             'value' => function ($data) {
                 return $data->getRelatedDataLink('created_by_id');
             }
         ],
-        
         [
             'class' => 'app\components\TActionColumn',
-            'template' => '{view} {update} {delete}',
             'header' => '<a>Actions</a>'
         ]
     ]

@@ -11,14 +11,14 @@ use yii\widgets\Pjax;
 ?>
 <?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id' => 'login-history-pjax-grid']); ?>
     <?php
-    
+
     echo TGridView::widget([
         'id' => 'login-history-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            
+
             'id',
             [
                 'attribute' => 'user_id',
@@ -47,9 +47,10 @@ use yii\widgets\Pjax;
             ],
             /* 'code',*/
             'created_on:datetime',
-            
+
             [
                 'class' => 'app\components\TActionColumn',
+                'template' => '{view} {delete}',
                 'header' => '<a>Actions</a>'
             ]
         ]
