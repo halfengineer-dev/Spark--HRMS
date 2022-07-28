@@ -35,7 +35,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 		<?php
 $form = TActiveForm::begin([
     'action' => [
-        '/pms/report/missing-release'
+        '/' . Yii::$app->controller->route,
+        'id' => $client_id
     ],
     'method' => "GET",
     'options' => [
@@ -44,7 +45,18 @@ $form = TActiveForm::begin([
 ]);
 ?>
      	
-			<div class="col-sm-6">
+			<div class="col-sm-4">
+					<label>Company</label>
+            <?php
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+
+				<div class="col-sm-4">
 					<label>Platform</label>
             <?php
             echo Html::dropDownList('platform_id', Html::encode($platform_id), ArrayHelper::map(Platform::findActive()->all(), 'id', 'title'), [
@@ -54,7 +66,16 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
-		
+				<div class="col-sm-4">
+					<label>Priority</label>
+            <?php
+            echo Html::dropDownList('priority_id', Html::encode($priority_id), Project::getPriorityOptions(), [
+                'prompt' => '---Select Priority---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
 <?php TActiveForm::end(); ?>
   
 </div>
@@ -96,17 +117,17 @@ $form = TActiveForm::begin([
             [
                 'attribute' => 'manager_id',
                 'format' => 'raw',
+                // 'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('manager_id');
                 }
             ],
-
             [
-                'attribute' => 'priority_id',
+                'attribute' => 'platform_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
                 'value' => function ($data) {
-                    return $data->getPriorityBadge();
+                    return $data->getProjectPlatformsList();
                 }
             ],
             [
@@ -117,7 +138,22 @@ $form = TActiveForm::begin([
                     return $data->getStateBadge();
                 }
             ],
-
+                        /*  'created_on:datetime',*/
+                        [
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('company_id');
+                }
+            ],
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPriorityBadge();
+                }
+            ],
             [
                 'header' => '<a>Perf.</a>',
                 'value' => function ($data) {
@@ -125,11 +161,17 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'attribute' => 'platform_id',
-                'format' => 'raw',
-                // 'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => '<a>Total (Hrs)</a>',
                 'value' => function ($data) {
-                    return $data->getProjectPlatformsList();
+                    return $data->getTotalTime();
+                }
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => '<a>Tasks</a>',
+                'value' => function ($data) {
+                    return $data->getOpenTasksCount();
                 }
             ],
             [
@@ -148,6 +190,17 @@ $form = TActiveForm::begin([
                         'state_id' => ReleaseSheetItem::STATE_RELEASED
                     ])->one();
                     return $lastRelease ? $lastRelease->release_date : '';
+                }
+            ],
+            [
+                'header' => '<a>Next Releases</a>',
+                'filter' => false,
+                'value' => function ($data) {
+                    $query = $data->getLastReleases(true)->query;
+                    $nextRelease = $query->andWhere([
+                        'state_id' => ReleaseSheetItem::STATE_PENDING
+                    ])->one();
+                    return $nextRelease ? $nextRelease->release_date : '';
                 }
             ],
             [

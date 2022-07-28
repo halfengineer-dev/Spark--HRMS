@@ -1089,7 +1089,7 @@ class ReportController extends TController
     /**
      * Lists all Project Summary.
      */
-    public function actionMissingRelease($platform_id = null)
+    public function actionMissingRelease($company_id = null, $id = null, $platform_id = null, $priority_id = null)
     {
         $query = ReleaseSheetItem::find()->alias('r')
             ->select('r.project_id')
@@ -1108,6 +1108,18 @@ class ReportController extends TController
         }
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->joinWith('projectPlatforms as pl');
+        $dataProvider->query->andFilterWhere([
+            'pl.type_id' => $platform_id
+        ]);
+
+        $dataProvider->query->andFilterWhere([
+            't.company_id' => $company_id
+        ]);
+
+        $dataProvider->query->andFilterWhere([
+            't.priority_id' => $priority_id
+        ]);
         $dataProvider->query->andWhere([
             'not in',
             't.state_id',
@@ -1123,13 +1135,23 @@ class ReportController extends TController
             't.id',
             $query
         ]);
-        $dataProvider->query->andWhere([
-            'not in',
-            't.client_id',
-            [
-                '1'
-            ]
-        ]);
+        if ($id != null) {
+            $dataProvider->query->andWhere([
+                'in',
+                't.client_id',
+                [
+                    '1'
+                ]
+            ]);
+        } else {
+            $dataProvider->query->andWhere([
+                'not in',
+                't.client_id',
+                [
+                    '1'
+                ]
+            ]);
+        }
         $dataProvider->sort = [
             'defaultOrder' => [
                 'state_id' => SORT_ASC,
@@ -1142,7 +1164,10 @@ class ReportController extends TController
         return $this->render('missing-release', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'platform_id' => $platform_id
+            'company_id' => $company_id,
+            'client_id' => $id,
+            'platform_id' => $platform_id,
+            'priority_id' => $priority_id
         ]);
     }
 
