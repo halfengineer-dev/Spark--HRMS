@@ -67,7 +67,7 @@ use yii\widgets\Pjax;
                 'value' => function ($data) {
                     return $data->getCommits()->count();
                 }
-            ],
+            ], 
 
            [
                 'attribute' => 'milestone_id',
@@ -76,7 +76,7 @@ use yii\widgets\Pjax;
                 'value' => function ($data) {
                     return isset($data->milestone) ? $data->milestone : '';
                 }
-            ], */
+            ],*/
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -111,6 +111,13 @@ use yii\widgets\Pjax;
             // 'ActualTime',
             'end_date:datetime',
             'created_on:datetime',
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
             [
                 'class' => 'app\components\TActionColumn',
                 'template' => User::isAdmin() ? "{view} {update} {delete}" : ((User::hasRole("Manager") ? "{view} {update}" : "{view}")),
