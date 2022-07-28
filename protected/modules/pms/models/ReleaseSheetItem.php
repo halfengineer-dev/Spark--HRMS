@@ -78,12 +78,15 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     const STATE_NOT_RELEASED = 2;
 
+    const STATE_CANCELLED = 3;
+
     public static function getStateOptions()
     {
         return [
             self::STATE_PENDING => "Pending",
             self::STATE_RELEASED => "Released",
-            self::STATE_NOT_RELEASED => "Not Released"
+            self::STATE_NOT_RELEASED => "Not Released",
+            self::STATE_CANCELLED => "Cancelled"
         ];
     }
 
@@ -103,7 +106,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $list = [
             self::STATE_PENDING => "secondary",
             self::STATE_RELEASED => "success",
-            self::STATE_NOT_RELEASED => "primary"
+            self::STATE_NOT_RELEASED => "primary",
+            self::STATE_CANCELLED => "warning"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -115,7 +119,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return [
             self::STATE_PENDING => "Pending",
             self::STATE_RELEASED => "Released",
-            self::STATE_NOT_RELEASED => "Not Released"
+            self::STATE_NOT_RELEASED => "Not Released",
+            self::STATE_CANCELLED => "Cancel"
         ];
     }
 
@@ -434,7 +439,11 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                         return false;
                     }
                     break;
-
+                case self::STATE_CANCELLED:
+                    if (! User::hasRankGreaterThan(9000)) {
+                        return false;
+                    }
+                    break;
                 case self::STATE_PENDING:
                     break;
             }
