@@ -122,7 +122,7 @@ class Package extends \app\components\TActiveRecord
 
     public static function getDesignationOptions()
     {
-        return self::listData(Designation::findActive()->all());
+        return self::listData(Designation::findActive()->orderBy('title ASC')->all());
     }
 
     public function getDesignation()
