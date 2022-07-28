@@ -10,33 +10,6 @@ SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 -- -------------------------------------------
 
 -- -------------------------------------------
--- TABLE `tbl_email_queue`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_email_queue`;
-CREATE TABLE IF NOT EXISTS `tbl_email_queue` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `from_email` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `to_email` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `message` text COLLATE utf8mb4_unicode_ci,
-  `subject` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `date_published` datetime DEFAULT NULL,
-  `last_attempt` datetime DEFAULT NULL,
-  `date_sent` datetime DEFAULT NULL,
-  `attempts` int(11) DEFAULT NULL,
-  `state_id` int(11) DEFAULT NULL,
-  `model_id` int(11) DEFAULT NULL,
-  `model_type` varchar(128) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `email_account_id` int(11) DEFAULT NULL,
-  `message_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  INDEX(`from_email`),
-  INDEX(`to_email`),
-  INDEX(`state_id`),
-  INDEX(`model_type`),
-  INDEX(`model_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- -------------------------------------------
 -- TABLE `tbl_feed`
 -- -------------------------------------------
 DROP TABLE IF EXISTS `tbl_feed`;
@@ -59,6 +32,7 @@ CREATE TABLE IF NOT EXISTS `tbl_feed` (
   INDEX(`state_id`),
   INDEX(`created_on`),
   INDEX(`project_id`),
+  INDEX(`created_by_id`)
   KEY `fk_feed_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_feed_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -192,24 +166,6 @@ CREATE TABLE IF NOT EXISTS `tbl_calendar` (
   INDEX(`state_id`),
   KEY `fk_calendar_created_by_id` (`created_by_id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-
--- TABLE `tbl_setting`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_setting`;
-CREATE TABLE IF NOT EXISTS `tbl_setting` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `key` varchar(255) NOT NULL,
-  `title` varchar(255) NOT NULL,
-  `value` longtext DEFAULT NULL,
-  `type_id` varchar(255) NOT NULL DEFAULT '0',
-  `state_id` int(11) DEFAULT '0',
-  `created_by_id` int(11) NOT NULL,
-   PRIMARY KEY (`id`),
-   INDEX(`key`),
-   INDEX(`title`)
- ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
 
 -- -------------------------------------------
 -- TABLE `tbl_user`

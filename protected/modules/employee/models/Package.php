@@ -515,21 +515,19 @@ class Package extends \app\components\TActiveRecord
 
     public function userMail()
     {
-        $sub = 'Package Approval';
+        $sub = 'Congratulations, Your new package is ready.';
         $link = $this->getAbsoluteUrl('new-package');
         $message = TEmailTemplateHelper::renderFile('@app/modules/employee/template/approval.php', [
             'model' => $this,
             'link' => $link
         ]);
         $to_mail = $this->employee->user->email;
-        if (! empty($to_mail)) {
-            EmailQueue::add([
-                'to' => $to_mail,
-                'subject' => $sub,
-                'html' => $message,
-                'model' => $this
-            ], false);
-        }
+        EmailQueue::add([
+            'to' => $to_mail,
+            'subject' => $sub,
+            'html' => $message,
+            'model' => $this
+        ], false);
     }
 
     public function getActions()

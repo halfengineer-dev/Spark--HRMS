@@ -1,8 +1,5 @@
 <?php
-use app\components\MassAction;
 use app\components\grid\TGridView;
-use app\models\User;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -97,17 +94,15 @@ use yii\widgets\Pjax;
             /* 'timezone',*/
             'created_on:datetime',
             /* 'updated_on:datetime',*/
-                              /*   [ 
-										'attribute' => 'created_by_id',
-										'format' => 'raw',
-						                 'value' => function ($data) {
-											return $data->getRelatedDataLink ( 'created_by_id' );
-										} 
-								], */
-								
-								[
+            /* [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ], */
+            [
                 'class' => 'app\components\TActionColumn',
-                'template' => '{view} {update} {delete}',
                 'header' => '<a>Actions</a>'
             ]
         ]

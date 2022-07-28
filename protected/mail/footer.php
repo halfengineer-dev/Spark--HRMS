@@ -12,7 +12,7 @@ use yii\helpers\Url;
                </td>
                <tr>
                   <td style="border-radius: 4px;border-top-left-radius: 0px;border-top-right-radius: 0px;" align="center" bgcolor="#1fae66">
-                    <h3 style="color: #fff;margin: 0;font-size:16px;line-height: 24px;font-weight: normal">&copy; 2016-2020 <a href="<?php echo Yii::$app->urlManager->createAbsoluteUrl ( '/' )?>" style="color: #fff;" target="_blank"> <?php echo \yii::$app->name?> </a> | All Rights Reserved. <br>Powered By jiWeb Technologies LLP</h3>
+                    <h3 style="color: #fff;margin: 0;font-size:16px;line-height: 24px;font-weight: normal">&copy; 2016-<?= date('Y') ?> <a href="<?php echo Yii::$app->urlManager->createAbsoluteUrl ( '/' )?>" style="color: #fff;" target="_blank"> <?php echo \yii::$app->name?> </a> | All Rights Reserved. <br>Powered By jiWeb Technologies LLP</h3>
                   </td>
                </tr>
                <!-------------------footer end---------------------------->
