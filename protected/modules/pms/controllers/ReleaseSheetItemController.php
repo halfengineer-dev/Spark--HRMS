@@ -194,11 +194,13 @@ class ReleaseSheetItemController extends TController
                 Project::STATE_FAILED
             ]
         ]);
-        $dataProvider->query->andWhere([
-            'in',
-            'project_id',
-            Team::managedProjects($manager_id)
-        ]);
+        if ($manager_id) {
+            $dataProvider->query->andWhere([
+                'in',
+                'project_id',
+                Team::managedProjects($manager_id)
+            ]);
+        }
         $dataProvider->query->orderBy('project_id ASC');
         $dataProvider->pagination = false;
         $this->updateMenuItems($searchModel);
