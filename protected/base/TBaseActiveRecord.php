@@ -210,4 +210,9 @@ class TBaseActiveRecord extends ActiveRecord
         }
         false;
     }
+
+    public function isWorkflowAllowed()
+    {
+        return WorkflowType::isPendingWorkflow($this, \Yii::$app->user->id);
+    }
 }

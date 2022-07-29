@@ -501,6 +501,10 @@ class Ticket extends \app\components\TActiveRecord
             return true;
         }
 
+        if ($this->isWorkflowAllowed()) {
+            return true;
+        }
+
         return false;
     }
 
