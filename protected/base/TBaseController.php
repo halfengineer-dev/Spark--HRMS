@@ -231,9 +231,6 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Categories'), '//todo/category', 'lock', User::isAdmin())
             ])
         ];
-        if (Yii::$app->hasModule('company')) {
-            $nav_left['company'] = \app\modules\company\Module::subNav();
-        }
 
         if (Yii::$app->hasModule('pms')) {
             $nav_left['pms'] = self::addMenu(Yii::t('app', 'PMS'), '#', 'bars ', User::isUser(), [
@@ -261,20 +258,8 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money ', User::hasRankGreaterThan(9000))
             ]);
         }
-        if (yii::$app->hasModule('qa')) {
-            $nav_left['qa'] = self::addMenu(Yii::t('app', 'QMS'), '#', 'check ', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Home'), '//qa', 'check', User::isUser()),
-                self::addMenu(Yii::t('app', 'All Requests'), '//qa/request/', 'align-left', User::isUser()),
-                self::addMenu(Yii::t('app', 'InReview Requests'), '//qa/request/inreview', 'list-ul', User::hasRankGreaterThan(5000)),
-                self::addMenu(Yii::t('app', 'My'), '//qa/request/my', 'align-right', User::isUser()),
-                self::addMenu(Yii::t('app', 'Bugs'), '//qa/issue', 'bug', User::isUser())
-            ]);
-        }
-        if (yii::$app->hasModule('asset')) {
-            $nav_left['asset'] = \app\modules\asset\Module::subNav();
-        }
 
-        $nav_left['report'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'table ', User::hasRankGreaterThan(5000), [
+        $nav_left['reports'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'table ', User::hasRankGreaterThan(5000), [
             self::addMenu(Yii::t('app', 'Projects Report'), '//pms/report', 'file', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Hold Report'), '//pms/report/hold', 'book', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Inhouse Report'), '//pms/report/' . Client::INHOUSE, 'table', User::hasRankGreaterThan(9000)),
@@ -303,6 +288,15 @@ abstract class TBaseController extends Controller
             self::addMenu(Yii::t('app', 'Assets Summary'), '//asset/report/summary', 'folder-open', User::isAdmin())
         ]);
 
+        if (yii::$app->hasModule('qa')) {
+            $nav_left['qa'] = self::addMenu(Yii::t('app', 'QMS'), '#', 'check ', User::isUser(), [
+                self::addMenu(Yii::t('app', 'Home'), '//qa', 'check', User::isUser()),
+                self::addMenu(Yii::t('app', 'All Requests'), '//qa/request/', 'align-left', User::isUser()),
+                self::addMenu(Yii::t('app', 'InReview Requests'), '//qa/request/inreview', 'list-ul', User::hasRankGreaterThan(5000)),
+                self::addMenu(Yii::t('app', 'My'), '//qa/request/my', 'align-right', User::isUser()),
+                self::addMenu(Yii::t('app', 'Bugs'), '//qa/issue', 'bug', User::isUser())
+            ]);
+        }
         if (yii::$app->hasModule('hris')) {
             $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'clipboard ', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Profiles'), '//employee/profile', 'user', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
@@ -341,9 +335,8 @@ abstract class TBaseController extends Controller
             ]);
         }
 
-        if (yii::$app->hasModule('meal'))
-            $nav_left['meal'] = \app\modules\meal\Module::subNav();
-
+        if (yii::$app->hasModule('review'))
+            $nav_left['review'] = \app\modules\review\Module::subNav();
         if (yii::$app->hasModule('attendance')) {
             $nav_left['attendance'] = self::addMenu(Yii::t('app', 'Attendance'), '#', 'clock-o ', User::hasDepartment("HR"), [
                 self::addMenu(Yii::t('app', 'Home'), '//attendance/', 'home', User::hasDepartment("HR")),
@@ -359,12 +352,13 @@ abstract class TBaseController extends Controller
             ]);
         }
 
-        if (yii::$app->hasModule('review'))
-            $nav_left['review'] = \app\modules\review\Module::subNav();
         if (yii::$app->hasModule('vaccination'))
             $nav_left['vaccination'] = \app\modules\vaccination\Module::subNav();
         if (yii::$app->hasModule('overtime'))
             $nav_left['overtime'] = \app\modules\overtime\Module::subNav();
+        if (yii::$app->hasModule('meal'))
+            $nav_left['meal'] = \app\modules\meal\Module::subNav();
+
         if (yii::$app->hasModule('training'))
             $nav_left['training'] = \app\modules\training\Module::subNav();
 
@@ -377,6 +371,9 @@ abstract class TBaseController extends Controller
                 self::addMenu(\Yii::t('app', 'Summary'), '//target/report/summary', 'tasks', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Month-wise Summary'), '//target/report/monthly-summary', 'tasks', User::hasRankGreaterThan(9000))
             ]);
+        }
+        if (Yii::$app->hasModule('company')) {
+            $nav_left['company'] = \app\modules\company\Module::subNav();
         }
         if (yii::$app->hasModule('finance')) {
             $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money ', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000), [
@@ -409,7 +406,9 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('help')) {
             $nav_left['help'] = \app\modules\help\Module::subNav();
         }
-
+        if (yii::$app->hasModule('asset')) {
+            $nav_left['asset'] = \app\modules\asset\Module::subNav();
+        }
         if (yii::$app->hasModule('helpdesk'))
             $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
 
