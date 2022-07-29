@@ -110,7 +110,7 @@ class DashboardController extends TController
         }
         $items['feed'] = [
             'label' => 'Recent Activities',
-            'url' => Url::toRoute('/feed/more', true)
+            'url' => Url::toRoute('/feed/more')
         ];
 
         return $this->render('index', [

@@ -67,15 +67,7 @@ class ReleaseSheetItemController extends TController
                     ],
                     [
                         'actions' => [
-                            'my'
-                        ],
-                        'allow' => true,
-                        'ranks' => [
-                            '>=1000'
-                        ]
-                    ],
-                    [
-                        'actions' => [
+                            'my',
                             'project',
                             'index',
                             'view',
@@ -180,7 +172,7 @@ class ReleaseSheetItemController extends TController
         ]);
     }
 
-    public function actionToday($date = null, $send = false)
+    public function actionToday($manager_id = null, $date = null, $send = false)
     {
         $searchModel = new ReleaseSheetItemSearch();
         $params = Yii::$app->request->queryParams;
@@ -202,7 +194,11 @@ class ReleaseSheetItemController extends TController
                 Project::STATE_FAILED
             ]
         ]);
-
+        $dataProvider->query->andWhere([
+            'in',
+            'project_id',
+            Team::managedProjects($manager_id)
+        ]);
         $dataProvider->query->orderBy('project_id ASC');
         $dataProvider->pagination = false;
         $this->updateMenuItems($searchModel);

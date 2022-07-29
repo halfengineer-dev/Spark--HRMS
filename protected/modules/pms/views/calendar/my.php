@@ -2,8 +2,6 @@
 use app\base\TPageHeader;
 use yii2fullcalendar\yii2fullcalendar;
 use yii\helpers\Url;
-use yii\web\JsExpression;
-use function GuzzleHttp\default_user_agent;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -13,48 +11,48 @@ use function GuzzleHttp\default_user_agent;
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Calendars'),
     'url' => [
-        'index'
+        '/calendar/index'
     ]
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
 
 <div class="wrapper">
-		<div class="card">
-			<div class="calendar-index">
+	<div class="card">
+		<div class="calendar-index">
 				<?=  TPageHeader::widget(['title' => 'Release']); ?>
 			</div>
-		</div>
-		<div class="card">
-			<div class="card-body">
-				<div class="content-section">
+	</div>
+	<div class="card">
+		<div class="card-body">
+			<div class="content-section">
 						    
 
 								 <?php
 
-echo yii2fullcalendar::widget([
-    'id' => 'calendar-' . Yii::$app->controller->action->id,
-    'events' => $events,
-    'clientOptions' => [
-        'defaultDate' => $y
-    ],
-    'header' => [
-        'center' => 'title',
-        'left' => null, // 'prev,next today',
-        'right' => null // 'month,agendaWeek'
-    ],
-    'options' => [
-        'lang' => 'eng',
-        'ajaxEvents' => Url::to([
-            '/timetrack/default/jsoncalendar'
-        ]),
-    ]
-]);
-?>
+        echo yii2fullcalendar::widget([
+            'id' => 'calendar-' . Yii::$app->controller->action->id,
+            'events' => $events,
+            'clientOptions' => [
+                'defaultDate' => $y
+            ],
+            'header' => [
+                'center' => 'title',
+                'left' => null, // 'prev,next today',
+                'right' => null // 'month,agendaWeek'
+            ],
+            'options' => [
+                'lang' => 'eng',
+                'ajaxEvents' => Url::to([
+                    '/timetrack/default/jsoncalendar'
+                ])
+            ]
+        ]);
+        ?>
 					</div>
-				</div>
 		</div>
-			
-		</div>
+	</div>
+
+</div>
 
 

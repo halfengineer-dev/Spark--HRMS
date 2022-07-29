@@ -11,10 +11,9 @@
  */
 namespace app\modules\pms\models\search;
 
-use Yii;
+use app\modules\pms\models\ProjectRoom as ProjectRoomModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\pms\models\ProjectRoom as ProjectRoomModel;
 
 /**
  * ProjectRoom represents the model behind the search form about `app\modules\pms\models\ProjectRoom`.
@@ -32,11 +31,17 @@ class ProjectRoom extends ProjectRoomModel
             [
                 [
                     'id',
-                    'project_id',
                     'state_id',
                     'type_id'
                 ],
                 'integer'
+            ],
+            [
+                'project_id',
+                'integer',
+                'when' => function ($model) {
+                    return is_numeric($model->project_id);
+                }
             ],
             [
                 [
@@ -74,7 +79,9 @@ class ProjectRoom extends ProjectRoomModel
      */
     public function search($params)
     {
-        $query = ProjectRoomModel::find()->alias('p')->joinWith('createdBy as cb');
+        $query = ProjectRoomModel::find()->alias('p')
+            ->joinWith('project as pr')
+            ->joinWith('createdBy as cb');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -91,7 +98,6 @@ class ProjectRoom extends ProjectRoomModel
 
         $query->andFilterWhere([
             'p.id' => $this->id,
-            'p.project_id' => $this->project_id,
             'p.state_id' => $this->state_id,
             'p.type_id' => $this->type_id
         ]);
@@ -116,7 +122,17 @@ class ProjectRoom extends ProjectRoomModel
             'p.created_on',
             $this->created_on
         ]);
-
+        if (is_numeric($this->project_id)) {
+            $query->andFilterWhere([
+                'pr.id' => $this->project_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'pr.title',
+                $this->project_id
+            ]);
+        }
         return $dataProvider;
     }
 }

@@ -314,10 +314,10 @@ class Team extends \app\components\TActiveRecord
         return $query;
     }
 
-    public static function managedProjects()
+    public static function managedProjects($id = null)
     {
         $query = self::find()->select('project_id')->andWhere([
-            'manager_id' => Yii::$app->user->id
+            'manager_id' => $id ? $id : Yii::$app->user->id
         ]);
         return $query;
     }
