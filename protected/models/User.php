@@ -1568,6 +1568,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function isAdmin()
     {
+        if (\Yii::$app instanceof yii\console\Application)
+            return true;
         $user = Yii::$app->user->identity;
         if ($user == null)
             return false;

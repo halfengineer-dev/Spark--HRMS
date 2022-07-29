@@ -442,9 +442,9 @@ class TaskController extends TController
             if (! $project->isActive()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
             }
-            if ($project->track_budget && $project->nextReleaseCount() == 0) {
+            /* if ($project->track_budget && $project->nextReleaseCount() == 0) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
-            }
+            } */
             if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
             }
