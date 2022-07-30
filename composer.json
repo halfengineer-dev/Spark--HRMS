@@ -50,13 +50,13 @@
 		"adldap2/adldap2" : "*",
 		"sjaakp/yii2-telex" : "*",
 		"borales/yii2-phone-input" : "*",
-                "powerkernel/yii2-flag-icon-css" : "*",
+		"powerkernel/yii2-flag-icon-css" : "*",
 		"yiisoft/yii2-symfonymailer" : "*",
-		"webklex/php-imap":"*",
+		"webklex/php-imap" : "*",
 		"yiisoft/yii2-httpclient" : "*",
-                "twilio/sdk" : "*",
-		"kartik-v/yii2-widget-rating": "dev-master"
-		},
+		"twilio/sdk" : "*",
+		"kartik-v/yii2-widget-rating" : "dev-master"
+	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
 		"yiisoft/yii2-gii" : "*",
@@ -67,9 +67,9 @@
 			"url" : "https://asset-packagist.org"
 		}
 	],
-	"config": {
-		"allow-plugins": {
-			"yiisoft/yii2-composer": true
+	"config" : {
+		"allow-plugins" : {
+			"yiisoft/yii2-composer" : true
 		}
 	}
 }

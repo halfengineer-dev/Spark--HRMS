@@ -158,21 +158,20 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
                 'header' => '<a>Completed (Hours)</a>',
                 'value' => 'Completed (Hours)'
             ],
-            [
+            /*[
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Status</a>',
                 'value' => 'Status (Count)'
-            ],
+            ],*/
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Status (Hours)</a>',
                 'value' => 'Status (Hours)'
             ],
-           /*  [
-                'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>Pending </a>',
-                'value' => 'Pending (Count)'
-            ], */
+            [
+                'header' => '<a>Hourly</a>',
+                'value' => 'hourly'
+            ],
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Pending (Hours)</a>',

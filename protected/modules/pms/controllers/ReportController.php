@@ -629,12 +629,14 @@ class ReportController extends TController
             // $series[$pc->id]['Completed (Count)'] = $cn;
             $series[$pc->id]['Completed (Hours)'] = $hn;
 
+            $series[$pc->id]['hourly'] = $hn ? $series[$pc->id]['paid'] / $hn : 0;
+
             $q = ProjectStatus::getDailyTimeQuery($asc_dates, $company_id, null, $pc->id);
 
-            $cn = $q->count();
+            // $cn = $q->count();
             $hn = floor($q->sum('work_time') / 3600);
 
-            $series[$pc->id]['Status (Count)'] = $cn;
+            // $series[$pc->id]['Status (Count)'] = $cn;
             $series[$pc->id]['Status (Hours)'] = $hn;
 
             // Pending
