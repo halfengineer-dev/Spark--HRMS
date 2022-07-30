@@ -36,6 +36,7 @@ use yii\helpers\Url;
 use yii\web\NotFoundHttpException;
 use app\modules\pms\models\ReleaseSheetItem;
 use yii\helpers\ArrayHelper;
+use yii\helpers\VarDumper;
 
 class ReportController extends TController
 {
@@ -548,27 +549,49 @@ class ReportController extends TController
             $date = date('Y-m-d');
         }
         $dates = [];
-        for ($i = 0; $i <= $duration; $i ++) {
-            $dates[] = date('Y-m-d', strtotime(" -$i day", strtotime($date)));
+        $startTime = strtotime($date);
+        if ($duration == 7) {
+            for ($i = 12; $i > 0; $i --) {
+                $betDates = [];
+                $betDates[] = date('Y-m-d', strtotime(" -$i day", $startTime));
+                $j = $i - 1;
+                $betDates[] = date('Y-m-d', strtotime(" -$j day", $startTime));
+                $dates[] = $betDates;
+            }
+        } elseif ($duration == 30) {
+            for ($i = 12; $i > 0; $i --) {
+                $betDates = [];
+                $betDates[] = date('Y-m-d', strtotime(" -$i month", $startTime));
+                $j = $i - 1;
+                $betDates[] = date('Y-m-d', strtotime(" -$j month", $startTime));
+                $dates[] = $betDates;
+            }
+        } else {
+            for ($i = 12; $i > 0; $i --) {
+                $betDates = [];
+                $betDates[] = date('Y-m-d', strtotime(" -$i year", $startTime));
+                $j = $i - 1;
+                $betDates[] = date('Y-m-d', strtotime(" -$j year", $startTime));
+                $dates[] = $betDates;
+            }
         }
 
-        $asc_dates = array_reverse($dates);
-
         $data = [];
-        foreach ($asc_dates as $d) {
+        foreach ($dates as $d) {
             $q = ProjectStatus::getDailyTimeQuery($d, $company_id, $client);
             if (! empty($id)) {
                 $q->andWhere([
                     's.project_id' => $id
                 ]);
             }
+            $d0 = $d[0];
 
-            $data['a'][$d] = floor($q->sum('work_time') / 3600);
+            $data['a'][$d0] = floor($q->sum('work_time') / 3600);
             $q->andWhere([
                 's.type_id' => ProjectStatus::TYPE_MAINTENANCE
             ]);
-            $data['m'][$d] = floor($q->sum('work_time') / 3600);
-            $data['d'][$d] = $data['a'][$d] - $data['m'][$d];
+            $data['m'][$d0] = floor($q->sum('work_time') / 3600);
+            $data['d'][$d0] = $data['a'][$d0] - $data['m'][$d0];
         }
 
         return $this->render('effort', [

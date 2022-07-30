@@ -843,11 +843,10 @@ class ProjectStatus extends \app\components\TActiveRecord
                 $manager_id
             ]);
         }
-        if (! empty($company_id)) {
-            $query->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        }
+        $query->andFilterWhere([
+            'p.company_id' => $company_id
+        ]);
+
         if (! empty($client)) {
             if ($client == 1) {
                 $query->andWhere([
