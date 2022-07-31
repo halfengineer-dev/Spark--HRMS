@@ -234,7 +234,8 @@ class TaskController extends TController
         if (Yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider
+                'dataProvider' => $dataProvider,
+                'menu' => $this->menu['add']
             ]);
         }
 
@@ -407,7 +408,7 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($m, $ticket_id = null, $permission_id = null, $type = 2)
+    public function actionAdd($id, $m, $ticket_id = null, $permission_id = null, $type = 2)
     {
         $model = new Task();
         $model->loadDefaultValues();
@@ -417,6 +418,26 @@ class TaskController extends TController
         $model->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
         $model->type_id = $type;
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+
+            if ($project == null) {
+                throw new NotFoundHttpException('The requested Project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
+            }
+            if ($project->track_budget && $project->nextReleaseCount() == 0) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
+            }
+            if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
+            }
+            $model->project_id = $project->id;
+        }
         if (is_numeric($m)) {
             $milestone = Milestone::findOne($m);
             if ($milestone == null) {
@@ -442,9 +463,11 @@ class TaskController extends TController
             if (! $project->isActive()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
             }
-            /* if ($project->track_budget && $project->nextReleaseCount() == 0) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
-            } */
+            /*
+             * if ($project->track_budget && $project->nextReleaseCount() == 0) {
+             * throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
+             * }
+             */
             if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
             }
