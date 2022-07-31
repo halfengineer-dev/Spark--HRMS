@@ -70,7 +70,5 @@ if (Yii::$app->hasModule('pms')) {
     cmd($application, 'pms/project/archive');
 }
 
-cmd($application, 'user/clear-history');
-
 sleep(5);
 
