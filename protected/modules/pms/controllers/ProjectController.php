@@ -20,8 +20,11 @@ use app\models\File;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\pms\models\Client;
+use app\modules\pms\models\Invoice;
+use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectType;
+use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
 use app\modules\pms\models\search\Project as ProjectSearch;
@@ -30,9 +33,9 @@ use Yii;
 use yii2fullcalendar\models\Event;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
+use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\helpers\Url;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -95,7 +98,6 @@ class ProjectController extends TController
                     [
                         'actions' => [
                             'view',
-                            'calendar',
                             'my',
                             'managed',
                             'pending'
@@ -163,73 +165,6 @@ class ProjectController extends TController
          */
 
         $this->redirect($model->getUrl());
-    }
-
-    /**
-     * Lists all Project models.
-     *
-     * @return mixed
-     */
-    public function actionCalendar($y = null)
-    {
-        if ($y == null) {
-            $y = date('Y-m-d');
-        }
-        $projects = Project::find()->where([
-            'in',
-            'state_id',
-            [
-                Project::STATE_DEV,
-                Project::STATE_PLAN,
-                Project::STATE_MAINTANCE
-            ]
-        ])->cache(10);
-        $projects->andWhere([
-            '>',
-            'DATE(planned_end_date)',
-            $y
-        ]);
-        $events = [];
-        foreach ($projects->each() as $model) {
-
-            $event = new Event();
-            $event->id = $model->id;
-            $event->title = "Project" . $model . '[' . $model->getState() . ']';
-            $event->url = $model->url;
-            $event->start = $model->planned_end_date;
-            $event->backgroundColor = RandomColor::fromText($model);
-            $events[] = $event;
-        }
-
-        $this->updateItems($y);
-        return $this->render('calendar', [
-            'projects' => $events,
-            'y' => $y
-        ]);
-    }
-
-    protected function updateItems($y = null)
-    {
-        $current = $y !== null ? strtotime($y . '-01') : time();
-
-        $prev = date('Y-m' . '-01', strtotime('-1 month', $current));
-        $next = date('Y-m' . '-01', strtotime('+1 month', $current));
-        $this->menu['prev/'] = array(
-            'label' => '<span class="glyphicon glyphicon-chevron-left"></span>',
-            'title' => Yii::t('app', $prev),
-            'url' => Url::current([
-                'y' => $prev
-            ])
-            // 'visible' => User::isAdmin ()
-        );
-        $this->menu['next/'] = array(
-            'label' => '<span class="glyphicon glyphicon-chevron-right"></span>',
-            'title' => Yii::t('app', $next),
-            'url' => Url::current([
-                'y' => $next
-            ])
-            // 'visible' => User::isAdmin ()
-        );
     }
 
     /**

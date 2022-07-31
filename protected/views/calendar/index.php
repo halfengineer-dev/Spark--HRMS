@@ -19,11 +19,10 @@ use yii\helpers\Url;
             'attendance/calendar/holiday'
         ]));
 
-        if (User::hasRankGreaterThan(1000)) {
-            $this->context->addPanelUrl('All Release', Url::toRoute([
-                'pms/project/calendar'
-            ]));
-        }
+        $this->context->addPanelUrl('All Release', Url::toRoute([
+            'pms/calendar/project'
+        ]));
+
         $this->context->addPanelUrl('Trainings', Url::toRoute([
             'training/calendar/training'
         ]));

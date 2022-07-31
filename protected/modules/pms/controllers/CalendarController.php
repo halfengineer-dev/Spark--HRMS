@@ -11,6 +11,7 @@
  */
 namespace app\modules\pms\controllers;
 
+use app\base\RandomColor;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
@@ -18,6 +19,8 @@ use app\models\User;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
 use app\modules\employee\models\Profile;
+use app\modules\pms\models\Invoice;
+use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\Task;
@@ -303,6 +306,194 @@ class CalendarController extends TController
         ]);
     }
 
+    /**
+     * Lists all Project models.
+     *
+     * @return mixed
+     */
+    public function actionProject($y = null)
+    {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
+
+        $y = date('Y-m', strtotime($y));
+
+        $projects = Project::find()->where([
+            'in',
+            'state_id',
+            [
+                Project::STATE_DEV,
+                Project::STATE_PLAN,
+                Project::STATE_MAINTANCE
+            ]
+        ])->cache(10);
+        $projects->andWhere([
+            '>',
+            'DATE(planned_end_date)',
+            $y . '-01'
+        ]);
+        $events = [];
+        foreach ($projects->each() as $model) {
+
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = "Project" . $model . '[' . $model->getState() . ']';
+            $event->url = $model->url;
+            $event->start = $model->planned_end_date;
+            $event->backgroundColor = RandomColor::fromText($model);
+            $events[] = $event;
+        }
+
+        $query = Invoice::find()->where([
+            'in',
+            'state_id',
+            [
+                Invoice::STATE_DRAFT,
+                Invoice::STATE_SUBMITTED
+            ]
+        ])->andWhere([
+            'like',
+            'invoiced_on',
+            $y
+        ]);
+
+        foreach ($query->each() as $model) {
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = ' Invoice: ' . $model->project->title;
+            $event->url = $model->url;
+            $event->start = $model->invoiced_on;
+            $event->backgroundColor = "#DC8C8C";
+            $events[] = $event;
+        }
+
+        $query = ReleaseSheetItem::find()->where([
+            'in',
+            'state_id',
+            [
+                ReleaseSheetItem::STATE_RELEASED,
+                ReleaseSheetItem::STATE_PENDING
+            ]
+        ])->andWhere([
+            'like',
+            'release_date',
+            $y
+        ]);
+        foreach ($query->each() as $model) {
+
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = $model->project . ' : ' . $model->platform;
+            $event->url = $model->url;
+            $event->start = $model->release_date;
+            $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ? "#008000" : "#fa5604";
+            $events[] = $event;
+        }
+        $query = Milestone::find()->where([
+            'in',
+            'state_id',
+            [
+                Milestone::STATE_NSY,
+                Milestone::STATE_ONGOING
+            ]
+        ])->andWhere([
+            'like',
+            'planned_end_date',
+            $y
+        ]);
+        foreach ($query->each() as $model) {
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = 'End: ' . $model;
+            $event->url = $model->url;
+            $event->start = $model->planned_end_date;
+            $event->backgroundColor = "#FF952B";
+            $events[] = $event;
+        }
+
+        foreach ($query->each() as $model) {
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = 'Start: ' . $model;
+            $event->url = $model->url;
+            $event->start = $model->planned_start_date;
+            $event->backgroundColor = "#6B8E23";
+            $events[] = $event;
+        }
+
+        $projects = Project::findActive();
+
+        foreach ($projects->each() as $model) {
+
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = "End: " . $model;
+            $event->url = $model->url;
+            $event->start = $model->planned_end_date;
+            $event->backgroundColor = "#fa5604";
+            $events[] = $event;
+        }
+        foreach ($projects->each() as $model) {
+
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = "Start: " . $model;
+            $event->url = $model->url;
+            $event->start = $model->planned_start_date;
+            $event->backgroundColor = "#228B22";
+            $events[] = $event;
+        }
+        $this->updateItems($y);
+        return $this->render('calendar', [
+            'projects' => $events,
+            'y' => $y
+        ]);
+    }
+
+    /**
+     * Lists all Project models.
+     *
+     * @return mixed
+     */
+    public function actionRelease($y = null)
+    {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
+
+        $events = [];
+
+        $query = ReleaseSheetItem::find()->where([
+            'in',
+            'state_id',
+            [
+                ReleaseSheetItem::STATE_RELEASED,
+                ReleaseSheetItem::STATE_PENDING
+            ]
+        ])->andWhere([
+            'like',
+            'release_date',
+            $y
+        ]);
+        foreach ($query->each() as $model) {
+
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = $model->project . ' : ' . $model->platform;
+            $event->url = $model->url;
+            $event->start = $model->release_date;
+            $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ? "#008000" : "#fa5604";
+            $events[] = $event;
+        }
+
+        $this->updateItems($y);
+        return $this->render('calendar', [
+            'projects' => $events,
+            'y' => $y
+        ]);
+    }
+
     protected function updateItems($y = null)
     {
         $current = $y !== null ? strtotime($y . '-01') : time();
@@ -330,10 +521,10 @@ class CalendarController extends TController
     public function getColor($id)
     {
         $colors = array(
-            LeaveRequest::STATE_PENDING => "#33a2ff",
-            LeaveRequest::STATE_APPROVED => "#00C957",
-            LeaveRequest::STATE_CANCELLED => "#808080",
-            LeaveRequest::STATE_REJECTED => "#FF7F00"
+            "#33a2ff",
+            "#00C957",
+            "#808080",
+            "#FF7F00"
         );
 
         $values = array_values($colors);
