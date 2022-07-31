@@ -48,7 +48,9 @@ class CalendarController extends TController
                 'rules' => [
                     [
                         'actions' => [
-                            'my'
+                            'my',
+                            'project',
+                            'release'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -446,7 +448,7 @@ class CalendarController extends TController
         }
         $this->updateItems($y);
         return $this->render('calendar', [
-            'projects' => $events,
+            'events' => $events,
             'y' => $y
         ]);
     }
@@ -483,13 +485,13 @@ class CalendarController extends TController
             $event->title = $model->project . ' : ' . $model->platform;
             $event->url = $model->url;
             $event->start = $model->release_date;
-            $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ? "#008000" : "#fa5604";
+            $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ? $this->getColor(1) : $this->getColor(0);
             $events[] = $event;
         }
 
         $this->updateItems($y);
         return $this->render('calendar', [
-            'projects' => $events,
+            'events' => $events,
             'y' => $y
         ]);
     }

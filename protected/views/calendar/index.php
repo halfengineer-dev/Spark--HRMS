@@ -20,7 +20,7 @@ use yii\helpers\Url;
         ]));
 
         $this->context->addPanelUrl('All Release', Url::toRoute([
-            'pms/calendar/project'
+            'pms/calendar/release'
         ]));
 
         $this->context->addPanelUrl('Trainings', Url::toRoute([
