@@ -70,6 +70,7 @@ class CalendarController extends TController
         if ($y == null) {
             $y = date('Y-m');
         }
+        $y = date('Y-m', strtotime($y));
 
         $projectsQuery = Team::find()->alias('t')
             ->joinWith('project as p')
@@ -107,7 +108,7 @@ class CalendarController extends TController
             $event->title = $model->platform . ' : ' . $model->project;
             $event->url = $model->url;
             $event->start = date('Y-m-d', strtotime($model->release_date));
-            $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ?  "#008000" : "#fa5604";
+            $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ? "#008000" : "#fa5604";
             $event->borderColor = "#fa5604";
             $events[] = $event;
         }
@@ -325,7 +326,7 @@ class CalendarController extends TController
             // 'visible' => User::isAdmin ()
         );
     }
-    
+
     public function getColor($id)
     {
         $colors = array(
@@ -334,10 +335,9 @@ class CalendarController extends TController
             LeaveRequest::STATE_CANCELLED => "#808080",
             LeaveRequest::STATE_REJECTED => "#FF7F00"
         );
-        
+
         $values = array_values($colors);
         return $values[$id % count($values)];
     }
-    
 }
 

@@ -21,8 +21,9 @@ $this->params['breadcrumbs'][] = [
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
-
 $y = Yii::$app->request->getQueryParam('y', date('Y-m'));
+
+$y = date('Y-m', strtotime($y));
 
 $query = Invoice::find()->where([
     'in',
@@ -55,8 +56,7 @@ $query = ReleaseSheetItem::find()->where([
         ReleaseSheetItem::STATE_RELEASED,
         ReleaseSheetItem::STATE_PENDING
     ]
-])
-->andWhere([
+])->andWhere([
     'like',
     'release_date',
     $y
@@ -68,7 +68,7 @@ foreach ($query->each() as $model) {
     $event->title = $model->platform . ' : ' . $model->project->title;
     $event->url = $model->url;
     $event->start = $model->release_date;
-    $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ?  "#008000" : "#fa5604" ;
+    $event->backgroundColor = $model->state_id == ReleaseSheetItem::STATE_RELEASED ? "#008000" : "#fa5604";
     $events[] = $event;
 }
 $query = Milestone::find()->where([
@@ -86,7 +86,7 @@ $query = Milestone::find()->where([
 foreach ($query->each() as $model) {
     $event = new Event();
     $event->id = $model->id;
-    $event->title = 'End: '. $model;
+    $event->title = 'End: ' . $model;
     $event->url = $model->url;
     $event->start = $model->planned_end_date;
     $event->backgroundColor = "#FF952B";
@@ -130,33 +130,33 @@ foreach ($projects->each() as $model) {
 
 
 <div class="wrapper">
-		<div class="card">
-        <div class="calendar-index">
+	<div class="card">
+		<div class="calendar-index">
 				
 
 <?=  \app\components\PageHeader::widget(); ?>
 
 </div>
+	</div>
+	<div class="page-head">
+		<div class="text-right">
+			<ul class="list-inline color_represent">
+				<li><span class="green_sq"></span> Start-Project</li>
+				<li><span class="blue_sq"></span> Start-Milestone</li>
+				<li><span class="Red_sq"></span> End-Project</li>
+				<li><span class="DRed_sq"></span> End-Milestone</li>
+				<li><span class="pink_sq"></span> Invoice</li>
+				<li><span class="Dpink_sq"></span> ReleaseSheet</li>
+				<li></li>
+			</ul>
+			<div></div>
 		</div>
-		<div class="page-head">
-			<div class="text-right">
-				<ul class="list-inline color_represent">
-					<li><span class="green_sq"></span> Start-Project</li>
-					<li><span class="blue_sq"></span> Start-Milestone</li>
-					<li><span class="Red_sq"></span> End-Project</li>
-					<li><span class="DRed_sq"></span> End-Milestone</li>
-					<li><span class="pink_sq"></span> Invoice</li>
-					<li><span class="Dpink_sq"></span> ReleaseSheet</li>
-					<li></li>
-				</ul>
-				<div></div>
-			</div>
 		
 		 <?php
 
 echo yii2fullcalendar::widget([
- 'id' => 'project-' . Yii::$app->controller->action->id,
-  'events' => $events,
+    'id' => 'project-' . Yii::$app->controller->action->id,
+    'events' => $events,
     'clientOptions' => [
         'defaultDate' => $y
     ],
@@ -169,8 +169,8 @@ echo yii2fullcalendar::widget([
         'lang' => 'eng',
         'ajaxEvents' => Url::to([
             '/timetrack/default/jsoncalendar'
-        ]),
-        //'eventClick' => new JsExpression($JSEventClick)
+        ])
+        // 'eventClick' => new JsExpression($JSEventClick)
     ]
 ]);
 
