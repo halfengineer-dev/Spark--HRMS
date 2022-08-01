@@ -244,9 +244,13 @@ class PackageController extends TController
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
-            'p.state_id' => Package::STATE_INACTIVE
-        ])->orWhere([
-            'p.state_id' => Package::STATE_APPROVED
+            'in',
+            'p.state_id',
+            [
+                Package::STATE_INACTIVE,
+                Package::STATE_APPROVED,
+                Package::STATE_REJECTED
+            ]
         ]);
         return $this->render('index', [
             'searchModel' => $searchModel,
