@@ -11,7 +11,6 @@
  */
 namespace app\modules\pms\controllers;
 
-use app\base\RandomColor;
 use app\components\TActiveForm;
 use app\components\TController;
 use app\components\filters\AccessControl;
@@ -20,20 +19,15 @@ use app\models\File;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\pms\models\Client;
-use app\modules\pms\models\Invoice;
-use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectType;
-use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
 use app\modules\pms\models\search\Project as ProjectSearch;
 use app\modules\pms\models\search\Task as TaskSearch;
 use Yii;
-use yii2fullcalendar\models\Event;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -98,6 +92,7 @@ class ProjectController extends TController
                     [
                         'actions' => [
                             'view',
+                            'ajax',
                             'my',
                             'managed',
                             'pending'

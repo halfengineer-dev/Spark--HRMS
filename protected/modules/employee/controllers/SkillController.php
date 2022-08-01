@@ -357,15 +357,6 @@ class SkillController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
-                            'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
-                        );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

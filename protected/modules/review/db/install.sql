@@ -12,14 +12,14 @@ START TRANSACTION;
 DROP TABLE IF EXISTS `tbl_review_goal`;
 CREATE TABLE IF NOT EXISTS `tbl_review_goal` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `start_date` date NOT NULL,
   `end_date` date NOT NULL,
-  `primary_targets` text COLLATE utf8_unicode_ci NOT NULL,
-  `secondary_targets` text COLLATE utf8_unicode_ci NOT NULL,
-  `other_targets` text COLLATE utf8_unicode_ci,
+  `primary_targets` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `secondary_targets` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `other_targets` text COLLATE utf8mb4_unicode_ci,
   `final_rating` int(11) NOT NULL DEFAULT '0',
-  `comments` text COLLATE utf8_unicode_ci,
+  `comments` text COLLATE utf8mb4_unicode_ci,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `manager_id` int(11) NOT NULL,
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS `tbl_review_goal` (
   CONSTRAINT `fk_review_goal_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_review_goal_manager_id` FOREIGN KEY (`manager_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_review_goal_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_review_monthly_feedback`
@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS `tbl_review_monthly_feedback` (
   `hardwork` int(11) DEFAULT NULL,
   `performance` int(11) DEFAULT NULL,
   `overall_rating` int(11) NOT NULL,
-  `comment` text COLLATE utf8_unicode_ci,
+  `comment` text COLLATE utf8mb4_unicode_ci,
   `user_id` int(11) NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS `tbl_review_monthly_feedback` (
   CONSTRAINT `fk_review_monthly_feedback_department_id` FOREIGN KEY (`department_id`) REFERENCES `tbl_department` (`id`),
   CONSTRAINT `fk_review_monthly_feedback_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`)
   
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_review_feedback`
@@ -67,7 +67,7 @@ DROP TABLE IF EXISTS `tbl_review_feedback`;
 CREATE TABLE IF NOT EXISTS `tbl_review_feedback` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `month_year` date NOT NULL,
-  `comment` text COLLATE utf8_unicode_ci,
+  `comment` text COLLATE utf8mb4_unicode_ci,
   `performance` int(11) DEFAULT NULL,
   `skill` int(11) DEFAULT NULL,
   `hardwork` int(11) DEFAULT NULL,
@@ -77,9 +77,9 @@ CREATE TABLE IF NOT EXISTS `tbl_review_feedback` (
   `communication` int(11) DEFAULT NULL,
   `punctuality` int(11) DEFAULT NULL,
   `manegerial_ability` int(11) DEFAULT NULL,
-  `others` text COLLATE utf8_unicode_ci,
-  `training_required` text COLLATE utf8_unicode_ci,
-  `data` text COLLATE utf8_unicode_ci,
+  `others` text COLLATE utf8mb4_unicode_ci,
+  `training_required` text COLLATE utf8mb4_unicode_ci,
+  `data` text COLLATE utf8mb4_unicode_ci,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `goal_id` int(11) NOT NULL,
@@ -93,7 +93,7 @@ CREATE TABLE IF NOT EXISTS `tbl_review_feedback` (
   KEY `fk_review_feedback_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_review_feedback_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_review_feedback_goal_id` FOREIGN KEY (`goal_id`) REFERENCES `tbl_review_goal` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_review_self`
@@ -108,13 +108,13 @@ CREATE TABLE IF NOT EXISTS `tbl_review_my` (
   `communication` int(11) DEFAULT NULL,
   `punctuality` int(11) DEFAULT NULL,
   `manegerial_ability` int(11) DEFAULT NULL,
-  `others` text COLLATE utf8_unicode_ci,
-  `training_required` text COLLATE utf8_unicode_ci,
-  `data` text COLLATE utf8_unicode_ci,
-  `new_skill` text COLLATE utf8_unicode_ci NOT NULL,
-  `proactive_action` text COLLATE utf8_unicode_ci NOT NULL,
-  `manager_review` text COLLATE utf8_unicode_ci NOT NULL,
-  `suggestion` text COLLATE utf8_unicode_ci NOT NULL,
+  `others` text COLLATE utf8mb4_unicode_ci,
+  `training_required` text COLLATE utf8mb4_unicode_ci,
+  `data` text COLLATE utf8mb4_unicode_ci,
+  `new_skill` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `proactive_action` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `manager_review` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `suggestion` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `goal_id` int(11) NOT NULL,
@@ -125,7 +125,7 @@ CREATE TABLE IF NOT EXISTS `tbl_review_my` (
   KEY `fk_review_self_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_review_self_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_review_self_goal_id` FOREIGN KEY (`goal_id`) REFERENCES `tbl_review_goal` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 COMMIT;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

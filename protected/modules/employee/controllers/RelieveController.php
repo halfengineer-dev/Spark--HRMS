@@ -625,15 +625,6 @@ class RelieveController extends TController
                             'url' => $model->getUrl('feedback'),
                             'visible' => User::hasAccess(1000, 'HR')
                         ];
-                        $this->menu['clone'] = [
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
-                            'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ],
-                            'visible' => User::hasAccess(1000, 'HR')
-                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

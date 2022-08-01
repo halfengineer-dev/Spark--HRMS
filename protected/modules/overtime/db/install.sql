@@ -12,9 +12,9 @@ SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 DROP TABLE IF EXISTS `tbl_overtime_record`;
 CREATE TABLE IF NOT EXISTS `tbl_overtime_record` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `date` datetime NOT NULL,
-  `description` varchar(32) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `description` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0', /* New, Active, Completed, Cancelled, Deleted */
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS `tbl_overtime_record` (
   PRIMARY KEY (`id`),
   KEY `fk_overtime_record_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_overtime_record_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_overtime_employee`
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS `tbl_overtime_employee` (
   CONSTRAINT `fk_overtime_employee_record_id` FOREIGN KEY (`record_id`) REFERENCES `tbl_overtime_record` (`id`),
   CONSTRAINT `fk_overtime_employee_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_overtime_employee_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
