@@ -410,7 +410,7 @@ class HealthCard extends \app\components\TActiveRecord
         if (\Yii::$app->user->id == $this->employee_id) {
             return true;
         }
-        return parent::isAllowed();
+        return false;
     }
 
     public static function csvToArray($fh, $d = ",")

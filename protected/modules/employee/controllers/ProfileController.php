@@ -16,22 +16,21 @@ use app\components\TController;
 use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\models\EmailQueue;
 use app\models\File;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\employee\models\Designation;
 use app\modules\employee\models\Profile;
+use app\modules\employee\models\ReplyForm;
+use app\modules\employee\models\Template;
 use app\modules\employee\models\search\Profile as ProfileSearch;
+use app\modules\smtp\models\Account;
 use Yii;
+use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
-use app\modules\employee\models\ReplyForm;
-use app\modules\employee\models\Template;
-use app\modules\smtp\models\Account;
-use app\models\EmailQueue;
-use yii\helpers\Url;
-use yii\helpers\VarDumper;
 
 /**
  * ProfileController implements the CRUD actions for Profile model.
@@ -557,16 +556,6 @@ class ProfileController extends TController
                             ]),
                             'visible' => User::hasDepartment('HR')
                         ];
-                        $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
-                            'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ],
-                            'visible' => User::hasDepartment('HR')
-                        );
-
                         $this->menu['identity/add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span> Add Entities',
                             'title' => Yii::t('app', 'add'),

@@ -431,9 +431,9 @@ class Identity extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
+        if (User::hasAccess(1000, 'HR')) {
             return true;
         }
-        return parent::isAllowed();
+        return false;
     }
 }

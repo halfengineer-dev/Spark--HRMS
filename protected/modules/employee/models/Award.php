@@ -470,13 +470,13 @@ class Award extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
+        if (User::hasAccess(1000, 'HR')) {
             return true;
         }
         if (\Yii::$app->user->id == $this->employee_id && $this->state_id != Award::STATE_INACTIVE) {
             return true;
         }
-        return parent::isAllowed();
+        return false;
     }
 
     public function getSimilar()
