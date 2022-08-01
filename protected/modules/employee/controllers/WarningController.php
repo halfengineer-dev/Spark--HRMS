@@ -369,15 +369,6 @@ class WarningController extends TController
                         'visible' => User::hasAccess(1000, 'HR')
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
-                            'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ],
-                            'visible' => User::hasAccess(1000, 'HR')
-                        );
                         $this->menu['export-pdf'] = [
                             'label' => '<span class="fa fa-file-pdf-o">Pdf</span>',
                             'title' => Yii::t('app', 'pdf'),

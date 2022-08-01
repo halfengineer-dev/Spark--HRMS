@@ -401,15 +401,6 @@ class HealthCardController extends TController
                         'visible' => User::hasAccess(5000, 'HR')
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
-                            'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ],
-                            'visible' => User::hasAccess(5000, 'HR')
-                        );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

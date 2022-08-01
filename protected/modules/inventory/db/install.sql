@@ -11,14 +11,14 @@ SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 DROP TABLE IF EXISTS `tbl_inventory_type`;
 CREATE TABLE IF NOT EXISTS `tbl_inventory_type` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `state_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_inventory_type_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_inventory_type_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS `tbl_inventory_type` (
 DROP TABLE IF EXISTS `tbl_inventory_item`;
 CREATE TABLE IF NOT EXISTS `tbl_inventory_item` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `min_threshold` int(11) NOT NULL,
   `max_threshold` int(11) NOT NULL,
   `type_id` int(11) NOT NULL,
@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS `tbl_inventory_item` (
   CONSTRAINT `fk_inventory_item_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   KEY `fk_inventory_item_type_id` (`type_id`),
   CONSTRAINT `fk_inventory_item_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_inventory_type` (`id`)  
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_inventory_consume`
@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS `tbl_inventory_consume` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `inventory_item_id` int(11) NOT NULL,
   `quantity` int(11) NOT NULL,
-  `description` text COLLATE utf8_unicode_ci,
+  `description` text COLLATE utf8mb4_unicode_ci,
   `type_id` int(11) NOT NULL,
   `state_id` int(11) NOT NULL,
   `created_by_id` int(11) NOT NULL,
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS `tbl_inventory_consume` (
   KEY `fk_inventory_consume_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_inventory_consume_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_inventory_consume_inventory_id` FOREIGN KEY (`inventory_item_id`) REFERENCES `tbl_inventory_item` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_inventory_order`
@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS `tbl_inventory_consume` (
 DROP TABLE IF EXISTS `tbl_inventory_order`;
 CREATE TABLE IF NOT EXISTS `tbl_inventory_order` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `detail` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `detail` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `inventory_item_id` int(11) NOT NULL,
   `vendor_id` int(11) NOT NULL,
   `quantity` int(11) NOT NULL,
@@ -84,7 +84,7 @@ CREATE TABLE IF NOT EXISTS `tbl_inventory_order` (
   CONSTRAINT `fk_inventory_order_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_inventory_order_inventory_id` FOREIGN KEY (`inventory_item_id`) REFERENCES `tbl_inventory_item` (`id`)
 
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;

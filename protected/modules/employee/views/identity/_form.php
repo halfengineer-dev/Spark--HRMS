@@ -1,5 +1,4 @@
 <?php
-
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
@@ -13,40 +12,37 @@ use app\models\User;
                         </header>
 <div class="card-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
-						'id'	=> 'identity-form',
-						'options'=>[
-				             'class'=>'row'
-				         ]
-						]);
-						
-?>
+    <?php
+    $form = TActiveForm::begin([
+        // 'layout' => 'horizontal',
+        'id' => 'identity-form',
+        'options' => [
+            'class' => 'row'
+        ]
+    ]);
+
+    ?>
 <div class="col-md-12">
-	<?php						
-echo $form->errorSummary($model);	
-?>
+	<?=$form->errorSummary($model);?>
 
 </div>
 
-<div class="col-md-6">
- <?php echo $form->field($model, 'adhaar_number')->textInput(['maxlength' => 255]) ?>
- <?php echo $form->field($model, 'contact_no')->textInput(['maxlength' => 20]) ?>
- <?php echo $form->field($model, 'passport_no')->textInput(['maxlength' => 255])  ?>
-	 		
-<?php echo $form->field($model, 'pan_number')->textInput(['maxlength' => 256])  ?>
- <?php echo $form->field($model, 'epf_number')->textInput(['maxlength' => 256])  ?>
+	<div class="col-md-6">
+             <?= $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
+             <?= $form->field($model, 'adhaar_number')->textInput(['maxlength' => 255]) ?>
+             <?= $form->field($model, 'contact_no')->textInput(['maxlength' => 20]) ?>
+            <?= $form->field($model, 'pan_number')->textInput(['maxlength' => 256])  ?>
 </div>
-<div class="col-md-6">
- <?php echo $form->field($model, 'esi_number')->textInput(['maxlength' => 256])  ?>
- <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-	 <?php }?>		
-<?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
+	<div class="col-md-6">
+			 <?= $form->field($model, 'passport_no')->textInput(['maxlength' => 255])  ?>
+             <?= $form->field($model, 'epf_number')->textInput(['maxlength' => 256])  ?>
+             <?= $form->field($model, 'esi_number')->textInput(['maxlength' => 256])  ?>
+             <?php if(User::isAdmin()){?>	
+           		 <?= $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+           	 <?php }?>		
 </div>
-<div class="form-group col-md-12 text-right">
-	 <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'identity-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+	<div class="form-group col-md-12 text-right">
+		 <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'identity-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
  <?php TActiveForm::end(); ?>
 

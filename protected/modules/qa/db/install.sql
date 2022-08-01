@@ -10,13 +10,13 @@ SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 DROP TABLE IF EXISTS `tbl_qa_type`;
 CREATE TABLE IF NOT EXISTS `tbl_qa_type` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `description` varchar(255) COLLATE utf8_unicode_ci DEFAULT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `state_id` int(11) NOT NULL,
   `created_on` datetime DEFAULT NULL,  
   PRIMARY KEY (`id`),
   INDEX(`title`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
 -- -------------------------------------------
@@ -25,9 +25,9 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_type` (
 DROP TABLE IF EXISTS `tbl_qa_test_case`;
 CREATE TABLE IF NOT EXISTS `tbl_qa_test_case` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci,
-  `expected_result` text COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
+  `expected_result` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `priority_id` int(11) NOT NULL,
   `type_id` int(11) NOT NULL,
   `platform_id` int(11) NOT NULL,
@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_test_case` (
   KEY `fk_qa_test_case_create_user` (`created_by_id`),
   CONSTRAINT `fk_qa_test_case_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_qa_test_case_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_qa_test_case_type` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_qa_test_case_type`
@@ -48,8 +48,8 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_test_case` (
 DROP TABLE IF EXISTS `tbl_qa_test_case_type`;
 CREATE TABLE IF NOT EXISTS `tbl_qa_test_case_type` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) NOT NULL,
@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_test_case_type` (
   INDEX(`title`),
   KEY `fk_qa_test_case_type_create_user` (`created_by_id`),
   CONSTRAINT `fk_qa_test_case_type_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_qa_test_device`
@@ -66,10 +66,10 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_test_case_type` (
 DROP TABLE IF EXISTS `tbl_qa_device`;
 CREATE TABLE IF NOT EXISTS `tbl_qa_device` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
   `platform_id` int(11) NOT NULL,
-  `version` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci,
+  `version` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) NOT NULL,
@@ -78,7 +78,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_device` (
   INDEX(`title`),
   KEY `fk_qa_device_create_user` (`created_by_id`),
   CONSTRAINT `fk_qa_device_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_qa_module`
@@ -86,8 +86,8 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_device` (
 DROP TABLE IF EXISTS `tbl_qa_module`;
 CREATE TABLE IF NOT EXISTS `tbl_qa_module` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(128) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci,
+  `title` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) DEFAULT NULL,
@@ -95,7 +95,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_module` (
   PRIMARY KEY (`id`),
   INDEX(`title`),
   KEY `fk_qa_module_create_user` (`created_by_id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_qa_test_plan`
@@ -103,10 +103,10 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_module` (
 DROP TABLE IF EXISTS `tbl_qa_test_plan`;
 CREATE TABLE IF NOT EXISTS `tbl_qa_test_plan` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
   `platform_id` int(11) NOT NULL,
-  `test_case_type_id` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
+  `test_case_type_id` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) DEFAULT NULL,
@@ -115,7 +115,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_test_plan` (
   INDEX(`title`),
   KEY `fk_qa_test_plan_create_user` (`created_by_id`),
   CONSTRAINT `fk_qa_test_plan_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_qa_request`
@@ -123,10 +123,10 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_test_plan` (
 DROP TABLE IF EXISTS `tbl_qa_request`;
 CREATE TABLE IF NOT EXISTS `tbl_qa_request` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci,
-  `build_path` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
-  `build_access` text COLLATE utf8_unicode_ci NOT NULL,
+  `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
+  `build_path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `build_access` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `platform_id` int(11) NOT NULL,
   `test_plan_id` int(11) NOT NULL,
   `project_id` int(11) NOT NULL,
@@ -141,7 +141,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_request` (
   `end_date` datetime DEFAULT NULL,
   `estimated_time` int(11) NOT NULL,
   `actual_time` int(11) NOT NULL,
-  `result` text COLLATE utf8_unicode_ci NOT NULL,
+  `result` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_on` datetime DEFAULT NULL,
   `update_time` datetime DEFAULT NULL,
   `assign_to_id` int(11) NOT NULL,
@@ -157,7 +157,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_request` (
   CONSTRAINT `fk_qa_request_test_plan` FOREIGN KEY (`test_plan_id`) REFERENCES `tbl_qa_test_plan` (`id`),
   CONSTRAINT `fk_qa_request_test_type` FOREIGN KEY (`type_id`) REFERENCES `tbl_qa_type` (`id`),
   CONSTRAINT `fk_qa_request_test_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_qa_result`
@@ -166,8 +166,8 @@ DROP TABLE IF EXISTS `tbl_qa_result`;
 CREATE TABLE IF NOT EXISTS `tbl_qa_result` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `state_id` int(11) NOT NULL,
-  `comment` text COLLATE utf8_unicode_ci,
-  `image_file` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
+  `comment` text COLLATE utf8mb4_unicode_ci,
+  `image_file` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `test_request_id` int(11) NOT NULL,
   `test_case_id` int(11) NOT NULL,
   `created_by_id` int(11) DEFAULT NULL,
@@ -178,7 +178,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_result` (
 
   CONSTRAINT `fk_qa_result_case` FOREIGN KEY (`test_case_id`) REFERENCES `tbl_qa_test_case` (`id`),
   CONSTRAINT `fk_qa_result_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_qa_timer`
@@ -198,7 +198,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_timer` (
   CONSTRAINT `fk_qa_timer_request` FOREIGN KEY (`request_id`) REFERENCES `tbl_qa_request` (`id`),
   KEY `fk_qa_timer_created_by_id` (`created_by_id`),
   CONSTRAINT `fk_qa_timer_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
 -- TABLE `tbl_qa_issue`
@@ -206,8 +206,8 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_timer` (
 DROP TABLE IF EXISTS `tbl_qa_issue`;
 CREATE TABLE IF NOT EXISTS `tbl_qa_issue` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci,
+  `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
   `priority_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `frequency` int(11) NOT NULL DEFAULT '0',
@@ -223,7 +223,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_issue` (
 
   CONSTRAINT `fk_qa_issue_request` FOREIGN KEY (`test_request_id`) REFERENCES `tbl_qa_request` (`id`),
   CONSTRAINT `fk_qa_issue_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
