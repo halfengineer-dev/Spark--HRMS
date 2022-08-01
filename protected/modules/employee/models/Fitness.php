@@ -453,12 +453,12 @@ class Fitness extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasDepartment('HR') && User::hasRankGreaterThan('1000')) {
+        if (User::hasAccess(1000, 'HR')) {
             return true;
         }
         if (\Yii::$app->user->id == $this->employee_id) {
             return true;
         }
-        return parent::isAllowed();
+        return false;
     }
 }

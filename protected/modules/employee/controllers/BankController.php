@@ -368,7 +368,7 @@ class BankController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => User::hasAccess(5000, 'HR')
+                        'visible' => User::hasAccess(1000, 'HR')
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = [
@@ -378,19 +378,19 @@ class BankController extends TController
                                 'clone',
                                 'id' => $model->id
                             ],
-                            'visible' => User::hasAccess(5000, 'HR')
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update'),
-                            'visible' => User::hasAccess(5000, 'HR')
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete'),
-                            'visible' => User::hasAccess(5000, 'HR')
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                     }
                 }
