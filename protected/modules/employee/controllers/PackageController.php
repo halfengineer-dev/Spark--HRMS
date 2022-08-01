@@ -211,7 +211,7 @@ class PackageController extends TController
 
         $package = $revised_package->employee->currentPackage;
 
-        if ($package->id == $revised_package->id) {
+        if ($package == null || $package->id == $revised_package->id) {
             $package = $revised_package->getOldPackage();
         }
 
