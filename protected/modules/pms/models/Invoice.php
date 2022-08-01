@@ -476,7 +476,11 @@ class Invoice extends \app\components\TActiveRecord
             $this->addError('amount', 'Cannot be upodated in paid state.');
             return false;
         }
-
+        $pending = $this->project->getMilestonesTotal() - $this->project->getInvoicesTotal();
+        if ($pending < $this->amount) {
+            $this->addError('amount', 'Milestones is negative');
+            return false;
+        }
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PAID:
