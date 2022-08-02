@@ -108,6 +108,7 @@ echo \app\components\TDetailView::widget([
         'employer_esi',
         'totalDeductions',
         'effective_from_date',
+        'next_review_date',
         'lock_date',
         'created_on'
     ]
@@ -169,7 +170,9 @@ echo \app\components\TDetailView::widget([
             'employer_esi',
 
             'totalDeductions',
+
             'effective_from_date',
+            'next_review_date',
             'lock_date',
             'created_on'
         ]
