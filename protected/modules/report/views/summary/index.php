@@ -24,7 +24,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
 
 echo Yii::t('app', 'Summary Report');
 ?> </header>
-			<div class="task-index card-body">
+			<div class="summary-index card-body">
 				<ul class="nav nav-tabs">
 						<li class="active"><a href="<?=Url::toRoute(['index'])?>">Daily
 								Summary</a></li>
@@ -39,7 +39,7 @@ echo Yii::t('app', 'Summary Report');
 				<div class="mb-20 mt-20">
 									 <?php
         $form = TActiveForm::begin([
-            'id' => 'daily-form',
+            'id' => 'summary-daily-form',
             'method' => "GET",
             'options' => [
                 'class' => 'row'
@@ -91,7 +91,7 @@ TActiveForm::end();
 		<?php
 
 echo TGridView::widget([
-    'id' => 'export-grid-view',
+    'id' => 'summary-export-grid-view',
     'enableRowClick' => false,
     'dataProvider' => new ArrayDataProvider([
         'allModels' => $items,

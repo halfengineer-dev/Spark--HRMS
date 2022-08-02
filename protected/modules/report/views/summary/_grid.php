@@ -3,18 +3,20 @@ use app\components\grid\TGridView;
 
 ?>
 <div class="wrapper">
-			<div class="card">
-			<div class="card-body">
-				<div class="table-responsive">
+	<div class="card">
+		<div class="card-body">
+			<div class="table-responsive">
 			
 			<?php
 
 echo TGridView::widget([
-    'id' => 'export-grid-view',
+    'id' => 'summary-grid-view',
     'dataProvider' => $items,
-    'enableRowClick' =>false,
+    'enableRowClick' => false,
     'showFooter' => true,
-    'footerRowOptions'=>['style'=>'font-weight:bold;color:#ff44ff;font-size:150%'],
+    'footerRowOptions' => [
+        'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
+    ],
     'columns' => [
         [
             'header' => '<a>Time</a>',
@@ -46,17 +48,17 @@ echo TGridView::widget([
             'value' => 'extended_project'
         ],
         [
-            //'class' => 'app\components\grid\TSumColumn',
+            // 'class' => 'app\components\grid\TSumColumn',
             'header' => '<a>Projected Projects</a>',
             'value' => 'projected_projects'
         ],
         [
-            //'class' => 'app\components\grid\TSumColumn',
+            // 'class' => 'app\components\grid\TSumColumn',
             'header' => '<a>Projected Income</a>',
             'value' => 'projected_income'
         ],
         [
-            //'class' => 'app\components\grid\TSumColumn',
+            // 'class' => 'app\components\grid\TSumColumn',
             'header' => '<a>Projected Expenses</a>',
             'value' => 'projected_expenses'
         ]
@@ -64,11 +66,11 @@ echo TGridView::widget([
 ]);
 ?>
 </div>
-				<div class="content-section"></div>
-
-
-			</div>
+			<div class="content-section"></div>
 
 
 		</div>
+
+
 	</div>
+</div>
