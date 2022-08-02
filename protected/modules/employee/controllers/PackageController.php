@@ -608,7 +608,7 @@ class PackageController extends TController
      *
      * @return string[]|boolean[]|NULL[]
      */
-    public function actionApi($gross = 0)
+    public function actionApi($gross = 0, $stipend = false)
     {
         \Yii::$app->response->format = 'json';
         $response = [
@@ -628,7 +628,7 @@ class PackageController extends TController
 
         $model->gross = (int) $gross;
 
-        $model->calculateSalary();
+        $model->calculateSalary($stipend);
         $response['data'] = $model->asJson();
 
         $response['status'] = '200';
