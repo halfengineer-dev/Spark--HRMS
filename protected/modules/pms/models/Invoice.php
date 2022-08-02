@@ -477,8 +477,12 @@ class Invoice extends \app\components\TActiveRecord
             return false;
         }
         $pending = $this->project->getMilestonesTotal() - $this->project->getInvoicesTotal();
-        if ($pending < $this->amount) {
-            $this->addError('amount', 'Milestones is negative');
+        if ($insert && $pending < $this->amount) {
+            $this->addError('amount', 'Milestones is negative. No new invoice allowed');
+            return false;
+        }
+        if ($pending < 0) {
+            $this->addError('amount', 'Milestones is negative.');
             return false;
         }
         if ($old_state != $this->state_id) {

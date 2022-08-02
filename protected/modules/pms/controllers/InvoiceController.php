@@ -130,7 +130,7 @@ class InvoiceController extends TController
             $searchModel->project_id = $project->id;
             $params['Invoice']['project_id'] = $project->id;
             $this->menu['report'] = [
-                'label' => '<span class="glyphicon glyphicon-report"></span>',
+                'label' => '<span class="glyphicon glyphicon-download"></span>Report',
                 'title' => Yii::t('app', 'Report'),
                 'url' => [
                     'report',
