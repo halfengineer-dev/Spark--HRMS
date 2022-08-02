@@ -749,7 +749,7 @@ class Package extends \app\components\TActiveRecord
         }
     }
 
-    public function calculateSalary()
+    public function calculateSalary($stipend = false)
     {
         $this->calculateBasic();
 
@@ -771,17 +771,21 @@ class Package extends \app\components\TActiveRecord
         $this->others = floor($this->gross - $bal);
 
         if ($this->basic <= 15000) {
-            $this->employer_pf = floor($this->basic * 12 / 100);
-            $this->pf = floor($this->basic * 13 / 100);
-            $this->employer_esi = floor($this->gross * 3.25 / 100);
-            $this->esi = floor($this->gross * 0.75 / 100);
+            if (! $stipend) {
+                $this->employer_pf = floor($this->basic * 12 / 100);
+                $this->pf = floor($this->basic * 13 / 100);
+                $this->esi = floor($this->gross * 0.75 / 100);
+                $this->employer_esi = floor($this->gross * 3.25 / 100);
+            }
             $this->insurance = 0;
             $this->pt = 0;
         }
 
         if ($this->basic >= 15001 && $this->basic <= 21000) {
-            $this->employer_esi = floor($this->gross * 3.25 / 100);
-            $this->esi = floor($this->gross * 0.75 / 100);
+            if (! $stipend) {
+                $this->employer_esi = floor($this->gross * 3.25 / 100);
+                $this->esi = floor($this->gross * 0.75 / 100);
+            }
             $this->insurance = 0;
             $this->pt = 0;
         }
