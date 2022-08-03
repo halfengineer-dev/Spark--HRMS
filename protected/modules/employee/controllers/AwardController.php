@@ -459,32 +459,32 @@ class AwardController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => User::hasAccess(5000, 'HR')
+                        'visible' => User::hasAccess(1000, 'HR')
                     ];
                     if ($model != null) {
                         $this->menu['print'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span>',
                             'title' => Yii::t('app', 'Manual Print'),
                             'url' => $model->getUrl('print'),
-                            'visible' => User::hasAccess(5000, 'HR')
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['print-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span>PDF',
                             'title' => Yii::t('app', 'Print Certificate'),
                             'url' => $model->getUrl('print-pdf'),
-                            'visible' => User::hasAccess(5000, 'HR')
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update'),
-                            'visible' => User::hasAccess(5000, 'HR')
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete'),
-                            'visible' => User::hasAccess(5000, 'HR')
+                            'visible' => User::hasAccess(1000, 'HR')
                         ];
                     }
                 }
