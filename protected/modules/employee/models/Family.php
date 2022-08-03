@@ -341,7 +341,7 @@ class Family extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        if (! User::hasAccess(5000, 'HR')) {
+        if (! User::hasAccess(1000, 'HR')) {
             return false;
         }
 
