@@ -294,7 +294,7 @@ class ProfileController extends TConsoleController
                     'Sunday'
                 ]
             ])
-                ->orderBy('id ASC')
+                ->orderBy('id DESC')
                 ->limit($days);
             self::log($user->id . ':User: getAttendanceRecordsUser :' . $records->count());
             foreach ($records->each() as $record) {
@@ -304,6 +304,7 @@ class ProfileController extends TConsoleController
                 } // set counter to 0 if Present
                 else if ($record->state_id == Record::STATE_PRESENT) {
                     $absent_count = 0;
+                    break;
                 }
             }
             self::log('Absent Counts: ' . $absent_count);
