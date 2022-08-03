@@ -260,7 +260,15 @@ class ProfileController extends TConsoleController
     public function actionAutoBan($days = 7)
     {
         $users = User::findActive();
-
+        if (! empty($this->emplyee)) {
+            $users->andWhere([
+                'in',
+                'id',
+                [
+                    $this->emplyee
+                ]
+            ]);
+        }
         // ignore users having 'is_attendance_required' false in roaster
         $external_users = Roaster::findActive()->andWhere([
             'is_attendance_required' => false
