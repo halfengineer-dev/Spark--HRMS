@@ -77,31 +77,27 @@ class DashboardController extends TController
                 ])
             ];
 
-            $items['balance-sheet'] = [
-                'label' => 'balance-sheet',
-                'url' => Url::toRoute('/report/summary/balance-sheet')
-            ];
+           
             $items['releases-today'] = [
                 'label' => 'My Releases',
                 'url' => Url::toRoute('/pms/release-sheet-item/today')
+            ];
+        }
+        if (User::hasRankGreaterThan(9000)) {
+            $items['high-priority'] = [
+                'label' => 'High Priority',
+                'url' => Url::toRoute('/pms/project/high-priority')
             ];
         }
         $items['releases'] = [
             'label' => 'My Releases',
             'url' => Url::toRoute('/pms/release-sheet-item/my')
         ];
-
         $items['todo'] = [
             'label' => 'TODO',
             'url' => Url::toRoute('/pms/team/my-todo')
         ];
 
-        if (! User::hasRankGreaterThan(9000)) {
-            $items['high-priority'] = [
-                'label' => 'High Priority',
-                'url' => Url::toRoute('/pms/project/high-priority')
-            ];
-        }
         if (! User::isAdmin()) {
             $items['leave-request'] = [
                 'label' => 'Leave Request',
