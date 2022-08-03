@@ -554,8 +554,7 @@ class ReportController extends TController
             for ($i = 12; $i > 0; $i --) {
                 $betDates = [];
                 $betDates[] = date('Y-m-d', strtotime(" -$i day", $startTime));
-                $j = $i - 1;
-                $betDates[] = date('Y-m-d', strtotime(" -$j day", $startTime));
+                $betDates[] = date('Y-m-d', strtotime(" -$i day", $startTime));
                 $dates[] = $betDates;
             }
         } elseif ($duration == 30) {
