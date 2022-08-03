@@ -26,6 +26,7 @@ class ProfileController extends TConsoleController
     public function options($actionID)
     {
         return [
+            'employee',
             'date',
             'force'
         ];
@@ -34,6 +35,7 @@ class ProfileController extends TConsoleController
     public function optionAliases()
     {
         return [
+            'e' => 'employee',
             'd' => 'date',
             'f' => 'force'
         ];
@@ -286,7 +288,9 @@ class ProfileController extends TConsoleController
             ])
                 ->orderBy('id ASC')
                 ->limit($days);
+            self::log($user->id . ':User: getAttendanceRecordsUser :' . count($records));
             foreach ($records->each() as $record) {
+                self::log($user->id . ':User: AttendanceRecordsUser :' . $record);
                 if ($record->state_id == Record::STATE_ABSENT) {
                     $absent_count ++;
                 } // set counter to 0 if Present
@@ -380,7 +384,6 @@ class ProfileController extends TConsoleController
             self::log($card . ' :Health Card Activated : ' . $card->employee);
         }
     }
-
 
     public function actionUpdateAwardState()
     {
