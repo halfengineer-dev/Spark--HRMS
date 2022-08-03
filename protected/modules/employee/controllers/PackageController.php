@@ -265,7 +265,7 @@ class PackageController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionUpdate($id)
+    public function actionUpdate($id, $gross = null)
     {
         $model = $this->findModel($id);
         if ($model->state_id == Package::STATE_APPROVED && ! User::isAdmin()) {
@@ -273,6 +273,9 @@ class PackageController extends TController
         }
         if ($model->state_id == Package::STATE_ACTIVE && ! User::isAdmin()) {
             throw new NotFoundHttpException('You cannot update active package');
+        }
+        if ($gross) {
+            $model->gross = $gross;
         }
         $model->calculateSalary();
         $post = \yii::$app->request->post();
