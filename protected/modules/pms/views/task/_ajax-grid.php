@@ -130,6 +130,7 @@ Pjax::begin([
                 'label' => 'Planned End',
                 'format' => 'date'
             ],
+            'end_date:datetime',
             'created_on:datetime',
 
             [
