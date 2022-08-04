@@ -1207,7 +1207,7 @@ class ReportController extends TController
 
         $fromTime = strtotime($date);
 
-        $dateStart = date('Y-m-d', strtotime('-' . ($duration - 1) . ' days', $fromTime));
+        $dateStart = date('Y-m-d', strtotime('-' . $duration . ' days', $fromTime));
 
         $query = Task::find()->alias('t')
             ->select('t.project_id')
