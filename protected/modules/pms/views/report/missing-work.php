@@ -1,0 +1,259 @@
+<?php
+use app\components\TActiveForm;
+use app\components\grid\TGridView;
+use app\models\User;
+use app\modules\company\models\Company;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
+use yii\widgets\Pjax;
+use app\modules\pms\models\Project;
+use app\modules\pms\models\ReleaseSheetItem;
+use app\modules\pms\models\Platform;
+use yii\jui\DatePicker;
+
+/* @var $this yii\web\View */
+/* @var $searchModel app\modules\pms\models\search\Project */
+/* @var $dataProvider yii\data\ActiveDataProvider */
+
+/* $this->title = Yii::t('app', 'Index'); */
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Projects'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = Yii::t('app', 'Report');
+;
+?>
+<div class="wrapper">
+	<div class="card">
+
+		<header class="card-header"> <?php echo Yii::t('app','Missing Work Report:' .$dateStart . ' => ' . $date );?> </header>
+
+		<div class="project-index card-body">
+
+			<div class="mb-20">
+		<?php
+$form = TActiveForm::begin([
+    'action' => [
+        '/' . Yii::$app->controller->route
+    ],
+    'method' => "GET",
+    'options' => [
+        'class' => 'row'
+    ]
+]);
+?>
+     	<div class="col-sm-2">
+					<div class="">
+
+						<label>Start Date&nbsp;&nbsp;</label> <br>
+            <?php
+
+            echo DatePicker::widget([
+                'id' => 'picker' . time(),
+                'name' => 'date',
+                'attribute' => 'date',
+                'value' => $date,
+                'options' => [
+                    'autoclose' => true,
+                    'endDate' => date("Y-m-d"),
+                    'minViewMode' => 'months',
+                    'onchange' => 'this.form.submit()'
+                ],
+                'clientOptions' => [
+                    'maxDate' => 'yyyy-MM',
+                    'changeYear' => true
+                ]
+            ]);
+            ?>
+           </div>
+				</div>
+				<div class="col-sm-2">
+					<label>Duration</label>
+            <?php
+            echo Html::dropDownList('duration', Html::encode($duration), [
+                1 => '1',
+                7 => '7',
+                14 => '14'
+            ], [
+                'prompt' => '---Select Durartion---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+				<div class="col-sm-2">
+					<label>Company</label>
+            <?php
+            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Company---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+
+				<div class="col-sm-2">
+					<label>Platform</label>
+            <?php
+            echo Html::dropDownList('platform_id', Html::encode($platform_id), ArrayHelper::map(Platform::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Platform---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+				<div class="col-sm-2">
+					<label>Priority</label>
+            <?php
+            echo Html::dropDownList('priority_id', Html::encode($priority_id), Project::getPriorityOptions(), [
+                'prompt' => '---Select Priority---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+<?php TActiveForm::end(); ?>
+  
+</div>
+
+			<div class="content-section">
+		<?php Pjax::begin(["enablePushState"=>false,"enableReplaceState"=>false,'id'=>'project-pjax-grid']); ?>
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'project-grid-view',
+        'dataProvider' => $dataProvider,
+        'filterModel' => $searchModel,
+        'headerRowOptions' => [
+            'name' => 'Total Amount'
+        ],
+        'rowOptions' => function ($model, $index, $widget, $grid) {
+            if ($model->getPerformance() < 50)
+                return [
+                    'data-id' => $model->id,
+                    'style' => "cursor:pointer;",
+                    'class' => 'lesshour',
+                    'data-url' => $model->getUrl()
+                ];
+            else
+                return [
+                    'data-id' => $model->id,
+                    'style' => "cursor:pointer;",
+                    'class' => 'normal',
+                    'data-url' => $model->getUrl()
+                ];
+        },
+
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#7744ff;font-size:150%'
+        ],
+        'columns' => [
+            'id',
+            'title',
+            [
+                'attribute' => 'manager_id',
+                'format' => 'raw',
+                // 'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('manager_id');
+                }
+            ],
+            [
+                'attribute' => 'platform_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
+                'value' => function ($data) {
+                    return $data->getProjectPlatformsList();
+                }
+            ],
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+                        /*  'created_on:datetime',*/
+                        [
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('company_id');
+                }
+            ],
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPriorityBadge();
+                }
+            ],
+            [
+                'header' => '<a>Perf.</a>',
+                'value' => function ($data) {
+                    return $data->getPerformance();
+                }
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => '<a>Total (Hrs)</a>',
+                'value' => function ($data) {
+                    return $data->getTotalTime();
+                }
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => '<a>Tasks</a>',
+                'value' => function ($data) {
+                    return $data->getOpenTasksCount();
+                }
+            ],
+            [
+                'header' => '<a> Status</a>',
+                'value' => function ($data) {
+                    return $data->getPendingProjectStatuses()->count();
+                }
+            ],
+
+            [
+                'header' => '<a>Releases</a>',
+                'filter' => false,
+                'value' => function ($data) {
+                    $query = $data->getLastReleases(true)->query;
+                    $lastRelease = $query->andWhere([
+                        'state_id' => ReleaseSheetItem::STATE_RELEASED
+                    ])->one();
+                    return $lastRelease ? $lastRelease->release_date : '';
+                }
+            ],
+            [
+                'header' => '<a>Next Releases</a>',
+                'filter' => false,
+                'value' => function ($data) {
+                    $query = $data->getLastReleases(true)->query;
+                    $nextRelease = $query->andWhere([
+                        'state_id' => ReleaseSheetItem::STATE_PENDING
+                    ])->one();
+                    return $nextRelease ? $nextRelease->release_date : '';
+                }
+            ],
+            [
+                'class' => 'app\components\TActionColumn',
+                'template' => '{view}',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
+<?php Pjax::end(); ?>
+
+				</div>
+		</div>
+	</div>
+</div>
+
+
