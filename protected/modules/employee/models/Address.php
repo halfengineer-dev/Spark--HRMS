@@ -11,6 +11,7 @@
  */
 namespace app\modules\employee\models;
 
+use app\components\World;
 use app\models\User;
 use Yii;
 
@@ -38,7 +39,7 @@ class Address extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->type_id;
+        return (string) $this->type;
     }
 
     public static function getTypeOptions()
@@ -287,6 +288,21 @@ class Address extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getCountry()
+    {
+        if (! is_numeric($this->country)) {
+            return $this->country;
+        }
+        $countries = World::countries();
+        return $countries[$this->country];
+    }
+    
+    public static function getCountryOptions()
+    {
+        $countries = World::countries();
+        return array_combine($countries, $countries);
+    }
+    
     public static function getHasManyRelations()
     {
         $relations = [];
