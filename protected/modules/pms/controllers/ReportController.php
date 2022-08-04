@@ -75,6 +75,7 @@ class ReportController extends TController
                     [
                         'actions' => [
                             'missing-release',
+                            'missing-work',
                             'timer',
                             'qa'
                         ],
@@ -1192,6 +1193,96 @@ class ReportController extends TController
             'client_id' => $id,
             'platform_id' => $platform_id,
             'priority_id' => $priority_id
+        ]);
+    }
+
+    /**
+     * Lists all Project Summary.
+     */
+    public function actionMissingWork($date = null, $duration = "1", $company_id = null, $platform_id = null, $priority_id = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+
+        $fromTime = strtotime($date);
+
+        $dateStart = date('Y-m-d', strtotime('-' . ($duration - 1) . ' days', $fromTime));
+
+        $query = Task::find()->alias('t')
+            ->select('t.project_id')
+            ->distinct();
+
+        $query->where([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_FIXED,
+                Task::STATE_UNDERREVIEW
+            ]
+        ]);
+        $query->andWhere([
+            'between',
+            'DATE(t.end_date)',
+            $dateStart,
+            $date
+        ]);
+
+        $query->andFilterWhere([
+            'r.platform_id' => $platform_id
+        ]);
+
+        $searchModel = new ProjectSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $dataProvider->query->andFilterWhere([
+            't.company_id' => $company_id
+        ]);
+
+        $dataProvider->query->andFilterWhere([
+            't.priority_id' => $priority_id
+        ]);
+        $dataProvider->query->andWhere([
+            'not in',
+            't.state_id',
+            [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED,
+                Project::STATE_HOLD
+            ]
+        ]);
+        $dataProvider->query->andWhere([
+            'not in',
+            't.id',
+            $query
+        ]);
+
+        $dataProvider->query->andWhere([
+            'not in',
+            't.client_id',
+            [
+                '1'
+            ]
+        ]);
+
+        $dataProvider->sort = [
+            'defaultOrder' => [
+                'state_id' => SORT_ASC,
+                'id' => SORT_DESC
+            ]
+        ];
+
+        $dataProvider->pagination->pageSize = 100;
+
+        return $this->render('missing-work', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'duration' => $duration,
+            'company_id' => $company_id,
+            'platform_id' => $platform_id,
+            'priority_id' => $priority_id,
+            'date' => $date,
+            'dateStart' => $dateStart
         ]);
     }
 
