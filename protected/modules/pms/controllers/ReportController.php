@@ -37,6 +37,7 @@ use yii\web\NotFoundHttpException;
 use app\modules\pms\models\ReleaseSheetItem;
 use yii\helpers\ArrayHelper;
 use yii\helpers\VarDumper;
+use app\modules\pms\models\ProjectPlatform;
 
 class ReportController extends TController
 {
@@ -143,7 +144,9 @@ class ReportController extends TController
         $dataProvider->query->andFilterWhere([
             'pl.type_id' => $platform_id
         ]);
-
+        $dataProvider->query->andFilterWhere([
+            'pl.state_id' => ProjectPlatform::STATE_ACTIVE
+        ]);
         $dataProvider->query->andFilterWhere([
             't.company_id' => $company_id
         ]);
@@ -209,7 +212,9 @@ class ReportController extends TController
         $dataProvider->query->andFilterWhere([
             'pl.type_id' => $platform_id
         ]);
-
+        $dataProvider->query->andFilterWhere([
+            'pl.state_id' => ProjectPlatform::STATE_ACTIVE
+        ]);
         $dataProvider->query->andFilterWhere([
             't.company_id' => $company_id
         ]);
@@ -1209,9 +1214,7 @@ class ReportController extends TController
 
         $dateStart = date('Y-m-d', strtotime('-' . $duration . ' days', $fromTime));
 
-        $query = Task::find()
-            ->select('project_id')
-            ->distinct();
+        $query = Task::find()->select('project_id')->distinct();
 
         $query->where([
             'in',
@@ -1227,15 +1230,16 @@ class ReportController extends TController
             $dateStart,
             $date
         ]);
-   
-
 
         $searchModel = new ProjectSearch();
-        
+
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->joinWith('projectPlatforms as pl');
         $dataProvider->query->andFilterWhere([
             'pl.type_id' => $platform_id
+        ]);
+        $dataProvider->query->andFilterWhere([
+            'pl.state_id' => ProjectPlatform::STATE_ACTIVE
         ]);
         $dataProvider->query->andFilterWhere([
             't.company_id' => $company_id
