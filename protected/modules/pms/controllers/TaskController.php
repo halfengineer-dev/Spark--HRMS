@@ -922,9 +922,6 @@ class TaskController extends TController
         $model = $this->findModel($id);
         $model->assign_to_id = Yii::$app->user->id;
         $model->save();
-        $this->updateMenuItems($model);
-        return $this->render('view', [
-            'model' => $model
-        ]);
+        return $this->redirect($model->getUrl());
     }
 }
