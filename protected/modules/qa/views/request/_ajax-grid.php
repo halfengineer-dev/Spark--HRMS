@@ -49,6 +49,7 @@ if (! empty($menu))
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('type_id');
                 }
@@ -62,15 +63,15 @@ if (! empty($menu))
                     return $data->getStateBadge();
                 }
             ],
-            
+
             [
                 'attribute' => 'estimated_time',
                 'label' => 'Est. Time',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getEstimatedTime();
+                    return $data->getEstimatedTime();
                 }
-                ],
+            ],
             [
                 'attribute' => 'result',
                 'format' => 'raw',
