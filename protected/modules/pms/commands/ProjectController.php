@@ -126,7 +126,7 @@ class ProjectController extends TConsoleController
         }
     }
 
-    public function actionReleaseSummary($date = null)
+    public function actionRelease($date = null)
     {
         if ($date == null) {
             $date = date('Y-m-d', strtotime('-1 day'));
