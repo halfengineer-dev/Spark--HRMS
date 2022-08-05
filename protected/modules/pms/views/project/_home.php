@@ -46,32 +46,34 @@ echo \app\components\TDetailView::widget([
         [
             'attribute' => 'client_id',
             'format' => 'raw',
-            'value' => $model->getRelatedDataLink('client_id', true),
+            'value' => $model->getRelatedDataLink('client_id', true) . $model->client->getRatingBadge(),
             'visible' => User::hasRole("Manager")
         ],
             
             /* 'description:html', */
             
-                'is_public:boolean',
+        'is_public:boolean',
         'git_enabled:boolean',
         'time_tracker_required',
         'is_archived:boolean',
+        [
+            'attribute' => 'platforms',
+            'format' => 'raw',
+            'value' => $model->getProjectPlatformsList()
+        ],
+        [
+            'attribute' => 'priority_id',
+            'format' => 'raw',
+            'value' => $model->getPriorityBadge()
+        ],
 
-                /*
-                 * [
-                 * 'attribute' => 'state_id',
-                 * 'format' => 'raw',
-                 * 'value' => $model->getStateBadge()
-                 * ],
-                 */
+        // 'progress_id',
+        // 'avg_rate',
+        // 'total_time:datetime',
+        // 'lead_id',
+        // 'old_project_id',
 
-                // 'progress_id',
-                // 'avg_rate',
-                // 'total_time:datetime',
-                // 'lead_id',
-                // 'old_project_id',
-
-                'created_on:datetime',
+        'created_on:datetime',
         [
             'attribute' => 'created_by_id',
             'format' => 'raw',
