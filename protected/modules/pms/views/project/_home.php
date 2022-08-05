@@ -53,20 +53,25 @@ echo \app\components\TDetailView::widget([
             /* 'description:html', */
             
         'is_public:boolean',
-        'git_enabled:boolean',
-        'time_tracker_required',
-        'is_archived:boolean',
         [
             'attribute' => 'platforms',
             'format' => 'raw',
             'value' => $model->getProjectPlatformsList()
         ],
+        
         [
             'attribute' => 'priority_id',
             'format' => 'raw',
             'value' => $model->getPriorityBadge()
         ],
-
+        'git_enabled:boolean',
+        'time_tracker_required:boolean',
+        'is_archived:boolean',
+        [
+            'attribute' => 'skills',
+            'format' => 'raw',
+            'value' => $model->getskills()
+        ]
         // 'progress_id',
         // 'avg_rate',
         // 'total_time:datetime',
@@ -79,11 +84,7 @@ echo \app\components\TDetailView::widget([
             'format' => 'raw',
             'value' => $model->getRelatedDataLink('created_by_id')
         ],
-        [
-            'attribute' => 'skills',
-            'format' => 'raw',
-            'value' => $model->getskills()
-        ]
+
     ]
 ])?>
 		</div>
