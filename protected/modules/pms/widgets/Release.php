@@ -29,7 +29,7 @@ class Release extends TBaseWidget
         }
         $this->todaysReleasesQuery = $this->project->nextRelease();
 
-        $this->visible = $this->project->isActive();
+        $this->visible = $this->project->track_budget && $this->project->isActive();
     }
 
     public function renderHtml()
