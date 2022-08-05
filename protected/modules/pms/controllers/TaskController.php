@@ -91,7 +91,8 @@ class TaskController extends TController
                             'ajax',
                             'my',
                             'add',
-                            'extend-timer'
+                            'extend-timer',
+                            'assign-me'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -850,8 +851,14 @@ class TaskController extends TController
                                 // 'visible' => User::isAdmin ()
                             ];
                         }
+                        $this->menu['assign-me'] = [
+                            'label' => '<span class="glyphicon glyphicon-user"></span> AssignMe',
+                            'title' => Yii::t('app', 'Assign to me'),
+                            'url' => $model->getUrl('assign-me')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['reassign'] = [
-                            'label' => '<span class="glyphicon glyphicon-pencil"></span> Re-Assign',
+                            'label' => '<span class="glyphicon glyphicon-user"></span> AssignOthers',
                             'title' => Yii::t('app', 'Reassign'),
                             'url' => $model->getUrl('reassign')
                         ];
@@ -906,6 +913,17 @@ class TaskController extends TController
         }
 
         return $this->render('conclusion', [
+            'model' => $model
+        ]);
+    }
+
+    public function actionAssignMe($id)
+    {
+        $model = $this->findModel($id);
+        $model->assign_to_id = Yii::$app->user->id;
+        $model->save();
+        $this->updateMenuItems($model);
+        return $this->render('view', [
             'model' => $model
         ]);
     }

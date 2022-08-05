@@ -480,7 +480,10 @@ class ProjectPlatform extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::isUser()) {
+        if (User::hasRankGreaterThan(9000)) {
+            return true;
+        }
+        if ($this->project->isAllowed()) {
             return true;
         }
         return false;

@@ -72,7 +72,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    const STATE_PENDING = 0;
+    const STATE_DRAFT = 0;
 
     const STATE_RELEASED = 1;
 
@@ -80,9 +80,12 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     const STATE_CANCELLED = 3;
 
+    const STATE_PENDING = 4;
+
     public static function getStateOptions()
     {
         return [
+            self::STATE_DRAFT => "Draft",
             self::STATE_PENDING => "Pending",
             self::STATE_RELEASED => "Released",
             self::STATE_NOT_RELEASED => "Not Released",
@@ -104,7 +107,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_PENDING => "secondary",
+            self::STATE_DRAFT => "secondary",
+            self::STATE_PENDING => "warning",
             self::STATE_RELEASED => "success",
             self::STATE_NOT_RELEASED => "primary",
             self::STATE_CANCELLED => "warning"
@@ -117,6 +121,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
+            self::STATE_DRAFT => "Draft",
             self::STATE_PENDING => "Pending",
             self::STATE_RELEASED => "Released",
             self::STATE_NOT_RELEASED => "Not Released",

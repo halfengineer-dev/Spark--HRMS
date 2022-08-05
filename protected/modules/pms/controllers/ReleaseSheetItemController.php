@@ -330,7 +330,7 @@ class ReleaseSheetItemController extends TController
     {
         $model = new ReleaseSheetItem();
         $model->loadDefaultValues();
-        $model->state_id = ReleaseSheetItem::STATE_PENDING;
+        $model->state_id = ReleaseSheetItem::STATE_DRAFT;
         $model->release_date = date('Y-m-d');
 
         if (is_numeric($id)) {
@@ -434,7 +434,7 @@ class ReleaseSheetItemController extends TController
 
         $model = new ReleaseSheetItem();
         $model->loadDefaultValues();
-        $model->state_id = ReleaseSheetItem::STATE_PENDING;
+        $model->state_id = ReleaseSheetItem::STATE_DRAFT;
 
         // $model->id = $old->id;
         $model->description = $old->description;
