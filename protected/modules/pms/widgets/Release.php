@@ -2,11 +2,8 @@
 namespace app\modules\pms\widgets;
 
 use app\components\TBaseWidget;
-use app\modules\workflow\models\Approval;
-use app\modules\workflow\models\Lock;
 use Yii;
 use yii\base\InvalidConfigException;
-use app\modules\pms\models\Project;
 
 class Release extends TBaseWidget
 {
@@ -32,15 +29,15 @@ class Release extends TBaseWidget
         }
         $this->todaysReleasesQuery = $this->project->nextRelease();
 
-        $this->visible = $this->todaysReleasesQuery->count() && $this->project->isActive();
+        $this->visible = $this->project->isActive();
     }
 
     public function renderHtml()
     {
-        ?>
-<?php
         $release = $this->todaysReleasesQuery->one();
-        ?>
+        if ($release) {
+            ?>
+
 <div
 	class="alert alert-<?php  echo $release->inToday() ? 'danger':'warning'?>"
 	style="text-align: center; color: red;">
@@ -49,5 +46,15 @@ class Release extends TBaseWidget
 </div>
 
 <?php
+        } else {
+            ?>
+
+<div class="alert alert-danger" style="text-align: center; color: red;">
+	<h3>NO RELEASE PLANNED YET</h3>
+	<p>Please contact project manager for more details.</p>
+</div>
+
+<?php
+        }
     }
 }

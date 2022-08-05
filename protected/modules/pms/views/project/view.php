@@ -25,6 +25,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<?php
 $extra = 'Priority:' . $model->getPriorityBadge();
 $extra .= $model->client ? ' Client:' . $model->client->getRatingBadge() : '';
+$extra .= ' ' . $model->getProjectPlatformsList();
 echo BasePageHeader::widget([
     'model' => $model,
     'extra' => $extra
@@ -67,7 +68,7 @@ echo BasePageHeader::widget([
                         $this->context->startPanel();
 
                         $this->context->addPanelPage('Activities', $model, '_home');
-                        //$this->context->addPanelPage('Details', $model, '_detail');
+                        // $this->context->addPanelPage('Details', $model, '_detail');
                         $this->context->addPanelUrl('Tasks [' . $model->getTasksCount() . ']', Url::toRoute([
                             'task/project',
                             'id' => $model->id
