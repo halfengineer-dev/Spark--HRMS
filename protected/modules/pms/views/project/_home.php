@@ -71,7 +71,7 @@ echo \app\components\TDetailView::widget([
             'attribute' => 'skills',
             'format' => 'raw',
             'value' => $model->getskills()
-        ]
+        ],
         // 'progress_id',
         // 'avg_rate',
         // 'total_time:datetime',
