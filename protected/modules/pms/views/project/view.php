@@ -171,9 +171,8 @@ echo BasePageHeader::widget([
                             ]));
                         }
 
-                        if (User::hasRankGreaterThan(9000)) {
-                            $this->context->addPanelPage('Performance', $model, '_performance');
-                        }
+                        $this->context->addPanelPage('Performance', $model, '_performance');
+
                         $this->context->endPanel();
                         ?>
 			</div>
