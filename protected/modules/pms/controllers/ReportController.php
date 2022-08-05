@@ -1209,13 +1209,13 @@ class ReportController extends TController
 
         $dateStart = date('Y-m-d', strtotime('-' . $duration . ' days', $fromTime));
 
-        $query = Task::find()->alias('t')
-            ->select('t.project_id')
+        $query = Task::find()
+            ->select('project_id')
             ->distinct();
 
         $query->where([
             'in',
-            't.state_id',
+            'state_id',
             [
                 Task::STATE_FIXED,
                 Task::STATE_UNDERREVIEW
@@ -1223,18 +1223,20 @@ class ReportController extends TController
         ]);
         $query->andWhere([
             'between',
-            'DATE(t.end_date)',
+            'DATE(end_date)',
             $dateStart,
             $date
         ]);
+   
 
-        $query->andFilterWhere([
-            'r.platform_id' => $platform_id
-        ]);
 
         $searchModel = new ProjectSearch();
+        
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
+        $dataProvider->query->joinWith('projectPlatforms as pl');
+        $dataProvider->query->andFilterWhere([
+            'pl.type_id' => $platform_id
+        ]);
         $dataProvider->query->andFilterWhere([
             't.company_id' => $company_id
         ]);
