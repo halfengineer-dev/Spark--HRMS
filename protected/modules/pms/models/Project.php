@@ -817,10 +817,19 @@ class Project extends \app\components\TActiveRecord
         if ($release_date == null) {
             $release_date = date('Y-m-d');
         }
-        return $this->getReleaseSheetItems()->andWhere([
+        return $this->getReleaseSheetItems()
+            ->andWhere([
             'like',
             'release_date',
             $release_date
+        ])
+            ->andWhere([
+            'not in',
+            'state_id',
+            [
+                ReleaseSheetItem::STATE_DRAFT,
+                ReleaseSheetItem::STATE_CANCELLED
+            ]
         ]);
     }
 
@@ -834,6 +843,14 @@ class Project extends \app\components\TActiveRecord
             '>=',
             'release_date',
             $release_date
+        ])
+            ->andWhere([
+            'not in',
+            'state_id',
+            [
+                ReleaseSheetItem::STATE_DRAFT,
+                ReleaseSheetItem::STATE_CANCELLED
+            ]
         ])
             ->orderBy('release_date ASC');
     }

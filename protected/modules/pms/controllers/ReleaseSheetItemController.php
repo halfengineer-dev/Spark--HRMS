@@ -194,6 +194,14 @@ class ReleaseSheetItemController extends TController
                 Project::STATE_FAILED
             ]
         ]);
+        $dataProvider->query->andWhere([
+            'not in',
+            'r.state_id',
+            [
+                ReleaseSheetItem::STATE_DRAFT,
+                ReleaseSheetItem::STATE_CANCELLED
+            ]
+        ]);
         if ($manager_id) {
             $dataProvider->query->andWhere([
                 'in',
