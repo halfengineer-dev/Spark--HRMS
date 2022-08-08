@@ -29,6 +29,20 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'attribute' => 'tasks',
+                'format' => 'raw',
+                'value' => function ($data) {
+                return $data->getPendingTasks()->count();
+                }
+            ],
+            [
+                'attribute' => 'Tasks Time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingTaskTime();
+                }
+            ],
+            [
                 'attribute' => 'project_id',
                 'format' => 'raw',
                 'value' => function ($data) {

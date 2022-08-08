@@ -44,13 +44,20 @@ if (! empty($menu))
                     return $data->getRelatedDataLink('type_id');
                 }
             ],
-           /*  [
-                'attribute' => 'project_id',
+            [
+                'attribute' => 'tasks',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('project_id');
+                    return $data->getPendingTasks()->count();
                 }
-            ], */
+            ],
+            [
+                'attribute' => 'Tasks Time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingTaskTime();
+                }
+            ],
             'repo_url:url',
             [
                 'attribute' => 'state_id',

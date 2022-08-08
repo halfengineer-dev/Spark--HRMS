@@ -291,6 +291,42 @@ class ProjectPlatform extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getTasks()
+    {
+        return Task::find()->andWhere([
+            'project_id' => $this->project_id,
+            'platform_id' => $this->type_id
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPendingTasks()
+    {
+        return $this->getTasks()->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_INPROGRESS,
+                // Task::STATE_HOLD,
+                Task::STATE_ASSIGNED
+            ]
+        ]);
+    }
+
+    public function getPendingTaskTime()
+    {
+        $query = $this->getPendingTasks();
+        $time = $query->sum('estimated_time');
+        return \Yii::$app->formatter->asHours($time);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getType()
     {
         return $this->hasOne(Platform::className(), [
