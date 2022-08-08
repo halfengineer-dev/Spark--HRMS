@@ -90,7 +90,7 @@ $form = TActiveForm::begin([
                         'format' => 'HH:ii',
                         'autoclose' => true,
                         'showMeridian' => false,
-                        'defaultTime' => '00:30'
+                        'defaultTime' => '00:00'
                     ]
                 ]);
                 ?> 

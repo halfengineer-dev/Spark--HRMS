@@ -67,7 +67,7 @@ if (Yii::$app->hasModule('attendance')) {
 if (Yii::$app->hasModule('pms')) {
     cmd($application, '/pms/timer/cleanup');
     cmd($application, '/pms/meeting/reminder');
-    cmd($application, 'pms/project/archive');
+    cmd($application, '/pms/project/archive');
 }
 
 sleep(5);
