@@ -22,7 +22,6 @@ use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 use app\modules\helpdesk\models\search\TicketType;
 use Yii;
-use yii\data\ActiveDataProvider;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
@@ -78,7 +77,8 @@ class TicketController extends TController
                             'conclusion',
                             'update',
                             'pending',
-                            'convert'
+                            'convert',
+                            'assign-me'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -689,8 +689,14 @@ class TicketController extends TController
                             ]),
                             'visible' => User::hasRankGreaterThan('1000')
                         ];
+                        $this->menu['assign-me'] = [
+                            'label' => '<span class="glyphicon glyphicon-user"></span> AssignMe',
+                            'title' => Yii::t('app', 'Assign to me'),
+                            'url' => $model->getUrl('assign-me')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['reassign'] = [
-                            'label' => '<span class="glyphicon glyphicon-pencil"></span> Re-Assign',
+                            'label' => '<span class="glyphicon glyphicon-user"></span> AssignOthers',
                             'title' => Yii::t('app', 'Reassign'),
                             'url' => $model->getUrl('reassign')
                         ];
@@ -703,5 +709,13 @@ class TicketController extends TController
                     }
                 }
         }
+    }
+
+    public function actionAssignMe($id)
+    {
+        $model = $this->findModel($id);
+        $model->assign_to_id = Yii::$app->user->id;
+        $model->save();
+        return $this->redirect($model->getUrl());
     }
 }
