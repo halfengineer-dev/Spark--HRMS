@@ -30,12 +30,12 @@ echo $form->errorSummary($model);
 
 	<div class="col-md-6">
 		<h4 class="text-center mb-20">Earnings</h4>
- 	<?php echo $form->field($model, 'basic')->textInput() ?>
+		<?php echo $form->field($model, 'gross')->textInput()  ?>
+ 	<?php echo $form->field($model, 'basic')->textInput(['readonly'=> true]) ?>
  	<?php echo $form->field($model, 'hra')->textInput()  ?>
 	 <?php echo $form->field($model, 'others')->textInput()  ?>
 	  <?php echo $form->field($model, 'conveyance_allowance')->textInput()  ?>
 	   <?php echo $form->field($model, 'medical')->textInput()  ?>
-	  <?php echo $form->field($model, 'gross')->textInput(['readonly'=> true])  ?>
 	  	  <?php echo $form->field($model, 'gratuity')->textInput()  ?>
 		 <?php echo $form->field($model, 'employer_pf')->textInput()  ?>
 	 	 <?php echo $form->field($model, 'employer_esi')->textInput()  ?>
