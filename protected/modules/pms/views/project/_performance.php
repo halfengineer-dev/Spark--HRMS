@@ -10,6 +10,9 @@ use yii\helpers\Url;
 	<div class="card-body">
 		<div class="row">
                 	<?php
+                $total = $model->getMilestonesTotal();
+                $paid = $model->getPaidInvoices();
+                $pending = $total - $paid;
 
                 echo TBaseDashBox::widget([
                     'items' => [
@@ -62,7 +65,7 @@ use yii\helpers\Url;
                                 '/pms/milestone/index'
                             ]),
 
-                            'data' => $model->getMilestonesTotal() . ' USD',
+                            'data' => $total . ' USD',
                             'header' => 'Total',
                             'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
                         ],
@@ -71,8 +74,8 @@ use yii\helpers\Url;
                                 '/pms/invoice/index'
                             ]),
 
-                            'data' => $model->getPaidInvoices() . ' USD',
-                            'header' => 'Paid',
+                            'data' => $pending . ' USD',
+                            'header' => 'Pending',
                             'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
                         ],
                         [
@@ -82,6 +85,15 @@ use yii\helpers\Url;
 
                             'data' => $model->getPendingInvoices() . ' USD',
                             'header' => 'Expected',
+                            'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
+                        ],
+                        [
+                            'url' => Url::toRoute([
+                                '/pms/invoice/index'
+                            ]),
+
+                            'data' => $paid . ' USD',
+                            'header' => 'Paid',
                             'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
                         ]
                     ]
