@@ -102,6 +102,14 @@ class CalendarController extends TController
             $projectsQuery
         ]);
         $releaseQuery->andWhere([
+            'in',
+            'state_id',
+            [
+                ReleaseSheetItem::STATE_RELEASED,
+                ReleaseSheetItem::STATE_PENDING
+            ]
+        ]);
+        $releaseQuery->andWhere([
             'like',
             'release_date',
             $y
