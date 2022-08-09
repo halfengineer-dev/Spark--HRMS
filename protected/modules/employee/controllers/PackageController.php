@@ -65,7 +65,8 @@ class PackageController extends TController
                             'view',
                             'clone',
                             'insurance-users',
-                            'pending-packages'
+                            'pending-packages',
+                            'package'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -154,13 +155,20 @@ class PackageController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id, $goal_id = null, $amount = null)
+    public function actionAdd($id, $goal_id = null, $amount = null, $gross = null)
     {
+        if ($gross == null) {
+            return $this->redirect([
+                'package',
+                'id' => $id
+            ]);
+        }
         $model = new Package();
         $model->loadDefaultValues();
         $model->state_id = Package::STATE_INACTIVE;
         $model->ctc = 0;
         $model->total = 0;
+        $model->gross = $gross;
         if (is_numeric($id)) {
             $employee = Profile::findOne($id);
         }
@@ -188,12 +196,12 @@ class PackageController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-
+        if (! $goal_id) {
+            $model->calculateSalary();
+        }
         if ($model->load($post) && $model->validate()) {
             // if package added by review-report than skip the calculations
-            if (! $goal_id) {
-                $model->calculateInHand();
-            }
+
             if (! isset($post['update'])) {
                 $model->save();
                 return $this->redirect($model->getUrl());
@@ -277,6 +285,7 @@ class PackageController extends TController
         if ($gross) {
             $model->gross = $gross;
         }
+
         $model->calculateSalary();
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
@@ -284,7 +293,8 @@ class PackageController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->calculateInHand();
+            $model->gross = isset($post['Package']['gross']) ? $post['Package']['gross'] : $model->gross;
+            $model->calculateSalary();
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
@@ -307,6 +317,29 @@ class PackageController extends TController
         $filename = 'Salary Sheet' . date('Y-m-d') . '.pdf';
         $mpdf->Output($filename, 'D');
         exit();
+    }
+
+    public function actionPackage($id)
+    {
+        $model = new Package();
+        $offer = Profile::findOne($id);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+
+            return $this->redirect([
+                'add',
+                'id' => $offer->id,
+                'gross' => $model->gross
+            ]);
+        }
+        $this->updateMenuItems();
+        return $this->render('package', [
+            'model' => $model
+        ]);
     }
 
     public function actionMass($action = 'delete')
