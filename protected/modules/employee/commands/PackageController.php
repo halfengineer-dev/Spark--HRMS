@@ -79,10 +79,10 @@ class PackageController extends TConsoleController
         $query = Package::find()->alias('p')
             ->joinWith('employee as e')
             ->where([
-            'p.state_id' => Package::STATE_INACTIVE
+            'p.state_id' => Package::STATE_ACTIVE
         ])
             ->andWhere([
-            'not in',
+            'in',
             'e.state_id',
             [
                 Profile::STATE_ACTIVE
@@ -90,9 +90,17 @@ class PackageController extends TConsoleController
         ]);
         self::log('Packages  Found: ' . $query->count());
         foreach ($query->each() as $package) {
-            self::log(' Old:' . $package);
-            $package->state_id = Package::STATE_DELETED;
-            $package->save();
+
+            if ($package->meal_benefits == 1500) {
+                self::log($package . ' Old:' . $package->gross);
+                $package->gross += $package->meal_benefits;
+                $package->calculateSalary(true);
+                self::log($package . ' New:' . $package->gross);
+
+                if ($this->force) {
+                    $package->save();
+                }
+            }
         }
     }
 
