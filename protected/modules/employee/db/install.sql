@@ -602,6 +602,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_package` (
   `insurance` int(11) DEFAULT '0',
   `pt` int(11) DEFAULT '0',
   `gratuity` int(11) DEFAULT '0',
+  `stipend` int(11) DEFAULT 0,
   `effective_from_date` date DEFAULT NULL,
   `lock_date` date DEFAULT NULL,
   `next_review_date` date DEFAULT NULL,	
