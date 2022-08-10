@@ -73,7 +73,8 @@ class TaskController extends TController
                     [
                         'actions' => [
                             'update',
-                            'reassign'
+                            'reassign',
+                            'extend-timer',
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -91,7 +92,6 @@ class TaskController extends TController
                             'ajax',
                             'my',
                             'add',
-                            'extend-timer',
                             'assign-me'
                         ],
                         'allow' => true,

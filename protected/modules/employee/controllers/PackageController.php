@@ -389,35 +389,19 @@ class PackageController extends TController
         $model = new Package();
         $model->loadDefaultValues();
         $model->state_id = Package::STATE_ACTIVE;
-
-        // $model->id = $old->id;
-        $model->ctc = $old->ctc;
-        $model->basic = $old->basic;
-        $model->in_hand = $old->in_hand;
-        $model->hra = $old->hra;
-        $model->others = $old->others;
-        $model->conveyance_allowance = $old->conveyance_allowance;
-        $model->medical = $old->medical;
+        $model->effective_from_date = Goal::updateStartDate($this->end_date);
+        $model->next_review_date = Goal::updateEndDate($model->effective_from_date);
+        
         $model->gross = $old->gross;
-        $model->pf = $old->pf;
-        $model->esi = $old->esi;
-        $model->employer_pf = $old->employer_pf;
-        $model->employer_esi = $old->employer_esi;
-        $model->loyalty_bonus = $old->loyalty_bonus;
-        $model->tds = $old->tds;
-        $model->insurance = $old->insurance;
-        $model->pt = $old->pt;
-        $model->gratuity = $old->gratuity;
+     
         $model->designation_id = $old->designation_id;
-        $model->effective_from_date = $old->effective_from_date;
+
         $model->lock_date = $old->lock_date;
-        // $model->state_id = $old->state_id;
-        // $model->next_review_date = $old->next_review_date;
+ 
         $model->type_id = $old->type_id;
         $model->employee_id = $old->employee_id;
-        // $model->created_on = $old->created_on;
-        // $model->created_by_id = $old->created_by_id;
-
+        $model->calculateSalary();
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
