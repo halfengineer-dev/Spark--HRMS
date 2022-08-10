@@ -95,6 +95,7 @@ echo $form->field($model, 'estimated_time')
  	   <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
 	 		 
 	 		<?php echo $form->field($model, 'is_extended')->checkbox()  ?>
+	 		<?php echo $form->field($model, 'is_funded')->checkbox()  ?>
 	 		
 	 </div>
 

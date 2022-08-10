@@ -34,6 +34,7 @@ use Yii;
  * @property integer $currency_type_id
  * @property integer $amount
  * @property integer $is_extended
+ * @property integer $is_funded
  * @property string $created_on
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
@@ -150,6 +151,7 @@ class Milestone extends \app\components\TActiveRecord
                     'amount',
                     'created_by_id',
                     'is_extended',
+                    'is_funded',
                     'estimated_time',
                     'actual_time',
                     'code'
@@ -355,6 +357,14 @@ class Milestone extends \app\components\TActiveRecord
             "Hourly"
         ];
     }
+    
+    public static function getIsFundedOptions()
+    {
+        return [
+            "No",
+            "Yes"
+        ];
+    }
 
     public function getType()
     {
@@ -418,6 +428,7 @@ class Milestone extends \app\components\TActiveRecord
         $json['currency_type_id'] = $this->currency_type_id;
         $json['amount'] = $this->amount;
         $json['is_extended'] = $this->is_extended;
+        $json['is_funded'] = $this->is_funded;
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
