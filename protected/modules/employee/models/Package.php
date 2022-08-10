@@ -41,7 +41,6 @@ use yii\helpers\Url;
  * @property integer $insurance
  * @property integer $pt
  * @property integer $gratuity
- * @property integer $stipend
  * @property integer $state_id
  * @property integer $type_id
  * @property integer $employee_id
@@ -252,7 +251,6 @@ class Package extends \app\components\TActiveRecord
                     'employer_pf',
                     'employer_esi',
                     'pt',
-                    'stipend',
                     'gratuity',
                     'loyalty_bonus',
                     'meal_benefits',
@@ -815,6 +813,11 @@ class Package extends \app\components\TActiveRecord
         $this->ctc = $this->gross + $this->employer_pf + $this->employer_esi + $this->gratuity;
         $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt + $this->meal_benefits;
         $this->in_hand = $this->gross - $this->total;
+    }
+
+    public function getGrossFinal()
+    {
+        return $this->basic + $this->hra + $this->others + $this->medical + $this->conveyance_allowance + $this->meal_benefits;
     }
 
     public static function exportColumns()
