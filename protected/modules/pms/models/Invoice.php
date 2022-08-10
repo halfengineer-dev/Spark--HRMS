@@ -477,7 +477,8 @@ class Invoice extends \app\components\TActiveRecord
             return false;
         }
         $pending = $this->project->getMilestonesTotal() - $this->project->getInvoicesTotal();
-        if ($insert && $pending < $this->amount) {
+        $exchangedAmount = $this->currency->getExchanged($this->amount) - 5;
+        if ($insert && $pending < $exchangedAmount) {
             $this->addError('amount', 'Milestones is negative. No new invoice allowed');
             return false;
         }
