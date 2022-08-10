@@ -74,6 +74,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
 
             'is_extended:boolean',
+            'is_funded:boolean',
             'planned_start_date:date',
             'planned_end_date:date',
             'actual_start_date:datetime',

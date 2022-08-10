@@ -243,6 +243,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_milestone` (
   `project_id` int(11) NOT NULL,
   `code` int(11) NOT NULL,
   `is_extended` int(1) NOT NULL DEFAULT '0',
+  `is_funded` tinyint(1) DEFAULT '0',
   `description` text COLLATE utf8mb4_unicode_ci,
   `planned_start_date` date DEFAULT NULL,
   `planned_end_date` date DEFAULT NULL,
