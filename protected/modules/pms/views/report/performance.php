@@ -3,6 +3,7 @@ use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use app\models\User;
 use app\modules\company\models\Company;
+use yii\bootstrap\Progress;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -57,26 +58,25 @@ $form = TActiveForm::begin([
         TActiveForm::end();
         ?>
      <ul class="nav nav-tabs">
-		<li
-            <?php
-            if ($duration == '30') {
-                ?> class="active" <?php
-            }
-            ?>
-            ><a href="<?=Url::to(['performance','duration' => '30','company_id' => $company_id])?>">Monthly</a>
-        </li>
-		<li
-            <?php
-            if ($duration == '90') {
-                ?> class="active"
-                        						<?php
-            }
-            ?>
-			><a href="<?=Url::to(['performance','duration' => '90','company_id' => $company_id])?>">Quaterly</a>
-    	</li>
-	</ul>
-    </div>
-    <div class="content-section">
+					<li <?php
+    if ($duration == '30') {
+        ?> class="active"
+						<?php
+    }
+    ?>><a
+						href="<?=Url::to(['performance','duration' => '30','company_id' => $company_id])?>">Monthly</a>
+					</li>
+					<li <?php
+    if ($duration == '90') {
+        ?> class="active"
+						<?php
+    }
+    ?>><a
+						href="<?=Url::to(['performance','duration' => '90','company_id' => $company_id])?>">Quaterly</a>
+					</li>
+				</ul>
+			</div>
+			<div class="content-section">
     <?php
     Pjax::begin([
         "enablePushState" => false,
@@ -123,7 +123,14 @@ $form = TActiveForm::begin([
                     return $data->getRelatedDataLink('manager_id');
                 }
             ],
-
+            [
+                'attribute' => 'priority_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                'value' => function ($data) {
+                    return $data->getPriorityBadge();
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -141,9 +148,30 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'header' => '<a>Performance</a>',
-                'value' => function ($data) {
-                    return $data->getPerformance();
+                'attribute' => 'performance',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Progress::widget([
+                        'percent' => $model->performance,
+                        'barOptions' => [
+                            'class' => $model->getContext()
+                        ],
+                        'label' => $model->performance
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'progress_id',
+                'format' => 'raw',
+                'value' => function ($model) {
+
+                    return Progress::widget([
+                        'percent' => $model->progress,
+                        'barOptions' => [
+                            'class' => $model->getProgressContext()
+                        ],
+                        'label' => $model->progress
+                    ]);
                 }
             ],
             [

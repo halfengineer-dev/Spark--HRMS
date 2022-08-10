@@ -5,6 +5,8 @@ use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use app\models\User;
 use app\modules\company\models\Company;
+use app\modules\pms\models\Platform;
+use yii\bootstrap\Progress;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -41,6 +43,16 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
             <?php
             echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
                 'prompt' => '---Select Company---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+         </div>
+			<div class="col-sm-3">
+				<label>Platform</label>
+            <?php
+            echo Html::dropDownList('platform_id', Html::encode($platform_id), ArrayHelper::map(Platform::findActive()->all(), 'id', 'title'), [
+                'prompt' => '---Select Platform---',
                 'class' => 'form-control',
                 'onchange' => 'this.form.submit()'
             ]);
@@ -97,7 +109,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                     [
                         'attribute' => 'manager_id',
                         'format' => 'raw',
-                       // 'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
+                        // 'filter' => isset($searchModel) ? $searchModel->getManagerOptions() : null,
                         'value' => function ($data) {
                             return $data->getRelatedDataLink('manager_id');
                         }
@@ -113,12 +125,20 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                     [
                         'attribute' => 'platform_id',
                         'format' => 'raw',
-//                         'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
+                        // 'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
                         'value' => function ($data) {
-                        return $data->getProjectPlatformsList();
+                            return $data->getProjectPlatformsList();
                         }
-                        ],
-                       [
+                    ],
+                    [
+                        'attribute' => 'priority_id',
+                        'format' => 'raw',
+                        'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
+                        'value' => function ($data) {
+                            return $data->getPriorityBadge();
+                        }
+                    ],
+                    [
                         'attribute' => 'state_id',
                         'format' => 'raw',
                         'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
@@ -142,10 +162,31 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                        ],*/
                        
 
-                       [
-                        'header' => '<a>Performance</a>',
-                        'value' => function ($data) {
-                            return $data->getPerformance();
+                    [
+                        'attribute' => 'performance',
+                        'format' => 'raw',
+                        'value' => function ($model) {
+                            return Progress::widget([
+                                'percent' => $model->performance,
+                                'barOptions' => [
+                                    'class' => $model->getContext()
+                                ],
+                                'label' => $model->performance
+                            ]);
+                        }
+                    ],
+                    [
+                        'attribute' => 'progress_id',
+                        'format' => 'raw',
+                        'value' => function ($model) {
+
+                            return Progress::widget([
+                                'percent' => $model->progress,
+                                'barOptions' => [
+                                    'class' => $model->getProgressContext()
+                                ],
+                                'label' => $model->progress
+                            ]);
                         }
                     ],
                     [

@@ -58,7 +58,7 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
                 'value' => function ($data) {
-                return $data->getPriorityBadge();
+                    return $data->getPriorityBadge();
                 }
             ],
             'created_on:datetime',
@@ -79,6 +79,19 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'attribute' => 'performance',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Progress::widget([
+                        'percent' => $model->performance,
+                        'barOptions' => [
+                            'class' => $model->getContext()
+                        ],
+                        'label' => $model->performance
+                    ]);
+                }
+            ],
+            [
                 'attribute' => 'progress_id',
                 'format' => 'raw',
                 'value' => function ($model) {
@@ -87,7 +100,8 @@ use yii\widgets\Pjax;
                         'percent' => $model->progress,
                         'barOptions' => [
                             'class' => $model->getProgressContext()
-                        ]
+                        ],
+                        'label' => $model->progress
                     ]);
                 }
             ],
