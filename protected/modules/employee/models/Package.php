@@ -41,6 +41,7 @@ use yii\helpers\Url;
  * @property integer $insurance
  * @property integer $pt
  * @property integer $gratuity
+ * @property integer $stipend
  * @property integer $state_id
  * @property integer $type_id
  * @property integer $employee_id
@@ -251,6 +252,7 @@ class Package extends \app\components\TActiveRecord
                     'employer_pf',
                     'employer_esi',
                     'pt',
+                    'stipend',
                     'gratuity',
                     'loyalty_bonus',
                     'meal_benefits',

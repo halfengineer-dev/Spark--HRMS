@@ -155,7 +155,7 @@ class PackageController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id, $goal_id = null, $amount = null, $gross = null)
+    public function actionAdd($id, $goal_id = null, $amount = null, $gross = null, $stipend = false)
     {
         if ($gross == null) {
             return $this->redirect([
@@ -169,6 +169,7 @@ class PackageController extends TController
         $model->ctc = 0;
         $model->total = 0;
         $model->gross = $gross;
+        $model->stipend = $stipend;
         if (is_numeric($id)) {
             $employee = Profile::findOne($id);
         }
@@ -197,7 +198,7 @@ class PackageController extends TController
             return TActiveForm::validate($model);
         }
         if (! $goal_id) {
-            $model->calculateSalary();
+            $model->calculateSalary($stipend);
         }
         if ($model->load($post) && $model->validate()) {
             // if package added by review-report than skip the calculations
@@ -286,7 +287,7 @@ class PackageController extends TController
             $model->gross = $gross;
         }
 
-        $model->calculateSalary();
+        //$model->calculateSalary();
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -294,7 +295,8 @@ class PackageController extends TController
         }
         if ($model->load($post)) {
             $model->gross = isset($post['Package']['gross']) ? $post['Package']['gross'] : $model->gross;
-            $model->calculateSalary();
+            $model->stipend = isset($post['Package']['stipend']) ? $post['Package']['stipend'] : $model->stipend;
+            $model->calculateSalary($model->stipend);
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
@@ -322,7 +324,7 @@ class PackageController extends TController
     public function actionPackage($id)
     {
         $model = new Package();
-        $offer = Profile::findOne($id);
+        $profile = Profile::findOne($id);
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -332,8 +334,9 @@ class PackageController extends TController
 
             return $this->redirect([
                 'add',
-                'id' => $offer->id,
-                'gross' => $model->gross
+                'id' => $profile->id,
+                'gross' => $model->gross,
+                'stipend' => $model->stipend
             ]);
         }
         $this->updateMenuItems();
@@ -391,17 +394,17 @@ class PackageController extends TController
         $model->state_id = Package::STATE_ACTIVE;
         $model->effective_from_date = Goal::updateStartDate($this->end_date);
         $model->next_review_date = Goal::updateEndDate($model->effective_from_date);
-        
+
         $model->gross = $old->gross;
-     
+
         $model->designation_id = $old->designation_id;
 
         $model->lock_date = $old->lock_date;
- 
+
         $model->type_id = $old->type_id;
         $model->employee_id = $old->employee_id;
         $model->calculateSalary();
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
