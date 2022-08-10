@@ -55,7 +55,8 @@ class MilestoneController extends TController
                         'actions' => [
                             'add',
                             'update',
-                            'clone'
+                            'clone',
+                            'toggle'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -75,6 +76,17 @@ class MilestoneController extends TController
                         ]
                     ]
                 ]
+            ]
+        ];
+    }
+
+    public function actions()
+    {
+        return [
+
+            'toggle' => [
+                'class' => 'app\components\grid\ToggleAction',
+                'modelClass' => Milestone::class
             ]
         ];
     }

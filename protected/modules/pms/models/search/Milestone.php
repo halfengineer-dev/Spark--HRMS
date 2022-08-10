@@ -32,7 +32,8 @@ class Milestone extends MilestoneModel
                     'currency_type_id',
                     'amount',
                     'code',
-                    'is_extended'
+                    'is_extended',
+                    'is_funded'
                 ],
                 'integer'
             ],
@@ -112,7 +113,8 @@ class Milestone extends MilestoneModel
             'm.type_id' => $this->type_id,
             'm.code' => $this->code,
             'm.estimated_time' => $this->estimated_time,
-            'm.is_extended' => $this->is_extended
+            'm.is_extended' => $this->is_extended,
+            'm.is_funded' => $this->is_funded
         ]);
 
         $query->andFilterWhere([

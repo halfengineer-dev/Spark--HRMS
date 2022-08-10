@@ -13,17 +13,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php
-if (User::isAdmin()) {
-    echo MassAction::widget([
-        'url' => Url::toRoute([
-            'milestone/mass'
-        ]),
-        'grid_id' => 'milestone-grid-view',
-        'pjax_grid_id' => 'milestone-pjax-grid'
-    ]);
-}
-?>
 <?php Pjax::begin(['id'=>'milestone-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -47,12 +36,6 @@ if (User::isAdmin()) {
 
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             'title',
             'code',
@@ -80,6 +63,7 @@ if (User::isAdmin()) {
                 }
             ],
             'is_extended:boolean',
+            'is_funded:boolean',
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'estimated_time'
@@ -120,7 +104,12 @@ if (User::isAdmin()) {
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-
+            [
+                'attribute' => 'is_funded',
+                'class' => 'app\components\grid\ToggleColumn',
+                'onTitle' => $searchModel->getIsFundedOptions()[1],
+                'offTitle' => $searchModel->getIsFundedOptions()[0]
+            ],
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'
