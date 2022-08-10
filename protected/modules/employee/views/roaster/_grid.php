@@ -29,8 +29,8 @@ use yii\widgets\Pjax;
                 }
             ],
             'start_time:time',
-            'lunch_start_time:time',
-            'lunch_end_time:time',
+            // 'lunch_start_time:time',
+            // 'lunch_end_time:time',
             'end_time:time',
             /* 'working_in_night_shift:boolean',*/
             /*'time_tracking_required',*/
@@ -41,6 +41,7 @@ use yii\widgets\Pjax;
             'no_saturday_working',
             'is_payable:boolean',
             'is_on_site:boolean',
+            'is_attendance_required:boolean',
             /* [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
