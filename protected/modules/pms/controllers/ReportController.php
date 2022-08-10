@@ -275,6 +275,12 @@ class ReportController extends TController
                 'p.company_id' => $company_id
             ]);
         }
+        if ($platform_id != null) {
+            $dataProvider->query->joinWith('projectPlatforms as pl');
+            $dataProvider->query->andFilterWhere([
+                'pl.type_id' => $platform_id
+            ]);
+        }
         $dataProvider->query->andWhere([
             'not in',
             't.id',
@@ -324,7 +330,8 @@ class ReportController extends TController
             'dataProvider' => $dataProvider,
             'company_id' => $company_id,
             'client_id' => $id,
-            'duration' => $duration
+            'duration' => $duration,
+            'platform_id' => $platform_id
         ]);
     }
 
