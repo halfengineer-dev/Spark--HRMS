@@ -2653,10 +2653,14 @@ div#team-grid-view ul li a {
 
 .progress-bar-warning {
 	background-color: #f0ad4e !important;
+	color: #fff;
+	text-align: center !important;
 }
 
 .progress-bar-success {
 	background-color: #5cb85c;
+	color: #fff;
+	text-align: center !important;
 }
 
 .progress {
@@ -2843,6 +2847,12 @@ div#attendance-grid-view table td:last-child {
 
 .progress-bar-danger {
 	background-color: #dc3545 !important;
+	color: #000 !important;
+	text-align: center !important;
+}
+
+.progress-bar {
+	overflow: visible !important;
 }
 
 .text-dark {
