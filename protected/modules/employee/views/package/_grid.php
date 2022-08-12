@@ -29,7 +29,17 @@ use app\modules\employee\models\Package;
             'insurance',
             'pt',
             'gratuity', */
-            'stipend:boolean',
+            [
+                'attribute' => 'stipend',
+                'format' => 'boolean',
+                'filter' => [
+                    'No',
+                    'Yes'
+                ],
+                'value' => function ($data) {
+                    return $data->stipend;
+                }
+            ],
             'effective_from_date',
             'next_review_date',
             'lock_date',

@@ -44,6 +44,7 @@ class Package extends PackageModel
                     'designation_id',
                     'pt',
                     'gratuity',
+                    'stipend',
                     'state_id',
                     'type_id'
                 ],
@@ -125,6 +126,7 @@ class Package extends PackageModel
             'p.insurance' => $this->insurance,
             'p.pt' => $this->pt,
             'p.gratuity' => $this->gratuity,
+            'p.stipend' => $this->stipend,
             'p.state_id' => $this->state_id,
             'p.type_id' => $this->type_id
         ]);
