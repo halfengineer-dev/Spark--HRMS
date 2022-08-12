@@ -274,7 +274,7 @@ class PackageController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionUpdate($id, $gross = null)
+    public function actionUpdate($id, $gross = null, $stipend = false)
     {
         $model = $this->findModel($id);
         if ($model->state_id == Package::STATE_APPROVED && ! User::isAdmin()) {
@@ -285,9 +285,10 @@ class PackageController extends TController
         }
         if ($gross) {
             $model->gross = $gross;
+            $model->calculateSalary($stipend);
         }
 
-        //$model->calculateSalary();
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
