@@ -1438,13 +1438,13 @@ class Project extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        if (\Yii::$app instanceof yii\console\Application) {
-            return true;
+        if (defined('MIGRATION_IN_PROGRESS') || \Yii::$app instanceof yii\console\Application) {
+            return parent::afterSave($insert, $changedAttributes);
         }
 
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
-        if (! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
+        if ($insert || $old_state != $this->state_id) {
             $sub = $this->getSubject();
             $content = $this->getBodyContent($old_state);
             switch ($this->state_id) {
@@ -1453,22 +1453,19 @@ class Project extends \app\components\TActiveRecord
                     $this->archiveAndClose();
                     break;
 
-                case self::STATE_MAINTANCE:
-                    break;
-
                 case self::STATE_HOLD:
-                    $this->getProgressTasks();
+                    $this->holdProgressTasks();
                     $this->closeReleaseSheetItems();
                     break;
-
+                case self::STATE_MAINTANCE:
                 case self::STATE_PLAN:
                 case self::STATE_DEV:
+                    $this->unholdTasks();
                 default:
                     break;
             }
 
             $this->sendMailToTeam($sub, $content);
-            // $this->updateHistory($sub);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
@@ -1601,24 +1598,31 @@ class Project extends \app\components\TActiveRecord
         }
     }
 
-    public function getProgressTasks()
+    public function holdProgressTasks()
     {
-        $query = Task::find()->where([
-            'project_id' => $this->id
-        ])->andWhere([
-            'in',
-            'state_id',
-            [
-                Task::STATE_NEW,
-                Task::STATE_INPROGRESS,
-                Task::STATE_ASSIGNED
-            ]
-        ]);
+        $query = $this->getOpenTasks();
         foreach ($query->each() as $model) {
             $model->state_id = Task::STATE_HOLD;
             $model->updateAttributes([
                 'state_id'
             ]);
+        }
+    }
+
+    public function unholdTasks()
+    {
+        $query = $this->getTasks()->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_HOLD
+            ]
+        ]);
+        foreach ($query->each() as $model) {
+            $model->assign_to_id = $this->manager_id;
+            $model->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
+            $model->state_id = Task::STATE_ASSIGNED;
+            $model->save();
         }
     }
 
