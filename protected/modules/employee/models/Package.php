@@ -41,6 +41,7 @@ use yii\helpers\Url;
  * @property integer $insurance
  * @property integer $pt
  * @property integer $gratuity
+ * @property integer $stipend
  * @property integer $state_id
  * @property integer $type_id
  * @property integer $employee_id
@@ -226,6 +227,7 @@ class Package extends \app\components\TActiveRecord
                     'employer_esi',
                     'pt',
                     'gratuity',
+                    'stipend',
                     'loyalty_bonus',
                     'meal_benefits',
                     'tds',
@@ -749,7 +751,7 @@ class Package extends \app\components\TActiveRecord
         }
     }
 
-    public function calculateSalary($stipend = false)
+    public function calculateSalary()
     {
         $this->calculateBasic();
 
@@ -770,24 +772,36 @@ class Package extends \app\components\TActiveRecord
         $bal = $c + $this->conveyance_allowance;
         $this->others = floor($this->gross - $bal);
 
-        if ($this->basic <= 15000) {
-            if (! $stipend) {
+        if ($this->stipend) {
+
+            $this->insurance = 0;
+            $this->pt = 0;
+            $this->employer_pf = 0;
+            $this->pf = 0;
+            $this->esi = 0;
+            $this->employer_esi = 0;
+        } else {
+            $this->insurance = 400;
+            $this->pt = 200;
+            if ($this->basic <= 15000) {
+
                 $this->employer_pf = floor($this->basic * 12 / 100);
                 $this->pf = floor($this->basic * 13 / 100);
                 $this->esi = floor($this->gross * 0.75 / 100);
                 $this->employer_esi = floor($this->gross * 3.25 / 100);
-            }
-            $this->insurance = 0;
-            $this->pt = 0;
-        }
 
-        if ($this->basic >= 15001 && $this->basic <= 21000) {
-            if (! $stipend) {
+                $this->insurance = 0;
+                $this->pt = 0;
+            }
+
+            if ($this->basic >= 15001 && $this->basic <= 21000) {
+
                 $this->employer_esi = floor($this->gross * 3.25 / 100);
                 $this->esi = floor($this->gross * 0.75 / 100);
+
+                $this->insurance = 0;
+                $this->pt = 0;
             }
-            $this->insurance = 0;
-            $this->pt = 0;
         }
 
         // new formula

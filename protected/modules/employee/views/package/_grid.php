@@ -29,6 +29,7 @@ use app\modules\employee\models\Package;
             'insurance',
             'pt',
             'gratuity', */
+            'stipend:boolean',
             'effective_from_date',
             'next_review_date',
             'lock_date',

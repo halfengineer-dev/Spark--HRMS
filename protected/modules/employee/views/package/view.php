@@ -71,6 +71,7 @@ echo Yii::$app->formatter->asCurrency($model->ctc * 12, 'INR');
             'employer_pf',
             'esi',
             'employer_esi',
+            'stipend:boolean',
             [
                 'attribute' => 'type_id',
                 'value' => function ($data) {

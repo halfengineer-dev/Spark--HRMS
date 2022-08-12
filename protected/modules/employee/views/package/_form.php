@@ -24,7 +24,9 @@ use yii\helpers\Url;
     ?>
 <div class="col-md-12">
 	<?php
+
 echo $form->errorSummary($model);
+
 ?>
 </div>
 
@@ -41,7 +43,7 @@ echo $form->errorSummary($model);
 	 	 <?php echo $form->field($model, 'employer_esi')->textInput()  ?>
 	 	<?php echo $form->field($model, 'ctc')->textInput(['readonly'=> true]) ?>
 	 	<?php echo $form->field($model, 'in_hand')->textInput(['readonly'=> true])  ?>
-	 		
+	 		    <?php echo $form->field($model, 'stipend')->checkbox()  ?>
 	</div>
 
 	<div class="col-md-6">
@@ -100,6 +102,7 @@ echo $form->errorSummary($model);
                 'changeYear' => true
             ]
         ])?>
+
 	<?php if(User::isAdmin()){?>	 
 	<?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		

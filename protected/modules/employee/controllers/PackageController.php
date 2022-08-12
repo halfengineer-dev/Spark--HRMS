@@ -198,7 +198,7 @@ class PackageController extends TController
             return TActiveForm::validate($model);
         }
         if (! $goal_id) {
-            $model->calculateSalary($stipend);
+            $model->calculateSalary();
         }
         if ($model->load($post) && $model->validate()) {
             // if package added by review-report than skip the calculations
@@ -274,7 +274,7 @@ class PackageController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionUpdate($id, $gross = null, $stipend = false)
+    public function actionUpdate($id, $gross = null, $recalculate = false)
     {
         $model = $this->findModel($id);
         if ($model->state_id == Package::STATE_APPROVED && ! User::isAdmin()) {
@@ -283,21 +283,22 @@ class PackageController extends TController
         if ($model->state_id == Package::STATE_ACTIVE && ! User::isAdmin()) {
             throw new NotFoundHttpException('You cannot update active package');
         }
+
         if ($gross) {
             $model->gross = $gross;
-            $model->calculateSalary($stipend);
+            $recalculate = true;
+        }
+        if ($recalculate) {
+            $model->calculateSalary();
         }
 
-        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            $model->gross = isset($post['Package']['gross']) ? $post['Package']['gross'] : $model->gross;
-            $model->stipend = isset($post['Package']['stipend']) ? $post['Package']['stipend'] : $model->stipend;
-            $model->calculateSalary($model->stipend);
+            $model->calculateSalary();
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
