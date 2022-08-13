@@ -457,18 +457,18 @@ class Package extends \app\components\TActiveRecord
             return true;
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
-        if ($old_state == Package::STATE_ACTIVE && ! User::hasRankGreaterThan(10000)) {
+        if ($old_state == Package::STATE_ACTIVE && ! User::hasAccess(5000, 'HR')) {
             return false;
         }
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 Case self::STATE_APPROVED:
-                    if (! User::hasRankGreaterThan(10000)) {
+                    if (! User::hasAccess(5000, 'HR')) {
                         return false;
                     }
                     break;
                 Case self::STATE_DELETED:
-                    if (! User::hasRankGreaterThan(10000)) {
+                    if (! User::hasAccess(5000, 'HR')) {
                         return false;
                     }
                     break;
