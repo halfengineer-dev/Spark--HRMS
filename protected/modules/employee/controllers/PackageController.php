@@ -277,10 +277,10 @@ class PackageController extends TController
     public function actionUpdate($id, $gross = null, $recalculate = false)
     {
         $model = $this->findModel($id);
-        if ($model->state_id == Package::STATE_APPROVED && ! User::isAdmin()) {
+        if ($model->state_id == Package::STATE_APPROVED && ! User::hasAccess(5000, 'HR')) {
             throw new NotFoundHttpException('You cannot update approved package');
         }
-        if ($model->state_id == Package::STATE_ACTIVE && ! User::isAdmin()) {
+        if ($model->state_id == Package::STATE_ACTIVE && ! User::hasAccess(5000, 'HR')) {
             throw new NotFoundHttpException('You cannot update active package');
         }
 
