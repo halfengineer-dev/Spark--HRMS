@@ -273,6 +273,7 @@ class Milestone extends \app\components\TActiveRecord
             'amount' => Yii::t('app', 'Amount'),
             'code' => Yii::t('app', 'Code'),
             'is_extended' => Yii::t('app', 'Extended'),
+            'is_funded' => Yii::t('app', 'Funded'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
