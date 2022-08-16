@@ -68,6 +68,7 @@ if (! empty($menu))
                             }
                         ], */
                         'is_extended:boolean',
+                        'is_funded:boolean',
                         /* 'description:html',*/
                         // 'planned_start_date:date',
                         [
