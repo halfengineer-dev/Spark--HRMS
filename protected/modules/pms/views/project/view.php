@@ -23,8 +23,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 		<div class="project-view">
 			<?php
-
-$extra = ' Platforms:' . $model->getProjectPlatformsList();
+$extra = '';
+if ($model->getProjectPlatforms()
+    ->active()
+    ->count()) {
+    $extra = ' Platforms:' . $model->getProjectPlatformsList();
+}
 echo BasePageHeader::widget([
     'model' => $model,
     'extra' => $extra
