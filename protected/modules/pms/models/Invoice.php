@@ -221,7 +221,7 @@ class Invoice extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'amount',
+
                     'currency_type_id',
                     'type_id',
                     // 'service_tax',
@@ -232,6 +232,13 @@ class Invoice extends \app\components\TActiveRecord
                     'company_id'
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'amount'
+                ],
+                'integer',
+                'min' => 10
             ],
             [
                 [
