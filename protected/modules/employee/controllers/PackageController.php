@@ -297,8 +297,15 @@ class PackageController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        $gross_old = $model->gross;
         if ($model->load($post)) {
-            $model->calculateSalary();
+
+            if ($gross_old != $model->gross) {
+                $recalculate = true;
+            }
+            if ($recalculate) {
+                $model->calculateSalary();
+            }
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
