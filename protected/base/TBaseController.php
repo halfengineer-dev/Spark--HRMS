@@ -365,6 +365,13 @@ abstract class TBaseController extends Controller
         if (yii::$app->hasModule('training'))
             $nav_left['training'] = \app\modules\training\Module::subNav();
 
+        if (yii::$app->hasModule('skill')) {
+            $nav_left['skill'] = self::addMenu(\Yii::t('app', 'Skills'), '#', 'key ', User::isUser(), [
+                self::addMenu(\Yii::t('app', 'Home'), '//skill', 'lock', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Type'), '/skill/type/index', 'lock', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Skill'), '/skill/index', 'lock', User::isUser())
+            ]);
+        }
         if (yii::$app->hasModule('target')) {
             $nav_left['target'] = self::addMenu(\Yii::t('app', 'Targets'), '#', 'key ', User::hasRankGreaterThan(9000), [
                 self::addMenu(\Yii::t('app', 'Home'), '//target', 'tachometer', User::hasRankGreaterThan(10000)),
