@@ -21,16 +21,27 @@ Pjax::begin([
         'id' => 'withdrawal-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'showFooter' => true,
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
+        ],
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'amount',
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'attribute' => 'amount',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getExchangedAmount();
+                }
+            ],
             [
                 'attribute' => 'currency_type_id',
                 'filter' => isset($searchModel) ? $searchModel->getCurrencyTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getCurrencyType();
+                    return $data->currency;
                 }
             ],
             'transaction',

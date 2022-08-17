@@ -55,10 +55,15 @@ class Withdrawal extends \app\components\TActiveRecord
         return self::listData(Currency::findActive()->distinct()->all());
     }
 
-    public function getCurrencyType()
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCurrency()
     {
-        $list = self::getCurrencyTypeOptions();
-        return isset($list[$this->currency_type_id]) ? $list[$this->currency_type_id] : 'Not Defined';
+        return $this->hasOne(Currency::className(), [
+            'id' => 'currency_type_id'
+        ])->cache();
     }
 
     public static function getCompanyOptions()
@@ -495,5 +500,10 @@ class Withdrawal extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function getExchangedAmount()
+    {
+        return $this->currency->getExchanged($this->amount);
     }
 }
