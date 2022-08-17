@@ -621,9 +621,12 @@ class Invoice extends \app\components\TActiveRecord
     public static function getPendingInvoices()
     {
         $query = self::find()->where([
-            '!=',
+            'in',
             'state_id',
-            self::STATE_PAID
+            [
+                self::STATE_PAID,
+                self::STATE_CANCELLED
+            ]
         ])->count();
 
         return $query;

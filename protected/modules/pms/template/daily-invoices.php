@@ -35,8 +35,9 @@ use app\modules\pms\models\Invoice;
 			<th>Currency</th>
 			<th>Amount</th>
 			<th>Transaction</th>
-			<th>type</th>
-			<th>by</th>
+			<th>Type</th>
+			<th>Milestone</th>
+			<th>By</th>
 		</tr>
 	</thead>
 	<tbody>
@@ -51,6 +52,7 @@ foreach ($query->each() as $invoice) {
 			<td><?php echo $invoice->amount;?></td>
 			<td><?php echo $invoice->transaction;?></td>
 			<td><?php echo $invoice->getType();?></td>
+			<td><?php echo $invoice->milestone;?></td>
 			<td><?php echo $invoice->project->manager->linkify(null, true);?></td>
 		</tr>
   			<?php } ?>

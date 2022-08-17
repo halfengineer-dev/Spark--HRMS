@@ -358,7 +358,7 @@ class Milestone extends \app\components\TActiveRecord
             "Hourly"
         ];
     }
-    
+
     public static function getIsFundedOptions()
     {
         return [
@@ -855,5 +855,30 @@ class Milestone extends \app\components\TActiveRecord
         $this->updateAttributes([
             'actual_time'
         ]);
+    }
+
+    public function getInvoiceStatus()
+    {
+        $queryTotal = $this->getInvoices()->andWhere([
+            'not in',
+            'state_id',
+            [
+                Invoice::STATE_CANCELLED
+            ]
+        ]);
+
+        $total = Invoice::getTotalAmount($queryTotal);
+
+        $queryPaid = $this->getInvoices()->andWhere([
+            'in',
+            'state_id',
+            [
+                Invoice::STATE_PAID
+            ]
+        ]);
+
+        $paid = Invoice::getTotalAmount($queryPaid);
+
+        return 'Invoices => Total:' . $total . ' => Paid:' . $paid;
     }
 }

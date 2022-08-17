@@ -13,10 +13,12 @@ use app\modules\pms\models\Task;
 class TimerController extends TConsoleController
 {
 
-    public function actionSummary()
+    public function actionSummary($date = null)
     {
-        self::log(' Sending Invoice Summary');
-        $date = date('Y-m-d', strtotime('-1 day'));
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-1 day'));
+        }
+        self::log(' Sending Invoice Summary: ' . $date);
 
         $query = Invoice::find()->alias('t')
             ->andState(Invoice::STATE_PAID)
@@ -38,10 +40,12 @@ class TimerController extends TConsoleController
         }
     }
 
-    public function actionMilestones()
+    public function actionMilestones($date = null)
     {
-        self::log('Sending Milestones Summary');
-        $date = date('Y-m-d', strtotime('-1 day'));
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-1 day'));
+        }
+        self::log('Sending Milestones Summary: ' . $date);
 
         $query = Milestone::find()->alias('t')->andWhere([
             'DATE(t.actual_end_date)' => $date

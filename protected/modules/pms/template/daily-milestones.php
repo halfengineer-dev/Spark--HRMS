@@ -50,6 +50,7 @@ foreach ($query->each() as $milestone) {
 			<td><?php echo $milestone->currency;?></td>
 			<td><?php echo $milestone->amount;?></td>
 			<td><?php echo $milestone->is_extended?'Extened':'New';?></td>
+			<td><?php echo $milestone->invoiceStatus;?></td>
 			<td><?php echo $milestone->project->manager->linkify(null, true);?></td>
 		</tr>
   			<?php } ?>
