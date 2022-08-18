@@ -90,7 +90,7 @@ class StatusController extends TConsoleController
                 continue;
             }
             if ($dayStatus->work_time < (8.5 * 3600)) {
-                self::log($dayStatus->work_time . ': is less than 8:30 hours');
+                self::log($dayStatus->work_time . ': is less than 8:30 hours=' . (8.5 * 3600));
                 continue;
             }
             $msg = ' Auto approved based on working hours';
