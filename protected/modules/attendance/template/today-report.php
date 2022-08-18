@@ -63,7 +63,7 @@ use app\modules\attendance\models\Record;
           			<tr align="center">
             			<td><?php echo $user->user->id; ?></td>
             			<td><?php echo $user->user->full_name; ?></td>
-            			<td><?= $user->profile->getWorkingHours();?></td>
+            			<td><?= ($user->user->profile->getWorkingHours())?$user->user->profile->getWorkingHours():'';?></td>
             			<td><?php echo $user->getState(); ?></td>
             			<td><?php echo $user->user->department; ?></td>
             			<td><?php echo $leave ?></td>
