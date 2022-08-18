@@ -65,8 +65,11 @@ class StatusController extends TConsoleController
      *
      * @return string
      */
-    public function actionUserStatus()
+    public function actionUserStatus($date = null)
     {
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-7 days'));
+        }
         self::log(__FUNCTION__ . ' Updating  User Status');
         $query = UserStatus::find()->where([
             'in',
@@ -77,32 +80,36 @@ class StatusController extends TConsoleController
         ])->andWhere([
             '>',
             'date',
-            date('Y-m-d', strtotime('-7 days'))
+            $date
         ]);
         self::log('Status Found: ' . $query->count());
         foreach ($query->each() as $dayStatus) {
             self::log('Status: ' . $dayStatus->createdBy . " " . $dayStatus->date);
-            if ($dayStatus->areAllProjectStatusApproved() && $dayStatus->work_time >= (8.5 * 3600)) {
-                $msg = ' Auto approved based on working hours';
-                $dayStatus->state_id = UserStatus::STATE_APPROVED;
-
-                $user = $dayStatus->createdBy;
-                if (! empty($user->profile)) {
-                    $roaster = $user->profile->getCurrentRoaster(false);
-                    if ($roaster && $roaster->is_on_site) {
-                        // DO Nothing
-                        $dayStatus->type_id = $roaster->is_on_site ? UserStatus::TYPE_WFH : UserStatus::TYPE_WFO;
-                        $msg .= '. Work from home';
-                    }
-                }
-                if ($dayStatus->type_id == UserStatus::TYPE_WFO && $dayStatus->final_time > $dayStatus->getTotalTime(true)) {
-                    $dayStatus->state_id = UserStatus::STATE_REJECTED;
-                    $msg = 'Daily Status total Time is greater than actual present time so rejected';
-                }
-                $dayStatus->updateHistory($msg);
-
-                $dayStatus->save();
+            if (! $dayStatus->areAllProjectStatusApproved() || $dayStatus->work_time < (8.5 * 3600)) {
+                self::log('Project Status not approved');
+                continue;
             }
+            $msg = ' Auto approved based on working hours';
+            $dayStatus->state_id = UserStatus::STATE_APPROVED;
+
+            $user = $dayStatus->createdBy;
+            if (! empty($user->profile)) {
+                $roaster = $user->profile->getCurrentRoaster(false);
+                if ($roaster && $roaster->is_on_site) {
+                    // DO Nothing
+                    $dayStatus->type_id = $roaster->is_on_site ? UserStatus::TYPE_WFH : UserStatus::TYPE_WFO;
+                    $msg .= '. Work from home';
+                }
+            }
+            $present_time = $dayStatus->getTotalTime(true);
+            if ($dayStatus->type_id == UserStatus::TYPE_WFO && $dayStatus->final_time > $present_time) {
+                $dayStatus->state_id = UserStatus::STATE_REJECTED;
+                $msg = $dayStatus->final_time . '=>Daily Status total Time is greater than actual present time : ' . $present_time . ' so rejected';
+            }
+            self::log($msg);
+            $dayStatus->updateHistory($msg);
+
+            $dayStatus->save();
         }
 
         return true;

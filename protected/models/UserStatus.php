@@ -1019,7 +1019,7 @@ class UserStatus extends \app\components\TActiveRecord
         $record = Record::find()->where([
             'day' => $this->date,
             'user_id' => $this->created_by_id
-        ])->one();
+        ])->cache()->one();
 
         // self::logQuery($record);
         if ($record) {
