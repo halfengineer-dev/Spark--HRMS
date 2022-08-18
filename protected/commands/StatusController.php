@@ -84,7 +84,7 @@ class StatusController extends TConsoleController
         ]);
         self::log('Status Found: ' . $query->count());
         foreach ($query->each() as $dayStatus) {
-            self::log('Status: ' . $dayStatus->createdBy . " " . $dayStatus->date);
+            self::log('Checking ==>' . $dayStatus);
             if (! $dayStatus->areAllProjectStatusApproved() || $dayStatus->work_time < (8.5 * 3600)) {
                 self::log('Project Status not approved');
                 continue;

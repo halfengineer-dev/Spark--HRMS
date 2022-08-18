@@ -47,12 +47,12 @@ class UserStatus extends \app\components\TActiveRecord
 {
 
     public $totalTime;
-    
+
     public $allowEmails = false;
 
     public function __toString()
     {
-        return (string) "UserStatus:" . $this->date . " [ " . date('l', strtotime($this->date)) . " ] by " . $this->createdBy;
+        return (string) $this->id . ":UserStatus:" . $this->date . " [ " . date('l', strtotime($this->date)) . " ] by " . $this->createdBy;
     }
 
     public function isAllowed()
@@ -434,13 +434,13 @@ class UserStatus extends \app\components\TActiveRecord
         }
 
         // TODO : start here
-        if (\Yii::$app instanceof yii\console\Application){
+        if (\Yii::$app instanceof yii\console\Application) {
             return true;
         }
-        
+
         if (! User::isAdmin() && strtotime('+7 days', strtotime($this->created_on)) < time()) {
-                //status is older than seven days.
-                return false;
+            // status is older than seven days.
+            return false;
         }
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
@@ -903,7 +903,7 @@ class UserStatus extends \app\components\TActiveRecord
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
         if (! $insert && $old_state != $this->state_id) {
-     //       $this->sendStateMail();
+            // $this->sendStateMail();
         }
 
         return parent::afterSave($insert, $changedAttributes);
@@ -1019,7 +1019,9 @@ class UserStatus extends \app\components\TActiveRecord
         $record = Record::find()->where([
             'day' => $this->date,
             'user_id' => $this->created_by_id
-        ])->cache()->one();
+        ])
+            ->cache()
+            ->one();
 
         // self::logQuery($record);
         if ($record) {
