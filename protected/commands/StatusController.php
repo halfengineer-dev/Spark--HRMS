@@ -85,8 +85,12 @@ class StatusController extends TConsoleController
         self::log('Status Found: ' . $query->count());
         foreach ($query->each() as $dayStatus) {
             self::log('Checking ==>' . $dayStatus);
-            if (! $dayStatus->areAllProjectStatusApproved() || $dayStatus->work_time < (8.5 * 3600)) {
+            if (! $dayStatus->areAllProjectStatusApproved()) {
                 self::log('Project Status not approved');
+                continue;
+            }
+            if ($dayStatus->work_time < (8.5 * 3600)) {
+                self::log($dayStatus->work_time . ': is less than 8:30 hours');
                 continue;
             }
             $msg = ' Auto approved based on working hours';
