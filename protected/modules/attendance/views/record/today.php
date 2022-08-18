@@ -56,7 +56,7 @@ foreach ($users->each() as $user) {
 			<tr align="center">
 			<td class="centertxt"><?php echo $user->user->id; ?></td>
 			<td class="centertxt"><?php echo $user->user->full_name; ?></td>
-			<td class="centertxt"><?= $user->profile->getWorkingHours();?></td>
+			<td class="centertxt"><?php echo ($user->profile->getWorkingHours())?$user->profile->getWorkingHours():'';?></td>
 			<td class="centertxt"><?php echo $user->getState(); ?></td>
 			<td class="centertxt"><?php echo ($user->in_time) ? date("H:i:s",$user->in_time) : ""; ?></td>
 			<td class="centertxt"><?php echo $user->user->department; ?></td>
