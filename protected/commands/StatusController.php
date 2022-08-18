@@ -93,22 +93,18 @@ class StatusController extends TConsoleController
                 self::log($dayStatus->work_time . ': is less than 8:30 hours=' . (8.5 * 3600));
                 continue;
             }
-            $msg = ' Auto approved based on working hours';
+            $msg = ' Auto approved/rejected based on working hours. ';
             $dayStatus->state_id = UserStatus::STATE_APPROVED;
 
-            $user = $dayStatus->createdBy;
-            if (! empty($user->profile)) {
-                $roaster = $user->profile->getCurrentRoaster(false);
-                if ($roaster && $roaster->is_on_site) {
-                    // DO Nothing
-                    $dayStatus->type_id = $roaster->is_on_site ? UserStatus::TYPE_WFH : UserStatus::TYPE_WFO;
-                    $msg .= '. Work from home';
-                }
+            if ($dayStatus->type_id == UserStatus::TYPE_WFH) {
+                // DO Nothing
+                $msg .= '. Work from home';
             }
+
             $present_time = $dayStatus->getTotalTime(true);
             if ($dayStatus->type_id == UserStatus::TYPE_WFO && $dayStatus->final_time > $present_time) {
                 $dayStatus->state_id = UserStatus::STATE_REJECTED;
-                $msg = $dayStatus->final_time . '=>Daily Status total Time is greater than actual present time : ' . $present_time . ' so rejected';
+                $msg .= $dayStatus->final_time . '=>Daily Status total Time is greater than actual present time : ' . $present_time . ' so rejected';
             }
             self::log($msg);
             $dayStatus->updateHistory($msg);
