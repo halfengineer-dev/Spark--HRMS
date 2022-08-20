@@ -3508,10 +3508,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getTranaferList()
     {
         $data = [];
-        $list = self::moduleList();
+        $list = Yii::$app->getModules();
 
         foreach ($list as $item) {
-            $className = $item['class'];
+
+            $className = is_object($item) ? get_class($item) : $item['class'];
+
             if (method_exists($className, 'transfer')) {
                 $data = array_merge($data, $className::transfer($this->id, null, false));
             }
