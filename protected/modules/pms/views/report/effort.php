@@ -92,6 +92,8 @@ $dates = array_keys($data['a']);
 
               <?php TActiveForm::end(); ?>
                <ul class="nav nav-tabs">
+				<li <?php if($duration == '1'){?> class="active" <?php }?>><a
+					href="<?=Url::to(['effort', 'id'=>$id, 'duration' => '1','company_id'=> $company_id])?>">Daily</a></li>               
 				<li <?php if($duration == '7'){?> class="active" <?php }?>><a
 					href="<?=Url::to(['effort', 'id'=>$id, 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
 				<li <?php if($duration == '30'){?> class="active" <?php }?>><a

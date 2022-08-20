@@ -52,6 +52,8 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public $avg_rate;
 
+    public $user_work_time;
+
     public $allowEmails = false;
 
     public function __toString()

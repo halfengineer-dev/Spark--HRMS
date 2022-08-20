@@ -78,7 +78,8 @@ class ReportController extends TController
                             'missing-release',
                             'missing-work',
                             'timer',
-                            'qa'
+                            'qa',
+                            'status'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -556,22 +557,69 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionEffort($id = null, $duration = "7", $company_id = null, $date = null, $client = null)
+    public function actionStatus($id = null, $company_id = null, $client = null)
+    {
+        $query = ProjectStatus::find()->alias('s')
+            ->joinWith('project as p')
+            ->joinWith('createdBy as c');
+
+        $query->andFilterWhere([
+            's.project_id' => $id
+        ]);
+        $query->select([
+            's.created_by_id',
+            's.project_id',
+            'SUM(s.work_time) as user_work_time'
+        ]);
+        $query->groupBy('created_by_id');
+        $query->orderBy('user_work_time DESC');
+        $data = [];
+        $dataTable = [];
+        $total = 0;
+        foreach ($query->each() as $status) {
+            $hours = (int) floor($status->user_work_time / 3600);
+            $total = $total + $hours;
+            $data[] = [
+                'name' => (string) $status->createdBy,
+                'y' => $hours
+            ];
+
+            $dataTable[(string) $status->createdBy] = $hours;
+        }
+        return $this->render('status', [
+            'id' => $id,
+            'data' => $data,
+            'dataTable' => $dataTable,
+            'company_id' => $company_id,
+            'client' => $client,
+            'total' => $total
+        ]);
+    }
+
+    public function actionEffort($id = null, $duration = 1, $company_id = null, $date = null, $client = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
         }
         $dates = [];
         $startTime = strtotime($date);
-        if ($duration == 7) {
-            for ($i = 12; $i > 0; $i --) {
+        if ($duration == 1) {
+            for ($i = 6; $i >= 0; $i --) {
                 $betDates = [];
                 $betDates[] = date('Y-m-d', strtotime(" -$i day", $startTime));
                 $betDates[] = date('Y-m-d', strtotime(" -$i day", $startTime));
                 $dates[] = $betDates;
             }
+        } elseif ($duration == 7) {
+            for ($i = 8; $i >= 0; $i --) {
+                $betDates = [];
+                $betDates[] = date('Y-m-d', strtotime(" -$i week", $startTime));
+                $j = $i - 1;
+                $betDates[] = date('Y-m-d', strtotime(" -$j week", $startTime));
+                $dates[] = $betDates;
+            }
         } elseif ($duration == 30) {
-            for ($i = 12; $i > 0; $i --) {
+            for ($i = 12; $i >= 0; $i --) {
                 $betDates = [];
                 $betDates[] = date('Y-m-d', strtotime(" -$i month", $startTime));
                 $j = $i - 1;
@@ -579,7 +627,7 @@ class ReportController extends TController
                 $dates[] = $betDates;
             }
         } else {
-            for ($i = 12; $i > 0; $i --) {
+            for ($i = 12; $i >= 0; $i --) {
                 $betDates = [];
                 $betDates[] = date('Y-m-d', strtotime(" -$i year", $startTime));
                 $j = $i - 1;
