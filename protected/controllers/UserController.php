@@ -552,21 +552,12 @@ class UserController extends TController
     {
         Yii::info('User Transfer action invoked');
         $user = $this->findModel($id);
-        $this->updateMenuItems($user);
 
         if (\Yii::$app->user->id == $user->id) {
             \Yii::$app->session->setFlash('user-action-error', 'You are not allowed to perform this operation.');
             return $this->goBack();
         }
-        $data = [];
-        $list = self::moduleList();
 
-        foreach ($list as $item) {
-            $className = $item['class'];
-            if (method_exists($className, 'transfer')) {
-                $data = array_merge($data, $className::transfer($id, null, $softdelete));
-            }
-        }
         $model = new UserTransferForm();
         $model->from_user = $id;
         if (Yii::$app->request->isAjax && $model->load(Yii::$app->request->post())) {
@@ -576,6 +567,8 @@ class UserController extends TController
         $post = Yii::$app->request->post();
 
         if ($model->load($post) && $model->validate()) {
+            $data = [];
+            $list = self::moduleList();
             foreach ($list as $item) {
                 $className = $item['class'];
                 if (method_exists($className, 'transfer')) {
@@ -597,6 +590,9 @@ class UserController extends TController
                 'id' => $id
             ]);
         }
+
+        $this->updateMenuItems($user);
+        $data = $user->getTranaferList();
         return $this->render('transfer', [
             'user' => $user,
             'data' => $data,
@@ -903,8 +899,8 @@ class UserController extends TController
                         'url' => [
                             '/employee/profile/view',
                             'id' => $model->id
-                        ],
-                        //'visible' => User::isAdmin() || User::hasDepartment('HR')
+                        ]
+                        // 'visible' => User::isAdmin() || User::hasDepartment('HR')
                     ];
                     $this->menu['changepassword'] = [
                         'label' => '<span class="glyphicon glyphicon-paste"></span>',

@@ -61,21 +61,29 @@ class Module extends TModule
      */
     public static function beforeDelete($user_id)
     {
-        Goal::deleteRelatedAll([
-            'manager_id' => $user_id
+        $query = Goal::find()->where([
+            'user_id' => $user_id,
+            'state_id' => Goal::STATE_DEFINED
         ]);
+
+        foreach ($query->each() as $goal) {
+            $goal->state_id = Goal::STATE_DELETED;
+            $goal->save();
+        }
     }
 
     public static function transfer($from_user_id, $to_user_id = null, $softdelete = false)
     {
         $data = [];
 
-        if ($softdelete) {
-            $query = Goal::find()->where([
-                'user_id' => $from_user_id,
-                'state_id' => Goal::STATE_DEFINED
-            ]);
+        $query = Goal::find()->where([
+            'user_id' => $from_user_id,
+            'state_id' => Goal::STATE_DEFINED
+        ]);
 
+        $data['review'] = $query->count();
+
+        if ($softdelete) {
             foreach ($query->each() as $goal) {
                 $goal->state_id = Goal::STATE_DELETED;
                 $goal->save();

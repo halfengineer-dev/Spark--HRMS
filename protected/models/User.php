@@ -3265,17 +3265,25 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             switch ($this->state_id) {
                 case self::STATE_DELETED:
                     {
-                        Yii::$app->response->redirect($this->getUrl('transfer', [
-                            'id' => $this->id,
-                            'softdelete' => true
-                        ]))
-                            ->send();
-                        return false;
+                        $list = $this->getTranaferList();
+                        $count = array_sum(array_values($list));
+                        if ($count) {
+                            Yii::$app->response->redirect($this->getUrl('transfer', [
+                                'id' => $this->id,
+                                'softdelete' => true
+                            ]))
+                                ->send();
+
+                            return false;
+                        }
+                        if (! (User::isAdmin() || User::hasDepartment('HR'))) {
+                            return false;
+                        }
                     }
                     break;
                 case self::STATE_ACTIVE:
-                    if (User::isAdmin() || User::hasDepartment('HR')) {
-                        return true;
+                    if (! (User::isAdmin() || User::hasDepartment('HR'))) {
+                        return false;
                     }
                     break;
             }
@@ -3495,5 +3503,19 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
         }
         return $file;
+    }
+
+    public function getTranaferList()
+    {
+        $data = [];
+        $list = self::moduleList();
+
+        foreach ($list as $item) {
+            $className = $item['class'];
+            if (method_exists($className, 'transfer')) {
+                $data = array_merge($data, $className::transfer($this->id, null, false));
+            }
+        }
+        return $data;
     }
 }

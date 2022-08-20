@@ -78,14 +78,6 @@ class Module extends TModule
         }
         $data['Request'] = $assigned->count();
 
-        $data = array_filter($data, function (&$item) {
-
-            if ($item == 0) {
-                return false;
-            }
-            return true;
-        });
-
         return $data;
     }
 }
