@@ -2460,10 +2460,10 @@ class Project extends \app\components\TActiveRecord
     public function getContext()
     {
         $per = $this->getPerformance();
-        if ($per >= 100) {
+        if ($per >= 80) {
             $context = 'progress-bar-success';
-        } elseif ($per >= 50 && $per < 100) {
-            $context = '';
+        } elseif ($per >= 50 && $per < 80) {
+            $context = 'progress-bar-warning';
         } else {
             $context = 'progress-bar-danger';
         }

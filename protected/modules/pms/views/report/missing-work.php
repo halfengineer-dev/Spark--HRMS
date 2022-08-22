@@ -1,15 +1,15 @@
 <?php
 use app\components\TActiveForm;
 use app\components\grid\TGridView;
-use app\models\User;
 use app\modules\company\models\Company;
-use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
-use yii\widgets\Pjax;
+use app\modules\pms\models\Platform;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheetItem;
-use app\modules\pms\models\Platform;
+use yii\bootstrap\Progress;
+use yii\helpers\ArrayHelper;
+use yii\helpers\Html;
 use yii\jui\DatePicker;
+use yii\widgets\Pjax;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Project */
@@ -193,12 +193,6 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'header' => '<a>Perf.</a>',
-                'value' => function ($data) {
-                    return $data->getPerformance();
-                }
-            ],
-            [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Total (Hrs)</a>',
                 'value' => function ($data) {
@@ -239,6 +233,33 @@ $form = TActiveForm::begin([
                         'state_id' => ReleaseSheetItem::STATE_PENDING
                     ])->one();
                     return $nextRelease ? $nextRelease->release_date : '';
+                }
+            ],
+            [
+                'attribute' => 'performance',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Progress::widget([
+                        'percent' => $model->performance,
+                        'barOptions' => [
+                            'class' => $model->getContext()
+                        ],
+                        'label' => $model->performance
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'progress_id',
+                'format' => 'raw',
+                'value' => function ($model) {
+
+                    return Progress::widget([
+                        'percent' => $model->progress,
+                        'barOptions' => [
+                            'class' => $model->getProgressContext()
+                        ],
+                        'label' => $model->progress
+                    ]);
                 }
             ],
             [
