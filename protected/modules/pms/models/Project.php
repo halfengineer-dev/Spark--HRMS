@@ -2449,7 +2449,7 @@ class Project extends \app\components\TActiveRecord
         $per = $this->progress;
         if ($per >= 100) {
             $context = 'progress-bar-success';
-        } elseif ($per >= 40 && $per < 100) {
+        } elseif ($per >= 40 && $per < 80) {
             $context = 'progress-bar-warning';
         } else {
             $context = 'progress-bar-danger';
