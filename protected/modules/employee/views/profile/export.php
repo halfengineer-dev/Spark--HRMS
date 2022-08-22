@@ -32,7 +32,7 @@ foreach ($models as $model) {
 		
 		<tr>
 			<td width="33.33%">Working Hours</td>
-			<td width="33.33%"><?php echo $model->currentRoaster->working_hours . ' Hours ';?>
+			<td width="33.33%"><?= (($model->currentRoaster)?$model->currentRoaster->working_hours:'') . ' Hours ';?>
 			</td>
 		
 		
@@ -48,6 +48,8 @@ foreach ($models as $model) {
 
     ?>
 		</td>
+		
+		
 		<tr>
 			<td width="33.33%">Reporting Manager</td>
 			<td width="33.33%"><?= $model->user->department->manager; ?></td>

@@ -640,7 +640,9 @@ class Request extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+        if (! $this->project->isActive()) {
+            return false;
+        }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             if ($old_state == self::STATE_CLOSED) {
