@@ -862,28 +862,10 @@ class UserController extends TController
                         'url' => [
                             'transfer',
                             'id' => $model->id,
-                            'softdelete' => true
                         ],
                         'visible' => User::isManager()
                     ];
-                    // $this->menu['add-access-card'] = array(
-                    // 'label' => '<span class="glyphicon glyphicon-plus"></span> Access Card',
-                    // 'title' => Yii::t('app', 'Add Access Card'),
-                    // 'url' => [
-                    // '/attendance/access-card/add',
-                    // 'id' => $model->id
-                    // ],
-                    // 'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan('1000')
-                    // );
-                    // $this->menu['add-goal'] = array(
-                    // 'label' => '<span class="glyphicon glyphicon-plus"></span> Goal',
-                    // 'title' => Yii::t('app', 'Add Goal'),
-                    // 'url' => [
-                    // '/review/goal/add',
-                    // 'id' => $model->id
-                    // ],
-                    // 'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan('1000')
-                    // );
+                
                     $this->menu['create-ticket'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span> Ticket',
                         'title' => Yii::t('app', 'Add Ticket'),
