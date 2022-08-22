@@ -483,6 +483,12 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (\Yii::$app instanceof yii\console\Application) {
             return true;
         }
+        if (! $this->project->isAllowed()) {
+            return false;
+        }
+        if (! $this->project->isActive()) {
+            return false;
+        }
         if (! User::isAdmin() && strtotime('+7 days', strtotime($this->created_on)) < time()) {
             // status is older than seven days.
             return false;

@@ -487,7 +487,12 @@ class Milestone extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+        if (! $this->project->isAllowed()) {
+            return false;
+        }
+        if (! $this->project->isActive()) {
+            return false;
+        }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
@@ -496,16 +501,8 @@ class Milestone extends \app\components\TActiveRecord
                         return false;
                     break;
                 case self::STATE_COMPLETED:
-                    $tasksCount = $this->getTask()
-                        ->andWhere([
-                        'in',
-                        'state_id',
-                        [
-                            Task::STATE_ASSIGNED,
-                            Task::STATE_INPROGRESS
-                        ]
-                    ])
-                        ->count();
+
+                    $tasksCount = $this->getPendingTasks()->count();
                     if ($tasksCount > 0) {
                         $this->addError('title', 'You cannot mark the milestone completed as there is Assigned/In-progress tasks there');
                         return false;

@@ -754,6 +754,14 @@ class Task extends \app\components\TActiveRecord
         if (\Yii::$app instanceof yii\console\Application || defined('MIGRATION_IN_PROGRESS')) {
             return true;
         }
+        
+        if (! $this->project->isAllowed()) {
+            return false;
+        }
+        if (! $this->project->isActive()) {
+            return false;
+        }
+        
         $this->updateActualTime();
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;

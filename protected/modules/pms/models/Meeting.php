@@ -385,7 +385,12 @@ class Meeting extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+        if (! $this->project->isAllowed()) {
+            return false;
+        }
+        if (! $this->project->isActive()) {
+            return false;
+        }
         return true;
     }
 
