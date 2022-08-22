@@ -158,7 +158,7 @@ echo TDashboard::widget([
             ])
         ],
         'status' => [
-            'label' => 'Team Ssatus',
+            'label' => 'Team Status',
             'url' => Url::toRoute([
                 'report/status',
                 'id' => $model->id
