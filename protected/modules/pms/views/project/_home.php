@@ -46,7 +46,7 @@ echo \app\components\TDetailView::widget([
         [
             'attribute' => 'client_id',
             'format' => 'raw',
-            'value' => $model->getRelatedDataLink('client_id', true) . $model->client->getRatingBadge(),
+            'value' => $model->getRelatedDataLink('client_id', true) . (($model->client) ? $model->client->getRatingBadge() : ''),
             'visible' => User::hasRole("Manager")
         ],
             
@@ -58,7 +58,7 @@ echo \app\components\TDetailView::widget([
             'format' => 'raw',
             'value' => $model->getProjectPlatformsList()
         ],
-        
+
         [
             'attribute' => 'priority_id',
             'format' => 'raw',
@@ -83,8 +83,7 @@ echo \app\components\TDetailView::widget([
             'attribute' => 'created_by_id',
             'format' => 'raw',
             'value' => $model->getRelatedDataLink('created_by_id')
-        ],
-
+        ]
     ]
 ])?>
 		</div>
