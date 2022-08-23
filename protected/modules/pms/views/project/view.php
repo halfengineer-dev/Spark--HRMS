@@ -27,7 +27,10 @@ $extra = '';
 if ($model->getProjectPlatforms()
     ->active()
     ->count()) {
-    $extra = ' Platforms:' . $model->getProjectPlatformsList();
+    $extra = '&nbsp;&nbsp;&nbsp;Platforms:' . $model->getProjectPlatformsList();
+    $extra .= '&nbsp;&nbsp;&nbsp;Billing:' . $model->getMilestones()
+        ->one()
+        ->getType();
 }
 echo BasePageHeader::widget([
     'model' => $model,
