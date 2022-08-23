@@ -118,7 +118,7 @@ class ReportController extends TController
     /**
      * Lists all Project Summary.
      */
-    public function actionIndex($company_id = null, $id = null, $platform_id = null, $priority_id = null)
+    public function actionIndex($company_id = null, $id = null, $platform_id = null, $priority_id = null, $manager_id = null, $milestone_type = null)
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -156,6 +156,15 @@ class ReportController extends TController
             't.priority_id' => $priority_id
         ]);
 
+        $dataProvider->query->andFilterWhere([
+            't.manager_id' => $manager_id
+        ]);
+
+        $dataProvider->query->joinWith('milestones as ml');
+        $dataProvider->query->andFilterWhere([
+            'ml.type_id' => $milestone_type
+        ]);
+
         if ($id != null) {
             $dataProvider->query->andWhere([
                 'in',
@@ -179,11 +188,13 @@ class ReportController extends TController
             'company_id' => $company_id,
             'client_id' => $id,
             'platform_id' => $platform_id,
-            'priority_id' => $priority_id
+            'priority_id' => $priority_id,
+            'manager_id' => $manager_id,
+            'milestone_type' => $milestone_type
         ]);
     }
 
-    public function actionHold($company_id = null, $id = null, $platform_id = null, $priority_id = null)
+    public function actionHold($company_id = null, $id = null, $platform_id = null, $priority_id = null, $manager_id = null, $milestone_type = null)
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -223,6 +234,16 @@ class ReportController extends TController
         $dataProvider->query->andFilterWhere([
             't.priority_id' => $priority_id
         ]);
+
+        $dataProvider->query->andFilterWhere([
+            't.manager_id' => $manager_id
+        ]);
+
+        $dataProvider->query->joinWith('milestones as ml');
+        $dataProvider->query->andFilterWhere([
+            'ml.type_id' => $milestone_type
+        ]);
+
         if ($id != null) {
             $dataProvider->query->andWhere([
                 'in',
@@ -246,14 +267,16 @@ class ReportController extends TController
             'company_id' => $company_id,
             'client_id' => $id,
             'platform_id' => $platform_id,
-            'priority_id' => $priority_id
+            'priority_id' => $priority_id,
+            'manager_id' => $manager_id,
+            'milestone_type' => $milestone_type
         ]);
     }
 
     /**
      * Lists all Project Summary.
      */
-    public function actionMissing($duration = "30", $company_id = null, $id = null, $platform_id = null)
+    public function actionMissing($duration = "30", $company_id = null, $id = null, $platform_id = null, $manager_id = null, $milestone_type = null)
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -295,6 +318,16 @@ class ReportController extends TController
                 Project::STATE_FAILED
             ]
         ]);
+
+        $dataProvider->query->andFilterWhere([
+            't.manager_id' => $manager_id
+        ]);
+
+        $dataProvider->query->joinWith('milestones as ml');
+        $dataProvider->query->andFilterWhere([
+            'ml.type_id' => $milestone_type
+        ]);
+
         $dataProvider->sort = [
             'defaultOrder' => [
                 'state_id' => SORT_ASC,
@@ -332,7 +365,9 @@ class ReportController extends TController
             'company_id' => $company_id,
             'client_id' => $id,
             'duration' => $duration,
-            'platform_id' => $platform_id
+            'platform_id' => $platform_id,
+            'manager_id' => $manager_id,
+            'milestone_type' => $milestone_type
         ]);
     }
 
@@ -1174,7 +1209,7 @@ class ReportController extends TController
     /**
      * Lists all Project Summary.
      */
-    public function actionMissingRelease($company_id = null, $id = null, $platform_id = null, $priority_id = null)
+    public function actionMissingRelease($company_id = null, $id = null, $platform_id = null, $priority_id = null, $manager_id = null, $milestone_type = null)
     {
         $query = ReleaseSheetItem::find()->alias('r')
             ->select('r.project_id')
@@ -1205,6 +1240,16 @@ class ReportController extends TController
         $dataProvider->query->andFilterWhere([
             't.priority_id' => $priority_id
         ]);
+
+        $dataProvider->query->andFilterWhere([
+            't.manager_id' => $manager_id
+        ]);
+
+        $dataProvider->query->joinWith('milestones as ml');
+        $dataProvider->query->andFilterWhere([
+            'ml.type_id' => $milestone_type
+        ]);
+
         $dataProvider->query->andWhere([
             'not in',
             't.state_id',
@@ -1252,14 +1297,16 @@ class ReportController extends TController
             'company_id' => $company_id,
             'client_id' => $id,
             'platform_id' => $platform_id,
-            'priority_id' => $priority_id
+            'priority_id' => $priority_id,
+            'manager_id' => $manager_id,
+            'milestone_type' => $milestone_type
         ]);
     }
 
     /**
      * Lists all Project Summary.
      */
-    public function actionMissingWork($date = null, $duration = "1", $company_id = null, $platform_id = null, $priority_id = null)
+    public function actionMissingWork($date = null, $duration = "1", $company_id = null, $platform_id = null, $priority_id = null, $manager_id = null, $milestone_type = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -1303,6 +1350,15 @@ class ReportController extends TController
         $dataProvider->query->andFilterWhere([
             't.priority_id' => $priority_id
         ]);
+
+        $dataProvider->query->andFilterWhere([
+            't.manager_id' => $manager_id
+        ]);
+
+        $dataProvider->query->joinWith('milestones as ml');
+        $dataProvider->query->andFilterWhere([
+            'ml.type_id' => $milestone_type
+        ]);
         $dataProvider->query->andWhere([
             'not in',
             't.state_id',
@@ -1343,7 +1399,9 @@ class ReportController extends TController
             'platform_id' => $platform_id,
             'priority_id' => $priority_id,
             'date' => $date,
-            'dateStart' => $dateStart
+            'dateStart' => $dateStart,
+            'manager_id' => $manager_id,
+            'milestone_type' => $milestone_type
         ]);
     }
 
