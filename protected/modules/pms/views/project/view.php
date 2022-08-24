@@ -101,7 +101,11 @@ echo BasePageHeader::widget([
                             'milestone/index',
                             'id' => $model->id
                         ]));
-
+                        $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
+                            ->count() . ']', Url::toRoute([
+                            '/qa/request/project',
+                            'id' => $model->id
+                        ]));
                         if (User::hasRankGreaterThan(9000)) {
 
                             if ($model->track_budget) {
@@ -116,11 +120,7 @@ echo BasePageHeader::widget([
                                     'agreement/index',
                                     'id' => $model->id
                                 ]));
-                                $this->context->addPanelUrl('Reports [' . $model->getProjectReports()
-                                    ->count() . ']', Url::toRoute([
-                                    'project-report/index',
-                                    'ProjectReport[project_id]' => $model->id
-                                ]));
+
                                 $this->context->addPanelUrl('Client Feedback [' . $model->getClientFeedbacks()
                                     ->count() . ']', Url::toRoute([
                                     'client-feedback/index',
@@ -131,14 +131,14 @@ echo BasePageHeader::widget([
                                     'client-status/index',
                                     'id' => $model->id
                                 ]));
+                                $this->context->addPanelUrl('Reports [' . $model->getProjectReports()
+                                    ->count() . ']', Url::toRoute([
+                                    'project-report/index',
+                                    'ProjectReport[project_id]' => $model->id
+                                ]));
                             }
                         }
 
-                        $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
-                            ->count() . ']', Url::toRoute([
-                            '/qa/request/project',
-                            'id' => $model->id
-                        ]));
                         $this->context->addPanelUrl('Project Status [' . $model->getProjectStatuses()
                             ->count() . ']', Url::toRoute([
                             'project-status/project',
@@ -156,13 +156,12 @@ echo BasePageHeader::widget([
                                 'id' => $model->id
                             ]));
                         }
-                        if (User::hasRankGreaterThan('1000')) {
-                            $this->context->addPanelUrl('Skills [' . $model->getSkillProjects()
-                                ->count() . ']', Url::toRoute([
-                                'skill-project/index',
-                                'id' => $model->id
-                            ]));
-                        }
+
+                        $this->context->addPanelUrl('Skills [' . $model->getSkillProjects()
+                            ->count() . ']', Url::toRoute([
+                            'skill-project/index',
+                            'id' => $model->id
+                        ]));
 
                         $this->context->addPanelUrl('Meetings [' . $model->getMeetingsCount() . ']', Url::toRoute([
                             '/pms/meeting/project/',
