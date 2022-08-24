@@ -29,8 +29,7 @@ if ($model->getProjectPlatforms()
     ->count()) {
     $extra = '&nbsp;&nbsp;&nbsp;Platforms:' . $model->getProjectPlatformsList();
     $m = $model->getMilestones()
-        ->one()
-        ->getType();
+        ->one();
     if ($m) {
         $extra .= '&nbsp;&nbsp;&nbsp;Billing:' . $m->getType();
     }
