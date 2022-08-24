@@ -245,6 +245,11 @@ class Project extends \app\components\TActiveRecord
         return $this->getTeamListQuery()->all();
     }
 
+    public function getProjectPlatformOptions()
+    {
+        return self::listData(Platform::find()->all(),'id','title');
+    }
+
     public function getPlatformsOptions()
     {
         return self::listData(Platform::find()->joinWith('project as p')

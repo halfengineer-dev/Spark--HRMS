@@ -35,6 +35,7 @@ class Project extends ProjectModel
                     'company_id',
                     'priority_id',
                     'progress_id',
+                    'platform',
                     'created_by_id'
                 ],
                 'integer'
@@ -87,7 +88,8 @@ class Project extends ProjectModel
             ->joinWith('createdBy as u')
             ->joinWith('type as ty')
             ->joinWith('company as c')
-            ->joinWith('manager as m');
+            ->joinWith('manager as m')
+            ->joinWith('projectPlatforms as pl');
         // if (! User::isAdmin()) {
         // $query->andWhere([
         // 'not in',
@@ -183,6 +185,11 @@ class Project extends ProjectModel
             'like',
             't.created_on',
             $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'pl.type_id',
+            $this->platform
         ]);
 
         return $dataProvider;

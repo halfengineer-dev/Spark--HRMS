@@ -32,9 +32,9 @@ use yii\widgets\Pjax;
                 }
             ],
             [
-                'attribute' => 'platform_id',
+                'attribute' => 'platform',
                 'format' => 'raw',
-                // 'filter' => isset($searchModel) ? $searchModel->getProjectPlatforms() : null,
+                'filter' => isset($searchModel) ? $searchModel->getProjectPlatformOptions() : null,
                 'value' => function ($data) {
                     return $data->getProjectPlatformsList();
                 }
