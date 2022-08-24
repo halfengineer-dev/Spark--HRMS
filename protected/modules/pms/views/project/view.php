@@ -28,9 +28,12 @@ if ($model->getProjectPlatforms()
     ->active()
     ->count()) {
     $extra = '&nbsp;&nbsp;&nbsp;Platforms:' . $model->getProjectPlatformsList();
-    $extra .= '&nbsp;&nbsp;&nbsp;Billing:' . $model->getMilestones()
+    $m = $model->getMilestones()
         ->one()
         ->getType();
+    if ($m) {
+        $extra .= '&nbsp;&nbsp;&nbsp;Billing:' . $m->getType();
+    }
 }
 echo BasePageHeader::widget([
     'model' => $model,
