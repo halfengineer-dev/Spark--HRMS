@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use app\modules\company\models\Company;
+use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Platform;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheetItem;
@@ -38,15 +39,11 @@ $form = TActiveForm::begin([
     'action' => [
         '/' . Yii::$app->controller->route
     ],
-    'method' => "GET",
-    'options' => [
-        'class' => 'row'
-    ]
+    'method' => "GET"
 ]);
 ?>
-     	<div class="col-sm-2">
-					<div class="">
-
+<div class="row p-2">
+					<div class="col-sm-3">
 						<label>Start Date&nbsp;&nbsp;</label> <br>
             <?php
 
@@ -67,10 +64,9 @@ $form = TActiveForm::begin([
                 ]
             ]);
             ?>
-           </div>
 				</div>
-				<div class="col-sm-2">
-					<label>Duration</label>
+					<div class="col-sm-3">
+						<label>Duration</label>
             <?php
             echo Html::dropDownList('duration', Html::encode($duration), [
                 1 => '1',
@@ -83,8 +79,31 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
-				<div class="col-sm-2">
-					<label>Company</label>
+				</div>
+
+				<div class="row p-2">
+					<div class="col">
+						<label>Milestone Type</label>
+            <?php
+            echo Html::dropDownList('milestone_type', Html::encode($milestone_type), (Milestone::getTypeOptions()), [
+                'prompt' => '---Select Milestone Type---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+					<div class="col">
+						<label>Manager</label>
+            <?php
+            echo Html::dropDownList('manager_id', Html::encode($manager_id), (Project::getManagerOptions()), [
+                'prompt' => '---Select Manager---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+					<div class="col">
+						<label>Company</label>
             <?php
             echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
                 'prompt' => '---Select Company---',
@@ -94,8 +113,8 @@ $form = TActiveForm::begin([
             ?>
         </div>
 
-				<div class="col-sm-2">
-					<label>Platform</label>
+					<div class="col">
+						<label>Platform</label>
             <?php
             echo Html::dropDownList('platform_id', Html::encode($platform_id), ArrayHelper::map(Platform::findActive()->all(), 'id', 'title'), [
                 'prompt' => '---Select Platform---',
@@ -104,8 +123,8 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
-				<div class="col-sm-2">
-					<label>Priority</label>
+					<div class="col">
+						<label>Priority</label>
             <?php
             echo Html::dropDownList('priority_id', Html::encode($priority_id), Project::getPriorityOptions(), [
                 'prompt' => '---Select Priority---',
@@ -114,6 +133,7 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
+				</div>
 <?php TActiveForm::end(); ?>
   
 </div>
