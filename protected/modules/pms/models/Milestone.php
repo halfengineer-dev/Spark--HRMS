@@ -490,7 +490,7 @@ class Milestone extends \app\components\TActiveRecord
         if (! $this->project->isAllowed()) {
             return false;
         }
-        if (! $this->project->isActive()) {
+        if (! User::isAdmin() && ! $this->project->isActive()) {
             return false;
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
@@ -507,11 +507,9 @@ class Milestone extends \app\components\TActiveRecord
                         $this->addError('title', 'You cannot mark the milestone completed as there is Assigned/In-progress tasks there');
                         return false;
                     }
-                    if ($this->getInvoices()->count() == 0) {
-                        Yii::$app->response->redirect([
-                            'pms/invoice/add',
-                            'm' => $this->id
-                        ])->send();
+                    if (! User::isAdmin() && $this->getInvoices()->count() == 0) {
+                        $this->addError('title', 'You cannot mark the milestone completed unless payment is made.');
+
                         return false;
                     }
                 case self::STATE_INCOMPLETE:
