@@ -43,7 +43,7 @@ use app\models\User;
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('platform_id');
+                return $data->platformBadge;
                 }
             ],
             [
