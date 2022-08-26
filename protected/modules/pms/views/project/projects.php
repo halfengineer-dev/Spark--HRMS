@@ -46,15 +46,28 @@ use yii\bootstrap\Progress;
                 'attribute' => 'progress_id',
                 'format' => 'raw',
                 'value' => function ($model) {
-                
-                return Progress::widget([
-                    'percent' => $model->progress,
-                    'barOptions' => [
-                        'class' => $model->getProgressContext()
-                    ]
-                ]);
+
+                    return Progress::widget([
+                        'percent' => $model->progress,
+                        'barOptions' => [
+                            'class' => $model->getProgressContext()
+                        ]
+                    ]);
                 }
-                ],
+            ],
+            [
+                'attribute' => 'performance',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Progress::widget([
+                        'percent' => $model->performance,
+                        'barOptions' => [
+                            'class' => $model->getContext()
+                        ],
+                        'label' => $model->performance
+                    ]);
+                }
+            ],
             'planned_end_date:date'
         ]
     ]);
