@@ -284,33 +284,31 @@ class ProfileController extends TConsoleController
         self::log('Users Found: ' . $users->count());
         foreach ($users->each() as $user) {
             self::log($user->id . ':User: ' . $user);
-            $absent_count = 0;
+            $absent = [];
             $records = $user->getAttendanceRecordsUser()
-                ->andWhere([
-                'not in',
-                'DAYNAME(day)',
-                [
-                    'Saturday',
-                    'Sunday'
-                ]
-            ])
                 ->orderBy('id DESC')
                 ->limit($days);
             self::log($user->id . ':User: getAttendanceRecordsUser :' . $records->count());
             foreach ($records->each() as $record) {
                 self::log($user->id . ':User: AttendanceRecordsUser :' . $record);
+
+                if ($record->isWeekend()) {
+                    continue;
+                }
                 if ($record->state_id == Record::STATE_ABSENT) {
-                    $absent_count ++;
+                    $absent[] = $record;
+                    ;
                 } // set counter to 0 if Present
                 else if ($record->state_id == Record::STATE_PRESENT) {
-                    $absent_count = 0;
+                    $absent = [];
                     break;
                 }
             }
+            $absent_count = count($absent);
             self::log('Absent Counts: ' . $absent_count);
             if ($absent_count >= 3) {
                 $user->state_id = User::STATE_BANNED;
-                $user->updateHistory('Auto Ban after 3 days');
+                $user->updateHistory('Auto Ban after 3 days' . implode(',', $absent));
                 $user->save();
             }
         }
