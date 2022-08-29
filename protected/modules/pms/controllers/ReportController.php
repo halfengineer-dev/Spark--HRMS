@@ -1389,7 +1389,7 @@ class ReportController extends TController
             ]
         ];
 
-        $dataProvider->pagination->pageSize = 100;
+        $dataProvider->pagination = false;
 
         return $this->render('missing-work', [
             'searchModel' => $searchModel,

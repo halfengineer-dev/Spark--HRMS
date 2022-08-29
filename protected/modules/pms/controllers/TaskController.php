@@ -409,7 +409,7 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id, $m = null, $ticket_id = null, $permission_id = null, $type = 2)
+    public function actionAdd($id, $m = null, $ticket_id = null, $permission_id = null, $type = 1)
     {
         $model = new Task();
         $model->loadDefaultValues();
