@@ -99,4 +99,4 @@ if (Yii::$app->hasModule('deployer')) {
     cmd($application, '/deployer/project/env-check');
 }
 
-cmd($application, 'user/clear-history');
+cmd($application, 'clear/history');

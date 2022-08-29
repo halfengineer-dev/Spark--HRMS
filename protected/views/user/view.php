@@ -45,7 +45,7 @@ if (is_null($model->profile)) {
                   <?php
                 $this->context->startPanel();
 
-                if (User::isAdmin() || User::hasRankGreaterThan(9000)) {
+                if (User::isAdmin() || User::hasRankGreaterThan(9000) || User::hasAccess(5000, 'HR')) {
                     $this->context->addPanelUrl('Performance ', Url::toRoute([
                         'user/summary',
                         'id' => $model->id
