@@ -530,6 +530,8 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_meeting` (
   `room_id` int(11) NOT NULL,
   `priority_id` int(11) NOT NULL DEFAULT '0',
   `client_id` int(11) DEFAULT NULL,
+  `start_date` datetime DEFAULT NULL,
+  `end_date` datetime DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime DEFAULT NULL,

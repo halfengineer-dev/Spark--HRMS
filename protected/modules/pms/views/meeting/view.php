@@ -69,6 +69,9 @@ echo \app\components\PageHeader::widget([
                 'attribute' => 'client_id',
                 'value' => $model->getMeeting()
             ],
+            'start_date',
+            'end_date',
+            'actualTime',
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
