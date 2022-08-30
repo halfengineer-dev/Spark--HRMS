@@ -205,7 +205,10 @@ class TicketController extends TController
             'type_id' => $model->helpdesk->type->id,
             'u.state_id' => User::STATE_ACTIVE
         ]);
-
+        $dataProvider->query->orWhere([
+            'type_id' => $model->helpdesk->type->subDepartments->id,
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
         $this->updateMenuItems();
         return $this->render('reassign', [
             'model' => $model,
