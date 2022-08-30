@@ -1138,6 +1138,12 @@ class Ticket extends \app\components\TActiveRecord
         return false;
     }
 
+    public function getSubdeparments()
+    {
+        $dept_id = $this->helpdesk->type;
+        return $dept_id->getSubDepartmentsIds();
+    }
+
     public function isDelayed()
     {
         $now = strtotime(date('Y-m-d'));
