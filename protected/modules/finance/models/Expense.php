@@ -15,9 +15,7 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
-use app\modules\finance\models\Transaction;
 use yii\helpers\VarDumper;
-use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_finance_expense".
@@ -34,6 +32,9 @@ use yii\helpers\ArrayHelper;
  * @property string $check_no
  * @property integer vendor_id
  * @property integer $recurring_type_id
+ * @property string $invoice_no
+ * @property string $billing_date
+ * @property string $customer_account
  * @property integer $type_id
  * @property integer $state_id
  * @property string $description
@@ -223,6 +224,7 @@ class Expense extends \app\components\TActiveRecord
                     'day',
                     'due_date',
                     'created_on',
+                    'billing_date',
                     'sum'
                 ],
                 'safe'
@@ -240,6 +242,14 @@ class Expense extends \app\components\TActiveRecord
                 ],
                 'string',
                 'max' => 255
+            ],
+            [
+                [
+                    'invoice_no',
+                    'customer_account'
+                ],
+                'string',
+                'max' => 64
             ],
             [
                 [
@@ -472,7 +482,14 @@ class Expense extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_PAID:
+                    $this->billing_date = date("Y-m-d");
+                    break;
+            }
+        }
 
         return true;
     }

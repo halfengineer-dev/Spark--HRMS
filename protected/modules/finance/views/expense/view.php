@@ -55,11 +55,14 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'value' => ($model->check_file != null) ? File::findByKey($model->check_file)->linkify() : ""
                 ],
                 'check_no',
+                'invoice_no',
+                'billing_date',
+                'customer_account',
                 [
                     'attribute' => 'recurring_type_id',
                     'format' => 'raw',
                     'value' => function ($data) {
-                    return $data->getRecurringTypeTitle('recurring_type_id');
+                        return $data->getRecurringTypeTitle('recurring_type_id');
                     }
                 ],
                 [
