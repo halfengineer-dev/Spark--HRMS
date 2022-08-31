@@ -41,6 +41,7 @@ use app\models\File;
             ],
             'day:date',
             'due_date:date',
+            'invoice_no',
             [
                 'attribute' => 'check_id',
                 'format' => 'raw',
