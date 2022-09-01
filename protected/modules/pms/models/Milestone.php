@@ -310,7 +310,7 @@ class Milestone extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getTask()
+    public function getTasks()
     {
         return $this->hasMany(Task::className(), [
             'milestone_id' => 'id'
@@ -380,9 +380,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public function getPendingTasks()
     {
-        return $this->hasMany(Task::className(), [
-            'milestone_id' => 'id'
-        ])->andWhere([
+        return $this->getTasks()->andWhere([
             'in',
             'state_id',
             [
@@ -501,9 +499,13 @@ class Milestone extends \app\components\TActiveRecord
                         return false;
                     break;
                 case self::STATE_COMPLETED:
-
+                    if ($this->getNextActive()->count() > 0) {
+                        $next = $this->getNextActive()->one();
+                        $this->moveActiveTasks($next);
+                    }
                     $tasksCount = $this->getPendingTasks()->count();
                     if ($tasksCount > 0) {
+
                         $this->addError('title', 'You cannot mark the milestone completed as there is Assigned/In-progress tasks there');
                         return false;
                     }
@@ -794,7 +796,29 @@ class Milestone extends \app\components\TActiveRecord
     }
 
     public function getMilestones()
-    {}
+    {
+        return $this->hasMany(self::className(), [
+            'project_id' => 'project_id'
+        ]);
+    }
+
+    public function getNextActive()
+    {
+        return $this->getMilestones()
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                self::STATE_ONGOING
+            ]
+        ])
+            ->andWhere([
+            '>',
+            'code',
+            $this->code
+        ])
+            ->orderBy('ASC DESC');
+    }
 
     public function validateTime($attribute, $params)
     {
@@ -841,7 +865,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public function isActive()
     {
-        return ($this->state_id == $this::STATE_ONGOING);
+        return ($this->state_id == self::STATE_ONGOING);
     }
 
     public function updateActualTime()
@@ -876,5 +900,15 @@ class Milestone extends \app\components\TActiveRecord
         $paid = Invoice::getTotalAmount($queryPaid);
 
         return 'Invoices => Total:' . $total . ' => Paid:' . $paid;
+    }
+
+    public function moveActiveTasks($next)
+    {
+        foreach ($this->getPendingTasks()->each() as $task) {
+            $task->milestone_id = $next->id;
+            $task->updateAttributes([
+                'milestone_id'
+            ]);
+        }
     }
 }
