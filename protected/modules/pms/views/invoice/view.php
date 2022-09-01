@@ -113,7 +113,7 @@ echo UserAction::widget([
             '/payment',
             'a' => $model->amount,
             'c' => $model->currency . '',
-            'd' => str_replace(':', ' ', $model)
+            'd' => preg_replace('/[^A-Za-z0-9\-]/', '', $model)
         ]);
         echo Html::a($link, $link);
 
