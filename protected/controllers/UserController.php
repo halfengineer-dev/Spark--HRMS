@@ -82,7 +82,8 @@ class UserController extends TController
                             'add',
                             'update',
                             'transfer',
-                            'create-ticket'
+                            'create-ticket',
+                            'summary'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -876,7 +877,7 @@ class UserController extends TController
                         'visible' => (User::isAdmin() || User::hasDepartment('HR'))
                     ];
                     $this->menu['employee/profile/view'] = [
-                        'label' => '<span class="glyphicon glyphicon-eye-open"></span> Profile',
+                        'label' => '<span class="glyphicon glyphicon-eye-open"></span> Employee Profile',
                         'title' => Yii::t('app', 'View Profile'),
                         'url' => [
                             '/employee/profile/view',

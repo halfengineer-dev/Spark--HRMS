@@ -185,7 +185,7 @@ class TicketController extends TController
     public function actionReassign($id, $assign_to_id = null)
     {
         $model = $this->findModel($id);
-
+        $sub_dept_ids = $model->getSubdeparments();
         if ($assign_to_id) {
             $model->assign_to_id = $assign_to_id;
             $model->state_id = Ticket::STATE_ASSIGNED;
@@ -204,6 +204,18 @@ class TicketController extends TController
         $dataProvider->query->andWhere([
             'type_id' => $model->helpdesk->type->id,
             'u.state_id' => User::STATE_ACTIVE
+        ]);
+
+        $dataProvider->query->orWhere([
+            'and',
+            [
+                'in',
+                'type_id',
+                $sub_dept_ids
+            ],
+            [
+                'u.state_id' => User::STATE_ACTIVE
+            ]
         ]);
 
         $this->updateMenuItems();

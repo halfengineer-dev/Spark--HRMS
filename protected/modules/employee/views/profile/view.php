@@ -184,7 +184,7 @@ if (User::hasAccess(5000, 'HR')) {
     $this->context->addPanel('Awards', 'activeAwards', 'Award', $model, null, false);
 }
 $this->context->addPanel('Banks', 'banks', 'Bank', $model /* ,null,true */);
-if (User::hasAccess(5000, 'HR')) {
+if (User::hasAccess(1000, 'HR')) {
     $this->context->addPanel('Bonds', 'bonds', 'Bond', $model /* ,null,true */);
 } else {
     $this->context->addPanel('Bonds', 'bonds', 'Bond', $model, null, false);

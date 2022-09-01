@@ -36,9 +36,9 @@ $form = TActiveForm::begin([
       <?php echo $form->field($model, 'recurring_type_id')->dropDownList($model->getRecurringTypeOptions()) ?>
       <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>	
       <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions())  ?>	
-      <?php if(User::isAdmin()){?>
-      		 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
-      <?php }?>		
+      	<?php echo $form->field($model, 'invoice_no')->textInput() ?>
+      	<?php echo $form->field($model, 'billing_date')->textInput() ?>	
+      	<?php echo $form->field($model, 'customer_account')->textInput() ?>	
    </div>
 	<div class="col-md-3">
 	      <?php echo $form->field($model, 'currency_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
@@ -76,6 +76,9 @@ $form = TActiveForm::begin([
             'autocomplete' => 'off'
         ]
     ])?>
+    <?php if(User::isAdmin()){?>
+      		 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
+      <?php }?>	
           <?php echo $form->field($model, 'check_id')->radioList($model->getCheckOptions(), ['prompt' => '']) ?>
     
        </div>

@@ -47,6 +47,9 @@ Pjax::begin([
                     return $data->getPriority();
                 }
             ],
+            'start_date',
+            'end_date',
+            'actualTime',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

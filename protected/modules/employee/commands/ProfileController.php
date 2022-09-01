@@ -297,7 +297,6 @@ class ProfileController extends TConsoleController
                 }
                 if ($record->state_id == Record::STATE_ABSENT) {
                     $absent[] = $record;
-                    ;
                 } // set counter to 0 if Present
                 else if ($record->state_id == Record::STATE_PRESENT) {
                     $absent = [];

@@ -38,7 +38,8 @@ class Expense extends ExpenseModel
                     'currency_id',
                     'type_id',
                     'created_by_id',
-                    'company_id',
+                    'invoice_no',
+                    'company_id'
                 ],
                 'string'
             ],
@@ -169,6 +170,11 @@ class Expense extends ExpenseModel
             'like',
             'cb.full_name',
             $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'e.invoice_no',
+            $this->invoice_no
         ]);
 
         return $dataProvider;

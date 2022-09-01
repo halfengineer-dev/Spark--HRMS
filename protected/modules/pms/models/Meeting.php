@@ -27,6 +27,8 @@ use Yii;
  * @property integer $room_id
  * @property integer $priority_id
  * @property integer $client_id
+ * @property string $start_date
+ * @property string $end_date
  * @property integer $state_id
  * @property integer $type_id
  * @property string $created_on
@@ -118,6 +120,8 @@ class Meeting extends \app\components\TActiveRecord
 
     const STATE_ESCALATED = 4;
 
+    const STATE_INPROGRESS = 5;
+
     const TYPE_REVIEW = 0;
 
     const TYPE_PLANNING = 1;
@@ -129,6 +133,7 @@ class Meeting extends \app\components\TActiveRecord
         return [
             self::STATE_NEW => "New",
             self::STATE_SCHEDULED => "Scheduled",
+            self::STATE_INPROGRESS => "In-Progress",
             self::STATE_COMPLETED => "Completed",
             self::STATE_CANCELLED => "Cancelled",
             self::STATE_ESCALATED => "Escalated"
@@ -146,6 +151,7 @@ class Meeting extends \app\components\TActiveRecord
         $list = [
             self::STATE_NEW => "secondary",
             self::STATE_SCHEDULED => "success",
+            self::STATE_INPROGRESS => "primary",
             self::STATE_COMPLETED => "info",
             self::STATE_CANCELLED => "danger",
             self::STATE_ESCALATED => "danger"
@@ -160,6 +166,7 @@ class Meeting extends \app\components\TActiveRecord
         return [
             self::STATE_NEW => "New",
             self::STATE_SCHEDULED => "Scheduled",
+            self::STATE_INPROGRESS => "In-Progress",
             self::STATE_COMPLETED => "Completed",
             self::STATE_CANCELLED => "Cancelled",
             self::STATE_ESCALATED => "Escalated"
@@ -242,6 +249,8 @@ class Meeting extends \app\components\TActiveRecord
             [
                 [
                     'date',
+                    'start_date',
+                    'end_date',
                     'created_on',
                     'client_id'
                 ],
@@ -314,6 +323,8 @@ class Meeting extends \app\components\TActiveRecord
             'room_id' => Yii::t('app', 'Room'),
             'priority_id' => Yii::t('app', 'Priority'),
             'client_id' => Yii::t('app', 'Client'),
+            'start_date' => Yii::t('app', 'Start Date'),
+            'end_date' => Yii::t('app', 'End Date'),
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -371,6 +382,15 @@ class Meeting extends \app\components\TActiveRecord
         return $relations;
     }
 
+    public function getActualTime()
+    {
+        if ($this->state_id == self::STATE_COMPLETED) {
+            $meeting_time = abs(strtotime($this->end_date) - strtotime($this->start_date));
+            return Yii::$app->formatter->asHours($meeting_time);
+        }
+        return null;
+    }
+
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -391,6 +411,20 @@ class Meeting extends \app\components\TActiveRecord
         if (! $this->project->isActive()) {
             return false;
         }
+
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+
+            switch ($this->state_id) {
+                case self::STATE_INPROGRESS:
+                    $this->start_date = date("Y-m-d H:i:s");
+                    break;
+                case self::STATE_COMPLETED:
+                    $this->end_date = date("Y-m-d H:i:s");
+                    break;
+            }
+        }
+
         return true;
     }
 
