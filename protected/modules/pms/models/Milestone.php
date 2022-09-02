@@ -57,7 +57,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Milestone-' . $this->code . ':' . $this->title;
+        return 'Milestone-' . $this->code . ':' . $this->title . '=>' . $this->getFunded();
     }
 
     public static function getStateOptions()
@@ -359,6 +359,12 @@ class Milestone extends \app\components\TActiveRecord
         ];
     }
 
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
     public static function getIsFundedOptions()
     {
         return [
@@ -367,10 +373,10 @@ class Milestone extends \app\components\TActiveRecord
         ];
     }
 
-    public function getType()
+    public function getFunded()
     {
-        $list = self::getTypeOptions();
-        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+        $list = self::getIsFundedOptions();
+        return isset($list[$this->is_funded]) ? $list[$this->is_funded] : 'Not Defined';
     }
 
     public static function getProjectOptions()
