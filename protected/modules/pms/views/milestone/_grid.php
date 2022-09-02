@@ -51,7 +51,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'Total Tasks',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getTask()->count();
+                    return $data->getTasks()->count();
                 }
             ],
             [
