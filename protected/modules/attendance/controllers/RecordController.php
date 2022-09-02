@@ -763,8 +763,18 @@ class RecordController extends TController
         $subQuery = User::find()->alias('u')
             ->joinWith('profile as p')
             ->andWhere([
-            'u.state_id' => User::STATE_ACTIVE,
-            'p.company_id' => $company_id
+            'and',
+            [
+                'in',
+                'u.state_id',
+                [
+                    User::STATE_ACTIVE,
+                    User::STATE_BANNED
+                ]
+            ],
+            [
+                'p.company_id' => $company_id
+            ]
         ])
             ->andWhere([
             'not in',
