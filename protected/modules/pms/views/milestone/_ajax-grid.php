@@ -80,7 +80,7 @@ if (! empty($menu))
                             'format' => 'raw',
                             'visible' => User::hasRankGreaterThan(9000),
                             'value' => function ($data) {
-                                return \Yii::$app->formatter->asHours($data->getTask()
+                                return \Yii::$app->formatter->asHours($data->getTasks()
                                     ->sum('actual_time'));
                             }
                         ],
@@ -91,17 +91,17 @@ if (! empty($menu))
                             'attribute' => 'Total Tasks',
                             'format' => 'raw',
                             'value' => function ($data) {
-                                return $data->getTask()->count();
+                                return $data->getTasks()->count();
                             }
                         ],
-                       /*
+
                         [
                             'attribute' => 'Pending Tasks',
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getPendingTasks()->count();
                             }
-                        ],*/
+                        ],
                         [
                             'attribute' => 'amountCurrency',
                             'format' => 'raw',
