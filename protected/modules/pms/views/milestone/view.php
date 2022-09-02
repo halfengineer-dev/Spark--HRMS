@@ -128,7 +128,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanelUrl('Tasks [' . $model->getTask()
+$this->context->addPanelUrl('Tasks [' . $model->getTasks()
     ->count() . ']', Url::toRoute([
     '/pms/milestone/tasks',
     'id' => $model->id
