@@ -817,7 +817,7 @@ class Milestone extends \app\components\TActiveRecord
             'code',
             $this->code
         ])
-            ->orderBy('ASC DESC');
+            ->orderBy('code DESC');
     }
 
     public function validateTime($attribute, $params)
