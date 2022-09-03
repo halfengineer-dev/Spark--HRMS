@@ -76,18 +76,19 @@ if (! empty($menu))
                             'attribute' => 'estimated_time'
                         ],
                         [
+                            'class' => 'app\components\grid\TSumColumn',
                             'label' => 'Actual Time',
                             'format' => 'raw',
                             'visible' => User::hasRankGreaterThan(9000),
                             'value' => function ($data) {
-                                return \Yii::$app->formatter->asHours($data->getTasks()
-                                    ->sum('actual_time'));
+                                return $data->getTasks()->sum('actual_time');
                             }
                         ],
                         'planned_end_date:date',
                         'actual_start_date:datetime',
                         'actual_end_date:datetime',
                         [
+                            'class' => 'app\components\grid\TSumColumn',
                             'attribute' => 'Total Tasks',
                             'format' => 'raw',
                             'value' => function ($data) {
@@ -96,6 +97,7 @@ if (! empty($menu))
                         ],
 
                         [
+                            'class' => 'app\components\grid\TSumColumn',
                             'attribute' => 'Pending Tasks',
                             'format' => 'raw',
                             'value' => function ($data) {
