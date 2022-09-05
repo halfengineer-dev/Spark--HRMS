@@ -18,7 +18,7 @@ echo $project->title;
 ?></b>
 	</p>
 	<p>
-		<b><?php echo $project->url;?></b>
+		<b><?php echo $project->getAbsoluteUrl();?></b>
 	</p>
 	<p>
 		<b>Purpose of the application: <br></b>
