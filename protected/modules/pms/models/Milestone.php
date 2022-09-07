@@ -876,7 +876,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public function updateActualTime()
     {
-        $this->actual_time = (int) $this->getTask()->sum('actual_time');
+        $this->actual_time = (int) $this->getTasks()->sum('actual_time');
         self::log($this . ': time: ' . $this->actual_time);
         $this->updateAttributes([
             'actual_time'
