@@ -88,8 +88,8 @@ class Project extends ProjectModel
             ->joinWith('createdBy as u')
             ->joinWith('type as ty')
             ->joinWith('company as c')
-            ->joinWith('manager as m')
-            ->joinWith('projectPlatforms as pl');
+            ->joinWith('manager as m');
+        // ->joinWith('projectPlatforms as pl');
         // if (! User::isAdmin()) {
         // $query->andWhere([
         // 'not in',
