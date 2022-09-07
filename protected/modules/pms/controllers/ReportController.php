@@ -141,13 +141,15 @@ class ReportController extends TController
 
         $dataProvider->pagination = false;
 
-        $dataProvider->query->joinWith('projectPlatforms as pl');
-        $dataProvider->query->andFilterWhere([
-            'pl.type_id' => $platform_id
-        ]);
-        $dataProvider->query->andFilterWhere([
-            'pl.state_id' => ProjectPlatform::STATE_ACTIVE
-        ]);
+        if ($platform_id) {
+            $dataProvider->query->joinWith('projectPlatforms as pl');
+            $dataProvider->query->andFilterWhere([
+                'pl.type_id' => $platform_id
+            ]);
+            $dataProvider->query->andFilterWhere([
+                'pl.state_id' => ProjectPlatform::STATE_ACTIVE
+            ]);
+        }
         $dataProvider->query->andFilterWhere([
             't.company_id' => $company_id
         ]);
@@ -219,14 +221,15 @@ class ReportController extends TController
         ];
 
         $dataProvider->pagination = false;
-
-        $dataProvider->query->joinWith('projectPlatforms as pl');
-        $dataProvider->query->andFilterWhere([
-            'pl.type_id' => $platform_id
-        ]);
-        $dataProvider->query->andFilterWhere([
-            'pl.state_id' => ProjectPlatform::STATE_ACTIVE
-        ]);
+        if ($platform_id) {
+            $dataProvider->query->joinWith('projectPlatforms as pl');
+            $dataProvider->query->andFilterWhere([
+                'pl.type_id' => $platform_id
+            ]);
+            $dataProvider->query->andFilterWhere([
+                'pl.state_id' => ProjectPlatform::STATE_ACTIVE
+            ]);
+        }
         $dataProvider->query->andFilterWhere([
             't.company_id' => $company_id
         ]);
@@ -1239,13 +1242,15 @@ class ReportController extends TController
         $searchModel = new ProjectSearch();
 
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $dataProvider->query->joinWith('projectPlatforms as pl');
-        $dataProvider->query->andFilterWhere([
-            'pl.type_id' => $platform_id
-        ]);
-        $dataProvider->query->andFilterWhere([
-            'pl.state_id' => ProjectPlatform::STATE_ACTIVE
-        ]);
+        if ($platform_id) {
+            $dataProvider->query->joinWith('projectPlatforms as pl');
+            $dataProvider->query->andFilterWhere([
+                'pl.type_id' => $platform_id
+            ]);
+            $dataProvider->query->andFilterWhere([
+                'pl.state_id' => ProjectPlatform::STATE_ACTIVE
+            ]);
+        }
         $dataProvider->query->andFilterWhere([
             't.company_id' => $company_id
         ]);
