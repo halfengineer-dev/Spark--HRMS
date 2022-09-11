@@ -259,7 +259,14 @@ class ProfileController extends TConsoleController
      */
     public function actionAutoBan($days = 7)
     {
-        $users = User::findActive();
+        $users = User::find()->andWhere([
+            'in',
+            'state_id',
+            [
+                User::STATE_ACTIVE,
+                User::STATE_BANNED
+            ]
+        ]);
         if (! empty($this->emplyee)) {
             $users->andWhere([
                 'in',
