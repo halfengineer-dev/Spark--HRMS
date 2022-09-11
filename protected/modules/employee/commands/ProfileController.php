@@ -312,6 +312,7 @@ class ProfileController extends TConsoleController
             } else if ($user->state_id == User::STATE_BANNED) {
                 $user->state_id = User::STATE_ACTIVE;
                 $user->updateHistory('Auto active ' . implode(',', $absent));
+                self::log('Auto active done');
                 $user->save();
             }
         }
