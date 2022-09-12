@@ -312,10 +312,12 @@ class ProfileController extends TConsoleController
             }
             $absent_count = count($absent);
             self::log('Absent Counts: ' . $absent_count);
-            if ($absent_count >= 3 && $user->state_id != User::STATE_BANNED) {
-                $user->state_id = User::STATE_BANNED;
-                $user->updateHistory('Auto Ban after 3 days' . implode(',', $absent));
-                $user->save();
+            if ($absent_count >= 3) {
+                if ($user->state_id != User::STATE_BANNED) {
+                    $user->state_id = User::STATE_BANNED;
+                    $user->updateHistory('Auto Ban after 3 days' . implode(',', $absent));
+                    $user->save();
+                }
             } else if ($user->state_id == User::STATE_BANNED) {
                 $user->state_id = User::STATE_ACTIVE;
                 $user->updateHistory('Auto active ' . implode(',', $absent));
