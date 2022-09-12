@@ -693,14 +693,9 @@ class Milestone extends \app\components\TActiveRecord
         return $total;
     }
 
-    public static function getTotalEstimatedTime($query)
+    public function getTotalActualTime()
     {
-        $total = 0;
-        foreach ($query->each() as $result) {
-
-            $total += $result->estimated_time;
-        }
-        return $total;
+        return round($this->getTasks()->sum('actual_time') / 3600);
     }
 
     public static function getNewMilestones($dates, $company_id = null, $is_extended = null)

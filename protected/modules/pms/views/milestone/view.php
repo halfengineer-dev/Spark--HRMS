@@ -74,7 +74,6 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
 
             'is_extended:boolean',
-            'is_funded:boolean',
             'planned_start_date:date',
             'planned_end_date:date',
             'actual_start_date:datetime',
@@ -88,7 +87,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'label' => 'Actual Time',
                 'format' => 'raw',
-                'value' => \Yii::$app->formatter->asHours($model->actual_time)
+                'value' => $model->getTotalActualTime()
             ],
             /* [
 			'attribute' => 'state_id',
@@ -99,6 +98,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getExchangedAmount()
             ], */
+            
+            'is_funded:boolean',
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',

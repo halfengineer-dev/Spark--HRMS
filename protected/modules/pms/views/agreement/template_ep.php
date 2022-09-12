@@ -88,7 +88,7 @@ echo $project->title;
 
 	<p>
 	
-        Total Estimated Hours- <?php  echo Milestone::totalEstimatedTime($project->id);?></b>
+        Total Estimated Hours- <?php  echo $project->getTotalEstimatedTime();?></b>
 		hours <br /> <br />
         Total Working Hours-  <?php echo $project->total_time;?></b>
 		hours <br /> <br /> <b>Team Member’s Signatures:</b>

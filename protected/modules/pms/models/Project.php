@@ -247,7 +247,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getProjectPlatformOptions()
     {
-        return self::listData(Platform::find()->all(),'id','title');
+        return self::listData(Platform::find()->all(), 'id', 'title');
     }
 
     public function getPlatformsOptions()
@@ -685,6 +685,21 @@ class Project extends \app\components\TActiveRecord
             'state_id',
             [
                 Milestone::STATE_ONGOING
+            ]
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getActiveMilestones()
+    {
+        return $this->getMilestones()->andWhere([
+            'not in',
+            'state_id',
+            [
+                Milestone::STATE_CANCELLED
             ]
         ]);
     }
@@ -2194,6 +2209,13 @@ class Project extends \app\components\TActiveRecord
         $query = $this->getTasks();
         $sec = $query->sum('actual_time');
         $hours = $sec / 3600;
+        return round($hours);
+    }
+
+    public function getTotalEstimatedTime()
+    {
+        $query = $this->getActiveMilestones();
+        $hours = $query->sum('estimated_time');
         return round($hours);
     }
 

@@ -81,8 +81,7 @@ if (! empty($menu))
                             'format' => 'raw',
                             'visible' => User::hasRankGreaterThan(9000),
                             'value' => function ($data) {
-                                return Yii::$app->formatter->asHours($data->getTasks()
-                                    ->sum('actual_time'));
+                                return $data->getTotalActualTime();
                             }
                         ],
                         'planned_end_date:date',

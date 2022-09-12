@@ -68,6 +68,14 @@ use yii\widgets\Pjax;
                 'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'estimated_time'
             ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'label' => 'Actual Time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getTotalActualTime();
+                }
+            ],
             /* 'description:html',*/
             /* 'planned_start_date:date',*/
             'planned_end_date:date',
