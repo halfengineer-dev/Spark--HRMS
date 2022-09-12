@@ -190,6 +190,14 @@ class Relieve extends \app\components\TActiveRecord
                 'required'
             ],
             [
+                [
+                    'submit_date',
+                    'last_working_date',
+                    'settlement_date'
+                ],
+                'date'
+            ],
+            [
                 'settlement_amount',
                 'required',
                 'when' => function ($model) {
