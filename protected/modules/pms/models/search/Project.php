@@ -185,13 +185,16 @@ class Project extends ProjectModel
             'like',
             't.created_on',
             $this->created_on
-        ])
-            ->andFilterWhere([
-            'like',
-            'pl.type_id',
-            $this->platform
         ]);
 
+        if ($this->platform) {
+            $query->joinWith('projectPlatforms as pl');
+            $query->andFilterWhere([
+                'like',
+                'pl.type_id',
+                $this->platform
+            ]);
+        }
         return $dataProvider;
     }
 }

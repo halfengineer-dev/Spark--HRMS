@@ -83,42 +83,43 @@ $this->params['breadcrumbs'][] = (string) $model;
         ?>
 
     </div>
+    <?php if (User::hasRankGreaterThan(500)) {?>
 	<div class="card">
 		<div class="card-body">
 			<div class="leave-request-panel">
 
 <?php
-if (User::hasRankGreaterThan(500)) {
-    $this->context->startPanel();
-    $this->context->addPanelUrl('Leaves - Last 30 days', Url::toRoute([
-        'leave-request/monthwise-leave',
-        'id' => $model->id,
-        "month" => 1
-    ]));
-    $this->context->addPanelUrl('Leaves - Last 12 months', Url::toRoute([
-        'leave-request/monthwise-leave',
-        'id' => $model->id,
-        "month" => 12
-    ]));
-    $this->context->addPanelUrl('Attendance - Last 30 days', Url::toRoute([
-        'leave-request/monthwise-attendance',
-        'id' => $model->created_by_id,
-        "month" => 1
-    ]));
-    $this->context->addPanelUrl('Attendance - Last 12 months', Url::toRoute([
-        'leave-request/monthwise-attendance',
-        'id' => $model->created_by_id,
-        "month" => 12
-    ]));
-    $this->context->addPanel('Team Leaves', 'teamLeaves', 'LeaveRequest', $model, null, false);
-    $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
-    $this->context->endPanel();
-}
-?>
+
+        $this->context->startPanel();
+        $this->context->addPanelUrl('Leaves - Last 30 days', Url::toRoute([
+            'leave-request/monthwise-leave',
+            'id' => $model->id,
+            "month" => 1
+        ]));
+        $this->context->addPanelUrl('Leaves - Last 12 months', Url::toRoute([
+            'leave-request/monthwise-leave',
+            'id' => $model->id,
+            "month" => 12
+        ]));
+        $this->context->addPanelUrl('Attendance - Last 30 days', Url::toRoute([
+            'leave-request/monthwise-attendance',
+            'id' => $model->created_by_id,
+            "month" => 1
+        ]));
+        $this->context->addPanelUrl('Attendance - Last 12 months', Url::toRoute([
+            'leave-request/monthwise-attendance',
+            'id' => $model->created_by_id,
+            "month" => 12
+        ]));
+        $this->context->addPanel('Team Leaves', 'teamLeaves', 'LeaveRequest', $model, null, false);
+        $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
+        $this->context->endPanel();
+
+        ?>
                 </div>
 		</div>
 	</div>
-
+<?php }?>
    
         <?php echo CommentsWidget::widget(['model'=>$model]); ?>
   
