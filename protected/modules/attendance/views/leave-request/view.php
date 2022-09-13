@@ -83,7 +83,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ?>
 
     </div>
-    <?php if (User::hasRankGreaterThan(500)) {?>
+    <?php if (User::hasRankGreaterThan(5000)) {?>
 	<div class="card">
 		<div class="card-body">
 			<div class="leave-request-panel">
