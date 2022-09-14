@@ -620,9 +620,24 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         return Invoice::getTotalAmount($query);
     }
 
+    public function getTotalPendingAmount()
+    {
+        $query = $this->getInvoices();
+
+        $query->where([
+            'state_id' => Invoice::STATE_SUBMITTED
+        ]);
+        return Invoice::getTotalAmount($query);
+    }
+
     public function getTotalSpend()
     {
-        return Yii::$app->formatter->asCurrency(self::getTotalSpendAmount(), 'USD');
+        return Yii::$app->formatter->asCurrency($this->getTotalSpendAmount(), 'USD');
+    }
+
+    public function getTotalPending()
+    {
+        return Yii::$app->formatter->asCurrency($this->getTotalPendingAmount(), 'USD');
     }
 
     public function getCountry()

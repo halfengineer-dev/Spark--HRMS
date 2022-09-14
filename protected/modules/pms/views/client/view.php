@@ -87,6 +87,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'value' => $model->getTotalSpend()
             ],
             [
+                'attribute' => 'pending',
+                'format' => 'raw',
+                'value' => $model->getTotalPending()
+            ],
+            [
                 'attribute' => 'company_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('company_id')
