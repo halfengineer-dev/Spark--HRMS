@@ -184,19 +184,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                        ],*/
                        
 
-                    [
-                        'attribute' => 'performance',
-                        'format' => 'raw',
-                        'value' => function ($model) {
-                            return Progress::widget([
-                                'percent' => $model->performance,
-                                'barOptions' => [
-                                    'class' => $model->getContext()
-                                ],
-                                'label' => $model->performance
-                            ]);
-                        }
-                    ],
+
                     [
                         'attribute' => 'progress_id',
                         'format' => 'raw',
@@ -208,6 +196,19 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                                     'class' => $model->getProgressContext()
                                 ],
                                 'label' => $model->progress
+                            ]);
+                        }
+                    ],
+                    [
+                        'attribute' => 'performance',
+                        'format' => 'raw',
+                        'value' => function ($model) {
+                            return Progress::widget([
+                                'percent' => $model->performance,
+                                'barOptions' => [
+                                    'class' => $model->getContext()
+                                ],
+                                'label' => $model->performance
                             ]);
                         }
                     ],

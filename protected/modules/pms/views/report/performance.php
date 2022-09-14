@@ -147,19 +147,7 @@ $form = TActiveForm::begin([
                     return $data->getRelatedDataLink('company_id');
                 }
             ],
-            [
-                'attribute' => 'performance',
-                'format' => 'raw',
-                'value' => function ($model) {
-                    return Progress::widget([
-                        'percent' => $model->performance,
-                        'barOptions' => [
-                            'class' => $model->getContext()
-                        ],
-                        'label' => $model->performance
-                    ]);
-                }
-            ],
+
             [
                 'attribute' => 'progress_id',
                 'format' => 'raw',
@@ -171,6 +159,19 @@ $form = TActiveForm::begin([
                             'class' => $model->getProgressContext()
                         ],
                         'label' => $model->progress
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'performance',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Progress::widget([
+                        'percent' => $model->performance,
+                        'barOptions' => [
+                            'class' => $model->getContext()
+                        ],
+                        'label' => $model->performance
                     ]);
                 }
             ],
