@@ -78,19 +78,7 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('company_id');
                 }
             ],
-            [
-                'attribute' => 'performance',
-                'format' => 'raw',
-                'value' => function ($model) {
-                    return Progress::widget([
-                        'percent' => $model->performance,
-                        'barOptions' => [
-                            'class' => $model->getContext()
-                        ],
-                        'label' => $model->performance
-                    ]);
-                }
-            ],
+
             [
                 'attribute' => 'progress_id',
                 'format' => 'raw',
@@ -102,6 +90,19 @@ use yii\widgets\Pjax;
                             'class' => $model->getProgressContext()
                         ],
                         'label' => $model->progress
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'performance',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Progress::widget([
+                        'percent' => $model->performance,
+                        'barOptions' => [
+                            'class' => $model->getContext()
+                        ],
+                        'label' => $model->performance
                     ]);
                 }
             ],
