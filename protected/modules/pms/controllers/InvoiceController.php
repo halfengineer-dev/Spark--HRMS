@@ -423,7 +423,7 @@ class InvoiceController extends TController
     {
         $form = new InvoiceForm();
         $model = $this->findModel($id);
-        $time = $model->milestone->getTask()->sum('actual_time');
+        $time = $model->milestone->getTotalActualTime();
         $team = $model->project->getTeamUsers();
 
         $post = \yii::$app->request->post();
@@ -433,19 +433,19 @@ class InvoiceController extends TController
         }
 
         foreach ($team as $id => $member) {
-            $query = $model->milestone->getTask()
+            $userTime = $model->milestone->getTasks()
                 ->andWhere([
                 'assign_to_id' => $id
             ])
                 ->sum('actual_time');
             $msg['member'][] = $member;
-            $msg['time'][] = \Yii::$app->formatter->asHours($query);
+            $msg['time'][] = \Yii::$app->formatter->asHours($userTime);
         }
         $table = '<table style="border-collapse:collapse;margin:auto" cellpadding="5" border="1" width="70%" bordercolor="#ddd"><tr><th>Team Member</th><th>Working Hours</th></tr>';
         for ($i = 0; $i < count($team); $i ++) {
             $a[$i] = '<tr><td style="text-align:left;">' . $msg['member'][$i] . '</td><td>' . $msg['time'][$i] . '</td></tr>';
         }
-        $form->content = $model->project . '</b><br>' . $model->description . '<br><b>Total Working Hours: </b>' . \Yii::$app->formatter->asHours($time) . '<br>' . $table . implode(' ', $a) . '</table>';
+        $form->content = $model->project . '</b><br>' . $model->description . '<br><b>Total Working Hours: </b>' . $time . '<br>' . $table . implode(' ', $a) . '</table>';
         if ($form->load($post)) {
             $content = $form->content;
             $html = $this->renderPartial('template-hours', [
