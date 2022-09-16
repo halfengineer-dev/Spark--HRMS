@@ -37,7 +37,7 @@ class ReportController extends TConsoleController
     public function actionAssignment()
     {
         self::log(__FUNCTION__ . ' Send Assignment report');
-        self::assignment();
+
         $department = Department::findActive()->andWhere([
             'type_id' => Department::TYPE_TECHNICAL
         ]);
@@ -164,9 +164,13 @@ class ReportController extends TConsoleController
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/assignment.php', [
             'query' => $query
         ]);
+        $sub = '[Report]' . " User Assignment ";
+        $to = 'pc@toxsltech.com';
 
-        $to = $department ? $department->email : 'pc@toxsltech.com';
-        $sub = '[Report]' . " User Assignment " . $department;
+        if ($department) {
+            $to = $department->email;
+            $sub .= $department;
+        }
         EmailQueue::add([
             'to' => $to,
             'subject' => $sub,
