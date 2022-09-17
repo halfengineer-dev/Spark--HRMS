@@ -110,7 +110,7 @@ class LeadController extends TController
     {
         $model = new Lead();
         $model->loadDefaultValues();
-        $model->state_id = Lead::STATE_ACTIVE;
+        $model->state_id = Lead::STATE_INACTIVE;
         if (is_numeric($id)) {
             $client = Client::findOne($id);
             if ($client == null) {
