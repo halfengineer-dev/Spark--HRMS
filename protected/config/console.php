@@ -131,7 +131,7 @@ $config['modules']['employee'] = [
     'class' => 'app\modules\employee\Module',
     'empastConfig' => [
         'host' => 'https://employeepast.com',
-        'access_key' => 'pFdv8yHCdTtaZtUB90WJI4gWj-XJQXym'
+        'access_key' => '595BTCez0tm3HRENoi_lI2Z1pOF3qaq9'
     ]
 ];
 $config['modules']['pms'] = [
