@@ -564,6 +564,7 @@ class Relieve extends \app\components\TActiveRecord
             'email' => $this->employee->private_email,
             'adhaar_number' => $this->employee->identity->adhaar_number ?? null,
             'pan_number' => $this->employee->identity->pan_number ?? null,
+            'company_name' => 'TOXSL TECHNOLOGIES PRIVATE LIMITED',
             'Profile' => $this->employee->asJson(true)
         ]);
 
