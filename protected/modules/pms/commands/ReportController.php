@@ -68,6 +68,7 @@ class ReportController extends TConsoleController
         if ($minhours > $maxhours) {
             $minhours = $maxhours;
         }
+
         $query = User::find()->alias('u');
 
         $query->joinWith([
@@ -120,16 +121,12 @@ class ReportController extends TConsoleController
         // Except external users (having rank id = 1)
         $query->joinWith('role as r');
         $query->andWhere([
-            '!=',
+            'not in',
             'r.rank_id',
-            1
-        ]);
-
-        // Except users of Director role (having role id = 1)
-        $query->andWhere([
-            '!=',
-            'u.role_id',
-            1
+            [
+                1,
+                100000
+            ]
         ]);
 
         // remove users having git_enabled false projects
