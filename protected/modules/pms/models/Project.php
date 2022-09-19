@@ -587,7 +587,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(Feed::className(), [
             'project_id' => 'id'
-        ]);
+        ])->cache(10);
     }
 
     public function getManager()
