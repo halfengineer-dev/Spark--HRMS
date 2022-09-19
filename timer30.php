@@ -36,10 +36,11 @@ cmd($application, 'cache/flush-all');
 
 $hr = date('H');
 $min = date('i');
-if ($hr == '09' || $hr == '10' || $argc > 2) {
+if ($hr == '09' || $hr == '10') {
     cmd($application, 'attendance/record/sync');
     cmd($application, 'attendance/record/time-report');
 }
+
 
 $hr = (int) date('G');
 
@@ -58,7 +59,6 @@ cmd($application, 'status/reject');
 if (Yii::$app->hasModule('pms')) {
     cmd($application, 'pms/timer/stop-when-out');
     cmd($application, 'pms/project/update-status');
-    // cmd($application, 'pms/project/release');
 }
 
 // Helpdesk

@@ -42,7 +42,9 @@ cmd($application, 'employee/package/auto-accept');
 cmd($application, 'overtime/employee/auto');
 
 // Attendance
+
 cmd($application, 'attendance/record/sync');
+cmd($application, 'attendance/record/sync-week');
 cmd($application, 'attendance/record/time-report');
 cmd($application, 'attendance/record/break-report');
 cmd($application, 'attendance/record/verify');
@@ -92,11 +94,12 @@ cmd($application, 'announcement/post/check-emails');
 cmd($application, 'training/session/reminder');
 
 cmd($application, 'backup/timer');
-// clear cache and runtime
-cmd($application, 'clear/index');
 
 if (Yii::$app->hasModule('deployer')) {
     cmd($application, '/deployer/project/env-check');
 }
+
+// clear cache and runtime
+cmd($application, 'clear/index');
 
 cmd($application, 'clear/history');

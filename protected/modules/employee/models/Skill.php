@@ -211,7 +211,7 @@ class Skill extends \app\components\TActiveRecord
     {
         return $this->hasOne(SkillModel::className(), [
             'id' => 'skill_id'
-        ]);
+        ])->cache();
     }
 
     public function getProfile()

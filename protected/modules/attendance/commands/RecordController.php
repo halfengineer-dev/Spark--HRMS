@@ -43,15 +43,38 @@ class RecordController extends TConsoleController
      *         
      * @return mixed
      */
-    public function actionSync()
+    public function actionSync($days = 2)
     {
         $date = $this->date != null ? $this->date : date('Y-m-d');
 
-        self::log(__FUNCTION__ . ' command  :' . $date);
+        self::log(__FUNCTION__ . ' command  :' . $date . '==> days:' . $days);
+
         // sync for yesterday as well
-        $previousDay = date('Y-m-d', strtotime('-1 day ', strtotime($date)));
-        Record::sync($previousDay);
-        Record::sync($date);
+        while ($days > 0) {
+            $previousDay = date('Y-m-d', strtotime("-$days days ", strtotime($date)));
+            Record::sync($previousDay);
+            $days --;
+        }
+    }
+
+    /**
+     * Sync attendance for a date
+     *
+     * @param
+     *            -d
+     * @example php console.php attendance/record/sync -d=2019-06-26
+     *         
+     * @return mixed
+     */
+    public function actionSyncWeek()
+    {
+        $dayName = date('l');
+
+        self::log(__FUNCTION__ . ' dayname  :' . $dayName);
+
+        if ($dayName == 'Sunday') {
+            $this->actionSync(7);
+        }
     }
 
     /**
