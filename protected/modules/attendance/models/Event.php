@@ -69,7 +69,7 @@ class Event extends \app\components\TActiveRecord
     {
         return $this->hasOne(Machine::className(), [
             'id' => 'machine_event_id'
-        ]);
+        ])->cache();
     }
 
     public static function getStateOptions()
@@ -226,7 +226,7 @@ class Event extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     public function getFeeds()
