@@ -133,11 +133,13 @@ class ReportController extends TConsoleController
         ]);
 
         // remove users having git_enabled false projects
-        $query->andWhere([
-            'not in',
-            'u.id',
-            $teamQuery
-        ]);
+        if (0) {
+            $query->andWhere([
+                'not in',
+                'u.id',
+                $teamQuery
+            ]);
+        }
 
         if (! empty($company_id)) {
             $query->andWhere([
