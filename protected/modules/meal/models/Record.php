@@ -433,7 +433,7 @@ class Record extends \app\components\TActiveRecord
     {
         switch ($this->state_id) {
             case self::STATE_ACTIVE:
-                $this->recordMail();
+                //$this->recordMail();
                 break;
             case self::STATE_COMPLETED:
                 break;

@@ -545,6 +545,7 @@ class Profile extends \app\components\TActiveRecord
         return $this->hasMany(Bond::className(), [
             'employee_id' => 'id'
         ])
+            ->cache()
             ->having([
             'state_id' => Bond::STATE_ACTIVE
         ])
