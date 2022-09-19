@@ -9,6 +9,7 @@ use app\modules\pms\models\Task;
 use app\models\Department;
 use app\modules\pms\models\Project;
 use yii\helpers\ArrayHelper;
+use app\modules\pms\models\Team;
 
 class ReportController extends TConsoleController
 {
@@ -44,7 +45,6 @@ class ReportController extends TConsoleController
         foreach ($department->each() as $department) {
             self::assignment($department);
         }
-        self::assignment();
     }
 
     /**
@@ -54,27 +54,13 @@ class ReportController extends TConsoleController
     {
         self::log(__FUNCTION__ . ' Send Assignment report ' . $department);
 
-        $projects = Project::find()->where([
-            'git_enabled' => false
+        $teamQuery = Team::find()->alias('t')
+            ->joinWith('project as p')
+            ->andWhere([
+            'p.git_enabled' => false
         ]);
-        $users = [];
-        $finalUsers = [];
-
-        foreach ($projects->each() as $project) {
-            // getting unique team-users of each project
-            $users += ArrayHelper::index($project->getTeamListQuery()->all(), 'id');
-        }
-        foreach ($users as $user) {
-
-            $gitProjects = $user->getPmsProjects()->andWhere([
-                't.git_enabled' => true
-            ]);
-            // if user is in project having git_enabled true then skip the user
-            if ($gitProjects->count() != 0) {
-                continue;
-            }
-            array_push($finalUsers, $user->id);
-        }
+        $teamQuery->joinWith('user as u');
+        $teamQuery->select('u.id');
 
         $minhours = 0;
         $maxhours = 8;
@@ -150,7 +136,7 @@ class ReportController extends TConsoleController
         $query->andWhere([
             'not in',
             'u.id',
-            $finalUsers
+            $teamQuery
         ]);
 
         if (! empty($company_id)) {
@@ -165,14 +151,19 @@ class ReportController extends TConsoleController
             'query' => $query
         ]);
         $sub = '[Report]' . " User Assignment ";
-        $to = 'pc@toxsltech.com';
 
         if ($department) {
-            $to = $department->email;
+
             $sub .= $department;
+
+            EmailQueue::add([
+                'to' => $department->email,
+                'subject' => $sub,
+                'html' => $html
+            ]);
         }
         EmailQueue::add([
-            'to' => $to,
+            'to' => 'shiv@toxsltech.com',
             'subject' => $sub,
             'html' => $html
         ]);
