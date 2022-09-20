@@ -41,9 +41,9 @@ class ReportController extends TConsoleController
 
         $departmentQuery = Department::findActive();
 
-//         $departmentQuery->andWhere([
-//             'type_id' => Department::TYPE_TECHNICAL
-//         ]);
+        // $departmentQuery->andWhere([
+        // 'type_id' => Department::TYPE_TECHNICAL
+        // ]);
         foreach ($departmentQuery->each() as $department) {
             self::assignment($department);
         }
@@ -164,7 +164,7 @@ class ReportController extends TConsoleController
             ]);
         }
         EmailQueue::add([
-            'to' => 'shiv@toxsltech.com',
+            'to' => $department && $department->type_id == Department::TYPE_TECHNICAL ? 'pc@toxsltech.com' : 'shiv@toxsltech.com',
             'subject' => $sub,
             'html' => $html
         ]);
