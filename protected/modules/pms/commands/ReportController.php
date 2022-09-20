@@ -39,10 +39,12 @@ class ReportController extends TConsoleController
     {
         self::log(__FUNCTION__ . ' Send Assignment report');
 
-        $department = Department::findActive()->andWhere([
-            'type_id' => Department::TYPE_TECHNICAL
-        ]);
-        foreach ($department->each() as $department) {
+        $departmentQuery = Department::findActive();
+
+//         $departmentQuery->andWhere([
+//             'type_id' => Department::TYPE_TECHNICAL
+//         ]);
+        foreach ($departmentQuery->each() as $department) {
             self::assignment($department);
         }
     }
