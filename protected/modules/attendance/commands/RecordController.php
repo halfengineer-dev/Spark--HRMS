@@ -43,14 +43,14 @@ class RecordController extends TConsoleController
      *         
      * @return mixed
      */
-    public function actionSync($days = 2)
+    public function actionSync($days = 1)
     {
         $date = $this->date != null ? $this->date : date('Y-m-d');
 
         self::log(__FUNCTION__ . ' command  :' . $date . '==> days:' . $days);
 
         // sync for yesterday as well
-        while ($days > 0) {
+        while ($days >= 0) {
             $previousDay = date('Y-m-d', strtotime("-$days days ", strtotime($date)));
             Record::sync($previousDay);
             $days --;

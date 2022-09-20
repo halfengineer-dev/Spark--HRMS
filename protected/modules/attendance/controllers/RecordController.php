@@ -743,12 +743,21 @@ class RecordController extends TController
     public function actionToday($company_id = null, $email = null)
     {
         $model = new Record();
-        if ($company_id == null) {
-            $company_id = Company::findActive()->one();
+        if (is_numeric($company_id)) {
+
+            $company = Company::findAOne($company_id);
         }
-        $model->company_id = $company_id;
+        if (empty($company)) {
+
+            $company = Company::findActive()->one();
+        }
+
+        $model->company_id = $company->id;
+
         $model->day = date('Y-m-d');
-        $output = $this->previewReport($model->day, $company_id, true, $email);
+
+        $output = $this->previewReport($model->day, $company, true, $email);
+
         return $this->render('today-report', [
             'model' => $model,
             'output' => $output,
@@ -756,48 +765,34 @@ class RecordController extends TController
         ]);
     }
 
-    public function previewReport($date = null, $company_id, $ret = false, $email = null)
+    public function previewReport($date = null, $company, $ret = false, $email = null)
     {
-        $company = Company::findOne($company_id);
         $day = ($date != null) ? $date : date('Y-m-d');
+
         $subQuery = User::find()->alias('u')
             ->joinWith('profile as p')
             ->andWhere([
-            'and',
+            'in',
+            'u.state_id',
             [
-                'in',
-                'u.state_id',
-                [
-                    User::STATE_ACTIVE,
-                    User::STATE_BANNED
-                ]
-            ],
-            [
-                'p.company_id' => $company_id
+                User::STATE_ACTIVE,
+                User::STATE_BANNED
             ]
-        ])
-            ->andWhere([
+        ]);
+
+        $subQuery->andFilterWhere([
+            'p.company_id' => $company->id
+        ]);
+
+        $subQuery->andWhere([
             'not in',
             'u.role_id',
             [
-                '1'
+                '1',
+                '100000'
             ]
-        ])
-            ->select('u.id');
+        ])->select('u.id');
 
-        // finding users of having night shift OR start_time greater than current time in roaster
-        $night_users = User::find()->alias('us')
-            ->joinWith('profile.roasters as rs')
-            ->andWhere([
-            'us.state_id' => User::STATE_ACTIVE,
-            'rs.state_id' => Roaster::STATE_ACTIVE
-        ])
-            ->andWhere([
-            '>',
-            'rs.start_time',
-            date('H:i:s')
-        ])
-            ->select('us.id');
         $users = Record::find()->alias('r')
             ->joinWith('user as u')
             ->where([
@@ -815,16 +810,10 @@ class RecordController extends TController
             'r.user_id',
             $subQuery
         ])
-            ->
-        // except users having night shift
-        andWhere([
-            'not in',
-            'r.user_id',
-            $night_users
-        ])
             ->orderBy([
             'u.full_name' => SORT_ASC
         ]);
+
         $data = [
             'date' => $day,
             'users' => $users,
@@ -855,6 +844,7 @@ class RecordController extends TController
         }
         if ($ret)
             return $output;
+        return null;
     }
 
     public function actionExportMonthlyReport()
