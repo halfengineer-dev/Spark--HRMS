@@ -1221,6 +1221,12 @@ class Record extends \app\components\TActiveRecord
     {
         $state_id = self::STATE_ABSENT;
 
+        if ($this->user->getCurrentlyStatus(true)) {
+            $state_id = self::STATE_PRESENT;
+            self::log(' getCurrentlyStatus == IN :' . $state_id);
+            return $state_id;
+        }
+
         if ($this->isHoliday()) {
             $state_id = Record::STATE_OFFICIAL_OFF;
             // Attendance if is holiday and record is there
