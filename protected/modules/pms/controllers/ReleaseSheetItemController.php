@@ -239,24 +239,9 @@ class ReleaseSheetItemController extends TController
                 }
             }
 
-            $searchModel = new \app\models\search\User();
-            $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-            $query = $dataProvider->query->active();
-            $query->joinWith('department as d')
-                ->andWhere([
-                'd.type_id' => Department::TYPE_TECHNICAL
-            ])
-                ->andWhere([
-                'not in',
-                'u.id',
-                array_keys($release_users)
-            ]);
             Yii::$app->session->setFlash('success', '<strong> Thank you ! </strong> Release Sheet has been sent to : ' . count($release_users) . ' successfully.');
 
-            return $this->render('//user/index', [
-                'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider
-            ]);
+            return $this->redirect('today');
         }
 
         return $this->render('today', [
@@ -297,10 +282,12 @@ class ReleaseSheetItemController extends TController
                 'query' => $dataProvider->query
             ]);
             $subject = "[Report] Release Plan";
-            foreach ([
+
+            $team = [
                 'pc@toxsltech.com',
                 'shiv@toxsltech.com'
-            ] as $emailid) {
+            ];
+            foreach ($team as $emailid) {
                 EmailQueue::add([
                     'from' => Yii::$app->user->identity->email,
                     'to' => $emailid,

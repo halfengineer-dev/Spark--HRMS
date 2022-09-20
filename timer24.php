@@ -71,7 +71,7 @@ if (Yii::$app->hasModule('pms')) {
     cmd($application, 'pms/task/assigned-to');
     cmd($application, 'pms/timer/add-target-records');
     cmd($application, 'pms/task/milestone-time');
-    cmd($application, 'pms/project/release');
+    cmd($application, 'pms/timer/release-report');
 }
 // Report
 cmd($application, 'report/timer/summary');

@@ -39,8 +39,8 @@ $min = date('i');
 if ($hr == '09' || $hr == '10') {
     cmd($application, 'attendance/record/sync');
     cmd($application, 'attendance/record/time-report');
+    cmd($application, 'pms/timer/release-plan');
 }
-
 
 $hr = (int) date('G');
 

@@ -4,11 +4,12 @@ namespace app\modules\pms\commands;
 use app\components\TConsoleController;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
-use app\modules\pms\models\Invoice;
 use app\models\User;
+use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Milestone;
-use app\modules\pms\models\Timer;
+use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\Task;
+use app\modules\pms\models\Timer;
 
 class TimerController extends TConsoleController
 {
@@ -150,6 +151,74 @@ class TimerController extends TConsoleController
                 $timer->stopTimer();
                 self::log($timer . ' :stopTimer  :');
             }
+        }
+    }
+
+    public function actionReleaseReport($date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-1 day'));
+        }
+        self::log(__FUNCTION__);
+        $query = ReleaseSheetItem::find()->where([
+            'in',
+            'state_id',
+            [
+                ReleaseSheetItem::STATE_PENDING,
+                ReleaseSheetItem::STATE_NOT_RELEASED
+            ]
+        ])->andWhere([
+            'release_date' => $date
+        ]);
+
+        self::log('Release Sheet Item: ' . $query->count());
+
+        foreach ($query->each() as $projectRelease) {
+            self::log('Project Release: ' . $projectRelease);
+
+            if ($projectRelease->state_id != ReleaseSheetItem::STATE_NOT_RELEASED) {
+                $projectRelease->state_id = ReleaseSheetItem::STATE_NOT_RELEASED;
+                $projectRelease->updateHistory('AI updated NOT released');
+                $projectRelease->save();
+            }
+        }
+        $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/release-sheet-report.php', [
+            'query' => $query
+        ]);
+        $managersQuery = User::getUsersByRank(5000);
+        $sub = '[Report]' . "Release Summary" . ' [ ' . $date . ' ]';
+        foreach ($managersQuery->each() as $manager) {
+            EmailQueue::add([
+                'to' => $manager->email,
+                'subject' => $sub,
+                'html' => $html
+            ], false);
+        }
+    }
+
+    public function actionReleasePlan($date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        self::log(__FUNCTION__);
+        $query = ReleaseSheetItem::find()->andWhere([
+            'release_date' => $date
+        ]);
+
+        self::log('Release Sheet Item: ' . $query->count());
+
+        $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/release-sheet-report.php', [
+            'query' => $query
+        ]);
+        $managersQuery = User::getUsersByRank(9000);
+        $sub = '[Report]' . "Release Summary" . ' [ ' . $date . ' ]';
+        foreach ($managersQuery->each() as $manager) {
+            EmailQueue::add([
+                'to' => $manager->email,
+                'subject' => $sub,
+                'html' => $html
+            ], false);
         }
     }
 }
