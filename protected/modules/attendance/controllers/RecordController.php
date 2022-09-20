@@ -745,7 +745,7 @@ class RecordController extends TController
         $model = new Record();
         if (is_numeric($company_id)) {
 
-            $company = Company::findAOne($company_id);
+            $company = Company::findOne($company_id);
         }
         if (empty($company)) {
 
