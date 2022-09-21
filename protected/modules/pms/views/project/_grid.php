@@ -2,8 +2,6 @@
 use app\components\grid\TGridView;
 use app\models\User;
 use yii\bootstrap\Progress;
-use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -20,6 +18,7 @@ use yii\widgets\Pjax;
         'id' => 'project-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => User::isAdmin(),
         'columns' => [
             'id',
             'title',
