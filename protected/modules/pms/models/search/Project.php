@@ -153,7 +153,7 @@ class Project extends ProjectModel
         ])
             ->andFilterWhere([
             'like',
-            'c.title',
+            'c.id',
             $this->company_id
         ])
             ->andFilterWhere([
