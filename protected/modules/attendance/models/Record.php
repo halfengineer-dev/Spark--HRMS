@@ -1268,7 +1268,8 @@ class Record extends \app\components\TActiveRecord
                     }
                 }
             }
-            if ($this->getPrevious(1)->state_id == self::STATE_ABSENT) {
+            $p = $this->getPrevious(1);
+            if ($p == null || $p->state_id == self::STATE_ABSENT) {
                 self::log('Friday Absent');
                 $state_id = self::STATE_ABSENT;
             }
