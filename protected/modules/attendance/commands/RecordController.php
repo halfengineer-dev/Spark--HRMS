@@ -108,9 +108,15 @@ class RecordController extends TConsoleController
         Record::syncUser($active_user, $date);
     }
 
-    function isValidDate($date)
+    public static function isValidDate($date)
     {
-        return date('Y-m-d', strtotime($date)) === $date;
+        $dateTime = strtotime($date);
+        if (date('Y-m-d', $dateTime) === $date) {
+            if (time() > $dateTime) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -135,7 +141,7 @@ class RecordController extends TConsoleController
         for ($i = 1; $i <= 31; $i ++) {
             $date = sprintf("%s-%02d", $ym, $i);
 
-            if (! isValidDate($date)) {
+            if (! self::isValidDate($date)) {
                 continue;
             }
             self::log("Updating Attendence for date :" . $date);
@@ -300,8 +306,8 @@ class RecordController extends TConsoleController
         for ($i = 1; $i <= 31; $i ++) {
             $date = sprintf("%s-%02d", $ym, $i);
             self::log("Updating Attendence for date :" . $date);
-            if ($date == $today) {
-                break;
+            if (! self::isValidDate($date)) {
+                continue;
             }
             Record::sync($date);
         }
