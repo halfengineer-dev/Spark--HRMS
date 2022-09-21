@@ -301,31 +301,16 @@ class Team extends \app\components\TActiveRecord
         $query = self::find()->select('project_id')->andWhere([
             'user_id' => $id
         ]);
-        $user = User::findOne($id);
-        if ($user->isUserTechnical() && $user->hasRank(5000)) {
-            $query = Project::find()->select('id')->andWhere([
-                'in',
-                'type_id',
-                [
-                    '1'
-                ]
-            ]);
-        }
-        return $query;
-    }
 
-    public static function managedProjects($id = null)
-    {
-        $query = self::find()->select('project_id')->andWhere([
-            'manager_id' => $id ? $id : Yii::$app->user->id
-        ]);
         return $query;
     }
 
     public static function pendingStatus()
     {
-        $query = ProjectStatus::find()->select('project_id')->andwhere([
-            'manager_id' => Yii::$app->user->id
+        $query = ProjectStatus::find()->select('project_id')
+            ->joinWith('project as p')
+            ->andwhere([
+            'p.manager_id' => Yii::$app->user->id
         ]);
         return $query;
     }
@@ -405,10 +390,8 @@ class Team extends \app\components\TActiveRecord
 
     public static function todo($query)
     {
-        // $departmentPC = Department::findByTitle('PC');
         $date = date('Y-m-d');
         $department = Yii::$app->user->identity->department;
-        $from = Yii::$app->user->identity->email;
         $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/todo.php', [
             'query' => $query
         ]);
