@@ -199,9 +199,7 @@ class ProjectController extends TController
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
-            'in',
-            't.id',
-            Team::myProjects()
+            'manager_id' => Yii::$app->user->id
         ]);
         return $this->render('managed-project', [
             'searchModel' => $searchModel,
