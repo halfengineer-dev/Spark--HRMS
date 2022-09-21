@@ -186,7 +186,7 @@ class TimerController extends TConsoleController
             'query' => $query
         ]);
         $managersQuery = User::getUsersByRank(5000);
-        $sub = '[Report]' . "Release Summary" . ' [ ' . $date . ' ]';
+        $sub = '[Report]' . "Release Summary " . ' [ ' . $date . ' ]';
         foreach ($managersQuery->each() as $manager) {
             EmailQueue::add([
                 'to' => $manager->email,
@@ -212,7 +212,7 @@ class TimerController extends TConsoleController
             'query' => $query
         ]);
         $managersQuery = User::getUsersByRank(9000);
-        $sub = '[Report]' . "Release Summary" . ' [ ' . $date . ' ]';
+        $sub = '[Report]' . "Release Plan" . ' [ ' . $date . ' ]';
         foreach ($managersQuery->each() as $manager) {
             EmailQueue::add([
                 'to' => $manager->email,
