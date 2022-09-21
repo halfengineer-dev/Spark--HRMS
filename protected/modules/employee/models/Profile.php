@@ -1708,4 +1708,38 @@ class Profile extends \app\components\TActiveRecord
             'state_id' => self::STATE_ACTIVE
         ]);
     }
+
+    public function getUserExitDetails()
+    {
+        return Relieve::find()->andWhere([
+            'employee_id' => $this->id
+        ])->andWhere([
+            'OR',
+            [
+                'state_id' => Relieve::STATE_ACCEPTED
+            ],
+            [
+                'state_id' => Relieve::STATE_NOTICE_PERIOD
+            ]
+        ]);
+    }
+
+    public function getUserExitInProgress()
+    {
+        return $this->getUserExitDetails()->count();
+    }
+
+    public function getUserExitDone()
+    {
+        return Relieve::find()->andWhere([
+            'employee_id' => $this->id
+        ])
+            ->andWhere([
+            'OR',
+            [
+                'state_id' => Relieve::STATE_UNDERCLEARANCE
+            ]
+        ])
+            ->count();
+    }
 }
