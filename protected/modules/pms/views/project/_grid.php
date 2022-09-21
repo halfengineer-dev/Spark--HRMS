@@ -73,6 +73,7 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getCompanyOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('company_id');
                 }
