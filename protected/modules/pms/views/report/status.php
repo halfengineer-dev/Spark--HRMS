@@ -1,12 +1,10 @@
 <?php
-use app\components\TActiveForm;
-use app\modules\company\models\Company;
 use miloschuman\highcharts\Highcharts;
-use yii\helpers\ArrayHelper;
+use yii\grid\GridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use yii\jui\DatePicker;
-use app\components\Json2Table;
+use app\modules\finance\models\Currency;
+use app\models\User;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -86,7 +84,37 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Project Status');
 	<div class="card">
 		<header class="card-header"> <?php echo Yii::t('app','Project Status Report');?> </header>
 		<div class="task-index card-body">
-  <?php echo Json2Table::arrayToHtmlTableRecursive($dataTable)?>
+<?php
+echo GridView::widget([
+    'id' => 'status-grid',
+    'dataProvider' => $dataProvider,
+    'showFooter' => true,
+    'footerRowOptions' => [
+        'style' => 'font-weight:bold;color:#7744ff;font-size:130%'
+    ],
+    'columns' => array(
+        'name',
+        [
+            'class' => 'app\components\grid\TSumColumn',
+            'attribute' => 'time',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data['time'];
+            }
+        ],
+        [
+            'class' => 'app\components\grid\TSumColumn',
+            'attribute' => 'cost',
+            'format' => 'raw',
+            'visible' => User::isAdmin(),
+            'value' => function ($data) {
+                $currency_model = Currency::getByType('INR');
+                return $currency_model->getExchanged($data['cost']);
+            }
+        ]
+    )
+]);
+?>
   </div>
 	</div>
 </div>

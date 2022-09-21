@@ -123,8 +123,6 @@ class ProjectController extends TConsoleController
         }
     }
 
-
-
     public function actionPlatform($id)
     {
         self::log(__FUNCTION__);
@@ -158,6 +156,30 @@ class ProjectController extends TConsoleController
         foreach ($query->each() as $project) {
             self::log(' Archive Project :' . $project);
             $project->archiveAndClose(true);
+        }
+    }
+
+    /**
+     * Update all employee's project status whose project status are in submitted state and no action is performed on these status
+     */
+    public function actionCost()
+    {
+        self::log(__FUNCTION__ . '  Project ');
+        $query = Project::find()->where([
+            'in',
+            'state_id',
+            [
+                Project::STATE_DEV,
+                Project::STATE_MAINTANCE,
+                Project::STATE_HOLD,
+                Project::STATE_PLAN
+            ]
+        ]);
+        foreach ($query->each() as $project) {
+            self::log('  Project :' . $project);
+            foreach ($project->getProjectStatuses()->each() as $status) {
+                $status->save();
+            }
         }
     }
 }

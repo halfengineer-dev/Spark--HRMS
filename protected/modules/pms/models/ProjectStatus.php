@@ -34,7 +34,7 @@ use app\modules\gitlab\models\Merge;
  * @property string $work_done
  * @property string $work_pending
  * @property integer $work_time
- * @property string $rate
+ * @property integer $rate
  * @property integer $state_id
  * @property integer $type_id
  * @property integer $project_id
@@ -197,6 +197,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                 $this->created_by_id = self::getCurrentUser();
             }
         } else {}
+
         return parent::beforeValidate();
     }
 
@@ -250,7 +251,8 @@ class ProjectStatus extends \app\components\TActiveRecord
                 [
                     // 'work_time',
                     'state_id',
-                    'type_id'
+                    'type_id',
+                    'rate'
                     // 'project_id',
                     // 'created_by_id'
                 ],
@@ -262,13 +264,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                 ],
                 'validateTimeField'
             ],
-            [
-                [
-                    'rate'
-                ],
-                'string',
-                'max' => 255
-            ],
+
             [
                 [
                     'created_by_id'
@@ -480,6 +476,8 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+        $this->updateCost();
+
         if (\Yii::$app instanceof yii\console\Application) {
             return true;
         }
@@ -1099,5 +1097,12 @@ class ProjectStatus extends \app\components\TActiveRecord
                 'html' => $message
             ], true);
         }
+    }
+
+    public function updateCost()
+    {
+        $rate = $this->createdBy->getHourlyRate();
+
+        $this->rate = ceil($rate * $this->work_time / 3600);
     }
 }

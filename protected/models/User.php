@@ -2332,21 +2332,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function lastSalary()
     {
-        $result = null;
-        $profile = $this->profile;
-        if (! empty($profile)) {
-            $salary = Package::find()->where([
-                'employee_id' => $this->id
-            ])
-                ->orderBy([
-                'id' => SORT_DESC
-            ])
-                ->one();
-            if ($salary != null) {
-                $result = $salary;
-            }
+        if (! empty($this->profile)) {
+            return $this->profile->getCurrentPackage();
         }
-        return $result;
+        return null;
     }
 
     public static function userReport($state = null, $dateAttribute = 'created_on', $year = null, $company_id = null)
@@ -2750,20 +2739,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getHourlyRate()
     {
-        $rate = 0;
+        $cost = 30000;
         $salary = $this->lastSalary();
 
-        if ($salary != null) {
-
-            $no_of_days = 20;
-
-            $per_day_amount = $salary->ctc / $no_of_days;
-            $hours_worked_per_day = 8.0;
-            $per_hour_amount = $per_day_amount / $hours_worked_per_day;
-
-            $rate = round($per_hour_amount, 2);
+        if (! is_null($salary)) {
+            $cost = $salary->ctc;
         }
-        return $rate;
+
+        $per_hour_amount = $cost / 160;
+        return ceil($per_hour_amount) * 2; // multiplied by 2
     }
 
     public function getTotalWorkingHours($start_date = null, $end_date = null)

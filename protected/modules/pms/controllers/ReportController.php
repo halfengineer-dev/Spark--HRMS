@@ -607,7 +607,8 @@ class ReportController extends TController
         $query->select([
             's.created_by_id',
             's.project_id',
-            'SUM(s.work_time) as user_work_time'
+            'SUM(s.work_time) as user_work_time',
+            'SUM(s.rate) as totalAmount'
         ]);
         $query->groupBy('created_by_id');
         $query->orderBy('user_work_time DESC');
@@ -622,12 +623,24 @@ class ReportController extends TController
                 'y' => $hours
             ];
 
-            $dataTable[(string) $status->createdBy] = $hours;
+            $dataTable[] = [
+                'name' => (string) $status->createdBy,
+                'time' => $hours,
+                'cost' => $status->totalAmount
+            ];
         }
+        $dataProvider = new ArrayDataProvider([
+            'allModels' => $dataTable,
+            'sort' => [
+                'attributes' => [
+                    'modified_time' => SORT_ASC
+                ]
+            ]
+        ]);
         return $this->render('status', [
             'id' => $id,
             'data' => $data,
-            'dataTable' => $dataTable,
+            'dataProvider' => $dataProvider,
             'company_id' => $company_id,
             'client' => $client,
             'total' => $total
