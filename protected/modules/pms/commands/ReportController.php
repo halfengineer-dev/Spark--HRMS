@@ -56,14 +56,6 @@ class ReportController extends TConsoleController
     {
         self::log(__FUNCTION__ . ' Send Assignment report ' . $department);
 
-        $teamQuery = Team::find()->alias('t')
-            ->joinWith('project as p')
-            ->andWhere([
-            'p.git_enabled' => false
-        ]);
-        $teamQuery->joinWith('user as u');
-        $teamQuery->select('u.id');
-
         $minhours = 0;
         $maxhours = 8;
 
@@ -82,16 +74,19 @@ class ReportController extends TConsoleController
         ]);
 
         $query->andWhere([
-            'in',
-            't.state_id',
+            'OR',
             [
-                Task::STATE_ASSIGNED,
-                Task::STATE_INPROGRESS,
-                Task::STATE_NEW
+                'in',
+                't.state_id',
+                [
+                    Task::STATE_ASSIGNED,
+                    Task::STATE_INPROGRESS,
+                    Task::STATE_NEW
+                ]
+            ],
+            [
+                't.id' => null
             ]
-        ]);
-        $query->orWhere([
-            't.id' => null
         ]);
 
         $query->groupBy('u.id');
@@ -130,15 +125,6 @@ class ReportController extends TConsoleController
                 100000
             ]
         ]);
-
-        // remove users having git_enabled false projects
-        if (0) {
-            $query->andWhere([
-                'not in',
-                'u.id',
-                $teamQuery
-            ]);
-        }
 
         if (! empty($company_id)) {
             $query->andWhere([

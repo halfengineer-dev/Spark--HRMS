@@ -198,7 +198,7 @@ if (YII_ENV == 'dev') {
 if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = @include ('ldap.php');
 }
-if (defined('ENABLE_LDAP') && YII_ENV == 'prod') {
+if (defined('ENABLE_MEM_CACHE')) {
 
     $config['components']['cache'] = [
 

@@ -81,10 +81,10 @@ $config = [
     ]
 ];
 
-if (defined('ENABLE_LDAP') && YII_ENV == 'prod') {
-
+if (defined('ENABLE_MEM_CACHE')) {
+    
     $config['components']['cache'] = [
-
+        
         'class' => 'yii\caching\MemCache',
         'servers' => [
             [

@@ -5,7 +5,8 @@ define('PROJECT_ID', 'promis_one_new');
 define('PROJECT_NAME', 'ProMIS.ONE');
 
 define('ENABLE_ERP', true);
-//define('ENABLE_LDAP', 'toxsltech.com');
+define('ENABLE_LDAP', 'toxsltech.com');
+define('ENABLE_MEM_CACHE', 'cache');
 define('ENABLE_IP_LOCK', true);
 
 if (is_file('.dev')) {
@@ -20,6 +21,7 @@ if (YII_ENV == 'dev') {
 
     // remove the following lines when in production mode
     defined('YII_DEBUG') or define('YII_DEBUG', true);
+    defined('FILE_MODE') or define('FILE_MODE', 0777);
 }
 
 defined('FILE_MODE') or define('FILE_MODE', 0755);
