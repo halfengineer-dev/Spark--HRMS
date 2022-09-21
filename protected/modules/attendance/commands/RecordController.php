@@ -112,11 +112,14 @@ class RecordController extends TConsoleController
      * Sync month attendance
      *
      * @param string $ym
-     * @example php console attendance/record/sync-month 2022-04
+     * @example php console attendance/record/sync-month user_id 2022-09
      */
-    public function actionSyncUserMonth($ym = null, $user = null)
+    public function actionSyncUserMonth($user = null, $ym = null)
     {
-        $today = date('Y-m-d');
+        if ($user == null) {
+            self::log("User missing :");
+        }
+
         if ($ym == null) {
             $ym = date('Y-m');
         }
@@ -127,9 +130,7 @@ class RecordController extends TConsoleController
         for ($i = 1; $i <= 31; $i ++) {
             $date = sprintf("%s-%02d", $ym, $i);
             self::log("Updating Attendence for date :" . $date);
-            if ($date == $today) {
-                break;
-            }
+
             Record::syncUser($active_user, $date);
         }
         self::log("Updated Attendence for month :" . $ym);
