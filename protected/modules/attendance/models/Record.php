@@ -933,6 +933,14 @@ class Record extends \app\components\TActiveRecord
         return ($dayname == 'Sunday');
     }
 
+    public function isToday()
+    {
+        if ($this->day == date('Y-m-d')) {
+            return true;
+        }
+        return false;
+    }
+
     public function isWeekend()
     {
         $dayname = $this->dayName();
@@ -1221,7 +1229,7 @@ class Record extends \app\components\TActiveRecord
     {
         $state_id = self::STATE_ABSENT;
 
-        if ($this->user->getCurrentlyStatus(true)) {
+        if ($this->isToday() && $this->user->getCurrentlyStatus(true)) {
             $state_id = self::STATE_PRESENT;
             self::log(' getCurrentlyStatus == IN :' . $state_id);
             return $state_id;
