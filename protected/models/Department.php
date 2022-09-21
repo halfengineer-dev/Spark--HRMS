@@ -37,7 +37,7 @@ class Department extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        $p = $this->parent ? $this->parent . '-' : '';
+        $p = $this->parent_id ? $this->parent . '-' : '';
         return (string) $p . $this->title;
     }
 
