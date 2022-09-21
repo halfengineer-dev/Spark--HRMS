@@ -68,31 +68,25 @@ class DashboardController extends TController
 
         $items = [];
 
-        if (User::isAdmin()) {
-            $items['invoice'] = [
-                'label' => 'invoice',
-                'url' => Url::toRoute([
-                    '/pms/report/pc',
-                    'duration' => 1
-                ])
-            ];
+        $items['pc'] = [
+            'label' => 'PC Report',
+            'url' => Url::toRoute([
+                '/pms/report/pc',
+                'duration' => 1
+            ]),
+            'visible' => User::isAdmin()
+        ];
 
-           
-            $items['releases-today'] = [
-                'label' => 'My Releases',
-                'url' => Url::toRoute('/pms/release-sheet-item/today')
-            ];
-        }
-        if (User::hasRankGreaterThan(9000)) {
-            $items['high-priority'] = [
-                'label' => 'High Priority',
-                'url' => Url::toRoute('/pms/project/high-priority')
-            ];
-        }
         $items['releases'] = [
             'label' => 'My Releases',
             'url' => Url::toRoute('/pms/release-sheet-item/my')
         ];
+        $items['releases-today'] = [
+            'label' => 'My Releases',
+            'url' => Url::toRoute('/pms/release-sheet-item/today'),
+            'visible' => User::hasRankGreaterThan(5000)
+        ];
+
         $items['todo'] = [
             'label' => 'TODO',
             'url' => Url::toRoute('/pms/team/my-todo')
