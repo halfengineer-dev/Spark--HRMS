@@ -202,7 +202,14 @@ class TimerController extends TConsoleController
             $date = date('Y-m-d');
         }
         self::log(__FUNCTION__);
-        $query = ReleaseSheetItem::find()->andWhere([
+        $query = ReleaseSheetItem::find()->where([
+            'not in',
+            'state_id',
+            [
+                ReleaseSheetItem::STATE_CANCELLED,
+                ReleaseSheetItem::STATE_NOT_RELEASED
+            ]
+        ])->andWhere([
             'release_date' => $date
         ]);
 
