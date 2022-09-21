@@ -201,7 +201,7 @@ class ProjectController extends TController
         $dataProvider->query->andWhere([
             'in',
             't.id',
-            Team::managedProjects()
+            Team::myProjects()
         ]);
         return $this->render('managed-project', [
             'searchModel' => $searchModel,
