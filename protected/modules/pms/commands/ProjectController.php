@@ -176,7 +176,7 @@ class ProjectController extends TConsoleController
                 Project::STATE_PLAN
             ]
         ])->andWhere([
-            't.rate' => 0
+            't.rate' => null
         ]);
         foreach ($query->each() as $status) {
             $status->save();
