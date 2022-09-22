@@ -24,6 +24,7 @@ use app\models\EmailQueue;
 use app\components\helpers\TEmailTemplateHelper;
 use app\modules\gitlab\models\Event;
 use app\modules\gitlab\models\Merge;
+use app\modules\finance\models\Currency;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -1104,5 +1105,11 @@ class ProjectStatus extends \app\components\TActiveRecord
         $rate = $this->createdBy->getHourlyRate();
 
         $this->rate = ceil($rate * $this->work_time / 3600);
+    }
+
+    public function getExchangedAmount()
+    {
+        $currency = Currency::getByName('INR');
+        return $currency->getExchanged($this->rate);
     }
 }

@@ -1,5 +1,6 @@
 <?php
 use app\base\BasePageHeader;
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
@@ -42,16 +43,16 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id',true)
+                'value' => $model->getRelatedDataLink('project_id', true)
             ],
-            // 'rate',
-            /*
-             * [
-             * 'attribute' => 'state_id',
-             * 'format' => 'raw',
-             * 'value' => $model->getStateBadge()
-             * ],
-             */
+            'rate',
+
+            [
+                'attribute' => 'rate',
+                'format' => 'raw',
+                'value' => $model->rate,
+                'visible' => User::isAdmin()
+            ],
 
             'created_on:datetime',
             [
@@ -83,8 +84,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
-    'states' => $model->getStateOptions(),
-    //'visible' => Yii::$app->user->identity->hasRole('Manager')
+    'states' => $model->getStateOptions()
+    // 'visible' => Yii::$app->user->identity->hasRole('Manager')
 ]);
 ?>
 
@@ -94,8 +95,8 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Previous', 'previousAll', 'ProjectStatus', $model,null,false);
-if(isset($model->project->git_enabled) && $model->project->git_enabled){
+$this->context->addPanel('Previous', 'previousAll', 'ProjectStatus', $model, null, false);
+if (isset($model->project->git_enabled) && $model->project->git_enabled) {
     $this->context->addPanel('GitMerges', 'gitMerges', 'Merge', $model);
     $this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
     $this->context->addPanel('GitEvents', 'gitEvents', 'Event', $model);
