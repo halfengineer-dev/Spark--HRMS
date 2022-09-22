@@ -179,6 +179,7 @@ class ProjectController extends TConsoleController
             't.rate' => null
         ]);
         foreach ($query->each() as $status) {
+            self::log($status->id . '  ==>  ' . $status);
             $status->save();
         }
     }
