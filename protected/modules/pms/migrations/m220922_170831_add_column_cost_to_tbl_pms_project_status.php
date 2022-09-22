@@ -19,7 +19,7 @@ class m220922_170831_add_column_cost_to_tbl_pms_project_status extends Migration
 
     public function safeUp()
     {
-        Yii::$app->db->exec("ALTER TABLE `tbl_pms_project_status` CHANGE `rate` `rate` INT NULL DEFAULT '0'");
+        $this->execute("ALTER TABLE `tbl_pms_project_status` CHANGE `rate` `rate` INT NULL DEFAULT '0'");
     }
 
     public function safeDown()
