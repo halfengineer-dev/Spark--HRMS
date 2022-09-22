@@ -164,10 +164,11 @@ class ProjectController extends TConsoleController
      */
     public function actionCost()
     {
-        self::log(__FUNCTION__ . '  Project ');
-        $query = Project::find()->where([
+        self::log(__FUNCTION__ . '  ProjectStatus ');
+        $query = ProjectStatus::find()->alias('t')->joinWith('project as p');
+        $query->where([
             'in',
-            'state_id',
+            'p.state_id',
             [
                 Project::STATE_DEV,
                 Project::STATE_MAINTANCE,
@@ -175,13 +176,10 @@ class ProjectController extends TConsoleController
                 Project::STATE_PLAN
             ]
         ])->andWhere([
-            'rate' => 0
+            't.rate' => 0
         ]);
-        foreach ($query->each() as $project) {
-            self::log('  Project :' . $project);
-            foreach ($project->getProjectStatuses()->each() as $status) {
-                $status->save();
-            }
+        foreach ($query->each() as $status) {
+            $status->save();
         }
     }
 }
