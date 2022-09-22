@@ -626,7 +626,7 @@ class Tax extends \app\components\TActiveRecord
             $subMonth = 4 - $curr_month;
         }
         $user = $investment->employee->user;
-        if ($user->getUserExitInProgress() || $user->state_id == User::STATE_DELETED) {
+        if ($investment->employee->getUserExitInProgress() || $user->state_id == User::STATE_DELETED) {
             self::log('state_id == getUserExitInProgress or User::STATE_DELETED');
             $subMonth = 1;
         }
