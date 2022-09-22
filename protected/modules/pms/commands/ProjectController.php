@@ -175,7 +175,7 @@ class ProjectController extends TConsoleController
                 Project::STATE_PLAN
             ]
         ])->andWhere([
-            'cost' => 0
+            'rate' => 0
         ]);
         foreach ($query->each() as $project) {
             self::log('  Project :' . $project);
