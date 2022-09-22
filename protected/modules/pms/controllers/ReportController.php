@@ -1044,27 +1044,6 @@ class ReportController extends TController
             'git_enabled' => false
         ]);
         $users = [];
-        $finalUsers = [];
-
-        if (empty($maxhours)) {
-            $maxhours = 8;
-        }
-
-        foreach ($projects->each() as $project) {
-            // getting unique team-users of each project
-            $users += ArrayHelper::index($project->getTeamListQuery()->all(), 'id');
-        }
-        foreach ($users as $user) {
-
-            $gitProjects = $user->getPmsProjects()->andWhere([
-                't.git_enabled' => true
-            ]);
-            // if user is in project having git_enabled true then skip the user
-            if ($gitProjects->count() != 0) {
-                continue;
-            }
-            array_push($finalUsers, $user->id);
-        }
 
         if ($minhours > $maxhours) {
             $minhours = $maxhours;
@@ -1072,9 +1051,6 @@ class ReportController extends TController
         $searchModel = new \app\models\search\User();
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
-        $dataProvider->query->joinWith([
-            'profile as p'
-        ]);
 
         $dataProvider->query->joinWith([
             'tasks as t'
@@ -1121,32 +1097,28 @@ class ReportController extends TController
         // Except external users (having rank id = 1)
         $dataProvider->query->joinWith('role as r');
         $dataProvider->query->andWhere([
-            '!=',
-            'r.rank_id',
-            1
-        ]);
-        // Except users of Director role (having role id = 1)
-        $dataProvider->query->andWhere([
-            '!=',
-            'u.role_id',
-            1
-        ]);
-        // remove users having git_enabled false projects
-        $dataProvider->query->andWhere([
             'not in',
-            'u.id',
-            $finalUsers
+            'r.rank_id',
+            [
+                1,
+                100000
+            ]
         ]);
+
         if (! empty($company_id)) {
+            $dataProvider->query->joinWith([
+                'profile as p'
+            ]);
             $dataProvider->query->andWhere([
                 'p.company_id' => $company_id
             ]);
         }
 
         // $dataProvider->pagination->pageSize = 50;
-
-        // User::logQuery($dataProvider->query);
-        // exit();
+        /*
+         * User::logQuery($dataProvider->query);
+         * exit();
+         */
 
         return $this->render('assignment', [
             'searchModel' => $searchModel,

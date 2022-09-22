@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <div class="wrapper">
 	<div class="card">
 		<div class="release-sheet-item-index">
-			<?=  \app\components\PageHeader::widget(['title'=>'Release Sheet Today']); ?>
+			<?=  \app\components\PageHeader::widget(['title'=>'Release Sheet']); ?>
 		 </div>
 	</div>
 
