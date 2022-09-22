@@ -39,7 +39,14 @@ Pjax::begin([
             /* 'work_done:html',*/
             /* 'work_pending:html',*/
             'workTime',
-            /* 'rate',*/
+            [
+                'attribute' => 'rate',
+                'format' => 'raw',
+                'visible' => User::isAdmin(),
+                'value' => function ($data) {
+                    return $data->rate;
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
