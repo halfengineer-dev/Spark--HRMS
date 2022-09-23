@@ -1496,8 +1496,8 @@ class Project extends \app\components\TActiveRecord
     {
         if ($close) {
             $this->closeTasks();
-            $this->closeMilestones();
-            $this->closeInvoices();
+            // $this->closeMilestones();
+            // $this->closeInvoices();
             $this->closeReleaseSheetItems();
             $this->closeTestRequests();
             $this->cancelMeetings();
@@ -2540,9 +2540,15 @@ class Project extends \app\components\TActiveRecord
     {
         $totalSize = 0;
 
-        $totalSize += Issue::deleteRelatedFiles([
-            'project_id' => $this->id
-        ], $delete);
+        $query = Issue::find()->alias('i')
+            ->joinWith('createdBy as cb')
+            ->joinWith('testRequest as tr');
+
+        $query->where([
+            'tr.project_id' => $this->id
+        ]);
+
+        $totalSize += Issue::deleteRelatedFiles($query, $delete);
 
         $totalSize += TestRequest::deleteRelatedFiles([
             'project_id' => $this->id
