@@ -159,6 +159,25 @@ class ProjectController extends TConsoleController
         }
     }
 
+    public function actionArchive2()
+    {
+        self::log(' Archive Projects dryRun=' . $this->dryRun);
+        $query = Project::find()->where([
+            'in',
+            'state_id',
+            [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED
+            ]
+        ])->andWhere([
+            'is_archived' => 2
+        ]);
+        foreach ($query->each() as $project) {
+            self::log(' Archive Project :' . $project);
+            $project->archiveAndClose(true);
+        }
+    }
+
     /**
      * Update all employee's project status whose project status are in submitted state and no action is performed on these status
      */
