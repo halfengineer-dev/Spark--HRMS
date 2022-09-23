@@ -24,6 +24,8 @@ use app\modules\qa\models\Request as TestRequest;
 use yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
+use app\modules\qa\models\Issue;
+use app\modules\gitlab\models\Commit;
 
 /**
  * This is the model class for table "tbl_pms_project".
@@ -1500,7 +1502,7 @@ class Project extends \app\components\TActiveRecord
             $this->closeTestRequests();
             $this->cancelMeetings();
             $this->updateStatus();
-
+            $this->deleteOldFiles();
             $this->is_archived = 2;
             $this->updateAttributes([
                 'is_archived'
@@ -2534,63 +2536,17 @@ class Project extends \app\components\TActiveRecord
         return 0;
     }
 
-    public function archive($delete = false)
+    public function deleteOldFiles($delete = true)
     {
-        $this->is_archived = 1;
-        $this->updateAttributes([
-            'is_archived'
-        ]);
-
         $totalSize = 0;
 
-        /*
-         * $totalSize += Agreement::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         * $totalSize += ClientFeedback::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         * $totalSize += ClientStatus::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         * $totalSize += Invoice::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         * $totalSize += Milestone::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         * $totalSize += ProjectPlatform::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         * $totalSize += Meeting::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         * $totalSize += ProjectStatus::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         * $totalSize += ReleaseSheetItem::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         * $totalSize += SkillProject::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         * $totalSize += Task::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         * $totalSize += Team::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         *
-         * $totalSize += TestRequest::deleteRelatedFiles([
-         * 'project_id' => $this->id
-         * ], $delete);
-         *
-         * $totalSize += self::deleteRelatedFiles([
-         * 'id' => $this->id
-         * ], $delete);
-         */
+        $totalSize += Issue::deleteRelatedFiles([
+            'project_id' => $this->id
+        ], $delete);
 
-        self::log($this . ':Total Size: ' . Yii::$app->formatter->asSize($totalSize));
+        $totalSize += TestRequest::deleteRelatedFiles([
+            'project_id' => $this->id
+        ], $delete);
 
         // TODO
         // timers
@@ -2605,26 +2561,8 @@ class Project extends \app\components\TActiveRecord
             'project_id' => $this->id
         ]);
 
-        Feed::deleteRelatedAll([
-            'project_id' => $this->id
-        ]);
+        self::log($this . ':Total Size: ' . Yii::$app->formatter->asSize($totalSize));
 
-        foreach ($this->getFiles()->each() as $file) {
-            if ($delete) {
-                unlink($file->getFullPath());
-            }
-        }
-
-        foreach ($this->tasks as $task) {
-            $task->archive();
-        }
-
-        if ($delete) {
-            $this->is_archived = 2;
-            $this->updateAttributes([
-                'is_archived'
-            ]);
-        }
         return $totalSize;
     }
 

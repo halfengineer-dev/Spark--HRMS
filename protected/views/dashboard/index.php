@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = [
 		<div class="card-body pb-0">
             
 <?php
-if (defined('ENABLE_LDAP') && User::isAdmin()) {
+if (User::isAdmin()) {
     echo $this->render('_admin');
 }
 ?>
