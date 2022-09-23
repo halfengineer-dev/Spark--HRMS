@@ -2563,9 +2563,6 @@ class Project extends \app\components\TActiveRecord
         Merge::deleteRelatedAll([
             'git_project_id' => $this->id
         ]);
-        ProjectStatus::deleteRelatedAll([
-            'project_id' => $this->id
-        ]);
 
         self::log($this . ':Total Size: ' . Yii::$app->formatter->asSize($totalSize));
 
