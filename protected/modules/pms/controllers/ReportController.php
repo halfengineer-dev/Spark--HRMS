@@ -627,7 +627,7 @@ class ReportController extends TController
             'SUM(s.rate) as avg_rate'
         ]);
         $query->groupBy('created_by_id');
-        $query->orderBy('totalAmount DESC');
+        $query->orderBy('avg_rate DESC');
         $data = [];
         $dataTable = [];
         $total = 0;
