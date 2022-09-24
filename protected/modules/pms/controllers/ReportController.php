@@ -645,6 +645,7 @@ class ReportController extends TController
                 'cost' => $status->totalAmount
             ];
         }
+        Project::log('report status:' . VarDumper::dumpAsString($dataTable));
         $dataProvider = new ArrayDataProvider([
             'allModels' => $dataTable,
             'sort' => [
