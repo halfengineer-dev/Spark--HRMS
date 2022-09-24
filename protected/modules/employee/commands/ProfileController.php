@@ -77,7 +77,7 @@ class ProfileController extends TConsoleController
 
             AnnouncementPost::addAnnouncement($title, $message);
             // Adds Claim for Birthday Coupon
-            $user->addBirthdayClaim();
+            //$user->addBirthdayClaim();
         }
     }
 
