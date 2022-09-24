@@ -193,7 +193,8 @@ class ProjectController extends TConsoleController
                 ProjectStatus::TYPE_MAINTENANCE,
                 ProjectStatus::TYPE_PLAN
             ]
-        ])->$query->andWhere([
+        ]);
+        $query->andWhere([
             'in',
             'p.state_id',
             [
