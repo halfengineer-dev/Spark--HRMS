@@ -38,6 +38,7 @@ use app\modules\pms\models\ReleaseSheetItem;
 use yii\helpers\ArrayHelper;
 use yii\helpers\VarDumper;
 use app\modules\pms\models\ProjectPlatform;
+use app\modules\finance\models\Currency;
 
 class ReportController extends TController
 {
@@ -407,7 +408,8 @@ class ReportController extends TController
             'New' => 'New',
             'Pending' => 'Pending',
             'Completed' => 'Completed',
-            'Project Status' => 'Project Status'
+            'Project Status' => 'Project Status',
+            'Cost' => 'Cost'
         ];
 
         $dataArray = [];
@@ -461,6 +463,19 @@ class ReportController extends TController
                     $hn = floor($q->sum('work_time') / 3600);
                     $columns['Non-Technical'] = $hn . ' Hours [ ' . $cn . ' ]';
                     $columns['Total'] = ($hn + $ht) . ' Hours [ ' . ($cn + $ct) . ' ]';
+                    break;
+                case 'Cost':
+                    $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 0);
+                    $ct = $q->count();
+                    $amount = floor($q->sum('rate'));
+                    $amount = Currency::getExchangedWithCurrencyTypes($amount, 'INR');
+                    $columns['Technical'] = $amount . '[ ' . $ct . ' ]';
+                    $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 1);
+                    $cn = $q->count();
+                    $amountn = floor($q->sum('rate'));
+                    $amountn = Currency::getExchangedWithCurrencyTypes($amountn, 'INR');
+                    $columns['Non-Technical'] = $amountn . ' Rs [ ' . $cn . ' ]';
+                    $columns['Total'] = ($amount + $amountn) . ' Rs [ ' . ($cn + $ct) . ' ]';
                     break;
             }
             $dataArray[] = $columns;
