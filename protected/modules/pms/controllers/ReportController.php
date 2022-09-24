@@ -624,10 +624,10 @@ class ReportController extends TController
             's.created_by_id',
             's.project_id',
             'SUM(s.work_time) as user_work_time',
-            'SUM(s.rate) as totalAmount'
+            'SUM(s.rate) as avg_rate'
         ]);
         $query->groupBy('created_by_id');
-        $query->orderBy('user_work_time DESC');
+        $query->orderBy('totalAmount DESC');
         $data = [];
         $dataTable = [];
         $total = 0;
@@ -642,7 +642,7 @@ class ReportController extends TController
             $dataTable[] = [
                 'name' => (string) $status->createdBy,
                 'time' => $hours,
-                'cost' => $status->totalAmount
+                'cost' => (int) $status->avg_rate
             ];
         }
         Project::log('report status:' . VarDumper::dumpAsString($dataTable));
