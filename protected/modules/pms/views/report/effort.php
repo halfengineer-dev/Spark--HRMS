@@ -6,6 +6,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
+use app\models\User;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -93,7 +94,7 @@ $dates = array_keys($data['a']);
               <?php TActiveForm::end(); ?>
                <ul class="nav nav-tabs">
 				<li <?php if($duration == '1'){?> class="active" <?php }?>><a
-					href="<?=Url::to(['effort', 'id'=>$id, 'duration' => '1','company_id'=> $company_id])?>">Daily</a></li>               
+					href="<?=Url::to(['effort', 'id'=>$id, 'duration' => '1','company_id'=> $company_id])?>">Daily</a></li>
 				<li <?php if($duration == '7'){?> class="active" <?php }?>><a
 					href="<?=Url::to(['effort', 'id'=>$id, 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>
 				<li <?php if($duration == '30'){?> class="active" <?php }?>><a
@@ -115,6 +116,28 @@ $dates = array_keys($data['a']);
 			</div>
 			</div>
             <?php
+
+            $series = [
+                [
+                    'name' => 'All',
+                    'data' => array_values($data['a'])
+                ],
+                [
+                    'name' => 'Maintanance',
+                    'data' => array_values($data['m'])
+                ],
+                [
+                    'name' => 'Dev',
+                    'data' => array_values($data['d'])
+                ]
+            ];
+            if (User::isAdmin()) {
+                $series[] = [
+                    'name' => 'Cost',
+                    'data' => array_values($data['cost'])
+                ];
+            }
+
             echo Highcharts::widget([
                 'id' => 'effort-chart',
                 'options' => [
@@ -136,20 +159,7 @@ $dates = array_keys($data['a']);
                             'text' => 'Hours'
                         ]
                     ],
-                    'series' => [
-                        [
-                            'name' => 'All',
-                            'data' => array_values($data['a'])
-                        ],
-                        [
-                            'name' => 'Maintanance',
-                            'data' => array_values($data['m'])
-                        ],
-                        [
-                            'name' => 'Dev',
-                            'data' => array_values($data['d'])
-                        ]
-                    ]
+                    'series' => $series
                 ]
             ]);
 

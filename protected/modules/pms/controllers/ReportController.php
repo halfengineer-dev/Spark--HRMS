@@ -411,7 +411,7 @@ class ReportController extends TController
             'Project Status' => 'Project Status',
             'Cost' => 'Cost'
         ];
-
+        $currency_model = Currency::getByType('INR');
         $dataArray = [];
         foreach ($models as $key => $value) {
             $columns = array();
@@ -468,18 +468,20 @@ class ReportController extends TController
                     $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 0);
                     $ct = $q->count();
                     $amount = floor($q->sum('rate'));
+                    $amount = $currency_model->getExchanged($amount);
                     $amount = Currency::getExchangedWithCurrencyTypes($amount, 'INR');
-                    $columns['Technical'] = $amount . '[ ' . $ct . ' ]';
+                    $columns['Technical'] = $amount . ' USD[ ' . $ct . ' ]';
                     $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 1);
                     $cn = $q->count();
                     $amountn = floor($q->sum('rate'));
-                    $amountn = Currency::getExchangedWithCurrencyTypes($amountn, 'INR');
-                    $columns['Non-Technical'] = $amountn . ' Rs [ ' . $cn . ' ]';
-                    $columns['Total'] = ($amount + $amountn) . ' Rs [ ' . ($cn + $ct) . ' ]';
+                    $amountn = $currency_model->getExchanged($amountn);
+                    $columns['Non-Technical'] = $amountn . ' USD [ ' . $cn . ' ]';
+                    $columns['Total'] = ($amount + $amountn) . ' USD [ ' . ($cn + $ct) . ' ]';
                     break;
             }
             $dataArray[] = $columns;
         }
+        Project::log('report work:' . VarDumper::dumpAsString($dataArray));
         return $this->render('work', [
             'items' => $dataArray,
             'date' => $date
@@ -693,7 +695,7 @@ class ReportController extends TController
                 $dates[] = $betDates;
             }
         } else {
-            for ($i = 12; $i >= 0; $i --) {
+            for ($i = 3; $i >= 0; $i --) {
                 $betDates = [];
                 $betDates[] = date('Y-m-d', strtotime(" -$i year", $startTime));
                 $j = $i - 1;
@@ -701,7 +703,7 @@ class ReportController extends TController
                 $dates[] = $betDates;
             }
         }
-
+        $currency_model = Currency::getByType('INR');
         $data = [];
         foreach ($dates as $d) {
             $q = ProjectStatus::getDailyTimeQuery($d, $company_id, $client);
@@ -713,12 +715,18 @@ class ReportController extends TController
             $d0 = $d[0];
 
             $data['a'][$d0] = floor($q->sum('work_time') / 3600);
+
+            $amountn = $q->sum('rate');
+            $amountn = $currency_model->getExchanged($amountn);
+            $data['cost'][$d0] = $amountn;
+
             $q->andWhere([
                 's.type_id' => ProjectStatus::TYPE_MAINTENANCE
             ]);
             $data['m'][$d0] = floor($q->sum('work_time') / 3600);
             $data['d'][$d0] = $data['a'][$d0] - $data['m'][$d0];
         }
+        Project::log('report effort:' . VarDumper::dumpAsString($data));
 
         return $this->render('effort', [
             'id' => $id,

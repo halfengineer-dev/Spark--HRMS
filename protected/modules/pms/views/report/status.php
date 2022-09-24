@@ -71,7 +71,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Project Status');
                 [
                     'name' => 'Hours',
                     'colorByPoint' => true,
-
                     'data' => $data
                 ]
             ]
@@ -104,7 +103,7 @@ echo GridView::widget([
         ],
         [
             'class' => 'app\components\grid\TSumColumn',
-            'attribute' => 'cost',
+            'attribute' => 'Cost ( USD)',
             'format' => 'raw',
             'visible' => User::isAdmin(),
             'value' => function ($data) {
