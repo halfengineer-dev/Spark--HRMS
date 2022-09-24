@@ -680,7 +680,7 @@ class ReportController extends TController
                 $dates[] = $betDates;
             }
         } elseif ($duration == 7) {
-            for ($i = 8; $i >= 0; $i --) {
+            for ($i = 7; $i >= - 1; $i --) {
                 $betDates = [];
                 $betDates[] = date('Y-m-d', strtotime(" -$i week", $startTime));
                 $j = $i - 1;
@@ -688,15 +688,14 @@ class ReportController extends TController
                 $dates[] = $betDates;
             }
         } elseif ($duration == 30) {
-            for ($i = 12; $i >= 0; $i --) {
+            for ($i = 11; $i >= - 1; $i --) {
                 $betDates = [];
-                $betDates[] = date('Y-m-d', strtotime(" -$i month", $startTime));
-                $j = $i - 1;
-                $betDates[] = date('Y-m-d', strtotime(" -$j month", $startTime));
+                $betDates[] = date('Y-m-01', strtotime(" -$i month ", $startTime));
+                $betDates[] = date('Y-m-t', strtotime(" -$i month ", $startTime));
                 $dates[] = $betDates;
             }
         } else {
-            for ($i = 3; $i >= 0; $i --) {
+            for ($i = 3; $i >= - 1; $i --) {
                 $betDates = [];
                 $betDates[] = date('Y-m-d', strtotime(" -$i year", $startTime));
                 $j = $i - 1;
