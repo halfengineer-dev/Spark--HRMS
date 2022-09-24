@@ -185,15 +185,17 @@ class ProjectController extends TConsoleController
     {
         self::log(__FUNCTION__ . '  ProjectStatus ');
         $query = ProjectStatus::find()->alias('t')->joinWith('project as p');
-        $query->where([
-            'not in',
-            't.type_id',
-            [
-                ProjectStatus::TYPE_DEV,
-                ProjectStatus::TYPE_MAINTENANCE,
-                ProjectStatus::TYPE_PLAN
-            ]
-        ]);
+        /*
+         * $query->where([
+         * 'not in',
+         * 't.type_id',
+         * [
+         * ProjectStatus::TYPE_DEV,
+         * ProjectStatus::TYPE_MAINTENANCE,
+         * ProjectStatus::TYPE_PLAN
+         * ]
+         * ]);
+         */
         $query->andWhere([
             'in',
             'p.state_id',
@@ -204,14 +206,22 @@ class ProjectController extends TConsoleController
                 Project::STATE_PLAN
             ]
         ])->andWhere([
-            't.rate' => null
+            'OR',
+            [
+                't.rate' => null
+            ],
+            [
+                't.rate' => 0
+            ]
         ]);
         foreach ($query->each() as $status) {
             self::log($status->id . '  ==>  ' . $status);
-            $status->type_id = ProjectStatus::TYPE_MAINTENANCE;
-            $status->updateAttributes([
-                'type_id'
-            ]);
+            /*
+             * $status->type_id = ProjectStatus::TYPE_MAINTENANCE;
+             * $status->updateAttributes([
+             * 'type_id'
+             * ]);
+             */
             $status->save();
         }
     }
