@@ -209,6 +209,9 @@ class ProjectController extends TConsoleController
         foreach ($query->each() as $status) {
             self::log($status->id . '  ==>  ' . $status);
             $status->type_id = ProjectStatus::TYPE_MAINTENANCE;
+            $status->updateAttributes([
+                'type_id'
+            ]);
             $status->save();
         }
     }
