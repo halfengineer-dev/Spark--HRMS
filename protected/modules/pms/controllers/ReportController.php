@@ -469,7 +469,6 @@ class ReportController extends TController
                     $ct = $q->count();
                     $amount = floor($q->sum('rate'));
                     $amount = $currency_model->getExchanged($amount);
-                    $amount = Currency::getExchangedWithCurrencyTypes($amount, 'INR');
                     $columns['Technical'] = $amount . ' USD[ ' . $ct . ' ]';
                     $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 1);
                     $cn = $q->count();
