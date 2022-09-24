@@ -654,6 +654,7 @@ class ReportController extends TController
                 ]
             ]
         ]);
+        $dataProvider->pagination = false;
         return $this->render('status', [
             'id' => $id,
             'data' => $data,
