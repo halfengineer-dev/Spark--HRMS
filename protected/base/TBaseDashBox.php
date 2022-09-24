@@ -81,7 +81,7 @@ class TBaseDashBox extends TDashBox
 				</h3>
 			</div>
 			<div class="content-view">
-				<h5><?php echo $item['header']?></h5>
+				<h6><?php echo $item['header']?></h6>
 				<a href="<?php echo $item['url']?>"> </a>
 			</div>
 
