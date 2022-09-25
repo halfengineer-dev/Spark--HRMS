@@ -2682,7 +2682,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(AttendanceRecord::className(), [
             'user_id' => 'id'
-        ])->orderBy('day DESC');
+        ])
+            ->onCondition([
+            '<=',
+            'day',
+            date('Y-m-d')
+        ])
+            ->orderBy('day DESC');
     }
 
     public function getAttendanceLeaveRequests()
