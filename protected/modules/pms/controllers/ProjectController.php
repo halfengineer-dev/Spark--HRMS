@@ -256,24 +256,14 @@ class ProjectController extends TController
     {
         $old = $this->findModel($id);
 
-        $searchModel = new TaskSearch();
-
         $projectTask = $old->getTasks();
         $projectTask->andWhere([
-            'not in',
+            'in',
             'state_id',
             [
-                Task::STATE_CLOSED,
-                Task::STATE_FIXED,
-                Task::STATE_UNDERREVIEW
-            ]
-        ]);
-        $dataProvider = new ActiveDataProvider([
-            'query' => $projectTask,
-            'sort' => [
-                'defaultOrder' => [
-                    'state_id' => SORT_ASC
-                ]
+                Task::STATE_NEW,
+                Task::STATE_INPROGRESS,
+                Task::STATE_ASSIGNED
             ]
         ]);
 
@@ -306,27 +296,27 @@ class ProjectController extends TController
         }
         if ($model->load($post)) {
             if ($model->save()) {
-                Task::updateAll([
-                    'project_id' => $model->id
-                ], [
-                    'AND',
-                    [
-                        'project_id' => $old->id
-                    ],
-                    [
-                        'not in',
-                        'state_id',
-                        [
-                            Task::STATE_CLOSED,
-                            Task::STATE_FIXED,
-                            Task::STATE_UNDERREVIEW
-                        ]
-                    ]
-                ]);
 
+                if ($this->transfer_task) {
+                    foreach ($projectTask->each() as $task) {
+                        $task->project_id = $model->id;
+                        $task->save();
+                        $model->addTeam($task->assign_to_id);
+                    }
+                }
                 return $this->redirect($model->getUrl());
             }
         }
+        $searchModel = new TaskSearch();
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $projectTask,
+            'sort' => [
+                'defaultOrder' => [
+                    'state_id' => SORT_ASC
+                ]
+            ]
+        ]);
         $this->updateMenuItems($model);
         return $this->render('clone', [
             'model' => $model,

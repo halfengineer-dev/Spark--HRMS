@@ -74,7 +74,7 @@ class TaskController extends TController
                         'actions' => [
                             'update',
                             'reassign',
-                            'extend-timer',
+                            'extend-timer'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -547,6 +547,11 @@ class TaskController extends TController
                 $model->estimated_time = Task::getSeconds($post['Task']['estimated_time']);
             }
             if ($model->save()) {
+
+                if ($model->project_id != $model->oldAttributes['project_id']) {
+                    $model->project->addTeam($model->assign_to_id);
+                }
+
                 return $this->redirect($model->getUrl());
             }
         }
