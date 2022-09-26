@@ -110,18 +110,16 @@ class TimerController extends TConsoleController
 
     public function actionCleanup()
     {
-        $query = Task::find()->alias('p')->joinWith('project as p');
-        $query->select([
-            'id'
-        ]);
-        $query->where([
+        $queryProject = Project::find()->where([
             'in',
-            'p.state_id',
+            'state_id',
             [
                 Project::STATE_CLOSED,
                 Project::STATE_FAILED
             ]
         ]);
+
+        $queryProject->select('id');
 
         $query = Timer::find()->alias('t')->joinWith('task as p');
 
@@ -133,11 +131,12 @@ class TimerController extends TConsoleController
                 Task::STATE_FIXED
             ]
         ]);
-        $query->orWhere([
+
+     /*    $query->orWhere([
             'in',
-            'p.in',
-            $query
-        ]);
+            'p.project_id',
+            $queryProject
+        ]); */
 
         self::log('timers closed : ' . $query->count());
 
