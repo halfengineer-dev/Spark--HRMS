@@ -10,6 +10,7 @@ use app\modules\pms\models\Milestone;
 use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Timer;
+use app\modules\pms\models\Project;
 
 class TimerController extends TConsoleController
 {
@@ -109,6 +110,19 @@ class TimerController extends TConsoleController
 
     public function actionCleanup()
     {
+        $query = Task::find()->alias('p')->joinWith('project as p');
+        $query->select([
+            'id'
+        ]);
+        $query->where([
+            'in',
+            'p.state_id',
+            [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED
+            ]
+        ]);
+
         $query = Timer::find()->alias('t')->joinWith('task as p');
 
         $query->where([
@@ -118,6 +132,11 @@ class TimerController extends TConsoleController
                 Task::STATE_CLOSED,
                 Task::STATE_FIXED
             ]
+        ]);
+        $query->orWhere([
+            'in',
+            'p.in',
+            $query
         ]);
 
         self::log('timers closed : ' . $query->count());
