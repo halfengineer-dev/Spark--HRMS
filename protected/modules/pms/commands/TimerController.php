@@ -115,7 +115,8 @@ class TimerController extends TConsoleController
             'in',
             'p.state_id',
             [
-                Task::STATE_CLOSED
+                Task::STATE_CLOSED,
+                Task::STATE_FIXED
             ]
         ]);
 
