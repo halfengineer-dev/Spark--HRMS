@@ -114,6 +114,9 @@ $dates = array_keys($data['a']);
 				<div class="col-sm-3">
 			Dev : <?php echo array_sum($data['d'])?>
 			</div>
+				<div class="col-sm-3">
+			Cost : <?php echo array_sum($data['cost'])?>
+			</div>
 			</div>
             <?php
 
