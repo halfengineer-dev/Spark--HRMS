@@ -275,9 +275,12 @@ class TeamController extends TController
 
             $dataProvider->query->joinWith('role as r');
             $dataProvider->query->andWhere([
-                '!=',
+                'not in',
                 'r.rank_id',
-                1
+                [
+                    1,
+                    100000
+                ]
             ]);
         }
         $dataProvider->pagination = false;
@@ -473,6 +476,15 @@ class TeamController extends TController
                 'in',
                 'u.type_id',
                 Yii::$app->user->identity->type->getSubDepartmentsIds()
+            ]);
+            $dataProvider->query->joinWith('role as r');
+            $dataProvider->query->andWhere([
+                'not in',
+                'r.rank_id',
+                [
+                    1,
+                    100000
+                ]
             ]);
         }
         Team::todo($dataProvider->query);
