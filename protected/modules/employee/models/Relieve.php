@@ -740,7 +740,9 @@ class Relieve extends \app\components\TActiveRecord
         $submit_date = new \DateTime($this->submit_date);
         $last_working_date = new \DateTime($this->last_working_date);
         $interval = $submit_date->diff($last_working_date);
+
         $served_days = $interval->days - $this->getNoticePeriodLessDays();
+
         if ($served_days != 0) {
             $served_days = $served_days + 1;
         }

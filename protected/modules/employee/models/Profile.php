@@ -1709,53 +1709,37 @@ class Profile extends \app\components\TActiveRecord
         ]);
     }
 
-    public function getUserExitDetails()
+    public function getUserExitProgressQuery()
     {
-        return Relieve::find()->andWhere([
-            'employee_id' => $this->id
-        ])->andWhere([
-            'OR',
+        return $this->getRelieves()->andWhere([
+            'in',
+            'state_id',
             [
-                'state_id' => Relieve::STATE_ACCEPTED
-            ],
-            [
-                'state_id' => Relieve::STATE_NOTICE_PERIOD
+                Relieve::STATE_ACCEPTED,
+                Relieve::STATE_NOTICE_PERIOD
             ]
         ]);
     }
 
-    public function getUserExitInProgress()
+    public function getIsUserExitInProgress()
     {
-        return $this->getUserExitDetails()->count();
+        return $this->getUserExitProgressQuery()->count();
     }
 
-    public function getUserExitDone()
+    public function getUserExitDoneQuery()
     {
-        return Relieve::find()->andWhere([
-            'employee_id' => $this->id
-        ])
-            ->andWhere([
-            'OR',
-            [
-                'state_id' => Relieve::STATE_UNDERCLEARANCE
-            ]
-        ])
-            ->count();
+        return $this->getRelieves()->andWhere([
+            'state_id' => Relieve::STATE_UNDERCLEARANCE
+        ]);
     }
 
     public function getNoticeServedLessDays()
     {
-        $relieve = Relieve::find()->andWhere([
-            'employee_id' => $this->id
-        ])
-            ->andWhere([
-            'OR',
-            [
-                'state_id' => Relieve::STATE_UNDERCLEARANCE
-            ]
-        ])
-            ->one();
+        $relieve = $this->getUserExitDoneQuery()->one();
 
-        return $relieve->getNoticePeriodLessDays();
+        if ($relieve) {
+            return $relieve->getNoticePeriodLessDays();
+        }
+        return 0;
     }
 }

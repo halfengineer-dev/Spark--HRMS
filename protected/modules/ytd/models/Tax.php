@@ -606,7 +606,7 @@ class Tax extends \app\components\TActiveRecord
         $tax_amount += (($setting) ? ($setting->ses_charge / 100) : 0.04) * $tax_amount;
 
         // 7.Deducting previous TDS (if any)yes
-        
+
         if ($investment) {
             $tax_amount -= $investment->previous_tds;
         }
@@ -626,8 +626,8 @@ class Tax extends \app\components\TActiveRecord
             $subMonth = 4 - $curr_month;
         }
         $user = $investment->employee->user;
-        if ($investment->employee->getUserExitInProgress() || $user->state_id == User::STATE_DELETED) {
-            self::log('state_id == getUserExitInProgress or User::STATE_DELETED');
+        if ($investment->employee->getIsUserExitInProgress() || $user->state_id == User::STATE_DELETED) {
+            self::log('state_id == getIsUserExitInProgress or User::STATE_DELETED');
             $subMonth = 1;
         }
         $tax_per_month = round($tax->total_tax / $subMonth);

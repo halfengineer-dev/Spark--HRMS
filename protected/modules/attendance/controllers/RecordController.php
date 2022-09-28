@@ -913,7 +913,7 @@ class RecordController extends TController
             $result['Department'] = $user->user->department != null ? $user->user->department : null;
             $result['Designation'] = $user != null ? $user->designation : "Trainee";
 
-            $result['Current Status'] = $user->getUserExitInProgress() ? "Resigned" : $user->getState();
+            $result['Current Status'] = $user->getIsUserExitInProgress() ? "Resigned" : $user->getState();
             if ($user->user->isAfterJoinDate($year, $month)) {
                 $result['Current Status'] = "New Joinee";
             }
