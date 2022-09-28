@@ -422,6 +422,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_relieve` (
   `settlement_mode` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
   `reference_no` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
   `clearance_list` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `notice_served_days` varchar(8) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `conclusion` text COLLATE utf8mb4_unicode_ci NOT NULL,

@@ -20,6 +20,7 @@ use yii\helpers\Html;
 use app\modules\payroll\models\SalarySheet;
 use yii\helpers\VarDumper;
 use yii\helpers\Url;
+use app\modules\attendance\models\Record;
 
 /**
  * This is the model class for table "tbl_employee_relieve".
@@ -35,6 +36,7 @@ use yii\helpers\Url;
  * @property string $settlement_mode
  * @property string $reference_no
  * @property string $clearance_list
+ * @property string $notice_served_days
  * @property integer $type_id
  * @property integer $state_id
  * @property string $conclusion
@@ -154,7 +156,7 @@ class Relieve extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+        }
         return parent::beforeValidate();
     }
 
@@ -239,6 +241,7 @@ class Relieve extends \app\components\TActiveRecord
                 [
                     'submit_date',
                     'last_working_date',
+                    'notice_served_days',
                     'settlement_date',
                     'created_on'
                 ],
@@ -410,10 +413,14 @@ class Relieve extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+
         if (! User::hasAccess(1000, 'HR')) {
             return false;
         }
 
+        if ($this->state_id == self::STATE_UNDERCLEARANCE) {
+            $this->notice_served_days = $this->getNoticeServedDays();
+        }
         return true;
     }
 
@@ -678,5 +685,65 @@ class Relieve extends \app\components\TActiveRecord
             }
         }
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    public function getNoticePeriodLessDays()
+    {
+        $reliving = $this->employee->getUserExitDetails()->one();
+
+        if (! $reliving) {
+            return 0;
+        }
+
+        $begin = new \DateTime($reliving->submit_date);
+        $end = new \DateTime($reliving->last_working_date);
+
+        $interval = \DateInterval::createFromDateString('1 day');
+        $period = new \DatePeriod($begin, $interval, $end);
+
+        $lessDays = 0;
+
+        foreach ($period as $dt) {
+            $day = $dt->format("Y-m-d");
+            $attendance = Record::find()->andWhere([
+                'user_id' => $this->employee_id,
+                'day' => $day
+            ])->one();
+
+            if (! $attendance) {
+                $lessDays ++;
+                continue;
+            }
+
+            if (in_array($attendance->state_id, [
+                Record::STATE_ABSENT,
+                Record::STATE_LEAVE
+            ])) {
+                $lessDays ++;
+                continue;
+            }
+
+            if (in_array($attendance->state_id, [
+                Record::STATE_UNAPPROVED_HD,
+                Record::STATE_HALFDAY
+            ])) {
+                $lessDays = $lessDays + 1 / 2;
+                continue;
+            }
+        }
+
+        return $lessDays;
+    }
+
+    public function getNoticeServedDays()
+    {
+        $submit_date = new \DateTime($this->submit_date);
+        $last_working_date = new \DateTime($this->last_working_date);
+        $interval = $submit_date->diff($last_working_date);
+        $served_days = $interval->days - $this->getNoticePeriodLessDays();
+        if ($served_days != 0) {
+            $served_days = $served_days + 1;
+        }
+        return $served_days;
     }
 }
