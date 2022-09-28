@@ -468,7 +468,7 @@ class TeamController extends TController
         $searchModel = new UserSearchModel();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
-            'state_id' => User::STATE_ACTIVE
+            'u.state_id' => User::STATE_ACTIVE
         ]);
         if (! User::isAdmin() || ! User::hasRole("GeneralManager")) {
 
