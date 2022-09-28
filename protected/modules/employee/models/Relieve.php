@@ -689,7 +689,7 @@ class Relieve extends \app\components\TActiveRecord
 
     public function getNoticePeriodLessDays()
     {
-        $reliving = $this->employee->getUserExitDetails()->one();
+        $reliving = $this->employee->getUserExitDoneQuery()->one();
 
         if (! $reliving) {
             return 0;
