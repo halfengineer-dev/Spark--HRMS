@@ -1742,4 +1742,20 @@ class Profile extends \app\components\TActiveRecord
         ])
             ->count();
     }
+
+    public function getNoticeServedLessDays()
+    {
+        $relieve = Relieve::find()->andWhere([
+            'employee_id' => $this->id
+        ])
+            ->andWhere([
+            'OR',
+            [
+                'state_id' => Relieve::STATE_UNDERCLEARANCE
+            ]
+        ])
+            ->one();
+
+        return $relieve->getNoticePeriodLessDays();
+    }
 }

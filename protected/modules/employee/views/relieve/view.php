@@ -54,6 +54,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'settlement_mode',
                 'reference_no',
                 'clearance_list',
+                'notice_served_days',
                 [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
