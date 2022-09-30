@@ -363,6 +363,22 @@ class AwardNominee extends \app\components\TActiveRecord
         ];
     }
 
+    public function getAwardTypeEventOptions()
+    {
+        $event = $this->event;
+        if ($event) {
+            $award_type = AwardType::findActive()->andWhere([
+                'type_id' => $this->event->type_id
+            ])
+                ->select('id')
+                ->column();
+            return self::listData(AwardType::findActive()->andWhere([
+                'id' => $award_type
+            ])->each());
+        }
+        return AwardNominee::getAwardTypeOptions();
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery

@@ -5,29 +5,49 @@
  */
 namespace app\modules\employee\models\search;
 
-use Yii;
+use app\modules\employee\models\AwardType as AwardTypeModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\modules\employee\models\AwardType as AwardTypeModel;
 
 /**
  * AwardType represents the model behind the search form about `app\modules\employee\models\AwardType`.
  */
 class AwardType extends AwardTypeModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'type_id', 'state_id'], 'integer'],
-            [['created_by_id'], 'string'],
-            [['title', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'type_id',
+                    'state_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_by_id'
+                ],
+                'string'
+            ],
+            [
+                [
+                    'title',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -35,9 +55,12 @@ class AwardType extends AwardTypeModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -47,30 +70,46 @@ class AwardType extends AwardTypeModel
      */
     public function search($params)
     {
-        $query = AwardTypeModel::find()->joinWith('createdBy as cb');
+        $query = AwardTypeModel::find()->alias('at')->joinWith('createdBy as cb');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
+            'at.type_id' => $this->type_id,
+            'at.state_id' => $this->state_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'created_on', $this->created_on])
-            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
+        $query->andFilterWhere([
+            'like',
+            'at.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'at.title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'at.created_on',
+            $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ]);
 
         return $dataProvider;
     }

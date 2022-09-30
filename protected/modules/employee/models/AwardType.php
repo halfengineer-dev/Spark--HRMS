@@ -38,8 +38,8 @@ class AwardType extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "Technical",
-            "Management",
+            "Quarterly",
+            "Yearly",
             "Others"
         ];
     }
@@ -101,7 +101,7 @@ class AwardType extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+        }
         return parent::beforeValidate();
     }
 

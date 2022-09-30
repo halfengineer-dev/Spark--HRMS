@@ -1,11 +1,5 @@
 <?php
 use app\components\grid\TGridView;
-use yii\helpers\Html;
-use yii\helpers\Url;
-
-use app\models\User;
-
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -18,15 +12,20 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'award-type-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'award-type-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
             'id',
             'title',
-          /*  ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],*/
+            [
+                'attribute' => 'type_id',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
