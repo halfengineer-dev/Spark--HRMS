@@ -101,7 +101,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public function getMilestoneOptions()
     {
-        return self::listData($this->project->ongoingMilestones);
+        return self::listData($this->project->getMilestonesPending()->all());
     }
 
     public function getStateBadge()
