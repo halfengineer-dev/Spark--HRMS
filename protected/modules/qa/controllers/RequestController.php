@@ -294,11 +294,12 @@ class RequestController extends TController
             throw new NotFoundHttpException('The requested Project does not exist.');
         }
         $project = Project::findOne($id);
-        if (User::isAdmin()) {
-            $model->title = Html::encode($project->title) . '_' . date('Y-m-d');
-        }
+
         if ($project == null) {
             throw new NotFoundHttpException('The requested Project does not exist.');
+        }
+        if (User::isAdmin()) {
+            $model->title = Html::encode($project->title) . '_' . date('Y-m-d');
         }
         if (! $project->isActive()) {
             throw new NotFoundHttpException('The requested Project is not in a valid state.');
@@ -364,7 +365,7 @@ class RequestController extends TController
     {
         $model = $this->findModel($id);
         $model->estimated_time = gmdate('H:i', $model->estimated_time);
-        if($model->state_id == Request::STATE_INPROGRESS && (!User::hasRankGreaterThan(1000))){
+        if ($model->state_id == Request::STATE_INPROGRESS && (! User::hasRankGreaterThan(1000))) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
         $post = \yii::$app->request->post();

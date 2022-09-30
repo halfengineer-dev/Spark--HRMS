@@ -284,7 +284,8 @@ class AwardController extends TController
 
             $html = $this->renderPartial('exportpdf', [
                 'form' => $form,
-                'msg' => $msg
+                'msg' => $msg,
+                'model' => $model
             ]);
             $title = "Certificate-" . $form->employee;
             $defaultConfig = (new ConfigVariables())->getDefaults();

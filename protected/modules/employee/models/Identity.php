@@ -168,6 +168,13 @@ class Identity extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'adhaar_number'
+                ],
+                'string',
+                'length' => 12
+            ],
+            [
+                [
                     'contact_no'
                 ],
                 'string',

@@ -325,6 +325,14 @@ class Profile extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'profile_image'
+                ],
+                'file',
+                'skipOnEmpty' => true,
+                'extensions' => 'png, jpg,jpeg'
+            ],
+            [
+                [
                     'contact_no',
                     'alternate_contact'
                 ],
@@ -369,7 +377,6 @@ class Profile extends \app\components\TActiveRecord
                     'full_name',
                     'working_hours',
                     'emp_code',
-                    'profile_image',
                     'private_email',
                     'contact_no',
                     'alternate_contact',
