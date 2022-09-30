@@ -297,7 +297,7 @@ class ProjectController extends TController
         if ($model->load($post)) {
             if ($model->save()) {
 
-                if ($this->transfer_task) {
+                if ($model->transfer_task) {
                     foreach ($projectTask->each() as $task) {
                         $task->project_id = $model->id;
                         $task->save();
