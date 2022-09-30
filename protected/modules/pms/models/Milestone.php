@@ -866,7 +866,10 @@ class Milestone extends \app\components\TActiveRecord
 
     public function isActive()
     {
-        return ($this->state_id == self::STATE_ONGOING);
+        return in_array($this->state_id, [
+            self::STATE_NSY,
+            self::STATE_ONGOING
+        ]);
     }
 
     public function updateActualTime()

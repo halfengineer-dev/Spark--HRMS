@@ -680,12 +680,13 @@ class Project extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getOngoingMilestones()
+    public function getMilestonesPending()
     {
         return $this->getMilestones()->andWhere([
             'in',
             'state_id',
             [
+                Milestone::STATE_NSY,
                 Milestone::STATE_ONGOING
             ]
         ]);
