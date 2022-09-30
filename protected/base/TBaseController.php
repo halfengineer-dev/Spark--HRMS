@@ -204,7 +204,7 @@ abstract class TBaseController extends Controller
                 self::addMenu(Yii::t('app', 'Files'), '//file/index/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Blog'), '//blog/post', 'newspaper-o', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Features'), '//feature/index/', 'tasks', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Features'), '//feature/', 'tasks', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Logger'), '//logger/log/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
