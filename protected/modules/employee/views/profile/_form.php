@@ -54,7 +54,7 @@ echo $form->field($model, 'joining_date')->widget(yii\jui\DatePicker::class, [
     ]
 ])?>
 	 <?php echo $form->field($model, 'emp_code')->textInput(['maxlength' => 32])  ?>
-	 <?php echo $form->field($model, 'profile_image')->fileInput()  ?>
+	 <?php echo $form->field($model, 'profile_image',['enableClientValidation'=>true])->fileInput()  ?>
 	 <?php echo $form->field($model, 'contact_no')->textInput(['maxlength' => 20]) ?>
 	 <?php echo $form->field($model, 'private_email')->textInput(['maxlength' => 255])  ?>
 	 <?php
