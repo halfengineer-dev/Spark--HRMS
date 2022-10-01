@@ -822,6 +822,18 @@ class Project extends \app\components\TActiveRecord
         ])->cache();
     }
 
+    public static function getTotalWorkTime($query)
+    {
+        $total = 0;
+        foreach ($query->each() as $result) {
+            $project_status = $result->getProjectStatuses();
+            foreach ($project_status->each() as $re) {
+                $total += $re->work_time;
+            }
+        }
+        return Yii::$app->formatter->asHours($total);
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
