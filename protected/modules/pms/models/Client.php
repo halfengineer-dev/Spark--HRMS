@@ -645,16 +645,27 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
 
     public function getTotalSpendTime()
     {
-        $query = $this->getProjects();
+        $queryProjects = $this->getProjects();
 
-        $query->where([
+        $queryProjects->select([
+            'id'
+        ]);
+        $queryProjects->where([
             'not in',
             'state_id',
             [
                 Project::STATE_NSY
             ]
         ]);
-        return Project::getTotalWorkTime($query);
+
+        $query = ProjectStatus::find()->where('in', 'project_id', $queryProjects);
+
+        return $query->sum('work_time');
+    }
+
+    public function getTotalHours()
+    {
+        return Yii::$app->formatter->asHours($this->total_time);
     }
 
     public function getCountry()

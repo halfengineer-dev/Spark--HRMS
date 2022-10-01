@@ -17,8 +17,9 @@ class ClientController extends TConsoleController
 
         foreach ($query->each() as $client) {
             $total_paid = $client->total_paid;
+            $total_time = $client->total_time;
             $client->total_paid = $client->getTotalSpendAmount();
-
+            $client->total_time = $client->getTotalSpendTime();
             if (empty($client->rating_id)) {
                 $client->rating_id = Client::RATING_AVERAGE;
                 self::log(__FUNCTION__ . 'Updating rating ' . $client);
@@ -31,17 +32,33 @@ class ClientController extends TConsoleController
                 // skip if nothing changed
                 continue;
             }
+            if ($total_time == $client->total_time) {
+                // skip if nothing changed
+                continue;
+            }
             self::log($client . ' ==>Total Paid: ' . ($client->total_paid - $total_paid));
 
-            if ($client->total_paid > 100000) {
+            if ($client->total_time > 0) {
+                $rate = round($client->total_paid / $client->total_time);
 
-                $client->rating_id = $client->total_paid > 500000 ? Client::RATING_EXCELLENT : Client::RATING_GOOD;
+                if ($rate >= 20) {
+                    $client->rating_id = Client::RATING_EXCELLENT;
+                } elseif ($rate >= 15) {
+                    $client->rating_id = Client::RATING_GOOD;
+                } elseif ($rate >= 10) {
+                    $client->rating_id = Client::RATING_AVERAGE;
+                } elseif ($rate >= 5) {
+                    $client->rating_id = Client::RATING_NOT_GOOD;
+                } elseif ($rate < 5) {
+                    $client->rating_id = Client::RATING_BAD;
+                }
                 $client->updateAttributes([
                     'rating_id'
                 ]);
             }
             $client->updateAttributes([
-                'total_paid'
+                'total_paid',
+                'total_time'
             ]);
         }
     }
