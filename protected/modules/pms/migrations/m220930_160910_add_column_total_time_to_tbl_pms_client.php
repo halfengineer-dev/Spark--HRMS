@@ -14,16 +14,21 @@ use yii\db\Migration;
 /**
  * php console.php module/migrate
  */
-class m220922_170831_add_column_cost_to_tbl_pms_project_status extends Migration
+class m220930_160910_add_column_total_time_to_tbl_pms_client extends Migration
 {
 
     public function safeUp()
     {
-        $this->execute("ALTER TABLE `tbl_pms_project_status` CHANGE `rate` `rate` INT NULL DEFAULT 0");
+        $table = Yii::$app->db->schema->getTableSchema('{{%pms_client}}');
+        if (! isset($table->columns['total_time'])) {
+            $this->addColumn('{{%pms_client}}', 'total_time', $this->string()
+                ->defaultValue(null)
+                ->after('country'));
+        }
     }
 
     public function safeDown()
     {
-        echo "m220922_170831_add_column_cost_to_tbl_pms_project_status migrating down by doing nothing....\n";
+        echo "m220930_160910_add_column_total_time_to_tbl_pms_client migrating down by doing nothing....\n";
     }
 }

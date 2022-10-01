@@ -23,6 +23,7 @@ use app\modules\finance\models\Currency;
 use app\modules\mailer\helpers\CampaignHelper;
 use app\modules\mailer\models\Contact;
 use borales\extensions\phoneInput\PhoneInputValidator;
+use app\modules\mailer\models\Contact as MailerContact;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
@@ -43,6 +44,7 @@ use kartik\rating\StarRating;
  * @property string $skype_id
  * @property string $address
  * @property string $country
+ * @property string $total_time
  * @property string $rating_id
  * @property integer $state_id
  * @property integer $company_id
@@ -190,6 +192,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
                 [
                     'created_on',
                     'total_paid',
+                    'total_time',
                     'count',
                     'tax_no',
                     'registration_no'
@@ -640,6 +643,20 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         return Yii::$app->formatter->asCurrency($this->getTotalPendingAmount(), 'USD');
     }
 
+    public function getTotalSpendTime()
+    {
+        $query = $this->getProjects();
+
+        $query->where([
+            'not in',
+            'state_id',
+            [
+                Project::STATE_NSY
+            ]
+        ]);
+        return Project::getTotalWorkTime($query);
+    }
+
     public function getCountry()
     {
         if (! is_numeric($this->country)) {
@@ -1054,5 +1071,19 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
     {
         $list = self::getRatingOptions();
         return isset($list[$this->rating_id]) ? $list[$this->rating_id] : 'Not Defined';
+    }
+
+    /**
+     * Mailer contact
+     *
+     * @return \app\modules\mailer\models\Contact
+     */
+    public function getMailerContact()
+    {
+        $contact = new MailerContact();
+        $contact->loadDefaultValues();
+        $contact->email = $this->email;
+        $contact->name = $this->name;
+        return $contact;
     }
 }

@@ -5,6 +5,7 @@ use app\modules\workflow\widgets\UserAction;
 use app\models\User;
 use app\components\WorldClock;
 use kartik\rating\StarRating;
+use app\modules\mailer\widgets\CampaignSelect;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Client */
 
@@ -33,6 +34,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 	<div class="card">
 		<div class="card-body">
+			<div class="row">
+				<div class="col-md-8">
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -87,6 +90,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'value' => $model->getTotalSpend()
             ],
             [
+                'attribute' => 'total_time',
+                'format' => 'raw',
+                'value' => $model->getTotalSpendTime()
+            ],
+            [
                 'attribute' => 'pending',
                 'format' => 'raw',
                 'value' => $model->getTotalPending()
@@ -104,17 +112,23 @@ $this->params['breadcrumbs'][] = (string) $model;
             'created_on:datetime'
         ]
     ])?>
+    </div>
+				<div class="col-md-4">
+                <?php
+                echo CampaignSelect::widget([
+                    'contact' => $model->getMailerContact()
+                ])?>
+                <?php
 
-
-<?php
-
-echo WorldClock::widget([
-    'countries' => [
-        $model->getCountry()
-    ]
-]);
-?>
-</div>
+                echo WorldClock::widget([
+                    'countries' => [
+                        $model->getCountry()
+                    ]
+                ]);
+                ?>
+                </div>
+			</div>
+		</div>
 	</div>
 	<div class="card">
 		<?php

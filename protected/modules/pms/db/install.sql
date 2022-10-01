@@ -82,6 +82,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_client` (
   `country` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `registration_no` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `tax_no` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `total_time` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `rating_id` int(11) DEFAULT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) NOT NULL DEFAULT '1',
