@@ -32,14 +32,6 @@ function cmd($application, $cmd)
     }
 }
 
-// Employee
-cmd($application, 'employee/profile/birthday-post');
-cmd($application, 'employee/profile/user-confirmation');
-cmd($application, 'employee/profile/auto-ban');
-cmd($application, 'employee/profile/work-anniversary');
-cmd($application, 'employee/package/auto-accept');
-// overtime
-cmd($application, 'overtime/employee/auto');
 
 // Attendance
 
@@ -49,6 +41,16 @@ cmd($application, 'attendance/record/time-report');
 cmd($application, 'attendance/record/break-report');
 cmd($application, 'attendance/record/verify');
 cmd($application, 'attendance/record/cancel-leave');
+
+// Employee
+cmd($application, 'employee/profile/birthday-post');
+cmd($application, 'employee/profile/user-confirmation');
+cmd($application, 'employee/profile/auto-ban');
+cmd($application, 'employee/profile/work-anniversary');
+cmd($application, 'employee/package/auto-accept');
+// overtime
+cmd($application, 'overtime/employee/auto');
+
 
 // Finance
 if (Yii::$app->hasModule('finance')) {
