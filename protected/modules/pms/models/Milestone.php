@@ -57,7 +57,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Milestone-' . $this->code . ':' . $this->title ;
+        return 'Milestone-' . $this->code . ':' . $this->title;
     }
 
     public static function getStateOptions()
@@ -174,6 +174,13 @@ class Milestone extends \app\components\TActiveRecord
                     'sum'
                 ],
                 'safe'
+            ],
+            [
+                [
+                    'planned_start_date',
+                    'planned_end_date'
+                ],
+                'date'
             ],
             [
                 [

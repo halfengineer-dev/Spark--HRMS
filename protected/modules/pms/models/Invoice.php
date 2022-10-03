@@ -254,6 +254,12 @@ class Invoice extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'invoiced_on'
+                ],
+                'date'
+            ],
+            [
+                [
                     'description'
                 ],
                 'string'
