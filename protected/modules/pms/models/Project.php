@@ -458,6 +458,13 @@ class Project extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'planned_start_date',
+                    'planned_end_date'
+                ],
+                'date'
+            ],
+            [
+                [
                     'title'
                 ],
                 'string',
@@ -821,8 +828,6 @@ class Project extends \app\components\TActiveRecord
             'manager_id' => 'id'
         ])->cache();
     }
-
-
 
     /**
      *

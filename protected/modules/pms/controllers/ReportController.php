@@ -468,12 +468,16 @@ class ReportController extends TController
                     $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 0);
                     $ct = $q->count();
                     $amount = floor($q->sum('rate'));
-                    $amount = $currency_model->getExchanged($amount);
+                    if ($currency_model) {
+                        $amount = $currency_model->getExchanged($amount);
+                    }
                     $columns['Technical'] = $amount . ' USD[ ' . $ct . ' ]';
                     $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 1);
                     $cn = $q->count();
                     $amountn = floor($q->sum('rate'));
-                    $amountn = $currency_model->getExchanged($amountn);
+                    if ($currency_model) {
+                        $amountn = $currency_model->getExchanged($amountn);
+                    }
                     $columns['Non-Technical'] = $amountn . ' USD [ ' . $cn . ' ]';
                     $columns['Total'] = ($amount + $amountn) . ' USD [ ' . ($cn + $ct) . ' ]';
                     break;
@@ -717,7 +721,9 @@ class ReportController extends TController
             $data['a'][$d0] = floor($q->sum('work_time') / 3600);
 
             $amountn = $q->sum('rate');
-            $amountn = $currency_model->getExchanged($amountn);
+            if ($currency_model) {
+                $amountn = $currency_model->getExchanged($amountn);
+            }
             $data['cost'][$d0] = $amountn;
 
             $q->andWhere([

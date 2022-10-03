@@ -19,16 +19,19 @@ $form = TActiveForm::begin([
         'class' => 'row'
     ]
 ]);
-echo $form->errorSummary($model);
+
 ?>
-         <div class="col-md-4">
+<div class="col-md-12">
+<?php echo $form->errorSummary($model);?>
+</div>
+	<div class="col-md-4">
                   <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
                 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
       
                 <?php echo  $form->field($model, 'demo_links')->textarea(['rows' => 4]);  ?>
                 <?php
 
-            if (! $model->isNewRecord) {
+                if (! $model->isNewRecord) {
                     echo $form->field($model, 'title')->textInput([
                         'maxlength' => 255
                     ]);

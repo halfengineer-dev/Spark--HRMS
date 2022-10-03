@@ -163,6 +163,12 @@ class Task extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'end_date'
+                ],
+                'date'
+            ],
+            [
+                [
                     'title'
                 ],
                 'string',
@@ -302,18 +308,16 @@ class Task extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        
         if (User::isAdmin())
             return true;
-            
-            if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
-                return true;
-            }
-            
-            return false;
-            
+
+        if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        return false;
     }
-    
+
     public function asJson($with_relations = false)
     {
         $json = [];

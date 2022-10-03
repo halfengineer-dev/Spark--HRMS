@@ -411,6 +411,13 @@ class Request extends \app\components\TActiveRecord
                 'safe'
             ],
             [
+                [
+                    'planned_start_date',
+                    'planned_end_date'
+                ],
+                'date'
+            ],
+            [
                 'planned_end_date',
                 'compare',
                 'compareAttribute' => 'planned_start_date',
