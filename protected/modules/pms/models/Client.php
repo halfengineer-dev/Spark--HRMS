@@ -658,7 +658,11 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             ]
         ]);
 
-        $query = ProjectStatus::find()->where('in', 'project_id', $queryProjects);
+        $query = ProjectStatus::find()->where([
+            'in',
+            'project_id',
+            $queryProjects
+        ]);
 
         return $query->sum('work_time');
     }
@@ -1096,5 +1100,22 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         $contact->email = $this->email;
         $contact->name = $this->name;
         return $contact;
+    }
+
+    public function getProgress()
+    {
+        if ($this->total_paid > 0) {
+            return round($this->getTotalPendingAmount() / $this->total_paid * 100);
+        }
+        return 0;
+    }
+
+    public function getPerformance()
+    {
+        if ($this->total_time > 0) {
+
+            return round($this->total_paid / $this->total_time);
+        }
+        return 0;
     }
 }

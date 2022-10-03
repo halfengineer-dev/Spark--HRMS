@@ -1,12 +1,14 @@
 <?php
 use app\base\BasePageHeader;
-use app\modules\comment\widgets\CommentsWidget;
-use app\modules\workflow\widgets\UserAction;
-use app\models\User;
 use app\components\WorldClock;
-use kartik\rating\StarRating;
+use app\models\User;
+use app\modules\comment\widgets\CommentsWidget;
 use app\modules\mailer\widgets\CampaignSelect;
 use app\modules\mailer\widgets\ContactGroupSelect;
+use app\modules\workflow\widgets\UserAction;
+use kartik\rating\StarRating;
+use yii\bootstrap4\Progress;
+use app\components\TProgress;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Client */
 
@@ -132,6 +134,30 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ]);
                 ?>
                 </div>
+			</div>
+			<div class="row">
+				<div class="col-md-6">
+
+
+
+					<label class="mt-20">Progress (<?php echo $model->progress; ?>)</label>
+					
+                	 <?php
+                echo TProgress::widget([
+                    'percent' => $model->progress
+                ]);
+                ?>
+                </div>
+				<div class="col-md-6">
+					<label class="mt-20">Performance (<?php echo $model->performance; ?>)</label>
+					<div class="w3-light-grey">
+                    	 <?php
+                    echo Progress::widget([
+                        'percent' => $model->performance
+                    ]);
+                    ?>
+    				</div>
+				</div>
 			</div>
 		</div>
 	</div>
