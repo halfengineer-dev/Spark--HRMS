@@ -6,6 +6,7 @@ use app\models\User;
 use app\components\WorldClock;
 use kartik\rating\StarRating;
 use app\modules\mailer\widgets\CampaignSelect;
+use app\modules\mailer\widgets\ContactGroupSelect;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Client */
 
@@ -87,17 +88,17 @@ $this->params['breadcrumbs'][] = (string) $model;
             [
                 'attribute' => 'amount',
                 'format' => 'raw',
-                'value' => $model->getTotalSpend()
+                'value' => $model->getTotalSpendFormatted()
             ],
             [
                 'attribute' => 'total_time',
                 'format' => 'raw',
-                'value' => $model->getTotalSpendTime()
+                'value' => $model->getTotalHoursFormatted()
             ],
             [
                 'attribute' => 'pending',
                 'format' => 'raw',
-                'value' => $model->getTotalPending()
+                'value' => $model->getTotalPendingFormatted()
             ],
             [
                 'attribute' => 'company_id',
@@ -116,6 +117,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<div class="col-md-4">
                 <?php
                 echo CampaignSelect::widget([
+                    'contact' => $model->getMailerContact()
+                ])?>
+                <?php
+                echo ContactGroupSelect::widget([
                     'contact' => $model->getMailerContact()
                 ])?>
                 <?php

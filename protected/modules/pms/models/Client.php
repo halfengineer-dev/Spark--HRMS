@@ -633,12 +633,12 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         return Invoice::getTotalAmount($query);
     }
 
-    public function getTotalSpend()
+    public function getTotalSpendFormatted()
     {
         return Yii::$app->formatter->asCurrency($this->getTotalSpendAmount(), 'USD');
     }
 
-    public function getTotalPending()
+    public function getTotalPendingFormatted()
     {
         return Yii::$app->formatter->asCurrency($this->getTotalPendingAmount(), 'USD');
     }
@@ -663,7 +663,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         return $query->sum('work_time');
     }
 
-    public function getTotalHours()
+    public function getTotalHoursFormatted()
     {
         return Yii::$app->formatter->asHours($this->total_time);
     }
