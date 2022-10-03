@@ -57,7 +57,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Milestone-' . $this->code . ':' . $this->title . '=>' . $this->getFunded();
+        return 'Milestone-' . $this->code . ':' . $this->title ;
     }
 
     public static function getStateOptions()
