@@ -204,6 +204,13 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'client_date',
+                    'release_date'
+                ],
+                'date'
+            ],
+            [
+                [
                     'comment'
                 ],
                 'required',

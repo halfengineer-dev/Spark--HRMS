@@ -367,6 +367,13 @@ class Task extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'planned_start_date',
+                    'planned_end_date',
+                ],
+                'date'
+            ],
+            [
+                [
                     'estimated_time'
                 ],
                 'validateTime'

@@ -204,7 +204,6 @@ class Company extends \app\components\TActiveRecord
             [
                 [
                     'title',
-                    'logo_file',
                     'address',
                     'country',
                     'legal_name'
