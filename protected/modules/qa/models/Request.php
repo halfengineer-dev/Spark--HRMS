@@ -415,16 +415,16 @@ class Request extends \app\components\TActiveRecord
                     'planned_start_date',
                     'planned_end_date'
                 ],
-                'date'
+                'datetime'
             ],
-           /*  [
+            [
                 'planned_end_date',
                 'compare',
                 'compareAttribute' => 'planned_start_date',
                 'operator' => '>=',
                 'message' => "End date can not be less than Start date.",
-                'type' => 'date'
-            ], */
+                'type' => 'datetime'
+            ], 
             [
                 [
                     'title'
