@@ -27,6 +27,7 @@ use Yii;
 use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\VarDumper;
 
 /**
  * RequestController implements the CRUD actions for Request model.
@@ -254,6 +255,9 @@ class RequestController extends TController
                 $msg = 'Result Updated : From ' . $old_result . ' to ' . $model->result;
             }
             \Yii::$app->session->setFlash('success', $msg);
+        } else {
+            VarDumper::dump($model);
+            exit();
         }
 
         return $this->redirect($model->getUrl());
