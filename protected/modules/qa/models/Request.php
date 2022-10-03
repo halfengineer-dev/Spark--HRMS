@@ -424,7 +424,7 @@ class Request extends \app\components\TActiveRecord
                 'operator' => '>=',
                 'message' => "End date can not be less than Start date.",
                 'type' => 'datetime'
-            ], 
+            ],
             [
                 [
                     'title'
