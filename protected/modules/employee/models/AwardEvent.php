@@ -108,7 +108,7 @@ class AwardEvent extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+        }
         return parent::beforeValidate();
     }
 
@@ -202,6 +202,17 @@ class AwardEvent extends \app\components\TActiveRecord
     public function getAwardNominees()
     {
         return $this->hasMany(AwardNominee::className(), [
+            'event_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAwards()
+    {
+        return $this->hasMany(Award::className(), [
             'event_id' => 'id'
         ]);
     }
