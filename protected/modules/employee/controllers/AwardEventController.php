@@ -22,6 +22,7 @@ use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\TPdfWriter;
 
 /**
  * AwardEventController implements the CRUD actions for AwardEvent model.
@@ -53,7 +54,8 @@ class AwardEventController extends TController
                             'index',
                             'update',
                             'add',
-                            'clone'
+                            'clone',
+                            'download-pdf'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -65,6 +67,7 @@ class AwardEventController extends TController
                         'actions' => [
                             'view',
                             'ajax',
+                            'index',
                             'nominee'
                         ],
                         'allow' => true,
@@ -86,6 +89,12 @@ class AwardEventController extends TController
     {
         $searchModel = new AwardEventSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        if (User::hasRankGreaterThan(5000) && ! User::hasAccess(5000, 'HR')) {
+            $dataProvider->query->andWhere([
+                'state_id' => AwardEvent::STATE_ACTIVE
+            ]);
+        }
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -96,7 +105,11 @@ class AwardEventController extends TController
     public function actionNominee($id)
     {
         $searchModel = new \app\modules\employee\models\search\AwardNominee();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $params = Yii::$app->request->queryParams;
+
+        $searchModel->event_id = $id;
+
+        $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
             'event_id' => $id
         ]);
@@ -105,10 +118,11 @@ class AwardEventController extends TController
                 'recommended_by_id' => \Yii::$app->user->id
             ]);
         }
-        $this->updateMenuItems();
+        $this->updateMenuItems($searchModel);
         return $this->render('/award-nominee/_ajax-grid', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'menu' => $this->menu['add']
         ]);
     }
 
@@ -229,6 +243,27 @@ class AwardEventController extends TController
         ]);
     }
 
+    public function actionDownloadPdf($id)
+    {
+        $model = AwardEvent::findOne($id);
+
+        if ($model->getAwards()) {
+            $awards = $model->getAwards();
+        } else {
+            \Yii::$app->session->setFlash('danger', 'No data found for download!!!');
+            return $this->redirect(\Yii::$app->request->referrer);
+        }
+
+        $mpdf = new TPdfWriter();
+        $mpdf->WriteHTML($this->renderPartial('pdf_sheet', [
+            'model' => $model,
+            'awards' => $awards
+        ]));
+        $filename = 'Award List' . $model->date . '.pdf';
+        $mpdf->Output($filename, 'D');
+        exit();
+    }
+
     /**
      * Deletes an existing AwardEvent model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -333,6 +368,21 @@ class AwardEventController extends TController
                     ];
                 }
                 break;
+            case 'nominee':
+                {
+                    if (isset($model->event_id)) {
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Add'),
+                            'url' => [
+                                'award-nominee/add',
+                                'id' => $model->event_id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                    }
+                }
+                break;
             case 'update':
                 {
                     $this->menu['add'] = [
@@ -366,14 +416,11 @@ class AwardEventController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['award-nominee/add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus"></span> Nominees',
-                            'title' => Yii::t('app', 'Add Nominees'),
-                            'url' => Url::toRoute([
-                                'award-nominee/add',
-                                'id' => $model->id
-                            ]),
-                            'visible' => ($model->state_id == AwardEvent::STATE_ACTIVE) || (User::hasDepartment('HR') && User::hasRankGreaterThan(5000))
+                        $this->menu['pdf'] = [
+                            'label' => '<span class="glyphicon glyphicon-print"></span>Awards List',
+                            'title' => Yii::t('app', 'Pdf'),
+                            'url' => $model->getUrl('download-pdf'),
+                            'visible' => User::hasDepartment('HR') || User::hasRankGreaterThan('9000')
                         ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',

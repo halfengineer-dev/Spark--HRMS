@@ -228,6 +228,7 @@ class AwardNominee extends \app\components\TActiveRecord
                 [
                     'event_id',
                     'employee_id',
+                    'award_type_id',
                     'recommended_by_id',
                     'created_on',
                     'created_by_id'
