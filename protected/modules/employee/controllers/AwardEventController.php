@@ -22,6 +22,7 @@ use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\TPdfWriter;
 
 /**
  * AwardEventController implements the CRUD actions for AwardEvent model.
@@ -53,7 +54,8 @@ class AwardEventController extends TController
                             'index',
                             'update',
                             'add',
-                            'clone'
+                            'clone',
+                            'download-pdf'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -241,6 +243,27 @@ class AwardEventController extends TController
         ]);
     }
 
+    public function actionDownloadPdf($id)
+    {
+        $model = AwardEvent::findOne($id);
+
+        if ($model->getAwards()) {
+            $awards = $model->getAwards();
+        } else {
+            \Yii::$app->session->setFlash('danger', 'No data found for download!!!');
+            return $this->redirect(\Yii::$app->request->referrer);
+        }
+
+        $mpdf = new TPdfWriter();
+        $mpdf->WriteHTML($this->renderPartial('pdf_sheet', [
+            'model' => $model,
+            'awards' => $awards
+        ]));
+        $filename = 'Award List' . $model->date . '.pdf';
+        $mpdf->Output($filename, 'D');
+        exit();
+    }
+
     /**
      * Deletes an existing AwardEvent model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -401,6 +424,12 @@ class AwardEventController extends TController
                                 'id' => $model->id
                             ]),
                             'visible' => ($model->state_id == AwardEvent::STATE_ACTIVE) || (User::hasDepartment('HR') && User::hasRankGreaterThan(5000))
+                        ];
+                        $this->menu['pdf'] = [
+                            'label' => '<span class="glyphicon glyphicon-print"></span>Awards List',
+                            'title' => Yii::t('app', 'Pdf'),
+                            'url' => $model->getUrl('download-pdf'),
+                            'visible' => User::hasDepartment('HR') || User::hasRankGreaterThan('9000')
                         ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
