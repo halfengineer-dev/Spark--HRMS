@@ -1,7 +1,6 @@
 <?php
 use app\components\grid\TGridView;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -22,7 +21,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'award-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'award-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -46,6 +45,7 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('type_id');
                 }
             ],
+            'amount',
             [
                 'attribute' => 'period_id',
                 'format' => 'raw',

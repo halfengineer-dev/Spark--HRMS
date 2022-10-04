@@ -416,15 +416,6 @@ class AwardEventController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['award-nominee/add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus"></span> Nominees',
-                            'title' => Yii::t('app', 'Add Nominees'),
-                            'url' => Url::toRoute([
-                                'award-nominee/add',
-                                'id' => $model->id
-                            ]),
-                            'visible' => ($model->state_id == AwardEvent::STATE_ACTIVE) || (User::hasDepartment('HR') && User::hasRankGreaterThan(5000))
-                        ];
                         $this->menu['pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span>Awards List',
                             'title' => Yii::t('app', 'Pdf'),
