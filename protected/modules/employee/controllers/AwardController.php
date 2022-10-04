@@ -264,78 +264,6 @@ class AwardController extends TController
      * @param integer $id
      * @return array|array[]|string
      */
-    public function actionPrint($id)
-    {
-        $model = $this->findModel($id);
-        $form = new CertificateForm();
-        $form->employee = $model->employee->full_name;
-        $form->type = $model->type;
-        $post = \yii::$app->request->post();
-        $employee = Profile::findOne($model->employee_id);
-        $company = Company::findOne([
-            'id' => $employee->company_id
-        ]);
-        if (\yii::$app->request->isAjax && $form->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($form);
-        }
-        if ($form->load($post)) {
-            $msg = $form->getCertificateMsg();
-
-            $html = $this->renderPartial('exportpdf', [
-                'form' => $form,
-                'msg' => $msg,
-                'model' => $model
-            ]);
-            $title = "Certificate-" . $form->employee;
-            $defaultConfig = (new ConfigVariables())->getDefaults();
-            $fontDirs = $defaultConfig['fontDir'];
-            $defaultFontConfig = (new FontVariables())->getDefaults();
-            $fontData = $defaultFontConfig['fontdata'];
-            $mpdf = new TPdfWriter([
-                'mode' => 'utf-8',
-                'format' => 'A4-P',
-                'margin_left' => 5,
-                'margin_right' => 5,
-                'margin_top' => 5,
-                'margin_bottom' => 5,
-                'margin_header' => 0,
-                'margin_footer' => 0,
-                'fontDir' => array_merge($fontDirs, [
-                    PROTECTED_PATH . '/modules/employee/views/fonts'
-                ]),
-                'fontdata' => $fontData + [
-                    'notoserifitalic' => [
-                        'R' => 'NotoSerif-Italic.ttf',
-                        'I' => 'NotoSerif-Italic.ttf'
-                    ],
-                    'z003' => [
-                        'R' => 'Z003-MediumItalic.ttf',
-                        'I' => 'Z003-MediumItalic.ttf'
-                    ]
-                ],
-                'default_font' => 'notoserifitalic'
-            ]);
-            $mpdf->AddPage('L');
-            $mpdf->enableWaterMark($company->title);
-            $mpdf->watermarkTextAlpha = 0.02;
-            $mpdf->WriteHTML($html);
-            $mpdf->Output($title . '.pdf', 'D');
-            exit();
-        }
-        $this->updateMenuItems($model);
-        return $this->render('certificate-form', [
-            'model' => $model,
-            'form_model' => $form
-        ]);
-    }
-
-    /**
-     * Prints the certificate pdf for the award
-     *
-     * @param integer $id
-     * @return array|array[]|string
-     */
     public function actionPrintPdf($id)
     {
         $model = $this->findModel($id);
@@ -463,12 +391,6 @@ class AwardController extends TController
                         'visible' => User::hasAccess(1000, 'HR')
                     ];
                     if ($model != null) {
-                        $this->menu['print'] = [
-                            'label' => '<span class="glyphicon glyphicon-print"></span>',
-                            'title' => Yii::t('app', 'Manual Print'),
-                            'url' => $model->getUrl('print'),
-                            'visible' => User::hasAccess(1000, 'HR')
-                        ];
                         $this->menu['print-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span>PDF',
                             'title' => Yii::t('app', 'Print Certificate'),
