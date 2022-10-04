@@ -1,9 +1,8 @@
 <?php
 use app\components\grid\TGridView;
+use app\models\User;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
-use yii\helpers\Url;
-use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -15,9 +14,10 @@ use app\models\User;
 
 <?php
 if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+    echo Html::a($menu['label'], $menu['url'], [
+        'class' => 'btn btn-success pull-right'
+    ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 ?>
-
 
 <?php Pjax::begin(['id'=>'award-nominee-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
