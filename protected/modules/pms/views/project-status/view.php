@@ -45,7 +45,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('project_id', true)
             ],
-            'rate',
 
             [
                 'attribute' => 'rate',
