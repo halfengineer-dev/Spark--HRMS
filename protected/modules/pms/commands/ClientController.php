@@ -36,8 +36,7 @@ class ClientController extends TConsoleController
                 continue;
             }
 
-            self::log($client . ' ==>Total time: ' . ($client->total_time - $total_time));
-  
+            self::log($client . ' ==>Total time: ' . $client->total_time);
 
             if ($client->total_time > 0) {
                 $rate = round($client->total_paid / $client->total_time);
