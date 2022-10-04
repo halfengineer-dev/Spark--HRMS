@@ -28,15 +28,19 @@ class ClientController extends TConsoleController
                     'rating_id'
                 ]);
             }
+
+            self::log($client . ' ==>Total Paid: ' . ($client->total_paid - $total_paid));
+
             if ($total_paid == $client->total_paid) {
                 // skip if nothing changed
                 continue;
             }
+
+            self::log($client . ' ==>Total time: ' . ($client->total_time - $total_time));
             if ($total_time == $client->total_time) {
                 // skip if nothing changed
                 continue;
             }
-            self::log($client . ' ==>Total Paid: ' . ($client->total_paid - $total_paid));
 
             if ($client->total_time > 0) {
                 $rate = round($client->total_paid / $client->total_time);

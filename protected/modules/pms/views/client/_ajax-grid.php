@@ -21,7 +21,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'client-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'client-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -32,6 +32,7 @@ echo TGridView::widget([
             'name',
             'email:email',
             'total_paid',
+            'total_time',
             'phone',
             /* 'alternate_email:email',*/
             'company_name',
@@ -60,7 +61,7 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-             'created_on:datetime',
+            'created_on:datetime',
 
             [
                 'class' => 'app\components\TActionColumn',

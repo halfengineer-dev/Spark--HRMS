@@ -35,6 +35,7 @@ Pjax::begin([
             'name',
             'email:email',
             'total_paid',
+            'total_time',
             'phone',
             /* 'alternate_email:email',*/
             'company_name',
