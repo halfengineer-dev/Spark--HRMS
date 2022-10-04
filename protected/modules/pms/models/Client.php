@@ -664,7 +664,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             $queryProjects
         ]);
 
-        return $query->sum('work_time') / 3600;
+        return round($query->sum('work_time') / 3600);
     }
 
     public function getTotalHoursFormatted()
