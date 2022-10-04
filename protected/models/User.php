@@ -2728,15 +2728,21 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getHourlyRate()
     {
-        $cost = 30000;
-        $salary = $this->lastSalary();
+        $cache = Yii::$app->cache; // Could be Yii::$app->cache
+        return $cache->getOrSet([
+            'getHourlyRate',
+            'id' => $this->id
+        ], function () {
+            $cost = 30000;
+            $salary = $this->lastSalary();
 
-        if (! is_null($salary)) {
-            $cost = $salary->ctc;
-        }
+            if (! is_null($salary)) {
+                $cost = $salary->ctc;
+            }
 
-        $per_hour_amount = $cost / 160;
-        return ceil($per_hour_amount) * 2; // multiplied by 2
+            $per_hour_amount = $cost / 160;
+            return ceil($per_hour_amount) * 2; // multiplied by 2
+        });
     }
 
     public function getTotalWorkingHours($start_date = null, $end_date = null)
