@@ -82,9 +82,9 @@ $config = [
 ];
 
 if (defined('ENABLE_MEM_CACHE')) {
-    
+
     $config['components']['cache'] = [
-        
+
         'class' => 'yii\caching\MemCache',
         'servers' => [
             [
@@ -99,6 +99,7 @@ if (file_exists(DB_CONFIG_FILE_PATH)) {
 
     $config['components']['db'] = require (DB_CONFIG_FILE_PATH);
 }
+
 $config['modules']['backup'] = [
     'class' => 'app\modules\backup\Module'
 ];
@@ -209,6 +210,6 @@ $config['modules']['ytd'] = [
     'class' => 'app\modules\ytd\Module'
 ];
 $config['modules']['calling'] = [
-    'class' => 'app\modules\calling\Module',
+    'class' => 'app\modules\calling\Module'
 ];
 return $config;
