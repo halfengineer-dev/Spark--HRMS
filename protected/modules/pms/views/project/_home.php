@@ -1,14 +1,12 @@
 <?php
 use app\base\TBaseDashBox;
-use app\models\Feed;
 use app\models\User;
+use app\modules\pms\models\Task;
 use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap\Progress;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\ListView;
-use yii\widgets\Pjax;
-use app\modules\pms\models\Task;
 ?>
 <div class="card">
 	<div class="card-body">
@@ -47,7 +45,7 @@ echo \app\components\TDetailView::widget([
             'attribute' => 'client_id',
             'format' => 'raw',
             'value' => $model->getRelatedDataLink('client_id', true) . (($model->client) ? $model->client->getRatingBadge() : ''),
-            'visible' => User::hasRole("Manager")
+            'visible' => User::hasRankGreaterThan(9000)
         ],
             
             /* 'description:html', */
