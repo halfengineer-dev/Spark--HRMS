@@ -89,7 +89,7 @@ class Invoice extends InvoiceModel
      */
     public function search($params)
     {
-        $query = InvoiceModel::find()->cache()
+        $query = InvoiceModel::find()
             ->alias("i")
             ->joinWith("client as cl")
             ->joinWith("project as p")
