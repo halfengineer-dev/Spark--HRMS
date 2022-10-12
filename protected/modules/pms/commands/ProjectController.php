@@ -40,17 +40,16 @@ class ProjectController extends TConsoleController
     /**
      * Update all employee's project status whose project status are in submitted state and no action is performed on these status
      */
-    public function actionUpdateStatus()
+    public function actionUpdateStatus($days = 3)
     {
-        $this->actionApproveStatus();
-
+        // $this->actionApproveStatus($days);
         self::log(__FUNCTION__ . ' Updating Project Status');
         $query = ProjectStatus::find()->where([
             'state_id' => ProjectStatus::STATE_SUBMITTED
         ])->andWhere([
             '<',
             'date',
-            date('Y-m-d', strtotime('-2 days'))
+            date('Y-m-d', strtotime("-$days days"))
         ]);
 
         self::log('Project Status Found: ' . $query->count());
@@ -66,7 +65,7 @@ class ProjectController extends TConsoleController
     /**
      * Update all employee's project status whose project status are in submitted state and no action is performed on these status
      */
-    public function actionApproveStatus()
+    public function actionApproveStatus($days = 3)
     {
         self::log(__FUNCTION__ . ' Approve Project Status');
         $query = ProjectStatus::find()->where([
@@ -74,7 +73,7 @@ class ProjectController extends TConsoleController
         ])->andWhere([
             '>=',
             'date',
-            date('Y-m-d', strtotime('-2 days'))
+            date('Y-m-d', strtotime("-$days days"))
         ]);
 
         self::log('Project Status Found: ' . $query->count());
@@ -185,17 +184,7 @@ class ProjectController extends TConsoleController
     {
         self::log(__FUNCTION__ . '  ProjectStatus ');
         $query = ProjectStatus::find()->alias('t')->joinWith('project as p');
-        /*
-         * $query->where([
-         * 'not in',
-         * 't.type_id',
-         * [
-         * ProjectStatus::TYPE_DEV,
-         * ProjectStatus::TYPE_MAINTENANCE,
-         * ProjectStatus::TYPE_PLAN
-         * ]
-         * ]);
-         */
+
         $query->andWhere([
             'in',
             'p.state_id',
@@ -216,12 +205,7 @@ class ProjectController extends TConsoleController
         ]);
         foreach ($query->each() as $status) {
             self::log($status->id . '  ==>  ' . $status);
-            /*
-             * $status->type_id = ProjectStatus::TYPE_MAINTENANCE;
-             * $status->updateAttributes([
-             * 'type_id'
-             * ]);
-             */
+
             $status->save();
         }
     }
