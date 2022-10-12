@@ -410,21 +410,21 @@ class Request extends \app\components\TActiveRecord
                 ],
                 'safe'
             ],
-//             [
-//                 [
-//                     'planned_start_date',
-//                     'planned_end_date'
-//                 ],
-//                 'datetime'
-//             ],
-//             [
-//                 'planned_end_date',
-//                 'compare',
-//                 'compareAttribute' => 'planned_start_date',
-//                 'operator' => '>=',
-//                 'message' => "End date can not be less than Start date.",
-//                 'type' => 'datetime'
-//             ],
+            // [
+            // [
+            // 'planned_start_date',
+            // 'planned_end_date'
+            // ],
+            // 'datetime'
+            // ],
+            // [
+            // 'planned_end_date',
+            // 'compare',
+            // 'compareAttribute' => 'planned_start_date',
+            // 'operator' => '>=',
+            // 'message' => "End date can not be less than Start date.",
+            // 'type' => 'datetime'
+            // ],
             [
                 [
                     'title'
@@ -875,7 +875,17 @@ class Request extends \app\components\TActiveRecord
             $query->joinWith('project as p')->andWhere([
                 'p.company_id' => $company_id
             ]);
+        } else {
+            if (! User::isUser()) {
+                $query->joinWith('project as p');
+                $query->andFilterWhere([
+                    'like',
+                    'p.company_id',
+                    \Yii::$app->user->company
+                ]);
+            }
         }
+
         return (int) $query->count();
     }
 
@@ -914,7 +924,15 @@ class Request extends \app\components\TActiveRecord
             $query->joinWith('project as p')->andWhere([
                 'p.company_id' => $company_id
             ]);
+        } else {
+            $query->joinWith('project as p');
+            $query->andFilterWhere([
+                'like',
+                'p.company_id',
+                \Yii::$app->user->company
+            ]);
         }
+
         return (int) $query->count();
     }
 
@@ -1100,6 +1118,7 @@ class Request extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
+
         if ($users !== null) {
             $users = is_array($users) ? $users : [
                 $users

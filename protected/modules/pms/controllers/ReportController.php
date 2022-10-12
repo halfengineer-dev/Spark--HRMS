@@ -119,7 +119,7 @@ class ReportController extends TController
     /**
      * Lists all Project Summary.
      */
-    public function actionIndex($company_id = null, $id = null, $platform_id = null, $priority_id = null, $manager_id = null, $milestone_type = null)
+    public function actionIndex($id = null, $platform_id = null, $priority_id = null, $manager_id = null, $milestone_type = null)
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -151,9 +151,6 @@ class ReportController extends TController
                 'pl.state_id' => ProjectPlatform::STATE_ACTIVE
             ]);
         }
-        $dataProvider->query->andFilterWhere([
-            't.company_id' => $company_id
-        ]);
 
         $dataProvider->query->andFilterWhere([
             't.priority_id' => $priority_id
@@ -188,7 +185,7 @@ class ReportController extends TController
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'company_id' => $company_id,
+
             'client_id' => $id,
             'platform_id' => $platform_id,
             'priority_id' => $priority_id,
@@ -197,7 +194,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionHold($company_id = null, $id = null, $platform_id = null, $priority_id = null, $manager_id = null, $milestone_type = null)
+    public function actionHold($id = null, $platform_id = null, $priority_id = null, $manager_id = null, $milestone_type = null)
     {
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -231,9 +228,6 @@ class ReportController extends TController
                 'pl.state_id' => ProjectPlatform::STATE_ACTIVE
             ]);
         }
-        $dataProvider->query->andFilterWhere([
-            't.company_id' => $company_id
-        ]);
 
         $dataProvider->query->andFilterWhere([
             't.priority_id' => $priority_id
@@ -268,7 +262,6 @@ class ReportController extends TController
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'company_id' => $company_id,
             'client_id' => $id,
             'platform_id' => $platform_id,
             'priority_id' => $priority_id,
@@ -298,11 +291,11 @@ class ReportController extends TController
         $queryInvoice->joinWith('project as p');
         $queryInvoice->select('p.id');
 
-        if ($company_id != null) {
-            $queryInvoice->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        }
+        $queryInvoice->andFilterWhere([
+            'like',
+            'i.company_id',
+            Yii::$app->user->company
+        ]);
         if ($platform_id != null) {
             $dataProvider->query->joinWith('projectPlatforms as pl');
             $dataProvider->query->andFilterWhere([
@@ -341,11 +334,11 @@ class ReportController extends TController
 
         $dataProvider->pagination = false;
 
-        if ($company_id != null) {
-            $dataProvider->query->andWhere([
-                't.company_id' => $company_id
-            ]);
-        }
+        $dataProvider->query->andWhere([
+            'like',
+            't.company_id',
+            Yii::$app->user->company
+        ]);
         if ($id != null) {
             $dataProvider->query->andWhere([
                 'in',
@@ -366,12 +359,12 @@ class ReportController extends TController
         return $this->render('missing', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'company_id' => $company_id,
             'client_id' => $id,
             'duration' => $duration,
             'platform_id' => $platform_id,
             'manager_id' => $manager_id,
-            'milestone_type' => $milestone_type
+            'milestone_type' => $milestone_type,
+            'company_id' => $company_id
         ]);
     }
 
@@ -398,7 +391,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionWork($date = null, $id = null, $company_id = null)
+    public function actionWork($date = null, $id = null)
     {
         if (! isset($date)) {
             $date = date('Y-m-d');
@@ -419,11 +412,11 @@ class ReportController extends TController
 
             switch ($key) {
                 case 'New':
-                    $q = Task::getTaskSummaryQuery($date, null, $company_id, 0);
+                    $q = Task::getTaskSummaryQuery($date, null, 0);
                     $ct = $q->count();
                     $t = floor($q->sum('estimated_time') / 3600);
                     $columns['Technical'] = $t . ' Hours [ ' . $ct . ' ]';
-                    $q = Task::getTaskSummaryQuery($date, null, $company_id, 1);
+                    $q = Task::getTaskSummaryQuery($date, null, 1);
                     $cn = $q->count();
                     $n = floor($q->sum('estimated_time') / 3600);
                     $columns['Non-Technical'] = $n . ' Hours [ ' . $cn . ' ]';
@@ -431,11 +424,11 @@ class ReportController extends TController
                     break;
                 case 'Pending':
 
-                    $q = Task::getTaskSummaryQuery($date, Task::STATE_INPROGRESS, $company_id, 0);
+                    $q = Task::getTaskSummaryQuery($date, Task::STATE_INPROGRESS, 0);
                     $ct = $q->count();
                     $t = floor($q->sum('estimated_time') / 3600);
                     $columns['Technical'] = $t . ' Hours [ ' . $ct . ' ]';
-                    $q = Task::getTaskSummaryQuery($date, Task::STATE_INPROGRESS, $company_id, 1);
+                    $q = Task::getTaskSummaryQuery($date, Task::STATE_INPROGRESS, 1);
                     $cn = $q->count();
                     $n = floor($q->sum('estimated_time') / 3600);
                     $columns['Non-Technical'] = $n . ' Hours [ ' . $cn . ' ]';
@@ -443,36 +436,36 @@ class ReportController extends TController
                     break;
                 case 'Completed':
 
-                    $q = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, $company_id, 0);
+                    $q = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, 0);
                     $ct = $q->count();
                     $t = floor($q->sum('actual_time') / 3600);
                     $columns['Technical'] = $t . ' Hours [ ' . $ct . ' ]';
-                    $q = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, $company_id, 1);
+                    $q = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, 1);
                     $cn = $q->count();
                     $n = floor($q->sum('actual_time') / 3600);
                     $columns['Non-Technical'] = $n . ' Hours [ ' . $cn . ' ]';
                     $columns['Total'] = ($n + $t) . ' Hours [ ' . ($cn + $ct) . ' ]';
                     break;
                 case 'Project Status':
-                    $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 0);
+                    $q = ProjectStatus::getDailyTimeQuery($date, 0);
                     $ct = $q->count();
                     $ht = floor($q->sum('work_time') / 3600);
                     $columns['Technical'] = $ht . ' Hours [ ' . $ct . ' ]';
-                    $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 1);
+                    $q = ProjectStatus::getDailyTimeQuery($date, 1);
                     $cn = $q->count();
                     $hn = floor($q->sum('work_time') / 3600);
                     $columns['Non-Technical'] = $hn . ' Hours [ ' . $cn . ' ]';
                     $columns['Total'] = ($hn + $ht) . ' Hours [ ' . ($cn + $ct) . ' ]';
                     break;
                 case 'Cost':
-                    $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 0);
+                    $q = ProjectStatus::getDailyTimeQuery($date, 0);
                     $ct = $q->count();
                     $amount = floor($q->sum('rate'));
                     if ($currency_model) {
                         $amount = $currency_model->getExchanged($amount);
                     }
                     $columns['Technical'] = $amount . ' USD[ ' . $ct . ' ]';
-                    $q = ProjectStatus::getDailyTimeQuery($date, $company_id, 1);
+                    $q = ProjectStatus::getDailyTimeQuery($date, 1);
                     $cn = $q->count();
                     $amountn = floor($q->sum('rate'));
                     if ($currency_model) {
@@ -521,7 +514,7 @@ class ReportController extends TController
     /**
      * Displays a Invoices Report.
      */
-    public function actionInvoice($duration = "7", $company_id = null, $date = null)
+    public function actionInvoice($duration = "7", $date = null, $company_id = null)
     {
         if ($date == null) {
             $date = date('Y-m-d', strtotime('-' . $duration . ' days'));
@@ -544,14 +537,16 @@ class ReportController extends TController
             $dates
         ]);
         $dataProvider->query->andFilterWhere([
-            'i.company_id' => $company_id
+            'like',
+            'i.company_id',
+            Yii::$app->user->company
         ]);
         $dataProvider->query->orderBy('paid_on DESC');
 
         $data = [];
         foreach ($asc_dates as $d) {
-            $data['paid'][$d] = (int) Invoice::getDailyAmount($d, $company_id);
-            $data['expected'][$d] = (int) Invoice::getDailyExpected($d, $company_id);
+            $data['paid'][$d] = (int) Invoice::getDailyAmount($d);
+            $data['expected'][$d] = (int) Invoice::getDailyExpected($d);
         }
         $model = new Invoice();
 
@@ -570,7 +565,7 @@ class ReportController extends TController
     /**
      * Displays a Invoices Report.
      */
-    public function actionMissingInvoices($duration = "30", $company_id = null, $date = null)
+    public function actionMissingInvoices($duration = "30", $date = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -601,7 +596,9 @@ class ReportController extends TController
             ]);
         }
         $dataProvider->query->andFilterWhere([
-            'i.company_id' => $company_id
+            'like',
+            'p.company_id',
+            Yii::$app->user->company
         ]);
         $dataProvider->query->orderBy('created_on ASC');
 
@@ -610,8 +607,7 @@ class ReportController extends TController
             'dataProvider' => $dataProvider,
             'duration' => $duration,
             'date' => $date,
-            'dateStart' => $dateStart,
-            'company_id' => $company_id
+            'dateStart' => $dateStart
         ]);
     }
 
@@ -669,7 +665,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionEffort($id = null, $duration = 1, $company_id = null, $date = null, $client = null)
+    public function actionEffort($id = null, $company_id = null, $duration = 1, $date = null, $client = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -739,12 +735,12 @@ class ReportController extends TController
             'data' => $data,
             'duration' => $duration,
             'date' => $date,
-            'company_id' => $company_id,
-            'client' => $client
+            'client' => $client,
+            'company_id' => $company_id
         ]);
     }
 
-    public function actionPc($duration = 1, $company_id = null, $date = null)
+    public function actionPc($duration = 1, $date = null, $company_id = null)
     {
         if ($date == null) {
             $date = date('Y-m-d', strtotime('-' . ($duration - 1) . ' days'));
@@ -774,10 +770,10 @@ class ReportController extends TController
             $series[$pc->id]['projects'] = $pc->getProjectsManagedActive()->count();
             $series[$pc->id]['releases'] = $pc->myReleases($asc_dates)->count();
             $series[$pc->id]['TR'] = Request::getManaged($pc->id, $asc_dates)->count();
-            $series[$pc->id]['new'] = Invoice::getExpectedTotal($asc_dates, $company_id, $pc->id);
-            $series[$pc->id]['paid'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
+            $series[$pc->id]['new'] = Invoice::getExpectedTotal($asc_dates, $pc->id);
+            $series[$pc->id]['paid'] = Invoice::totalPaidonDays($asc_dates, $pc->id);
 
-            $q = Task::getTasksPerUsersQuery($asc_dates, null, $company_id, $pc->id);
+            $q = Task::getTasksPerUsersQuery($asc_dates, null, $pc->id);
             // $cn = $q->count();
             $hn = floor($q->sum('estimated_time') / 3600);
 
@@ -785,7 +781,7 @@ class ReportController extends TController
             $series[$pc->id]['New (Hours)'] = $hn;
 
             // Completed
-            $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_UNDERREVIEW, $company_id, $pc->id);
+            $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_UNDERREVIEW, $pc->id);
             // $cn = $q->count();
             $hn = floor($q->sum('actual_time') / 3600);
 
@@ -794,7 +790,7 @@ class ReportController extends TController
 
             $series[$pc->id]['hourly'] = $hn ? round($series[$pc->id]['paid'] / $hn, 2) : 0;
 
-            $q = ProjectStatus::getDailyTimeQuery($asc_dates, $company_id, null, $pc->id);
+            $q = ProjectStatus::getDailyTimeQuery($asc_dates, null, $pc->id);
 
             // $cn = $q->count();
             $hn = floor($q->sum('work_time') / 3600);
@@ -803,7 +799,7 @@ class ReportController extends TController
             $series[$pc->id]['Status (Hours)'] = $hn;
 
             // Pending
-            $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_INPROGRESS, $company_id, $pc->id);
+            $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_INPROGRESS, $pc->id);
             // $cn = $q->count();
             $hn = floor($q->sum('estimated_time') / 3600);
 
@@ -823,7 +819,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionQa($duration = '1', $company_id = null, $date = null)
+    public function actionQa($duration = '1', $date = null, $company_id = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -843,7 +839,7 @@ class ReportController extends TController
             $series[$qa->id]['id'] = $qa->id;
             $series[$qa->id]['name'] = $qa->linkify() . $qa->isPresent;
 
-            $q = Request::getTestRequestPerUsersQuery($asc_dates, null, $company_id, $qa->id);
+            $q = Request::getTestRequestPerUsersQuery($asc_dates, null, $qa->id);
             $cn = $q->count();
             $hn = floor($q->sum('actual_time') / 3600);
 
@@ -851,14 +847,14 @@ class ReportController extends TController
             $series[$qa->id]['New (Hours)'] = $hn;
 
             // Completed
-            $q = Request::getTestRequestPerUsersQuery($asc_dates, Request::STATE_COMPLETED, $company_id, $qa->id);
+            $q = Request::getTestRequestPerUsersQuery($asc_dates, Request::STATE_COMPLETED, $qa->id);
             $cn = $q->count();
             $hn = floor($q->sum('actual_time') / 3600);
 
             $series[$qa->id]['Completed (Count)'] = $cn;
             $series[$qa->id]['Completed (Hours)'] = $hn;
 
-            $q = ProjectStatus::getDailyTimeQuery($asc_dates, $company_id, null, null, $qa->id);
+            $q = ProjectStatus::getDailyTimeQuery($asc_dates, null, null, $qa->id);
 
             $cn = $q->count();
             $hn = floor($q->sum('work_time') / 3600);
@@ -867,7 +863,7 @@ class ReportController extends TController
             $series[$qa->id]['Status (Hours)'] = $hn;
 
             // Pending
-            $q = Request::getTestRequestPerUsersQuery($asc_dates, Request::STATE_INPROGRESS, $company_id, $qa->id);
+            $q = Request::getTestRequestPerUsersQuery($asc_dates, Request::STATE_INPROGRESS, $qa->id);
             $cn = $q->count();
             $hn = floor($q->sum('actual_time') / 3600);
 
@@ -887,7 +883,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionMilestone($duration = "7", $company_id = null, $date = null)
+    public function actionMilestone($duration = "7", $date = null, $company_id = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -908,8 +904,11 @@ class ReportController extends TController
             $dates
         ]);
         $dataProvider->query->andFilterWhere([
-            'm.company_id' => $company_id
+            'like',
+            'p.company_id',
+            Yii::$app->user->company
         ]);
+
         $data = [];
         foreach ($asc_dates as $d) {
             $data['new'][$d] = (int) Milestone::getNewMilestones($d, $company_id, 0);
@@ -932,7 +931,7 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionPerformance($duration = "30", $company_id = null, $id = null)
+    public function actionPerformance($duration = "30", $id = null, $company_id = null)
     {
         $date = date('Y-m-d');
 
@@ -973,9 +972,10 @@ class ReportController extends TController
         $query->orderBy('t.state_id ASC');
 
         $query->andFilterWhere([
-            't.company_id' => $company_id
+            'like',
+            't.company_id',
+            Yii::$app->user->company
         ]);
-
         if ($id != null) {
             $query->andWhere([
                 'in',
@@ -998,6 +998,11 @@ class ReportController extends TController
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query
+        ]);
+        $query->andFilterWhere([
+            'like',
+            't.company_id',
+            Yii::$app->user->company
         ]);
         if (($searchModel->load(Yii::$app->request->queryParams) /* && $searchModel->validate() */)) {
 
@@ -1060,14 +1065,14 @@ class ReportController extends TController
         return $this->render('performance', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'company_id' => $company_id,
             'client_id' => $id,
             'duration' => $duration,
-            'date' => $date
+            'date' => $date,
+            'company_id' => $company_id
         ]);
     }
 
-    public function actionAssignment($minhours = 0, $maxhours = 8, $company_id = null)
+    public function actionAssignment($minhours = 0, $maxhours = 8)
     {
         $projects = Project::find()->where([
             'git_enabled' => false
@@ -1134,25 +1139,18 @@ class ReportController extends TController
             ]
         ]);
 
-        if (! empty($company_id)) {
-            $dataProvider->query->joinWith([
-                'profile as p'
-            ]);
-            $dataProvider->query->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        }
-
-        // $dataProvider->pagination->pageSize = 50;
-        /*
-         * User::logQuery($dataProvider->query);
-         * exit();
-         */
+        $dataProvider->query->joinWith([
+            'profile as p'
+        ]);
+        $dataProvider->query->andFilterWhere([
+            'like',
+            'p.company_id',
+            Yii::$app->user->company
+        ]);
 
         return $this->render('assignment', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'company_id' => $company_id,
             'maxhours' => $maxhours,
             'minhours' => $minhours
         ]);
@@ -1226,7 +1224,7 @@ class ReportController extends TController
     /**
      * Lists all Project Summary.
      */
-    public function actionMissingWork($date = null, $duration = "1", $company_id = null, $platform_id = null, $priority_id = null, $manager_id = null, $milestone_type = null)
+    public function actionMissingWork($date = null, $duration = "1", $platform_id = null, $priority_id = null, $manager_id = null, $milestone_type = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
@@ -1265,8 +1263,10 @@ class ReportController extends TController
                 'pl.state_id' => ProjectPlatform::STATE_ACTIVE
             ]);
         }
-        $dataProvider->query->andFilterWhere([
-            't.company_id' => $company_id
+        $query->andFilterWhere([
+            'like',
+            't.company_id',
+            Yii::$app->user->company
         ]);
 
         $dataProvider->query->andFilterWhere([
@@ -1317,7 +1317,6 @@ class ReportController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'duration' => $duration,
-            'company_id' => $company_id,
             'platform_id' => $platform_id,
             'priority_id' => $priority_id,
             'date' => $date,

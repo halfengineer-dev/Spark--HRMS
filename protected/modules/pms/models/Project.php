@@ -1891,6 +1891,12 @@ class Project extends \app\components\TActiveRecord
                 $query->andWhere([
                     'company_id' => $company_id
                 ]);
+            } else {
+                $query->andFilterWhere([
+                    'like',
+                    'company_id',
+                    \Yii::$app->user->company
+                ]);
             }
             if ($state !== null) {
                 $state = is_array($state) ? $state : [
@@ -1928,6 +1934,12 @@ class Project extends \app\components\TActiveRecord
             if ($company_id != null) {
                 $query->andWhere([
                     'company_id' => $company_id
+                ]);
+            } else {
+                $query->andFilterWhere([
+                    'like',
+                    'company_id',
+                    \Yii::$app->user->company
                 ]);
             }
             $query->andWhere([

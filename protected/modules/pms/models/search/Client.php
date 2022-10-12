@@ -8,6 +8,7 @@ namespace app\modules\pms\models\search;
 use app\modules\pms\models\Client as ClientModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use app\models\User;
 
 /**
  * Client represents the model behind the search form about `app\modules\pms\models\Client`.
@@ -93,7 +94,11 @@ class Client extends ClientModel
                 ]
             ]
         ]);
-
+        $query->andFilterWhere([
+            'like',
+            'c.company_id',
+            \Yii::$app->user->company
+        ]);
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }

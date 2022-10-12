@@ -1223,6 +1223,12 @@ class Task extends \app\components\TActiveRecord
                 't.state_id' => $state_id
             ]);
         }
+        $task->joinWith('project as p')->andFilterWhere([
+            'like',
+            'p.company_id',
+            \Yii::$app->user->company
+        ]);
+
         return $task;
     }
 
@@ -1259,6 +1265,7 @@ class Task extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         }
+
         return new ActiveDataProvider([
             'query' => $query,
             'sort' => [
@@ -1327,6 +1334,12 @@ class Task extends \app\components\TActiveRecord
             if ($company != null) {
                 $query->andWhere([
                     'p.company_id' => $company
+                ]);
+            } else {
+                $query->andFilterWhere([
+                    'like',
+                    'p.company_id',
+                    \Yii::$app->user->company
                 ]);
             }
 
@@ -1599,7 +1612,14 @@ class Task extends \app\components\TActiveRecord
             $query->andWhere([
                 'p.company_id' => $company_id
             ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.company_id',
+                Yii::$app->user->company
+            ]);
         }
+
         if (! empty($users)) {
             $users = is_array($users) ? $users : [
                 $users
@@ -1692,7 +1712,14 @@ class Task extends \app\components\TActiveRecord
             $query->andWhere([
                 'p.company_id' => $company_id
             ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.company_id',
+                Yii::$app->user->company
+            ]);
         }
+
         if ($client !== null) {
             if ($client == 1) {
                 $query->andWhere([

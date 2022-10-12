@@ -8,6 +8,7 @@ namespace app\modules\pms\models\search;
 use app\modules\pms\models\Invoice as InvoiceModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use app\models\User;
 
 /**
  * Invoice represents the model behind the search form about `app\modules\pms\models\Invoice`.
@@ -101,7 +102,11 @@ class Invoice extends InvoiceModel
                 ]
             ]
         ]);
-
+        $query->andFilterWhere([
+            'like',
+            'i.company_id',
+            \Yii::$app->user->company
+        ]);
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }

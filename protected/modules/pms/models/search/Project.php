@@ -122,6 +122,12 @@ class Project extends ProjectModel
                 ]
             ]
         ]);
+        $query->andFilterWhere([
+            'like',
+            't.company_id',
+            \Yii::$app->user->company
+        ]);
+
         if (! ($this->load($params) /* && $this->validate() */)) {
             return $dataProvider;
         }

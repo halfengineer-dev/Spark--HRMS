@@ -734,6 +734,13 @@ class Milestone extends \app\components\TActiveRecord
             $query->andWhere([
                 'p.company_id' => $company_id
             ]);
+        } else {
+            $query->joinWith('project as p');
+            $query->andFilterWhere([
+                'like',
+                'p.company_id',
+                Yii::$app->user->company
+            ]);
         }
 
         // self::logQuery($query);
@@ -754,6 +761,13 @@ class Milestone extends \app\components\TActiveRecord
             $query->joinWith('project as p');
             $query->andWhere([
                 'p.company_id' => $company_id
+            ]);
+        } else {
+            $query->joinWith('project as p');
+            $query->andFilterWhere([
+                'like',
+                'p.company_id',
+                Yii::$app->user->company
             ]);
         }
 
