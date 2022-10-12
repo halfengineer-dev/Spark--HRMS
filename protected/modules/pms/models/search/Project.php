@@ -89,21 +89,9 @@ class Project extends ProjectModel
             ->joinWith('type as ty')
             ->joinWith('company as c')
             ->joinWith('manager as m');
-        // ->joinWith('projectPlatforms as pl');
-        // if (! User::isAdmin()) {
-        // $query->andWhere([
-        // 'not in',
-        // 't.type_id',
-        // [
-        // 5,
-        // 6
-        // ]
-        // ]);
-        // }
+
         if (! User::hasRankGreaterThan(10000)) {
-            $query->andWhere([
-                'is_archived' => self::IS_NOT_ARCHIVED
-            ]);
+
             $query->andWhere([
                 'not in',
                 't.state_id',
@@ -122,10 +110,9 @@ class Project extends ProjectModel
                 ]
             ]
         ]);
+
         $query->andFilterWhere([
-            'like',
-            't.company_id',
-            \Yii::$app->user->company
+            't.company_id' => \Yii::$app->user->company
         ]);
 
         if (! ($this->load($params) /* && $this->validate() */)) {
@@ -156,11 +143,6 @@ class Project extends ProjectModel
             'like',
             't.description',
             $this->description
-        ])
-            ->andFilterWhere([
-            'like',
-            'c.id',
-            $this->company_id
         ])
             ->andFilterWhere([
             'like',

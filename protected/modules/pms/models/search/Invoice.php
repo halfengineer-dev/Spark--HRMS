@@ -89,7 +89,8 @@ class Invoice extends InvoiceModel
      */
     public function search($params)
     {
-        $query = InvoiceModel::find()->alias("i")
+        $query = InvoiceModel::find()->cache()
+            ->alias("i")
             ->joinWith("client as cl")
             ->joinWith("project as p")
             ->joinWith("createdBy as cb");
@@ -103,9 +104,7 @@ class Invoice extends InvoiceModel
             ]
         ]);
         $query->andFilterWhere([
-            'like',
-            'i.company_id',
-            \Yii::$app->user->company
+            't.company_id' => \Yii::$app->user->company
         ]);
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
@@ -118,8 +117,7 @@ class Invoice extends InvoiceModel
             'i.transaction_type_id' => $this->transaction_type_id,
             'i.type_id' => $this->type_id,
             'i.state_id' => $this->state_id,
-            'i.milestone_id' => $this->milestone_id,
-            'i.company_id' => $this->company_id
+            'i.milestone_id' => $this->milestone_id
         ]);
         $query->andFilterCompare('i.amount', $this->amount);
         $query->andFilterWhere([

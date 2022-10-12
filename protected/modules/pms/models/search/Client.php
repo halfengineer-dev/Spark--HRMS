@@ -95,9 +95,7 @@ class Client extends ClientModel
             ]
         ]);
         $query->andFilterWhere([
-            'like',
-            'c.company_id',
-            \Yii::$app->user->company
+            't.company_id' => \Yii::$app->user->company
         ]);
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
@@ -105,7 +103,6 @@ class Client extends ClientModel
 
         $query->andFilterWhere([
             'c.state_id' => $this->state_id,
-            'c.company_id' => $this->company_id,
             'c.rating_id' => $this->rating_id
         ]);
 
@@ -134,11 +131,6 @@ class Client extends ClientModel
             'like',
             'c.alternate_email',
             $this->alternate_email
-        ])
-            ->andFilterWhere([
-            'like',
-            'c.company_name',
-            $this->company_name
         ])
             ->andFilterWhere([
             'like',

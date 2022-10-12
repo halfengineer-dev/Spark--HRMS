@@ -90,7 +90,8 @@ class Milestone extends MilestoneModel
      */
     public function search($params)
     {
-        $query = MilestoneModel::find()->alias('m')
+        $query = MilestoneModel::find()->cache()
+            ->alias('m')
             ->joinWith('project as p')
             ->joinWith('currency as c')
             ->joinWith('createdBy as cb');
