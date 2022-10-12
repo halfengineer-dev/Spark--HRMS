@@ -667,16 +667,10 @@ class Invoice extends \app\components\TActiveRecord
             $dateStart,
             $dateEnd
         ]);
-        if ($company_id != null) {
-            $query->andWhere([
-                'i.company_id' => $company_id
-            ]);
-        }
         $query->andFilterWhere([
-            'like',
-            'p.company_id',
-            Yii::$app->user->company
+            'i.company_id' => $company_id
         ]);
+
         if ($manager_id) {
             $query->andWhere([
                 'p.manager_id' => $manager_id

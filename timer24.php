@@ -32,7 +32,6 @@ function cmd($application, $cmd)
     }
 }
 
-
 // Attendance
 
 cmd($application, 'attendance/record/sync');
@@ -51,7 +50,6 @@ cmd($application, 'employee/package/auto-accept');
 // overtime
 cmd($application, 'overtime/employee/auto');
 
-
 // Finance
 if (Yii::$app->hasModule('finance')) {
     cmd($application, 'finance/currency/sync');
@@ -65,15 +63,16 @@ if (\Yii::$app->hasModule('payroll')) {
 
 // PMS module
 if (Yii::$app->hasModule('pms')) {
-    cmd($application, 'pms/timer/summary');
-    cmd($application, 'pms/timer/milestones');
+
     cmd($application, 'pms/client/update-total-paid');
     cmd($application, 'pms/meeting/update');
     cmd($application, 'pms/project/team');
     cmd($application, 'pms/task/assigned-to');
-    cmd($application, 'pms/timer/add-target-records');
     cmd($application, 'pms/task/milestone-time');
     cmd($application, 'pms/timer/release-report');
+    cmd($application, 'pms/timer/summary');
+    cmd($application, 'pms/timer/milestones');
+    cmd($application, 'pms/timer/add-target-records');
 }
 // Report
 cmd($application, 'report/timer/summary');
@@ -90,7 +89,7 @@ cmd($application, 'helpdesk/timer/expire-tickets');
 cmd($application, 'helpdesk/timer/expire-permissions');
 
 // asset
-cmd($application, 'device/update');
+cmd($application, 'asset/device/update');
 
 cmd($application, 'announcement/post/check-emails');
 cmd($application, 'training/session/reminder');
@@ -102,6 +101,6 @@ if (Yii::$app->hasModule('deployer')) {
 }
 
 // clear cache and runtime
-cmd($application, 'clear/index');
+cmd($application, 'clear/runtime');
 
 cmd($application, 'clear/history');
