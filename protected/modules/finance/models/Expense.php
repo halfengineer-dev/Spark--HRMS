@@ -833,6 +833,12 @@ class Expense extends \app\components\TActiveRecord
             $query->andWhere([
                 'company_id' => $company_id
             ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'company_id',
+                \Yii::$app->user->company
+            ]);
         }
 
         return self::getTotalAmount($query);

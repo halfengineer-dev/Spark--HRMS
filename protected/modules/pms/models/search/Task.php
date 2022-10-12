@@ -8,6 +8,7 @@ namespace app\modules\pms\models\search;
 use app\modules\pms\models\Task as TaskModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use app\models\User;
 
 /**
  * Task represents the model behind the search form about `app\modules\pms\models\Task`.
@@ -104,6 +105,11 @@ class Task extends TaskModel
                 ]
             ]
         ]);
+        $query->andFilterWhere([
+            'like',
+            'p.company_id',
+            \Yii::$app->user->company
+        ]);
         if (! ($this->load($params) && $this->validate())) {
 
             return $dataProvider;
@@ -149,8 +155,7 @@ class Task extends TaskModel
             'u.full_name',
             $this->created_by_id
         ])
-            ->
-        andFilterWhere([
+            ->andFilterWhere([
             'like',
             't.planned_end_date',
             $this->planned_end_date

@@ -23,32 +23,21 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 ;
 ?>
 <div class="wrapper">
-		<div class="card">
-			<header class="card-header"> <?php echo Yii::t('app','Tasks');?> </header>
-			<div class="task-index card-body">
+	<div class="card">
+		<header class="card-header"> <?php echo Yii::t('app','Tasks');?> </header>
+		<div class="task-index card-body">
 
-				<div class="mb-20">
+			<div class="mb-20">
 							 <?php
         $form = TActiveForm::begin([
             'method' => "GET",
-            'options'=>[
-                'class'=>'row'
+            'options' => [
+                'class' => 'row'
             ]
         ]);
         ?>
      	
-			<div class="col-sm-4">
-						<label>Company</label>
-            <?php
 
-            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
-                'prompt' => '---Select Company---',
-
-                'class' => 'form-control',
-                'onchange' => 'this.form.submit()'
-            ]);
-            ?>
-        </div>
 		
 <?php TActiveForm::end(); ?>
         
@@ -173,7 +162,7 @@ echo Highcharts::widget([
         ?>
 </div>
 
-		</div>
-
 	</div>
+
+</div>
 

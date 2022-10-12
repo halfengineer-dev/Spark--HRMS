@@ -45,19 +45,6 @@ echo Yii::t('app', 'Test Request');
         ]);
         ?>
 
-			<div class="col-sm-6">
-						<label>Company</label>
-            <?php
-
-            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
-                'prompt' => '---Select Company---',
-
-                'class' => 'form-control',
-                'onchange' => 'this.form.submit()'
-            ]);
-            ?>
-        </div>
-
 <?php
 
 TActiveForm::end();

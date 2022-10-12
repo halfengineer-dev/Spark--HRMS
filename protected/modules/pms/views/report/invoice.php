@@ -38,16 +38,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
         ]);
         ?>
         <div class="row">
-					<div class="col-sm-3">
-						<label>Company&nbsp;&nbsp;</label>
-            <?php
-            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
-                'prompt' => '---Select Company---',
-                'class' => 'form-control'
-            ]);
-            ?>
-        </div>
-					<div class="col-sm-3">
+
+					<div class="col-sm-6">
 						<div class="">
 
 							<label>Start Date&nbsp;&nbsp;</label> <br>
@@ -91,7 +83,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 					</div>
 				</div>
 			</div>
- <h5> Data of: <?php echo $date . ' to ' . date('Y-m-d'); ?> </h5>
+			<h5> Data of: <?php echo $date . ' to ' . date('Y-m-d'); ?> </h5>
 			<ul class="nav nav-tabs">
 				<li <?php if($duration == '7'){?> class="active" <?php }?>><a
 					href="<?=Url::to(['invoice', 'duration' => '7','company_id'=> $company_id])?>">Weekly</a></li>

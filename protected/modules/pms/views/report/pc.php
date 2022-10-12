@@ -35,15 +35,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
         ]);
         ?>
         <div class="row">
-					<div class="col-sm-3">
-						<label>Company&nbsp;&nbsp;</label>
-            <?php
-            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
-                'prompt' => '---Select Company---',
-                'class' => 'form-control'
-            ]);
-            ?>
-        </div>
+
 					<div class="col-sm-3">
 						<div class="">
 

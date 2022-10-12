@@ -34,21 +34,12 @@ TActiveForm::begin([
     'method' => "GET",
     'action' => Url::current([
         'duration' => $duration,
-        'company_id' => $company_id
     ])
 ]);
 ?>
         <div class="row">
-					<div class="col-sm-3">
-						<label>Company&nbsp;&nbsp;</label>
-            <?php
-            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
-                'prompt' => '---Select Company---',
-                'class' => 'form-control'
-            ]);
-            ?>
-        </div>
-					<div class="col-sm-3">
+
+					<div class="col-sm-6">
 						<div class="">
 
 							<label>Month&nbsp;&nbsp;</label> <br>

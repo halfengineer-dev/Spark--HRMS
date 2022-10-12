@@ -15,6 +15,8 @@ use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
 use app\modules\meal\widgets\MealCount;
 use app\components\TMenuFilter;
+use app\widgets\CompanySelect;
+use app\models\User;
 
 $user = Yii::$app->user->identity;
 
@@ -112,7 +114,13 @@ $this->beginPage()?>
 				</div>
                <?php echo TopNavbar::widget(['visible'=>true])?>
                 <?php echo MealCount::widget()?>
-               <!--mega menu end-->
+                <?php if(User::isManager()){?>
+                <div class='pull-left p-2'
+					style='padding-top: 13px !important'>
+				<?php echo CompanySelect::widget()?>
+				</div>
+				<?php }?>
+				<!--mega menu end-->
 				<div class="notification-wrap">
 					<!--right notification start-->
 					<div class="right-notification d-flex">

@@ -672,6 +672,11 @@ class Invoice extends \app\components\TActiveRecord
                 'i.company_id' => $company_id
             ]);
         }
+        $query->andFilterWhere([
+            'like',
+            'p.company_id',
+            Yii::$app->user->company
+        ]);
         if ($manager_id) {
             $query->andWhere([
                 'p.manager_id' => $manager_id
@@ -695,6 +700,13 @@ class Invoice extends \app\components\TActiveRecord
             $query->joinWith('project as p');
             $query->andWhere([
                 'p.company_id' => $company_id
+            ]);
+        } else {
+            $query->joinWith('project as p');
+            $query->andFilterWhere([
+                'like',
+                'p.company_id',
+                Yii::$app->user->company
             ]);
         }
 
@@ -720,7 +732,14 @@ class Invoice extends \app\components\TActiveRecord
             $query->andWhere([
                 'p.company_id' => $company_id
             ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.company_id',
+                Yii::$app->user->company
+            ]);
         }
+
         if ($user_id != null) {
             $query->andWhere([
                 'p.manager_id' => $user_id
@@ -753,7 +772,14 @@ class Invoice extends \app\components\TActiveRecord
             $query->andWhere([
                 'p.company_id' => $company_id
             ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'p.company_id',
+                Yii::$app->user->company
+            ]);
         }
+
         if ($user_id != null) {
             $query->andWhere([
                 'p.manager_id' => $user_id
@@ -808,6 +834,15 @@ class Invoice extends \app\components\TActiveRecord
             $query->andWhere([
                 'p.company_id' => $company_id
             ]);
+        } else {
+            if (! User::isUser()) {
+                $query->joinWith('project as p');
+                $query->andFilterWhere([
+                    'like',
+                    'p.company_id',
+                    \Yii::$app->user->company
+                ]);
+            }
         }
 
         return self::getTotalAmount($query);

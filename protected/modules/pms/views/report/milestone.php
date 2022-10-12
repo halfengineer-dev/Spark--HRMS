@@ -41,16 +41,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
                 ])
             ]);
             ?>
-            <div class="col-sm-3">
-				<label>Company&nbsp;&nbsp;</label>
-               <?php
-            echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
-                'prompt' => '---Select Company---',
-                'class' => 'form-control'
-            ]);
-            ?>
-            </div>
-			<div class="col-sm-3">
+
+			<div class="col-sm-6">
 				<label>Month&nbsp;&nbsp;</label> <br>
                <?php
             echo DatePicker::widget([
