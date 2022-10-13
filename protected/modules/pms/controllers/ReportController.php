@@ -294,9 +294,7 @@ class ReportController extends TController
         $queryInvoice->select('p.id');
 
         $queryInvoice->andFilterWhere([
-            'like',
-            'i.company_id',
-            $company_id
+            'i.company_id' => $company_id
         ]);
         if ($platform_id != null) {
             $dataProvider->query->joinWith('projectPlatforms as pl');
@@ -336,10 +334,8 @@ class ReportController extends TController
 
         $dataProvider->pagination = false;
 
-        $dataProvider->query->andWhere([
-            'like',
-            't.company_id',
-            $company_id
+        $dataProvider->query->andFilterWhere([
+            't.company_id' => $company_id
         ]);
         if ($id != null) {
             $dataProvider->query->andWhere([
