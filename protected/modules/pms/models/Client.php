@@ -364,7 +364,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
     {
         return $this->hasMany(Project::class, [
             'client_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -375,7 +375,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
     {
         return $this->hasMany(Lead::class, [
             'client_id' => 'id'
-        ])->cache();
+        ]);
     }
 
     /**
