@@ -8,7 +8,6 @@ namespace app\modules\finance\models\search;
 use app\modules\finance\models\Expense as ExpenseModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\models\User;
 
 /**
  * Expense represents the model behind the search form about `app\modules\finance\models\Expense`.
@@ -98,10 +97,9 @@ class Expense extends ExpenseModel
                 ]
             ]
         ]);
+
         $query->andFilterWhere([
-            'like',
-            'e.company_id',
-            \Yii::$app->user->company
+            'e.company_id' => \Yii::$app->user->company
         ]);
 
         if (! ($this->load($params) && $this->validate())) {

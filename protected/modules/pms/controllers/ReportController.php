@@ -369,8 +369,10 @@ class ReportController extends TController
     /**
      * Displays a Projects Report.
      */
-    public function actionProject($company_id = null, $years = 0)
+    public function actionProject($years = 0)
     {
+        $company_id = \Yii::$app->user->company;
+        
         $searchModel = new ProjectSearch();
 
         $projects = Project::monthlyReport(null, 'created_on', $company_id, $years);
@@ -1269,7 +1271,7 @@ class ReportController extends TController
             ]);
         }
         $query->andFilterWhere([
-            '$company_id' => $company_id
+            'company_id' => $company_id
         ]);
 
         $dataProvider->query->andFilterWhere([
