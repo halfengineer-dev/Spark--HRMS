@@ -1269,8 +1269,7 @@ class ReportController extends TController
             ]);
         }
         $query->andFilterWhere([
-            '$company_idompany_id',
-            $company_id
+            '$company_id' => $company_id
         ]);
 
         $dataProvider->query->andFilterWhere([
