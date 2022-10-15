@@ -17,9 +17,11 @@ use app\components\filters\AccessRule;
 use app\models\Department;
 use app\models\User;
 use app\modules\attendance\models\Record;
+use app\modules\finance\models\Currency;
 use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\ProjectPlatform;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Timer;
@@ -32,13 +34,8 @@ use app\modules\qa\models\Request;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\data\ArrayDataProvider;
-use yii\helpers\Url;
-use yii\web\NotFoundHttpException;
-use app\modules\pms\models\ReleaseSheetItem;
-use yii\helpers\ArrayHelper;
 use yii\helpers\VarDumper;
-use app\modules\pms\models\ProjectPlatform;
-use app\modules\finance\models\Currency;
+use yii\web\NotFoundHttpException;
 
 class ReportController extends TController
 {
@@ -372,7 +369,7 @@ class ReportController extends TController
     public function actionProject($years = 0)
     {
         $company_id = \Yii::$app->user->company;
-        
+
         $searchModel = new ProjectSearch();
 
         $projects = Project::monthlyReport(null, 'created_on', $company_id, $years);
@@ -567,6 +564,7 @@ class ReportController extends TController
      */
     public function actionMissingInvoices($duration = "30", $date = null)
     {
+        $company_id = Yii::$app->user->company;
         if ($date == null) {
             $date = date('Y-m-d');
         }
@@ -596,9 +594,7 @@ class ReportController extends TController
             ]);
         }
         $dataProvider->query->andFilterWhere([
-            'like',
-            'p.company_id',
-            $company_id
+            'p.company_id' => $company_id
         ]);
         $dataProvider->query->orderBy('created_on ASC');
 
@@ -665,8 +661,10 @@ class ReportController extends TController
         ]);
     }
 
-    public function actionEffort($id = null, $company_id = null, $duration = 1, $date = null, $client = null)
+    public function actionEffort($id = null, $duration = 1, $date = null, $client = null)
     {
+        $company_id = Yii::$app->user->company;
+
         if ($date == null) {
             $date = date('Y-m-d');
         }
@@ -743,6 +741,7 @@ class ReportController extends TController
     public function actionPc($duration = 1, $date = null)
     {
         $company_id = Yii::$app->user->company;
+
         if ($date == null) {
             $date = date('Y-m-d', strtotime('-' . ($duration - 1) . ' days'));
         }
@@ -977,10 +976,9 @@ class ReportController extends TController
         $query->orderBy('t.state_id ASC');
 
         $query->andFilterWhere([
-            'like',
-            't.company_id',
-            $company_id
+            't.company_id' => $company_id
         ]);
+
         if ($id != null) {
             $query->andWhere([
                 'in',
@@ -1004,11 +1002,7 @@ class ReportController extends TController
         $dataProvider = new ActiveDataProvider([
             'query' => $query
         ]);
-        $query->andFilterWhere([
-            'like',
-            't.company_id',
-            $company_id
-        ]);
+
         if (($searchModel->load(Yii::$app->request->queryParams) /* && $searchModel->validate() */)) {
 
             $query->andFilterWhere([
@@ -1079,6 +1073,7 @@ class ReportController extends TController
 
     public function actionAssignment($minhours = 0, $maxhours = 8)
     {
+        $company_id = Yii::$app->user->company;
         $projects = Project::find()->where([
             'git_enabled' => false
         ]);
@@ -1147,10 +1142,9 @@ class ReportController extends TController
         $dataProvider->query->joinWith([
             'profile as p'
         ]);
+
         $dataProvider->query->andFilterWhere([
-            'like',
-            'p.company_id',
-            $company_id
+            'p.company_id' => $company_id
         ]);
 
         return $this->render('assignment', [

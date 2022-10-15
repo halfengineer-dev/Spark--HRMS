@@ -1,16 +1,7 @@
 <?php
-use app\components\MassAction;
-use app\components\TActiveForm;
 use app\components\grid\TGridView;
-use app\models\User;
-use app\modules\attendance\models\Record;
-use app\modules\company\models\Company;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use yii\helpers\Url;
-use yii\jui\DatePicker;
 use yii\widgets\Pjax;
-use Symfony\Component\VarDumper\Cloner\VarCloner;
 
 /**
  *
@@ -20,30 +11,7 @@ use Symfony\Component\VarDumper\Cloner\VarCloner;
  */
 
 ?>
-<div class="row">
-	<div class="col-md-3">
-        <?php
-        $form = TActiveForm::begin([
-            'id' => 'my-submit-form',
-            'action' => [
-                'index',
-                'company_id' => $searchModel->company_id
-            ],
-            'method' => "GET"
-        ]);
-        ?>
-            <?php
-            echo $form->field($searchModel, 'company_id')
-                ->dropDownList($searchModel->getCompanyDropdown(), [
-                'prompt' => 'Select company'
-            ])
-                ->label("Company")?>
-     </div>
-</div>
-<?php
 
-TActiveForm::end();
-?>
 <?php
 
 Pjax::begin([
@@ -183,15 +151,3 @@ Pjax::begin([
 
 Pjax::end();
 ?>
-<script>
-$('#record-company_id').on('change', function (e) {
-    var optionSelected = $("option:selected", this);
-    var valueSelected = this.value;
-    var newUrl = "<?php
-
-    echo Url::toRoute([
-        'record/index?company_id='
-    ])?>"+valueSelected;
-    window.location.href = newUrl;
-});
-</script>

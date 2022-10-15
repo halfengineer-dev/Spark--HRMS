@@ -677,7 +677,7 @@ class Milestone extends \app\components\TActiveRecord
             ]
         ]);
         if ($company_id != null) {
-            $query->andWhere([
+            $query->andFilterWhere([
                 'p.company_id' => $company_id
             ]);
         }
@@ -731,17 +731,10 @@ class Milestone extends \app\components\TActiveRecord
 
         if ($company_id != null) {
             $query->joinWith('project as p');
-            $query->andWhere([
+            $query->andFilterWhere([
                 'p.company_id' => $company_id
             ]);
-        } else {
-            $query->joinWith('project as p');
-            $query->andFilterWhere([
-                'like',
-                'p.company_id',
-                Yii::$app->user->company
-            ]);
-        }
+        } 
 
         // self::logQuery($query);
         return self::getTotalAmount($query);
@@ -759,15 +752,8 @@ class Milestone extends \app\components\TActiveRecord
         $query->sum('amount');
         if ($company_id != null) {
             $query->joinWith('project as p');
-            $query->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        } else {
-            $query->joinWith('project as p');
             $query->andFilterWhere([
-                'like',
-                'p.company_id',
-                Yii::$app->user->company
+                'p.company_id' => $company_id
             ]);
         }
 
