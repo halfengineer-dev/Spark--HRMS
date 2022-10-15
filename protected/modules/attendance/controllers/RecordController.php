@@ -119,8 +119,10 @@ class RecordController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($company_id = null)
+    public function actionIndex()
     {
+        $company_id = Yii::$app->user->company;
+        
         $searchModel = new RecordSearch();
 
         $searchModel->company_id = $company_id;
@@ -740,8 +742,10 @@ class RecordController extends TController
         exit();
     }
 
-    public function actionToday($company_id = null, $email = null)
+    public function actionToday($email = null)
     {
+        $company_id = Yii::$app->user->company;
+        
         $model = new Record();
         if (is_numeric($company_id)) {
 
@@ -767,6 +771,8 @@ class RecordController extends TController
 
     public function previewReport($date = null, $company, $ret = false, $email = null)
     {
+        $company_id = Yii::$app->user->company;
+        
         $day = ($date != null) ? $date : date('Y-m-d');
 
         $subQuery = User::find()->alias('u')
@@ -781,7 +787,7 @@ class RecordController extends TController
         ]);
 
         $subQuery->andFilterWhere([
-            'p.company_id' => $company->id
+            'p.company_id' => $company_id
         ]);
 
         $subQuery->andWhere([

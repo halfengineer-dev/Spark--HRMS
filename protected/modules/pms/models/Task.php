@@ -1612,12 +1612,6 @@ class Task extends \app\components\TActiveRecord
             $query->andWhere([
                 'p.company_id' => $company_id
             ]);
-        } else {
-            $query->andFilterWhere([
-                'like',
-                'p.company_id',
-                Yii::$app->user->company
-            ]);
         }
 
         if (! empty($users)) {
@@ -1709,14 +1703,12 @@ class Task extends \app\components\TActiveRecord
         }
         $query->joinWith('project as p');
         if ($company_id != null) {
-            $query->andWhere([
+            $query->andFilterWhere([
                 'p.company_id' => $company_id
             ]);
         } else {
             $query->andFilterWhere([
-                'like',
-                'p.company_id',
-                Yii::$app->user->company
+                'p.company_id' => Yii::$app->user->company
             ]);
         }
 

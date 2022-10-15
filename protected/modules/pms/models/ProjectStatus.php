@@ -854,13 +854,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             $query->andFilterWhere([
                 'p.company_id' => $company_id
             ]);
-        } else {
-            $query->andFilterWhere([
-                'like',
-                'p.company_id',
-                Yii::$app->user->company
-            ]);
-        }
+        } 
 
         if (! empty($client)) {
             if ($client == 1) {
