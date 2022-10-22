@@ -30,6 +30,7 @@ use app\modules\training\models\Session;
 use Yii;
 use yii2fullcalendar\models\Event;
 use yii\helpers\Url;
+use app\modules\pms\models\Meeting;
 
 /**
  * CalendarController implements the CRUD actions for Calendar model.
@@ -50,7 +51,12 @@ class CalendarController extends TController
                         'actions' => [
                             'my',
                             'project',
-                            'release'
+                            'release',
+                            'index',
+                            'invoice',
+                            'milestone',
+                            'task',
+                            'meeting'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -68,6 +74,13 @@ class CalendarController extends TController
                 ]
             ]
         ];
+    }
+
+    public function actionIndex($id = null)
+    {
+        return $this->render('index', [
+            'id' => $id
+        ]);
     }
 
     public function actionMy($y = null)
@@ -466,7 +479,7 @@ class CalendarController extends TController
      *
      * @return mixed
      */
-    public function actionRelease($y = null)
+    public function actionRelease($y = null, $id = null)
     {
         if ($y == null) {
             $y = date('Y-m');
@@ -486,6 +499,13 @@ class CalendarController extends TController
             'release_date',
             $y
         ]);
+
+        if ($id) {
+            $query->andWhere([
+                'project_id' => $id
+            ]);
+        }
+
         foreach ($query->each() as $model) {
 
             $event = new Event();
@@ -497,8 +517,209 @@ class CalendarController extends TController
             $events[] = $event;
         }
 
+        if ($id) {
+            $this->updateItems($y);
+            return $this->render('project', [
+                'events' => $events,
+                'y' => $y
+            ]);
+        }
         $this->updateItems($y);
         return $this->render('calendar', [
+            'events' => $events,
+            'y' => $y
+        ]);
+    }
+
+    public function actionTask($y = null, $id = null)
+    {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
+
+        $events = [];
+
+        $query = Task::find()->where([
+            'in',
+            'state_id',
+            [
+                Task::STATE_ASSIGNED,
+                Task::STATE_INPROGRESS
+            ]
+        ]);
+
+        $query->andWhere([
+            'like',
+            'planned_end_date',
+            $y
+        ]);
+
+        if ($id) {
+            $query->andWhere([
+                'project_id' => $id
+            ]);
+        }
+
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+
+                $event = new Event();
+                $event->id = $model->id;
+                $event->title = ' Task: ' . $model->title;
+                $event->url = $model->url;
+                $event->start = date('Y-m-d', strtotime($model->planned_end_date));
+                $event->backgroundColor = "#FF9966";
+                $event->borderColor = "#FF9966";
+                $events[] = $event;
+            }
+        }
+
+        $this->updateItems($y);
+        return $this->render('project', [
+            'events' => $events,
+            'y' => $y
+        ]);
+    }
+
+    public function actionMeeting($y = null, $id = null)
+    {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
+
+        $events = [];
+
+        $query = Meeting::find()->where([
+            'in',
+            'state_id',
+            [
+                Meeting::STATE_SCHEDULED,
+                Meeting::STATE_NEW
+            ]
+        ]);
+
+        $query->andWhere([
+            'like',
+            'date',
+            $y
+        ]);
+
+        if ($id) {
+            $query->andWhere([
+                'project_id' => $id
+            ]);
+        }
+
+        if ($query != null) {
+            foreach ($query->each() as $model) {
+
+                $event = new Event();
+                $event->id = $model->id;
+                $event->title = ' Meeting: ' . $model->title;
+                $event->url = $model->url;
+                $event->start = date('Y-m-d', strtotime($model->date));
+                $event->backgroundColor = "#FF9966";
+                $event->borderColor = "#FF9966";
+                $events[] = $event;
+            }
+        }
+
+        $this->updateItems($y);
+        return $this->render('project', [
+            'events' => $events,
+            'y' => $y
+        ]);
+    }
+
+    public function actionInvoice($y = null, $id = null)
+    {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
+
+        $events = [];
+
+        $query = Invoice::find()->where([
+            'in',
+            'state_id',
+            [
+                Invoice::STATE_DRAFT,
+                Invoice::STATE_SUBMITTED
+            ]
+        ])->andWhere([
+            'like',
+            'invoiced_on',
+            $y
+        ]);
+        if ($id) {
+            $query->andWhere([
+                'project_id' => $id
+            ]);
+        }
+        foreach ($query->each() as $model) {
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = 'Pending Invoice: ' . $model->project->title;
+            $event->url = $model->url;
+            $event->start = $model->invoiced_on;
+            $event->backgroundColor = "#DC8C8C";
+            $events[] = $event;
+        }
+
+        $this->updateItems($y);
+        return $this->render('project', [
+            'events' => $events,
+            'y' => $y
+        ]);
+    }
+
+    public function actionMilestone($y = null, $id = null)
+    {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
+
+        $events = [];
+
+        $query = Milestone::find()->where([
+            'in',
+            'state_id',
+            [
+                Milestone::STATE_NSY,
+                Milestone::STATE_ONGOING
+            ]
+        ])->andWhere([
+            'like',
+            'planned_end_date',
+            $y
+        ]);
+        if ($id) {
+            $query->andWhere([
+                'project_id' => $id
+            ]);
+        }
+        foreach ($query->each() as $model) {
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = 'End: ' . $model;
+            $event->url = $model->url;
+            $event->start = $model->planned_end_date;
+            $event->backgroundColor = "#FF952B";
+            $events[] = $event;
+        }
+
+        foreach ($query->each() as $model) {
+            $event = new Event();
+            $event->id = $model->id;
+            $event->title = 'Start: ' . $model;
+            $event->url = $model->url;
+            $event->start = $model->planned_start_date;
+            $event->backgroundColor = "#6B8E23";
+            $events[] = $event;
+        }
+
+        $this->updateItems($y);
+        return $this->render('project', [
             'events' => $events,
             'y' => $y
         ]);
