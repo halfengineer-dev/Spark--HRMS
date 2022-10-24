@@ -820,7 +820,7 @@ class GoalController extends TController
                 break;
             case 'target':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -832,7 +832,7 @@ class GoalController extends TController
                 break;
             case 'my':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -843,7 +843,7 @@ class GoalController extends TController
                 break;
             case 'edit':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -854,7 +854,7 @@ class GoalController extends TController
                 break;
             case 'final-review':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
@@ -881,7 +881,7 @@ class GoalController extends TController
                 break;
             case 'manage':
                 {
-                    $this->menu['manage'] = [
+                    $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
