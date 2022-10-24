@@ -30,6 +30,7 @@ use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\Url;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -805,8 +806,16 @@ class ProjectController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-
-                        $this->menu['clone'] = array(
+                        $this->menu['calendar'] = [
+                            'label' => '<span class="glyphicon glyphicon-calendar"></span>',
+                            'title' => Yii::t('app', 'Calendar'),
+                            'url' => Url::toRoute([
+                                'calendar/index',
+                                'id' => $model->id
+                            ])
+                            // 'visible' => User::hasRole("Project Coordinator")
+                        ];
+                        $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
@@ -814,7 +823,7 @@ class ProjectController extends TController
                                 'id' => $model->id
                             ],
                             'visible' => User::hasRole("Project Coordinator")
-                        );
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
