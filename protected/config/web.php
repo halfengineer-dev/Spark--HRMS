@@ -28,7 +28,8 @@ $config = [
         'request' => [
             'class' => 'app\components\TRequest',
             'trustedHosts' => [
-                '192.168.0.0/20'
+                '192.168.0.0/20',
+                '172.18.0.6/16'
             ]
         ],
         'cache' => [
