@@ -12,7 +12,7 @@ echo "Starting in latest changes for SCRIPTs..."
 
 while true
 do
-	/usr/bin/php $SCRIPT_DIR/service.php
+	php $SCRIPT_DIR/service.php
 	sleep 5
 done
 echo "Complete!"
