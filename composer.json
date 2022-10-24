@@ -55,7 +55,8 @@
 		"webklex/php-imap" : "*",
 		"yiisoft/yii2-httpclient" : "*",
 		"twilio/sdk" : "*",
-		"kartik-v/yii2-widget-rating" : "dev-master"
+		"kartik-v/yii2-widget-rating" : "dev-master",
+		"aws/aws-sdk-php" : "*"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",

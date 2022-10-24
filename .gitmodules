@@ -106,3 +106,10 @@
 [submodule "protected/modules/calling"]
 	path = protected/modules/calling
 	url = http://192.168.10.21/yii2/modules/calling.git
+[submodule "protected/modules/scheduler"]
+	path = protected/modules/scheduler
+	url = http://192.168.10.21/yii2/modules/scheduler.git
+[submodule "protected/modules/storage"]
+	path = protected/modules/storage
+	url = http://192.168.10.21/yii2/modules/storage.git
+ 

@@ -212,4 +212,10 @@ $config['modules']['ytd'] = [
 $config['modules']['calling'] = [
     'class' => 'app\modules\calling\Module'
 ];
+$config['modules']['scheduler'] = [
+    'class' => 'app\modules\scheduler\Module'
+];
+$config['modules']['storage'] = [
+    'class' => 'app\modules\storage\Module'
+];
 return $config;
