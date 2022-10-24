@@ -183,7 +183,8 @@ if (YII_ENV == 'dev') {
         'allowedIPs' => [
             '127.0.0.1',
             '::1',
-            '192.168.10.*'
+            '192.168.10.0/24',
+            '172.18.0.0/16',
         ],
         'checkAccessCallback' => function ($app) {
             return Yii::$app->controller && Yii::$app->controller->module->id == 'debug';
