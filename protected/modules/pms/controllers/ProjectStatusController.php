@@ -188,7 +188,7 @@ class ProjectStatusController extends TController
      *
      * @return mixed
      */
-    public function actionPerformance($duration = "30", $id, $date = null)
+    public function actionPerformance($id, $duration = "30", $date = null)
     {
         if ($date == null) {
             $date = date('Y-m-d');
