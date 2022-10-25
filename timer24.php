@@ -18,9 +18,10 @@ function dlog($str)
 
 function cmd($application, $cmd)
 {
+    $params[0] = $cmd;
+    $params[1] = '0 6 * * *';
     try {
-        dlog($cmd);
-        $application->runAction($cmd);
+        $application->runAction('scheduler/cronjob/add', $params);
     } catch (Exception $ex) {
         dlog('Command Failed:' . $cmd);
         dlog($ex->getMessage());

@@ -15,8 +15,9 @@ function dlog($str)
 
 function cmd($application, $cmd, $params = [])
 {
+    $params[0] = $cmd;
     try {
-        $application->runAction($cmd, $params);
+        $application->runAction('scheduler/cronjob/add', $params);
     } catch (\Exception $ex) {
         dlog('Command Failed:' . $cmd);
         dlog($ex->getMessage());
@@ -69,6 +70,4 @@ if (Yii::$app->hasModule('pms')) {
     cmd($application, '/pms/meeting/reminder');
     cmd($application, '/pms/project/archive');
 }
-
-sleep(5);
 
