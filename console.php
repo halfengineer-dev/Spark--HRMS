@@ -1,4 +1,10 @@
 <?php
+
+if (php_sapi_name() != "cli") {
+    echo 'Please run this file from command line interface !!!';
+    exit();
+}
+
 require 'common.php';
 
 $config = require (DB_CONFIG_PATH. '/console.php');

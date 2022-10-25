@@ -3,10 +3,7 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-if (php_sapi_name() != "cli") {
-    echo 'Please run this file from command line interface !!!';
-    exit();
-}
+
 
 $params = require (__DIR__ . '/params.php');
 
