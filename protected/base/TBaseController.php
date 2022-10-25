@@ -451,6 +451,9 @@ abstract class TBaseController extends Controller
             if (Yii::$app->hasModule('paypal')) {
                 $nav_left['paypal'] = \app\modules\paypal\Module::subNav();
             }
+            if (Yii::$app->hasModule('scheduler')) {
+                $nav_left['scheduler'] = \app\modules\scheduler\Module::subNav();
+            }
         }
         // if (isset($this->module) && $this->module->id != Yii::$app->id && isset($nav_left[$this->module->id])) {
 

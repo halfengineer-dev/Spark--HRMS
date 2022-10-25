@@ -56,7 +56,8 @@
 		"yiisoft/yii2-httpclient" : "*",
 		"twilio/sdk" : "*",
 		"kartik-v/yii2-widget-rating" : "dev-master",
-		"aws/aws-sdk-php" : "*"
+		"aws/aws-sdk-php" : "*",
+		"mtdowling/cron-expression" : "*"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
