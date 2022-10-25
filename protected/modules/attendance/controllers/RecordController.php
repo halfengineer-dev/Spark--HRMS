@@ -122,7 +122,7 @@ class RecordController extends TController
     public function actionIndex()
     {
         $company_id = Yii::$app->user->company;
-        
+
         $searchModel = new RecordSearch();
 
         $searchModel->company_id = $company_id;
@@ -745,7 +745,7 @@ class RecordController extends TController
     public function actionToday($email = null)
     {
         $company_id = Yii::$app->user->company;
-        
+
         $model = new Record();
         if (is_numeric($company_id)) {
 
@@ -760,7 +760,7 @@ class RecordController extends TController
 
         $model->day = date('Y-m-d');
 
-        $output = $this->previewReport($model->day, $company, true, $email);
+        $output = $this->previewReport($company, $model->day, true, $email);
 
         return $this->render('today-report', [
             'model' => $model,
@@ -769,11 +769,9 @@ class RecordController extends TController
         ]);
     }
 
-    public function previewReport($date = null, $company, $ret = false, $email = null)
+    public function previewReport($company, $date, $ret = false, $email = null)
     {
         $company_id = Yii::$app->user->company;
-        
-        $day = ($date != null) ? $date : date('Y-m-d');
 
         $subQuery = User::find()->alias('u')
             ->joinWith('profile as p')
