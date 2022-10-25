@@ -91,7 +91,11 @@ class Record extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->user . " " . $this->day . " [ " . date('l', strtotime($this->day)) . " ] :" . $this->getShiftType();
+        $title = (string) $this->user . " " . $this->day;
+        if ($this->day) {
+            $title .= " [ " . date('l', strtotime($this->day)) . " ] :" . $this->getShiftType();
+        }
+        return $title;
     }
 
     public static function getUserOptions()
