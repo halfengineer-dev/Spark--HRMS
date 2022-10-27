@@ -3477,7 +3477,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             } elseif (! empty($images) && is_array($images)) {
                 $file = $images[0]->getFullPath();
             }
-            if (! is_file($file)) {
+            if ($file == null || ! is_file($file)) {
                 $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
             }
         }
