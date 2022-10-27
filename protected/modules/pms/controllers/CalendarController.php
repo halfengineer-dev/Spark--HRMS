@@ -165,7 +165,7 @@ class CalendarController extends TController
                 $event->id = $model->id;
                 $event->title = ' Task: ' . $model->title;
                 $event->url = $model->url;
-                $event->start = date('Y-m-d', strtotime($model->end_date));
+                $event->start = date('Y-m-d', strtotime($model->planned_end_date));
                 $event->backgroundColor = "#FF9966";
                 $event->borderColor = "#FF9966";
                 $events[] = $event;
