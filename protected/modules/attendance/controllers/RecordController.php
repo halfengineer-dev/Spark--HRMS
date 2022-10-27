@@ -819,7 +819,7 @@ class RecordController extends TController
         ]);
 
         $data = [
-            'date' => $day,
+            'date' => $date,
             'users' => $users,
             'company' => $company
         ];
