@@ -1,6 +1,6 @@
 FROM php:8.1-apache
 
-RUN apt-get update 
+RUN apt-get update && apt-get upgrade -y
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
@@ -36,7 +36,3 @@ RUN apt-get install -y libmemcached-dev \
 &&  pecl install memcached \
 && docker-php-ext-enable memcached
   
-RUN apt-get remove -y libzip-dev libssl-dev libfreetype6-dev libxpm-dev libjpeg62-turbo-dev libpng-dev libmcrypt-dev libicu-dev libxml2-dev libwebp-dev \
-libmemcached-dev libc-client-dev libkrb5-dev \
-&& apt-get -y autoremove \
-&& apt-get -y clean
