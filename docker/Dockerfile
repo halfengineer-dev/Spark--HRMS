@@ -10,12 +10,16 @@ RUN sed -e '/<Directory \/var\/www\/>/,/<\/Directory>/s/AllowOverride None/Allow
 RUN docker-php-ext-install mysqli && docker-php-ext-enable mysqli && \
  	docker-php-ext-install pdo && docker-php-ext-enable pdo && \
 	docker-php-ext-install pdo_mysql  && docker-php-ext-enable pdo_mysql 
-RUN \
-    apt-get update && \
-    apt-get install  -y git libzip-dev libpng-dev
-    	
-RUN	docker-php-ext-install zip && docker-php-ext-enable zip && \
-	docker-php-ext-install gd && docker-php-ext-enable gd 
+	
+RUN apt-get update && apt-get -y install libjpeg-dev libpng-dev zlib1g-dev git zip
+
+RUN docker-php-ext-configure gd \
+        --with-png-dir=/usr/include \
+        --with-jpeg-dir=/usr/include \
+    && docker-php-ext-install gd \
+    && docker-php-ext-enable gd
+	
+RUN	docker-php-ext-install zip && docker-php-ext-enable zip
 
 
 RUN \
