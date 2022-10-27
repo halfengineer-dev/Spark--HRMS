@@ -1454,7 +1454,8 @@ class Record extends \app\components\TActiveRecord
             'date',
             date('Y-m-d', strtotime('-1 month'))
         ]);
-        return gmdate('H:i', $query->average('work_time'));
+        $seconds = round($query->average('work_time'));
+        return gmdate('H:i', $seconds);
     }
 
     public function getWeekLeaves()
