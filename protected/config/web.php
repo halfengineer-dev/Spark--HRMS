@@ -201,17 +201,7 @@ if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = @include ('ldap.php');
 }
 if (defined('ENABLE_MEM_CACHE')) {
-
-    $config['components']['cache'] = [
-
-        'class' => 'yii\caching\MemCache',
-        'servers' => [
-            [
-                'host' => '127.0.0.1',
-                'port' => 11211
-            ]
-        ]
-    ];
+    $config['components']['cache'] = require ( 'memcache.php');
 }
 
 if (defined('ENABLE_ERP')) {

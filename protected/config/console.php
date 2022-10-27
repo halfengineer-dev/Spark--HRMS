@@ -33,17 +33,7 @@ $config = [
         'cache' => [
             'class' => 'yii\caching\FileCache'
         ],
-        // 'cache' => [
-        // 'class' => 'yii\caching\MemCache',
-        // 'servers' => [
-        // [
-        // 'host' => '127.0.0.1',
-        // 'port' => 11211,
-        // 'weight' => 100
-        // ]
-        // ],
-        // 'useMemcached' => true
-        // ],
+ 
         'settings' => [
             'class' => 'app\modules\settings\components\Keys'
         ],
@@ -79,17 +69,7 @@ $config = [
 ];
 
 if (defined('ENABLE_MEM_CACHE')) {
-
-    $config['components']['cache'] = [
-
-        'class' => 'yii\caching\MemCache',
-        'servers' => [
-            [
-                'host' => '127.0.0.1',
-                'port' => 11211
-            ]
-        ]
-    ];
+    $config['components']['cache'] = require ( 'memcache.php');
 }
 
 if (file_exists(DB_CONFIG_FILE_PATH)) {
