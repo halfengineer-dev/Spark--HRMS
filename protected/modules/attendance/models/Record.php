@@ -1402,7 +1402,7 @@ class Record extends \app\components\TActiveRecord
             if ($time) {
                 return $out;
             }
-            return \Yii::$app->formatter->asDuration($out);
+            return \Yii::$app->formatter->asDuration(round($out));
         }
         return 0;
     }
