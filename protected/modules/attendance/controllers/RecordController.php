@@ -800,7 +800,7 @@ class RecordController extends TController
         $users = Record::find()->alias('r')
             ->joinWith('user as u')
             ->where([
-            'r.day' => $day
+            'r.day' => $date
         ])
             ->andWhere([
             'not in',
