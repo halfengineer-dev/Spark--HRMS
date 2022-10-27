@@ -40,7 +40,7 @@ $config = [
             'class' => 'app\modules\settings\components\Keys'
         ],
         'session' => [
-            'class' => 'app\components\TSession'
+            'class' => 'app\base\TCachedSession'
         ],
         'user' => [
             'class' => 'app\components\WebUser'
@@ -184,7 +184,7 @@ if (YII_ENV == 'dev') {
             '127.0.0.1',
             '::1',
             '192.168.10.*',
-            '172.18.*',
+            '*'
         ],
         'checkAccessCallback' => function ($app) {
             return Yii::$app->controller && Yii::$app->controller->module->id == 'debug';
@@ -201,7 +201,7 @@ if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = @include ('ldap.php');
 }
 if (defined('ENABLE_MEM_CACHE')) {
-    $config['components']['cache'] = require ( 'memcache.php');
+    $config['components']['cache'] = require ('memcache.php');
 }
 
 if (defined('ENABLE_ERP')) {
