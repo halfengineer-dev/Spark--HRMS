@@ -13,6 +13,6 @@ echo "Starting in latest changes for SCRIPTs..."
 while true
 do
 	php $SCRIPT_DIR/scheduler.php
-	sleep 5
+	sleep 30
 done
 echo "Complete!"
