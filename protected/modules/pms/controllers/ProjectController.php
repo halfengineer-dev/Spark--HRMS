@@ -739,14 +739,7 @@ class ProjectController extends TController
                         ]
                         // 'visible' => User::hasRole("Project Coordinator")
                     ];
-                    $this->menu['calendar'] = [
-                        'label' => '<span class="glyphicon glyphicon-calendar"></span>',
-                        'title' => Yii::t('app', 'Calendar'),
-                        'url' => [
-                            'calendar'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
+
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
