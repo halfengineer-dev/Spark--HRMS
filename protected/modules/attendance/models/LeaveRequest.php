@@ -60,7 +60,12 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'LeaveRequest-' . $this->id . ': ' . str_replace(',', ', ', $this->start_date);
+        $title = 'LeaveRequest-' . $this->id . ': ';
+        if ($this->start_date) {
+
+            $title .= str_replace(',', ', ', $this->start_date);
+        }
+        return $title;
     }
 
     public static function getTypeOptions()
