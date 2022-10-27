@@ -59,7 +59,13 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->project . ' : ' . $this->date . " [ " . date('l', strtotime($this->date)) . " ] by " . $this->createdBy;
+        $title = $this->id . ' : Project Status: ' . $this->date;
+
+        if ($this->date) {
+            $title .= " [ " . date('l', strtotime($this->date)) . " ] by " . $this->createdBy;
+        }
+
+        return (string) $title;
     }
 
     public function isAllowed()
@@ -854,7 +860,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             $query->andFilterWhere([
                 'p.company_id' => $company_id
             ]);
-        } 
+        }
 
         if (! empty($client)) {
             if ($client == 1) {
