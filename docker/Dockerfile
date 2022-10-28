@@ -26,14 +26,12 @@ RUN apt-get install -y --no-install-recommends  git zip libzip-dev \
     docker-php-ext-install opcache && \
     docker-php-ext-install exif && \
     docker-php-ext-install zip \
-    &&  docker-php-source delete \
-	&& rm -rf /var/lib/apt/lists/* 
+    &&  docker-php-source delete 
     
 RUN apt-get install -y  --no-install-recommends  libc-client-dev libkrb5-dev \
 	&& docker-php-ext-configure imap --with-kerberos --with-imap-ssl && \
-	docker-php-ext-install imapn \
-	&&  docker-php-source delete \
-	&& rm -rf /var/lib/apt/lists/* 
+	docker-php-ext-install imap \
+	&&  docker-php-source delete 
 
 
 RUN apt-get install -y --no-install-recommends  libmemcached-dev \
