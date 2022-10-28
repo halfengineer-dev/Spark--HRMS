@@ -4,7 +4,7 @@ return [
     'useMemcached' =>true,
     'servers' => [
         [
-            'host' => '127.0.0.1',
+            'host' => 'memcached',
             'port' => 11211
         ]
     ]
