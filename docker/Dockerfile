@@ -9,7 +9,8 @@ RUN sed -e '/<Directory \/var\/www\/>/,/<\/Directory>/s/AllowOverride None/Allow
 
 RUN docker-php-ext-install mysqli && docker-php-ext-enable mysqli && \
  	docker-php-ext-install pdo && docker-php-ext-enable pdo && \
-	docker-php-ext-install pdo_mysql  && docker-php-ext-enable pdo_mysql 
+	docker-php-ext-install pdo_mysql  && docker-php-ext-enable pdo_mysql \
+	&&  docker-php-source delete 
 
 RUN apt-get install -y --no-install-recommends  libldap2-dev  && \
     docker-php-ext-configure ldap --with-libdir=lib/x86_64-linux-gnu/ && \
