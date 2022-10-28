@@ -457,14 +457,14 @@ class ReportController extends TController
                 case 'Cost':
                     $q = ProjectStatus::getDailyTimeQuery($date, 0);
                     $ct = $q->count();
-                    $amount = floor($q->sum('rate'));
+                    $amount = floor(! empty($q->sum('rate')));
                     if ($currency_model) {
                         $amount = $currency_model->getExchanged($amount);
                     }
                     $columns['Technical'] = $amount . ' USD[ ' . $ct . ' ]';
                     $q = ProjectStatus::getDailyTimeQuery($date, 1);
                     $cn = $q->count();
-                    $amountn = floor($q->sum('rate'));
+                    $amountn = floor(! empty($q->sum('rate')));
                     if ($currency_model) {
                         $amountn = $currency_model->getExchanged($amountn);
                     }
