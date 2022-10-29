@@ -17,7 +17,7 @@ RUN apt-get install -y --no-install-recommends  libldap2-dev  && \
     docker-php-ext-install ldap && docker-php-ext-enable ldap \
     &&  docker-php-source delete 
     
-RUN apt-get install -y --no-install-recommends  git zip libzip-dev \
+RUN apt-get install -y --no-install-recommends  default-mysql-client git zip libzip-dev \
 	libssl-dev libfreetype6-dev libxpm-dev libjpeg62-turbo-dev \
  	libpng-dev libmcrypt-dev libicu-dev libxml2-dev libwebp-dev \
 	&& docker-php-ext-configure gd --enable-gd --with-freetype --with-jpeg --with-webp && \
