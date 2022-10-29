@@ -1454,7 +1454,8 @@ class Record extends \app\components\TActiveRecord
             'date',
             date('Y-m-d', strtotime('-1 month'))
         ]);
-        $seconds = round($query->average('work_time'));
+        $work_time = $query->average('work_time') ? $query->average('work_time') : 0;
+        $seconds = round($work_time);
         return gmdate('H:i', $seconds);
     }
 
