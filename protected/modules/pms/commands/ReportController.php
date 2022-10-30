@@ -37,6 +37,7 @@ class ReportController extends TConsoleController
 
         if (! Record::isWorking() && ! $this->force) {
             self::log(__FUNCTION__ . ' Non Working day');
+            return 0;
         }
 
         $departmentQuery = Department::findActive();
