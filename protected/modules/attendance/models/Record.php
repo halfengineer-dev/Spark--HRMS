@@ -1770,4 +1770,26 @@ class Record extends \app\components\TActiveRecord
             }
         }
     }
+
+    public static function isWorking($date = null)
+    {
+        if ($date == null) {
+            $date = date("Y-m-d");
+        }
+
+        $is_holiday = Holiday::find()->cache()
+            ->active()
+            ->andWhere([
+            'day' => $date
+        ])
+            ->one();
+
+        if ($is_holiday) {
+            return $is_holiday->is_working == Holiday::IS_WORKING;
+        }
+
+        $dayname = date('l', strtotime($date));
+
+        return ($dayname != 'Sunday') and ($dayname != 'Saturday');
+    }
 }

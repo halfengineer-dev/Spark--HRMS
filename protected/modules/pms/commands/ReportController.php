@@ -2,14 +2,10 @@
 namespace app\modules\pms\commands;
 
 use app\components\TConsoleController;
-use app\components\helpers\TEmailTemplateHelper;
-use app\models\EmailQueue;
-use app\models\User;
-use app\modules\pms\models\Task;
 use app\models\Department;
-use app\modules\pms\models\Project;
-use yii\helpers\ArrayHelper;
+use app\modules\attendance\models\Holiday;
 use app\modules\pms\models\Team;
+use app\modules\attendance\models\Record;
 
 class ReportController extends TConsoleController
 {
@@ -38,6 +34,10 @@ class ReportController extends TConsoleController
     public function actionAssignment()
     {
         self::log(__FUNCTION__ . ' Send Assignment report');
+
+        if (! Record::isWorking() && ! $this->force) {
+            self::log(__FUNCTION__ . ' Non Working day');
+        }
 
         $departmentQuery = Department::findActive();
 
