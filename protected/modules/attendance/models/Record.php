@@ -1789,7 +1789,11 @@ class Record extends \app\components\TActiveRecord
         }
 
         $dayname = date('l', strtotime($date));
+        $hr = (int) date('G', strtotime($date));
 
-        return ($dayname != 'Sunday') and ($dayname != 'Saturday');
+        if ($hr > 8 && $hr < 20 && ($dayname != 'Sunday') and ($dayname != 'Saturday')) {
+            return true;
+        }
+        return false;
     }
 }
