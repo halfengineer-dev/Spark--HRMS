@@ -337,7 +337,9 @@ class Post extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        if (! User::hasAccess(1000, 'HR')) {
+            return false;
+        }
 
         return true;
     }
