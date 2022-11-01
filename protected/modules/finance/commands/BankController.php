@@ -224,6 +224,8 @@ class BankController extends TConsoleController
      */
     public function actionProcess($id = null)
     {
+        $this->force = true;
+        $this->limit = 10;
         $query = Transaction::find();
 
         $query->where([
