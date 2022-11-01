@@ -72,7 +72,7 @@ class RecordController extends TConsoleController
 
         self::log(__FUNCTION__ . ' dayname  :' . $dayName);
 
-        if ($dayName == 'Sunday') {
+        if ($dayName == 'Sunday' || $this->force) {
             $this->actionSync(7);
         }
     }
