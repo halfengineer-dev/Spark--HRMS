@@ -1238,8 +1238,13 @@ class Record extends \app\components\TActiveRecord
             self::log(' getCurrentlyStatus == IN :' . $state_id);
             return $state_id;
         }
-
-        if ($this->isHoliday()) {
+        $is_holiday = Holiday::find()->cache()
+            ->active()
+            ->andWhere([
+            'day' => $this->day
+        ])
+            ->one();
+        if ($is_holiday && $is_holiday->is_working == Holiday::IS_NOT_WORKING) {
             $state_id = Record::STATE_OFFICIAL_OFF;
             // Attendance if is holiday and record is there
         }
@@ -1254,11 +1259,11 @@ class Record extends \app\components\TActiveRecord
             $offinWeekMore = true;
         }
 
-        if ($this->isWeekendSunday() && ! $offinWeekMore) {
+        if ($is_holiday == null && $this->isWeekendSunday() && ! $offinWeekMore) {
             $state_id = Record::STATE_WEEKLY_OFF;
             self::log('Only if sunday off allowed STATE_WEEKLY_OFF');
         }
-        if ($this->isWeekendSaturday()) {
+        if ($is_holiday == null && $this->isWeekendSaturday()) {
             $state_id = Record::STATE_WEEKLY_OFF;
             if ($roaster->no_saturday_working > 0) {
                 $workedSaturdays = $this->getMonthPresentSaturday();
