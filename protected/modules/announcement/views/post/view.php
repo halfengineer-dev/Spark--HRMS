@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\modules\announcement\models\Post */
 
@@ -37,7 +38,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<div class="col-md-6">
     <?php
 
-echo \app\components\TDetailView::widget([
+    echo \app\components\TDetailView::widget([
         'id' => 'post-detail-view',
         'model' => $model,
         'options' => [
@@ -83,7 +84,8 @@ echo \app\components\TDetailView::widget([
 echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
+    'states' => $model->getStateOptions(),
+    'visible' => User::hasAccess(1000, 'HR')
 ]);
 ?>
  
