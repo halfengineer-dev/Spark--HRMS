@@ -11,18 +11,18 @@
  */
 namespace app\modules\meal\controllers;
 
-use Yii;
-use app\modules\meal\models\Record;
-use app\modules\meal\models\search\Record as RecordSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\components\TController;
+use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\modules\attendance\models\Record as AttendanceRecord;
+use app\models\User;
 use app\modules\meal\models\Consumer;
+use app\modules\meal\models\Record;
+use app\modules\meal\models\search\Record as RecordSearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -67,7 +67,8 @@ class RecordController extends TController
                             'update',
                             'clone',
                             'consumer',
-                            'ajax'
+                            'ajax',
+                            'export-pdf'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -127,6 +128,25 @@ class RecordController extends TController
         return $this->render('view', [
             'model' => $model
         ]);
+    }
+
+    public function actionExportPdf()
+    {
+        $html = $this->renderPartial('exportpdf');
+        $title = "Meal Coupons";
+        $mpdf = new TPdfWriter([
+            'mode' => 'utf-8',
+            'format' => 'A4-P',
+            'margin_left' => 10,
+            'margin_right' => 10,
+            'margin_top' => 15,
+            'margin_bottom' => 15,
+            'margin_header' => 0,
+            'margin_footer' => 0
+        ]);
+        $mpdf->WriteHTML($html);
+        $mpdf->Output($title . '.pdf', 'I');
+        exit();
     }
 
     /**
@@ -318,6 +338,14 @@ class RecordController extends TController
                             'add'
                         ],
                         'visible' => User::hasDepartment("HR") || User::hasDepartment("trainings")
+                    ];
+                    $this->menu['export-pdf'] = [
+                        'label' => '<span class="glyphicon glyphicon-print"></span>',
+                        'title' => Yii::t('app', 'Export Pdf'),
+                        'url' => [
+                            'export-pdf'
+                        ],
+                        'visible' => User::hasDepartment("HR")
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
