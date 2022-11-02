@@ -29,19 +29,17 @@
 		"yiisoft/yii2-imagine" : "*",
 		"yiisoft/yii2-bootstrap4" : "*",
 		"yiisoft/yii2-authclient" : "*",
-		"psr/log":"2.0.0",
+		"psr/log" : "2.0.0",
 		"mpdf/mpdf" : "*",
 		"mpdf/qrcode" : "*",
 		"phpoffice/phpspreadsheet" : "*",
 		"2amigos/yii2-date-picker-widget" : "*",
 		"2amigos/yii2-date-time-picker-widget" : "*",
 		"miloschuman/yii2-highcharts-widget" : "*",
-		"m4tthumphrey/php-gitlab-api" : "*",
 		"philippfrenzel/yii2fullcalendar" : "3.9.0",
 		"ruskid/yii2-csv-importer" : "dev-master",
 		"alexantr/yii2-elfinder" : "^1.5",
 		"alexantr/yii2-ckeditor" : "^2.2",
-		"2amigos/yii2-arrayquery-component" : "*",
 		"kartik-v/yii2-widget-rangeinput" : "*",
 		"kartik-v/yii2-widget-datetimepicker" : "*",
 		"kartik-v/yii2-widget-datepicker" : "*",
@@ -50,15 +48,10 @@
 		"kartik-v/yii2-widget-select2" : "*",
 		"adldap2/adldap2" : "*",
 		"sjaakp/yii2-telex" : "*",
-		"borales/yii2-phone-input" : "*",
 		"powerkernel/yii2-flag-icon-css" : "*",
-		"yiisoft/yii2-symfonymailer" : "*",
-		"webklex/php-imap" : "*",
 		"yiisoft/yii2-httpclient" : "*",
-		"twilio/sdk" : "*",
 		"kartik-v/yii2-widget-rating" : "dev-master",
-		"aws/aws-sdk-php" : "*",
-		"mtdowling/cron-expression" : "*"
+		"wikimedia/composer-merge-plugin" : "*"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
@@ -72,7 +65,22 @@
 	],
 	"config" : {
 		"allow-plugins" : {
-			"yiisoft/yii2-composer" : true
+			"yiisoft/yii2-composer": true,
+			"wikimedia/composer-merge-plugin": true
 		}
-	}
+	},
+	"extra": {
+        "merge-plugin": {
+            "include": [
+                "./protected/modules/*/composer.json"
+            ],
+            "recurse": true,
+            "replace": false,
+            "ignore-duplicates": true,
+            "merge-dev": true,
+            "merge-extra": false,
+            "merge-extra-deep": false,
+            "merge-scripts": true
+        }
+    }
 }
