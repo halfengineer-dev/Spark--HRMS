@@ -145,6 +145,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     const ROLE_ADMIN = 1;
 
+    const ROLE_MANAGER = 2;
+
     const TYPE_ON = 0;
 
     const TYPE_OFF = 1;
