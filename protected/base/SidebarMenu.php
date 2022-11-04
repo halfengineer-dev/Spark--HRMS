@@ -108,7 +108,7 @@ trait SidebarMenu
                 self::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/type', 'ticket', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Categories'), '//todo/category', 'lock', User::isAdmin())
             ]),
-            self::adddivider(User::isAdmin()),
+            self::adddivider(User::hasAccess(5000, 'HR')),
             'Communications' => self::addMenu(Yii::t('app', 'Communications'), '#', 'tasks', User::isAdmin(), [
                 self::addModule('calling'),
                 self::adddivider(),
@@ -118,17 +118,8 @@ trait SidebarMenu
                 self::adddivider(),
                 self::addModule('smtp')
             ], true),
-            self::adddivider(User::hasAccess(5000, 'HR')),
-            'Content Management' => self::addMenu(Yii::t('app', 'Content Management'), '#', 'tasks', User::hasAccess(5000, 'HR'), [
-                self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Blog'), '//blog/post', 'newspaper-o', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Features'), '//feature/', 'tasks', User::isAdmin()),
-                self::addModule('seo'),
-                self::addModule('help'),
-                self::addModule('wiki')
-            ], true)
+            self::adddivider(User::isAdmin())
         ];
-        $nav_left[] = self::adddivider(User::isUser());
         if (Yii::$app->hasModule('pms')) {
             $nav_left['pms'] = self::addMenu(Yii::t('app', 'PMS'), '#', 'bars ', User::isUser(), [
                 self::addMenu(Yii::t('app', 'Home'), '//pms', 'home', User::isAdmin()),
@@ -266,7 +257,17 @@ trait SidebarMenu
                 self::addModule('meal')
             ], true);
         }
-        $nav_left[] = self::adddivider(User::hasRole('Employee'));
+        $nav_left[] = self::adddivider(User::isUser());
+        $nav_left['content-management'] = self::addMenu(Yii::t('app', 'Content Management'), '#', 'tasks', User::isUser(), [
+            self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Blog'), '//blog/post', 'newspaper-o', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Features'), '//feature/', 'tasks', User::isAdmin()),
+            self::addModule('seo', User::hasAccess(5000, 'HR')),
+            self::addModule('help'),
+            self::addModule('wiki')
+        ], true);
+
+        $nav_left[] = self::adddivider(User::isUser());
         if (yii::$app->hasModule('training'))
             $nav_left['training'] = \app\modules\training\Module::subNav();
 
