@@ -74,7 +74,7 @@ $this->beginPage()?>
 				<!-- visible small devices start-->
 				<!--sidebar nav start-->
 	
-               <?= Menu::widget ( [ 'encodeLabels' => false,'activateParents' => true,'items' => $this->context->renderNav (),'options' => [ 'class' => 'nav  nav-stacked side-navigation' ],'submenuTemplate' => "\n<ul class='child-list'>\n{items}\n</ul>\n" ] );?>
+               <?= Menu::widget ( [ 'encodeLabels' => false,'activateParents' => true,'items' => $this->context->getItems(),'options' => [ 'class' => 'nav  nav-stacked side-navigation' ],'submenuTemplate' => "\n<ul class='child-list'>\n{items}\n</ul>\n" ] );?>
                <!--sidebar nav end-->
 			</div>
 		</div>
@@ -287,6 +287,20 @@ $this->beginPage()?>
          	}
          });
       </script>
+	<script>
+    $(".sub-menu-list > a").click(function(e){
+        e.preventDefault();
+        $('.sub-menu-list').removeClass('active');
+        $(".sub-menu-list > ul").slideUp(300)
+        if ( $(this).next("ul").is( ":hidden" ) ) {
+            $(this).next("ul").slideDown(300)
+            $(this).closest('.sub-menu-list').addClass('active');
+        } else {
+            $(this).next("ul").slideUp(300)
+        }
+    });
+       </script>
+      
       <?php
     $this->endBody()?>
    </body>
