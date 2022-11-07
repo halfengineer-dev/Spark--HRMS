@@ -10,10 +10,6 @@
 	text-align: right;
 }
 
-img {
-	max-width: 100px;
-}
-
 .main-outer {
 	background-color: #fbfbfb;
 	background-position: center center;
@@ -42,287 +38,114 @@ img {
 	<h3 style="text-align: center;" class="tg-amwm">Meal Coupons</h3>
 	<table width="100%">
 		<tr>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-		</td>
-		<td>
-			<table width="100%" style="border: 1px solid #222; margin: 10px;">
-				<tr>
-					<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-				</tr>
-				<tr>
-					<td class="tg-amwm">Name :</td>
-					<td class="tg-amwm"></td>
-				</tr>
-				<tr>
-					<td class="tg-amwm">Date :</td>
-					<td class="tg-amwm"></td>
-				</tr>
-			</table>
-		</td>
-		<td>
-			<table width="100%" style="border: 1px solid #222; margin: 10px;">
-				<tr>
-					<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-				</tr>
-				<tr>
-					<td class="tg-amwm">Name :</td>
-					<td class="tg-amwm"></td>
-				</tr>
-				<tr>
-					<td class="tg-amwm">Date :</td>
-					<td class="tg-amwm"></td>
-				</tr>
-			</table>
-		</td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td style="padding: 0 40px;"><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
 		</tr>
+
+	</table>
+	<table width="100%">
 		<tr>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td style="padding: 0 40px;"><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
 		</tr>
+
+	</table>
+	<table width="100%">
 		<tr>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td style="padding: 0 40px;"><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
 		</tr>
+
+	</table>
+	<table width="100%">
 		<tr>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td style="padding: 0 40px;"><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
 		</tr>
+
+	</table>
+	<table width="100%">
 		<tr>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td style="padding: 0 40px;"><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
 		</tr>
+
+	</table>
+	<table width="100%">
 		<tr>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
-			<td>
-				<table width="100%" style="border: 1px solid #222; margin: 10px;">
-					<tr>
-						<th style="background: #eee; padding: 10px;" colspan="2">Lunch</th>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Name :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-					<tr>
-						<td class="tg-amwm">Date :</td>
-						<td class="tg-amwm"></td>
-					</tr>
-				</table>
-			</td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td style="padding: 0 40px;"><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
 		</tr>
+
+	</table>
+	<table width="100%">
+		<tr>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td style="padding: 0 40px;"><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+		</tr>
+	</table>
+	<table width="100%">
+		<tr>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td style="padding: 0 40px;"><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+			<td><img style="width: 100%;"
+				src="<?php echo Yii::$app->view->theme->getUrl('img/pdf-img/meal-voucher.png')?>"
+				alt="year logo"></td>
+		</tr>
+
 	</table>
 </body>
 </html>
