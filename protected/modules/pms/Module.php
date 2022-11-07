@@ -71,7 +71,7 @@ class Module extends TModule
         Timer::deleteRelatedAll([
             'created_by_id' => $user_id
         ]);
-        
+
         ProjectStatus::deleteRelatedAll([
             'created_by_id' => $user_id
         ]);
@@ -153,7 +153,7 @@ class Module extends TModule
 
         $data['Tasks'] = $tasks->count();
 
-        $data = array_filter($data, function (&$item) {
+        $data = array_filter($data, function ($item) {
 
             if ($item == 0) {
                 return false;
