@@ -39,3 +39,5 @@ RUN apt-get install -y --no-install-recommends  libmemcached-dev \
 	&& docker-php-ext-enable memcached \ 
 	&&  docker-php-source delete \
 	&& rm -rf /var/lib/apt/lists/* 
+
+USER www-data
