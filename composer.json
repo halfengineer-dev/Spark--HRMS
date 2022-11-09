@@ -64,23 +64,26 @@
 		}
 	],
 	"config" : {
+		"preferred-install": {
+            "*": "dist"
+        },
 		"allow-plugins" : {
-			"yiisoft/yii2-composer": true,
-			"wikimedia/composer-merge-plugin": true
+			"yiisoft/yii2-composer" : true,
+			"wikimedia/composer-merge-plugin" : true
 		}
 	},
-	"extra": {
-        "merge-plugin": {
-            "include": [
-                "./protected/modules/*/composer.json"
-            ],
-            "recurse": true,
-            "replace": false,
-            "ignore-duplicates": true,
-            "merge-dev": true,
-            "merge-extra": false,
-            "merge-extra-deep": false,
-            "merge-scripts": true
-        }
-    }
+	"extra" : {
+		"merge-plugin" : {
+			"include" : [
+				"./protected/modules/*/composer.json"
+			],
+			"recurse" : true,
+			"replace" : false,
+			"ignore-duplicates" : true,
+			"merge-dev" : true,
+			"merge-extra" : false,
+			"merge-extra-deep" : false,
+			"merge-scripts" : true
+		}
+	}
 }
