@@ -64,9 +64,9 @@
 		}
 	],
 	"config" : {
-		"preferred-install": {
-            "*": "dist"
-        },
+		"preferred-install" : {
+			"*" : "dist"
+		},
 		"allow-plugins" : {
 			"yiisoft/yii2-composer" : true,
 			"wikimedia/composer-merge-plugin" : true
