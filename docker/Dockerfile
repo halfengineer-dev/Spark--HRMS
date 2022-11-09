@@ -40,4 +40,6 @@ RUN apt-get install -y --no-install-recommends  libmemcached-dev \
 	&&  docker-php-source delete \
 	&& rm -rf /var/lib/apt/lists/* 
 
+RUN docker-php-ext-configure calendar && docker-php-ext-install calendar
+
 USER www-data
