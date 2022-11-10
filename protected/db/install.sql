@@ -272,8 +272,30 @@ CREATE TABLE IF NOT EXISTS `tbl_user_status` (
   CONSTRAINT `fk_user_status_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- -------------------------------------------
+-- TABLE `tbl_app`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_app`;
+CREATE TABLE IF NOT EXISTS `tbl_app` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `url` varchar(512) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `state_id` int(11) NOT NULL,
+  `type_id` int(11) DEFAULT '0',
+  `created_on` datetime NOT NULL,
+  `updated_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  INDEX(`title`),
+  INDEX(`state_id`),
+  INDEX(`created_on`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------
+
+
+
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
 COMMIT;

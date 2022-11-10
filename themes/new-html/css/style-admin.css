@@ -426,7 +426,8 @@ ul.pagination {
 	display: block;
 }
 
-.side-navigation>li.menu-list>a:after, .side-navigation > li.sub-menu-list > a::after, .side-navigation > li.sub-menu-list .menu-list > a::after {
+.side-navigation>li.menu-list>a:after, .side-navigation>li.sub-menu-list>a::after,
+	.side-navigation>li.sub-menu-list .menu-list>a::after {
 	content: "\f105";
 	display: inline-block;
 	font-family: "FontAwesome";
@@ -435,7 +436,8 @@ ul.pagination {
 	right: 0;
 }
 
-.side-navigation>li.nav-active>a:after,  .side-navigation>li.sub-menu-list.active>a:after, .side-navigation>li.sub-menu-list li.menu-list.nav-active>a:after {
+.side-navigation>li.nav-active>a:after, .side-navigation>li.sub-menu-list.active>a:after,
+	.side-navigation>li.sub-menu-list li.menu-list.nav-active>a:after {
 	content: "\f107";
 	display: inline-block;
 	font-family: "FontAwesome";
@@ -2862,8 +2864,13 @@ div#attendance-grid-view table td:last-child {
 #client-form .iti {
 	width: 100%;
 }
+
 .sidebar-divider {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  padding-bottom: 10px;
-  margin-bottom: 10px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+	padding-bottom: 10px;
+	margin-bottom: 10px;
+}
+
+.app{
+	font-size: 20px !important;
 }
