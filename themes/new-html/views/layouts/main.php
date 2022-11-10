@@ -17,6 +17,7 @@ use app\modules\meal\widgets\MealCount;
 use app\components\TMenuFilter;
 use app\widgets\CompanySelect;
 use app\models\User;
+use app\models\App;
 
 $user = Yii::$app->user->identity;
 
@@ -125,6 +126,14 @@ $this->beginPage()?>
 					<!--right notification start-->
 					<div class="right-notification d-flex">
 						<ul class="notification-menu mb-0">
+
+							<li class="position-relative">
+    							<a href="<?= Url::toRoute(['/app'])?>" class="apps-dd" title="Apps">
+    								<i class="fa fa-slack app">&nbsp;<sup> <span class="badge bg-orange notiCount-approval-container"><?= App::getAppsCount()?></span></sup></i>
+    							</a></li>
+    							
+    							
+    							
 							<li><?php echo Approval::widget(['visible'=>true]);?></li>
 							<li class="dropdown"><span class="d-none d-xl-block"> <a href="#"
 									id="show-help" title="Help"><i class="fa fa-question-circle"></i>
@@ -300,7 +309,6 @@ $this->beginPage()?>
         }
     });
        </script>
-      
       <?php
     $this->endBody()?>
    </body>

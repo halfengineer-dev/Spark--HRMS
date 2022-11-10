@@ -86,7 +86,9 @@ trait SidebarMenu
                 self::adddivider(User::isAdmin()),
                 self::addModule('workflow'),
                 self::adddivider(User::isAdmin()),
-                self::addModule('scheduler')
+                self::addModule('scheduler'),
+                self::adddivider(),
+                self::addMenu(Yii::t('app', 'Apps'), '//app', 'list', User::isAdmin()),
             ], true),
             self::adddivider(User::hasAccess(5000, 'HR')),
             'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::hasAccess(5000, 'HR'), [
