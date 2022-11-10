@@ -117,7 +117,7 @@ class Module extends TModule
 
         $data['Permission'] = $permissionAssigned->count();
 
-        $data = array_filter($data, function (&$item) {
+        $data = array_filter($data, function ($item) {
 
             if ($item == 0) {
                 return false;
