@@ -608,7 +608,7 @@ class GoalController extends TController
 
                     $total += strtotime($attendance->time);
                 }
-                $avg = date('h:i:s', $total / $count);
+                $avg = date('h:i:s', round($total / $count));
             }
         }
 
