@@ -289,8 +289,8 @@ class AppController extends TController
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
                             'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin()
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
@@ -301,7 +301,7 @@ class AppController extends TController
                         'htmlOptions' => [
                             'data-confirm' => "Are you sure to delete these items?"
                         ],
-                        'visible' => User::isAdmin()
+                        'visible' => false
                     ];
                 }
                 break;
