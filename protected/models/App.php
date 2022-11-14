@@ -108,7 +108,7 @@ class App extends \app\components\TActiveRecord
         }
         return parent::beforeValidate();
     }
-    
+
     public function getCreatedBy()
     {
         return $this->hasOne(User::class, [
@@ -140,6 +140,14 @@ class App extends \app\components\TActiveRecord
                     'created_on'
                 ],
                 'required'
+            ],
+            [
+                'title',
+                'unique'
+            ],
+            [
+                'url',
+                'url'
             ],
             [
                 [
@@ -335,5 +343,25 @@ class App extends \app\components\TActiveRecord
     public static function getAppsCount()
     {
         return self::findActive()->count();
+    }
+
+    public static function getApps()
+    {
+        return self::findActive();
+    }
+
+    public function getFavicon($url = null)
+    {
+        if (! empty($url)) {
+            // $url = 'https://jitalent.com';
+            $doc = new \DOMDocument();
+            $doc->strictErrorChecking = FALSE;
+            @$doc->loadHTML(file_get_contents($url));
+            $xml = simplexml_import_dom($doc);
+            $arr = $xml->xpath('//link[@rel="shortcut icon"]');
+            if (! empty($arr[0]['href'])) {
+                return "<img src=" . $url . $arr[0]['href'] . ">";
+            }
+        }
     }
 }

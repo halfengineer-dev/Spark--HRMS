@@ -4389,3 +4389,6 @@ readers do not read off random characters that represent icons */
 .fas {
   font-family: 'FontAwesome';
   font-weight: 900; }
+.fa-bell sup {
+	top: -.8em;
+}

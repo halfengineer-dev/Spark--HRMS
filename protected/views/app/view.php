@@ -1,6 +1,7 @@
 <?php
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\models\User;
 /* @var $this yii\web\View */
 /* @var $model app\models\App */
 $this->params['breadcrumbs'][] = [
@@ -48,12 +49,13 @@ $this->params['breadcrumbs'][] = (string) $model;
         ])?>
          <?php  echo $model->description;?>
          <?php
-
-        echo UserAction::widget([
-            'model' => $model,
-            'attribute' => 'state_id',
-            'states' => $model->getStateOptions()
-        ]);
+        if (User::isAdmin()) {
+            echo UserAction::widget([
+                'model' => $model,
+                'attribute' => 'state_id',
+                'states' => $model->getStateOptions()
+            ]);
+        }
         ?>
       </div>
 	</div>
@@ -62,7 +64,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="app-panel">
             <?php
             $this->context->startPanel();
-            $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
+            $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
          </div>

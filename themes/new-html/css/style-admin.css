@@ -920,7 +920,7 @@ a.dropdown-toggle.user-drop {
 	max-height: 40vh;
 }
 
-.fa-th, .main-icon {
+.fa-th, .main-icon, .fa-bell {
 	font-size: 18px !important;
 }
 
@@ -2895,11 +2895,70 @@ div#attendance-grid-view table td:last-child {
 }
 .app-list li img {
 	width:100%;
-	height:150px;
+	height:25px;
 	object-fit: contain;
 }
 .app-list li h3 {
 	padding-top: 20px;
 	font-size:18px;
 	font-weight: 600;
+}
+.dropdown-apps {
+	top:30px;
+	right: 0;
+	min-height: 300px;
+	max-height:400px;
+	width: 360px;
+	display: none;
+}
+.dropdown-apps h3 {
+	color:#222;	
+	font-size:14px;
+	font-weight: 500;
+}
+.dropdown-apps ul {
+	margin: 0;
+	padding: 15px;
+}
+.dropdown-apps ul li {
+	display: inline-block;
+	list-style-type: none;
+	position: relative;
+	transition: transform .2s cubic-bezier(.333,0,0,1);
+	vertical-align: top;
+	width: 32%;
+}
+.dropdown-apps ul li a {
+	text-align:center;
+	border-radius: 5px;
+	transition: all 0.2s ease-in-out;
+}
+.dropdown-apps ul li a:hover {
+	background:#daecda;
+}
+.dropdown-apps img {
+	height:25px;
+	margin-bottom: 10px;
+}
+.dropdown-apps-list a {
+	text-align: center;
+	display: block!important;
+	padding: 20px 5px!important;
+	border-radius: 10px;
+	transition: all 0.2s ease-in-out;
+	height:100%;
+}
+.dropdown-apps-list a:hover {
+	box-shadow: 0 0.3rem 0.8rem rgba(0, 0, 0, 0.15);
+	background: #1fae6617;	
+}
+.dropdown-apps-list h3 {
+	margin: 0;
+	padding-top: 10px;
+}
+.dropdown-apps.toggled {
+	display:flex;
+}
+.text-success {
+	color: #28a745!important;
 }
