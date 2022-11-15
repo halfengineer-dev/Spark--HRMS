@@ -74,7 +74,6 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Emails'), '//smtp/email-queue/', 'envelope', (User::isAdmin())),
-                self::addMenu(Yii::t('app', 'Apps'), '//app', 'list', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Settings'), '/settings/variable/', 'th-list', User::isUser()),
                 self::adddivider(),
                 self::addModule('company'),
@@ -319,6 +318,7 @@ trait SidebarMenu
         if (yii::$app->hasModule('asset')) {
             $nav_left['asset'] = \app\modules\asset\Module::subNav();
         }
+        $nav_left[] = self::addMenu(Yii::t('app', 'Apps'), '//app', 'list', User::hasAccess(1000, 'IT'));
         if (yii::$app->hasModule('helpdesk'))
             $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
 
