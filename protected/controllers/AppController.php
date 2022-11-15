@@ -54,6 +54,18 @@ class AppController extends TController
                     ],
                     [
                         'actions' => [
+                            'add',
+                            'update',
+                            'clone',
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasAccess(1000, 'IT');
+                        }
+                    ],
+                    [
+                        'actions' => [
                             'index',
                             'view',
                             'app-list'
@@ -98,7 +110,7 @@ class AppController extends TController
             'model' => $model
         ]);
     }
-    
+
     /**
      * Lists all App models.
      *
@@ -304,7 +316,7 @@ class AppController extends TController
                         'url' => [
                             'add'
                         ],
-                        'visible' => User::isAdmin()
+                        'visible' => User::hasAccess(1000, 'IT')
                     ];
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
@@ -362,7 +374,7 @@ class AppController extends TController
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update'),
-                            'visible' => User::isAdmin()
+                            'visible' => User::hasAccess(1000, 'IT')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
