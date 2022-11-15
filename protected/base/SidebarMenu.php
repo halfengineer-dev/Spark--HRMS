@@ -74,6 +74,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Emails'), '//smtp/email-queue/', 'envelope', (User::isAdmin())),
+                self::addMenu(Yii::t('app', 'Apps'), '//app', 'list', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Settings'), '/settings/variable/', 'th-list', User::isUser()),
                 self::adddivider(),
                 self::addModule('company'),
@@ -86,9 +87,7 @@ trait SidebarMenu
                 self::adddivider(User::isAdmin()),
                 self::addModule('workflow'),
                 self::adddivider(User::isAdmin()),
-                self::addModule('scheduler'),
-                self::adddivider(),
-                self::addMenu(Yii::t('app', 'Apps'), '//app', 'list', User::isAdmin()),
+                self::addModule('scheduler')
             ], true),
             self::adddivider(User::hasAccess(5000, 'HR')),
             'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::hasAccess(5000, 'HR'), [

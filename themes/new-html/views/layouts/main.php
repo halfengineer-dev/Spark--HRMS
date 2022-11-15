@@ -126,14 +126,44 @@ $this->beginPage()?>
 					<!--right notification start-->
 					<div class="right-notification d-flex">
 						<ul class="notification-menu mb-0">
+	<?php
+$apps = App::getApps();
+if ($apps->count() > 0) {
+    ?>
 
-							<li class="position-relative">
-    							<a href="<?= Url::toRoute(['/app'])?>" class="apps-dd" title="Apps">
-    								<i class="fa fa-slack app">&nbsp;<sup> <span class="badge bg-orange notiCount-approval-container"><?= App::getAppsCount()?></span></sup></i>
-    							</a></li>
-    							
-    							
-    							
+							<li class="position-relative"><a href="#" class="apps-dd"
+								title="Apps"> <i class="fa fa-th app"></i>
+							</a> <!-- -------------Apps modal start------------>
+								<div
+									class="flex-column position-absolute dropdown-apps bg-white rounded-lg shadow p-4">
+
+
+									<div class="row dropdown-apps-list">
+				<?php
+    foreach ($apps->each() as $model) {
+        $favicon = $model->getFavicon($model->url);
+        ?>
+					<div class="col-4 px-0">
+											<a href="<?= $model->url?>" target="_blank"> 
+				
+				<?=(! empty($favicon)) ? $favicon : "<img
+						src=" . $this->theme->getUrl('img/icon2.png') . " />"?>
+				
+						<h3><?= $model->title?></h3>
+											</a>
+										</div>
+					<?php }?>
+				</div>
+
+									<div class="text-center mt-auto">
+										<a
+											class="text-success btn border-success d-inline-block px-4 py-2"
+											href="<?= Url::toRoute(['/app/app-list'])?>">View More</a>
+									</div>
+								</div> <!-- -------------Apps modal end --------------></li>
+								
+								<?php }?>
+
 							<li><?php echo Approval::widget(['visible'=>true]);?></li>
 							<li class="dropdown"><span class="d-none d-xl-block"> <a href="#"
 									id="show-help" title="Help"><i class="fa fa-question-circle"></i>
@@ -309,6 +339,11 @@ $this->beginPage()?>
         }
     });
        </script>
+	<script>
+      	$(".apps-dd").click(function() {
+          $('.dropdown-apps').toggleClass('toggled');
+        }); 
+      </script>
       <?php
     $this->endBody()?>
    </body>

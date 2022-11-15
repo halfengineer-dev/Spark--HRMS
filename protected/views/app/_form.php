@@ -18,11 +18,21 @@ $form = TActiveForm::begin([
 ]);
 echo $form->errorSummary($model);
 ?>
-                  <?php echo $form->field($model, 'title')->textInput(['maxlength' => 128]) ?>
-                              <?php echo $form->field($model, 'url')->textInput(['maxlength' => 512]) ?>
-                              <?php /*echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
-                        <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-      <?php }?>                        <?php /*echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) */ ?>
+      <?php echo $form->field($model, 'title')->textInput(['maxlength' => 128]) ?>
+      <?php echo $form->field($model, 'url')->textInput(['maxlength' => 512]) ?>
+       <?php
+    echo $form->field($model, 'description')->textarea([
+        'rows' => 6
+    ]); /*
+         * echo $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] );
+         */
+    ?>
+         <?php if(User::isAdmin()){?>
+         <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+          <?php }?> <?php 
+/* echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) */
+
+        ?>
                   <div class="col-md-12 text-right">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'app-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>

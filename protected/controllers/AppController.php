@@ -55,7 +55,8 @@ class AppController extends TController
                     [
                         'actions' => [
                             'index',
-                            'view'
+                            'view',
+                            'app-list'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -95,6 +96,19 @@ class AppController extends TController
         $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model
+        ]);
+    }
+    
+    /**
+     * Lists all App models.
+     *
+     * @return mixed
+     */
+    public function actionAppList()
+    {
+        $apps = App::getApps();
+        return $this->render('app-list', [
+            'apps' => $apps
         ]);
     }
 
@@ -341,20 +355,20 @@ class AppController extends TController
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('clone'),
+                            'visible' => User::isAdmin()
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::isAdmin()
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::isAdmin()
                         ];
                     }
                 }
