@@ -1016,17 +1016,6 @@ class Project extends \app\components\TActiveRecord
             ->count();
     }
 
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getFiles()
-    {
-        return $this->hasMany(File::className(), [
-            'project_id' => 'id'
-        ]);
-    }
-
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -1891,7 +1880,7 @@ class Project extends \app\components\TActiveRecord
                 $query->andWhere([
                     'company_id' => $company_id
                 ]);
-            } 
+            }
             if ($state !== null) {
                 $state = is_array($state) ? $state : [
                     $state
