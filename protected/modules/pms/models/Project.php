@@ -1026,6 +1026,7 @@ class Project extends \app\components\TActiveRecord
         $query->orWhere([
             'project_id' => $this->id
         ]);
+        return $query;
     }
 
     public static function getHasManyRelations()
