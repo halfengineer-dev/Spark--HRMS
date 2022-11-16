@@ -1016,6 +1016,18 @@ class Project extends \app\components\TActiveRecord
             ->count();
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getFiles()
+    {
+        $query = parent::getFiles();
+        $query->orWhere([
+            'project_id' => $this->id
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
