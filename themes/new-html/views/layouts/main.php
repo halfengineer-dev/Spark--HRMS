@@ -127,7 +127,7 @@ $this->beginPage()?>
 					<div class="right-notification d-flex">
 						<ul class="notification-menu mb-0">
 	<?php
-$apps = App::getApps();
+$apps = App::getApps()->limit(6);
 if ($apps->count() > 0) {
     ?>
 
