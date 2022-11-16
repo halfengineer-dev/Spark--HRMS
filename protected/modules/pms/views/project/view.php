@@ -28,8 +28,7 @@ if ($model->getProjectPlatforms()
     ->active()
     ->count()) {
     $extra = '&nbsp;&nbsp;&nbsp;Platforms:' . $model->getProjectPlatformsList();
-    $m = $model->getMilestones()
-        ->one();
+    $m = $model->getMilestones()->one();
     if ($m) {
         $extra .= '&nbsp;&nbsp;&nbsp;Billing:' . $m->getType();
     }
@@ -95,7 +94,8 @@ echo BasePageHeader::widget([
                         $this->context->addPanelUrl('Files [' . $model->getFiles()
                             ->count() . ']', Url::toRoute([
                             '/file/index',
-                            'id' => $model->id
+                            'id' => $model->id,
+                            'model' => get_class($model)
                         ]));
 
                         $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
