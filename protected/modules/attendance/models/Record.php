@@ -1805,7 +1805,7 @@ class Record extends \app\components\TActiveRecord
             self::log(__FUNCTION__ . ' Working hours : ' . $dayname);
             return true;
         }
-        self::log(__FUNCTION__ . ' Off  hours : ' . $dayname);
+        self::log(__FUNCTION__ . ' Off  hours : ' . $hr);
         return false;
     }
 }
