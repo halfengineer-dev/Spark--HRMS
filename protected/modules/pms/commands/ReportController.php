@@ -30,11 +30,11 @@ class ReportController extends TConsoleController
     /**
      * User To Generate Daily User Assignment Report
      */
-    public function actionAssignment()
+    public function actionAssignment($date = null)
     {
-        self::log(__FUNCTION__ . ' Send Assignment report');
+        self::log(__FUNCTION__ . ' Send Assignment report: ' . $date);
 
-        if (! Record::isWorking() && ! $this->force) {
+        if (! Record::isWorking($date) && ! $this->force) {
             self::log(__FUNCTION__ . ' Non Working day');
             return 0;
         }

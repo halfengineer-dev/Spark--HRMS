@@ -1797,7 +1797,7 @@ class Record extends \app\components\TActiveRecord
         $dayname = date('l', strtotime($date));
         $hr = date('G', strtotime($date));
         self::log($date . '  =>DayName : ' . $dayname . '  Time : ' . $hr);
-        if ($hr > 8 && $hr < 20) {
+        if ($hr == 0 || ($hr > 8 && $hr < 20)) {
             if (($dayname == 'Sunday') || ($dayname == 'Saturday')) {
                 return false;
             }
