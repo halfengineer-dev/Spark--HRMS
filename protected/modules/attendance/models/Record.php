@@ -1779,13 +1779,13 @@ class Record extends \app\components\TActiveRecord
     public static function isWorking($date = null)
     {
         if ($date == null) {
-            $date = date("Y-m-d");
+            $date = date('Y-m-d H:i:s');
         }
 
         $is_holiday = Holiday::find()->cache()
             ->active()
             ->andWhere([
-            'day' => $date
+            'day' => date('Y-m-d', strtotime($date))
         ])
             ->one();
 
@@ -1795,17 +1795,14 @@ class Record extends \app\components\TActiveRecord
         }
 
         $dayname = date('l', strtotime($date));
-        $hr = (int) date('G', strtotime($date));
-
+        $hr = date('G', strtotime($date));
+        self::log($date . '  =>DayName : ' . $dayname . '  Time : ' . $hr);
         if ($hr > 8 && $hr < 20) {
             if (($dayname == 'Sunday') || ($dayname == 'Saturday')) {
-                self::log(__FUNCTION__ . ' Weekend : ' . $dayname);
                 return false;
             }
-            self::log(__FUNCTION__ . ' Working hours : ' . $dayname);
             return true;
         }
-        self::log(__FUNCTION__ . ' Off  hours : ' . $hr);
         return false;
     }
 }
