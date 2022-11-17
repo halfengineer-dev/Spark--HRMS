@@ -1790,15 +1790,22 @@ class Record extends \app\components\TActiveRecord
             ->one();
 
         if ($is_holiday) {
+            self::log(__FUNCTION__ . ' holiday record found: ' . $is_holiday);
             return $is_holiday->is_working == Holiday::IS_WORKING;
         }
 
         $dayname = date('l', strtotime($date));
         $hr = (int) date('G', strtotime($date));
 
-        if ($hr > 8 && $hr < 20 && ($dayname != 'Sunday') and ($dayname != 'Saturday')) {
+        if ($hr > 8 && $hr < 20) {
+            if (($dayname == 'Sunday') || ($dayname == 'Saturday')) {
+                self::log(__FUNCTION__ . ' Weekend : ' . $dayname);
+                return false;
+            }
+            self::log(__FUNCTION__ . ' Working hours : ' . $dayname);
             return true;
         }
+        self::log(__FUNCTION__ . ' Off  hours : ' . $dayname);
         return false;
     }
 }
