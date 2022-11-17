@@ -1486,6 +1486,11 @@ class Project extends \app\components\TActiveRecord
                     break;
 
                 case self::STATE_HOLD:
+                    if ($this->priority_id == self::PRIORITY_HIGH) {
+                        $this->updateAttributes([
+                            'priority_id' => self::PRIORITY_MEDIUM
+                        ]);
+                    }
                     $this->holdProgressTasks();
                     $this->closeReleaseSheetItems();
                     break;
