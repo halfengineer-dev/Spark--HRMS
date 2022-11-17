@@ -18,16 +18,15 @@ use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Ticket;
+use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\TaskType;
 use app\modules\pms\models\search\Task as TaskSearch;
 use app\modules\pms\models\search\Team;
-use app\modules\qa\models\Issue;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Milestone;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -824,22 +823,24 @@ class TaskController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $previous = $model->getPreviousItem();
-                        if ($previous) {
-                            $this->menu['previous'] = [
-                                'label' => '<span class="glyphicon glyphicon-arrow-left"></span>',
-                                'title' => Yii::t('app', 'Previous'),
-                                'url' => $previous->getUrl()
-                            ];
-                        }
-                        $next = $model->getNextItem();
-                        if ($next) {
-                            $this->menu['next'] = [
-                                'label' => '<span class="glyphicon glyphicon-arrow-right"></span>',
-                                'title' => Yii::t('app', 'Next'),
-                                'url' => $next->getUrl()
-                            ];
-                        }
+                        /*
+                         * $previous = $model->getPreviousItem();
+                         * if ($previous) {
+                         * $this->menu['previous'] = [
+                         * 'label' => '<span class="glyphicon glyphicon-arrow-left"></span>',
+                         * 'title' => Yii::t('app', 'Previous'),
+                         * 'url' => $previous->getUrl()
+                         * ];
+                         * }
+                         * $next = $model->getNextItem();
+                         * if ($next) {
+                         * $this->menu['next'] = [
+                         * 'label' => '<span class="glyphicon glyphicon-arrow-right"></span>',
+                         * 'title' => Yii::t('app', 'Next'),
+                         * 'url' => $next->getUrl()
+                         * ];
+                         * }
+                         */
                         if (isset($model->project_id)) {
                             $this->menu['add'] = [
                                 'label' => '<span class="glyphicon glyphicon-plus "></span>',

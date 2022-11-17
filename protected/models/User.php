@@ -1995,7 +1995,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $model = Record::find()->where([
             'user_id' => $this->id,
-            'DATE(`day`)' => date('Y-m-d')
+            'day' => date('Y-m-d')
         ])->one();
         if ($model != null) {
             return $model->getState();
