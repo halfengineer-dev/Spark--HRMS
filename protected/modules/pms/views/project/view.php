@@ -93,7 +93,7 @@ echo BasePageHeader::widget([
                         ]));
                         $this->context->addPanelUrl('Files [' . $model->getFiles()
                             ->count() . ']', Url::toRoute([
-                            '/file/index',
+                            '/file/project',
                             'id' => $model->id,
                             'model' => get_class($model)
                         ]));
