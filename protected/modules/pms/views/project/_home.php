@@ -7,6 +7,7 @@ use yii\bootstrap\Progress;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\ListView;
+use app\components\TProgress;
 ?>
 <div class="card">
 	<div class="card-body">
@@ -141,22 +142,16 @@ echo \app\components\TDetailView::widget([
 					<label class="mt-20">Progress (<?php echo $model->progress; ?>)</label>
 					
                 	 <?php
-                echo Progress::widget([
-                    'percent' => $model->progress,
-                    'barOptions' => [
-                        'class' => $model->getProgressContext()
-                    ]
+                echo TProgress::widget([
+                    'percent' => $model->progress
                 ]);
                 ?>
 
 					<label class="mt-20">Performance (<?php echo $model->performance; ?>)</label>
 				<div class="w3-light-grey">
                     	 <?php
-                    echo Progress::widget([
-                        'percent' => $model->performance,
-                        'barOptions' => [
-                            'class' => $model->getContext()
-                        ]
+                    echo TProgress::widget([
+                        'percent' => $model->performance
                     ]);
                     ?>
     				</div>
