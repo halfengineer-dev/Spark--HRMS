@@ -551,11 +551,21 @@ class Relieve extends \app\components\TActiveRecord
 
     public function feedback()
     {
-        if (empty(Module::self()->empastConfig)) {
-            throw new \InvalidArgumentException('empastConfig not set ptoperly');
+
+        // use settings first
+        //
+        $host = Yii::$app->settings->getValue('emp-host');
+        $access_key = Yii::$app->settings->getValue('emp-access-key');
+        if (empty($host) || empty($access_key)) {
+            if (empty(Module::self()->empastConfig)) {
+                throw new \InvalidArgumentException('empastConfig not set ptoperly');
+            }
+            $host = Module::self()->empastConfig['host'];
+            $access_key = Module::self()->empastConfig['host'];
+            $host = Yii::$app->settings->setValue('emp-host', $host);
+            $access_key = Yii::$app->settings->setValue('emp-access-key', $access_key);
         }
 
-        $host = Module::self()->empastConfig['host'];
         $client = new Client();
         $request = $client->createRequest()
             ->setOptions([
@@ -564,7 +574,7 @@ class Relieve extends \app\components\TActiveRecord
             ->setMethod('POST')
             ->setUrl($host . '/api/feedback/add')
             ->setHeaders([
-            'Authorization' => 'Bearer ' . Module::self()->empastConfig['access_key']
+            'Authorization' => 'Bearer ' . $access_key
         ])
             ->setFormat(Client::FORMAT_URLENCODED)
             ->setData([
