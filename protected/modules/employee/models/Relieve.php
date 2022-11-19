@@ -561,7 +561,7 @@ class Relieve extends \app\components\TActiveRecord
                 throw new \InvalidArgumentException('empastConfig not set ptoperly');
             }
             $host = Module::self()->empastConfig['host'];
-            $access_key = Module::self()->empastConfig['host'];
+            $access_key = Module::self()->empastConfig['access_key'];
             $host = Yii::$app->settings->setValue('emp-host', $host);
             $access_key = Yii::$app->settings->setValue('emp-access-key', $access_key);
         }
