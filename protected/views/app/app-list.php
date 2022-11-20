@@ -22,17 +22,17 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 		<div class="container card-body app-list">
 			<ul class="p-0">
 			<?php
-			
+
 foreach ($apps->each() as $model) {
-    $favicon = $model->getFavicon($model->url);
+    $faviconUrl = $model->getFavicon($model->url);
+    if (! $faviconUrl) {
+        $faviconUrl = $this->theme->getUrl('img/icon2.png');
+    }
     ?>
-				<li><a href="<?= $model->url?>" target="_blank"> 
-				
-				<?=(! empty($favicon)) ? $favicon : "<img
-						src=" . $this->theme->getUrl('img/icon2.png') . " />"?>
-				
-						<h3><?= $model->title?></h3>
-				</a></li>
+				<li><a href="<?= $model->url?>" target="_blank"> <img
+						src="<?=$faviconUrl ?>" /></a>
+
+					<h3><?= $model->title?></h3></li>
 				<?php }?>
 			</ul>
 		</div>

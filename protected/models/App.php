@@ -359,10 +359,11 @@ class App extends \app\components\TActiveRecord
             @$doc->loadHTML($data);
             $xml = simplexml_import_dom($doc);
             $arr = $xml->xpath('//link[@rel="shortcut icon"]');
+
             if (! empty($arr[0]['href'])) {
-                return "<img src=" . $url . $arr[0]['href'] . ">";
+                return $url . $arr[0]['href'];
             }
         }
-        return "<?=\Yii::$app->view->theme->getUrl('img/favicon.png')?>";
+        return \Yii::$app->view->theme->getUrl('img/favicon.png');
     }
 }
