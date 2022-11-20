@@ -356,7 +356,7 @@ class App extends \app\components\TActiveRecord
         $doc->strictErrorChecking = FALSE;
         $data = @file_get_contents($url);
         if (! empty($data)) {
-            @$doc->loadHTML();
+            @$doc->loadHTML($data);
             $xml = simplexml_import_dom($doc);
             $arr = $xml->xpath('//link[@rel="shortcut icon"]');
             if (! empty($arr[0]['href'])) {
