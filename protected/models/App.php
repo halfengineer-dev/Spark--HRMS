@@ -363,6 +363,6 @@ class App extends \app\components\TActiveRecord
                 return "<img src=" . $url . $arr[0]['href'] . ">";
             }
         }
-        return "<?=$this->theme->getUrl('img/favicon.png')?>";
+        return "<?=\Yii::$app->view->theme->getUrl('img/favicon.png')?>";
     }
 }
