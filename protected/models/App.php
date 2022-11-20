@@ -350,18 +350,19 @@ class App extends \app\components\TActiveRecord
         return self::findActive();
     }
 
-    public function getFavicon($url = null)
+    public function getFavicon($url)
     {
-        if (! empty($url)) {
-            // $url = 'https://jitalent.com';
-            $doc = new \DOMDocument();
-            $doc->strictErrorChecking = FALSE;
-            @$doc->loadHTML(file_get_contents($url));
+        $doc = new \DOMDocument();
+        $doc->strictErrorChecking = FALSE;
+        $data = @file_get_contents($url);
+        if (! empty($data)) {
+            @$doc->loadHTML();
             $xml = simplexml_import_dom($doc);
             $arr = $xml->xpath('//link[@rel="shortcut icon"]');
             if (! empty($arr[0]['href'])) {
                 return "<img src=" . $url . $arr[0]['href'] . ">";
             }
         }
+        return "<?=$this->theme->getUrl('img/favicon.png')?>";
     }
 }
