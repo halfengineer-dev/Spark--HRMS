@@ -704,15 +704,15 @@ class Feedback extends \app\components\TActiveRecord
 
             $model->month_year = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->comment = $faker->text;
-            $model->performance = $faker->text(10);
-            $model->skill = $faker->text(10);
-            $model->hardwork = $faker->text(10);
-            $model->workload = $faker->text(10);
-            $model->training_ability = $faker->text(10);
-            $model->attitude = $faker->text(10);
-            $model->communication = $faker->text(10);
-            $model->punctuality = $faker->text(10);
-            $model->manegerial_ability = $faker->text(10);
+            $model->performance = 5;
+            $model->skill = 5;
+            $model->hardwork = 5;
+            $model->workload = 5;
+            $model->training_ability = 5;
+            $model->attitude = 5;
+            $model->communication = 5;
+            $model->punctuality = 5;
+            $model->manegerial_ability = 5;
             $model->others = $faker->text;
             $model->training_required = $faker->text;
             $model->data = $faker->text;
@@ -721,7 +721,7 @@ class Feedback extends \app\components\TActiveRecord
             $model->goal_id = 1;
             $model->manager_id = 1;
             $model->department_id = 1;
-            $model->rating = $faker->text(10);
+            $model->rating = 5;
             $model->save();
         }
     }
@@ -738,23 +738,23 @@ class Feedback extends \app\components\TActiveRecord
 
             $model->comment = isset($item['comment']) ? $item['comment'] : $faker->text;
 
-            $model->performance = isset($item['performance']) ? $item['performance'] : $faker->text(10);
+            $model->performance = isset($item['performance']) ? $item['performance'] : 5;
 
-            $model->skill = isset($item['skill']) ? $item['skill'] : $faker->text(10);
+            $model->skill = isset($item['skill']) ? $item['skill'] : 5;
 
-            $model->hardwork = isset($item['hardwork']) ? $item['hardwork'] : $faker->text(10);
+            $model->hardwork = isset($item['hardwork']) ? $item['hardwork'] : 5;
 
-            $model->workload = isset($item['workload']) ? $item['workload'] : $faker->text(10);
+            $model->workload = isset($item['workload']) ? $item['workload'] : 5;
 
-            $model->training_ability = isset($item['training_ability']) ? $item['training_ability'] : $faker->text(10);
+            $model->training_ability = isset($item['training_ability']) ? $item['training_ability'] : 5;
 
-            $model->attitude = isset($item['attitude']) ? $item['attitude'] : $faker->text(10);
+            $model->attitude = isset($item['attitude']) ? $item['attitude'] : 5;
 
-            $model->communication = isset($item['communication']) ? $item['communication'] : $faker->text(10);
+            $model->communication = isset($item['communication']) ? $item['communication'] : 5;
 
-            $model->punctuality = isset($item['punctuality']) ? $item['punctuality'] : $faker->text(10);
+            $model->punctuality = isset($item['punctuality']) ? $item['punctuality'] : 5;
 
-            $model->manegerial_ability = isset($item['manegerial_ability']) ? $item['manegerial_ability'] : $faker->text(10);
+            $model->manegerial_ability = isset($item['manegerial_ability']) ? $item['manegerial_ability'] : 5;
 
             $model->others = isset($item['others']) ? $item['others'] : $faker->text;
 
@@ -771,7 +771,7 @@ class Feedback extends \app\components\TActiveRecord
 
             $model->department_id = isset($item['department_id']) ? $item['department_id'] : 1;
 
-            $model->rating = isset($item['rating']) ? $item['rating'] : $faker->text(10);
+            $model->rating = isset($item['rating']) ? $item['rating'] : 5;
             $model->save();
         }
     }
@@ -808,6 +808,22 @@ class Feedback extends \app\components\TActiveRecord
         } else {
             $context = 'progress-bar-danger';
         }
+        $this->loadDefaultValues();
+
         return $context;
+    }
+
+    public function loadDefaultValues($skipIfSet = true)
+    {
+        parent::loadDefaultValues($skipIfSet);
+        $this->performance = 5;
+        $this->skill = 5;
+        $this->hardwork = 5;
+        $this->workload = 5;
+        $this->training_ability = 5;
+        $this->attitude = 5;
+        $this->communication = 5;
+        $this->punctuality = 5;
+        $this->manegerial_ability = 5;
     }
 }
