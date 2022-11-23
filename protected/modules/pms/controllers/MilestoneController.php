@@ -56,7 +56,8 @@ class MilestoneController extends TController
                             'add',
                             'update',
                             'clone',
-                            'toggle'
+                            'toggle',
+                            'funded'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -147,6 +148,25 @@ class MilestoneController extends TController
         return $this->render('view', [
             'model' => $model
         ]);
+    }
+
+    /**
+     * Displays a single Milestone model.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionFunded($id)
+    {
+        $model = $this->findModel($id);
+
+        $model->is_funded = ($model->is_funded) ? 0 : 1;
+
+        $model->updateAttributes([
+            'is_funded'
+        ]);
+        \Yii::$app->session->setFlash('info', 'Milestone updated Successfully');
+        $this->redirect($model->getUrl());
     }
 
     /**
@@ -472,6 +492,15 @@ class MilestoneController extends TController
                         'visible' => User::hasRankGreaterThan(9000)
                     ];
                     if ($model != null) {
+                        $this->menu['funded'] = [
+                            'label' => ($model->is_funded) ? Yii::t('app', 'Not Funded') : Yii::t('app', 'Funded'),
+                            'title' => ($model->is_funded) ? Yii::t('app', 'Not Funded') : Yii::t('app', 'Funded'),
+                            'url' => [
+                                'funded',
+                                'id' => $model->id
+                            ],
+                            'visible' => User::hasRankGreaterThan(9000)
+                        ];
                         if (isset($model->project_id)) {
                             $this->menu['add'] = [
                                 'label' => '<span class="glyphicon glyphicon-plus"></span>',
