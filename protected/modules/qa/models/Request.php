@@ -361,6 +361,8 @@ class Request extends \app\components\TActiveRecord
                     'project_id',
                     'estimated_time',
                     // 'result',
+                    'planned_start_date',
+                    'planned_end_date',
                     'assign_to_id',
                     'created_by_id'
                 ],
@@ -398,8 +400,7 @@ class Request extends \app\components\TActiveRecord
                 [
                     'check_date',
                     'project_id',
-                    'planned_start_date',
-                    'planned_end_date',
+
                     'start_date',
                     'end_date',
                     'assign_to_id',
@@ -1040,6 +1041,9 @@ class Request extends \app\components\TActiveRecord
     public function isDelayed()
     {
         $end_date = $this->planned_end_date;
+        if (empty($end_date)) {
+            return true;
+        }
         $now = time() - (1 * 24 * 60 * 60);
         $end = strtotime($end_date);
         if ($now > $end && $this->state_id < self::STATE_INREVIEW)

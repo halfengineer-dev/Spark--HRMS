@@ -42,7 +42,7 @@ use yii\helpers\Html;
 	<?php echo $form->field($model, 'build_path')->textInput(['maxlength' => 255]) ?>
 	  <?php echo  $form->field($model, 'build_access')->textarea(['rows' => 6]); ?>
 	  <div class="row">
-	  	<div class="col-md-6">
+			<div class="col-md-6">
 	  	  <?php
 
     echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
@@ -58,7 +58,7 @@ use yii\helpers\Html;
         ]
     ])?>
 	  	</div>
-	  	<div class="col-md-6">
+			<div class="col-md-6">
 	  	
 	  		 <?php
 
@@ -76,11 +76,11 @@ use yii\helpers\Html;
     ])?>
 	  	
 	  	</div>
-	  </div>
-	   
-	 	
-	 		
-	 	</div>
+		</div>
+
+
+
+	</div>
 	<div class="col-md-3">
 	
 	  <?php //echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '', 'disabled' => true]) ?>
