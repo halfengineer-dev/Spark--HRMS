@@ -861,7 +861,11 @@ class Profile extends \app\components\TActiveRecord
         $model->designation = $this->designation->title;
         $model->relieving_type_id = $this->relieves[0]->type_id;
 
-        $model->salary = $this->currentPackage->getYearlyCTC();
+        if ($this->currentPackage) {
+            $model->salary = $this->currentPackage->getYearlyCTC();
+        } else if ($this->packages) {
+            $model->salary = $this->packages[0]->getYearlyCTC();
+        }
         $model->work_description = $this->job_description;
         $model->projects_done = '';
         $model->leaving_reason = $this->relieves[0]->reason;
