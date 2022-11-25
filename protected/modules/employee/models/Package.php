@@ -66,6 +66,11 @@ class Package extends \app\components\TActiveRecord
         return (string) $this->employee . ' =>Package - CTC:' . $this->ctc * 12;
     }
 
+    public function getYearlyCTC()
+    {
+        return $this->ctc * 12;
+    }
+
     const STATE_INACTIVE = 0;
 
     const STATE_ACTIVE = 1;

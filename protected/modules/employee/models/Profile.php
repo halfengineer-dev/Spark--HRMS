@@ -843,6 +843,37 @@ class Profile extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getWorkHistoriesAll()
+    {
+        $list = $this->workHistories;
+
+        $list[] = $this->currentWorkHistory();
+        return $list;
+    }
+
+    public function currentWorkHistory()
+    {
+        $model = new WorkHistory();
+        $model->loadDefaultValues();
+
+        $model->company_name = $this->company->legal_name;
+        $model->is_current_job = 0;
+        $model->designation = $this->designation->title;
+        $model->relieving_type_id = $this->relieves[0]->type_id;
+
+        $model->salary = $this->currentPackage->getYearlyCTC();
+        $model->work_description = $this->job_description;
+        $model->projects_done = '';
+        $model->leaving_reason = $this->relieves[0]->reason;
+        $model->start_date = $this->joining_date;
+        $model->end_date = $this->exit_date;
+        $model->employee_id = $this->id;
+        $model->state_id = 1;
+        $model->created_by_id = User::getCurrentUser();
+
+        return $model;
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -1136,10 +1167,10 @@ class Profile extends \app\components\TActiveRecord
         $json['joining_date'] = $this->joining_date;
         $json['emp_code'] = $this->emp_code;
         if (isset($this->profile_image))
-            $json['profile_image'] = Url::toRoute('profile/image', [
-                'id' => $this->id,
-                'file' => $this->profile_image
-            ]);
+            $json['profile_image'] = Url::toRoute([
+                'profile/image',
+                'id' => $this->id
+            ], true);
         $json['contact_no'] = $this->contact_no;
         $json['private_email'] = $this->private_email;
         $json['date_of_birth'] = $this->date_of_birth;
@@ -1279,18 +1310,18 @@ class Profile extends \app\components\TActiveRecord
             } else {
                 $json['designation'] = $list;
             }
-            // documents
-            $list = $this->documents;
+            // // documents
+            // $list = $this->documents;
 
-            if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
-                $json['documents'] = $relationData;
-            } else {
-                $json['documents'] = $list;
-            }
+            // if (is_array($list)) {
+            // $relationData = [];
+            // foreach ($list as $item) {
+            // $relationData[] = $item->asJson();
+            // }
+            // $json['documents'] = $relationData;
+            // } else {
+            // $json['documents'] = $list;
+            // }
             // educations
             $list = $this->educations;
 
@@ -1436,7 +1467,7 @@ class Profile extends \app\components\TActiveRecord
                 $json['warnings'] = $list;
             }
             // workHistories
-            $list = $this->workHistories;
+            $list = $this->getWorkHistoriesAll();
 
             if (is_array($list)) {
                 $relationData = [];
