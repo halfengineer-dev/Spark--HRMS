@@ -171,6 +171,17 @@ class Feedback extends \app\components\TActiveRecord
         ];
     }
 
+    public static function getWorkLoadOptions()
+    {
+        return [
+            0 => "No Work  (0 hours)",
+            3 => "less work (< 4 hours)",
+            5 => "Average (< 6 hours)",
+            7 => "Good  (< 8 hours)",
+            7 => "Oveloaded  (> 8 hours)"
+        ];
+    }
+
     public function getPerformance()
     {
         $list = self::getPerformanceOptions();

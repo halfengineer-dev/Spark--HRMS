@@ -441,7 +441,7 @@ class FeedbackController extends TController
         if ($model->load($post)) {
 
             $model->state_id = Feedback::STATE_PENDING_HR_REVIEW;
-            $model->created_by_id = Yii::$app->user->identity->id;
+            $model->created_by_id = User::getCurrentUser();
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }

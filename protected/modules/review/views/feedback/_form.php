@@ -56,6 +56,7 @@ use yii\helpers\Html;
 		<div class="col-md-4">
 				
 		<?php echo $form->field($model,'performance')->dropDownList($model->getPerformanceOptions(), ['prompt' => '']) ?>
+		<?php echo $form->field($model,'workload')->dropDownList($model->getWorkloadOptions(), ['prompt' => '']) ?>
 			
 	   <?php echo $form->field($model,'skill')->dropDownList($model->getSkillOptions(), ['prompt' => '']) ?>
 			

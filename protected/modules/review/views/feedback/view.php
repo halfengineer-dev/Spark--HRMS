@@ -3,6 +3,7 @@ use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap4\Progress;
+use app\components\TProgress;
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\Feedback */
 
@@ -54,6 +55,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'value' => $model->type
                         ],
                         [
+                            'attribute' => 'workload',
+                            'value' => $model->workload
+                        ],
+                        [
                             'attribute' => 'training_required',
                             'type' => 'html'
                         ],
@@ -99,12 +104,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'performance',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => ($data->performance * 10),
-                        'label' => $data->performance,
-                        'barOptions' => [
-                            'class' => $data->getProgressContext($data->performance)
-                        ]
+                        'label' => $data->performance
                     ]);
                 }
             ],
@@ -112,12 +114,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'skill',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => ($data->skill * 10),
-                        'label' => $data->skill,
-                        'barOptions' => [
-                            'class' => $data->getProgressContext($data->skill)
-                        ]
+                        'label' => $data->skill
                     ]);
                 }
             ],
@@ -125,12 +124,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'hardwork',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => ($data->hardwork * 10),
-                        'label' => $data->hardwork,
-                        'barOptions' => [
-                            'class' => $data->getProgressContext($data->hardwork)
-                        ]
+                        'label' => $data->hardwork
                     ]);
                 }
             ],
@@ -138,12 +134,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'communication',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => ($data->communication * 10),
-                        'label' => $data->communication,
-                        'barOptions' => [
-                            'class' => $data->getProgressContext($data->communication)
-                        ]
+                        'label' => $data->communication
                     ]);
                 }
             ],
@@ -151,12 +144,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'punctuality',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => ($data->punctuality * 10),
-                        'label' => $data->punctuality,
-                        'barOptions' => [
-                            'class' => $data->getProgressContext($data->punctuality)
-                        ]
+                        'label' => $data->punctuality
                     ]);
                 }
             ],
@@ -164,12 +154,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'manegerial_ability',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => ($data->manegerial_ability * 10),
-                        'label' => $data->manegerial_ability,
-                        'barOptions' => [
-                            'class' => $data->getProgressContext($data->manegerial_ability)
-                        ]
+                        'label' => $data->manegerial_ability
                     ]);
                 }
             ],
@@ -177,12 +164,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'attitude',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => ($data->attitude * 10),
-                        'label' => $data->attitude,
-                        'barOptions' => [
-                            'class' => $data->getProgressContext($data->attitude)
-                        ]
+                        'label' => $data->attitude
                     ]);
                 }
             ],
@@ -190,12 +174,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'rating',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => ($data->getOverallRate() * 10),
-                        'label' => $data->getOverallRate(),
-                        'barOptions' => [
-                            'class' => $data->getProgressContext($data->rating)
-                        ]
+                        'label' => $data->getOverallRate()
                     ]);
                 }
             ]
