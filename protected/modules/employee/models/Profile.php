@@ -868,7 +868,7 @@ class Profile extends \app\components\TActiveRecord
         }
         $model->work_description = $this->job_description;
         $model->projects_done = '';
-        $model->leaving_reason = $this->relieves[0]->reason;
+        $model->leaving_reason = strip_tags($this->relieves[0]->reason);
         $model->start_date = $this->joining_date;
         $model->end_date = $this->exit_date;
         $model->employee_id = $this->id;

@@ -152,7 +152,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 					<label class="mt-20">Performance (<?php echo $model->performance; ?>)</label>
 					<div class="w3-light-grey">
                     	 <?php
-                    echo Progress::widget([
+                    echo TProgress::widget([
                         'percent' => $model->performance
                     ]);
                     ?>

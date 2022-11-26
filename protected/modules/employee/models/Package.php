@@ -68,6 +68,9 @@ class Package extends \app\components\TActiveRecord
 
     public function getYearlyCTC()
     {
+        if ($this->ctc > 100000) {
+            return $this->ctc;
+        }
         return $this->ctc * 12;
     }
 
