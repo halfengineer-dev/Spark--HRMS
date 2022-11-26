@@ -669,7 +669,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
 
     public function getTotalHoursFormatted()
     {
-        return Yii::$app->formatter->asHours($this->total_time);
+        return $this->total_time . ' Hours';
     }
 
     public function getCountry()
