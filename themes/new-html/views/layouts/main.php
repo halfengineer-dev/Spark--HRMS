@@ -148,9 +148,11 @@ if ($apps->count() > 0) {
         ?>
 					<div class="col-4 px-0">
 											<a href="<?= $model->url?>" target="_blank"> <img
-												src="<?=$faviconUrl ?>" /></a>
+												src="<?=$faviconUrl ?>" />
+												<h3><?= $model->title?></h3>
+											</a>
 
-											<h3><?= $model->title?></h3>
+											
 
 										</div>
 					<?php }?>
