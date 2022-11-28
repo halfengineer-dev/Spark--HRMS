@@ -1116,10 +1116,11 @@ class Record extends \app\components\TActiveRecord
     public static function statusAttendance($status)
     {
         $total_time = 0;
-
-        if ($status->state_id == UserStatus::STATE_APPROVED) {
-            $total_time = $status->final_time;
+        if ($status->state_id != UserStatus::STATE_APPROVED) {
+            return;
         }
+
+        $total_time = $status->final_time;
 
         if ($status->date == date('Y-m-d')) {
             // skip for current day
