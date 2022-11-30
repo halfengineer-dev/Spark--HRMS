@@ -726,8 +726,13 @@ class TicketController extends TController
     public function actionAssignMe($id)
     {
         $model = $this->findModel($id);
-        $model->assign_to_id = Yii::$app->user->id;
-        $model->save();
+        $sub_dept_ids = $model->getSubdeparments();
+        if (User::isAdmin() || in_array(Yii::$app->user->identity->type_id, $sub_dept_ids)) {
+
+            $model->assign_to_id = Yii::$app->user->id;
+            $model->save();
+        }
+
         return $this->redirect($model->getUrl());
     }
 }
