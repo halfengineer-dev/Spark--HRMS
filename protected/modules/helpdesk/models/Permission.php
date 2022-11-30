@@ -210,7 +210,9 @@ class Permission extends \app\components\TActiveRecord
                 $this->planned_end_date = date('Y-m-d', strtotime($this->end_date));
             }
         }
-        $this->assign_to_id = $this->getManagerId();
+        if (empty($this->assign_to_id)) {
+            $this->assign_to_id = $this->getManagerId();
+        }
         return parent::beforeValidate();
     }
 
