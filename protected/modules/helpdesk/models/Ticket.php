@@ -12,17 +12,14 @@
 namespace app\modules\helpdesk\models;
 
 use app\components\helpers\TEmailTemplateHelper;
-use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
+use app\modules\asset\models\Log;
 use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 use app\modules\notification\models\Notification;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
-use yii\helpers\Url;
-use app\modules\asset\models\Device;
-use app\modules\asset\models\Log;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
