@@ -545,7 +545,7 @@ class Record extends \app\components\TActiveRecord
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
 
-            $model->day = date("Y-m-d 08:00:00");
+            $model->day = date("Y-m-d 06:00:00");
             $model->user_id = 1;
             $model->work_type_id = 0;
             $model->type_id = 0;
@@ -559,8 +559,8 @@ class Record extends \app\components\TActiveRecord
 
     public function getEvents($type_id = null)
     {
-        $start_date = date("Y-m-d 08:00:00", strtotime($this->day));
-        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($this->day)));
+        $start_date = date("Y-m-d 06:00:00", strtotime($this->day));
+        $end_date = date("Y-m-d 06:00:00", strtotime(' +1 day', strtotime($this->day)));
         $query = Event::find()->active()
             ->where([
 
@@ -1712,8 +1712,8 @@ class Record extends \app\components\TActiveRecord
 
     public function getRecordEvents($type_id = null)
     {
-        $start_date = date("Y-m-d 08:00:00", strtotime($this->day));
-        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($this->day)));
+        $start_date = date("Y-m-d 06:00:00", strtotime($this->day));
+        $end_date = date("Y-m-d 06:00:00", strtotime(' +1 day', strtotime($this->day)));
 
         $query = Event::find()->active()
             ->where([
