@@ -16,12 +16,12 @@ use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
 use app\models\UserStatus;
+use app\modules\company\models\Company;
 use app\modules\employee\models\Roaster;
 use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
-use app\modules\company\models\Company;
 
 /**
  * This is the model class for table "tbl_attendance_record".

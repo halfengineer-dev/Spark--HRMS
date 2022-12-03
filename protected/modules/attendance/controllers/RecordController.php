@@ -371,11 +371,12 @@ class RecordController extends TController
                 $model->out_time = strtotime($post['Record']['out_time']);
             }
             $model->total_time = $model->out_time - $model->in_time;
-            $model->state_id = $model->getAttendanceState($model);
-
-            $model->type_id = Record::TYPE_MANUAL;
             $model->getTotalTime();
             $model->getActualTime();
+            
+            $model->state_id = $model->updateAttendanceState();
+            $model->type_id = Record::TYPE_MANUAL;
+
             if ($model->save()) {
                 return $this->redirect(\Yii::$app->request->referrer);
             }
