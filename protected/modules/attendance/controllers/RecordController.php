@@ -373,7 +373,7 @@ class RecordController extends TController
             $model->total_time = $model->out_time - $model->in_time;
             $model->getTotalTime();
             $model->getActualTime();
-            
+
             $model->state_id = $model->updateAttendanceState();
             $model->type_id = Record::TYPE_MANUAL;
 
@@ -382,8 +382,8 @@ class RecordController extends TController
             }
         }
         $this->updateMenuItems($model);
-        $model->in_time = ! empty($model->in_time) ? Yii::$app->formatter->asTime($model->in_time) : '00:00';
-        $model->out_time = ! empty($model->out_time) ? Yii::$app->formatter->asTime($model->out_time) : '00:00';
+        $model->in_time = ! empty($model->in_time) ? Yii::$app->formatter->asTime($model->in_time, "H:i") : '00:00';
+        $model->out_time = ! empty($model->out_time) ? Yii::$app->formatter->asTime($model->out_time, "H:i") : '00:00';
         return $this->renderAjax('update', [
             'model' => $model
         ]);
