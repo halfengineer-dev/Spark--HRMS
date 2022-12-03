@@ -382,6 +382,8 @@ class RecordController extends TController
             }
         }
         $this->updateMenuItems($model);
+        $model->getInTimeOptions();
+        $model->getOutTimeOptions();
         $model->in_time = ! empty($model->in_time) ? Yii::$app->formatter->asTime($model->in_time, "H:i") : '00:00';
         $model->out_time = ! empty($model->out_time) ? Yii::$app->formatter->asTime($model->out_time, "H:i") : '00:00';
         return $this->renderAjax('update', [
