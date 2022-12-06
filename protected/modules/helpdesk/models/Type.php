@@ -539,4 +539,17 @@ class Type extends \app\components\TActiveRecord
             ], true);
         }
     }
+
+    public function isAllowed()
+    {
+        if (User::isAdmin()) {
+            return true;
+        }
+
+        if ($this->isWorkflowAllowed()) {
+            return true;
+        }
+
+        return false;
+    }
 }
