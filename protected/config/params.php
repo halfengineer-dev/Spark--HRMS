@@ -16,7 +16,7 @@ return [
     'bsVersion' => '4.x',
     'user.passwordchangeExpireDays' => 180, // days
     //'domain' => 'promis.one',
-    //'extBaseUrl' => 'http://192.168.10.33/',
+    'extBaseUrl' => 'http://promis.toxsl.com/',
     'bug-report-link' => 'http://192.168.10.33/helpdesk/ticket/category/6',
     'enableTabsCount' => 1,
 ];

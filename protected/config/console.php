@@ -3,8 +3,6 @@
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
  */
-
-
 $params = require (__DIR__ . '/params.php');
 
 $config = [
@@ -13,7 +11,8 @@ $config = [
     'basePath' => PROTECTED_PATH,
     'runtimePath' => RUNTIME_PATH,
     'bootstrap' => [
-        'log'
+        'log',
+        'app\components\TBootstrap'
     ],
     'vendorPath' => VENDOR_PATH,
     'timeZone' => date_default_timezone_get(),
@@ -28,12 +27,31 @@ $config = [
     'components' => [
         'urlManager' => [
             'class' => 'app\components\TUrlManager',
-            'baseUrl' => (YII_ENV == 'dev') ? 'http://localhost/promis-one-1066/' : 'http://192.168.10.33/'
+
+            'rules' => [
+                [
+                    'pattern' => '/',
+                    'route' => 'site/index'
+                ],
+                [
+                    'pattern' => 'contact-us',
+                    'route' => '/site/contact'
+                ],
+                '<controller:file>/<action:files>/<file>' => '<controller>/<action>',
+                '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/<action>',
+                '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<module>/<controller>/<action>',
+                '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<module><controller>/view',
+                '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<module>/<controller>/<action>',
+                '<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/view',
+                '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view',
+                '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<controller>/<action>',
+                '<action:about|contact|privacy|guidelines|copyright|notice|faq|terms|pricing>' => 'site/<action>'
+            ]
         ],
         'cache' => [
             'class' => 'yii\caching\FileCache'
         ],
- 
+
         'settings' => [
             'class' => 'app\modules\settings\components\Keys'
         ],
@@ -69,7 +87,7 @@ $config = [
 ];
 
 if (defined('ENABLE_MEM_CACHE')) {
-    $config['components']['cache'] = require ( 'memcache.php');
+    $config['components']['cache'] = require ('memcache.php');
 }
 
 if (file_exists(DB_CONFIG_FILE_PATH)) {
