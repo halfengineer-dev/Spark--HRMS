@@ -53,15 +53,6 @@ class TypeController extends TController
                         'matchCallback' => function () {
                             return User::isAdmin();
                         }
-                    ],
-                    [
-                        'actions' => [
-                            'view'
-                        ],
-                        'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
                     ]
                 ]
             ]

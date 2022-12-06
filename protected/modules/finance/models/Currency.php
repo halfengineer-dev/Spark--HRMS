@@ -11,6 +11,7 @@
  */
 namespace app\modules\finance\models;
 
+use app\models\User;
 use Yii;
 
 /**
@@ -604,5 +605,17 @@ class Currency extends \app\components\TActiveRecord
             return round($xchanged) . ' [' . $currency_model->name . ']';
         }
         return round($xchanged);
+    }
+
+    public function isAllowed()
+    {
+        if (User::isAdmin()) {
+            return true;
+        }
+        if (User::hasAccess(5000, 'HR')) {
+            return true;
+        }
+
+        return false;
     }
 }
