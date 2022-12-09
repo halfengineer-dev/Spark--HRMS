@@ -594,7 +594,7 @@ class Record extends \app\components\TActiveRecord
 
         if ($hin >= 18 && $hin < 21 || $roaster->working_in_night_shift) {
             $this->shift_type_id = self::SHIFT_TYPE_NIGHT;
-        } else if ($hin >= 12 && $hin < 14) {
+        } else if ($hin >= 12 && $hin < 16) {
             $this->shift_type_id = self::SHIFT_TYPE_EVENING;
         }
 
