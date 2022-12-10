@@ -1,7 +1,4 @@
 <?php
-use app\components\grid\TGridView;
-use app\models\User;
-use yii\widgets\Pjax;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Project */
@@ -25,7 +22,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 	</div>
 	<div class="card">
-		<header class="card-header"> <?php echo Yii::t('app','Projects'); ?></header>
+		<header class="card-header"> <?php echo Yii::t('app','My'); ?></header>
 		<div class="card-body">
 			<div class="content-section">
 					

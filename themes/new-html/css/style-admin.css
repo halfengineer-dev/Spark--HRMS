@@ -1495,7 +1495,6 @@ ul.nav li {
 
 .grid-view .summary {
 	padding: 0px 0px 0px 0px;
-	text-align: right;
 }
 
 .input-group-btn>.btn.btn-primary, .btn-primary, .btn-primary.disabled,
@@ -2178,7 +2177,6 @@ table.table.table-bordered ul li {
 }
 
 .head-content {
-	position: absolute;
 	bottom: 8px;
 }
 

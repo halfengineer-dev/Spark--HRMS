@@ -59,8 +59,7 @@ class BasePageHeader extends TBaseWidget
 <div class="page-head">
 	<h1><?php echo \yii\helpers\Html::encode($this->title);?></h1>
 
-	<div class="row">
-		<div class="col-sm-4 mt15">
+	<div class="head-content">
            <?php if ($this->model != null) echo $this->model->getStateBadge();?>
             <?php
         if (yii::$app->hasModule('favorite') && $this->model != null) {
@@ -73,16 +72,7 @@ class BasePageHeader extends TBaseWidget
 
         ?>
         
-         </div>
-		<div class="col-sm-8">
-			<?php if($this->showActions){?>
-			<div class="state-information">
-		
-		       <?php echo \app\components\TToolButtons::widget(); ?>
-				
-			</div>
-			<?php }?>
-		</div>
+	
 	</div>
 </div>
 <!-- panel-menu -->
