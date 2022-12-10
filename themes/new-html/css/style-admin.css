@@ -1513,10 +1513,6 @@ ul.nav li {
 	color: #FFFFFF;
 }
 
-.btn.btn-success {
-	color: #fff;
-	margin-bottom: 10px;
-}
 
 .btn-primary:active:hover, .btn-primary.active:hover, .open>.dropdown-toggle.btn-primary:hover,
 	.btn-primary:active:focus, .btn-primary.active:focus, .open>.dropdown-toggle.btn-primary:focus,
