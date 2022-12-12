@@ -2,6 +2,7 @@
 use app\base\TPageHeader;
 use yii2fullcalendar\yii2fullcalendar;
 use yii\helpers\Url;
+use app\models\User;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -21,6 +22,7 @@ use yii\helpers\Url;
 		</div>
 	</div>
 	<div class="page-head">
+     <?php if (!User::isGuest())  echo \app\components\TToolButtons::widget(); ?>
 								 <?php
 
         echo yii2fullcalendar::widget([
