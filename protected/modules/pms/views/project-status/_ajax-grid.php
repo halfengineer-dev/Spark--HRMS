@@ -15,12 +15,8 @@ use yii\widgets\Pjax;
 <div class="card">
 	<div class="card-body position-relative">
 		<div class="row mr0">
-			<div class="col-md-12">
+			
 <?php
-if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], [
-        'class' => ' btn btn-success'
-    ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
 if (User::hasDepartment('HR') || User::isAdmin()) {
     echo Html::a('Approve All', Url::toRoute([
         'project-status/verify-project',
@@ -30,7 +26,7 @@ if (User::hasDepartment('HR') || User::isAdmin()) {
     ]);
 }
 ?>
-</div>
+
 		</div>
 
 		<div class="col-sm-12">

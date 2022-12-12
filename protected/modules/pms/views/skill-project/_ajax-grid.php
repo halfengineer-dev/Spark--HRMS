@@ -12,21 +12,6 @@ use yii\widgets\Pjax;
 ?>
 <div class="card">
 	<div class="card-body position-relative">
-		<div class="row mr-0">
-			<div class="col-md-12">
-				<ul class="btn-group list-inline">
-					<li>
-                <?php
-                if (! empty($menu))
-                    echo Html::a($menu['label'], $menu['url'], [
-                        'class' => 'btn btn-success'
-                    ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
-                ?>
-            </li>
-				</ul>
-
-			</div>
-		</div>
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'skill-project-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php

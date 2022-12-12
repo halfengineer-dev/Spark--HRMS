@@ -43,6 +43,7 @@ use yii\widgets\Pjax;
 echo TGridView::widget([
     'id' => 'project-team-grid-view',
     'showFooter' => true,
+    'showToolbar' => false,
     'footerRowOptions' => [
         'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
     ],
