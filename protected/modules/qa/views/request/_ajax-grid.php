@@ -1,6 +1,5 @@
 <?php
 use app\components\grid\TGridView;
-use yii\helpers\Html;
 use yii\widgets\Pjax;
 /**
  *
@@ -10,14 +9,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
- <?php
-if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], [
-        'class' => 'btn btn-success mt-3'
-    ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
-?>
-      
-
 <?php Pjax::begin(['id'=>'request-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 

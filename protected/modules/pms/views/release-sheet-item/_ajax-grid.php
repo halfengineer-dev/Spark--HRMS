@@ -1,9 +1,7 @@
 <?php
 use app\components\grid\TGridView;
-use yii\helpers\Html;
-use yii\grid\GridView;
-use yii\widgets\Pjax;
 use app\models\User;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -12,14 +10,6 @@ use app\models\User;
  */
 
 ?>
-
-<?php
-if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
-?>
-
-
-
 <?php Pjax::begin(['id'=>'release-sheet-item-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 

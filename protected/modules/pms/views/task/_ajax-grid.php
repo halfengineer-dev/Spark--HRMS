@@ -1,7 +1,6 @@
 <?php
 use app\components\grid\TGridView;
 use app\models\User;
-use yii\helpers\Html;
 use yii\widgets\Pjax;
 /**
  *
@@ -14,19 +13,6 @@ use yii\widgets\Pjax;
 
 <div class="card">
 	<div class="card-body position-relative">
-		<div class="row mr0">
-			<div class="col-md-12">
-<?php
-
-if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], [
-        'class' => ' btn btn-success'
-    ]);
-
-?>
-</div>
-		</div>
-
 		<div class="col-sm-12">
 <?php
 

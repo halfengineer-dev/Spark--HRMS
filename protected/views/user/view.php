@@ -107,6 +107,7 @@ if (is_null($model->profile)) {
                      </p> -->
                   <?php
                 echo \app\components\TDetailView::widget([
+                    'showToolbar' => false,
                     'model' => $model,
                     'columns' => 1,
                     'attributes' => [

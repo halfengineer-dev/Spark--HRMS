@@ -34,6 +34,7 @@ if (! empty($menu))
         'id' => 'leave-request-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'showToolbar' => false,
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
