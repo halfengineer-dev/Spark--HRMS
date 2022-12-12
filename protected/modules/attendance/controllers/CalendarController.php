@@ -310,7 +310,7 @@ class CalendarController extends TController
         $users = User::find()->alias('u')
             ->joinWith('profile as p')
             ->andWhere([
-            'u.state_id' => User::STATE_ACTIVE,
+            // 'u.state_id' => User::STATE_ACTIVE,
             'p.company_id' => $id
         ])
             ->andWhere([
