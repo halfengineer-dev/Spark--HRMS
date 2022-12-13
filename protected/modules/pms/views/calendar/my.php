@@ -1,5 +1,6 @@
 <?php
 use app\base\TPageHeader;
+use app\models\User;
 use yii2fullcalendar\yii2fullcalendar;
 use yii\helpers\Url;
 
@@ -25,6 +26,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	</div>
 	<div class="card">
 		<div class="card-body">
+		  <?php if (!User::isGuest())  echo \app\components\TToolButtons::widget(); ?>
 			<div class="content-section">
 						    
 

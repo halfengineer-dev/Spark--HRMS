@@ -1,5 +1,6 @@
 <?php
 use app\components\PageHeader;
+use app\models\User;
 use yii2fullcalendar\yii2fullcalendar;
 
 /* @var $this yii\web\View */
@@ -18,6 +19,7 @@ use yii2fullcalendar\yii2fullcalendar;
 </div>
 	</div>
 	<div class="page-head">
+	<?php if (!User::isGuest())  echo \app\components\TToolButtons::widget(); ?>
 		 <?php
 echo yii2fullcalendar::widget([
     'id' => 'calendar-' . Yii::$app->controller->action->id,
