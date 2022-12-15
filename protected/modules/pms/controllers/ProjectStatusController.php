@@ -685,6 +685,16 @@ class ProjectStatusController extends TController
                 {
 
                     if (isset($model->project_id)) {
+
+                        $this->menu['verify-project'] = [
+                            'label' => '<span class="glyphicon glyphicon-check"></span>Approve All',
+                            'title' => Yii::t('app', 'Approve All'),
+                            'url' => [
+                                'verify-project',
+                                'id' => Yii::$app->request->get('id')
+                            ],
+                            'visible' => User::hasDepartment('HR') || User::isAdmin()
+                        ];
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),

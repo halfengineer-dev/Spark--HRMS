@@ -1,8 +1,6 @@
 <?php
 use app\components\grid\TGridView;
 use app\models\User;
-use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -14,21 +12,6 @@ use yii\widgets\Pjax;
 ?>
 <div class="card">
 	<div class="card-body position-relative">
-		<div class="row mr0">
-			
-<?php
-if (User::hasDepartment('HR') || User::isAdmin()) {
-    echo Html::a('Approve All', Url::toRoute([
-        'project-status/verify-project',
-        'id' => Yii::$app->request->get('id')
-    ]), [
-        'class' => 'btn btn-primary float-right'
-    ]);
-}
-?>
-
-		</div>
-
 		<div class="col-sm-12">
             <?php Pjax::begin(['id'=>'project-status-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
                 <?php
