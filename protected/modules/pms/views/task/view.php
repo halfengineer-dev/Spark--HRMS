@@ -30,15 +30,18 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="task-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
 			
-		<div class="text-red">
-				<h4><?= $message ?></h4>
-			</div>
+		
 
 		</div>
 	</div>
 	<?php echo Release::widget(['project'=>$model->project]);?>
 	<?php echo Hold::widget(['project'=>$model->project]);?>
+	<?php if(!empty($message)){?>
+	<div class="alert alert-warning" style="text-align: center; color: red;">
+		<h3><?= $message ?></h3>
+	</div>
 
+			<?php }?>
 <div class="card">
 		<div class="card-body">
 			<div class="row">
@@ -153,7 +156,7 @@ $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
 if (User::isAdmin() || User::hasRankGreaterThan(9000)) {
     $this->context->addPanel('Similar', 'similarTasks', 'Task', $model, null, false);
 }
-//$this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */);
+// $this->context->addPanel('TaskLinks', 'taskLinks', 'TaskLink', $model /* ,null,true */);
 if (isset($model->project->git_enabled) && $model->project->git_enabled) {
     $this->context->addPanel('Commits', 'commits', 'Commit', $model /* ,null,true */);
 }
