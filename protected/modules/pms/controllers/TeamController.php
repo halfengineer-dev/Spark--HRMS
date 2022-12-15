@@ -181,6 +181,7 @@ class TeamController extends TController
         $dataProvider = $searchModel->search($params);
 
         if (Yii::$app->request->isAjax && $id != null) {
+            $this->updateMenuItems($searchModel);
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider
@@ -575,6 +576,49 @@ class TeamController extends TController
                         ],
                         'visible' => User::isAdmin()
                     ];
+                }
+                break;
+            case 'project':
+                {
+                    if (isset($model->project_id)) {
+                        $this->menu['git-sync'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Sync Git Users',
+                            'title' => Yii::t('app', 'Sync Git Users'),
+                            'url' => [
+                                'project/git-sync',
+                                'id' => $model->project_id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['assign'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Manage Users',
+                            'title' => Yii::t('app', 'Manage Users'),
+                            'url' => [
+                                'project/assign',
+                                'id' => $model->project_id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['delete-user'] = [
+                            'label' => '<span class="glyphicon glyphicon-trash"></span> Delete Users',
+                            'title' => Yii::t('app', 'Delete Users'),
+                            'url' => [
+                                'project/delete-user',
+                                'id' => $model->project_id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                        $this->menu['message'] = [
+                            'label' => '<span class="glyphicon glyphicon-send"></span> Send Message',
+                            'title' => Yii::t('app', 'Send Message'),
+                            'url' => [
+                                'project/message',
+                                'id' => $model->project_id
+                            ],
+                            'class' => 'btn btn-success'
+                            // 'visible' => User::isAdmin ()
+                        ];
+                    }
                 }
                 break;
             case 'update':

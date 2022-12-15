@@ -21,21 +21,6 @@ use yii\widgets\Pjax;
 <div class="wrapper">
 	<div class="card ">
 		<div class="card-body position-relative">
-
-			<div class="row mr0">
-				<div class="col-md-12">
-					<ul class="btn-group list-inline">
-						<li> <?php echo Html::a('<i class="glyphicon glyphicon-plus"></i> Sync Git Users',Url::toRoute(['project/git-sync','id' => $searchModel->project_id]),['class'=>' btn btn-warning'])?>
-					</li>
-						<li> <?php echo Html::a('<i class="glyphicon glyphicon-plus"></i> Manage Users',Url::toRoute(['project/assign','id' => $searchModel->project_id]),['class'=>' btn btn-warning'])?>
-					</li>
-						<li><?php echo Html::a('<i class="glyphicon glyphicon-trash"></i> Delete Users',Url::toRoute(['project/delete-user','id' => $searchModel->project_id]),['class'=>'btn btn-warning'])?>
-					</li>
-						<li><?php echo Html::a('<i class="glyphicon glyphicon-send"></i> Send Message',Url::toRoute(['project/message','id' => $searchModel->project_id]),['class'=>'btn btn-success'])?>
-					</li>
-					</ul>
-				</div>
-			</div>
 			<div class="col-md-12">
 <?php Pjax::begin(['id'=>'project-team-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
 
@@ -43,7 +28,6 @@ use yii\widgets\Pjax;
 echo TGridView::widget([
     'id' => 'project-team-grid-view',
     'showFooter' => true,
-    'showToolbar' => false,
     'footerRowOptions' => [
         'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
     ],

@@ -543,12 +543,13 @@ class ReleaseSheetItemController extends TController
                 {
                     if (isset($model->project_id)) {
                         $this->menu['release-sheet-item/add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus btn btn-success"></span>',
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),
                             'url' => [
                                 'release-sheet-item/add',
                                 'id' => $model->project_id
-                            ]
+                            ],
+                            'class' => 'btn btn-success'
                             // 'visible' => User::isAdmin ()
                         ];
                     }
