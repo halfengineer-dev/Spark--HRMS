@@ -302,7 +302,7 @@ class ProjectController extends TController
                     foreach ($projectTask->each() as $task) {
                         $task->project_id = $model->id;
                         $task->save();
-                        $model->addTeam($task->assign_to_id);
+                        $model->addTeam($task->manager);
                     }
                 }
                 return $this->redirect($model->getUrl());
