@@ -38,7 +38,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<?php echo Hold::widget(['project'=>$model->project]);?>
 	<?php if(!empty($message)){?>
 	<div class="alert alert-warning" style="text-align: center; color: red;">
-		<h3><?= $message ?></h3>
+		<h5><?= $message ?></h5>
 	</div>
 
 			<?php }?>
