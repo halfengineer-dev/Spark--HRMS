@@ -74,7 +74,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Emails'), '//smtp/email-queue/', 'envelope', (User::isAdmin())),
-                self::addMenu(\Yii::t('app', 'Settings'), '/settings/variable/', 'th-list', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Settings'), '//settings', 'th-list', User::isUser()),
                 self::adddivider(),
                 self::addModule('company'),
                 self::adddivider(User::isAdmin()),
@@ -373,10 +373,7 @@ trait SidebarMenu
                 $list = $class::subNav();
             }
         }
-        if ($list != null) {
-            $list['items'][] = self::addMenu(\Yii::t('app', 'Settings'), '//settings/variable?m=' . $m, 'lock', User::isAdmin());
-            return $list;
-        }
+        return $list;
     }
 
     public static function adddivider($visible = true)
