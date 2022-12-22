@@ -56,7 +56,8 @@ class AwardNomineeController extends TController
                         'actions' => [
                             'index',
                             'approved',
-                            'summary'
+                            'summary',
+                            'update'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -68,7 +69,6 @@ class AwardNomineeController extends TController
                         'actions' => [
                             'add',
                             'view',
-                            'update',
                             'clone',
                             'ajax'
                         ],
@@ -461,8 +461,8 @@ class AwardNomineeController extends TController
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('clone'),
+                            'visible' => User::hasDepartment('HR')
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',

@@ -67,10 +67,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
 			<div class="award-event-panel">
             <?php
+            if (User::hasAccess(5000, 'HR')) {
+                $count = '[' . $model->getAwardNominees()->count() . ']';
+            } else {
+                $count = '';
+            }
             $this->context->startPanel();
             if (($model->state_id == AwardEvent::STATE_ACTIVE) || (User::hasDepartment('HR') && User::hasRankGreaterThan(5000))) {
-                $this->context->addPanelUrl('Nominees [' . $model->getAwardNominees()
-                    ->count() . ']', Url::toRoute([
+                $this->context->addPanelUrl('Nominees ' . $count, Url::toRoute([
                     'nominee',
                     'id' => $model->id
                 ]));

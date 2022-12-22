@@ -500,6 +500,23 @@ class AwardNominee extends \app\components\TActiveRecord
             $this->overall_rating = ($this->getAttendance() + $this->review_rating) / 2;
         }
 
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                Case self::STATE_ACTIVE:
+                    if (! User::hasAccess(5000, 'HR')) {
+                        return false;
+                    }
+                    break;
+                Case self::STATE_CANCELLED:
+                    if ($old_state != self::STATE_ACTIVE && ! User::hasAccess(5000, 'HR')) {
+                        return false;
+                    }
+                    break;
+            }
+        }
+
         return true;
     }
 
@@ -583,7 +600,10 @@ class AwardNominee extends \app\components\TActiveRecord
         ])
             ->average('rating');
 
-        return round($rating);
+        if ($rating) {
+            return round($rating);
+        }
+        return 0;
     }
 
     public function asJson($with_relations = false)
@@ -732,9 +752,6 @@ class AwardNominee extends \app\components\TActiveRecord
             return true;
         if (User::hasAccess(5000, 'HR')) {
             return true;
-        }
-        if ($this->state_id != AwardNominee::STATE_ACTIVE && ! User::hasAccess(5000, 'HR')) {
-            return false;
         }
         if ($this->hasAttribute('created_by_id') && $this->created_by_id != Yii::$app->user->id) {
             return false;
