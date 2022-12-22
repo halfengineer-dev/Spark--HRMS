@@ -75,8 +75,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'id' => $model->id
                 ]));
             }
-            $this->context->addPanel('Awards', 'awards', 'Award', $model, null, true);
-            $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
+            if (User::hasDepartment('HR')) {
+                $this->context->addPanel('Awards', 'awards', 'Award', $model, null, false);
+                $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
+            }
             $this->context->endPanel();
             ?>
          </div>
