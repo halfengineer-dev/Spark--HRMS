@@ -1,7 +1,6 @@
 <?php
 use app\components\grid\TGridView;
 use app\models\User;
-use yii\helpers\Html;
 use yii\widgets\Pjax;
 /**
  *
@@ -11,14 +10,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
-
-<?php
-if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], [
-        'class' => 'btn btn-success pull-right'
-    ], isset($menu['htmlOptions']) ? $menu['htmlOptions'] : null);
-?>
-
 <?php Pjax::begin(['id'=>'award-nominee-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
@@ -78,7 +69,8 @@ if (! empty($menu))
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
                     return $data->getStateBadge();
-                }
+                },
+                'visible' => User::hasDepartment('HR')
             ],
 
             [
