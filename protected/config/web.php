@@ -363,7 +363,14 @@ $config['modules']['ytd'] = [
     'class' => 'app\modules\ytd\Module'
 ];
 $config['modules']['calling'] = [
-    'class' => 'app\modules\calling\Module'
+    'class' => 'app\modules\calling\Module',
+    
+    'nameCheckClasses' => [
+        'app\modules\employee\models\Profile' => [
+            'contact_no',
+            'full_name'
+        ],
+    ]
 ];
 $config['modules']['scheduler'] = [
     'class' => 'app\modules\scheduler\Module'
