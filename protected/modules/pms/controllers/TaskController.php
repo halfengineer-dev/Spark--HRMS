@@ -433,9 +433,7 @@ class TaskController extends TController
             if (! $milestone->isActive()) {
                 throw new NotFoundHttpException('The requested milestone not active');
             }
-            if ($milestone->isDelayed()) {
-                throw new NotFoundHttpException('The requested milestone already overrun.');
-            }
+            
             $model->milestone_id = $milestone->id;
             $model->project_id = $milestone->project_id;
             $project = $milestone->project;
