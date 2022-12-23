@@ -418,29 +418,13 @@ class TaskController extends TController
         $model->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
         $model->type_id = $type;
+
         if (is_numeric($id)) {
             $project = Project::findOne($id);
-
-            if ($project == null) {
-                throw new NotFoundHttpException('The requested Project does not exist.');
-            }
-            if (! $project->isAllowed()) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            }
-            if (! $project->isActive()) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
-            }
-            /*
-             * if ($project->track_budget && $project->nextReleaseCount() == 0) {
-             * throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
-             * }
-             */
-            if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
-            }
-            $model->project_id = $project->id;
         }
+
         if (is_numeric($m)) {
+
             $milestone = Milestone::findOne($m);
             if ($milestone == null) {
                 throw new NotFoundHttpException('The requested milestone does not exist.');
@@ -455,27 +439,28 @@ class TaskController extends TController
             $model->milestone_id = $milestone->id;
             $model->project_id = $milestone->project_id;
             $project = $milestone->project;
-
-            if ($project == null) {
-                throw new NotFoundHttpException('The requested Project does not exist.');
-            }
-            if (! $project->isAllowed()) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-            }
-            if (! $project->isActive()) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
-            }
-            /*
-             * if ($project->track_budget && $project->nextReleaseCount() == 0) {
-             * throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
-             * }
-             */
-            if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
-                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
-            }
-            $model->project_id = $project->id;
-            $model->assign_to_id = $project->manager_id;
         }
+
+        if ($project == null) {
+            throw new NotFoundHttpException('The requested Project does not exist.');
+        }
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        if (! $project->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
+        }
+        /*
+         * if ($project->track_budget && $project->nextReleaseCount() == 0) {
+         * throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
+         * }
+         */
+        if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
+        }
+
+        $model->project_id = $project->id;
+        $model->assign_to_id = $project->manager_id;
 
         if ($ticket_id != null) {
             $ticket = Ticket::findOne($ticket_id);

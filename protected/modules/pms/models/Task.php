@@ -303,6 +303,7 @@ class Task extends \app\components\TActiveRecord
                 $this->created_by_id = User::getCurrentUser();
             }
         }
+
         return parent::beforeValidate();
     }
 
@@ -760,6 +761,9 @@ class Task extends \app\components\TActiveRecord
             return false;
         }
         if (! $this->project->isActive()) {
+            return false;
+        }
+        if (! User::isAdmin() && $this->milestone->isDelayed()) {
             return false;
         }
 
