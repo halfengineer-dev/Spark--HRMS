@@ -1,19 +1,89 @@
 <?php
 use app\base\TBaseDashBox;
+use app\components\TProgress;
 use app\models\User;
 use app\modules\pms\models\Task;
 use app\modules\workflow\widgets\UserAction;
-use yii\bootstrap\Progress;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\ListView;
-use app\components\TProgress;
 ?>
 <div class="card">
 	<div class="card-body">
 
 
 		<div class="row">
+
+
+
+
+			<div class="col-md-6 project-card">
+                	<?php
+
+                echo TBaseDashBox::widget([
+                    'items' => [
+                        [
+                            'url' => $model->getUrl('tasks'),
+                            'data' => $model->getPendingTasks(),
+                            'header' => 'Pending Tasks'
+                        ],
+                        [
+                            'url' => $model->getUrl('tasks'),
+                            'data' => $model->getPendingTaskHours(),
+                            'header' => 'Pending Hours'
+                        ],
+                        [
+                            'url' => $model->getUrl('tasks'),
+                            'data' => $model->getPendingTasks(Task::TYPE_ISSUE),
+                            'header' => 'Pending Issues'
+                        ],
+                        [
+                            'url' => Url::toRoute([
+                                '/pms/task/project',
+                                'id' => $model->id,
+                                'Task[state_id]' => 3
+                            ]),
+                            'data' => $model->getUnderReview()->count(),
+                            'header' => 'In-Review Tasks'
+                        ],
+                        [
+                            'url' => Url::toRoute([
+                                '/pms/project-status/project',
+                                'id' => $model->id,
+                                'ProjectStatus[state_id]' => 1
+                            ]),
+                            'data' => $model->getPendingProjectStatuses()->count(),
+                            'header' => 'Pending Status'
+                        ],
+                        [
+                            'url' => Url::toRoute([
+                                '/qa/request/index',
+                                'id' => $model->id
+                            ]),
+                            'data' => $model->getTestRequests()->count(),
+                            'header' => 'Test-Request'
+                        ]
+                    ]
+                ]);
+                ?>
+	
+					<label class="mt-20">Progress (<?php echo $model->progress; ?>)</label>
+					
+                	 <?php
+                echo TProgress::widget([
+                    'percent' => $model->progress
+                ]);
+                ?>
+
+					<label class="mt-20">Performance (<?php echo $model->performance; ?>)</label>
+				<div class="w3-light-grey">
+                    	 <?php
+                    echo TProgress::widget([
+                        'percent' => $model->performance
+                    ]);
+                    ?>
+    				</div>
+			</div>
 			<div class="col-md-6">
 		 <?php
 echo \app\components\TDetailView::widget([
@@ -86,76 +156,6 @@ echo \app\components\TDetailView::widget([
     ]
 ])?>
 		</div>
-
-
-
-			<div class="col-md-6 project-card">
-                	<?php
-
-                echo TBaseDashBox::widget([
-                    'items' => [
-                        [
-                            'url' => $model->getUrl('tasks'),
-                            'data' => $model->getPendingTasks(),
-                            'header' => 'Pending Tasks'
-                        ],
-                        [
-                            'url' => $model->getUrl('tasks'),
-                            'data' => $model->getPendingTaskHours(),
-                            'header' => 'Pending Hours'
-                        ],
-                        [
-                            'url' => $model->getUrl('tasks'),
-                            'data' => $model->getPendingTasks(Task::TYPE_ISSUE),
-                            'header' => 'Pending Issues'
-                        ],
-                        [
-                            'url' => Url::toRoute([
-                                '/pms/task/project',
-                                'id' => $model->id,
-                                'Task[state_id]' => 3
-                            ]),
-                            'data' => $model->getUnderReview()->count(),
-                            'header' => 'In-Review Tasks'
-                        ],
-                        [
-                            'url' => Url::toRoute([
-                                '/pms/project-status/project',
-                                'id' => $model->id,
-                                'ProjectStatus[state_id]' => 1
-                            ]),
-                            'data' => $model->getPendingProjectStatuses()->count(),
-                            'header' => 'Pending Status'
-                        ],
-                        [
-                            'url' => Url::toRoute([
-                                '/qa/request/index',
-                                'id' => $model->id
-                            ]),
-                            'data' => $model->getTestRequests()->count(),
-                            'header' => 'Test-Request'
-                        ]
-                    ]
-                ]);
-                ?>
-	
-					<label class="mt-20">Progress (<?php echo $model->progress; ?>)</label>
-					
-                	 <?php
-                echo TProgress::widget([
-                    'percent' => $model->progress
-                ]);
-                ?>
-
-					<label class="mt-20">Performance (<?php echo $model->performance; ?>)</label>
-				<div class="w3-light-grey">
-                    	 <?php
-                    echo TProgress::widget([
-                        'percent' => $model->performance
-                    ]);
-                    ?>
-    				</div>
-			</div>
 		</div>
 		<div class="row">
 			<div class="col-md-6">
