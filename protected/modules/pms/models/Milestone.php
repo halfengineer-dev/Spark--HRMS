@@ -870,8 +870,10 @@ class Milestone extends \app\components\TActiveRecord
      */
     public function isDelayed()
     {
-        if ($this->getActualTime() > $this->estimated_time) {
-            return true;
+        if (! empty($this->estimated_time)) {
+            if ($this->getActualTime() > $this->estimated_time) {
+                return true;
+            }
         }
         return false;
     }
