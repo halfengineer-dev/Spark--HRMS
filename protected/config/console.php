@@ -211,6 +211,10 @@ $config['modules']['calling'] = [
         'app\modules\employee\models\Profile' => [
             'contact_no',
             'full_name'
+        ],
+        'app\modules\pms\models\Client' => [
+            'phone',
+            'name'
         ]
     ]
 ];

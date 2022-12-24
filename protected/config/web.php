@@ -364,12 +364,16 @@ $config['modules']['ytd'] = [
 ];
 $config['modules']['calling'] = [
     'class' => 'app\modules\calling\Module',
-    
+
     'nameCheckClasses' => [
         'app\modules\employee\models\Profile' => [
             'contact_no',
             'full_name'
         ],
+        'app\modules\pms\models\Client' => [
+            'phone',
+            'name'
+        ]
     ]
 ];
 $config['modules']['scheduler'] = [
