@@ -763,11 +763,12 @@ class Task extends \app\components\TActiveRecord
         if (! $this->project->isActive()) {
             return false;
         }
-        if (! User::isAdmin() && $this->milestone->isDelayed()) {
-            return false;
-        }
 
         $this->updateActualTime();
+
+        if (! User::hasRankGreaterThan(10000) && $this->milestone->isDelayed()) {
+            return false;
+        }
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
