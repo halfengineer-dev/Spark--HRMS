@@ -734,7 +734,7 @@ class Milestone extends \app\components\TActiveRecord
             $query->andFilterWhere([
                 'p.company_id' => $company_id
             ]);
-        } 
+        }
 
         // self::logQuery($query);
         return self::getTotalAmount($query);
@@ -858,6 +858,11 @@ class Milestone extends \app\components\TActiveRecord
         }
     }
 
+    public function getActualTime()
+    {
+        return round($this->getTasks()->sum('actual_time') / 3600);
+    }
+
     /**
      * Returns whether the milestone is delayed or not
      *
@@ -865,8 +870,10 @@ class Milestone extends \app\components\TActiveRecord
      */
     public function isDelayed()
     {
-        if ($this->actual_time > $this->estimated_time) {
-            return true;
+        if (! empty($this->estimated_time)) {
+            if ($this->getActualTime() > $this->estimated_time) {
+                return true;
+            }
         }
         return false;
     }
