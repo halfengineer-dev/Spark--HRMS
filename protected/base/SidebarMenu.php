@@ -110,7 +110,7 @@ trait SidebarMenu
                 self::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/type', 'ticket', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Categories'), '//todo/category', 'lock', User::isAdmin())
             ]),
-            self::adddivider(User::hasAccess(5000, 'HR')),
+            self::adddivider(User::hasAccess(9000)),
             'Communications' => self::addMenu(Yii::t('app', 'Communications'), '#', 'tasks', User::isAdmin(), [
                 self::addModule('calling'),
                 self::adddivider(),
