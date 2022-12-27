@@ -111,7 +111,7 @@ trait SidebarMenu
                 self::addMenu(\Yii::t('app', 'Categories'), '//todo/category', 'lock', User::isAdmin())
             ]),
             self::adddivider(User::hasAccess(9000)),
-            'Communications' => self::addMenu(Yii::t('app', 'Communications'), '#', 'tasks', User::isAdmin(), [
+            'Communications' => self::addMenu(Yii::t('app', 'Communications'), '#', 'tasks', User::hasAccess(9000), [
                 self::addModule('calling'),
                 self::adddivider(),
                 self::addModule('mailer'),

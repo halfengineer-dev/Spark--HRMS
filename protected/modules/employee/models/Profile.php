@@ -520,9 +520,9 @@ class Profile extends \app\components\TActiveRecord
         return $this->getAwards()->onCondition([
             'AND',
             [
-                '!=',
+                '=',
                 'state_id',
-                Award::STATE_INACTIVE
+                Award::STATE_ACTIVE
             ]
         ]);
     }

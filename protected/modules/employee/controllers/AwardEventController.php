@@ -23,6 +23,7 @@ use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\components\TPdfWriter;
+use app\modules\employee\models\Award;
 
 /**
  * AwardEventController implements the CRUD actions for AwardEvent model.
@@ -248,7 +249,9 @@ class AwardEventController extends TController
         $model = AwardEvent::findOne($id);
 
         if ($model->getAwards()) {
-            $awards = $model->getAwards();
+            $awards = $model->getAwards()->andWhere([
+                'state_id' => Award::STATE_APPROVED
+            ]);
         } else {
             \Yii::$app->session->setFlash('danger', 'No data found for download!!!');
             return $this->redirect(\Yii::$app->request->referrer);
