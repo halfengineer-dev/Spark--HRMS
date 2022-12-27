@@ -47,7 +47,8 @@ $dataProvider->query->andWhere([
  <?php
 echo $this->render('@app/modules/pms/views/project/projects', [
     'dataProvider' => $dataProvider,
-    'searchModel' => $searchModel
+    'searchModel' => $searchModel,
+    'user' => $user
 ]);
 ?>
  
