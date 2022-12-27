@@ -2207,6 +2207,16 @@ class Project extends \app\components\TActiveRecord
         return round($hours);
     }
 
+    public function getUserTotalTime($user)
+    {
+        $query = $this->getProjectStatuses()->andWhere([
+            'created_by_id' => $user
+        ]);
+        $sec = $query->sum('work_time');
+        $hours = $sec / 3600;
+        return round($hours);
+    }
+
     public function getTotalUnbilledHours($lastPaid = null)
     {
         if ($lastPaid == null) {
