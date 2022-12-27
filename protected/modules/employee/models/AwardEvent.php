@@ -369,8 +369,29 @@ class AwardEvent extends \app\components\TActiveRecord
         return User::isUser();
     }
 
+    public function activeApprovedAwards()
+    {
+        $approved_awards = $this->getAwards()->andWhere([
+            'state_id' => Award::STATE_APPROVED
+        ]);
+
+        foreach ($approved_awards->each() as $approved_award) {
+            $approved_award->state_id = Award::STATE_ACTIVE;
+            $approved_award->save();
+        }
+    }
+
     public function afterSave($insert, $changedAttributes)
     {
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_CLOSED:
+                    $this->activeApprovedAwards();
+                    break;
+            }
+        }
         return parent::afterSave($insert, $changedAttributes);
     }
 }

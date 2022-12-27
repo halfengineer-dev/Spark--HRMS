@@ -58,6 +58,8 @@ class Award extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
 
+    const STATE_APPROVED = 3;
+
     const PERIOD_QUARTERLY = 0;
 
     const PERIOD_YEARLY = 1;
@@ -66,6 +68,7 @@ class Award extends \app\components\TActiveRecord
     {
         return [
             self::STATE_INACTIVE => "Draft",
+            self::STATE_APPROVED => "Approved",
             self::STATE_ACTIVE => "Active",
             self::STATE_DELETED => "Deleted"
         ];
@@ -81,6 +84,7 @@ class Award extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_INACTIVE => "secondary",
+            self::STATE_APPROVED => "warning",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
