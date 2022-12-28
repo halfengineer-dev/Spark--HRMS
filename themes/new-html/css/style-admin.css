@@ -3008,6 +3008,8 @@ div#attendance-grid-view table td:last-child {
 .sidebar-collapsed .logo {
 	width: 52px !important;
 	overflow: hidden;
+	display: flex;
+	align-items: center;
 }
 .sidebar-collapsed .logo.theme-logo-bg a {
 	font-size: 9px !important;
@@ -3092,4 +3094,19 @@ div#attendance-grid-view table td:last-child {
 }
 .row.dropdown-apps-list a {
 	margin-right: 0 !important;
+}
+.show_collaps {
+	width: 100%;
+	display: none !important;
+}
+.sidebar-collapsed .logo a:first-child {
+	display: none;
+}
+.sidebar-collapsed .logo a:nth-child(2), .sidebar-collapsed .logo a:nth-child(2) img {
+	display: block !important;
+}
+.show_collaps img {
+	width: 30px !important;
+	margin-left: 14px;
+	margin-top: 0 !important;
 }
