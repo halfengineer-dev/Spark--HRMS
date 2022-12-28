@@ -78,6 +78,10 @@
 	}
 }
 @media screen and (max-width: 767px) {
+	.dropdown-apps,.row.dropdown-apps-list::before {
+		left: 0;
+		right: unset;
+	}
 	.sticky-header .body-content
 	{
 		padding-top: 120px;
