@@ -90,6 +90,9 @@ $this->beginPage()?>
 						<div class="logo">
 							<a href="<?= Url::home();?>"> ProMIS.<span>ONE</span>
 							</a>
+							<a class="show_collaps" href="<?= Url::home();?>">
+								<img src="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" alt="">
+							</a>
 						</div>
 					</div>
 				</div>
