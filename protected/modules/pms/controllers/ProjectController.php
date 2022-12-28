@@ -67,16 +67,16 @@ class ProjectController extends TController
                             'index',
                             'add',
                             'update',
-                            'ajax',
                             'tasks',
                             'clone',
                             'conclusion',
                             'git-sync',
-                            'high-priority'
+                            'high-priority',
+                            'priority'
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=5000'
+                            '>=9000'
                         ]
                     ],
                     [
@@ -106,6 +106,25 @@ class ProjectController extends TController
                 ]
             ]
         ];
+    }
+
+    /**
+     * Displays a single Project model.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionPriority($id)
+    {
+        $model = $this->findModel($id);
+
+        $model->priority_id = ($model->priority_id == Project::PRIORITY_HIGH) ? Project::PRIORITY_MEDIUM : Project::PRIORITY_HIGH;
+
+        $model->updateAttributes([
+            'priority_id'
+        ]);
+        \Yii::$app->session->setFlash('info', 'Project priority updated Successfully');
+        $this->redirect($model->getUrl());
     }
 
     public function actionCloseAll($id)
@@ -799,6 +818,15 @@ class ProjectController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['priority'] = [
+                            'label' => ($model->priority_id == Project::PRIORITY_MEDIUM) ? Yii::t('app', 'High') : Yii::t('app', 'Medium'),
+                            'title' => ($model->priority_id == Project::PRIORITY_MEDIUM) ? Yii::t('app', 'High') : Yii::t('app', 'Medium'),
+                            'url' => [
+                                'priority',
+                                'id' => $model->id
+                            ],
+                            'visible' => User::hasRankGreaterThan(9000)
+                        ];
                         $this->menu['calendar'] = [
                             'label' => '<span class="glyphicon glyphicon-calendar"></span>',
                             'title' => Yii::t('app', 'Calendar'),
