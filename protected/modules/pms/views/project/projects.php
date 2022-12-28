@@ -43,6 +43,13 @@ use yii\bootstrap\Progress;
                 }
             ],
             [
+                'header' => 'Time',
+                'format' => 'raw',
+                'value' => function ($data) use ($user) {
+                    return $data->getUserTotalTime($user->id);
+                }
+            ],
+            [
                 'attribute' => 'progress_id',
                 'format' => 'raw',
                 'value' => function ($model) {
