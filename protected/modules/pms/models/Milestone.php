@@ -512,7 +512,7 @@ class Milestone extends \app\components\TActiveRecord
                         return false;
                     break;
                 case self::STATE_COMPLETED:
-                    if (User::isAdmin() && $this->getNextActive()->count() > 0) {
+                    if (User::hasRankGreaterThan(9000) && $this->getNextActive()->count() > 0) {
                         $next = $this->getNextActive()->one();
                         $this->moveActiveTasks($next);
                     }
