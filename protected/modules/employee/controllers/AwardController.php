@@ -11,24 +11,23 @@
  */
 namespace app\modules\employee\controllers;
 
+use Mpdf\Config\ConfigVariables;
+use Mpdf\Config\FontVariables;
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\TPdfWriter;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
 use app\models\User;
+use app\modules\company\models\Company;
 use app\modules\employee\models\Award;
+use app\modules\employee\models\AwardNominee;
 use app\modules\employee\models\AwardType;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\search\Award as AwardSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
-use app\modules\employee\models\CertificateForm;
-use app\components\TPdfWriter;
-use Mpdf\Config\ConfigVariables;
-use Mpdf\Config\FontVariables;
-use app\modules\company\models\Company;
-use app\modules\employee\models\AwardNominee;
 
 /**
  * AwardController implements the CRUD actions for Award model.
@@ -267,6 +266,10 @@ class AwardController extends TController
     public function actionPrintPdf($id)
     {
         $model = $this->findModel($id);
+        if (! $model->isActive()) {
+            \Yii::$app->session->setFlash('info', 'Award must be active or approved!!!');
+            return $this->redirect($model->getUrl());
+        }
         $employee = Profile::findOne($model->employee_id);
         $company = Company::findOne([
             'id' => $employee->company_id
@@ -395,7 +398,7 @@ class AwardController extends TController
                             'label' => '<span class="glyphicon glyphicon-print"></span>PDF',
                             'title' => Yii::t('app', 'Print Certificate'),
                             'url' => $model->getUrl('print-pdf'),
-                            'visible' => User::hasAccess(1000, 'HR')
+                            'visible' => User::hasAccess(1000, 'HR') && $model->isActive()
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',

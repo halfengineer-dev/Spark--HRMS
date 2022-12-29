@@ -271,8 +271,8 @@ class AwardNomineeController extends TController
     {
         $nominee = $this->findModel($id);
 
-        if ($nominee->state_id != AwardNominee::STATE_APPROVED) {
-            $nominee->state_id = AwardNominee::STATE_APPROVED;
+        if ($nominee->state_id != AwardNominee::STATE_NOMINATED) {
+            $nominee->state_id = AwardNominee::STATE_NOMINATED;
             $nominee->save();
         }
 
@@ -456,7 +456,7 @@ class AwardNomineeController extends TController
                             'label' => '<span class="glyphicon glyphicon-plus"></span> Award',
                             'title' => Yii::t('app', '+Award'),
                             'url' => $model->getUrl('approved'),
-                            'visible' => (User::hasDepartment('HR') || User::hasRankGreaterThan('9000')) && $model->state_id == AwardNominee::STATE_APPROVED
+                            'visible' => (User::hasDepartment('HR') || User::hasRankGreaterThan('9000')) && $model->state_id == AwardNominee::STATE_NOMINATED
                         ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',

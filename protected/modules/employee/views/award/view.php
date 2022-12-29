@@ -98,7 +98,7 @@ echo $model->content;
 		</div>
 	</div>
 
-
+<?php if (User::hasAccess(5000, 'HR')) {?>
 <?php
 
 echo UserAction::widget([
@@ -107,7 +107,7 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-<?php if (User::hasAccess(5000, 'HR')) {?>
+
 	<div class="card">
 		<div class="card-body">
 			<div class="award-panel">
@@ -122,7 +122,7 @@ echo UserAction::widget([
 		</div>
 	</div>
 
-<?php }?>
+
 		<?php
 
 echo CommentsWidget::widget([
@@ -131,3 +131,4 @@ echo CommentsWidget::widget([
 ?>
 
 </div>
+<?php }?>

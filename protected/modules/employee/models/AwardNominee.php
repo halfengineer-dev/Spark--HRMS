@@ -97,9 +97,11 @@ class AwardNominee extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
 
-    const STATE_APPROVED = 3;
+    const STATE_NOMINATED = 3;
 
     const STATE_CANCELLED = 4;
+
+    const STATE_REJECTED = 5;
 
     public static function getStateOptions()
     {
@@ -107,7 +109,8 @@ class AwardNominee extends \app\components\TActiveRecord
             self::STATE_INACTIVE => "New",
             self::STATE_ACTIVE => "Active",
             self::STATE_DELETED => "Deleted",
-            self::STATE_APPROVED => "Approved",
+            self::STATE_NOMINATED => "Nominated",
+            self::STATE_REJECTED => "Rejected",
             self::STATE_CANCELLED => "Cancelled"
         ];
     }
@@ -124,8 +127,9 @@ class AwardNominee extends \app\components\TActiveRecord
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "primary",
             self::STATE_DELETED => "danger",
-            self::STATE_APPROVED => "success",
-            self::STATE_CANCELLED => "warning"
+            self::STATE_NOMINATED => "success",
+            self::STATE_REJECTED => "warning",
+            self::STATE_CANCELLED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -148,27 +152,38 @@ class AwardNominee extends \app\components\TActiveRecord
             return [
                 self::STATE_INACTIVE => [
                     self::STATE_ACTIVE,
-                    self::STATE_APPROVED,
+                    self::STATE_NOMINATED,
+                    self::STATE_REJECTED,
                     self::STATE_CANCELLED
                 ],
                 self::STATE_ACTIVE => [
-                    self::STATE_APPROVED,
+                    self::STATE_NOMINATED,
+                    self::STATE_REJECTED,
                     self::STATE_CANCELLED,
                     self::STATE_DELETED
                 ],
                 self::STATE_DELETED => [
                     self::STATE_ACTIVE,
-                    self::STATE_APPROVED,
+                    self::STATE_NOMINATED,
+                    self::STATE_REJECTED,
                     self::STATE_CANCELLED
                 ],
-                self::STATE_APPROVED => [
+                self::STATE_NOMINATED => [
                     self::STATE_ACTIVE,
+                    self::STATE_REJECTED,
                     self::STATE_CANCELLED,
                     self::STATE_DELETED
                 ],
                 self::STATE_CANCELLED => [
                     self::STATE_ACTIVE,
-                    self::STATE_APPROVED,
+                    self::STATE_NOMINATED,
+                    self::STATE_REJECTED,
+                    self::STATE_DELETED
+                ],
+                self::STATE_REJECTED => [
+                    self::STATE_ACTIVE,
+                    self::STATE_NOMINATED,
+                    self::STATE_CANCELLED,
                     self::STATE_DELETED
                 ]
             ];
@@ -176,7 +191,7 @@ class AwardNominee extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => [
                 self::STATE_ACTIVE,
-                self::STATE_APPROVED,
+                self::STATE_NOMINATED,
                 self::STATE_CANCELLED
             ],
             self::STATE_ACTIVE => [
@@ -186,7 +201,7 @@ class AwardNominee extends \app\components\TActiveRecord
                 self::STATE_ACTIVE,
                 self::STATE_CANCELLED
             ],
-            self::STATE_APPROVED => [
+            self::STATE_NOMINATED => [
                 self::STATE_CANCELLED
             ],
             self::STATE_CANCELLED => [
@@ -491,6 +506,9 @@ class AwardNominee extends \app\components\TActiveRecord
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
+            return false;
+        }
+        if ($this->event->state_id == AwardEvent::STATE_CLOSED && ! User::hasAccess(5000, 'HR')) {
             return false;
         }
         if ($this->state_id == self::STATE_ACTIVE) {
