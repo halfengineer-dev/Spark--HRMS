@@ -249,8 +249,14 @@ class AwardEventController extends TController
         $model = AwardEvent::findOne($id);
 
         if ($model->getAwards()) {
-            $awards = $model->getAwards()->andWhere([
-                'state_id' => Award::STATE_APPROVED
+            $awards = $model->getAwards()->where([
+                'OR',
+                [
+                    'state_id' => Award::STATE_APPROVED
+                ],
+                [
+                    'state_id' => Award::STATE_ACTIVE
+                ]
             ]);
         } else {
             \Yii::$app->session->setFlash('danger', 'No data found for download!!!');

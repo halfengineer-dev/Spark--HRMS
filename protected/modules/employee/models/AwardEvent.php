@@ -59,13 +59,16 @@ class AwardEvent extends \app\components\TActiveRecord
     const STATE_DELETED = 2;
 
     const STATE_CLOSED = 3;
+    
+    const STATE_COMPLETED = 4;
 
     public static function getStateOptions()
     {
         return [
             self::STATE_INACTIVE => "Draft",
-            self::STATE_ACTIVE => "Opened",
-            self::STATE_CLOSED => "Closed",
+            self::STATE_ACTIVE => "Nomination Opened",
+            self::STATE_CLOSED => "Nomination Closed",
+            self::STATE_COMPLETED => "Completed",
             self::STATE_DELETED => "Deleted"
         ];
     }
@@ -82,6 +85,7 @@ class AwardEvent extends \app\components\TActiveRecord
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_CLOSED => "warning",
+            self::STATE_COMPLETED => "success",
             self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
@@ -93,8 +97,9 @@ class AwardEvent extends \app\components\TActiveRecord
     {
         return [
             self::STATE_INACTIVE => "Draft",
-            self::STATE_ACTIVE => "Opened",
-            self::STATE_CLOSED => "Closed",
+            self::STATE_ACTIVE => "Nomination Open",
+            self::STATE_CLOSED => "Nomination Close",
+            self::STATE_COMPLETED => "Complete",
             self::STATE_DELETED => "Delete"
         ];
     }
@@ -387,7 +392,7 @@ class AwardEvent extends \app\components\TActiveRecord
 
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
-                case self::STATE_CLOSED:
+                case self::STATE_COMPLETED:
                     $this->activeApprovedAwards();
                     break;
             }

@@ -472,12 +472,20 @@ class Award extends \app\components\TActiveRecord
         }
     }
 
+    public function isActive()
+    {
+        return in_array($this->state_id, [
+            self::STATE_APPROVED,
+            self::STATE_ACTIVE
+        ]);
+    }
+
     public function isAllowed()
     {
         if (User::hasAccess(1000, 'HR')) {
             return true;
         }
-        if (\Yii::$app->user->id == $this->employee_id && $this->state_id != Award::STATE_INACTIVE) {
+        if (\Yii::$app->user->id == $this->employee_id && $this->state_id == Award::STATE_ACTIVE) {
             return true;
         }
         return false;
