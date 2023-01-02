@@ -275,7 +275,6 @@ class ProjectController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-
         $projectTask = $old->getTasks();
         $projectTask->andWhere([
             'in',
@@ -318,11 +317,15 @@ class ProjectController extends TController
             if ($model->save()) {
 
                 if ($model->transfer_task) {
+                    $transfered = 0;
                     foreach ($projectTask->each() as $task) {
                         $task->project_id = $model->id;
-                        $task->save();
-                        $model->addTeam($task->assignTo);
+                        if ($task->save()) {
+                            $model->addTeam($task->assignTo);
+                            $transfered ++;
+                        }
                     }
+                    Yii::$app->session->setFlash('success', $transfered . 'Tasks successfully updated');
                 }
                 return $this->redirect($model->getUrl());
             }
