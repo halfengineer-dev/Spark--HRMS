@@ -288,7 +288,7 @@ class ProjectController extends TController
 
         $model = new Project();
         $model->loadDefaultValues();
-        $model->state_id = Project::STATE_NSY;
+        $model->state_id = Project::STATE_PLAN;
 
         $model->title = $old->title;
 
@@ -319,11 +319,12 @@ class ProjectController extends TController
                 if ($model->transfer_task) {
                     $transfered = 0;
                     foreach ($projectTask->each() as $task) {
+                        self::log($task . ' transfering to new project');
                         $task->project_id = $model->id;
                         if ($task->save()) {
                             $model->addTeam($task->assignTo);
-                            $transfered ++;
                         }
+                        $transfered ++;
                     }
                     Yii::$app->session->setFlash('success', $transfered . 'Tasks successfully updated');
                 }
