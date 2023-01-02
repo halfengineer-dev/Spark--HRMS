@@ -10,7 +10,7 @@ use yii\helpers\Html;
 <header class="card-header">
                             <?php
 
-echo strtoupper(Yii::$app->controller->action->id);
+                            echo strtoupper(Yii::$app->controller->action->id);
                             ?>
                         </header>
 <div class="card-body">
@@ -29,26 +29,23 @@ echo strtoupper(Yii::$app->controller->action->id);
 echo $form->errorSummary($model);
 ?>
 </div>
-<div class="col-md-9">
+	<div class="col-md-9">
  <?php
 
 echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), [
     'prompt' => '',
     'disabled' => true
 ])?>
-		                   <?php
-                    echo $form->field($model, 'event_id')->dropDownList($model->getEventOptions(), [
-                        'prompt' => ''
-                    ])?>
+		                   <?php //echo $form->field($model, 'event_id')->dropDownList($model->getEventOptions(), ['prompt' => ''])?>
 	 		 <?php
 
-echo $form->field($model, 'title')->textInput([
+    echo $form->field($model, 'title')->textInput([
         'maxlength' => 256
     ])?>
 
               <?php
 
-echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::className(), [
+            echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::className(), [
                 'options' => [
                     'rows' => 6
                 ],
@@ -60,25 +57,24 @@ echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::cla
 
  			<?php
 
-echo $form->field($model, 'amount')->textInput()?>
+    echo $form->field($model, 'amount')->textInput()?>
 
 			 <?php
 
-echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions())?>
+    echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions())?>
 
 			  <?php
 
-echo $form->field($model, 'period_id')->dropDownList($model->getPeriodOptions())?>
+    echo $form->field($model, 'period_id')->dropDownList($model->getPeriodOptions())?>
 
             <?php
 
-if (User::isAdmin()) {
+            if (User::isAdmin()) {
                 ?>	 <?php
 
-echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions())?>
+                echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions())?>
 	 <?php
-
-}
+            }
             ?>
 
 		 <?php
