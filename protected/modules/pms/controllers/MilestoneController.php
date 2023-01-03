@@ -479,6 +479,22 @@ class MilestoneController extends TController
                     ];
                 }
                 break;
+            case 'tasks':
+                {
+                    if (isset($model->project_id)) {
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Add'),
+                            'url' => [
+                                '/pms/task/add',
+                                'id' => $model->project_id,
+                                'm' => $model->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                    }
+                }
+                break;
 
             default:
             case 'view':
