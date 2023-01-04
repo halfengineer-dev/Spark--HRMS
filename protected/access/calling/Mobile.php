@@ -33,12 +33,20 @@ class Mobile
                     'clone',
                     'click',
                     'whatsapp',
-                    'call',
                     'guest'
                 ],
                 'allow' => true,
                 'matchCallback' => function () {
                     return User::isAdmin();
+                }
+            ],
+            [
+                'actions' => [
+                    'call'
+                ],
+                'allow' => true,
+                'matchCallback' => function () {
+                    return User::hasAccess(5000, 'HR');
                 }
             ],
             [
