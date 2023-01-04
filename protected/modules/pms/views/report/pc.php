@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
 	<div class="card">
 		<header class="card-header"> <?php echo Yii::t('app','PC Report').' : '. current( $dates ).' to '. end( $dates );?> </header>
 		<div class="task-index card-body">
-			<div>
+			<div class="mb-3">
 							 <?php
         TActiveForm::begin([
             'method' => "GET",
@@ -66,7 +66,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
 
                         echo Html::submitButton(Yii::t('app', 'Ok'), [
                             'id' => 'my-submit-form-submit',
-                            'class' => 'btn btn-success mt-20'
+                            'class' => 'btn btn-success mt-4'
                         ]);
                         ?>  
                     </div>
