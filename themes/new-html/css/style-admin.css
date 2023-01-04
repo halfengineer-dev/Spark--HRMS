@@ -152,11 +152,11 @@ textarea.form-control {
 }
 
 .breadcrumb {
- background-color: #fff !important;
- border-radius: 0px;
- list-style: outside none none;
- margin-bottom: 0px !important;
- padding: 2px 15px;
+	background-color: #fff !important;
+	border-radius: 0px;
+	list-style: outside none none;
+	margin-bottom: 0px !important;
+	padding: 8px 15px;
 }
 
 .mt15 {
@@ -250,12 +250,8 @@ ul.pagination {
 }
 
 .card {
- -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
- margin-bottom: 15px;
- box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
- border: 0;
- background: #fff;
- border-radius: 0;
+	margin-bottom: 20px;
+	border: 0;
 }
 
 .badge, .label {
@@ -883,11 +879,11 @@ a.dropdown-toggle.user-drop {
 }
 
 .right-notification .notification-menu li li a {
- height: auto;
- line-height: normal;
- padding: 15px;
- display: block;
- border-left: 3px solid #fff;
+	height: auto;
+	line-height: normal;
+	padding: 12px 15px;
+	display: block;
+	border-left: 3px solid #fff;
 }
 
 .right-notification .notification-menu .dropdown-menu li a:hover {
@@ -1342,13 +1338,7 @@ footer.sticky-footer {
 /*-------------
     general
 --------------*/
-.breadcrumb li a {
- color: #4d4d4f;
-}
 
-.breadcrumb li a:hover {
- color: #2b2b2c;
-}
 
 .tab-right {
  height: 42px;
@@ -1447,18 +1437,12 @@ pre {
  position: fixed;
 }
 
-a {
- color: #1fae66;
- text-decoration: none;
-}
-
 .ui-tabs .ui-tabs-nav .ui-tabs-anchor, .nav-tabs li a {
- background: #1fae66;
- border-radius: 0;
- color: white;
- position: relative;
- height: 31px;
- top: 1px;
+	background: #1fae66;
+	border-radius: 0;
+	color: white;
+	position: relative;
+	height: 31px;
 }
 
 .ui-datepicker th {
@@ -1485,12 +1469,9 @@ ul.nav li {
  margin-bottom: 0 !important;
 }
 
-.ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active,
- .nav-tabs>li.active, .nav-tabs>li.active, .nav-tabs>li.active {
- border: 1px solid #1fae66;
- border-top: 4px solid #1fae66;
- color: #212121;
- border-top: 3px solid #1fae66;
+.ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active, .nav-tabs > li.active, .nav-tabs > li.active, .nav-tabs > li.active {
+	border: 1px solid #1fae66 !important;
+	color: #212121;
 }
 
 .grid-view .summary {
@@ -1715,12 +1696,12 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 }
 
 .search-form form input[type="text"] {
- width: 180px;
- padding-left: 30px;
- margin-top: 13px;
- border-radius: 4px;
- color: #000;
- background: #fff url(../img/search-icon.png) no-repeat 9px center;
+	width: 180px;
+	padding-left: 35px;
+	margin-top: 13px;
+	border-radius: 4px;
+	color: #000;
+	background: #fff url(../img/search-icon.png) no-repeat 9px center;
 }
 
 .margin-top {
@@ -2042,9 +2023,7 @@ body, .theme-logo-bg {
 }
 
 .ui-tabs .ui-tabs-nav li, .nav-tabs li {
- margin: 1px 2px 0 0;
- border-left-color: #fff !important;
- border-top-color: #1fae66 !important;
+	margin: 0px 2px 0 0;
 }
 
 .list-inline>li {
@@ -2146,15 +2125,15 @@ table.table.table-bordered ul li {
 }
 
 .left-data a {
- display: block;
- height: 30px !important;
- line-height: 30px !important;
- padding: 0 35px 0px 10px !important;
- font-size: 10px !important;
- background: #fff;
- color: #333 !important;
- margin-right: 0px !important;
- overflow: hidden;
+	display: block;
+	height: 33px !important;
+	line-height: 30px !important;
+	padding: 0 35px 0px 10px !important;
+	font-size: 10px !important;
+	background: #fff;
+	color: #333 !important;
+	margin-right: 0px !important;
+	overflow: hidden;
 }
 
 .search-submit {
@@ -3032,7 +3011,7 @@ div#attendance-grid-view table td:last-child {
 	border: 11px solid transparent;
 	border-bottom-color: #fff;
 	right: 0;
-	top: -46px;
+	top: -36px;
 }
 .dropdown-apps.toggled {
 	display: flex;
@@ -3109,4 +3088,10 @@ div#attendance-grid-view table td:last-child {
 	width: 30px !important;
 	margin-left: 14px;
 	margin-top: 0 !important;
+}
+button {
+	height: 33px;
+}
+.ui-tabs-nav.ui-corner-all.ui-helper-reset li {
+	margin-bottom: 2px;
 }
