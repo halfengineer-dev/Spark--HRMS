@@ -127,8 +127,8 @@ class ClaimController extends TController
         $model->state_id = Claim::STATE_SUBMITTED;
         $model->user_id = $user->id;
         // adding for_date = end date of last month
-        $model->for_date =  date('Y-m-t', strtotime('-1 month'));
-       
+        $model->for_date = date('Y-m-t', strtotime('-1 month'));
+
         $model->checkRelatedData([
             'benefit_id' => Benefit::class,
             'created_by_id' => User::class
@@ -358,7 +358,7 @@ class ClaimController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => (User::hasDepartment("HR") && User::isAdmin())
+                        'visible' => (User::hasAccess(5000, 'HR'))
                     ];
                 }
                 break;
@@ -372,21 +372,20 @@ class ClaimController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => (User::hasDepartment("HR") && User::isAdmin())
+                        'visible' => (User::hasAccess(5000, 'HR'))
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
+                        $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone'),
-
-                            'visible' => (User::hasDepartment("HR"))
-                        );
+                            'visible' => (User::hasAccess(5000, 'HR'))
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update'),
-                            'visible' => (User::hasDepartment("HR") && User::isAdmin())
+                            'visible' => (User::hasAccess(5000, 'HR'))
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
