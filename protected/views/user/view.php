@@ -61,7 +61,12 @@ if (is_null($model->profile)) {
                 if (User::isAdmin() || User::hasDepartment("HR")) {
                     $this->context->addPanel('Goals', 'myReviewGoals', 'Goal', $model, null, false);
                 }
-                $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model);
+                $this->context->addPanelUrl('Attendance [' . $model->getAttendanceRecordsUser()
+                    ->count() . ']', Url::toRoute([
+                    'attendance/record/record-user',
+                    'id' => $model->id
+                ]));
+
                 $this->context->addPanel('Projects', 'pmsProjects', 'Project', $model);
                 $this->context->addPanel('Tasks', 'tasks', 'Task', $model, null, false);
                 $this->context->addPanel('Vehicles', 'vehicles', 'Vehicle', $model);

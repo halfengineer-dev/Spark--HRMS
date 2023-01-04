@@ -93,7 +93,11 @@ class Claim extends \app\components\TActiveRecord
 
     public function isEditAllowed()
     {
-        if (($this->state_id == self::STATE_APPROVED || $this->state_id == self::STATE_PAID || $this->state_id == self::STATE_CANCELLED || $this->state_id == self::STATE_REJECTED) && ! User::isAdmin()) {
+        if (in_array($this->state_id, [
+            self::STATE_APPROVED,
+            self::STATE_PAID,
+            self::STATE_CANCELLED
+        ]) && ! User::isAdmin()) {
             return false;
         }
 
