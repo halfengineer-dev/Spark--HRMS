@@ -28,6 +28,7 @@ use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
 use app\modules\qa\models\Request;
 use yii\data\ArrayDataProvider;
+use yii\helpers\VarDumper;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -392,24 +393,27 @@ class SummaryController extends TController
         ]);
     }
 
-    public static function getLast12Months($years = 0)
+    public static function getLast12Months($years = 0, $months = 0)
     {
         $date = new \DateTime(date('Y-m'));
 
         $years += 1;
         $date->modify('-' . $years . 'years');
-
+        if ($months) {
+            $date->modify('-' . $months . 'months');
+        }
         $months = [];
         for ($i = 0; $i < 12; $i ++) {
             $date->modify('+1 months');
             $months[] = $date->format('Y-m');
         }
+
         return $months;
     }
 
-    public function actionBalanceSheet($company_id = null, $years = 0)
+    public function actionBalanceSheet($company_id = null, $years = 0, $months = 0)
     {
-        $asc_months = self::getLast12Months($years);
+        $asc_months = self::getLast12Months($years, $months);
         $dataArray = [];
         $columns = [];
         $new_project = [];
