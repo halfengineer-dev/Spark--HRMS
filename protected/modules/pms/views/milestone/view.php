@@ -98,8 +98,13 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'format' => 'raw',
                 'value' => $model->getExchangedAmount()
             ], */
-            
-            'is_funded:boolean',
+            [
+                'attribute' => 'is_funded',
+                'format' => 'raw',
+                'visible' => $model->project->track_budget && User::hasRankGreaterThan(9000),
+                'value' => $model->getFunded()
+            ],
+
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
@@ -136,7 +141,9 @@ $this->context->addPanelUrl('Tasks [' . $model->getTasks()
 ]));
 if (User::hasRankGreaterThan(9000)) {
     $this->context->addPanel('Files', 'files', 'File', $model, null, false);
-    $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model, null, false);
+    if ($model->project->track_budget) {
+        $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model, null, false);
+    }
 }
 $this->context->addPanel('Releases', 'releases', 'Release-sheet-item', $model, null, false);
 $this->context->addPanel('Activities', 'feeds', 'Feed', $model, null, false);

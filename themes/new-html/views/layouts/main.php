@@ -112,7 +112,7 @@ $this->beginPage()?>
                         'method' => 'get'
                     ]);
                     ?>
-                     <?php echo Html::input('text','q', Yii::$app->request->getQueryParam('q'))?>
+                     <?php echo Html::input('text','q', Yii::$app->request->getQueryParam('q'),['placeholder'=>'Search'])?>
                      <?php   TActiveForm::end();  ?>
                   </div>
 				</div>

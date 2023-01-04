@@ -20,10 +20,10 @@ use app\modules\finance\models\Currency;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\search\Milestone as MilestoneSearch;
+use app\modules\pms\models\search\Task;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\search\Task;
 
 /**
  * MilestoneController implements the CRUD actions for Milestone model.
@@ -479,6 +479,22 @@ class MilestoneController extends TController
                     ];
                 }
                 break;
+            case 'tasks':
+                {
+                    if (isset($model->project_id)) {
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Add'),
+                            'url' => [
+                                '/pms/task/add',
+                                'id' => $model->project_id,
+                                'm' => $model->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
+                    }
+                }
+                break;
 
             default:
             case 'view':
@@ -499,11 +515,11 @@ class MilestoneController extends TController
                                 'funded',
                                 'id' => $model->id
                             ],
-                            'visible' => User::hasRankGreaterThan(9000)
+                            'visible' => User::hasRankGreaterThan(9000) && ($model->project->track_budget)
                         ];
                         if (isset($model->project_id)) {
-                            $this->menu['add'] = [
-                                'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            $this->menu['/pms/task/add'] = [
+                                'label' => '<span class="glyphicon glyphicon-plus"></span>Add Task',
                                 'title' => Yii::t('app', 'Add'),
                                 'url' => [
                                     '/pms/task/add',
@@ -513,13 +529,23 @@ class MilestoneController extends TController
                                 // 'visible' => User::isAdmin ()
                             ];
                         }
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>Add Milestone',
+                            'title' => Yii::t('app', 'add'),
+                            'url' => [
+                                'add',
+                                'id' => $model->project_id
+                            ],
+                            'visible' => User::hasRankGreaterThan(9000)
+                        ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
                                 'id' => $model->id
-                            ]
+                            ],
+                            'visible' => User::hasRankGreaterThan(9000)
                         ];
                         $this->menu['pms/release-sheet-item/add'] = [
                             'label' => '<span class="glyphicon glyphicon-th"></span>',
@@ -536,13 +562,14 @@ class MilestoneController extends TController
                             'url' => [
                                 '/pms/invoice/add',
                                 'm' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::hasRankGreaterThan(9000) && ($model->project->track_budget)
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
+                            'url' => $model->getUrl('update'),
+                            'visible' => User::hasRankGreaterThan(9000)
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

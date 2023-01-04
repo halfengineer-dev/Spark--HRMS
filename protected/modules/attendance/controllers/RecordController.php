@@ -102,7 +102,8 @@ class RecordController extends TController
                     [
                         'actions' => [
                             'ajax',
-                            'user'
+                            'user',
+                            'record-user'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -158,6 +159,30 @@ class RecordController extends TController
         $this->updateMenuItems();
 
         return $this->render('user', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionRecordUser($id)
+    {
+        $company_id = Yii::$app->user->company;
+        $searchModel = new RecordSearch();
+        $searchModel->company_id = $company_id;
+        $searchModel->user_id = $id;
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'user_id' => $id
+        ]);
+        $dataProvider->query->andWhere([
+            '<=',
+            'day',
+            date('Y-m-d')
+        ])->orderBy('day DESC');
+
+        $this->updateMenuItems($searchModel);
+
+        return $this->render('_ajax-grid', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
@@ -491,6 +516,27 @@ class RecordController extends TController
     {
         switch (\Yii::$app->controller->action->id) {
 
+            case 'record-user':
+                {
+                    $this->menu['calendar/user'] = [
+                        'label' => '<span class="glyphicon glyphicon-calendar"></span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'calendar/user',
+                            'id' => $model->user_id
+                        ],
+                        'visible' => User::isManager()
+                    ];
+                    $this->menu['add'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'Add'),
+                        'url' => [
+                            'add'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                }
+                break;
             case 'add':
                 {
                     $this->menu['index'] = [
