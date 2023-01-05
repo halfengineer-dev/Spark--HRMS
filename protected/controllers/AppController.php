@@ -68,7 +68,8 @@ class AppController extends TController
                         'actions' => [
                             'index',
                             'view',
-                            'app-list'
+                            'app-list',
+                            'image'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -76,6 +77,18 @@ class AppController extends TController
                         ]
                     ]
                 ]
+            ]
+        ];
+    }
+
+    public function actions()
+    {
+        return [
+            'image' => [
+                'class' => 'app\components\actions\ImageAction',
+                'modelClass' => App::class,
+                'attribute' => 'icon',
+                'default' => \Yii::$app->view->theme->basePath . '/img/default.png'
             ]
         ];
     }
@@ -154,8 +167,11 @@ class AppController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            $model->saveUploadedFile($model, 'icon');
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems();
         return $this->render('add', [
@@ -179,8 +195,11 @@ class AppController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->getUrl());
+        if ($model->load($post)) {
+            $model->saveUploadedFile($model, 'icon');
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
