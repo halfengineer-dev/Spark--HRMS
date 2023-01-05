@@ -2829,8 +2829,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         if (! empty($this->last_password_change)) {
             $last = strtotime($this->last_password_change);
+            $last += Yii::$app->params['user.passwordchangeExpireDays'] * (3600 * 24);
 
-            $last += Yii::$app->params['user.passwordchangeExpireDays'] * (3600 * 24 * 1000);
             if (time() >= $last) {
                 return false;
             }
