@@ -350,7 +350,9 @@ class Feed extends \app\components\TActiveRecord
     }
 
     protected function processFeed($insert, $changedAttributes)
-    {}
+    {
+        // feeds not required 
+    }
 
     public function asJson($with_relations = false)
     {
