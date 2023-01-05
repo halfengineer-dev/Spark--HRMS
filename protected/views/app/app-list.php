@@ -5,10 +5,10 @@ use app\models\App;
 /* @var $searchModel app\models\search\App */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 $this->params['breadcrumbs'][] = [
-	'label' => Yii::t('app', 'Apps'),
-	'url' => [
-		'index'
-	]
+    'label' => Yii::t('app', 'Apps'),
+    'url' => [
+        'index'
+    ]
 ];
 $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 ?>
@@ -23,18 +23,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 			<ul class="p-0">
 				<?php
 
-            foreach ($apps->each() as $model) {
-	            $faviconUrl = $model->getFavicon($model->url);
-	            if (!$faviconUrl) {
-		            $faviconUrl = $this->theme->getUrl('img/icon2.png');
-	            }
-            ?><li><a href="<?= $model->url ?>" target="_blank">
-						<span>
-							<img src="<?= $faviconUrl ?>" />
-						</span>
+    foreach ($apps->each() as $model) {
+        ?><li><a href="<?= $model->url ?>" target="_blank">
+        <?php if(!empty($model->icon)){?>
+        			 <span> <img src="<?= $model->getImageUrl() ?>" />
+					</span>
+					<?php }?>
 						<h3><?= $model->title ?></h3>
-					</a>
-				</li>
+				</a></li>
 				<?php } ?>
 			</ul>
 		</div>

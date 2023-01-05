@@ -2137,14 +2137,14 @@ table.table.table-bordered ul li {
 }
 
 .search-submit {
- background: #000;
- height: 30px !important;
- line-height: 30px !important;
- margin: 0 !important;
- padding: 0 10px;
- color: #fff;
- position: absolute;
- right: 0;
+	background: #000;
+	height: 33px !important;
+	line-height: 33px !important;
+	margin: 0 !important;
+	padding: 0 10px;
+	color: #fff;
+	position: absolute;
+	right: 0;
 }
 
 .left-data a.font12 {
@@ -2847,8 +2847,12 @@ div#attendance-grid-view table td:last-child {
 .app, .right-notification .fa-check-circle {
  font-size: 20px !important;
 }
+.app-list ul {
+	display: flex;
+	flex-wrap: wrap;
+	list-style: none;
+}
 .app-list li {
- display: inline-block;
  width: 250px;
  margin-right: 17px;
  margin-bottom: 18px;
@@ -2885,7 +2889,7 @@ div#attendance-grid-view table td:last-child {
 .dropdown-apps {
  top:35px;
  right: 0;
- min-height: 300px;
+ min-height: 200px;
  max-height:400px;
  width: 360px;
  display: none;
@@ -2928,8 +2932,14 @@ div#attendance-grid-view table td:last-child {
  margin-bottom: 20px;
 }
 .dropdown-apps-list h3 {
- margin: 0;
- padding-top: 10px;
+	margin: 0;
+	background: #1fae661c;
+	height: 45px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 5px;
+	border: 1px solid #b0e3ca;
 }
 .text-success {
  color: #28a745!important;
@@ -3004,6 +3014,8 @@ div#attendance-grid-view table td:last-child {
 }
 .row.dropdown-apps-list {
 	position: relative;
+	margin-inline: auto;
+	width: 100%;
 }
 .row.dropdown-apps-list::before {
 	position: absolute;
@@ -3011,7 +3023,7 @@ div#attendance-grid-view table td:last-child {
 	border: 11px solid transparent;
 	border-bottom-color: #fff;
 	right: 0;
-	top: -36px;
+	top: -37px;
 }
 .dropdown-apps.toggled {
 	display: flex;

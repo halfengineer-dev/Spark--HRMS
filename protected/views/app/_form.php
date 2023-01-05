@@ -27,10 +27,12 @@ echo $form->errorSummary($model);
          * echo $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] );
          */
     ?>
+     <?php echo $form->field($model, 'icon',['enableClientValidation' => true])->fileInput() ?>
+    
          <?php if(User::isAdmin()){?>
          <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-          <?php }?> <?php 
-/* echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) */
+          <?php }?> <?php
+        /* echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) */
 
         ?>
                   <div class="col-md-12 text-right">
