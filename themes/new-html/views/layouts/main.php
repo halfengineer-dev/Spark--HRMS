@@ -144,16 +144,9 @@ if ($apps->count() > 0) {
 									<div class="row dropdown-apps-list">
 				<?php
     foreach ($apps->each() as $model) {
-        $faviconUrl = $model->getFavicon($model->url);
-        if (! $faviconUrl) {
-            $faviconUrl = $this->theme->getUrl('img/icon2.png');
-        }
         ?>
 					<div class="col-4 px-0">
 											<a href="<?= $model->url?>" target="_blank"> 
-											<span>
-											<img src="<?=$faviconUrl ?>" />
-											</span>
 												<h3><?= $model->title?></h3>
 											</a>
 

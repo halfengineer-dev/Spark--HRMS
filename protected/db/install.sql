@@ -281,6 +281,7 @@ CREATE TABLE IF NOT EXISTS `tbl_app` (
   `title` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
   `url` varchar(512) COLLATE utf8mb4_unicode_ci NOT NULL,
   `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `icon` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `state_id` int(11) NOT NULL,
   `type_id` int(11) DEFAULT '0',
   `created_on` datetime NOT NULL,

@@ -20,6 +20,7 @@ use Yii;
  * @property string $title
  * @property string $url
  * @property string $description
+ * @property string $icon
  * @property integer $state_id
  * @property integer $type_id
  * @property string $created_on
@@ -151,7 +152,8 @@ class App extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'description'
+                    'description',
+                    'icon'
                 ],
                 'string'
             ],
@@ -183,6 +185,14 @@ class App extends \app\components\TActiveRecord
                 ],
                 'string',
                 'max' => 512
+            ],
+            [
+                [
+                    'icon'
+                ],
+                'file',
+                'skipOnEmpty' => true,
+                'extensions' => 'png, jpg,jpeg'
             ],
             [
                 [
@@ -219,6 +229,7 @@ class App extends \app\components\TActiveRecord
             'title' => Yii::t('app', 'Title'),
             'url' => Yii::t('app', 'Url'),
             'description' => Yii::t('app', 'Description'),
+            'icon' => Yii::t('app', 'Icon'),
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -347,7 +358,7 @@ class App extends \app\components\TActiveRecord
 
     public static function getApps()
     {
-        return self::findActive();
+        return self::findActive()->cache();
     }
 
     public function getFavicon($url)
@@ -365,5 +376,24 @@ class App extends \app\components\TActiveRecord
             }
         }
         return \Yii::$app->view->theme->getUrl('img/favicon.png');
+    }
+
+    /**
+     *
+     * @param boolean $thumbnail
+     * @return string
+     */
+    public function getImageUrl($thumbnail = false)
+    {
+        $params = [
+            $this->getControllerID() . '/image'
+        ];
+        $params['id'] = $this->id;
+
+        $params['file'] = $this->icon;
+        if ($thumbnail)
+            $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 150;
+
+        return Yii::$app->getUrlManager()->createUrl($params);
     }
 }
