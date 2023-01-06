@@ -229,12 +229,12 @@ class ICICIbankApi extends Component
 
     public function isSuceess()
     {
-        return $this->last_call['response']['RESPONSE'] == 'SUCCESS';
+        return $this->last_call['response']['RESPONSE'] == 'SUCCESS' && $this->last_call['response']['STATUS'] == 'SUCCESS';
     }
 
     public function isFailure()
     {
-        return $this->last_call['response']['RESPONSE'] == 'FAILURE' && $this->last_call['response']['STATUS'] == 'FAILURE';
+        return $this->last_call['response']['RESPONSE'] == 'FAILURE' || $this->last_call['response']['STATUS'] == 'FAILURE';
     }
 
     private function statementData2($response)
