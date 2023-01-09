@@ -68,10 +68,6 @@ a, button {
  font-size: 16px;
 }
 
-.pb-0 {
- padding-bottom: 0;
-}
-
 .table.border-0.table-striped tr:first-child th, .table.border-0.table-striped tr:first-child td
  {
  border: 0 !important
@@ -87,11 +83,6 @@ a, button {
 
 .mb-10 {
  margin-bottom: 10px;
-}
-
-ul li {
- font-size: 13px;
- margin-bottom: 4px;
 }
 
 a {
@@ -144,7 +135,7 @@ textarea.form-control {
 }
 
 .page-head h1 {
- margin: 5px !important;
+	margin: 0px;
 }
 
 .page-head .state-information .btn-success {
@@ -874,7 +865,6 @@ a.dropdown-toggle.user-drop {
 
 .right-notification .notification-menu li a {
  padding: 0 10px;
- margin-right: 3px;
  display: block;
 }
 
@@ -1062,7 +1052,6 @@ a.dropdown-toggle.user-drop {
 .state-overview .widget-overview {
  padding: 30px 20px 25px 20px;
  display: flex;
- text-align: center;
  margin-bottom: 20px;
  align-items: center;
 }
@@ -1109,8 +1098,6 @@ a.dropdown-toggle.user-drop {
 
 .widget-overview .content-view {
  width: 65%;
- text-align: center;
- text-align: justify;
  padding-left: 15px;
 }
 
@@ -1992,12 +1979,8 @@ body, .theme-logo-bg {
  border-bottom-right-radius: 0 !important;
 }
 
-.ui-corner-all, .ui-corner-top, .ui-corner-right, .ui-corner-tr {
+.ui-corner-all, .ui-corner-top, .ui-corner-right,.ui-corner-left, .ui-corner-tr {
  border-top-right-radius: 0;
-}
-
-.ui-corner-all, .ui-corner-top, .ui-corner-left, .ui-corner-tl {
- border-top-left-radius: 0;
 }
 
 .ui-tabs .ui-tabs-nav .ui-tabs-anchor {
@@ -2542,7 +2525,6 @@ div#team-grid-view ul li a {
 
 .form-control {
  height: 34px;
- font-size: 12px;
 }
 
 .table-bordered thead th {
