@@ -196,8 +196,10 @@ $this->context->addPanel('Families', 'families', 'Family', $model /* ,null,true 
 $this->context->addPanel('Fitnesses', 'fitnesses', 'Fitness', $model /* ,null,true */);
 $this->context->addPanel('Gratuity', 'gratuity', 'Gratuity', $model /* ,null,true */);
 $this->context->addPanel('HealthCards', 'healthCards', 'HealthCard', $model /* ,null,true */);
-if (User::hasAccess(5000, 'HR')) {
+if (User::hasAccess(1000, 'HR')) {
     $this->context->addPanel('Investments', 'investments', 'Investment', $model /* ,null,true */);
+} else {
+    $this->context->addPanel('Investments', 'investments', 'Investment', $model, null, false);
 }
 $this->context->addPanel('Roasters', 'roasters', 'Roaster', $model /* ,null,true */);
 $this->context->addPanel('References', 'references', 'Reference', $model /* ,null,true */);
