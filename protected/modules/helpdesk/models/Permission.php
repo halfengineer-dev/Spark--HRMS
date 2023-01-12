@@ -12,7 +12,6 @@
 namespace app\modules\helpdesk\models;
 
 use app\components\helpers\TEmailTemplateHelper;
-use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
 use app\modules\notification\models\Notification;
@@ -809,6 +808,10 @@ class Permission extends \app\components\TActiveRecord
             return true;
         }
         if (User::hasDepartment($this->helpdesk->title)) {
+            return true;
+        }
+
+        if ($this->isWorkflowAllowed()) {
             return true;
         }
         return false;

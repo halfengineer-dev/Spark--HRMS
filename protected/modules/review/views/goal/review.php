@@ -1,7 +1,7 @@
 <?php
 
-use yii\helpers\Url;
 use app\base\BasePageHeader;
+use app\models\User;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\review\models\search\Goal */
@@ -30,6 +30,7 @@ $this->params['breadcrumbs'][] = [
 	</div>
 	<div class="card">
 		<div class="card-body">
+		<?php if (!User::isGuest())  echo \app\components\TToolButtons::widget(); ?>
 			<div class="content-section">
 				 <?php echo $output; ?>
 
