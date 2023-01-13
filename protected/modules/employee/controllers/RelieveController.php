@@ -134,9 +134,7 @@ class RelieveController extends TController
 
     public function actionExportPdf($id)
     {
-        $model = Relieve::find()->where([
-            'id' => $id
-        ])->all();
+        $model = $this->findModel($id);
 
         $it = Department::find()->where([
             'title' => 'IT'
@@ -146,7 +144,7 @@ class RelieveController extends TController
             'title' => 'HR'
         ])->one();
         $html = $this->renderPartial('export', [
-            'models' => $model,
+            'model' => $model,
             'dept_it' => $it,
             'dept_hr' => $hr
         ]);
