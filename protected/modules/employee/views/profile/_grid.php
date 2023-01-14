@@ -36,7 +36,7 @@ use app\modules\employee\models\Profile;
             /* 'job_description:html',*/
             'joining_date:date',
             'exit_date:date',
-            'emp_code',
+           // 'emp_code',
             [
                 'label' => 'Account Number',
                 'format' => 'raw',
