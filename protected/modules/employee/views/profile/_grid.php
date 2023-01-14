@@ -35,6 +35,7 @@ use app\modules\employee\models\Profile;
             ],
             /* 'job_description:html',*/
             'joining_date:date',
+            'exit_date:date',
             'emp_code',
             [
                 'label' => 'Account Number',
@@ -47,12 +48,22 @@ use app\modules\employee\models\Profile;
             'contact_no',
             /* 'private_email:email',*/
             'date_of_birth:date',
-           /* ['attribute' => 'gender_type_id','filter'=>isset($searchModel)?$searchModel->getGenderTypeOptions():null,
-			'value' => function ($data) { return $data->getGenderType();  },],
-            ['attribute' => 'matrial_type_id','filter'=>isset($searchModel)?$searchModel->getMatrialTypeOptions():null,
-			'value' => function ($data) { return $data->getMatrialType();  },],*/
+            [
+                'attribute' => 'gender_type_id',
+                'filter' => isset($searchModel) ? $searchModel->getGenderTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getGenderType();
+                }
+            ],
+            [
+                'attribute' => 'matrial_type_id',
+                'filter' => isset($searchModel) ? $searchModel->getMatrialTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getMatrialType();
+                }
+            ],
             /* 'notice_period_days',*/
-            /* 'exit_date:date',*/
+
             /* 'alternate_contact',*/
             /* 'time_tracking_required',*/
             /* 'working_in_night_shift:boolean',*/
