@@ -23,11 +23,6 @@ h1, h2, h3, h4, h5, h6 {
  font-family: 'Oswald-Regular' !important;
 }
 
-a, button {
- outline: none !important;
- text-decoration: none !important;
-}
-
 .btn:focus {
  box-shadow: none !important;
 }
@@ -73,21 +68,12 @@ a, button {
  border: 0 !important
 }
 
-.text-right a {
- font-size: 14px;
-}
-
 .fade:not(.show) {
  opacity: 1;
 }
 
 .mb-10 {
  margin-bottom: 10px;
-}
-
-a {
- outline: none !important;
- text-decoration: none !important;
 }
 
 #user-actions-form .btn {
@@ -100,7 +86,6 @@ a {
 }
 
 .side-navigation li {
- list-style: none;
  display: block !important;
  width: 100%;
 }
@@ -378,12 +363,6 @@ ul.pagination {
  width: 90%;
 }
 
-.side-navigation {
- margin-bottom: 10px;
- margin-top: 1px;
- padding-bottom: 59px;
-}
-
 .navigation-title {
  font-size: 11px;
  font-weight: normal;
@@ -395,7 +374,6 @@ ul.pagination {
 
 .side-navigation>li>a {
  color: #fff;
- border-radius: 0;
  display: block;
  padding: 6px 15px !important;
 }
@@ -447,7 +425,6 @@ ul.pagination {
 }
 
 .side-navigation .child-list {
- list-style: none;
  display: none;
  margin: 0;
  padding: 0 0 1px 0;
@@ -533,12 +510,6 @@ ul.pagination {
 
 .sidebar-collapsed .sidebar-left-info {
  padding: 0;
-}
-
-.nav>li {
- position: relative;
- display: block;
- width: 100%;
 }
 
 h5.left-nav-title {
@@ -1138,9 +1109,6 @@ a.dropdown-toggle.user-drop {
  border-color: rgba(255, 255, 255, .2);
 }
 /*----------------------*/
-.state-overview .green {
- color: #fff;
-}
 
 .state-overview .value h3 {
  font-size: 30px;
@@ -1163,9 +1131,6 @@ a.dropdown-toggle.user-drop {
  margin-top: 15px !important;
 }
 
-.state-overview .green {
- margin-bottom: 15px;
-}
 
 .state-overview .purple {
  background: #1fae66;
@@ -1429,8 +1394,9 @@ pre {
 	border-radius: 0;
 	color: white;
 	position: relative;
-	height: 31px;
+	height: 33px;
 }
+   
 
 .ui-datepicker th {
  color: #333;
@@ -1443,22 +1409,15 @@ pre {
  color: black;
  border-bottom: 0px;
  position: relative;
- top: 0;
  height: 29px;
  max-height: 29px;
-}
-
-.nav-stacked>li+li {
- margin-top: 0px;
-}
-
-ul.nav li {
- margin-bottom: 0 !important;
 }
 
 .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active, .nav-tabs > li.active, .nav-tabs > li.active, .nav-tabs > li.active {
 	border: 1px solid #1fae66 !important;
 	color: #212121;
+	border-bottom: unset !important;
+	border-top: 3px solid #1fae66 !important;
 }
 
 .grid-view .summary {
@@ -1956,7 +1915,6 @@ body, .theme-logo-bg {
  background: #f79b2c;
  color: #fff;
  font-size: 16px;
- border-radius: 0 !important;
  border: 0;
  padding: 10px 15px;
  line-height: 24px;
@@ -1972,20 +1930,9 @@ body, .theme-logo-bg {
 .ui-widget-header {
  border: none;
  background: #f1f1f1;
- color: #222222;
- font-weight: bold;
  border-bottom: 1px solid #ccc;
  border-bottom-left-radius: 0;
  border-bottom-right-radius: 0 !important;
-}
-
-.ui-corner-all, .ui-corner-top, .ui-corner-right,.ui-corner-left, .ui-corner-tr {
- border-top-right-radius: 0;
-}
-
-.ui-tabs .ui-tabs-nav .ui-tabs-anchor {
- border-radius: 0;
- top: 0px;
 }
 
 .multiple-delete {
@@ -2005,10 +1952,6 @@ body, .theme-logo-bg {
  vertical-align: middle;
 }
 
-.ui-tabs .ui-tabs-nav li, .nav-tabs li {
-	margin: 0px 2px 0 0;
-}
-
 .list-inline>li {
  vertical-align: top;
  display: inline-block;
@@ -2022,11 +1965,6 @@ body, .theme-logo-bg {
 
 .btn {
  color: #fff !important;
-}
-
-th a {
- color: #000 !important;
- white-space: nowrap;
 }
 
 .detail-view th {
@@ -2580,7 +2518,6 @@ div#team-grid-view ul li a {
  flex-wrap: wrap;
  padding-left: 0;
  margin-bottom: 0;
- list-style: none;
 }
 
 .ui-tabs-nav {
@@ -2588,13 +2525,12 @@ div#team-grid-view ul li a {
 }
 
 .nav-tabs li {
- position: relative;
  display: inherit;
  width: auto;
 }
 
 .task-index .nav-tabs li a, .project-index .nav-tabs li a {
- padding: 5px 10px;
+	padding: 8px 10px;
 }
 
 .well {
@@ -2738,11 +2674,6 @@ div#attendance-grid-view table td:last-child {
 
 .state-overview .col-sm-6:nth-child(3) a section.green {
  background-color: #1fae66 !important;
-}
-
-.nav-stacked>li+li {
- margin-top: 0 !important;
- margin-left: 0;
 }
 
 .monthly-tabs li a.active {
@@ -3083,9 +3014,6 @@ div#attendance-grid-view table td:last-child {
 	margin-left: 14px;
 	margin-top: 0 !important;
 }
-button {
-	height: 33px;
-}
-.ui-tabs-nav.ui-corner-all.ui-helper-reset li {
-	margin-bottom: 2px;
+.ui-tabs .ui-tabs-nav li.ui-tabs-active {
+    margin-bottom: 1px;
 }
