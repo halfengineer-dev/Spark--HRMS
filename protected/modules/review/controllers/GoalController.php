@@ -19,18 +19,17 @@ use app\components\filters\AccessRule;
 use app\models\User;
 use app\models\search\User as UserSearch;
 use app\modules\attendance\models\Event;
+use app\modules\employee\models\Package;
+use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
+use app\modules\review\models\ReviewForm;
 use app\modules\review\models\search\Feedback as FeedbackSearch;
 use app\modules\review\models\search\Goal as GoalSearch;
 use app\modules\review\models\search\My as MySearch;
 use Yii;
+use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\models\search\UserStatus;
-use app\modules\review\models\ReviewForm;
-use app\modules\employee\models\Package;
-use app\modules\review\models\Feedback;
-use yii\helpers\Url;
 
 /**
  * GoalController implements the CRUD actions for Goal model.
@@ -78,7 +77,8 @@ class GoalController extends TController
                             'package',
                             'complete',
                             'sync-rating',
-                            'hr-review'
+                            'hr-review',
+                            'export-pdf'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -675,6 +675,25 @@ class GoalController extends TController
     }
 
     /**
+     * Export Pdf a single Goal model
+     *
+     * @param integer $id
+     *
+     */
+    public function actionExportPdf($id)
+    {
+        $goal = $this->findModel($id);
+        $mpdf = new TPdfWriter();
+        $filename = Goal::convertToFilename($goal->title) . '.pdf';
+        $output = $this->renderPartial('export-pdf', [
+            'goal' => $goal
+        ]);
+        $mpdf->WriteHTML($output);
+        $mpdf->Output($filename, 'D');
+        exit();
+    }
+
+    /**
      * Renders the view to compare existing and revised package
      *
      * @param integer $id
@@ -944,6 +963,15 @@ class GoalController extends TController
                             ],
                             'visible' => User::hasDepartment("HR")
                         );
+                        $this->menu['export-pdf'] = [
+                            'label' => '<span class="glyphicon glyphicon-export"></span>',
+                            'title' => Yii::t('app', 'Export Pdf'),
+                            'url' => [
+                                'export-pdf',
+                                'id' => $model->id
+                            ],
+                            'visible' => User::isAdmin() || User::hasDepartment('HR') || User::hasRankGreaterThan(5000)
+                        ];
                         $this->menu['review'] = [
                             'label' => '<span class="glyphicon glyphicon-edit"></span> Review Report',
                             'title' => Yii::t('app', 'Review Report'),

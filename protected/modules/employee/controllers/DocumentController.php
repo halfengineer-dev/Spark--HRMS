@@ -23,7 +23,7 @@ use app\modules\employee\models\search\Document as DocumentSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\employee\models\Template;
+use app\modules\review\models\Goal;
 
 /**
  * DocumentController implements the CRUD actions for Document model.
@@ -205,6 +205,16 @@ class DocumentController extends TController
     public function actionExportPdf($id)
     {
         $model = $this->findModel($id);
+
+        $employee = $model->employee->user;
+
+        $goal = $employee->getMyReviewGoals()
+            ->andWhere([
+            'state_id' => Goal::STATE_DEFINED
+        ])
+            ->orderBy('id DESC')
+            ->one();
+
         $content = $model->content;
 
         $mpdf = new TPdfWriter([
@@ -218,6 +228,14 @@ class DocumentController extends TController
         ]);
 
         $mpdf->WriteHTML($content);
+        if (($model->type_id == 30) && $goal) {
+            $packageHtml = Yii::$app->view->render('@app/modules/review/views/goal/export-pdf', [
+                'goal' => $goal
+            ]);
+
+            $mpdf->AddPage();
+            $mpdf->WriteHTML($packageHtml);
+        }
         $mpdf->Output($model . '.pdf', 'D');
         exit();
     }
