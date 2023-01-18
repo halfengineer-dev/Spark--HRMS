@@ -46,6 +46,14 @@ if (! empty($menu))
                 }
             ],
             [
+                'attribute' => 'Event Diff.',
+                'label' => 'Event Diff.',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getEventDiff();
+                }
+            ],
+            [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,

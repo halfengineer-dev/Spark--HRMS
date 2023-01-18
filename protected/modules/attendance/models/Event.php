@@ -438,4 +438,22 @@ class Event extends \app\components\TActiveRecord
         ]);
         return $query;
     }
+
+    public function getEventDiff()
+    {
+        $event = $this->getPreviousEvents()
+            ->andWhere([
+            '<',
+            'id',
+            $this->id
+        ])
+            ->orderBy('id DESC')
+            ->one();
+
+        if (! empty($event)) {
+            $diff = strtotime($this->time) - strtotime($event->time);
+            \Yii::info($this->time . ' - ' . $event->time, ' This Time');
+            return \Yii::$app->formatter->asHours($diff);
+        }
+    }
 }
