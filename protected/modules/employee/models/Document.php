@@ -373,7 +373,7 @@ class Document extends \app\components\TActiveRecord
             'himself' => 'herself/himself',
             'ReferenceNumber' => 'Reference Code',
             'AdhaarCard' => 'Adhaar Card Number',
-            'cheque_no' => 'Bond Check No.'
+            'cheque_no' => 'Cheque No.'
         ];
     }
 
