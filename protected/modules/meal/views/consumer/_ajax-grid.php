@@ -1,7 +1,5 @@
 <?php
 use app\components\grid\TGridView;
-use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -10,12 +8,6 @@ use yii\widgets\Pjax;
  * @var app\modules\meal\models\search\Consumer $searchModel
  */
 
-?>
-<?php
-if (! empty($menu))
-    echo Html::a($menu['label'], $menu['url'], [
-        'class' => ' btn btn-success pull-right'
-    ]);
 ?>
 <?php Pjax::begin(['id'=>'consumer-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php

@@ -11,19 +11,19 @@
  */
 namespace app\modules\meal\controllers;
 
-use Yii;
-use app\modules\meal\models\Consumer;
-use app\modules\meal\models\search\Consumer as ConsumerSearch;
-use app\components\TController;
-use yii\web\NotFoundHttpException;
-use app\models\User;
-use yii\web\HttpException;
 use app\components\TActiveForm;
-use app\modules\meal\models\Record;
+use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use app\modules\attendance\models\Record as AttendanceRecord;
+use app\models\User;
 use app\models\search\User as UserSearch;
+use app\modules\attendance\models\Record as AttendanceRecord;
+use app\modules\meal\models\Consumer;
+use app\modules\meal\models\Record;
+use app\modules\meal\models\search\Consumer as ConsumerSearch;
+use Yii;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * ConsumerController implements the CRUD actions for Consumer model.
@@ -153,6 +153,7 @@ class ConsumerController extends TController
             if (is_null($project)) {
                 throw new NotFoundHttpException('The requested record does not exist.');
             }
+            $searchModel->record_id = $id;
         }
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
@@ -174,6 +175,7 @@ class ConsumerController extends TController
 
     /**
      * Renders the Non-Consumers list
+     *
      * @param integer $id
      * @return string
      */
@@ -346,6 +348,19 @@ class ConsumerController extends TController
                 break;
 
             case 'list':
+                {
+                    if (isset($model->record_id)) {
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'Add'),
+                            'url' => [
+                                'add',
+                                'id' => $model->record_id
+                            ]
+                        ];
+                    }
+                }
+                break;
             case 'index':
                 {
                     $this->menu['add'] = [
