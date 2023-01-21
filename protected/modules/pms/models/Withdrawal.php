@@ -499,7 +499,44 @@ class Withdrawal extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        return parent::afterSave($insert, $changedAttributes);
+        parent::afterSave($insert, $changedAttributes);
+        if ($insert) {
+            EmailQueue::add([
+                'model' => $this,
+                'to' => 'hr-finance@toxsltech.com',
+                'subject' => 'New : ' . $this->getSubject(),
+                'html' => 'New Withdrawal'
+            ]);
+            return;
+        }
+
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_RECIEVED:
+                case self::STATE_CANCELLED:
+                    EmailQueue::add([
+                        'model' => $this,
+                        'to' => $this->createdBy->email,
+                        'subject' => $this->getSubject(),
+                        'html' => $this->getBodyContent($old_state)
+                    ]);
+
+                    break;
+            }
+        }
+    }
+
+    public function getSubject()
+    {
+        $subject = 'Withdrawal-' . $this->id . ' :State Changed to ' . $this->getState();
+        return $subject;
+    }
+
+    public function getBodyContent($old_state)
+    {
+        return ' State Changed from :  ' . $this->getStateOptions()[$old_state] . ' to : ' . $this->getStateOptions()[$this->state_id];
     }
 
     public function getExchangedAmount()
