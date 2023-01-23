@@ -28,7 +28,7 @@ echo $form->errorSummary($model);
   </div>
 
 	<div class="col-md-6">
-	<?php echo $form->field($model, 'full_name')->textInput(['maxlength' => 128]) ?>
+	<?php //echo $form->field($model, 'full_name')->textInput(['maxlength' => 128]) ?>
 	 <?php echo $form->field($model, 'designation_id')->dropDownList($model->getDesignationOptions(), ['prompt' => '']) ?>
 	
 	 <?php
