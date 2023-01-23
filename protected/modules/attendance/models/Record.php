@@ -257,6 +257,7 @@ class Record extends \app\components\TActiveRecord
             }
         }
         if (empty($this->roaster_id)) {
+
             if ($this->user->profile->getCurrentRoaster()) {
                 $this->roaster_id = $this->user->profile->getCurrentRoaster()->id;
             }
@@ -1637,7 +1638,7 @@ class Record extends \app\components\TActiveRecord
                     return "J";
             }
 
-            if ($profile->exit_date != "0000-00-00") {
+            if ($profile->exit_date != null && $profile->exit_date != "0000-00-00") {
                 $exit_month_year = date('Y-m', strtotime($profile->exit_date));
                 if ($exit_month_year == $month_year && $date > $profile->exit_date)
                     return "E";
