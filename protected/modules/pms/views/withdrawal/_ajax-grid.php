@@ -37,7 +37,7 @@ if (! empty($menu))
                 'attribute' => 'amount',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getExchangedAmount(). 'USD';
+                    return $data->getExchangedAmount() ;
                 }
             ],
             /* 'transaction',*/
