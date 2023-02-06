@@ -36,6 +36,7 @@
                          'id',
                          /*'title',*/
                          'legal_name',
+                         'iban',
                         // 'logo_file',
                          'address',
                         // 'country',
