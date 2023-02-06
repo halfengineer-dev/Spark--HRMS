@@ -35,6 +35,7 @@ use yii\widgets\Pjax;
             ],
             'title',
             'legal_name',
+            'iban',
             /* 'address',*/
             /* 'country',*/
             [
