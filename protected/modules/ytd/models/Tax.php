@@ -746,11 +746,26 @@ class Tax extends \app\components\TActiveRecord
             $strtDate,
             $endDate
         ]);
+        
+        $last_salary_month = date('Y-m');
+        if ($paid_salaries->count() != 0) {
+            $last_salary_month = $paid_salaries->orderBy('id DESC')->one()->month;
+            $month_diff = date_diff(date_create($endDate), date_create($last_salary_month));
+            
+            if ($month_diff->d == 28) {
+                $no_of_months = $month_diff->m + 1;
+            } else {
+                $no_of_months = $month_diff->m;
+            }
+        } else {
+            $no_of_months = 0;
+        }
 
         $data['start'] = $strtDate;
         $data['end'] = $endDate;
         $data['query'] = $paid_salaries;
         $data['no_of_months'] = $paid_salaries->count();
+        $data['last_salary_month'] = $last_salary_month;
         return $data;
     }
 
