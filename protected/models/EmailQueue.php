@@ -36,7 +36,13 @@ class EmailQueue extends SmtpEmailQueue
         $found3 = Client::findByEmail($to);
         $found4 = Profile::findByEmail($to);
 
-        self::log("$found1 :$found2 :$found3:$found4 ");
+        self::log("$found1 :$found2 :$found3 :$found4 ");
+
+        if (in_array($to, [
+            'support@jiwebtech.com'
+        ])) {
+            return parent::unsubscribeCheck($to);
+        }
         // if not group or client then must be user
         if ($found2 == null && $found3 == null && $found4 == null) {
 
