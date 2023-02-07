@@ -48,7 +48,11 @@ class Permission extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) 'Permission-' . $this->id . ':' . $this->title . ' [' . $this->getPriority() . '] ' . '  [' . date('Y-m-d', strtotime($this->planned_end_date)) . '] ';
+        $str = (string) 'Permission-' . $this->id . ':' . $this->title . ' [' . $this->getPriority() . '] ';
+        if ($this->planned_end_date) {
+            $str .= '  [' . date('Y-m-d', strtotime($this->planned_end_date)) . '] ';
+        }
+        return $str;
     }
 
     public static function getHelpdeskOptions()
