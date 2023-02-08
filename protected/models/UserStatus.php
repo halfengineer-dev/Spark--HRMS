@@ -280,11 +280,11 @@ class UserStatus extends \app\components\TActiveRecord
                     'final_time'
                 ],
                 'validateExtraWork'
-            ], */
+            ], 
             [
                 'work_pending',
                 'app\components\validators\TKeywordValidator'
-            ],
+            ],*/
             [
                 [
                     'created_by_id'
