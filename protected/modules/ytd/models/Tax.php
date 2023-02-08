@@ -746,12 +746,12 @@ class Tax extends \app\components\TActiveRecord
             $strtDate,
             $endDate
         ]);
-        
+
         $last_salary_month = date('Y-m');
         if ($paid_salaries->count() != 0) {
             $last_salary_month = $paid_salaries->orderBy('id DESC')->one()->month;
             $month_diff = date_diff(date_create($endDate), date_create($last_salary_month));
-            
+
             if ($month_diff->d == 28) {
                 $no_of_months = $month_diff->m + 1;
             } else {
@@ -860,8 +860,11 @@ class Tax extends \app\components\TActiveRecord
 
     public static function getSalaryGross($salary_sheet)
     {
-        $gross = $salary_sheet->basic + $salary_sheet->hra + $salary_sheet->special_allowance;
-        $gross += $salary_sheet->conveyance_allowance + $salary_sheet->medical + $salary_sheet->other_reimbursement;
+        $gross = 0;
+        if ($salary_sheet) {
+            $gross = $salary_sheet->basic + $salary_sheet->hra + $salary_sheet->special_allowance;
+            $gross += $salary_sheet->conveyance_allowance + $salary_sheet->medical + $salary_sheet->other_reimbursement;
+        }
         return $gross;
     }
 
