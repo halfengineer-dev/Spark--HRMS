@@ -1313,7 +1313,7 @@ class Record extends \app\components\TActiveRecord
 
         if ($lastUserStatus != null) {
             // lets use work time for attendance
-            self::log(' lastUserStatus == false :' . $lastUserStatus->final_time);
+            self::log(' lastUserStatus -> final_time :' . $lastUserStatus->final_time);
             $total_time = (int) $lastUserStatus->final_time;
         }
 
