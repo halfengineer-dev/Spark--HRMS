@@ -197,9 +197,14 @@ class Milestone extends \app\components\TActiveRecord
                 'string',
                 'max' => 128
             ],
+
             [
-                'estimated_time',
-                'validateTime'
+                [
+                    'estimated_time'
+                ],
+                'integer',
+                'max' => 900,
+                'max' => 10
             ],
             [
                 [
@@ -826,21 +831,6 @@ class Milestone extends \app\components\TActiveRecord
             $this->code
         ])
             ->orderBy('code DESC');
-    }
-
-    public function validateTime($attribute, $params)
-    {
-        $valid = true;
-
-        if (is_numeric($this->estimated_time)) {
-
-            if ($this->estimated_time < 0 || $this->estimated_time > 500) {
-                $valid = false;
-                $this->addError('estimated_time', 'Estimate time should be between 0 - 500');
-            }
-        }
-
-        return $valid;
     }
 
     protected function processFeed($insert, $changedAttributes)
