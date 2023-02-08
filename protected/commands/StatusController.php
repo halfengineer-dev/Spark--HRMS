@@ -172,7 +172,7 @@ class StatusController extends TConsoleController
                 continue;
             }
             if ($lastUserStatus->state_id != UserStatus::STATE_APPROVED) {
-                self::log(' User Status work_time: ' . $lastUserStatus->getWorkTime());
+                self::log($lastUserStatus . ' User Status work_time: ' . $lastUserStatus->getWorkTime());
                 if ($lastUserStatus->areAllProjectStatusApproved() && $lastUserStatus->work_time >= (8.5 * 3600)) {
                     $lastUserStatus->state_id = UserStatus::STATE_APPROVED;
 
