@@ -136,7 +136,7 @@ class StatusController extends TConsoleController
             User::ROLE_ADMIN
         ]);
 
-        self::log(__FUNCTION__ . ' adding  User Status for ' . $query->count());
+        self::log($date . ' : adding  User Status for ' . $query->count());
 
         foreach ($query->each() as $user) {
             $lastUserStatus = $user->getUserStatuses()
@@ -154,8 +154,8 @@ class StatusController extends TConsoleController
                 $model->extra_time = 0;
                 $model->state_id = UserStatus::STATE_SUBMITTED;
 
-                $model->work_done = $date ."NONE";
-                $model->work_pending = $date ."NONE";
+                $model->work_done = $date . "NONE";
+                $model->work_pending = $date . "NONE";
                 $model->work_time = 0;
 
                 $model->work_time += $model->todayTaskTime();
