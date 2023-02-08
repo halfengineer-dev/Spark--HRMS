@@ -768,26 +768,18 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getSalaryPackages($month_year) // 2022-06
     {
-        $exp = explode('-', $month_year);
-        $year = $exp[0];
-        $month = $exp[1];
         return $this->getActivePackages()
             ->onCondition([
             'AND',
             [
-                '=',
-                'DATE_FORMAT(effective_from_date,"%Y")',
-                $year
-            ],
-            [
                 '<=',
-                'DATE_FORMAT(effective_from_date,"%m")',
-                $month
+                'DATE_FORMAT(effective_from_date,"%Y-%m")',
+                $month_year
             ],
 
             [
                 '>=',
-                'DATE_FORMAT(lock_date, "%Y-%m")',
+                'DATE_FORMAT(next_review_date, "%Y-%m")',
                 $month_year
             ]
         ])
