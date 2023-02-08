@@ -55,6 +55,7 @@ class StatusController extends TConsoleController
                 }
                 $dayStatus->save();
             }
+            // Record::statusAttendance($dayStatus);
         }
 
         return true;
@@ -144,7 +145,8 @@ class StatusController extends TConsoleController
                 'date' => $date
             ])
                 ->one();
-            if ($lastUserStatus == null) {
+            $attendance = $user->getAttendanceRecord($date);
+            if ($lastUserStatus == null && Record::isWorking($date) && $attendance->state_id != Record::STATE_ABSENT) {
 
                 $model = new UserStatus();
                 $model->loadDefaultValues();
@@ -154,8 +156,8 @@ class StatusController extends TConsoleController
                 $model->extra_time = 0;
                 $model->state_id = UserStatus::STATE_SUBMITTED;
 
-                $model->work_done = $date . "NONE";
-                $model->work_pending = $date . "NONE";
+                $model->work_done = $date . " NONE";
+                $model->work_pending = $date . " NONE";
                 $model->work_time = 0;
 
                 $model->work_time += $model->todayTaskTime();
