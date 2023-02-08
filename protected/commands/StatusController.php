@@ -127,7 +127,7 @@ class StatusController extends TConsoleController
     public function actionAutoStatusAttendance($date = null)
     {
         if ($date == null) {
-            $date = date('Y-m-d', strtotime('-2 day'));
+            $date = date('Y-m-d', strtotime('-1 day'));
         }
 
         $query = User::findActive();
