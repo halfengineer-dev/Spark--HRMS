@@ -255,7 +255,7 @@ class UserStatus extends \app\components\TActiveRecord
                 'string',
                 'max' => 1000
             ],
-            [
+            /*[
                 [
                     'work_pending'
                 ],
@@ -265,7 +265,7 @@ class UserStatus extends \app\components\TActiveRecord
                     'work_pending',
                     'created_by_id'
                 ]
-            ],
+            ],*/
             [
                 [
 
