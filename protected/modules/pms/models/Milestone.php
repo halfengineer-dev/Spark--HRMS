@@ -204,7 +204,7 @@ class Milestone extends \app\components\TActiveRecord
                 ],
                 'integer',
                 'max' => 900,
-                'max' => 10
+                'min' => 10
             ],
             [
                 [
