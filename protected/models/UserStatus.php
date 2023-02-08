@@ -1020,16 +1020,20 @@ class UserStatus extends \app\components\TActiveRecord
         return true;
     }
 
-    public function getTotalTime($unformatted = false)
+    public function getAttendanceRecord()
     {
-        $record = Record::find()->where([
+        return Record::find()->where([
             'day' => $this->date,
             'user_id' => $this->created_by_id
         ])
             ->cache()
             ->one();
+    }
 
-        // self::logQuery($record);
+    public function getTotalTime($unformatted = false)
+    {
+        $record = $this->getAttendanceRecord();
+
         if ($record) {
             if ($unformatted) {
                 return $record->total_time;
