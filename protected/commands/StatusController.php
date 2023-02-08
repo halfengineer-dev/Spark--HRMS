@@ -154,10 +154,9 @@ class StatusController extends TConsoleController
                 $model->extra_time = 0;
                 $model->state_id = UserStatus::STATE_SUBMITTED;
 
-                $model->work_done = "";
-                $model->work_pending = "";
+                $model->work_done = $date ."NONE";
+                $model->work_pending = $date ."NONE";
                 $model->work_time = 0;
-                $model->work_pending = $date . ' None';
 
                 $model->work_time += $model->todayTaskTime();
                 $model->work_time += $model->todayTicketTime();
