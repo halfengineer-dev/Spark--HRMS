@@ -218,8 +218,8 @@ class MilestoneController extends TController
         }
 
         if ($model->load($post)) {
-            if ($model->estimated_time > 500) {
-                $model->addError('estimated_time', 'Estimated Time can not be greater than 500');
+            if ($model->estimated_time > 900) {
+                $model->addError('estimated_time', 'Estimated Time can not be greater than 900');
             }
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
