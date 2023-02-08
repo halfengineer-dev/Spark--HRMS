@@ -1309,7 +1309,7 @@ class Record extends \app\components\TActiveRecord
 
         $total_time = (int) $this->total_time;
 
-        $lastUserStatus = $this->getUserStatus();
+        $lastUserStatus = $this->getUserStatus()->one();
 
         if ($lastUserStatus != null) {
             // lets use work time for attendance
