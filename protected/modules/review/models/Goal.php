@@ -1529,23 +1529,25 @@ class Goal extends \app\components\TActiveRecord
 
     public static function updateEndDate($date = null)
     {
-        $start = strtotime($date);
-        $end = strtotime('+ 1 year -1 day', $start);
-        $m = date('n', $end);
+        if (!empty($date)) {
+            $start = strtotime($date);
+            $end = strtotime('+ 1 year -1 day', $start);
+            $m = date('n', $end);
 
-        $offset = $m % 3;
+            $offset = $m % 3;
 
-        if ($offset == 1) {
-            $offset = - 1;
-        } elseif ($offset == 2) {
-            $offset = 1;
+            if ($offset == 1) {
+                $offset = - 1;
+            } elseif ($offset == 2) {
+                $offset = 1;
+            }
+
+            self::log($m . ': m => offset: ' . $offset);
+
+            $quaterEnd = strtotime("last day of {$offset} month midnight", $end);
+            $end_date = date('Y-m-d', $quaterEnd);
+            // VarDumper::dump($this);
+            return $end_date;
         }
-
-        self::log($m . ': m => offset: ' . $offset);
-
-        $quaterEnd = strtotime("last day of {$offset} month midnight", $end);
-        $end_date = date('Y-m-d', $quaterEnd);
-        // VarDumper::dump($this);
-        return $end_date;
     }
 }
