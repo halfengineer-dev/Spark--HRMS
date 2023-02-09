@@ -1363,7 +1363,7 @@ class Request extends \app\components\TActiveRecord
         return Yii::$app->formatter->asHours($this->actual_time);
     }
 
-    public static function cleanup()
+    public static function cleanupTimers()
     {
         $query = Request::find()->where([
             'not in',
