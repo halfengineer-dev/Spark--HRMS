@@ -1362,4 +1362,28 @@ class Request extends \app\components\TActiveRecord
 
         return Yii::$app->formatter->asHours($this->actual_time);
     }
+
+    public static function cleanup()
+    {
+        $query = Request::find()->where([
+            'not in',
+            'state_id',
+            [
+                Request::STATE_CLOSED,
+                Request::STATE_COMPLETED
+            ]
+        ]);
+
+        self::log('Request count() :' . $query->count());
+
+        foreach ($query->each() as $request) {
+
+            Timer::deleteRelatedAll([
+                'request_id' => $request->id
+            ]);
+            Issue::deleteRelatedAll([
+                'test_request_id' => $request->id
+            ]);
+        }
+    }
 }

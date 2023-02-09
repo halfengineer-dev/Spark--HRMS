@@ -144,6 +144,7 @@ class TimerController extends TConsoleController
             $timer->delete();
             self::log($timer . ' :deleted  :');
         }
+        Request::cleanup();
     }
 
     public function actionStopWhenOut()

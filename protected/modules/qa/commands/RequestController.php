@@ -23,8 +23,7 @@ class RequestController extends TConsoleController
 
         $query = Request::find()->where([
             'DATE(update_time)' => $date
-        ])
-            ->andWhere([
+        ])->andWhere([
             'NOT IN',
             'state_id',
             [
@@ -46,7 +45,7 @@ class RequestController extends TConsoleController
                 Request::STATE_INREVIEW
             ]
         ]);
-      
+
         $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/report.php', [
             'query' => $query,
             'queryCompleted' => $queryCompleted
@@ -92,8 +91,7 @@ class RequestController extends TConsoleController
             null
         ]);
 
-        echo $query->count();
-
+        self::log('count() :' . $query->count());
         foreach ($query->each() as $request) {
             $request->planned_start_date = $request->start_date;
             $request->planned_end_date = $request->end_date;
@@ -101,6 +99,11 @@ class RequestController extends TConsoleController
                 self::log('Update  Task  Start date ' . $request->id);
             }
         }
+    }
+
+    public function actionCleanup()
+    {
+        Request::cleanup();
     }
 }
 
