@@ -9,8 +9,11 @@ use app\modules\pms\models\Invoice;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\Task;
+use app\modules\qa\models\Timer as QATimer;
 use app\modules\pms\models\Timer;
 use app\modules\pms\models\Project;
+use app\modules\qa\models\Request;
+use app\modules\qa\models\Issue;
 
 class TimerController extends TConsoleController
 {
@@ -108,6 +111,9 @@ class TimerController extends TConsoleController
         }
     }
 
+    /**
+     * Clear Task Timer , QA Timer and QA Issues when project marked as completed and failed
+     */
     public function actionCleanup()
     {
         $queryProject = Project::find()->alias('p')->where([
@@ -132,7 +138,7 @@ class TimerController extends TConsoleController
         self::log('timers closed : ' . $query->count());
 
         $query->orderBy('t.id ASC');
-        $query->limit(100);
+        $query->limit(1000);
 
         foreach ($query->each() as $timer) {
             $timer->delete();
