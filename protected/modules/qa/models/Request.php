@@ -715,9 +715,11 @@ class Request extends \app\components\TActiveRecord
                     break;
                 case self::STATE_COMPLETED:
                     $this->mailSendToAdmin($sub, $content);
+                    $this->deleteTimers();
                     break;
                 case self::STATE_CLOSED:
                     $this->mailSendToAdmin($sub, $content);
+                    $this->deleteTimers();
                     break;
             }
         }
@@ -1378,12 +1380,17 @@ class Request extends \app\components\TActiveRecord
 
         foreach ($query->each() as $request) {
 
-            Timer::deleteRelatedAll([
-                'request_id' => $request->id
-            ]);
-            Issue::deleteRelatedAll([
-                'test_request_id' => $request->id
-            ]);
+            $request->deleteTimers();
         }
+    }
+
+    public function deleteTimers()
+    {
+        Timer::deleteRelatedAll([
+            'request_id' => $this->id
+        ]);
+        Issue::deleteRelatedAll([
+            'test_request_id' => $this->id
+        ]);
     }
 }

@@ -1614,21 +1614,7 @@ class Project extends \app\components\TActiveRecord
             $model->save();
 
             // QA Timer delete
-            $timers = $model->getTimers();
-            $timers->orderBy('id ASC');
-            $timers->limit(1000);
-            foreach ($timers->each() as $timer) {
-                $timer->delete();
-                self::log($timer . ' :QA timer deleted  :');
-            }
-            // QA Issues delete
-            $issues = $model->getIssues();
-            $issues->orderBy('id ASC');
-            $issues->limit(1000);
-            foreach ($issues->each() as $issue) {
-                $issue->delete();
-                self::log($issue . ' :QA issue deleted  :');
-            }
+            $model->deleteTimers();
         }
     }
 
