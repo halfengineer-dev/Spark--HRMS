@@ -1366,7 +1366,7 @@ class Request extends \app\components\TActiveRecord
     public static function cleanupTimers()
     {
         $query = Request::find()->where([
-            'not in',
+            'in',
             'state_id',
             [
                 Request::STATE_CLOSED,
