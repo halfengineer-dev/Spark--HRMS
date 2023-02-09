@@ -26,6 +26,7 @@ use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use app\modules\qa\models\Issue;
 use app\modules\gitlab\models\Commit;
+use app\modules\qa\models\Timer;
 
 /**
  * This is the model class for table "tbl_pms_project".
@@ -1611,6 +1612,23 @@ class Project extends \app\components\TActiveRecord
         foreach ($query->each() as $model) {
             $model->state_id = TestRequest::STATE_REJECTED;
             $model->save();
+
+            // QA Timer delete
+            $timers = $model->getTimers();
+            $timers->orderBy('id ASC');
+            $timers->limit(1000);
+            foreach ($timers->each() as $timer) {
+                $timer->delete();
+                self::log($timer . ' :QA timer deleted  :');
+            }
+            // QA Issues delete
+            $issues = $model->getIssues();
+            $issues->orderBy('id ASC');
+            $issues->limit(1000);
+            foreach ($issues->each() as $issue) {
+                $issue->delete();
+                self::log($issue . ' :QA issue deleted  :');
+            }
         }
     }
 

@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_type` (
   `state_id` int(11) NOT NULL,
   `created_on` datetime DEFAULT NULL,  
   PRIMARY KEY (`id`),
-  INDEX(`title`)
+  INDEX(`title`),
+  INDEX(`state_id`),
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -36,6 +37,9 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_test_case` (
   `created_on` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
   INDEX(`title`),
+  INDEX(`state_id`),
+  INDEX(`platform_id`),
+  INDEX(`priority_id`),
   KEY `fk_qa_test_case_type_id` (`type_id`),
   KEY `fk_qa_test_case_create_user` (`created_by_id`),
   CONSTRAINT `fk_qa_test_case_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
@@ -56,6 +60,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_test_case_type` (
   `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
   INDEX(`title`),
+  INDEX(`state_id`),
   KEY `fk_qa_test_case_type_create_user` (`created_by_id`),
   CONSTRAINT `fk_qa_test_case_type_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -76,6 +81,8 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_device` (
   `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
   INDEX(`title`),
+  INDEX(`state_id`),
+  INDEX(`platform_id`),
   KEY `fk_qa_device_create_user` (`created_by_id`),
   CONSTRAINT `fk_qa_device_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -94,6 +101,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_module` (
   `created_on` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
   INDEX(`title`),
+  INDEX(`state_id`),
   KEY `fk_qa_module_create_user` (`created_by_id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -113,6 +121,8 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_test_plan` (
   `created_on` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
   INDEX(`title`),
+  INDEX(`platform_id`),
+  INDEX(`state_id`),
   KEY `fk_qa_test_plan_create_user` (`created_by_id`),
   CONSTRAINT `fk_qa_test_plan_create_user` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -173,6 +183,8 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_result` (
   `created_by_id` int(11) DEFAULT NULL,
   `created_on` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
+  INDEX(`state_id`),
+  INDEX(`test_request_id`),
   KEY `fk_qa_result_case` (`test_case_id`),
   KEY `fk_qa_result_user` (`created_by_id`),
 
@@ -194,6 +206,8 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_timer` (
   `stopped_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
+ INDEX(`state_id`),
+ INDEX(`request_id`),
   KEY `fk_qa_timer_request` (`request_id`),
   CONSTRAINT `fk_qa_timer_request` FOREIGN KEY (`request_id`) REFERENCES `tbl_qa_request` (`id`),
   KEY `fk_qa_timer_created_by_id` (`created_by_id`),
@@ -218,6 +232,8 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_issue` (
   `created_by_id` int(11) DEFAULT NULL,
   `created_on` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
+  INDEX(`state_id`),
+  INDEX(`test_request_id`),
   KEY `fk_qa_issue_request` (`test_request_id`),
   KEY `fk_qa_issue_user` (`created_by_id`),
 
