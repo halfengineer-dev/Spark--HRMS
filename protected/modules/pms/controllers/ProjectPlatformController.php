@@ -229,7 +229,7 @@ class ProjectPlatformController extends TController
     {
         $model = $this->findModel($id);
 
-        if (! User::isAdmin() && $model->state_id == ProjectPlatform::STATE_ACTIVE) {
+        if (! User::hasRankGreaterThan(9000) && $model->state_id == ProjectPlatform::STATE_ACTIVE) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
         $post = \yii::$app->request->post();
