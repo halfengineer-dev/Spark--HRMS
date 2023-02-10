@@ -1389,6 +1389,7 @@ class Request extends \app\components\TActiveRecord
         self::log('Request count() :' . $query->count());
 
         foreach ($query->each() as $request) {
+            self::log('checking  :' . $request);
             if (! in_array($request->state_id, [
                 Request::STATE_CLOSED,
                 Request::STATE_COMPLETED
