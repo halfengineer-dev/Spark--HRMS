@@ -1365,22 +1365,40 @@ class Request extends \app\components\TActiveRecord
         return Yii::$app->formatter->asHours($this->actual_time);
     }
 
-    public static function cleanupTimers()
+    public static function cleanupTimers($closedProjectsQuery = null)
     {
-        $query = Request::find()->where([
-            'in',
-            'state_id',
-            [
-                Request::STATE_CLOSED,
-                Request::STATE_COMPLETED
-            ]
-        ]);
+        $query = Request::find();
+
+        if ($closedProjectsQuery && $closedProjectsQuery->count() > 0) {
+            $query->where([
+                'in',
+                'project_id',
+                $closedProjectsQuery
+            ]);
+        } else {
+            $query->where([
+                'in',
+                'state_id',
+                [
+                    Request::STATE_CLOSED,
+                    Request::STATE_COMPLETED
+                ]
+            ]);
+        }
 
         self::log('Request count() :' . $query->count());
 
         foreach ($query->each() as $request) {
+            if (! in_array($request->state_id, [
+                Request::STATE_CLOSED,
+                Request::STATE_COMPLETED
+            ])) {
+                $request->state_id = Request::STATE_CLOSED;
+                $request->save();
+            } else {
 
-            $request->deleteTimers();
+                $request->deleteTimers();
+            }
         }
     }
 

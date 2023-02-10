@@ -1613,8 +1613,6 @@ class Project extends \app\components\TActiveRecord
             $model->state_id = TestRequest::STATE_REJECTED;
             $model->save();
 
-            // QA Timer delete
-            $model->deleteTimers();
         }
     }
 
