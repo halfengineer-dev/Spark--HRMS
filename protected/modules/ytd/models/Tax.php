@@ -862,8 +862,14 @@ class Tax extends \app\components\TActiveRecord
     {
         $gross = 0;
         if ($salary_sheet) {
-            $gross = $salary_sheet->basic + $salary_sheet->hra + $salary_sheet->special_allowance;
-            $gross += $salary_sheet->conveyance_allowance + $salary_sheet->medical + $salary_sheet->other_reimbursement;
+            $basic = (! empty($salary_sheet->basic)) ? $salary_sheet->basic : 0;
+            $hra = (! empty($salary_sheet->hra)) ? $salary_sheet->hra : 0;
+            $special_allowance = (! empty($salary_sheet->special_allowance)) ? $salary_sheet->special_allowance : 0;
+            $conveyance_allowance = (! empty($salary_sheet->conveyance_allowance)) ? $salary_sheet->conveyance_allowance : 0;
+            $medical = (! empty($salary_sheet->medical)) ? $salary_sheet->medical : 0;
+            $other_reimbursement = (! empty($salary_sheet->other_reimbursement)) ? $salary_sheet->other_reimbursement : 0;
+            $gross = $basic + $hra + $special_allowance;
+            $gross += $conveyance_allowance + $medical + $other_reimbursement;
         }
         return $gross;
     }
