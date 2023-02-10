@@ -70,7 +70,7 @@ echo \app\components\TDetailView::widget([
         [
             'attribute' => 'state_id',
             'format' => 'raw',
-            'value' => $package->getStateBadge()
+            'value' => ($package) ? $package->getStateBadge() : ''
         ],
         [
             'attribute' => 'employee_id',
@@ -132,7 +132,7 @@ echo \app\components\TDetailView::widget([
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
-                'value' => $revised_package->getStateBadge()
+                'value' =>  ($revised_package) ? $revised_package->getStateBadge() : ''
             ],
             [
                 'attribute' => 'employee_id',
