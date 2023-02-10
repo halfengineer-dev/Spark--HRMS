@@ -59,7 +59,7 @@ use yii\helpers\Html;
 		<p>
 			<strong>Basic Pay : </strong><?=$model->basic?></p>
 		<p>
-			<strong>Job Tenure : </strong> <?="$model->duration Year"?></p>
+			<strong>Job Tenure : </strong> <?=$model->duration?> Years</p>
 		<p>
 			<strong>Calculation : </strong> <?="($model->basic * $model->duration * 15) / 26"?></p>
 	</div>
