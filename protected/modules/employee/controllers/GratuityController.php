@@ -216,6 +216,10 @@ class GratuityController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        
+        $model->duration = $model->getDuration();
+        $model->amount = $model->getAmount();
+        
         if ($model->load($post)) {
 
             $model->duration = $model->getDuration();
