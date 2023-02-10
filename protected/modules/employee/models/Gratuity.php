@@ -539,6 +539,9 @@ class Gratuity extends \app\components\TActiveRecord
         $salarySheet->gratuity = $this->amount;
         $salarySheet->state_id = 1;
         $salarySheet->ctc = 0;
+        $salarySheet->paid_days = 1;
+        $salarySheet->total_days = 1;
+
         $salarySheet->basic = 0;
         $salarySheet->month = $month;
         if (! $salarySheet->save()) {
