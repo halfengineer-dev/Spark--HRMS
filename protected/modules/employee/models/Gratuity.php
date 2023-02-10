@@ -577,19 +577,19 @@ class Gratuity extends \app\components\TActiveRecord
             $package = $this->employee->currentPackage;
             if ($package) {
                 $this->basic = $package->basic;
-                $amount = round(($package->basic * $this->duration * 15) / 26);
+                $amount = floor(($package->basic * $this->duration * 15) / 26);
                 return $amount;
             }
         }
         return 0;
     }
 
-    public function getduration()
+    public function getDuration()
     {
         $d1 = new \DateTime($this->from_date);
         $d2 = new \DateTime($this->to_date);
         $diff = $d1->diff($d2);
-        $duration = round((($diff->y * 12) + ($diff->m)) / 12);
+        $duration = floor((($diff->y * 12) + ($diff->m)) / 12);
         return $duration;
     }
 }
