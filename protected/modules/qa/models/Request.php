@@ -1395,11 +1395,12 @@ class Request extends \app\components\TActiveRecord
                 Request::STATE_COMPLETED
             ])) {
                 $request->state_id = Request::STATE_CLOSED;
-                $request->save();
-            } else {
-
-                $request->deleteTimers();
+                $request->updateAttributes([
+                    'state_id'
+                ]);
             }
+
+            $request->deleteTimers();
         }
     }
 
