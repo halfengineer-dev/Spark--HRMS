@@ -589,7 +589,7 @@ class Gratuity extends \app\components\TActiveRecord
         $d1 = new \DateTime($this->from_date);
         $d2 = new \DateTime($this->to_date);
         $diff = $d1->diff($d2);
-        $duration = floor((($diff->y * 12) + ($diff->m)) / 12);
+        $duration = round((($diff->y * 12) + ($diff->m)) / 12);
         return $duration;
     }
 }
