@@ -58,7 +58,7 @@ class GratuityController extends TController
                             'clone',
                             'ajax',
                             'mass',
-                            'process-gratuity'
+                            'process'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -96,7 +96,7 @@ class GratuityController extends TController
         ]);
     }
 
-    public function actionProcessGratuity($id)
+    public function actionProcess($id)
     {
         $model = $this->findModel($id);
         if ($model->state_id != Gratuity::STATE_APPROVED) {
@@ -149,10 +149,10 @@ class GratuityController extends TController
             'created_by_id' => User::class,
             'employee_id' => Profile::class
         ]);
-        $post = \yii::$app->request->post();
+
         $model->to_date = date('Y-m-d');
         $latsGratuity = $model->lastGratuity();
-        $model->from_date = ! empty($latsGratuity) ? $latsGratuity->paid_on : date('Y-m-d', strtotime($profile->created_on));
+        $model->from_date = ! empty($latsGratuity) ? $latsGratuity->paid_on : date('Y-m-d', strtotime($profile->joining_date));
         if (! empty($profile->exit_date)) {
             $model->to_date = date('Y-m-d', strtotime($profile->exit_date));
         }
@@ -181,7 +181,7 @@ class GratuityController extends TController
         }
         $model->duration = $model->getDuration();
         $model->amount = $model->getAmount();
-
+        $post = \yii::$app->request->post();
         if ($model->load($post)) {
             $model->duration = $model->getDuration();
             $model->amount = $model->getAmount();
@@ -216,10 +216,10 @@ class GratuityController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        
+
         $model->duration = $model->getDuration();
         $model->amount = $model->getAmount();
-        
+
         if ($model->load($post)) {
 
             $model->duration = $model->getDuration();
@@ -406,10 +406,10 @@ class GratuityController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['gratuity'] = [
-                            'label' => '<span class="glyphicon glyphicon-refresh">Gratuity payment</span>',
-                            'title' => Yii::t('app', 'Gratuity payment'),
-                            'url' => $model->getUrl('process-gratuity'),
-                            'visible' => User::hasAccess(5000, 'HR')
+                            'label' => '<span class="glyphicon glyphicon-refresh">payment</span>',
+                            'title' => Yii::t('app', 'payment'),
+                            'url' => $model->getUrl('process'),
+                            'visible' => User::hasAccess(5000, 'HR') && $model->state_id == Gratuity::STATE_APPROVED
                         ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
