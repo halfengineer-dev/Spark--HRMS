@@ -245,13 +245,15 @@ class TimerController extends TController
 
         Timer::start($model);
         $timer = Timer::getCurrentTimer();
-        $response['html'] = '<div class="left-data">' . $timer->task->linkify() . '</div>
+        if ($timer) {
+            $response['html'] = '<div class="left-data">' . $timer->task->linkify() . '</div>
 									 	
 									 	<input type="hidden" id="model-id"
 										value="' . $timer->task_id . '"><a
 										class="search-submit" id="stop-btn"> <i
 											class="fa fa-stop"></i>
 									</a>';
+        }
         $response['status'] = 'OK';
         return $response;
     }
