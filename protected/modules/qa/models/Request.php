@@ -1381,7 +1381,6 @@ class Request extends \app\components\TActiveRecord
                 'state_id',
                 [
                     Request::STATE_CLOSED,
-                    Request::STATE_COMPLETED
                 ]
             ]);
         }
@@ -1392,7 +1391,6 @@ class Request extends \app\components\TActiveRecord
             self::log('checking  :' . $request);
             if (! in_array($request->state_id, [
                 Request::STATE_CLOSED,
-                Request::STATE_COMPLETED
             ])) {
                 $request->state_id = Request::STATE_CLOSED;
                 $request->updateAttributes([

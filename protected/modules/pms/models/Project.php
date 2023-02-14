@@ -1605,14 +1605,12 @@ class Project extends \app\components\TActiveRecord
             'not in',
             'state_id',
             [
-                TestRequest::STATE_INREVIEW,
                 TestRequest::STATE_COMPLETED
             ]
         ]);
         foreach ($query->each() as $model) {
-            $model->state_id = TestRequest::STATE_REJECTED;
+            $model->state_id = TestRequest::STATE_CLOSED;
             $model->save();
-
         }
     }
 
