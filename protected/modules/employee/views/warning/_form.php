@@ -48,6 +48,9 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
         'maxDate' => date('Y-m-d', strtotime('+328 days')),
         'changeMonth' => true,
         'changeYear' => true
+    ],
+    'options' => [
+        'readonly' => 'readonly'
     ]
 ])?>
 		 <?php //echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '']) ?>
