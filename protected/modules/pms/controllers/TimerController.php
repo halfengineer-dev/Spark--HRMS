@@ -168,9 +168,15 @@ class TimerController extends TController
         ])->one();
 
         if ($timer != null) {
-            $timer->stopped_on = date('Y-m-d H:i:s');
+            $timer->calculateWorkTime();
             $timer->save();
-            $response['status'] = 'OK';
+            $timer->task->updateActualTime();
+
+            if ($timer->task->hasTimerOverRun()) {
+                $timer->stopTimer();
+            } else {
+                $response['status'] = 'OK';
+            }
         }
         return $response;
     }
@@ -253,8 +259,10 @@ class TimerController extends TController
 										class="search-submit" id="stop-btn"> <i
 											class="fa fa-stop"></i>
 									</a>';
+
+            $response['status'] = 'OK';
         }
-        $response['status'] = 'OK';
+
         return $response;
     }
 
