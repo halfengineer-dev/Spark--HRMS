@@ -1963,7 +1963,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $this->getMyTests()->count();
     }
 
-    public function getPresent($date)
+    public function getPresent($date = null)
     {
         return $this->getIsPresent(true, $date);
     }
@@ -2539,18 +2539,20 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         return (int) $taskQuery->sum('actual_time');
     }
+
     public function getTaskEstimatedTimeByDate($end_date)
     {
         $taskQuery = Task::find()->cache()->where([
             'assign_to_id' => $this->id
         ]);
-        
+
         $taskQuery->andWhere([
             'DATE(`end_date`)' => $end_date
         ]);
-        
+
         return (int) $taskQuery->sum('estimated_time');
     }
+
     public function getTickets($start_date = null, $end_date = null)
     {
         if (! empty($start_date) && ! empty($end_date)) {
