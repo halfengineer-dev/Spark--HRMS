@@ -1435,7 +1435,7 @@ class Task extends \app\components\TActiveRecord
         return Yii::$app->formatter->asHours($this->estimated_time);
     }
 
-    public function updateActualTime()
+    public function updateActualTime($saveNow = false)
     {
         $this->actual_time = $this->getTimers()
             ->andWhere([
@@ -1443,12 +1443,23 @@ class Task extends \app\components\TActiveRecord
         ])
             ->sum('work_time');
 
+        $runningTimer = $this->getTimers()
+            ->andWhere([
+            'state_id' => Timer::STATE_START
+        ])
+            ->one();
+        if ($runningTimer) {
+            $this->actual_time += $runningTimer->calculateWorkTime();
+        }
+
         if (is_null($this->actual_time)) {
             $this->actual_time = 0;
         }
-        $this->updateAttributes([
-            'actual_time'
-        ]);
+        if ($saveNow) {
+            $this->updateAttributes([
+                'actual_time'
+            ]);
+        }
     }
 
     public function getActualTime()

@@ -410,21 +410,27 @@ class Timer extends \app\components\TActiveRecord
         return true;
     }
 
+    public function calculateWorkTime()
+    {
+        $this->stopped_on = date('Y-m-d H:i:s');
+
+        $start = new \DateTime($this->created_on);
+        $stop = new \DateTime($this->stopped_on);
+
+        $hours = (($start->diff($stop)->h) * 3600);
+        $minutes = (($start->diff($stop)->i) * 60);
+        $seconds = $start->diff($stop)->s;
+
+        $this->work_time = $hours + $minutes + $seconds;
+        return $this->work_time;
+    }
+
     public function stopTimer()
     {
         if ($this->state_id != self::STATE_STOP) {
-            $this->stopped_on = date('Y-m-d H:i:s');
-
             $this->state_id = self::STATE_STOP;
-            $start = new \DateTime($this->created_on);
-            $stop = new \DateTime($this->stopped_on);
-
-            $hours = (($start->diff($stop)->h) * 3600);
-            $minutes = (($start->diff($stop)->i) * 60);
-            $seconds = $start->diff($stop)->s;
-
-            $this->work_time = $hours + $minutes + $seconds;
-            if ($this->work_time == '0') {
+            $this->calculateWorkTime();
+            if ($this->work_time == 0) {
                 $this->delete();
             } else {
                 $this->save();
@@ -434,7 +440,7 @@ class Timer extends \app\components\TActiveRecord
 
             if ($model) {
 
-                $model->updateActualTime();
+                $model->updateActualTime(true);
             }
         }
     }

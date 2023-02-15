@@ -219,30 +219,42 @@ class TimerController extends TConsoleController
             $date = date('Y-m-d');
         }
         self::log(__FUNCTION__);
-        $query = ReleaseSheetItem::find()->where([
+        $query = ReleaseSheetItem::find()->alias('rs')
+            ->joinWith('project as p')
+            ->where([
             'not in',
-            'state_id',
+            'rs.state_id',
             [
                 ReleaseSheetItem::STATE_CANCELLED,
                 ReleaseSheetItem::STATE_NOT_RELEASED
             ]
-        ])->andWhere([
-            'release_date' => $date
+        ])
+            ->andWhere([
+            'rs.release_date' => $date
+        ])
+            ->andWhere([
+            'not in',
+            'p.state_id',
+            [
+                Project::STATE_HOLD
+            ]
         ]);
 
         self::log('Release Sheet Item: ' . $query->count());
 
-        $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/release-sheet-report.php', [
-            'query' => $query
-        ]);
-        $managersQuery = User::getUsersByRank(9000);
-        $sub = '[Report]' . "Release Plan" . ' [ ' . $date . ' ]';
-        foreach ($managersQuery->each() as $manager) {
-            EmailQueue::add([
-                'to' => $manager->email,
-                'subject' => $sub,
-                'html' => $html
-            ], false);
+        if ($query->count() > 0) {
+            $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/release-sheet-report.php', [
+                'query' => $query
+            ]);
+            $managersQuery = User::getUsersByRank(9000);
+            $sub = '[Report]' . "Release Plan" . ' [ ' . $date . ' ]';
+            foreach ($managersQuery->each() as $manager) {
+                EmailQueue::add([
+                    'to' => $manager->email,
+                    'subject' => $sub,
+                    'html' => $html
+                ], false);
+            }
         }
     }
 }
