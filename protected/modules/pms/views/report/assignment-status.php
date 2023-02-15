@@ -15,6 +15,7 @@ use app\modules\company\models\Company;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use yii\jui\DatePicker;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Report')
@@ -34,14 +35,35 @@ $this->params['breadcrumbs'][] = [
         $form = TActiveForm::begin([
             'method' => "GET",
             'action' => Url::to([
-                'assignment'
+                'assignment-status'
             ]),
             'options' => [
                 'class' => 'row'
             ]
         ]);
         ?>
+<div class="col-sm-3">
+					<label>Start Date&nbsp;&nbsp;</label> <br>
+            <?php
 
+            echo DatePicker::widget([
+                'id' => 'picker' . time(),
+                'name' => 'date',
+                'attribute' => 'date',
+                'value' => $date,
+                'options' => [
+                    'autoclose' => true,
+                    'endDate' => date("Y-m-d"),
+                    'minViewMode' => 'months',
+                    'onchange' => 'this.form.submit()'
+                ],
+                'clientOptions' => [
+                    'maxDate' => 'yyyy-MM',
+                    'changeYear' => true
+                ]
+            ]);
+            ?>
+				</div>
 				<div class="col-sm-2">
 					<label>Min Hours</label>
             <?php
@@ -88,8 +110,8 @@ $this->params['breadcrumbs'][] = [
             [
                 'attribute' => 'full_name',
                 'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->linkify() . " " . $data->getIsPresent(true);
+                'value' => function ($data) use ($date) {
+                    return $data->linkify() . " " . $data->getIsPresent(true, $date);
                 }
             ],
             [

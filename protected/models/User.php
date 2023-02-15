@@ -3202,11 +3202,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return false;
     }
 
-    public function getIsPresent($badge = true)
+    public function getIsPresent($badge = true, $date = null)
     {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
         $model = Record::find()->where([
             'user_id' => $this->id,
-            'DATE(`day`)' => date('Y-m-d')
+            'DATE(`day`)' => $date
         ])->one();
         if ($model == null) {
 
