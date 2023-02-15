@@ -50,7 +50,7 @@ class ReportController extends TConsoleController
     }
 
     /**
-     * User To Generate Daily User Assignment Report
+     * User To Generate Daily User status Report
      */
     public function actionStatus($date = null)
     {
