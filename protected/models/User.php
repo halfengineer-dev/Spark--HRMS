@@ -1965,7 +1965,32 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getPresent($date)
     {
-        return $this->isPresentToday(true, $date);
+        return $this->getIsPresent(true, $date);
+    }
+
+    public function getIsPresent($badge = true, $date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $model = Record::find()->where([
+            'user_id' => $this->id,
+            'DATE(`day`)' => $date
+        ])->one();
+        if ($model == null) {
+
+            return false;
+        }
+
+        if ($badge) {
+            return $model->getStateBadge();
+        }
+        return $model->getState();
+    }
+
+    public function isPresentToday()
+    {
+        return $this->getIsPresent(false);
     }
 
     public function getTimer()
@@ -1989,19 +2014,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'state_id' => Timer::STATE_START,
             'DATE(`created_on`)' => date('Y-m-d')
         ]);
-    }
-
-    public function isPresentToday()
-    {
-        $model = Record::find()->where([
-            'user_id' => $this->id,
-            'day' => date('Y-m-d')
-        ])->one();
-        if ($model != null) {
-            return $model->getState();
-        } else {
-            return "";
-        }
     }
 
     public function getPrevEvents($date)
@@ -3196,26 +3208,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return ($this->id == Yii::$app->user->id);
         }
         return false;
-    }
-
-    public function getIsPresent($badge = true, $date = null)
-    {
-        if ($date == null) {
-            $date = date('Y-m-d');
-        }
-        $model = Record::find()->where([
-            'user_id' => $this->id,
-            'DATE(`day`)' => $date
-        ])->one();
-        if ($model == null) {
-
-            return false;
-        }
-
-        if ($badge) {
-            return $model->getStateBadge();
-        }
-        return $model->isPresent;
     }
 
     public static function getUsersByRank($l = 0, $h = 100000)
