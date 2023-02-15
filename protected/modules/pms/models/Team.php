@@ -599,4 +599,115 @@ class Team extends \app\components\TActiveRecord
             'html' => $html
         ]);
     }
+
+    /**
+     * User To Generate Daily User Assignment Report
+     */
+    public static function status($date, $department = null)
+    {
+        self::log(__FUNCTION__ . ' Send Status report ' . $department);
+
+        $minhours = 0;
+        $maxhours = 16;
+
+        if ($minhours > $maxhours) {
+            $minhours = $maxhours;
+        }
+
+        $query = User::find()->alias('u');
+
+        $query->joinWith([
+            'tasks as t'
+        ]);
+
+        /*
+         * $query->andWhere([
+         * 'in',
+         * 't.state_id',
+         * [
+         * Task::STATE_REVIEW,
+         * Task::STATE_FIXED,
+         * Task::STATE_CLOSED
+         * ]
+         * ]);
+         */
+
+        $query->andWhere([
+            't.end_date' => $date
+        ]);
+
+        $query->orWhere([
+            't.id' => null
+        ]);
+        $query->groupBy('u.id');
+        $query->select([
+            'u.*',
+            'COUNT(t.id) as task_count',
+            'SUM(t.actual_time) as work_time'
+        ]);
+
+        $query->orderBy('work_time ASC');
+
+        $query->having([
+            'task_count' => 0
+        ]);
+        if (! empty($minhours)) {
+            $query->orHaving('`work_time` >= ' . (3600 * $minhours));
+        } elseif (! empty($maxhours)) {
+            $query->orHaving('`work_time` < ' . (3600 * $maxhours));
+        }
+        $query->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+
+        if (! empty($department)) {
+            $query->andWhere([
+                'u.type_id' => $department->id
+            ]);
+        }
+        // Except external users (having rank id = 1)
+        $query->joinWith('role as r');
+        $query->andWhere([
+            'not in',
+            'r.rank_id',
+            [
+                1,
+                100000
+            ]
+        ]);
+
+        if (! empty($company_id)) {
+
+            $query->joinWith([
+                'profile as p'
+            ]);
+            $query->andWhere([
+                'p.company_id' => $company_id
+            ]);
+        }
+        if ($query->count() == 0) {
+            return 0;
+        }
+        $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/assignment.php', [
+            'query' => $query
+        ]);
+        $sub = '[Report]' . " User Assignment ";
+        echo $html;exit;
+
+        if ($department) {
+
+            $sub .= $department;
+
+            EmailQueue::add([
+                'to' => $department->email,
+                'subject' => $sub,
+                'html' => $html
+            ]);
+        }
+        EmailQueue::add([
+            'to' => $department && $department->type_id == Department::TYPE_TECHNICAL ? 'pc@toxsltech.com' : 'shiv@toxsltech.com',
+            'subject' => $sub,
+            'html' => $html
+        ]);
+    }
 }

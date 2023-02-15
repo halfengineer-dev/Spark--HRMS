@@ -131,6 +131,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public $search;
 
+    public $task_time;
+
+    public $work_time;
+
     const STATE_INACTIVE = 0;
 
     const STATE_ACTIVE = 1;
@@ -2492,39 +2496,40 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getTask($start_date = null, $end_date = null)
     {
+        $taskQuery = Task::find()->where([
+            'assign_to_id' => $this->id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_UNDERREVIEW
+            ]
+        ]);
+
         if (! empty($start_date) && ! empty($end_date)) {
-            $task = Task::find()->where([
-                'assign_to_id' => $this->id
-            ])->andWhere([
-                'in',
-                'state_id',
-                [
-                    Task::STATE_UNDERREVIEW
-                ]
-            ]);
-            $task->andWhere([
-                '<=',
-                'start_date',
-                $start_date
-            ])->andWhere([
-                '>=',
+
+            $taskQuery->andWhere([
+                'between',
                 'end_date',
+                $start_date,
                 $end_date
             ]);
-
-            return $task;
-        } else {
-            $task = Task::find()->where([
-                'assign_to_id' => $this->id
-            ])->andWhere([
-                'in',
-                'state_id',
-                [
-                    Task::STATE_UNDERREVIEW
-                ]
-            ]);
-            return $task;
         }
+
+        return $taskQuery;
+    }
+
+    public function getTaskTimeByDate($end_date)
+    {
+        $taskQuery = Task::find()->cache()->where([
+            'assign_to_id' => $this->id
+        ]);
+
+        $taskQuery->andWhere([
+            'DATE(`end_date`)' => $end_date
+        ]);
+
+        return (int) $taskQuery->sum('actual_time');
     }
 
     public function getTickets($start_date = null, $end_date = null)
@@ -3079,6 +3084,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 ProjectStatus::STATE_SUBMITTED
             ]
         ]);
+    }
+
+    public function getPmsProjectStatusTimeByDate($date)
+    {
+        $query = $this->getPmsProjectStatuses()->andWhere([
+            'date' => $date
+        ]);
+        return (int) $query->sum('work_time');
     }
 
     public function getVehicles()

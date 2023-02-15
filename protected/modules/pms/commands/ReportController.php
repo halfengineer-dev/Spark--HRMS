@@ -48,5 +48,30 @@ class ReportController extends TConsoleController
             Team::assignment($department);
         }
     }
+
+    /**
+     * User To Generate Daily User Assignment Report
+     */
+    public function actionStatus($date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-1 days'));
+        }
+        self::log(__FUNCTION__ . ' Send Assignment report: ' . $date);
+
+        if (! Record::isWorking($date) && ! $this->force) {
+            self::log(__FUNCTION__ . ' Non Working day');
+            return 0;
+        }
+
+        $departmentQuery = Department::findActive();
+
+        // $departmentQuery->andWhere([
+        // 'type_id' => Department::TYPE_TECHNICAL
+        // ]);
+        foreach ($departmentQuery->each() as $department) {
+            Team::status($date, $department);
+        }
+    }
 }
 

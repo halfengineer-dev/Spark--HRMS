@@ -64,7 +64,8 @@ class ReportController extends TController
                             'hold',
                             'performance',
                             'work',
-                            'assignment'
+                            'assignment',
+                            'assignment-status'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -1166,6 +1167,54 @@ class ReportController extends TController
             'model' => $model,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionAssignmentStatus($date = null, $minhours = 0, $maxhours = 16)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-1 days'));
+        }
+
+        $company_id = Yii::$app->user->company;
+
+        if ($minhours > $maxhours) {
+            $minhours = $maxhours;
+        }
+        $searchModel = new \app\models\search\User();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+
+        $dataProvider->query->orderBy('`type_id` ASC');
+
+        $dataProvider->query->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+        // Except external users (having rank id = 1)
+        $dataProvider->query->joinWith('role as r');
+        $dataProvider->query->andWhere([
+            'not in',
+            'r.rank_id',
+            [
+                1,
+                100000
+            ]
+        ]);
+
+        $dataProvider->query->joinWith([
+            'profile as p'
+        ]);
+
+        $dataProvider->query->andFilterWhere([
+            'p.company_id' => $company_id
+        ]);
+
+        return $this->render('assignment-status', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'maxhours' => $maxhours,
+            'minhours' => $minhours,
+            'date' => $date
         ]);
     }
 

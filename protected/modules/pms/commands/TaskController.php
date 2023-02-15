@@ -12,6 +12,32 @@ use app\modules\pms\models\Project;
 class TaskController extends TConsoleController
 {
 
+    public function actionCompletetionReport()
+    {
+        self::log(__FUNCTION__ . ' Sending Completetion Task Report');
+        $date = date("Y-m-d", strtotime("-1 day"));
+        $query = User::findActive()->andWhere([
+            '!=',
+            'role_id',
+            USER::ROLE_ADMIN
+        ]);
+
+        $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/delay-report.php', [
+            'query' => $query,
+            'date' => $date
+        ]);
+
+        $subject = '[Report]  Delay Task :' . ' [ ' . $date . ' ]';
+
+        $to_mails = 'pc@toxsltech.com';
+
+        EmailQueue::add([
+            'to' => $to_mails,
+            'subject' => $subject,
+            'html' => $message
+        ], true);
+    }
+
     public function actionDelayReport()
     {
         self::log(__FUNCTION__ . ' Sending Delay Task Report');
