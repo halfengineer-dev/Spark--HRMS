@@ -607,55 +607,8 @@ class Team extends \app\components\TActiveRecord
     {
         self::log(__FUNCTION__ . ' Send Status report ' . $department);
 
-        $minhours = 0;
-        $maxhours = 16;
-
-        if ($minhours > $maxhours) {
-            $minhours = $maxhours;
-        }
-
         $query = User::find()->alias('u');
 
-        $query->joinWith([
-            'tasks as t'
-        ]);
-
-        /*
-         * $query->andWhere([
-         * 'in',
-         * 't.state_id',
-         * [
-         * Task::STATE_REVIEW,
-         * Task::STATE_FIXED,
-         * Task::STATE_CLOSED
-         * ]
-         * ]);
-         */
-
-        $query->andWhere([
-            't.end_date' => $date
-        ]);
-
-        $query->orWhere([
-            't.id' => null
-        ]);
-        $query->groupBy('u.id');
-        $query->select([
-            'u.*',
-            'COUNT(t.id) as task_count',
-            'SUM(t.actual_time) as work_time'
-        ]);
-
-        $query->orderBy('work_time ASC');
-
-        $query->having([
-            'task_count' => 0
-        ]);
-        if (! empty($minhours)) {
-            $query->orHaving('`work_time` >= ' . (3600 * $minhours));
-        } elseif (! empty($maxhours)) {
-            $query->orHaving('`work_time` < ' . (3600 * $maxhours));
-        }
         $query->andWhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
@@ -688,11 +641,11 @@ class Team extends \app\components\TActiveRecord
         if ($query->count() == 0) {
             return 0;
         }
-        $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/assignment.php', [
-            'query' => $query
+        $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/assignment-status.php', [
+            'query' => $query,
+            'date' => $date
         ]);
-        $sub = '[Report]' . " User Assignment ";
-        echo $html;exit;
+        $sub = '[Report]' . $date . " : User Status :";
 
         if ($department) {
 
