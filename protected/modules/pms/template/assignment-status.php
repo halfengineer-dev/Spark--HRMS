@@ -32,6 +32,7 @@ use app\modules\pms\models\Task;
 		<tr>
 			<th>S.No.</th>
 			<th>Full Name</th>
+			<th>Tasks Estimated Time</th>
 			<th>Tasks Time</th>
 			<th>Status Time</th>
 			<th>Details</th>
@@ -40,12 +41,13 @@ use app\modules\pms\models\Task;
 	<tbody>
 	<?php
 foreach ($query->each() as $key => $user) {
-
+    $taskEstimatedTime = $user->getTaskEstimatedTimeByDate($date);
     $taskTime = $user->getTaskTimeByDate($date);
     $workTime = $user->getPmsProjectStatusTimeByDate($date)?>
 			<tr>
 			<td><?php echo ($key+1) ?></td>
 			<td><?php echo $user->linkify(null, true) . ' [' . $user->getPresent(false, $date) . ']'; ?></td>
+			<td><?php echo Yii::$app->formatter->asHours($taskEstimatedTime);?></td>
 			<td><?php echo Yii::$app->formatter->asHours($taskTime);?></td>
 			<td><?php echo Yii::$app->formatter->asHours($workTime);?></td>
 			<td></td>

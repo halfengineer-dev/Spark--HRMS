@@ -139,6 +139,13 @@ $this->params['breadcrumbs'][] = [
                 }
             ],
             [
+                'header' => 'Task Estimated  Hours',
+                'format' => 'raw',
+                'value' => function ($data) use ($date) {
+                    return Yii::$app->formatter->asHours($data->getTaskEstimatedTimeByDate($date));
+                }
+            ],
+            [
                 'header' => 'Task Work Hours',
                 'format' => 'raw',
                 'value' => function ($data) use ($date) {
