@@ -715,7 +715,6 @@ class Request extends \app\components\TActiveRecord
                     break;
                 case self::STATE_COMPLETED:
                     $this->mailSendToAdmin($sub, $content);
-                    $this->deleteTimers();
                     break;
                 case self::STATE_CLOSED:
                     $this->mailSendToAdmin($sub, $content);
