@@ -433,7 +433,7 @@ class TaskController extends TController
             if (! $milestone->isActive()) {
                 throw new NotFoundHttpException('The requested milestone not active');
             }
-            
+
             $model->milestone_id = $milestone->id;
             $model->project_id = $milestone->project_id;
             $project = $milestone->project;
@@ -490,6 +490,10 @@ class TaskController extends TController
         }
 
         if ($model->load($post)) {
+
+            if (! User::hasRankGreaterThan(10000) && $this->milestone->isDelayed()) {
+                $model->addError('title', 'milestone overrun');
+            }
             $model->actual_time = isset($post['Task']['actual_time']) ? $post['Task']['actual_time'] : '0';
             $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
             if ($model->save()) {
