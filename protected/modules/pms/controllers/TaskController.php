@@ -491,7 +491,7 @@ class TaskController extends TController
 
         if ($model->load($post)) {
 
-            if (! User::hasRankGreaterThan(10000) && $this->milestone->isDelayed()) {
+            if (! User::hasRankGreaterThan(10000) && $model->milestone->isDelayed()) {
                 $model->addError('title', 'milestone overrun');
             }
             $model->actual_time = isset($post['Task']['actual_time']) ? $post['Task']['actual_time'] : '0';
