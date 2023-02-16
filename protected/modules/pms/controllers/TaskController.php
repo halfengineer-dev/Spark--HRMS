@@ -169,8 +169,11 @@ class TaskController extends TController
         ]);
     }
 
-    public function actionTodayInreview()
+    public function actionTodayInreview($date = null)
     {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
@@ -178,7 +181,7 @@ class TaskController extends TController
         $dataProvider->query->andWhere([
             'like',
             'end_date',
-            date('Y-m-d')
+            $date
         ])->andWhere([
             'in',
             't.state_id',

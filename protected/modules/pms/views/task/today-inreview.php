@@ -31,6 +31,15 @@ use yii\widgets\Pjax;
         'id' => 'task-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'rowOptions' => function ($model, $index, $widget, $grid) {
+
+            return [
+                'data-id' => $model->id,
+                'style' => "cursor:pointer;",
+                'class' => $model->hasTimerOverRun() ? 'lesshour' : 'normal',
+                'data-url' => $model->getUrl()
+            ];
+        },
         'columns' => [
             'id',
             [
@@ -87,10 +96,16 @@ use yii\widgets\Pjax;
             ],
             [
                 'attribute' => 'estimated_time',
-                'label' => 'Est. Time',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getEstimatedTime();
+                }
+            ],
+            [
+                'attribute' => 'actual_time',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getActualTime();
                 }
             ],
             'end_date:datetime',
