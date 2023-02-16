@@ -68,14 +68,7 @@ echo Highcharts::widget([
                 'name' => 'New',
                 'data' => array_values($tasks)
             ],
-            [
-                'name' => 'Assigned',
-                'data' => array_values($assignedTasks)
-            ],
-            [
-                'name' => 'In Progress',
-                'data' => array_values($inProgressTasks)
-            ],
+
             [
                 'name' => 'UnderReview',
                 'data' => array_values($inReviewTasks)

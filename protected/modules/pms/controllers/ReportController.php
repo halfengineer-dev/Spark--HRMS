@@ -494,17 +494,17 @@ class ReportController extends TController
             $company_id = isset($get['company_id']) ? $get['company_id'] : null;
         }
         $tasks = Task::monthlyReport(null, 'created_on', $company_id);
-        $completedTasks = Task::monthlyReport(Task::STATE_UNDERREVIEW, 'end_date');
-        $inProgressTasks = Task::monthlyReport(Task::STATE_INPROGRESS, 'start_date');
-        $assignedTasks = Task::monthlyReport(Task::STATE_ASSIGNED);
+        $completedTasks = Task::monthlyReport([
+            Task::STATE_UNDERREVIEW,
+            Task::STATE_FIXED,
+            Task::STATE_CLOSED
+        ], 'end_date');
 
         return $this->render('task', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'tasks' => $tasks,
             'inReviewTasks' => $completedTasks,
-            'inProgressTasks' => $inProgressTasks,
-            'assignedTasks' => $assignedTasks,
             'company_id' => $company_id
         ]);
     }
