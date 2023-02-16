@@ -577,7 +577,31 @@ class ProjectStatus extends \app\components\TActiveRecord
             }
             $tasks[$timer->task->id] = $timer->task;
         }
-
+        $query = Task::find()->alias('t');
+        $query->andWhere([
+            'in',
+            't.state_id',
+            [
+                self::STATE_UNDERREVIEW,
+                self::STATE_FIXED,
+                self::STATE_CLOSED
+            ]
+        ])->andWhere([
+            'like',
+            'DATE(t.end_date)',
+            date('Y-m-d')
+        ]);
+        $query->andWhere([
+            'assign_to_id' => \Yii::$app->user->id
+        ]);
+        if ($query->count() > count($tasks)) {
+            foreach ($query->each() as $task) {
+                if (! isset($tasks[$task->id])) {
+                    $tasks[$task->id] = $task;
+                    $work_time += $task->actual_time;
+                }
+            }
+        }
         foreach ($tasks as $task) {
             $this->work_done .= $task->linkify() . '[' . $task->getState() . ']' . "<br/>";
         }
