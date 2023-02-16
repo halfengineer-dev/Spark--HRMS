@@ -17,10 +17,12 @@ use app\components\filters\AccessRule;
 use app\models\Feed;
 use app\models\User;
 use app\models\search\Feed as FeedSearch;
+use app\modules\pms\models\Invoice;
+use app\modules\pms\models\Milestone;
 use Yii;
+use yii\data\ActiveDataProvider;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use yii\data\ActiveDataProvider;
 
 /**
  * FeedController implements the CRUD actions for Feed model.
@@ -230,6 +232,7 @@ class FeedController extends TController
     public function actionMore($id = null)
     {
         $dataProvider = Feed::getRecentFeedsWhere();
+
         return $this->render('more', [
             'dataProvider' => $dataProvider
         ]);

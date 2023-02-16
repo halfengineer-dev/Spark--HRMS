@@ -37,7 +37,9 @@ class TimerWidget extends TBaseWidget
 
     public function renderHtml()
     {
-        $work_time = $this->model->getActualTime();
+        $this->model->updateActualTime();
+
+        $work_time = \Yii::$app->formatter->asHours($this->model->actual_time, '%02d:%02d');
 
         if ($this->readOnly) {
             return $work_time . ' Timer run not allowed on this task';
