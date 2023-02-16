@@ -582,9 +582,9 @@ class ProjectStatus extends \app\components\TActiveRecord
             'in',
             't.state_id',
             [
-                self::STATE_UNDERREVIEW,
-                self::STATE_FIXED,
-                self::STATE_CLOSED
+                Task::STATE_UNDERREVIEW,
+                Task::STATE_FIXED,
+                Task::STATE_CLOSED
             ]
         ])->andWhere([
             'like',
