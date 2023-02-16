@@ -352,27 +352,31 @@ class Timer extends \app\components\TActiveRecord
 
     public static function start($model)
     {
-        $timer_models = self::find()->where([
+        $alreadyRunning = null;
+        $timersQuery = self::find()->where([
             'state_id' => self::STATE_START,
-            'task_id' => $model->id
+            'task_id' => $model->id,
+            'created_by_id' => User::getCurrentUser()
         ]);
+        $alreadyRunning = $timersQuery->one();
+        if ($alreadyRunning) {
+            foreach ($timersQuery->each() as $timer_model) {
 
-        if ($timer_models != null) {
-            foreach ($timer_models->each() as $timer_model) {
-                // Yii::log ( CVarDumper::DumpAsString ( $timer_model ), CLogger::LEVEL_WARNING, "Timer start - Stop Timer" );
-                $timer_model->stopTimer();
+                Yii::debug($timer_model->id . "Timer start - Stop Timer");
+                if ($alreadyRunning->id != $timer_model->id) {
+                    $timer_model->stopTimer();
+                }
             }
+            return $alreadyRunning;
         }
 
-        $user_timers = self::find()->andWhere([
+        $userTimersQuery = self::find()->andWhere([
             'state_id' => self::STATE_START,
             'created_by_id' => User::getCurrentUser()
         ]);
-        if (! empty($user_timers)) {
-            foreach ($user_timers->each() as $user_timer) {
-                // Yii::log ( CVarDumper::DumpAsString ( $user_timer ), CLogger::LEVEL_WARNING, "Timer start - Stop Timer" );
-                $user_timer->stopTimer();
-            }
+
+        foreach ($userTimersQuery->each() as $user_timer) {
+            $user_timer->stopTimer();
         }
 
         $timer = new Timer();
@@ -383,13 +387,9 @@ class Timer extends \app\components\TActiveRecord
         $timer->stopped_on = date('Y-m-d H:i:s');
         $timer->save();
 
-        $task_model = Task::find()->andWhere([
-            'id' => $model->id
-        ])->one();
-
-        if ($task_model->state_id != Task::STATE_INPROGRESS) {
-            $task_model->state_id = Task::STATE_INPROGRESS;
-            $task_model->save();
+        if ($model->state_id != Task::STATE_INPROGRESS) {
+            $model->state_id = Task::STATE_INPROGRESS;
+            $model->save();
         }
 
         return true;
@@ -397,16 +397,21 @@ class Timer extends \app\components\TActiveRecord
 
     public static function stop($model)
     {
-        $timers = self::find()->where([
+        $timersQuery = self::find()->where([
             'state_id' => self::STATE_START,
             'task_id' => $model->id
         ]);
+        $count = $timersQuery->count();
+        foreach ($timersQuery->each() as $timer) {
+            $count --;
+            Yii::debug($timer->id . "Timer start - Stop Timer");
 
-        if ($timers != null) {
-            foreach ($timers->each() as $timer) {
-                $timer->stopTimer();
+            $timer->stopTimer();
+            if ($count > 0) {
+                $timer->delete();
             }
         }
+
         return true;
     }
 
@@ -490,7 +495,18 @@ class Timer extends \app\components\TActiveRecord
 
     public function teamNoTimers()
     {
-        $users = User::findActive();
+        $users = User::find()->alias('u')->joinWith('role as r');
+
+        $users->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ])->andWhere([
+            'not in',
+            'r.rank_id',
+            [
+                1,
+                100000
+            ]
+        ]);
 
         $not_running_timers = [];
 
