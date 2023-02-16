@@ -1465,7 +1465,7 @@ class Task extends \app\components\TActiveRecord
 
     public function hasTimerOverRun()
     {
-        // if time is 1.5 time the estimaed time
+        // if time is 1.5 time the estimated time
         $factor = 1.5;
 
         $limit = floor($this->estimated_time * $factor);
