@@ -705,13 +705,25 @@ class ReportController extends TController
         $currency_model = Currency::getByType('INR');
         $data = [];
         foreach ($dates as $d) {
+
+            $d0 = $d[0];
+
+            $qTask = Task::getTasksPerUsersQuery($d, Task::STATE_UNDERREVIEW, $company_id, $client);
+
+            if (! empty($id)) {
+                $qTask->andWhere([
+                    't.project_id' => $id
+                ]);
+            }
+            $data['tc'][$d0] = $qTask->count();
+            $data['tasks'][$d0] = floor($qTask->sum('actual_time') / 3600);
+
             $q = ProjectStatus::getDailyTimeQuery($d, $company_id, $client);
             if (! empty($id)) {
                 $q->andWhere([
                     's.project_id' => $id
                 ]);
             }
-            $d0 = $d[0];
 
             $data['a'][$d0] = floor($q->sum('work_time') / 3600);
 

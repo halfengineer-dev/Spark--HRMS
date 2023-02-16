@@ -96,17 +96,23 @@ $dates = array_keys($data['a']);
 			</ul>
 
 			<div class='row'>
-				<div class="col-sm-3">
+				<div class="col-sm-2">
 			All : <?php echo array_sum($data['a'])?>
 			</div>
-				<div class="col-sm-3">
+				<div class="col-sm-2">
 			Maintanance : <?php echo array_sum($data['m'])?>
 			</div>
-				<div class="col-sm-3">
+				<div class="col-sm-2">
 			Dev : <?php echo array_sum($data['d'])?>
 			</div>
-				<div class="col-sm-3">
-			Cost : <?php echo array_sum($data['cost'])?>
+				<div class="col-sm-2">
+			Tasks Count : <?php echo array_sum($data['tc'])?>
+			</div>
+				<div class="col-sm-2">
+			Tasks Hours: <?php echo array_sum($data['tasks'])?>
+			</div>
+				<div class="col-sm-2">
+			Cost : <?php  if (User::isAdmin()) { echo array_sum($data['cost']);}?>
 			</div>
 			</div>
             <?php
@@ -123,6 +129,10 @@ $dates = array_keys($data['a']);
                 [
                     'name' => 'Dev',
                     'data' => array_values($data['d'])
+                ],
+                [
+                    'name' => 'Tasks',
+                    'data' => array_values($data['tasks'])
                 ]
             ];
             if (User::isAdmin()) {
