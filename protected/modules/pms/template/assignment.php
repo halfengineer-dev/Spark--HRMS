@@ -47,7 +47,7 @@ foreach ($query->each() as $key => $user) {
     ?>
 			<tr>
 			<td><?php echo ($key+1) ?></td>
-			<td><?php echo $user->linkify(null, true) . ' [' . $user->getPresent() . ']'; ?></td>
+			<td><?php echo $user->linkify(null, true) . ' [' . $user->isPresentToday() . ']'; ?></td>
 			<td><?php echo $taskCount;?></td>
 			<td><?php echo Yii::$app->formatter->asHours($taskTime);?></td>
 			<td></td>

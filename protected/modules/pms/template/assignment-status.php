@@ -46,7 +46,7 @@ foreach ($query->each() as $key => $user) {
     $workTime = $user->getPmsProjectStatusTimeByDate($date)?>
 			<tr>
 			<td><?php echo ($key+1) ?></td>
-			<td><?php echo $user->linkify(null, true) . ' [' . $user->getPresent($date) . ']'; ?></td>
+			<td><?php echo $user->linkify(null, true) . ' [' . $user->getIsPresent(false,$date) . ']'; ?></td>
 			<td><?php echo Yii::$app->formatter->asHours($taskEstimatedTime);?></td>
 			<td><?php echo Yii::$app->formatter->asHours($taskTime);?></td>
 			<td><?php echo Yii::$app->formatter->asHours($workTime);?></td>
