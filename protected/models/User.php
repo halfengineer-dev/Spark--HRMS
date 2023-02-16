@@ -1965,7 +1965,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getPresent($date = null)
     {
-        return $this->getIsPresent(true, $date);
+        return $this->getIsPresent(false, $date);
     }
 
     public function getIsPresent($badge = true, $date = null)
