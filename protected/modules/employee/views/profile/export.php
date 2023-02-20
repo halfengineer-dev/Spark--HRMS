@@ -40,7 +40,7 @@ foreach ($models as $model) {
 			<td width="33.33%">Working In Night Shift</td>
 			<td width="33.33%"><?php
 
-    if ($model->currentRoaster->working_in_night_shift == 0) {
+	if ($model->currentRoaster && $model->currentRoaster->working_in_night_shift == 0) {
         echo "No";
     } else {
         echo "Yes";
