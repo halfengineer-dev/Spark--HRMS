@@ -108,6 +108,13 @@ use yii\widgets\Pjax;
                     return $data->getActualTime();
                 }
             ],
+            [
+                'attribute' => 'commits',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getCommits()->count();
+                }
+            ],
             'end_date:datetime',
             'created_on:datetime',
             [
