@@ -436,8 +436,9 @@ class Investment extends \app\components\TActiveRecord
         if ($this->deduction_on_deposits > 10000) {
             $this->addError('deduction_on_deposits', 'Max 10000/- allowed.');
         }
+
         $total_80C_deductions = $this->lic + $this->pf + $this->ppf + $this->vpf + $this->nsc + $this->ulip;
-        $total_80C_deductions += $this->elss + $this->elss + $this->tution_fees + $this->housing_loan_repayment + $this->stamp_duty;
+        $total_80C_deductions += $this->elss + $this->tution_fees + $this->housing_loan_repayment + $this->stamp_duty;
         $total_80C_deductions += $this->infrastructure_bonds + $this->bank_fixed_deposit + $this->post_office_deposit + $this->senior_citizen_savings;
         $total_80C_deductions += $this->sukanya_scheme + $this->others + $this->pension_funds + $this->central_gov_pension_scheme;
         if ($total_80C_deductions > 150000) {
