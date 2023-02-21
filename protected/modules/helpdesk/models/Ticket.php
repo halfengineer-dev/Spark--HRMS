@@ -1157,7 +1157,7 @@ class Ticket extends \app\components\TActiveRecord
         return false;
     }
 
-    public static function getTodoTicket($user_id)
+    public static function getTodoTicket($user_id, $absolute = false)
     {
         $data = self::getMy($user_id);
         $data->andWhere([
@@ -1182,7 +1182,7 @@ class Ticket extends \app\components\TActiveRecord
                 $badge = $ticket->getTimerStatus();
                 $html .= '<li title="' . $ticket->title . '">';
                 $date = date('Y-m-d', strtotime($ticket->planned_end_date));
-                $html .= $ticket->linkify('Ticket -' . $ticket->id) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [' . \Yii::$app->formatter->asHours($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . ' [' . $date . '] ' . ' ] ' . $badge . $ticket->getStateBadge();
+                $html .= $ticket->linkify('Ticket -' . $ticket->id, $absolute) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [' . \Yii::$app->formatter->asHours($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . ' [' . $date . '] ' . ' ] ' . $badge . $ticket->getStateBadge();
                 if ($ticket->isDelayed()) {
                     $html .= " <span class='badge badge-danger'> Delayed </span> &nbsp;";
                 }

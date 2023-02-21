@@ -1100,7 +1100,7 @@ class Task extends \app\components\TActiveRecord
         return $task;
     }
 
-    public static function getMyTasksFormatted($user_id)
+    public static function getMyTasksFormatted($user_id, $absolute = false)
     {
         $data = self::getMy($user_id);
         $data->andWhere([
@@ -1119,7 +1119,7 @@ class Task extends \app\components\TActiveRecord
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
                 $date = date('Y-m-d', strtotime($task->planned_end_date));
-                $html .= $task->linkify() . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' . $task->getStateBadge() . $badge;
+                $html .= $task->linkify(null, $absolute) . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' . $task->getStateBadge() . $badge;
                 $html .= '</li>';
             }
             $html .= '</ul>';
@@ -1142,14 +1142,14 @@ class Task extends \app\components\TActiveRecord
                 if ($request->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
-                $html .= $request->linkify() . ' - ' . $request->project . ' [' . $date . '] ' . ' ] ' . ' [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
+                $html .= $request->linkify(null, $absolute) . ' - ' . $request->project . ' [' . $date . '] ' . ' ] ' . ' [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
                 $html .= '</li>';
             }
             $html .= '</ul>';
         }
 
-        $html .= Ticket::getTodoTicket($user_id);
-        $html .= Permission::getTodoPermission($user_id);
+        $html .= Ticket::getTodoTicket($user_id, $absolute);
+        $html .= Permission::getTodoPermission($user_id, $absolute);
         return $html;
     }
 

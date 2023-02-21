@@ -897,7 +897,7 @@ class Permission extends \app\components\TActiveRecord
                 if ($permission->isDelayed()) {
                     $html .= "<span class='badge badge-danger'> Delayed </span> &nbsp;";
                 }
-                $html .= $permission->linkify('Permission -' . $permission->id) . ' [' . $permission->type . '] ' . ' - ' . $permission->title . ' [ ' . $permission->getPriority() . '] ' . ' [' . $date . '] ' . ' ] ' . $badge . $permission->getStateBadge();
+                $html .= $permission->linkify('Permission -' . $permission->id, $absolute) . ' [' . $permission->type . '] ' . ' - ' . $permission->title . ' [ ' . $permission->getPriority() . '] ' . ' [' . $date . '] ' . ' ] ' . $badge . $permission->getStateBadge();
             }
 
             $html .= '<li>';
