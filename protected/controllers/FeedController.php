@@ -45,7 +45,8 @@ class FeedController extends TController
                             'ajax',
                             'more',
                             'module',
-                            'get'
+                            'get',
+                            'project'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -232,6 +233,46 @@ class FeedController extends TController
     public function actionMore($id = null)
     {
         $dataProvider = Feed::getRecentFeedsWhere();
+
+        return $this->render('more', [
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Get Project Activities
+     *
+     * @param integer $id
+     * @return string
+     */
+    public function actionProject($id = null)
+    {
+        $query = Feed::find()->cache();
+
+        if (! User::hasRankGreaterThan(9000)) {
+
+            $query->where([
+                'not in',
+                'model_type',
+                [
+                    Milestone::class,
+                    Invoice::class
+                ]
+            ]);
+        }
+
+        $query->andWhere([
+            'project_id' => $id
+        ]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
 
         return $this->render('more', [
             'dataProvider' => $dataProvider

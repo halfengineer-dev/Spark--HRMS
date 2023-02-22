@@ -442,7 +442,7 @@ class TaskController extends TController
             $project = $milestone->project;
         }
 
-        if ($project == null) {
+        if (!is_numeric($id) || $project == null) {
             throw new NotFoundHttpException('The requested Project does not exist.');
         }
         if (! $project->isAllowed()) {

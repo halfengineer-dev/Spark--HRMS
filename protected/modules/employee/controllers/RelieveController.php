@@ -618,7 +618,7 @@ class RelieveController extends TController
                             'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['feedback'] = [
-                            'label' => '<span class="glyphicon glyphicon-star"></span>',
+                            'label' => '<span class="glyphicon glyphicon-star"></span> Feedback',
                             'title' => Yii::t('app', 'employeepast feedback'),
                             'url' => $model->getUrl('feedback'),
                             'visible' => User::hasAccess(1000, 'HR')

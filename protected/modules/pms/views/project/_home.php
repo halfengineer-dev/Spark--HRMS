@@ -195,7 +195,7 @@ echo \app\components\TDetailView::widget([
     ?>	
 				</ul>
 				</div>
-				<br /> <span><?=Html::a('Show More ... ', Url::toRoute(['/feed/more','id'=>$model->id]), ['class' => 'btn btn-success']);?></span>
+				<br /> <span><?=Html::a('Show More ... ', Url::toRoute(['/feed/project','id'=>$model->id]), ['class' => 'btn btn-success']);?></span>
 
 			</div>
 		</div>
