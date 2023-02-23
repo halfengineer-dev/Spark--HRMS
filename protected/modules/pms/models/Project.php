@@ -734,7 +734,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasOne(Company::className(), [
             'id' => 'company_id'
-        ]);
+        ])->cache();
     }
 
     /**

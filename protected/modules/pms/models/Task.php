@@ -619,6 +619,17 @@ class Task extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTimersRunning()
+    {
+        return $this->getTimers()->andWhere([
+            'state_id' => Timer::STATE_START
+        ]);
+    }
+
     public function getCommits()
     {
         return $this->hasMany(Commit::className(), [
@@ -1527,11 +1538,9 @@ class Task extends \app\components\TActiveRecord
 
     public function stopTimer()
     {
-        $timers = $this->timers;
+        $timers = $this->timersRunning;
         foreach ($timers as $timer) {
-            if ($timer->state_id == Timer::STATE_START) {
-                $timer->stopTimer();
-            }
+            $timer->stopTimer();
         }
     }
 
