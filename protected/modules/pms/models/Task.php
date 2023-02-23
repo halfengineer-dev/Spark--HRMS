@@ -855,18 +855,22 @@ class Task extends \app\components\TActiveRecord
                     break;
                 case self::STATE_INPROGRESS:
                     $sendEmail = false;
-                    {
-                        if ($this->milestone && $this->milestone->state_id == Milestone::STATE_NSY) {
-                            $this->milestone->state_id == Milestone::STATE_ONGOING;
-                            $this->milestone->save();
-                        }
+                    if ($this->milestone) {
+                        $this->milestone->markInProgress();
                     }
+
                     break;
                 case self::STATE_UNDERREVIEW:
                     $sendEmail = false;
+                    if ($this->milestone) {
+                        $this->milestone->markInProgress();
+                    }
                     break;
                 case self::STATE_FIXED:
                     $sendEmail = false;
+                    if ($this->milestone) {
+                        $this->milestone->markInProgress();
+                    }
                     break;
                 case self::STATE_HOLD:
                     break;
