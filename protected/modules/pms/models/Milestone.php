@@ -923,7 +923,7 @@ class Milestone extends \app\components\TActiveRecord
     public function markInProgress()
     {
         if ($this->state_id == Milestone::STATE_NSY) {
-            $this->state_id == Milestone::STATE_ONGOING;
+            $this->state_id = Milestone::STATE_ONGOING;
             $this->save();
         }
     }
