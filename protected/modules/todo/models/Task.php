@@ -245,7 +245,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(Category::className(), [
             'id' => 'category_id'
-        ]);
+        ])->cache();
     }
 
     /**
