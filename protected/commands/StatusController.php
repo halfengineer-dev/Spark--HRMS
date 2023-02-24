@@ -117,6 +117,40 @@ class StatusController extends TConsoleController
     }
 
     /**
+     * Send pending emails
+     *
+     * @return string
+     */
+    public function actionReview($date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-30 days'));
+        }
+        self::log(__FUNCTION__ . ' Updating  User Status');
+        $query = UserStatus::find()->where([
+            'in',
+            'state_id',
+            [
+                UserStatus::STATE_SUBMITTED,
+                UserStatus::STATE_APPROVED
+            ]
+        ])->andWhere([
+            '>',
+            'date',
+            $date
+        ]);
+        self::logQuery($query);
+        self::log('Status Found: ' . $query->count());
+        foreach ($query->each() as $dayStatus) {
+            self::log('Checking ==>' . $dayStatus);
+
+            $dayStatus->reviewAndFixWorkDone();
+        }
+
+        return true;
+    }
+
+    /**
      * automatically set attendance based on user status status.
      * php console.php status/auto-status-attendance 2020-04-17
      *

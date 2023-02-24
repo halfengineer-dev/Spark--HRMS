@@ -1043,5 +1043,30 @@ class UserStatus extends \app\components\TActiveRecord
 
         return null;
     }
+
+    public function reviewAndFixWorkDone()
+    {
+        $projectStatusQuery = $this->getCurrentProjectStatus();
+
+        foreach ($projectStatusQuery->each() as $projectStatus) {
+            $projectStatus->reviewAndFixWorkDone();
+        }
+        $time = 0;
+        $time += $this->todayTaskTime();
+        $time += $this->todayTicketTime();
+        $time += $this->todayPermissionTime();
+
+        if ($time != $this->work_time) {
+            self::log($this->work_time . ' ==> work time mismatch found : ' . $time);
+            $this->work_time = $time;
+
+            if ($this->work_time < (8.5 * 3600)) {
+                self::log($this->work_time . ' < 8:30 hours=' . (8.5 * 3600));
+                $this->state_id = UserStatus::STATE_SUBMITTED;
+            }
+            $this->save();
+            Record::statusAttendance($this);
+        }
+    }
 }
 

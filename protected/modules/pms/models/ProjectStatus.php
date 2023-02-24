@@ -557,14 +557,12 @@ class ProjectStatus extends \app\components\TActiveRecord
         $query = PmsTimer::find()->alias('m')
             ->joinWith('task as t')
             ->where([
-            'm.created_by_id' => Yii::$app->user->id,
+            'm.created_by_id' => $this->created_by_id,
             't.project_id' => $this->project_id
         ]);
 
         $query->andWhere([
-            'like',
-            'DATE(`m`.`created_on`)',
-            date('Y-m-d')
+            'DATE(`m`.`created_on`)' => $this->date
         ]);
 
         $tasks = [];
@@ -589,16 +587,15 @@ class ProjectStatus extends \app\components\TActiveRecord
         ])->andWhere([
             'like',
             'DATE(t.end_date)',
-            date('Y-m-d')
+            $this->date
         ]);
         $query->andWhere([
-            'assign_to_id' => \Yii::$app->user->id
+            'assign_to_id' => $this->created_by_id
         ]);
         if ($query->count() > count($tasks)) {
             foreach ($query->each() as $task) {
                 if (! isset($tasks[$task->id])) {
                     $tasks[$task->id] = $task;
-                    $work_time += $task->actual_time;
                 }
             }
         }
@@ -614,14 +611,14 @@ class ProjectStatus extends \app\components\TActiveRecord
         $query = QaTimer::find()->alias('m')
             ->joinWith('request as r')
             ->where([
-            'm.created_by_id' => Yii::$app->user->id,
+            'm.created_by_id' => $this->created_by_id,
             'r.project_id' => $this->project_id
         ]);
 
         $query->andWhere([
             'like',
             'DATE(`m`.`created_on`)',
-            date('Y-m-d')
+            $this->date
         ]);
 
         $requests = [];
@@ -1143,5 +1140,17 @@ class ProjectStatus extends \app\components\TActiveRecord
     {
         $currency = Currency::getByName('INR');
         return $currency->getExchanged($this->rate);
+    }
+
+    public function reviewAndFixWorkDone()
+    {
+        $work_time = $this->todayProjectWorkTime();
+        $work_time += $this->todayRequestWorkTime();
+
+        if ($work_time != $this->work_time) {
+            self::log($this->work_time . '  => project status work time mismatch found : ' . $work_time);
+            $this->work_time = $work_time;
+            $this->save();
+        }
     }
 }

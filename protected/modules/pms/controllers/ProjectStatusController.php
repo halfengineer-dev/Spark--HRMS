@@ -277,6 +277,7 @@ class ProjectStatusController extends TController
         $model->state_id = ProjectStatus::STATE_SUBMITTED;
         $model->date = date('Y-m-d', strtotime('-8 hours'));
         $model->work_time = "00:00:00";
+        $model->created_by_id = Yii::$app->user->id;
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
@@ -345,9 +346,9 @@ class ProjectStatusController extends TController
             }
             // Check only if time_tracker_required is true
             // disabled
-            if (0 && $project->time_tracker_required) {
-                if (($minute - $work_time) > 30 * 60) {
-                    // allow only 30 minutes extention
+            if ($project->time_tracker_required) {
+                if (($minute - $work_time) > 15 * 60) {
+                    // allow only 15 minutes extention
                     if (! User::hasRankGreaterThan(5000)) {
                         $model->addError('work_time', 'Work Time cannot be greater than task time');
                     }
