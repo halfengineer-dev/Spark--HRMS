@@ -869,7 +869,7 @@ class Permission extends \app\components\TActiveRecord
         return false;
     }
 
-    public static function getTodoPermission($user_id)
+    public static function getTodoPermission($user_id, $absolute)
     {
         $data = self::getMy($user_id);
         $data->andWhere([
