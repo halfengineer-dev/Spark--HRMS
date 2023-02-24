@@ -356,9 +356,6 @@ class ProjectStatusController extends TController
             }
             $model->work_time = $minute;
 
-            if ($model->project->is_archived == Project::IS_ARCHIVED || $model->project->state_id == Project::STATE_HOLD) {
-                $model->addError('project_id', "Project is in " . $model->project->getState() . " State");
-            }
             if (! $model->hasErrors()) {
 
                 if ($model->save()) {
