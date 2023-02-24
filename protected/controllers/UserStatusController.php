@@ -322,10 +322,13 @@ class UserStatusController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        $time = 0;
+        $time += $model->todayTaskTime();
+        $time += $model->todayTicketTime();
+        $time += $model->todayPermissionTime();
+        $worktime_minutes = gmdate('H:i', $time);
         if ($model->load($post)) {
-            if (isset($post['UserStatus']['work_time'])) {
-                $model->work_time = UserStatus::getSeconds($post['UserStatus']['work_time']);
-            }
+            $model->work_time = UserStatus::getSeconds($worktime_minutes);
             if (isset($post['UserStatus']['extra_time'])) {
                 $model->extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
             }
