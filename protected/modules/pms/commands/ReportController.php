@@ -39,7 +39,11 @@ class ReportController extends TConsoleController
             return 0;
         }
 
-        $departmentQuery = Department::findActive();
+        $departmentQuery = Department::findActive()->andWhere([
+            '!=',
+            'id',
+            9
+        ]);
 
         // $departmentQuery->andWhere([
         // 'type_id' => Department::TYPE_TECHNICAL
