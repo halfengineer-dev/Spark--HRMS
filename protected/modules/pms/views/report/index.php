@@ -187,9 +187,11 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'header' => '<a> Status</a>',
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => '<a>Estimated Tasks </a>',
                 'value' => function ($data) {
-                    return $data->getPendingProjectStatuses()->count();
+                    $query = $data->getOpenTasks();
+                    return Yii::$app->formatter->asHours($query->sum('estimated_time'));
                 }
             ],
             // [
