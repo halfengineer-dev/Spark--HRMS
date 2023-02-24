@@ -216,10 +216,12 @@ class TeamController extends TController
         $searchModel = new UserStatusModel();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
-        $dataProvider->query->andWhere([
-            'u.type_id' => Yii::$app->user->identity->type_id
-        ]);
-
+         $dataProvider->query->andWhere([
+            'in',
+            'u.type_id',
+            Yii::$app->user->identity->department->getSubDepartmentsIds()
+        ]); 
+        
         return $this->render('user-status', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
