@@ -595,7 +595,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
         if ($query->count() > count($tasks)) {
 
-            $work_time = $query->sum('t.actual_time');
+            //$work_time = $query->sum('t.actual_time');
             foreach ($query->each() as $task) {
                 if (! isset($tasks[$task->id])) {
                     $tasks[$task->id] = $task;
