@@ -39,12 +39,11 @@ class TimerWidget extends TBaseWidget
     {
         $this->model->updateActualTime();
 
-        $work_time = \Yii::$app->formatter->asHours($this->model->actual_time, '%02d:%02d');
-
         if ($this->readOnly) {
-            return $work_time . ' Timer run not allowed on this task';
+            return \Yii::$app->formatter->asHours($this->model->actual_time) . '<br/> Timer run not allowed on this task';
         }
 
+        $work_time = \Yii::$app->formatter->asHours($this->model->actual_time, '%02d:%02d');
         $class = ($this->model->actual_time > $this->model->estimated_time) ? 'btn btn-danger' : 'btn btn-primary';
 
         return $this->render('_view', [
