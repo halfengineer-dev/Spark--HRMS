@@ -580,8 +580,6 @@ class ProjectStatus extends \app\components\TActiveRecord
             'in',
             't.state_id',
             [
-                Task::STATE_UNDERREVIEW,
-                Task::STATE_FIXED,
                 Task::STATE_CLOSED
             ]
         ])->andWhere([
@@ -595,10 +593,10 @@ class ProjectStatus extends \app\components\TActiveRecord
 
         if ($query->count() > count($tasks)) {
 
-            //$work_time = $query->sum('t.actual_time');
             foreach ($query->each() as $task) {
                 if (! isset($tasks[$task->id])) {
                     $tasks[$task->id] = $task;
+                    $work_time += $task->actual_time;
                 }
             }
         }
