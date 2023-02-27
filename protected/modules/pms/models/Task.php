@@ -811,7 +811,9 @@ class Task extends \app\components\TActiveRecord
                     $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_FIXED:
-                    $this->end_date = date("Y-m-d H:i:s");
+                    if (empty($this->end_date)) {
+                        $this->end_date = date("Y-m-d H:i:s");
+                    }
                     break;
                 case self::STATE_HOLD:
                     if (! User::hasRankGreaterThan(1000)) {
@@ -819,6 +821,9 @@ class Task extends \app\components\TActiveRecord
                     }
                     break;
                 case self::STATE_CLOSED:
+                    if (empty($this->end_date)) {
+                        $this->end_date = date("Y-m-d H:i:s");
+                    }
                     if (empty($this->conclusion)) {
                         Yii::$app->response->redirect($this->getUrl('conclusion'))
                             ->send();
