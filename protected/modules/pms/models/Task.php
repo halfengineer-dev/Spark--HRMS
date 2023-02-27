@@ -1453,6 +1453,9 @@ class Task extends \app\components\TActiveRecord
 
     public function updateActualTime($saveNow = false)
     {
+        if ($this->state_id != self::STATE_INPROGRESS) {
+            return $this->actual_time;
+        }
         $this->actual_time = $this->getTimers()
             ->andWhere([
             'state_id' => Timer::STATE_STOP
