@@ -575,7 +575,12 @@ class Milestone extends \app\components\TActiveRecord
                     break;
             }
         }
-        $type = $insert ? 'Created: ' : 'Modified: ';
+        $type = 'Created: ';
+        $html = $this->linkify(null, true);
+        if (! $insert) {
+            $type = 'Modified: ';
+            $html = $this->getChangedContent($changedAttributes) . '<br>' . $html;
+        }
         EmailQueue::sendEmailToAdmins([
             'subject' => $type . $this,
             'html' => $this->getChangedContent($changedAttributes) . '<br>' . $this->linkify(null, true)

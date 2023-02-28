@@ -897,7 +897,7 @@ class Invoice extends \app\components\TActiveRecord
     {
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
-        $content = $this->getChangedContent($changedAttributes);
+        $content = $insert ? '' : $this->getChangedContent($changedAttributes);
         if ($insert || $old_state != $this->state_id) {
 
             switch ($this->state_id) {
