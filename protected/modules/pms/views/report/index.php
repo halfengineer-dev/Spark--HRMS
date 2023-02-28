@@ -188,10 +188,11 @@ $form = TActiveForm::begin([
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>Estimated Tasks </a>',
+                'header' => '<a>Estimated Hours </a>',
                 'value' => function ($data) {
                     $query = $data->getOpenTasks();
-                    return Yii::$app->formatter->asHours($query->sum('estimated_time'));
+                    $pending_task_time = (int) $query->sum('estimated_time');
+                    return round($pending_task_time / 3600, 2);
                 }
             ],
             // [
