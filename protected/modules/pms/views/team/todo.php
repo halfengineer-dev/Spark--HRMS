@@ -15,7 +15,7 @@ use yii\helpers\Url;
 ?>
 <div class="wrapper">
 	<div class="card">
-        <div class="card-body">
+		<div class="card-body">
 			<h3>
 			<?php echo Yii::t('app','Today Work')?>
 			
@@ -24,9 +24,17 @@ use yii\helpers\Url;
 	</div>
 
 	<div class="card">
-        <div class="card-header">
+		<div class="card-header">
                 <?php echo Yii::t('app','Pending Work')?>
         </div>
+        <?php if($total_time){?>
+		<div class="row p-2">
+			<div class="col-md-4">
+				<h5><?php echo Yii::t('app','Total Time')?>: <?= \Yii::$app->formatter->asHours($total_time)?></h5>
+			</div>
+		</div>
+		<?php } ?>
+
 		<div class="card-body">
 
     <?php
@@ -37,14 +45,14 @@ use yii\helpers\Url;
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            
-           // 'id',
+
+            // 'id',
             [
                 'attribute' => 'full_name',
                 'header' => '<a>User</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data . $data->getPresent();
+                    return $data . $data->getPresent();
                 }
             ],
             [

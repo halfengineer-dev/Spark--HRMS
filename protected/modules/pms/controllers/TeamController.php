@@ -25,6 +25,8 @@ use app\modules\pms\models\search\Team as TeamSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\Task;
+use app\modules\qa\models\Request;
 
 /**
  * TeamController implements the CRUD actions for Team model.
@@ -216,12 +218,12 @@ class TeamController extends TController
         $searchModel = new UserStatusModel();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
-         $dataProvider->query->andWhere([
+        $dataProvider->query->andWhere([
             'in',
             'u.type_id',
             Yii::$app->user->identity->department->getSubDepartmentsIds()
-        ]); 
-        
+        ]);
+
         return $this->render('user-status', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -286,11 +288,17 @@ class TeamController extends TController
                 ]
             ]);
         }
-        $dataProvider->pagination = false;
 
+        $dataProvider->pagination = false;
+        $usersQuery = Yii::$app->user->identity->type->getUserIds();
+        $workTimeQuery = Task::getMy($usersQuery);
+        $requestQuery = Request::getMy($usersQuery);
+        $total_time = $workTimeQuery->sum('estimated_time');
+        $total_time += $requestQuery->sum('estimated_time');
         return $this->render('todo', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'total_time' => $total_time
         ]);
     }
 
