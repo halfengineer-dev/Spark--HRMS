@@ -27,7 +27,7 @@ use yii\helpers\Url;
 		<div class="card-header">
                 <?php echo Yii::t('app','Pending Work')?>
         </div>
-        <?php if($total_time){?>
+        <?php if(isset($total_time)){?>
 		<div class="row p-2">
 			<div class="col-md-4">
 				<h5><?php echo Yii::t('app','Total Time')?>: <?= \Yii::$app->formatter->asHours($total_time)?></h5>
