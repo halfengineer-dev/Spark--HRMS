@@ -1153,7 +1153,7 @@ class Task extends \app\components\TActiveRecord
             date('Y-m-d')
         ]);
         if ($request->count()) {
-            $html .= '<h4> Test Requests </h4>';
+            $html .= '<h4> Test Requests [' . \Yii::$app->formatter->asHours($request->sum('estimated_time')) . '] </h4>';
             $html .= '<ul>';
             foreach ($request->each() as $request) {
                 $badge = $request->getTimerStatus();
@@ -1189,8 +1189,15 @@ class Task extends \app\components\TActiveRecord
             ]
         ]);
 
+        if (! is_array($user_id)) {
+            $user_id = [
+                $user_id
+            ];
+        }
         $task->andWhere([
-            'assign_to_id' => $user_id
+            'in',
+            'assign_to_id',
+            $user_id
         ]);
 
         return $task;
