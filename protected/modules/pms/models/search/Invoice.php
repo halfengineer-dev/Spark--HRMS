@@ -89,8 +89,7 @@ class Invoice extends InvoiceModel
      */
     public function search($params)
     {
-        $query = InvoiceModel::find()
-            ->alias("i")
+        $query = InvoiceModel::find()->alias("i")
             ->joinWith("client as cl")
             ->joinWith("project as p")
             ->joinWith("createdBy as cb");
@@ -104,7 +103,7 @@ class Invoice extends InvoiceModel
             ]
         ]);
         $query->andFilterWhere([
-            't.company_id' => \Yii::$app->user->company
+            'p.company_id' => \Yii::$app->user->company
         ]);
         if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
