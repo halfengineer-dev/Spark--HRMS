@@ -1301,9 +1301,18 @@ class Request extends \app\components\TActiveRecord
                 self::STATE_COMPLETED
             ]
         ]);
-        $request->andWhere([
-            'assign_to_id' => $user_id
-        ]);
+
+        if (! is_array($user_id)) {
+            $user_id = [
+                $user_id
+            ];
+        } 
+            $request->andWhere([
+                'in',
+                'assign_to_id',
+                $user_id
+            ]);
+        
 
         if (! empty($dates)) {
             $dateStart = TArrayHelper::first($dates);
@@ -1379,7 +1388,7 @@ class Request extends \app\components\TActiveRecord
                 'in',
                 'state_id',
                 [
-                    Request::STATE_CLOSED,
+                    Request::STATE_CLOSED
                 ]
             ]);
         }
@@ -1389,7 +1398,7 @@ class Request extends \app\components\TActiveRecord
         foreach ($query->each() as $request) {
             self::log('checking  :' . $request);
             if (! in_array($request->state_id, [
-                Request::STATE_CLOSED,
+                Request::STATE_CLOSED
             ])) {
                 $request->state_id = Request::STATE_CLOSED;
                 $request->updateAttributes([
