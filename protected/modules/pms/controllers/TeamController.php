@@ -292,7 +292,17 @@ class TeamController extends TController
         $dataProvider->pagination = false;
         $usersQuery = Yii::$app->user->identity->type->getUserIds();
         $workTimeQuery = Task::getMy($usersQuery);
+        $workTimeQuery->andWhere([
+            '<=',
+            'DATE(planned_start_date)',
+            date('Y-m-d')
+        ]);
         $requestQuery = Request::getMy($usersQuery);
+        $requestQuery->andWhere([
+            '<=',
+            'DATE(planned_start_date)',
+            date('Y-m-d')
+        ]);
         $total_time = $workTimeQuery->sum('estimated_time');
         $total_time += $requestQuery->sum('estimated_time');
         return $this->render('todo', [
@@ -304,16 +314,32 @@ class TeamController extends TController
 
     public function actionMyTodo()
     {
+        $user_id = Yii::$app->user->id;
         $searchModel = new UserSearchModel();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         $dataProvider->query->andWhere([
-            'u.id' => Yii::$app->user->id
+            'u.id' => $user_id
         ]);
 
+        $workTimeQuery = Task::getMy($user_id);
+        $workTimeQuery->andWhere([
+            '<=',
+            'DATE(planned_start_date)',
+            date('Y-m-d')
+        ]);
+        $requestQuery = Request::getMy($user_id);
+        $requestQuery->andWhere([
+            '<=',
+            'DATE(planned_start_date)',
+            date('Y-m-d')
+        ]);
+        $total_time = $workTimeQuery->sum('estimated_time');
+        $total_time += $requestQuery->sum('estimated_time');
         return $this->render('todo', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'total_time' => $total_time
         ]);
     }
 
