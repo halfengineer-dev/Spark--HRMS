@@ -97,17 +97,17 @@ echo BasePageHeader::widget([
                             'id' => $model->id,
                             'model' => get_class($model)
                         ]));
-
-                        $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
-                            ->count() . ']', Url::toRoute([
-                            'milestone/index',
-                            'id' => $model->id
-                        ]));
                         $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
                             ->count() . ']', Url::toRoute([
                             '/qa/request/project',
                             'id' => $model->id
                         ]));
+                        $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
+                            ->count() . ']', Url::toRoute([
+                            'milestone/index',
+                            'id' => $model->id
+                        ]));
+
                         if (User::hasRankGreaterThan(9000)) {
 
                             if ($model->track_budget) {
