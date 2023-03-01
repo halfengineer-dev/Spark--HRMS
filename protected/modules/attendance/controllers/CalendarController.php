@@ -300,6 +300,7 @@ class CalendarController extends TController
         $this->updateItems($y, $id, $cid);
         return $this->render('my', [
             'events' => $events,
+            'id' => $id,
             'y' => $y
         ]);
     }
@@ -446,6 +447,7 @@ class CalendarController extends TController
         $this->updateItems($y, $id, $cid);
         return $this->render('my', [
             'events' => $events,
+            'id' => $id,
             'y' => $y
         ]);
     }

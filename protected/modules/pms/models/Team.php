@@ -17,6 +17,7 @@ use app\models\EmailQueue;
 use app\models\User;
 use app\modules\gitlab\models\Node;
 use Yii;
+use app\modules\qa\models\Request;
 
 /**
  * This is the model class for table "tbl_pms_team".
@@ -391,9 +392,26 @@ class Team extends \app\components\TActiveRecord
     public static function todo($query)
     {
         $date = date('Y-m-d');
+        $usersQuery = Yii::$app->user->identity->type->getUserIds();
+        $workTimeQuery = Task::getMy($usersQuery);
+        $workTimeQuery->andWhere([
+            '<=',
+            'DATE(planned_start_date)',
+            date('Y-m-d')
+        ]);
+        $requestQuery = Request::getMy($usersQuery);
+        $requestQuery->andWhere([
+            '<=',
+            'DATE(planned_start_date)',
+            date('Y-m-d')
+        ]);
+        $total_time = $workTimeQuery->sum('estimated_time');
+        $total_time += $requestQuery->sum('estimated_time');
+
         $department = Yii::$app->user->identity->department;
         $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/todo.php', [
-            'query' => $query
+            'query' => $query,
+            'total_time' => $total_time
         ]);
 
         $subject = '[TODO] [' . $department . '] :' . " [ " . $date . " ]";
@@ -628,16 +646,6 @@ class Team extends \app\components\TActiveRecord
                 100000
             ]
         ]);
-
-        if (! empty($company_id)) {
-
-            $query->joinWith([
-                'profile as p'
-            ]);
-            $query->andWhere([
-                'p.company_id' => $company_id
-            ]);
-        }
 
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/assignment-status.php', [
             'query' => $query,
