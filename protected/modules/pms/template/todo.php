@@ -4,7 +4,12 @@ use app\modules\pms\models\Task;
 <tr>
 	<td style="padding: 20px 40px;">
 		<h3 style="margin: 0; font-weight: 700; font-size: 20px;">Hello Team,</h3>
-		<p>Today's ToDo List</p>
+		<p>Today's ToDo List
+		
+		<p>
+		<?php if(isset($total_time)){?>
+			<b><?php echo Yii::t('app','Total Time')?>:</b> <?= \Yii::$app->formatter->asHours($total_time)?></p>
+		<?php }?>
 		<table cellspacing="0" cellpadding="0" border="1"
 			class="release_sheet" width="100%">
 			<thead>

@@ -3,6 +3,7 @@ use app\base\TPageHeader;
 use yii2fullcalendar\yii2fullcalendar;
 use yii\helpers\Url;
 use app\models\User;
+use app\modules\attendance\models\Record;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
@@ -21,6 +22,33 @@ use app\models\User;
 			</div>
 		</div>
 	</div>
+	<?php if(isset($id)){?>
+	<div class="row bg-white mx-auto mb-20 p-2 summary-row">
+
+		<div class="col-12 d-flex flex-wrap align-items-center">
+			<h4 class="mr-4">Summary :</h4>
+			<h6 class="mb-0 mr-5">
+				<span class="text-muted ">Present Days : </span> <small><?= Record::getMonthSummary($id,  Record::STATE_PRESENT)  ?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-muted ">Absent Days :</span> <small><?= Record::getMonthSummary($id,Record::STATE_ABSENT)  ?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-muted "> Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_HALFDAY)  ?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-muted">Short Leave : </span> <small><?= Record::getMonthSummary($id,Record::STATE_SHORTLEAVE)  ?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-muted ">Extra Payable : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EXTRA_PAYABLE)  ?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-muted ">Extra Payable Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EPH)  ?></small>
+			</h6>
+		</div>
+
+	</div>
+	<?php }?>
 	<div class="page-head">
      <?php if (!User::isGuest())  echo \app\components\TToolButtons::widget(); ?>
 								 <?php
