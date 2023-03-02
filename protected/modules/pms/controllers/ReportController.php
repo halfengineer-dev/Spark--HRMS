@@ -65,7 +65,8 @@ class ReportController extends TController
                             'performance',
                             'work',
                             'assignment',
-                            'assignment-status'
+                            'assignment-status',
+                            'team'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -742,6 +743,90 @@ class ReportController extends TController
         Project::log('report effort:' . VarDumper::dumpAsString($data));
 
         return $this->render('effort', [
+            'id' => $id,
+            'data' => $data,
+            'duration' => $duration,
+            'date' => $date,
+            'client' => $client,
+            'company_id' => $company_id
+        ]);
+    }
+
+    public function actionTeam($id = null, $duration = 1, $date = null, $client = null)
+    {
+        $company_id = Yii::$app->user->company;
+        $teamUsers = null;
+
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $team = Department::findOne($id);
+        if ($team) {
+            $teamUsers = $team->getUserIds();
+        }
+        $dates = [];
+        $startTime = strtotime($date);
+        if ($duration == 1) {
+            for ($i = 6; $i >= 0; $i --) {
+                $betDates = [];
+                $betDates[] = date('Y-m-d', strtotime(" -$i day", $startTime));
+                $betDates[] = date('Y-m-d', strtotime(" -$i day", $startTime));
+                $dates[] = $betDates;
+            }
+        } elseif ($duration == 7) {
+            for ($i = 7; $i >= - 1; $i --) {
+                $betDates = [];
+                $betDates[] = date('Y-m-d', strtotime(" -$i week", $startTime));
+                $j = $i - 1;
+                $betDates[] = date('Y-m-d', strtotime(" -$j week", $startTime));
+                $dates[] = $betDates;
+            }
+        } elseif ($duration == 30) {
+            for ($i = 11; $i >= - 1; $i --) {
+                $betDates = [];
+                $betDates[] = date('Y-m-01', strtotime(" -$i month ", $startTime));
+                $betDates[] = date('Y-m-t', strtotime(" -$i month ", $startTime));
+                $dates[] = $betDates;
+            }
+        } else {
+            for ($i = 3; $i >= - 1; $i --) {
+                $betDates = [];
+                $betDates[] = date('Y-m-d', strtotime(" -$i year", $startTime));
+                $j = $i - 1;
+                $betDates[] = date('Y-m-d', strtotime(" -$j year", $startTime));
+                $dates[] = $betDates;
+            }
+        }
+        $currency_model = Currency::getByType('INR');
+        $data = [];
+        foreach ($dates as $d) {
+
+            $d0 = $d[0];
+
+            $qTask = Task::getTasksPerUsersQuery($d, Task::STATE_UNDERREVIEW, $company_id, $client, $teamUsers, false);
+
+            $data['tc'][$d0] = $qTask->count();
+            $data['tasks'][$d0] = floor($qTask->sum('actual_time') / 3600);
+
+            $q = ProjectStatus::getDailyTimeQuery($d, $company_id, $client, null, $teamUsers);
+
+            $data['a'][$d0] = floor($q->sum('work_time') / 3600);
+
+            $amountn = $q->sum('rate');
+            if ($currency_model) {
+                $amountn = $currency_model->getExchanged($amountn);
+            }
+            $data['cost'][$d0] = $amountn;
+
+            $q->andWhere([
+                's.type_id' => ProjectStatus::TYPE_MAINTENANCE
+            ]);
+            $data['m'][$d0] = floor($q->sum('work_time') / 3600);
+            $data['d'][$d0] = $data['a'][$d0] - $data['m'][$d0];
+        }
+        Project::log('report effort:' . VarDumper::dumpAsString($data));
+
+        return $this->render('team', [
             'id' => $id,
             'data' => $data,
             'duration' => $duration,

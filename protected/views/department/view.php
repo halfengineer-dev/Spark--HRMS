@@ -1,8 +1,10 @@
 <?php
-use app\modules\comment\widgets\CommentsWidget;
 use app\base\BasePageHeader;
-use app\modules\workflow\widgets\UserAction;
+use app\components\TDashboard;
 use app\models\User;
+use app\modules\comment\widgets\CommentsWidget;
+use app\modules\workflow\widgets\UserAction;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\models\Department */
 
@@ -65,7 +67,23 @@ $this->params['breadcrumbs'][] = (string) $model;
 </div>
 	</div>
 
+	<div class="card">
 
+		<div class="card-body">
+<?php
+echo TDashboard::widget([
+    'items' => [
+        'team' => [
+            'label' => 'Recent Efforts',
+            'url' => Url::toRoute([
+                'pms/report/team',
+                'id' => $model->id
+            ])
+        ]
+    ]
+]);
+?></div>
+	</div>
         <?php
         if (User::isAdmin()) {
             echo UserAction::widget([

@@ -1641,7 +1641,7 @@ class Task extends \app\components\TActiveRecord
         return isset($task) ? (int) $task->count() : 0;
     }
 
-    public static function getTasksPerUsersQuery($dates, $state = null, $company_id = null, $users = null)
+    public static function getTasksPerUsersQuery($dates, $state = null, $company_id = null, $users = null, $manager = true)
     {
         $dateStart = TArrayHelper::first($dates);
         $dateEnd = TArrayHelper::last($dates);
@@ -1658,11 +1658,19 @@ class Task extends \app\components\TActiveRecord
             $users = is_array($users) ? $users : [
                 $users
             ];
-            $query->andWhere([
-                'in',
-                'p.manager_id',
-                $users
-            ]);
+            if ($manager) {
+                $query->andWhere([
+                    'in',
+                    'p.manager_id',
+                    $users
+                ]);
+            } else {
+                $query->andWhere([
+                    'in',
+                    'p.assign_to_id',
+                    $users
+                ]);
+            }
         }
 
         if ($state === null) {
