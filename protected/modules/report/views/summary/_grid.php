@@ -44,7 +44,7 @@ echo TGridView::widget([
         ],
         [
             'class' => 'app\components\grid\TSumColumn',
-            'header' => '<a>Extened Projects</a>',
+            'header' => '<a>Extended Projects</a>',
             'value' => 'extended_project'
         ],
         [
