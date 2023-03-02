@@ -218,9 +218,12 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'header' => '<a> Status</a>',
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => '<a>Estimated Hours </a>',
                 'value' => function ($data) {
-                    return $data->getPendingProjectStatuses()->count();
+                    $query = $data->getOpenTasks();
+                    $pending_task_time = (int) $query->sum('estimated_time');
+                    return round($pending_task_time / 3600, 2);
                 }
             ],
 
