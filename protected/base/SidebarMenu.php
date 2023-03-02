@@ -78,6 +78,8 @@ trait SidebarMenu
                 self::adddivider(),
                 self::addModule('company'),
                 self::adddivider(User::isAdmin()),
+                self::addModule('gitlab'),
+                self::adddivider(User::isAdmin()),
                 self::addModule('rbac'),
                 self::adddivider(User::isAdmin()),
                 self::addModule('deployer'),
