@@ -11,8 +11,7 @@
  */
 use app\components\TActiveForm;
 use app\components\grid\TGridView;
-use app\modules\company\models\Company;
-use yii\helpers\ArrayHelper;
+use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
@@ -105,6 +104,10 @@ $this->params['breadcrumbs'][] = [
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'enableRowClick' => false,
+        'showFooter' => User::hasRankGreaterThan(5000),
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#7744ff;font-size:150%'
+        ],
         'columns' => [
             'id',
             [
@@ -139,25 +142,28 @@ $this->params['breadcrumbs'][] = [
                 }
             ],
             [
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => 'Task Estimated  Hours',
                 'format' => 'raw',
                 'value' => function ($data) use ($date) {
-                    return Yii::$app->formatter->asHours($data->getTaskEstimatedTimeByDate($date));
+                    return round($data->getTaskEstimatedTimeByDate($date) / 3600, 2);
                 }
             ],
             [
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => 'Task Work Hours',
                 'format' => 'raw',
                 'value' => function ($data) use ($date) {
-                    return Yii::$app->formatter->asHours($data->getTaskTimeByDate($date));
+                    return round($data->getTaskTimeByDate($date) / 3600, 2);
                 }
             ],
 
             [
+                'class' => 'app\components\grid\TSumColumn',
                 'header' => 'Status Work Hours',
                 'format' => 'raw',
                 'value' => function ($data) use ($date) {
-                    return Yii::$app->formatter->asHours($data->getPmsProjectStatusTimeByDate($date));
+                    return round($data->getPmsProjectStatusTimeByDate($date) / 3600, 2);
                 }
             ],
             [
