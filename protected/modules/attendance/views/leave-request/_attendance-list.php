@@ -35,6 +35,7 @@ if (! empty($menu))
     echo TGridView::widget([
         'id' => 'record-ajax-grid-view-'.$month,
         'dataProvider' => $dataProvider,
+        'showToolbar' => false,
         'filterModel' => $searchModel,
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
