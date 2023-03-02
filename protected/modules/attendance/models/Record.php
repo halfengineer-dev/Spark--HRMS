@@ -22,6 +22,7 @@ use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -256,12 +257,14 @@ class Record extends \app\components\TActiveRecord
                 $this->actual_time = 0;
             }
         }
+
         if (empty($this->roaster_id)) {
 
             if ($this->user->profile->getCurrentRoaster()) {
                 $this->roaster_id = $this->user->profile->getCurrentRoaster()->id;
             }
         }
+
         return parent::beforeValidate();
     }
 
@@ -1815,5 +1818,34 @@ class Record extends \app\components\TActiveRecord
             return true;
         }
         return false;
+    }
+
+    public static function getMonthSummary($id, $state = null)
+    {
+        $date = (\Yii::$app->request->get('y')) ? \Yii::$app->request->get('y') : date('Y-m');
+        if ($id) {
+            $exp = explode('-', $date);
+            $year = $exp[0];
+            $month = $exp[1];
+            return Record::find()->where([
+                'user_id' => $id
+            ])
+                ->andWhere([
+                'in',
+                'state_id',
+                $state
+            ])
+                ->andWhere([
+                '=',
+                'year(day)',
+                $year
+            ])
+                ->andWhere([
+                '=',
+                'month(day)',
+                $month
+            ])
+                ->count();
+        }
     }
 }
