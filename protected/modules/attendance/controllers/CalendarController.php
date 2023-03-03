@@ -11,21 +11,21 @@
  */
 namespace app\modules\attendance\controllers;
 
+use app\base\RandomColor;
 use app\components\TController;
+use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
+use app\models\UserStatus;
+use app\modules\attendance\models\Holiday;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
+use app\modules\company\models\Company;
+use app\modules\employee\models\Profile;
+use Yii;
 use yii2fullcalendar\models\Event;
 use yii\helpers\Url;
-use app\modules\attendance\models\Holiday;
-use app\base\RandomColor;
-use app\models\UserStatus;
-use app\modules\attendance\models\Event as AttendanceEvent;
-use app\modules\employee\models\Profile;
-use app\modules\company\models\Company;
-use app\components\TPdfWriter;
 use yii\web\HttpException;
 
 /**
@@ -223,6 +223,10 @@ class CalendarController extends TController
         if ($id == null) {
             $id = \Yii::$app->user->id;
         }
+        if (! User::hasAccess(5000, 'HR')) {
+            // can see only their attendance
+            $id = \Yii::$app->user->id;
+        }
 
         $records = Record::find()->where([
             'user_id' => $id
@@ -371,7 +375,10 @@ class CalendarController extends TController
         if ($id == null) {
             $id = \Yii::$app->user->id;
         }
-
+        if (! User::hasAccess(5000, 'HR') && $id != \Yii::$app->user->id) {
+            // can see only their attendance
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
         $records = Record::find()->where([
             'user_id' => $id
         ]);
