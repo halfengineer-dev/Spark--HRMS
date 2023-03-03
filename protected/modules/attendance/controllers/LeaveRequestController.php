@@ -101,18 +101,17 @@ class LeaveRequestController extends TController
                 'l.created_by_id' => Yii::$app->user->id
             ]);
         }
-        if (! User::isAdmin()) {
-            if (User::hasRankGreaterThan(9000)) {
 
-                $dataProvider->query->andWhere([
-                    'in',
-                    'u.type_id',
-                    Department::find()->select('id')
-                        ->where([
-                        'type_id' => Yii::$app->user->identity->department->type_id
-                    ])
-                ]);
-            }
+        if (! User::hasDepartment('HR')) {
+
+            $dataProvider->query->andWhere([
+                'in',
+                'u.type_id',
+                Department::find()->select('id')
+                    ->where([
+                    'type_id' => Yii::$app->user->identity->department->type_id
+                ])
+            ]);
         }
 
         $this->updateMenuItems();
