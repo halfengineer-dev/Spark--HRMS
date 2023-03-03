@@ -68,9 +68,9 @@ class ProjectRoomController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasRankGreaterThan(9000);
+                        }
                     ]
                 ]
             ]
@@ -126,9 +126,9 @@ class ProjectRoomController extends TController
             if ($project == null) {
                 throw new NotFoundHttpException('The requested post does not exist.');
             }
-//             if (! $project->isActive()) {
-//                 throw new NotFoundHttpException('The requested Project is not in a valid state.');
-//             }
+            // if (! $project->isActive()) {
+            // throw new NotFoundHttpException('The requested Project is not in a valid state.');
+            // }
             if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
@@ -165,16 +165,16 @@ class ProjectRoomController extends TController
             if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
-//             if (! $project->isActive()) {
-//                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-//             }
+            // if (! $project->isActive()) {
+            // throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            // }
 
             $searchModel->project_id = $project->id;
             $params['ProjectRoom']['project_id'] = $project->id;
         }
         $dataProvider = $searchModel->search($params);
         $this->updateMenuItems($searchModel);
-        if (Yii::$app->request->isAjax ) {
+        if (Yii::$app->request->isAjax) {
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,

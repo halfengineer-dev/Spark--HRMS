@@ -27,6 +27,7 @@ use Yii;
 use yii2fullcalendar\models\Event;
 use yii\helpers\Url;
 use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
@@ -375,10 +376,12 @@ class CalendarController extends TController
         if ($id == null) {
             $id = \Yii::$app->user->id;
         }
+        
         if (! User::hasAccess(5000, 'HR') && $id != \Yii::$app->user->id) {
             // can see only their attendance
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
+
         $records = Record::find()->where([
             'user_id' => $id
         ]);
