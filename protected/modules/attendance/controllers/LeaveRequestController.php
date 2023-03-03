@@ -58,8 +58,9 @@ class LeaveRequestController extends TController
                             'index'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=5000'
+                        'groups' => [
+                            'Directors',
+                            'HR'
                         ]
                     ],
 
