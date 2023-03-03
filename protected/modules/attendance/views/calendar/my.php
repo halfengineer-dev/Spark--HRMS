@@ -22,7 +22,7 @@ use app\modules\attendance\models\Record;
 			</div>
 		</div>
 	</div>
-	<?php if(isset($id)){?>
+	<?php if(isset($id) && User::hasAccess(1000, 'HR')){?>
 	<div class="row bg-white mx-auto mb-20 p-2 summary-row">
 
 		<div class="col-12 d-flex flex-wrap align-items-center">
