@@ -27,14 +27,23 @@ use app\modules\attendance\models\Record;
 
 		<div class="col-12 d-flex flex-wrap align-items-center">
 			<h4 class="mr-4">Summary :</h4>
+			<?php
+    $date = (\Yii::$app->request->get('y')) ? \Yii::$app->request->get('y') : date('Y-m');
+    $full_present = Record::getTotalPresentMonthDays($id, $date);
+    $half_present = Record::getTotalPresentMonthDays($id, $date, true);
+    $present = $full_present + ($half_present / 2);
+    ?>
 			<h6 class="mb-0 mr-5">
-				<span class="text-muted ">Present Days : </span> <small><?= Record::getMonthSummary($id,  Record::STATE_PRESENT)  ?></small>
+				<span class="text-muted ">Total Present days : </span> <small><?= $present?></small>
 			</h6>
 			<h6 class="mb-0 mr-5">
 				<span class="text-muted ">Absent Days :</span> <small><?= Record::getMonthSummary($id,Record::STATE_ABSENT)  ?></small>
 			</h6>
 			<h6 class="mb-0 mr-5">
 				<span class="text-muted "> Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_HALFDAY)  ?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-muted ">UnApproved Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_UNAPPROVED_HD)  ?></small>
 			</h6>
 			<h6 class="mb-0 mr-5">
 				<span class="text-muted">Short Leave : </span> <small><?= Record::getMonthSummary($id,Record::STATE_SHORTLEAVE)  ?></small>
@@ -46,7 +55,6 @@ use app\modules\attendance\models\Record;
 				<span class="text-muted ">Extra Payable Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EPH)  ?></small>
 			</h6>
 		</div>
-
 	</div>
 	<?php }?>
 	<div class="page-head">

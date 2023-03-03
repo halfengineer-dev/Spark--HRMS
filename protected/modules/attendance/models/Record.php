@@ -1848,4 +1848,56 @@ class Record extends \app\components\TActiveRecord
                 ->count();
         }
     }
+
+    /**
+     * get Total present days of month
+     *
+     * @param integer $userId
+     * @param string $date
+     * @param boolean $half
+     * @return number
+     */
+    public static function getTotalPresentMonthDays($userId, $date, $half = false)
+    {
+        $exp = explode('-', $date); // 2022-02
+        $year = $exp[0];
+        $month = $exp[1];
+        $records = Record::find()->where([
+            'user_id' => $userId
+        ])
+            ->andWhere([
+            '=',
+            'year(day)',
+            $year
+        ])
+            ->andWhere([
+            '=',
+            'month(day)',
+            $month
+        ]);
+        if ($half) {
+            $records = $records->andWhere([
+                'in',
+                'state_id',
+                [
+                    self::STATE_EPH,
+                    self::STATE_HALFDAY,
+                    self::STATE_UNAPPROVED_HD
+                ]
+            ]);
+        } else {
+            $records = $records->andWhere([
+                'not in',
+                'state_id',
+                [
+                    self::STATE_ABSENT,
+                    self::STATE_LEAVE,
+                    self::STATE_EPH,
+                    self::STATE_HALFDAY,
+                    self::STATE_UNAPPROVED_HD
+                ]
+            ]);
+        }
+        return $records->count();
+    }
 }
