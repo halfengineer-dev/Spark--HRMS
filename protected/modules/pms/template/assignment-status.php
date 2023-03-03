@@ -31,11 +31,7 @@ use app\modules\qa\models\Request;
 
 <tr>
 	<td style="padding: 20px 40px;">
-	<?php if(isset($total_time)){?>
-			<b><?php echo Yii::t('app','Pending Work Time')?>:</b> <?= \Yii::$app->formatter->asHours($total_time)?></p>
-<?php }?>
-	
-<table width="100%" class="table" style="margin-top: 20px;" border="1">
+		<table width="100%" class="table" style="margin-top: 20px;" border="1">
 			<thead>
 				<tr>
 					<th>S.No.</th>
@@ -45,13 +41,21 @@ use app\modules\qa\models\Request;
 					<th>Status Time</th>
 					<th>Details</th>
 				</tr>
+
 			</thead>
 			<tbody>
 	<?php
+$totalTaskEstimatedTime = 0;
+$totalWorkTime = 0;
+$totalTaskTime = 0;
 foreach ($query->each() as $key => $user) {
     $taskEstimatedTime = $user->getTaskEstimatedTimeByDate($date);
     $taskTime = $user->getTaskTimeByDate($date);
-    $workTime = $user->getPmsProjectStatusTimeByDate($date)?>
+    $workTime = $user->getPmsProjectStatusTimeByDate($date);
+    $totalTaskEstimatedTime = $totalTaskEstimatedTime + $taskEstimatedTime;
+    $totalTaskTime = $totalTaskTime + $taskTime;
+    $totalWorkTime = $totalWorkTime + $workTime;
+    ?>
 			<tr>
 					<td><?php echo ($key+1) ?></td>
 					<td><?php echo $user->linkify(null, true) . ' [' . $user->getIsPresent(false,$date) . ']'; ?></td>
@@ -63,7 +67,15 @@ foreach ($query->each() as $key => $user) {
   			<?php
 }
 ?>
-</tbody>
+			   <tr>
+					<td></td>
+					<td><b> Total </b></td>
+					<td><b><?php echo Yii::$app->formatter->asHours($totalTaskEstimatedTime);?></b></td>
+					<td><b><?php echo Yii::$app->formatter->asHours($totalTaskTime);?></b></td>
+					<td><b><?php echo Yii::$app->formatter->asHours($totalWorkTime);?></b></td>
+					<td></td>
+				</tr>
+			</tbody>
 		</table>
 	</td>
 </tr>
