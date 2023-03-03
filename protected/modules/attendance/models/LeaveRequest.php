@@ -87,13 +87,13 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (Yii::$app->user->identity->role->rank_id >= 10000) {
             return true;
         }
+        
+        if ($this->createdBy->department->manager_id == Yii::$app->user->id) {
+            return true;
+        }
 
         if ($this->hasAttribute('created_by_id')) {
             return ($this->created_by_id == Yii::$app->user->id);
-        }
-
-        if ($this->createdBy->department->manager_id == Yii::$app->user->id) {
-            return true;
         }
 
         return false;
