@@ -90,6 +90,10 @@ class Record extends \app\components\TActiveRecord
 
     const TYPE_WFS = 2;
 
+    const IS_SICK = 1;
+
+    const IS_NOT_SICK = 0;
+
     public function __toString()
     {
         $title = (string) $this->user . " " . $this->day;

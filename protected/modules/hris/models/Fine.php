@@ -41,14 +41,23 @@ class Fine extends \app\components\TActiveRecord
 
     const STATE_PAID = 1;
 
-    const STATE_UNPAID = 2;
+    const STATE_SUBMITTED = 2;
+
+    const STATE_APPROVED = 3;
+
+    const STATE_CANCELLED = 4;
+
+    const STATE_REJECTED = 5;
 
     public static function getStateOptions()
     {
         return [
             self::STATE_PENDING => "Pending",
+            self::STATE_SUBMITTED => "Submitted",
             self::STATE_PAID => "Paid",
-            self::STATE_UNPAID => "Unpaid"
+            self::STATE_APPROVED => "Approved",
+            self::STATE_CANCELLED => "Cancelled",
+            self::STATE_REJECTED => "Rejected"
         ];
     }
 
@@ -62,8 +71,11 @@ class Fine extends \app\components\TActiveRecord
     {
         $list = [
             self::STATE_PENDING => "secondary",
+            self::STATE_SUBMITTED => "info",
             self::STATE_PAID => "success",
-            self::STATE_UNPAID => "danger"
+            self::STATE_APPROVED => "success",
+            self::STATE_CANCELLED => "warning",
+            self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
@@ -80,20 +92,47 @@ class Fine extends \app\components\TActiveRecord
 
         return $allowed_states;
     }
+    
+    public function isEditAllowed()
+    {
+        if (in_array($this->state_id, [
+            self::STATE_APPROVED,
+            self::STATE_PAID,
+            self::STATE_CANCELLED
+        ]) && ! User::isAdmin()) {
+            return false;
+        }
+        
+        return $this->isAllowed();
+    }
 
     public static function getStateWorkflow()
     {
         return [
             self::STATE_PENDING => [
-                self::STATE_PAID,
-                self::STATE_UNPAID
+                self::STATE_SUBMITTED
+            ],
+            self::STATE_SUBMITTED => [
+                self::STATE_APPROVED,
+                self::STATE_REJECTED,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_APPROVED => [
+                self::STATE_REJECTED,
+                self::STATE_CANCELLED,
+                self::STATE_PAID
+            ],
+            self::STATE_REJECTED => [
+                self::STATE_APPROVED,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_CANCELLED => [
+                self::STATE_APPROVED,
+                self::STATE_REJECTED
             ],
             self::STATE_PAID => [
-                self::STATE_UNPAID
-            ],
-            self::STATE_UNPAID => [
-                self::STATE_PAID,
-                self::STATE_PENDING
+                self::STATE_REJECTED,
+                self::STATE_CANCELLED
             ]
         ];
     }
@@ -313,7 +352,20 @@ class Fine extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        // TODO : start here
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
+        if ($old_state != $this->state_id) {
+            switch ($this->state_id) {
+                case self::STATE_APPROVED:
+                    if (! User::isAdmin()) {
+                        return false;
+                    }
+                    break;
+                case self::STATE_PENDING:
+                case self::STATE_REJECTED:
+                case self::STATE_CANCELLED:
+                    break;
+            }
+        }
 
         return true;
     }

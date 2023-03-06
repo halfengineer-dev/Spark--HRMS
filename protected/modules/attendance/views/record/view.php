@@ -89,7 +89,7 @@ echo BasePageHeader::widget([
                 'value' => $model->getType()
             ],
             'is_verified:boolean',
-            'is_night_shift:boolean',
+            'is_sick:boolean',
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
