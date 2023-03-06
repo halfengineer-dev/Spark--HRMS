@@ -53,7 +53,8 @@ class VehicleController extends TController
                         'actions' => [
                             'clone',
                             'lock',
-                            'un-lock'
+                            'un-lock',
+                            'index'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -63,7 +64,6 @@ class VehicleController extends TController
                     ],
                     [
                         'actions' => [
-                            'index',
                             'export-pdf',
                             'ajax',
                             'view',

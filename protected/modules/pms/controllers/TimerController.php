@@ -275,13 +275,14 @@ class TimerController extends TController
         ])->one();
 
         if (! empty($model)) {
-            if (! $model->isAllowed())
+            if (! $model->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-        }
+            }
 
-        Timer::stop($model);
-        $response['html'] = '<div class="left-data  text-center"><a href="" class="font12">Timer not Running</a></div>';
-        $response['status'] = 'OK';
+            Timer::stop($model);
+            $response['html'] = '<div class="left-data  text-center"><a href="" class="font12">Timer not Running</a></div>';
+            $response['status'] = 'OK';
+        }
 
         return $response;
     }
