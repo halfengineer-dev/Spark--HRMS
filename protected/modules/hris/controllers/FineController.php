@@ -121,7 +121,7 @@ class FineController extends TController
     {
         $model = new Fine();
         $model->loadDefaultValues();
-        $model->state_id = Fine::STATE_PENDING;
+        $model->state_id = Fine::STATE_SUBMITTED;
 
         $model->checkRelatedData([
             'created_by_id' => User::class
@@ -151,6 +151,9 @@ class FineController extends TController
     {
         $model = $this->findModel($id);
 
+        if (! ($model->isEditAllowed()))
+            throw new HttpException(403, Yii::t('app', 'Fine is in approved state, You Cannot update your fine.'));
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -178,7 +181,7 @@ class FineController extends TController
 
         $model = new Fine();
         $model->loadDefaultValues();
-        $model->state_id = Fine::STATE_PENDING;
+        $model->state_id = Fine::STATE_SUBMITTED;
 
         $model->title = $old->title;
 

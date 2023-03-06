@@ -89,7 +89,8 @@ class RecordController extends TController
                     ],
                     [
                         'actions' => [
-                            'unlock'
+                            'unlock',
+                            'sick'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -470,6 +471,24 @@ class RecordController extends TController
     }
 
     /**
+     * Mark as Sick or Not Sick
+     *
+     * @param integer $id
+     */
+    public function actionSick($id)
+    {
+        $model = $this->findModel($id);
+
+        $model->is_sick = ($model->is_sick) ? Record::IS_NOT_SICK : Record::IS_SICK;
+
+        $model->updateAttributes([
+            'is_sick'
+        ]);
+        \Yii::$app->session->setFlash('info', 'Record updated Successfully');
+        $this->redirect($model->getUrl());
+    }
+
+    /**
      * Truncate an existing Record model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
      *
@@ -680,6 +699,15 @@ class RecordController extends TController
                         'title' => ($model->is_verified) ? Yii::t('app', 'Unlock') : Yii::t('app', 'Lock'),
                         'url' => [
                             'unlock',
+                            'id' => $model->id
+                        ],
+                        'visible' => User::hasRankGreaterThan(5000)
+                    ];
+                    $this->menu['sick'] = [
+                        'label' => ($model->is_sick) ? Yii::t('app', 'Is Not Sick') : Yii::t('app', 'Sick'),
+                        'title' => ($model->is_sick) ? Yii::t('app', 'Is Not Sick') : Yii::t('app', 'Sick'),
+                        'url' => [
+                            'sick',
                             'id' => $model->id
                         ],
                         'visible' => User::hasRankGreaterThan(5000)
