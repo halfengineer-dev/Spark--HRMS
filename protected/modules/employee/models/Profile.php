@@ -769,9 +769,6 @@ class Profile extends \app\components\TActiveRecord
     public function getSalaryPackages($month_year) // 2022-06
     {
         $package = $this->getActivePackages()
-            ->andWhere([
-            'state_id' => Package::STATE_ACTIVE
-        ])
             ->onCondition([
             'AND',
             [
