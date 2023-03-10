@@ -30,6 +30,7 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\data\ArrayDataProvider;
 use app\modules\employee\models\Roaster;
+use yii\helpers\VarDumper;
 
 /**
  * RecordController implements the CRUD actions for Record model.
@@ -79,7 +80,8 @@ class RecordController extends TController
                             'absent-report',
                             'attendance-record',
                             'updation-report',
-                            'export-monthly-report'
+                            'export-monthly-report',
+                            'attendance-report'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -1208,6 +1210,52 @@ class RecordController extends TController
         return $this->render('attendance-report', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'date' => $date
+        ]);
+    }
+
+    /**
+     * User Attendance Report for showing Absent,Present,Leave and sick Data
+     *
+     * @param number $date
+     * @return string
+     */
+    public function actionAttendanceReport($duration = 1, $date = null)
+    {
+        $company_id = Yii::$app->user->company;
+
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-' . ($duration - 1) . ' days'));
+        }
+
+        $d_end = new \DateTime($date);
+
+        // Cannot add +1 day in end_date for daily record
+        if ($duration > 1) {
+            $d_end->modify('+' . $duration . ' day');
+        }
+        $asc_dates = [];
+
+        $asc_dates[] = $date;
+        $asc_dates[] = $d_end->format('Y-m-d');
+
+        $searchModel = new \app\models\search\User();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'in',
+            'u.state_id',
+            [
+                User::STATE_ACTIVE,
+                User::STATE_BANNED
+            ]
+        ]);
+
+        return $this->render('user-attendance-report', [
+            'duration' => $duration,
+            'company_id' => $company_id,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'dates' => $asc_dates,
             'date' => $date
         ]);
     }
