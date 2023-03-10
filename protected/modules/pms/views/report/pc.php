@@ -70,7 +70,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
                         ]);
                         ?>  
                     </div>
-		<?php TActiveForm::end(); ?>
+					<?php TActiveForm::end(); ?>
          <div class="col-sm-4"></div>
 				</div>
 			</div>

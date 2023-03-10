@@ -22,7 +22,6 @@ use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
-use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -399,6 +398,7 @@ class Record extends \app\components\TActiveRecord
             'roaster_id' => Yii::t('app', 'Roaster'),
             'is_verified' => Yii::t('app', 'Is Verified'),
             'shift_type_id' => Yii::t('app', 'Shift Type'),
+            'is_sick' => Yii::t('app', 'Is Sick'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
@@ -1075,6 +1075,47 @@ class Record extends \app\components\TActiveRecord
             'day',
             $date
         ]);
+        return $records->count();
+    }
+
+    /**
+     * get attendance record count
+     *
+     * @param integer $userId
+     * @param integer $date
+     * @return number
+     */
+    public static function getAbsentRecordCount($userId, $date, $state, $is_sick = false)
+    {
+        $dur = (\Yii::$app->request->get('duration')) ? \Yii::$app->request->get('duration') : '';
+        $records = Record::find()->where([
+            'user_id' => $userId
+        ]);
+
+        if (is_numeric($state)) {
+            $records->andWhere([
+                'state_id' => $state
+            ]);
+        }
+
+        if ($is_sick) {
+            $records->andWhere([
+                'is_sick' => self::IS_SICK
+            ]);
+        }
+
+        if ($dur > 1) {
+            $records->andWhere([
+                '>=',
+                'day',
+                $date
+            ]);
+        } else {
+            $records->andWhere([
+                'day' => date('Y-m-d')
+            ]);
+        }
+
         return $records->count();
     }
 
