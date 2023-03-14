@@ -471,8 +471,10 @@ class WfhRequest extends \app\components\TActiveRecord
         if ($this->hasAttribute('user_id') && $this->user_id == Yii::$app->user->id) {
             return true;
         }
-
-        return User::isUser();
+        if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
+            return true;
+        }
+        return false;
     }
 
     public function afterSave($insert, $changedAttributes)

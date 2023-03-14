@@ -413,6 +413,9 @@ class Bond extends \app\components\TActiveRecord
     {
         if (User::isAdmin())
             return true;
+        if (User::hasAccess(1000, 'HR')) {
+            return true;
+        }
         if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
             return true;
         }
@@ -420,7 +423,7 @@ class Bond extends \app\components\TActiveRecord
             return true;
         }
 
-        return User::isUser();
+        return false;
     }
 
     public function afterSave($insert, $changedAttributes)
