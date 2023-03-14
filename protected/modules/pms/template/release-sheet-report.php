@@ -46,7 +46,7 @@
 			<tr <?php echo $class; ?>>
 						<td style="vertical-align: top"><?php echo ($key+1); ?></td>
 						<td style="vertical-align: top"><?php echo $item->project->linkify(null, true); ?></td>
-						<td style="vertical-align: top"><?php echo $item->project->manager->linkify(null, true) . '[' .$item->createdBy->getIsPresent(false,$date) . ']';?></td>
+						<td style="vertical-align: top"><?php echo $item->project->manager->linkify(null, true) . '[' .$item->createdBy->getIsPresent(false) . ']';?></td>
 
 						<td style="word-break: break-all; vertical-align: top"><?php echo $item->platform;?></td>
 						<td style="word-break: break-all; vertical-align: top"><?php echo $item->project->state;?></td>
