@@ -72,7 +72,7 @@
             class="company-panel">
             <?php
                $this->context->startPanel();
-                   $this->context->addPanel('Entities', 'entities', 'Identity',$model /*,null,true*/);
+                   $this->context->addPanel('Identities', 'entities', 'Identity',$model /*,null,true*/);
                	$this->context->addPanel('Banks', 'banks', 'Bank',$model /*,null,true*/);
                	$this->context->addPanel('Branches', 'branches', 'Branch',$model /*,null,true*/);
                	$this->context->addPanel('Contacts', 'contacts', 'Contact',$model /*,null,true*/);

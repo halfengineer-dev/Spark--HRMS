@@ -25,7 +25,7 @@ if ($investment && ($investment->total_house_rent != 0)) {
     $basic10 = ($package->basic * 12) * 0.1;
     $amount = $paid_hra - $basic10;
     $amount = $paid_hra - $basic10;
-    if($amount < 0){
+    if ($amount < 0) {
         $amount = 0;
     }
     if ($hra <= $basic40 && $hra <= $amount) {
@@ -45,9 +45,9 @@ if ($investment == null) {
 }
 
 // deductions of PF,PT and Insurance from employee Package
-$deductions = ($package->pt * 12);
-$deductions += ($package->pf * 12);
-$deductions += ($package->insurance * 12);
+$deductions = ($package) ? ($package->pt * 12) : 0;
+$deductions += ($package) ? ($package->pf * 12) : 0;
+$deductions += ($package) ? ($package->insurance * 12) : 0;
 $other_deductions = $deductions + $investment_deductions;
 $standard_deduction = ($setting) ? $setting->std_deduction : 50000;
 $total_package_salary = Tax::getTotalIncome($package->id);
@@ -129,7 +129,8 @@ HRA Deduction = <?= $hra_deduction?>
 		<?php $min_rebate = ($setting) ? ($setting->min_rebate) : 500000;?>
 		<p> Minimum Rebate Amount = <?= $min_rebate?>/-  </p>
 		<?php if($taxable_income < $min_rebate){?>
-		<p>As Taxable income is less than Min. Rebate amount,So calculated Tax will be 0/-</p>
+		<p>As Taxable income is less than Min. Rebate amount,So calculated Tax
+						will be 0/-</p>
 		<?php }else{?>
 		<?php $tax_data = Tax::getTaxAmount($taxable_income);?>
 					<table class="table-bordered table-sm text-center" width="80%">
