@@ -30,7 +30,7 @@ use app\models\User;
                   <?php echo $form->field($model, 'bank_name')->textInput(['maxlength' => 255]) ?>
                               <?php echo $form->field($model, 'address')->textInput(['maxlength' => 255]) ?>
                               <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-                        <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+                        <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
       <?php }?>                        <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
                </div>
          <div
