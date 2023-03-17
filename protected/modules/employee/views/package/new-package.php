@@ -75,12 +75,12 @@ echo \app\components\TDetailView::widget([
         [
             'attribute' => 'employee_id',
             'format' => 'raw',
-            'value' => $package->getRelatedDataLink('employee_id')
+            'value' => ($package) ? $package->getRelatedDataLink('employee_id') : ''
         ],
         [
             'attribute' => 'designation_id',
             'format' => 'raw',
-            'value' => $package->getDesignation()
+            'value' => ($package) ? $package->getDesignation() : ''
         ],
         'basic',
 
@@ -132,17 +132,17 @@ echo \app\components\TDetailView::widget([
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
-                'value' =>  ($revised_package) ? $revised_package->getStateBadge() : ''
+                'value' => ($revised_package) ? $revised_package->getStateBadge() : ''
             ],
             [
                 'attribute' => 'employee_id',
                 'format' => 'raw',
-                'value' => $revised_package->getRelatedDataLink('employee_id')
+                'value' => ($revised_package) ? $revised_package->getRelatedDataLink('employee_id') : ''
             ],
             [
                 'attribute' => 'designation_id',
                 'format' => 'raw',
-                'value' => $revised_package->getDesignation()
+                'value' => ($revised_package) ? $revised_package->getDesignation() : ''
             ],
             'basic',
             'hra',
