@@ -124,6 +124,7 @@ class Skill extends \app\components\TActiveRecord
                 [
                     'employee_id',
                     'skill_id',
+                    'level_id',
                     'created_on'
                 ],
                 'required'
