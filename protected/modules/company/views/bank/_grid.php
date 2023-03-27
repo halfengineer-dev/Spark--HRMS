@@ -34,6 +34,7 @@ Pjax::begin([
             'ifsc_code',*/
             'bank_key',
             'bank_name',
+            'iban',
             // 'address',
             'balance',
             [

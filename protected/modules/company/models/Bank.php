@@ -27,6 +27,7 @@ use app\modules\finance\models\Currency;
  * @property string $ifsc_code
  * @property string $bank_key
  * @property string $bank_name
+ * @property string $iban
  * @property string $address
  * @property integer $type_id
  * @property integer $state_id
@@ -184,7 +185,8 @@ class Bank extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'bank_key'
+                    'bank_key',
+                    'iban'
                 ],
                 'string',
                 'max' => 32
@@ -219,7 +221,8 @@ class Bank extends \app\components\TActiveRecord
                     'ifsc_code',
                     'bank_name',
                     'address',
-                    'bank_key'
+                    'bank_key',
+                    'iban'
                 ],
                 'trim'
             ],
@@ -260,6 +263,7 @@ class Bank extends \app\components\TActiveRecord
             'ifsc_code' => Yii::t('app', 'IFSC Code'),
             'bank_key' => Yii::t('app', 'Bank Key'),
             'bank_name' => Yii::t('app', 'Bank Name'),
+            'iban' => Yii::t('app', 'IBAN'),
             'address' => Yii::t('app', 'Address'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),

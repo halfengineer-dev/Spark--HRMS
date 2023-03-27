@@ -29,7 +29,6 @@
       <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
       <?php echo $form->field($model, 'legal_name')->textInput(['maxlength' => 256]) ?>
       <?php echo $form->field($model, 'address')->textInput(['maxlength' => 255])  ?>
-       <?php echo $form->field($model, 'iban')->textInput(['maxlength' => 32]) ?>
    </div>
    <?php /*echo $form->field($model, 'country')->textInput(['maxlength' => 255]) */ ?>
    <div class="col-md-6">
