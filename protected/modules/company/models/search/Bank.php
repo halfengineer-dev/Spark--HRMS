@@ -47,6 +47,7 @@ class Bank extends BankModel
                     'ifsc_code',
                     'bank_key',
                     'bank_name',
+                    'iban',
                     'address',
                     'created_on'
                 ],
@@ -110,6 +111,11 @@ class Bank extends BankModel
             'like',
             'title',
             $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'iban',
+            $this->iban
         ])
             ->andFilterWhere([
             'like',

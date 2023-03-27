@@ -31,7 +31,6 @@ use app\models\File;
  * @property string $logo_file
  * @property string $address
  * @property string $country
- * @property string $iban
  * @property integer $state_id
  * @property integer $type_id
  * @property integer $created_by_id
@@ -176,13 +175,6 @@ class Company extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'iban'
-                ],
-                'string',
-                'max' => 32
-            ],
-            [
-                [
                     'title',
                     'logo_file',
                     'address',
@@ -214,7 +206,6 @@ class Company extends \app\components\TActiveRecord
                     'title',
                     'address',
                     'country',
-                    'iban',
                     'legal_name'
                 ],
                 'trim'
@@ -271,7 +262,6 @@ class Company extends \app\components\TActiveRecord
             'logo_file' => Yii::t('app', 'Logo File'),
             'address' => Yii::t('app', 'Address'),
             'country' => Yii::t('app', 'Country'),
-            'iban' => Yii::t('app', 'IBAN'),
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'created_by_id' => Yii::t('app', 'Created By'),

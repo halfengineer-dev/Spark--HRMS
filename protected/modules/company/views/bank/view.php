@@ -38,6 +38,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'ifsc_code',
                 'bank_key',
                 'bank_name',
+                'iban',
                 'address',
                 [
                     'attribute' => 'type_id',

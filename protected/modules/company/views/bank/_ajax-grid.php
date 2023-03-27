@@ -22,7 +22,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'bank-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'bank-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -36,6 +36,7 @@ echo TGridView::widget([
             'ifsc_code',*/
              'bank_key',
             'bank_name',
+            'iban',
             // 'address',
             'balance',
            /* [
@@ -53,7 +54,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            //'created_on:datetime',
+            // 'created_on:datetime',
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',
