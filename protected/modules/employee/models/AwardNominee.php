@@ -266,6 +266,14 @@ class AwardNominee extends \app\components\TActiveRecord
                 'integer'
             ],
             [
+                'employee_id',
+                'unique',
+                'targetAttribute' => [
+                    'employee_id',
+                    'award_type_id'
+                ]
+            ],
+            [
                 [
                     'remark'
                 ],
