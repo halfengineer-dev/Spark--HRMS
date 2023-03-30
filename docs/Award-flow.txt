@@ -1,0 +1,14 @@
+graph TD
+    A[Award Event] -->|Event Open|B(Nominees Add)
+    B -->|Event Closed|C[Nominees]
+    C --> D{Pending For Nomination}
+    D -->|One| E[Nominee1]
+    D -->|Two| F[Nominee2]
+    D -->|Three| G[Nominee3]
+    E -->|Nominated| H[Add Award]
+    F -->|Reject| I[N/A]
+    G -->|Nominated| J[Add Award]
+    J -->|Approve| K[Award list]
+    H -->|Approve| K[Award list]
+    K -->|Event Marked Completed| M[Awards Marked Active and Visible to employee]
+  
