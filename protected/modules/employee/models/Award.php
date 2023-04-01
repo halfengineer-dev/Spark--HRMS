@@ -166,6 +166,14 @@ class Award extends \app\components\TActiveRecord
                 'integer'
             ],
             [
+                'type_id',
+                'unique',
+                'targetAttribute' => [
+                    'type_id',
+                    'employee_id'
+                ]
+            ],
+            [
                 [
                     'created_on',
                     'paid_on'
