@@ -200,7 +200,8 @@ class TimerController extends TConsoleController
             }
         }
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/release-sheet-report.php', [
-            'query' => $query
+            'query' => $query,
+            'date' => $date,
         ]);
         $managersQuery = User::getUsersByRank(5000);
         $sub = '[Report]' . "Release Summary " . ' [ ' . $date . ' ]';

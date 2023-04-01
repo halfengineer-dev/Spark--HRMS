@@ -17,6 +17,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Url;
 use yii\helpers\VarDumper;
+use app\components\TActiveRecord;
 
 /**
  * This is the model class for table "tbl_feed".
@@ -35,7 +36,7 @@ use yii\helpers\VarDumper;
  * @property User $createdBy
  * @property Project $Project
  */
-class Feed extends \app\components\TActiveRecord
+class Feed extends TActiveRecord
 {
 
     public function __toString()

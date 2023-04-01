@@ -19,6 +19,7 @@ use app\modules\attendance\models\Machine;
 use app\modules\attendance\models\Record;
 use app\modules\meal\models\Record as MealRecord;
 use app\modules\meal\models\search\Consumer;
+use yii\caching\TagDependency;
 
 /**
  * UserController implements the API actions for User model.
@@ -53,10 +54,12 @@ class EventController extends ApiTxController
         $response = [
             'controller' => $this->id,
             'action' => $this->action->id,
-            'status' => '400',
+            'status' => '403',
             'count' => 0
         ];
-        $card = AccessCard::find()->cache()
+        $card = AccessCard::find()->cache(60, new TagDependency([
+            'tags' => $this->getCacheTag('AccessCard')
+        ]))
             ->where([
             'card_id' => $cid,
             'state_id' => AccessCard::STATE_ACTIVE
@@ -65,7 +68,7 @@ class EventController extends ApiTxController
 
         if (empty($card)) {
             $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
-            $response['status'] = '400';
+            $response['status'] = '403';
             return $response;
         }
         $model = new Event();
@@ -86,7 +89,7 @@ class EventController extends ApiTxController
 
             if (YII_ENV == 'prod') {
                 $response['msg'] = 'Not Allowed, Gate is not active or Invalid.';
-                $response['status'] = '400';
+                $response['status'] = '403';
                 return $response;
             } else {
                 // testing perpose only
@@ -104,7 +107,7 @@ class EventController extends ApiTxController
                     $response['msg'] = 'Your user account is inactive. Please contact HR department';
                 }
             }
-            $response['status'] = '400';
+            $response['status'] = '403';
         } elseif ($card->state_id == AccessCard::STATE_ACTIVE) {
             $model->state_id = Event::STATE_ALLOWED;
             $response['status'] = 200;
@@ -118,7 +121,7 @@ class EventController extends ApiTxController
         } else {
             $model->state_id = Event::STATE_NOT_ALLOWED;
             $response['error'] = 'This operation is not allowed';
-            $response['status'] = '400';
+            $response['status'] = '403';
         }
 
         $query = $model->lastEvent(); // last 1 minute

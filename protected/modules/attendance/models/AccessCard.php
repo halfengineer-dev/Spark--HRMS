@@ -13,6 +13,7 @@ namespace app\modules\attendance\models;
 
 use app\models\User;
 use Yii;
+use yii\caching\TagDependency;
 
 /**
  * This is the model class for table "tbl_attendance_access_card".
@@ -310,6 +311,7 @@ class AccessCard extends \app\components\TActiveRecord
                     break;
             }
         }
+        TagDependency::invalidate(Yii::$app->cache, $this->getCacheTag('AccessCard'));
         return parent::afterSave($insert, $changedAttributes);
     }
 
