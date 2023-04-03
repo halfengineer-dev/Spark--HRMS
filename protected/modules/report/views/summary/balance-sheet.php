@@ -47,7 +47,26 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Balance Sheet');
                 4,
                 5
             ], [
-                'prompt' => '---Select Company---',
+                'prompt' => '---Select Minus Years---',
+
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
+					<div class="col-sm-2">
+						<label>Months</label>
+            <?php
+
+            echo Html::dropDownList('months', Html::encode($months), [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ], [
+                'prompt' => '---Select Minus MOnths---',
 
                 'class' => 'form-control',
                 'onchange' => 'this.form.submit()'
