@@ -37,13 +37,6 @@ class AccessCard extends \app\components\TActiveRecord
         return (string) $this->user;
     }
 
-    public function cacheTagged($tag)
-    {
-        return $this->cache(60, new TagDependency([
-            'tags' => $this->getCacheTag($tag)
-        ]));
-    }
-
     public static function getUserOptions()
     {
         return User::getActiveUsers();
