@@ -311,7 +311,7 @@ class AccessCard extends \app\components\TActiveRecord
                     break;
             }
         }
-        TagDependency::invalidate(Yii::$app->cache, $this->getCacheTag('AccessCard'));
+        TagDependency::invalidate(Yii::$app->cache, 'AccessCard');
         return parent::afterSave($insert, $changedAttributes);
     }
 
