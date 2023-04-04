@@ -57,9 +57,7 @@ class EventController extends ApiTxController
             'status' => '403',
             'count' => 0
         ];
-        $card = AccessCard::find()->cache(60, new TagDependency([
-            'tags' => $this->getCacheTag('AccessCard')
-        ]))
+        $card = AccessCard::find()->cacheTagged('AccessCard')
             ->where([
             'card_id' => $cid,
             'state_id' => AccessCard::STATE_ACTIVE
