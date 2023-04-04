@@ -350,7 +350,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     {
         return $this->hasOne(Platform::className(), [
             'id' => 'platform_id'
-        ]);
+        ])->cache();
     }
 
     public function scenario()
