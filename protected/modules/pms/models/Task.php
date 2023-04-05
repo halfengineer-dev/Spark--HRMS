@@ -855,7 +855,7 @@ class Task extends \app\components\TActiveRecord
                     break;
                 case self::STATE_ASSIGNED:
                     $sub = 'New Task Assigned : ' . $this->id . ': ' . $this->title;
-                    $this->updateHistory('New Task Assigned to: ' . $this->assign_to_id);
+                    $this->updateHistory('New Task Assigned to: ' . $this->assignTo);
                     $this->assignTaskMail($sub);
                     break;
                 case self::STATE_INPROGRESS:
