@@ -460,7 +460,8 @@ class SummaryController extends TController
             'projected_expenses' => $projected_expenses,
             'company_id' => $company_id,
             'years' => $years,
-            'asc_months' => $asc_months
+            'asc_months' => $asc_months,
+            'months' => $months
         ]);
     }
 }
