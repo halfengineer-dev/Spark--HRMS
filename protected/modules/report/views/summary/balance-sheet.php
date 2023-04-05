@@ -66,7 +66,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Balance Sheet');
                 4,
                 5
             ], [
-                'prompt' => '---Select Minus MOnths---',
+                'prompt' => '---Select Minus Months---',
 
                 'class' => 'form-control',
                 'onchange' => 'this.form.submit()'
@@ -80,7 +80,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Balance Sheet');
 			<?php
 
 echo $this->render('_chart', [
-    'months' => $months,
+    'months' => $asc_months,
     'new_project' => $new_project,
     'gross_income' => $gross_income,
     'income' => $income,
