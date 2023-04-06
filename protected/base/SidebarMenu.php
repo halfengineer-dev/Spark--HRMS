@@ -239,6 +239,11 @@ trait SidebarMenu
                     self::addMenu(Yii::t('app', 'Award Events'), '//employee/award-event/index', 'trophy', User::hasRankGreaterThan(5000) || User::hasDepartment("HR")),
                     self::addMenu(Yii::t('app', 'Awards Types'), '//employee/award-type/index', 'trophy', User::hasAccess(5000, "HR"))
                 ]),
+                self::adddivider(User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Gifts'), '#', 'gift', User::hasDepartment("HR"), [
+                    self::addMenu(Yii::t('app', 'Gifts'), '//employee/gift/index', 'gift', User::hasDepartment("HR")),
+                    self::addMenu(Yii::t('app', 'Gift Types'), '//employee/gift-type/index', 'list', User::hasAccess(5000, "HR"))
+                ]),
                 self::adddivider(User::hasRankGreaterThan('1000')),
                 self::addModule('review'),
                 self::adddivider(User::hasDepartment("HR")),
