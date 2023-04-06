@@ -71,7 +71,7 @@ Pjax::begin([
                     return $data->getRelatedDataLink('event_id');
                 }
             ],
-            /* 'remark:html',*/
+            'paid_on:datetime',
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',

@@ -61,7 +61,7 @@ if (! empty($menu))
                     return $data->getStateBadge();
                 }
             ],
-            /* 'remark:html',*/
+            'paid_on:datetime',
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
