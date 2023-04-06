@@ -183,6 +183,7 @@ if (User::hasAccess(5000, 'HR')) {
 } else {
     $this->context->addPanel('Awards', 'activeAwards', 'Award', $model, null, false);
 }
+
 $this->context->addPanel('Banks', 'banks', 'Bank', $model /* ,null,true */);
 if (User::hasAccess(1000, 'HR')) {
     $this->context->addPanel('Bonds', 'bonds', 'Bond', $model /* ,null,true */);
@@ -207,6 +208,7 @@ $this->context->addPanel('Relieves', 'relieves', 'Relieve', $model /* ,null,true
 $this->context->addPanel('Skills', 'skills', 'Skill', $model /* ,null,true */);
 $this->context->addPanel('Bonus', 'bonus', 'Bonus', $model, null, false);
 $this->context->addPanel('Warnings', 'warnings', 'Warning', $model /* ,null,true */);
+$this->context->addPanel('Gifts', 'gifts', 'Gift', $model /* ,null,true */);
 if (User::hasAccess(5000, 'HR')) {
     $this->context->addPanel('Packages', 'packages', 'Package', $model /* ,null,true */);
 } else {

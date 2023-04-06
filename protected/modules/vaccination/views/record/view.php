@@ -75,7 +75,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ]
             ]
         ])?>
-         <?php  ?>
          <?php
 
         echo UserAction::widget([

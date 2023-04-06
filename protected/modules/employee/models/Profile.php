@@ -510,6 +510,17 @@ class Profile extends \app\components\TActiveRecord
             'employee_id' => 'id'
         ])->cache(60);
     }
+    
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getGifts()
+    {
+        return $this->hasMany(Gift::className(), [
+            'employee_id' => 'id'
+        ])->cache(60);
+    }
 
     /**
      *
