@@ -168,6 +168,10 @@ class HealthCard extends \app\components\TActiveRecord
                 'max' => 255
             ],
             [
+                'expiring_on',
+                'date'
+            ],
+            [
                 [
                     'created_by_id'
                 ],

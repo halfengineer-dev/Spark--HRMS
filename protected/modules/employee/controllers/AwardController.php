@@ -174,10 +174,20 @@ class AwardController extends TController
             'employee_id' => Profile::class,
             'type_id' => AwardType::class
         ]);
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
+        }
+        
+        $awardCount = Award::find()->where([
+            'employee_id' => $model->employee_id,
+            'event_id' => $model->event_id
+        ])->count();
+        
+        if ($awardCount > 0) {
+            Yii::$app->session->setFlash('warning', "This employee already selected for another award !");
         }
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl());

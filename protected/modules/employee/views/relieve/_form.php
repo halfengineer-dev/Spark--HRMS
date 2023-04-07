@@ -60,8 +60,8 @@ use yii\helpers\Html;
             'class' => 'form-control'
         ],
         'clientOptions' => [
-            'minDate' => date('Y-m-d', strtotime('-30 days')),
-            'maxDate' => date('Y-m-d', strtotime('+100 days')),
+            'minDate' => date('Y-m-d'),
+            'maxDate' => date('Y-m-d', strtotime('+35 days')),
             'changeMonth' => true,
             'changeYear' => true
         ]

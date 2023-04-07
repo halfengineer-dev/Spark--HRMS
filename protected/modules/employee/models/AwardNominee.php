@@ -270,8 +270,10 @@ class AwardNominee extends \app\components\TActiveRecord
                 'unique',
                 'targetAttribute' => [
                     'employee_id',
-                    'award_type_id'
-                ]
+                    'award_type_id',
+                    'event_id'
+                ],
+                'message' => 'This employee already been taken for selected award type and event'
             ],
             [
                 [
@@ -615,17 +617,19 @@ class AwardNominee extends \app\components\TActiveRecord
         ])
             ->orderBy('created_on DESC')
             ->one();
-        $rating = Feedback::find()->where([
-            'goal_id' => $goal->id
-        ])
-            ->andWhere([
-            'between',
-            'month_year',
-            $end_date,
-            $start_date
-        ])
-            ->average('rating');
 
+        if ($goal) {
+            $rating = Feedback::find()->where([
+                'goal_id' => $goal->id
+            ])
+                ->andWhere([
+                'between',
+                'month_year',
+                $end_date,
+                $start_date
+            ])
+                ->average('rating');
+        }
         if ($rating) {
             return round($rating);
         }

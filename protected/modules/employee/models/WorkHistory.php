@@ -184,6 +184,13 @@ class WorkHistory extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'start_date',
+                    'end_date',
+                ],
+                'date'
+            ],
+            [
+                [
                     'created_by_id'
                 ],
                 'exist',
