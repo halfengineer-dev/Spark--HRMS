@@ -22,8 +22,12 @@ $form = TActiveForm::begin([
         'class' => 'row justify-content-center'
     ]
 ]);
+?>
+<div class="col-md-12">
+<?php 
 echo $form->errorSummary($model);
 ?>
+</div>
 	<div class="col-md-6">
         <?=$form->field($model, 'award_type_id')->dropDownList($model->getAwardTypeEventOptions(), ['prompt' => ''])?>
         <?php
