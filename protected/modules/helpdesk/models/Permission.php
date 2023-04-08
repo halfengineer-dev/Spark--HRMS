@@ -124,16 +124,15 @@ class Permission extends \app\components\TActiveRecord
             self::STATE_ASSIGNED => [
                 self::STATE_INPROGRESS,
                 self::STATE_HOLD,
-                self::STATE_FIXED,
                 self::STATE_REJECTED
             ],
             self::STATE_INPROGRESS => [
                 self::STATE_UNDERREVIEW,
                 self::STATE_HOLD,
-                self::STATE_FIXED,
                 self::STATE_REJECTED
             ],
             self::STATE_UNDERREVIEW => [
+                self::STATE_FIXED,
                 self::STATE_ASSIGNED,
                 self::STATE_REJECTED
             ],

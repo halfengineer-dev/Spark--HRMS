@@ -617,8 +617,8 @@ class Expense extends \app\components\TActiveRecord
         ])->one();
 
         if ($model) {
-            self::log('already there');
-            return true;
+            self::log($day . ':day already there:' . $model->id);
+            return false;
         }
         $model = new self();
         $model->loadDefaultValues();
