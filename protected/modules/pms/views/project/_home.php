@@ -209,7 +209,7 @@ echo UserAction::widget([
     'model' => $model,
     'attribute' => 'state_id',
     'states' => $model->getStateOptions(),
-    'visible' => User::hasRankGreaterThan(10000)
+    'visible' => User::hasRankGreaterThan(9000)
 ]);
 ?> 	
 </div>
