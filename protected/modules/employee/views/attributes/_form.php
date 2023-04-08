@@ -32,17 +32,18 @@ echo $form->errorSummary($model);
 	
 <div class="col-md-6">
 	<?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
-	<?php echo $form->field($model, 'activities')->textInput(['maxlength' => 1024])  ?>
 	<?php echo $form->field($model, 'hobbies')->textInput(['maxlength' => 1024])  ?>
 	 <?php echo $form->field($model, 'intrests')->textInput(['maxlength' => 1024])  ?>
 	 <?php echo $form->field($model, 'positive_strenghts')->textInput(['maxlength' => 1024]) ?>
 	 <?php echo $form->field($model, 'negative_strengths')->textInput(['maxlength' => 1024]) ?>
 </div>
 <div class="col-md-6">
+	<?php echo $form->field($model, 'activities')->textInput(['maxlength' => 1024])  ?>
+
 <?php //echo $form->field($model, 'negative_strengths')->textInput(['maxlength' => 1024]) ?>
  <?php echo $form->field($model, 'achivements')->textInput(['maxlength' => 1024]) ?>
 <?php echo $form->field($model, 'goal_in_life')->textInput(['maxlength' => 255])  ?>
- <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+ <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
  <?php //echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '']) ?>

@@ -165,14 +165,16 @@ class Award extends \app\components\TActiveRecord
                 ],
                 'integer'
             ],
-//             [
-//                 'type_id',
-//                 'unique',
-//                 'targetAttribute' => [
-//                     'type_id',
-//                     'employee_id'
-//                 ]
-//             ],
+            [
+                'type_id',
+                'unique',
+                'targetAttribute' => [
+                    'type_id',
+                    'employee_id',
+                    'event_id'
+                ],
+                'message' => 'This award type already been taken for selected employee and event'
+            ],
             [
                 [
                     'created_on',
