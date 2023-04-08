@@ -504,7 +504,7 @@ class Permission extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_FIXED:
-                    if (! User::isAdmin()) {
+                    if (! (User::isAdmin() || $this->createdBy->isSelf() || $this->helpdesk->manager->isSelf())) {
                         return false;
                     }
                     break;
