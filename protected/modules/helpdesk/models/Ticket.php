@@ -487,7 +487,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function isAllowed($manager = false)
     {
-        if (User::hasRankGreaterThan(100000)) {
+        if (User::hasRankGreaterThan(10000)) {
             return true;
         }
         if ($this->created_by_id == Yii::$app->user->id) {
