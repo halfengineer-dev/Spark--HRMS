@@ -512,6 +512,7 @@ $client = $model->client;
                 'swift_code',
                 'ifsc_code',
                 'bank_name',
+                'iban',
                 'address'
             ]
         ]);
@@ -540,6 +541,7 @@ $client = $model->client;
                     'swift_code',
                     'ifsc_code',
                     'bank_name',
+                    'iban',
                     'address'
                 ]
             ]);
