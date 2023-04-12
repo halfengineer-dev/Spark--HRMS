@@ -552,6 +552,17 @@ class ProjectStatus extends \app\components\TActiveRecord
         return true;
     }
 
+    public function getDateWithRoaster()
+    {
+        $roaster = $this->createdBy->profile->getCurrentRoaster();
+        return $this->date . ' ' . date("H:i:s", strtotime($roaster->start_time));
+    }
+
+    public function getDateWithRoasterEnd()
+    {
+        return date("Y-m-d H:i:s", strtotime('+10 hours', strtotime($this->getDateWithRoaster())));
+    }
+
     public function todayProjectWorkTime()
     {
         $query = PmsTimer::find()->alias('m')
@@ -560,10 +571,14 @@ class ProjectStatus extends \app\components\TActiveRecord
             'm.created_by_id' => $this->created_by_id,
             't.project_id' => $this->project_id
         ]);
-
         $query->andWhere([
-            'DATE(`m`.`created_on`)' => $this->date
+            'between',
+            'm.created_on',
+            $this->getDateWithRoaster(),
+            $this->getDateWithRoasterEnd()
         ]);
+
+        self::logQuery($query);
 
         $tasks = [];
         $work_time = $query->sum('m.work_time');
