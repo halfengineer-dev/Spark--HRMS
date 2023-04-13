@@ -3017,3 +3017,8 @@ div#attendance-grid-view table td:last-child {
 .ui-tabs .ui-tabs-nav li.ui-tabs-active {
     margin-bottom: 1px;
 }
+.call-section ul.nav.nav-tabs li.active {
+	color: #000 !important;
+	border-bottom: unset !important;
+	background-color: #fff !important;
+}
