@@ -32,7 +32,8 @@ class Log
                     'update',
                     'clone',
                     'ajax',
-                    'mass'
+                    'mass',
+                    'report'
                 ],
                 'allow' => true,
                 'matchCallback' => function () {
