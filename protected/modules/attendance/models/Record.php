@@ -1648,7 +1648,7 @@ class Record extends \app\components\TActiveRecord
                 self::STATE_ABSENT
             ]
         ]);
-        self::logQuery($query);
+        //self::logQuery($query);
         return (int) $query->count();
     }
 
