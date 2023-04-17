@@ -578,7 +578,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             $this->getDateWithRoasterEnd()
         ]);
 
-        self::logQuery($query);
+       // self::logQuery($query);
 
         $tasks = [];
         $work_time = $query->sum('m.work_time');
