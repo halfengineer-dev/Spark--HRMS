@@ -560,7 +560,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function getDateWithRoasterEnd()
     {
-        return date("Y-m-d H:i:s", strtotime('+10 hours', strtotime($this->getDateWithRoaster())));
+        return date("Y-m-d H:i:s", strtotime('+12 hours', strtotime($this->getDateWithRoaster())));
     }
 
     public function todayProjectWorkTime()
@@ -578,10 +578,9 @@ class ProjectStatus extends \app\components\TActiveRecord
             $this->getDateWithRoasterEnd()
         ]);
 
-       // self::logQuery($query);
+        self::log('Query Timer = ' . $query->createCommand()->rawSql);
 
         $tasks = [];
-        $work_time = $query->sum('m.work_time');
 
         foreach ($query->each() as $timer) {
 
@@ -590,31 +589,39 @@ class ProjectStatus extends \app\components\TActiveRecord
             }
             $tasks[$timer->task->id] = $timer->task;
         }
+
+        $work_time = $query->sum('m.work_time');
+        self::log('work_time = ' . $work_time);
+
         $query = Task::find()->alias('t');
         $query->andWhere([
             'in',
             't.state_id',
             [
-                Task::STATE_CLOSED
+                Task::STATE_CLOSED,
+                Task::STATE_INPROGRESS,
+                Task::STATE_UNDERREVIEW,
+                Task::STATE_FIXED
             ]
-        ])->andWhere([
-            'like',
-            'DATE(t.end_date)',
-            $this->date
+        ]);
+        $query->andWhere([
+            'between',
+            't.end_date',
+            $this->getDateWithRoaster(),
+            $this->getDateWithRoasterEnd()
         ]);
         $query->andWhere([
             'assign_to_id' => $this->created_by_id
         ]);
+        self::log('Query Task = ' . $query->createCommand()->rawSql);
 
-        if ($query->count() > count($tasks)) {
-
-            foreach ($query->each() as $task) {
-                if (! isset($tasks[$task->id])) {
-                    $tasks[$task->id] = $task;
-                    $work_time += $task->actual_time;
-                }
+        foreach ($query->each() as $task) {
+            if (! isset($tasks[$task->id])) {
+                $tasks[$task->id] = $task;
+                // $work_time += $task->actual_time;
             }
         }
+
         foreach ($tasks as $task) {
             $this->work_done .= $task->linkify() . '[' . $task->getState() . ']' . "<br/>";
         }

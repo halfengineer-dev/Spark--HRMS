@@ -70,7 +70,6 @@ class ProjectController extends TController
                             'tasks',
                             'clone',
                             'conclusion',
-                            'git-sync',
                             'high-priority',
                             'priority'
                         ],
@@ -83,7 +82,8 @@ class ProjectController extends TController
                         'actions' => [
                             'assign',
                             'delete-user',
-                            'message'
+                            'message',
+                            'git-sync'
                         ],
                         'allow' => true,
                         'ranks' => [

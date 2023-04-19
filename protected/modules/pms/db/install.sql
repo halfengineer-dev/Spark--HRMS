@@ -220,6 +220,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_withdrawal` (
   `currency_type_id` int(11) NOT NULL DEFAULT '1',
   `transaction` varchar(32) DEFAULT NULL,
   `company_id` int(11) NOT NULL,
+  `invoice_id` int(11) DEFAULT NULL,
   `detail` text COLLATE utf8mb4_unicode_ci,
   `converted_on` datetime DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',

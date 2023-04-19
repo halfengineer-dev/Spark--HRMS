@@ -128,6 +128,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
+$this->context->addPanel('Withdrawals', 'withdrawals', 'Withdrawal', $model);
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 
