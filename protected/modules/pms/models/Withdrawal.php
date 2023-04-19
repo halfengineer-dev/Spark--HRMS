@@ -25,6 +25,7 @@ use app\models\EmailQueue;
  * @property integer $currency_type_id
  * @property string $transaction
  * @property integer $company_id
+ * @property integer $invoice_id
  * @property string $detail
  * @property string $converted_on
  * @property integer $type_id
@@ -69,6 +70,11 @@ class Withdrawal extends \app\components\TActiveRecord
     public static function getCompanyOptions()
     {
         return self::listData(Company::findActive()->all());
+    }
+
+    public static function getInvoiceOptions()
+    {
+        return self::listData(Invoice::find()->all());
     }
 
     public static function getTypeOptions()
@@ -174,7 +180,8 @@ class Withdrawal extends \app\components\TActiveRecord
                     'company_id',
                     'type_id',
                     'state_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'invoice_id'
                 ],
                 'integer'
             ],
@@ -207,7 +214,8 @@ class Withdrawal extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'transaction'
+                    'transaction',
+                    'invoice_id'
                 ],
                 'unique'
             ],
@@ -275,6 +283,7 @@ class Withdrawal extends \app\components\TActiveRecord
             'currency_type_id' => Yii::t('app', 'Currency Type'),
             'transaction' => Yii::t('app', 'Transaction Number'),
             'company_id' => Yii::t('app', 'Company'),
+            'invoice_id' => Yii::t('app', 'Invoice'),
             'detail' => Yii::t('app', 'Detail'),
             'converted_on' => Yii::t('app', 'Converted On'),
             'type_id' => Yii::t('app', 'Type'),
@@ -293,6 +302,17 @@ class Withdrawal extends \app\components\TActiveRecord
         return $this->hasOne(Company::className(), [
             'id' => 'company_id'
         ])->cache();
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getInvoice()
+    {
+        return $this->hasOne(Invoice::className(), [
+            'id' => 'invoice_id'
+        ]);
     }
 
     /**
@@ -329,6 +349,11 @@ class Withdrawal extends \app\components\TActiveRecord
         $relations['created_by_id'] = [
             'createdBy',
             'User',
+            'id'
+        ];
+        $relations['invoice_id'] = [
+            'invoice',
+            'Invoice',
             'id'
         ];
         return $relations;
@@ -513,8 +538,10 @@ class Withdrawal extends \app\components\TActiveRecord
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
         if ($old_state != $this->state_id) {
+
             switch ($this->state_id) {
                 case self::STATE_RECIEVED:
+                    $this->invoiceUpdate();
                 case self::STATE_CANCELLED:
                     EmailQueue::add([
                         'model' => $this,
@@ -525,6 +552,17 @@ class Withdrawal extends \app\components\TActiveRecord
 
                     break;
             }
+        }
+    }
+
+    public function invoiceUpdate()
+    {
+        $invoice = $this->invoice;
+        if ($invoice) {
+            $invoice->state_id = Invoice::STATE_PAID;
+            $invoice->transaction_no = $this->transaction;
+            $invoice->paid_on = date('Y-m-d H:i:s');
+            $invoice->save();
         }
     }
 

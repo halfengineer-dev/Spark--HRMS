@@ -675,6 +675,14 @@ class InvoiceController extends TController
                         ]
                     ];
                     if ($model != null) {
+                        $this->menu['add-withdrawal'] = array(
+                            'label' => '<span class="fa fa-plus"></span> Add Wihdrawal',
+                            'title' => Yii::t('app', 'Wihdrawal'),
+                            'url' => [
+                                'withdrawal/add',
+                                'id' => $model->id
+                            ],
+                        );
                         $this->menu['transaction'] = array(
                             'label' => '<span class="fa fa-money"></span> Transaction',
                             'title' => Yii::t('app', 'Transaction'),

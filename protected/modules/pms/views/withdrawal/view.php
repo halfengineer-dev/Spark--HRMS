@@ -44,6 +44,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'format' => 'raw',
                     'value' => $model->getRelatedDataLink('company_id')
                 ],
+                [
+                    'attribute' => 'invoice_id',
+                    'format' => 'raw',
+                    'value' => $model->getRelatedDataLink('invoice_id', true)
+                ],
                 /* [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
