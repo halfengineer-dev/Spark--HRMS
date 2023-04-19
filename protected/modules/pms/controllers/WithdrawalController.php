@@ -22,6 +22,7 @@ use app\modules\pms\models\search\Withdrawal as WithdrawalSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\Invoice;
 
 /**
  * WithdrawalController implements the CRUD actions for Withdrawal model.
@@ -105,23 +106,24 @@ class WithdrawalController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id = null)
     {
         $model = new Withdrawal();
         $model->loadDefaultValues();
         $model->state_id = Withdrawal::STATE_PENDING;
 
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
+        if (is_numeric($id)) {
+            $invoice = Invoice::findOne($id);
+            if ($invoice == null) {
+                throw new NotFoundHttpException('The requested vacancy does not exist.');
+            }
+            $model->invoice_id = $id;
+            $model->amount = $invoice->amount;
+            $model->transaction = $invoice->transaction;
+            $model->currency_type_id = $invoice->currency_type_id;
+            $model->company_id = $invoice->company_id;
+            $model->detail = $invoice->description;
+        }
 
         $model->checkRelatedData([
             'company_id' => Company::class,

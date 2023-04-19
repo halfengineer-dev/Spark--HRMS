@@ -79,6 +79,12 @@ if (User::isAdmin()) {
                 echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), [
                     'prompt' => '---SELECT---'
                 ])?>
+                
+                   <?php
+
+                echo $form->field($model, 'invoice_id')->dropDownList($model->getInvoiceOptions(), [
+                    'prompt' => '---SELECT---'
+                ])?>
 
 
 		</div>
