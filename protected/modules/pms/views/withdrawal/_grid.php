@@ -47,6 +47,13 @@ Pjax::begin([
                     return $data->getRelatedDataLink('company_id');
                 }
             ],
+            [
+                'attribute' => 'invoice_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('invoice_id', true);
+                }
+            ],
             /* 'detail:html',*/
             'converted_on:datetime',
             [
