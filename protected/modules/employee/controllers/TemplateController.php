@@ -55,7 +55,8 @@ class TemplateController extends TController
                             'view',
                             'update',
                             'ajax',
-                            'view'
+                            'view',
+                            'clone'
                         ],
                         'allow' => true,
                         'groups' => [
