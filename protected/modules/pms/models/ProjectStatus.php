@@ -92,6 +92,9 @@ class ProjectStatus extends \app\components\TActiveRecord
         if ($this->hasAttribute('created_by_id')) {
             return ($this->created_by_id == Yii::$app->user->id);
         }
+        if ($this->isWorkflowAllowed()) {
+            return true;
+        }
         return false;
     }
 
