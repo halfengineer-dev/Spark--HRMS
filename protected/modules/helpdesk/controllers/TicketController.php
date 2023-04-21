@@ -290,7 +290,7 @@ class TicketController extends TController
         if (! empty($records)) {
             foreach ($records as $record) {
                 $data['url'] = Url::toRoute([
-                    'ticket/category',
+                    'ticket/add',
                     'id' => $record->id
                 ]);
                 $data['title'] = $record->title;
@@ -299,6 +299,7 @@ class TicketController extends TController
             }
         }
 
+        
         $this->updateMenuItems();
         return $this->render('select', [
             'items' => $items

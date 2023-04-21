@@ -573,7 +573,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         ]);
         $query->andWhere([
             'between',
-            'm.created_on',
+            'm.stopped_on',
             $this->getDateWithRoaster(),
             $this->getDateWithRoasterEnd()
         ]);
@@ -587,6 +587,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             if ($timer->state_id != PmsTimer::STATE_STOP) {
                 $timer->stopTimer();
             }
+            $this->work_done .= $timer->linkify() . '[' . $timer->getWorkTime() . ']' . "<br/>";
             $tasks[$timer->task->id] = $timer->task;
         }
 

@@ -9,7 +9,6 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
- 
 namespace app\modules\pms\models\search;
 
 use app\modules\pms\models\Withdrawal as WithdrawalModel;
@@ -36,7 +35,8 @@ class Withdrawal extends WithdrawalModel
                     'currency_type_id',
                     'company_id',
                     'type_id',
-                    'state_id'
+                    'state_id',
+                    'invoice_id'
                 ],
                 'integer'
             ],
@@ -96,7 +96,8 @@ class Withdrawal extends WithdrawalModel
             'w.currency_type_id' => $this->currency_type_id,
             'w.company_id' => $this->company_id,
             'w.type_id' => $this->type_id,
-            'w.state_id' => $this->state_id
+            'w.state_id' => $this->state_id,
+            'w.invoice_id' => $this->invoice_id
         ]);
 
         $query->andFilterWhere([
