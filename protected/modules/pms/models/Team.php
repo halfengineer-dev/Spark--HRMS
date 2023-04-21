@@ -469,8 +469,8 @@ class Team extends \app\components\TActiveRecord
 
             $platforms = $this->project->getProjectPlatforms()->active();
             foreach ($platforms->each() as $platform) {
-                Yii::warning($platform . '==' . $platform->type->description);
-
+                Yii::warning($platform . ' : description ==' . $platform->type->description);
+                Yii::warning($this->user . ' ==' . $this->user->department->title);
                 if (stristr($platform->type->description, $this->user->department->title)) {
                     if (Node::addMember($platform->repo_url, $this->user, $this->role_id == 1)) {
                         $count ++;

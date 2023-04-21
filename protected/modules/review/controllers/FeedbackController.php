@@ -618,7 +618,7 @@ class FeedbackController extends TController
                         ->one();
                     if ($last) {
                         $this->menu['update'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Update from previous'),
                             'url' => [
                                 'update',
@@ -678,15 +678,22 @@ class FeedbackController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
-                            'title' => Yii::t('app', 'Clone'),
-                            'url' => [
-                                'clone',
-                                'id' => $model->id
-                            ],
-                            'visible' => User::isAdmin()
-                        );
+                        $last = $model->getPreviousAll()
+                            ->orderBy('ID DESC')
+                            ->one();
+                        if ($last) {
+                            $this->menu['update'] = [
+                                'label' => '<span class="glyphicon glyphicon-copy"></span>',
+                                'title' => Yii::t('app', 'Update from previous'),
+                                'url' => [
+                                    'update',
+                                    'id' => $model->id,
+                                    'lastMonth' => $last->id
+                                ],
+                                'visible' => User::hasDepartment('HR') || User::hasRankGreaterThan(1000)
+                            ];
+                        }
+
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
