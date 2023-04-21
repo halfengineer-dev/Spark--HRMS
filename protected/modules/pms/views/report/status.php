@@ -105,7 +105,7 @@ echo GridView::widget([
             'class' => 'app\components\grid\TSumColumn',
             'attribute' => 'Cost ( USD)',
             'format' => 'raw',
-            'visible' => User::isAdmin(),
+            'visible' => User::hasRankGreaterThan(10000),
             'value' => function ($data) {
                 $currency_model = Currency::getByType('INR');
                 return $currency_model->getExchanged($data['cost']);
