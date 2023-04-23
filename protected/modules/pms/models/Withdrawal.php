@@ -560,7 +560,7 @@ class Withdrawal extends \app\components\TActiveRecord
         $invoice = $this->invoice;
         if ($invoice) {
             $invoice->state_id = Invoice::STATE_PAID;
-            $invoice->transaction_no = $this->transaction;
+            $invoice->transaction = $this->transaction;
             $invoice->paid_on = date('Y-m-d H:i:s');
             $invoice->save();
         }
