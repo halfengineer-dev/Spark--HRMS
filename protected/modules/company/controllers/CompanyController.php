@@ -237,7 +237,15 @@ class CompanyController extends TController
     {
         $model = $this->findModel($id, false);
 
-        $file = File::findOne($model->logo_file);
+        $file = File::find()->where([
+            'OR',
+            [
+                'id' => $model->logo_file
+            ],
+            [
+                'key' => $model->logo_file
+            ]
+        ]);
 
         $logo_file = null;
 
