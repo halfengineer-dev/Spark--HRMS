@@ -245,7 +245,7 @@ class CompanyController extends TController
             [
                 'key' => $model->logo_file
             ]
-        ]);
+        ])->one();
 
         $logo_file = null;
 
