@@ -232,8 +232,6 @@ class UserStatusController extends TController
         $time = 0;
         $time += $model->todayTaskTime();
         $time += $model->todayTicketTime();
-        $time += $model->todayPermissionTime();
-
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -325,7 +323,6 @@ class UserStatusController extends TController
         $time = 0;
         $time += $model->todayTaskTime();
         $time += $model->todayTicketTime();
-        $time += $model->todayPermissionTime();
         $worktime_minutes = gmdate('H:i', $time);
         if ($model->load($post)) {
             $model->work_time = UserStatus::getSeconds($worktime_minutes);

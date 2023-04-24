@@ -465,10 +465,9 @@ class RecordController extends TController
 
         $model->is_verified = ($model->is_verified) ? Record::IS_NOT_VERIFED : Record::IS_VERIFIED;
 
-        $model->updateAttributes([
-            'is_verified'
-        ]);
-        \Yii::$app->session->setFlash('info', 'Record updated Successfully');
+        if ($model->save()) {
+            \Yii::$app->session->setFlash('info', 'Record updated Successfully');
+        }
         $this->redirect($model->getUrl());
     }
 
@@ -483,10 +482,9 @@ class RecordController extends TController
 
         $model->is_sick = ($model->is_sick) ? Record::IS_NOT_SICK : Record::IS_SICK;
 
-        $model->updateAttributes([
-            'is_sick'
-        ]);
-        \Yii::$app->session->setFlash('info', 'Record updated Successfully');
+        if ($model->save()) {
+            \Yii::$app->session->setFlash('info', 'Record updated Successfully');
+        }
         $this->redirect($model->getUrl());
     }
 

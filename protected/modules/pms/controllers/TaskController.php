@@ -16,7 +16,6 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
-use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Project;
@@ -411,7 +410,7 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id, $m = null, $ticket_id = null, $permission_id = null, $type = 1)
+    public function actionAdd($id, $m = null, $ticket_id = null, $type = 1)
     {
         $model = new Task();
         $model->loadDefaultValues();
@@ -470,14 +469,6 @@ class TaskController extends TController
             }
             $model->title = $ticket->title;
             $model->description = $ticket->description;
-        }
-        if ($permission_id != null) {
-            $permission = Permission::findOne($ticket_id);
-            if ($permission == null) {
-                throw new NotFoundHttpException('The requested Ticket does not exist.');
-            }
-            $model->title = $permission->title;
-            $model->description = $permission->description;
         }
 
         $model->checkRelatedData([

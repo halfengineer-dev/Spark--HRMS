@@ -10,7 +10,6 @@ use app\models\User;
 use app\modules\helpdesk\assets\HelpdeskAsset;
 use app\components\TController;
 use app\modules\helpdesk\models\Ticket;
-use app\modules\helpdesk\models\Permission;
 
 /**
  * helpdesk module definition class
@@ -39,13 +38,9 @@ class Module extends TModule
             TController::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/ticket', 'ticket', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'All Tickets'), '//helpdesk/ticket/all-tickets', 'ticket', User::hasDepartment('IT')),
             TController::addMenu(\Yii::t('app', 'My Tickets'), '//helpdesk/ticket/my', 'ticket', User::isUser()),
-            TController::addMenu(\Yii::t('app', 'Pending Tickets'), '//helpdesk/ticket/pending', 'ticket', (User::hasDepartment('IT') || User::hasDepartment('HR'))),
+            TController::addMenu(\Yii::t('app', 'Pending Tickets'), '//helpdesk/ticket/pending', 'ticket', (User::hasDepartment('IT') || User::hasDepartment('HR')))
             // self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
             // self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Permissions'), '//helpdesk/permission', 'lock', User::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'All Permissions'), '//helpdesk/permission/all-permissions', 'ticket', User::hasDepartment('IT')),
-            TController::addMenu(\Yii::t('app', 'My Permissions'), '//helpdesk/permission/my', 'lock', User::isUser()),
-            TController::addMenu(\Yii::t('app', 'Pending Perimissions'), '//helpdesk/permission/pending', 'lock', (User::hasDepartment('IT') || User::hasDepartment('HR')))
         ]);
     }
 
@@ -64,7 +59,7 @@ class Module extends TModule
         ];
     }
 
-    // // Work Transfer of ticket and Permission
+    // // Work Transfer of ticket 
     public static function transfer($from_user_id, $to_user_id = null, $softdelete = false)
     {
         $data = [];
@@ -93,30 +88,6 @@ class Module extends TModule
 
         $data['Ticket'] = $ticketAssigned->count();
 
-        // / get assigned permission
-        $permissionAssigned = Permission::find()->where([
-            'assign_to_id' => $from_user_id
-        ])->andWhere([
-            'not in',
-            'state_id',
-            [
-                Permission::STATE_FIXED,
-                Permission::STATE_REJECTED,
-                Permission::STATE_HOLD
-            ]
-        ]);
-
-        if ($to_user_id != null) {
-            foreach ($permissionAssigned->each() as $model) {
-                $model->assign_to_id = $to_user_id;
-                $model->updateAttributes([
-                    'assign_to_id'
-                ]);
-            }
-        }
-
-        $data['Permission'] = $permissionAssigned->count();
-
         $data = array_filter($data, function ($item) {
 
             if ($item == 0) {
@@ -130,9 +101,6 @@ class Module extends TModule
     public static function beforeDelete($user_id)
     {
         Ticket::deleteRelatedAll([
-            'created_by_id' => $user_id
-        ]);
-        Permission::deleteRelatedAll([
             'created_by_id' => $user_id
         ]);
     }

@@ -86,7 +86,6 @@ echo BasePageHeader::widget([
 
 <?php
 $this->context->startPanel();
-$this->context->addPanel('Permissions', 'permissions', 'Permission', $model /* ,null,true */);
 $this->context->addPanel('Tickets', 'tickets', 'Ticket', $model /* ,null,true */);
 $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 

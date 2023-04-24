@@ -18,7 +18,6 @@ use app\models\Feed;
 use app\models\User;
 use app\modules\comment\models\Comment;
 use app\modules\gitlab\models\Commit;
-use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\notification\models\Notification;
 use app\modules\qa\models\Request;
@@ -1169,7 +1168,6 @@ class Task extends \app\components\TActiveRecord
         }
 
         $html .= Ticket::getTodoTicket($user_id, $absolute);
-        $html .= Permission::getTodoPermission($user_id, $absolute);
         return $html;
     }
 

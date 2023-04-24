@@ -77,7 +77,6 @@ if (is_null($model->profile)) {
                 $this->context->addPanel('Documents', 'wikiDocuments', 'Document', $model);
                 $this->context->addPanel('Files', 'userFiles', 'File', $model);
                 $this->context->addPanel('Tickets', 'helpdeskTickets', 'Ticket', $model);
-                $this->context->addPanel('Permissions', 'helpdeskPermissions', 'Permission', $model);
                 if (User::isAdmin() || User::hasDepartment("HR") || User::hasRankGreaterThan(1000)) {
                     $this->context->addPanel('Monthly Feedbacks', 'feedbacks', 'Feedback', $model);
                 }

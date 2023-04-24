@@ -27,7 +27,6 @@ use Yii;
  * @property integer $type_id
  * @property integer $state_id
  * @property integer $created_by_id === Related data ===
- * @property Permission[] $permissions
  * @property Ticket[] $tickets
  * @property TicketType[] $ticketTypes
  * @property User $createdBy
@@ -227,16 +226,6 @@ class Type extends \app\components\TActiveRecord
         ];
     }
 
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getPermissions()
-    {
-        return $this->hasMany(Permission::className(), [
-            'helpdesk_id' => 'id'
-        ]);
-    }
 
     /**
      *
@@ -285,13 +274,6 @@ class Type extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-
-        $relations['Permissions'] = [
-            'permissions',
-            'Permission',
-            'id',
-            'helpdesk_id'
-        ];
         $relations['Tickets'] = [
             'tickets',
             'Ticket',
@@ -334,9 +316,6 @@ class Type extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        Permission::deleteRelatedAll([
-            'helpdesk_id' => $this->id
-        ]);
         Ticket::deleteRelatedAll([
             'helpdesk_id' => $this->id
         ]);
@@ -367,18 +346,6 @@ class Type extends \app\components\TActiveRecord
         $json['state_id'] = $this->state_id;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
-            // permissions
-            $list = $this->permissions;
-
-            if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
-                $json['permissions'] = $relationData;
-            } else {
-                $json['permissions'] = $list;
-            }
             // tickets
             $list = $this->tickets;
 
@@ -497,40 +464,6 @@ class Type extends \app\components\TActiveRecord
             ]);
 
             $sub = '[Tickets] :' . "List of tickets not considered yet.";
-
-            EmailQueue::add([
-                'to' => $this->manager->email,
-                'subject' => $sub,
-                'html' => $message
-            ], true);
-        }
-    }
-
-    public function remindPermissions()
-    {
-        $query = $this->getPermissions();
-
-        $query->andWhere([
-            'in',
-            'state_id',
-            [
-                Ticket::STATE_NEW,
-                Ticket::STATE_ASSIGNED,
-                Ticket::STATE_INPROGRESS
-            ]
-        ]);
-
-        $query->andWhere([
-            'DATE(`created_on`)' => date('Y-m-d', strtotime('-1 days'))
-        ]);
-
-        if ($query->count() > 0) {
-
-            $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticketList.php', [
-                'ticketsQuery' => $query
-            ]);
-
-            $sub = '[Tickets] :' . "List of Permissions not considered yet.";
 
             EmailQueue::add([
                 'to' => $this->manager->email,
