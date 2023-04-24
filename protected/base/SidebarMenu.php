@@ -48,7 +48,6 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request/pending', 'calendar', User::isUser()),
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', User::isUser()),
                 self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/ticket/my', 'ticket', User::isUser()),
-                self::addMenu(Yii::t('app', 'Permissions'), '//helpdesk/permission/my', 'lock', User::isUser()),
                 self::addMenu(\Yii::t('app', 'WFH Requests'), '//hris/wfh-request/my', 'th-list', User::isUser()),
                 self::addMenu(\Yii::t('app', 'YTD'), '//ytd/investment/my', 'th-list', User::isUser())
             ]),
@@ -199,9 +198,13 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Packages'), '//employee/package ', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Users Pending For Confirmation'), '//employee/profile/user-confirmation', 'users', User::hasDepartment("HR") || User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Gratuity'), '//employee/gratuity ', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
-                self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Clearance Overdue'), '//employee/relieve/clearance-overdue', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
-                self::addMenu(Yii::t('app', 'UnderClearance'), '//employee/relieve/underclearance', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
+
+                self::addMenu(Yii::t('app', 'User Clearance'), '#', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
+                    self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                    self::addMenu(Yii::t('app', 'Clearance Overdue'), '//employee/relieve/clearance-overdue', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
+                    self::addMenu(Yii::t('app', 'UnderClearance'), '//employee/relieve/underclearance', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000))
+                ]),
+
                 self::addMenu(Yii::t('app', 'Probation Pending'), '//employee/profile/probation-pending', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
 
                 self::addMenu(Yii::t('app', 'Designations'), '//employee/designation', 'user-plus', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),

@@ -6,7 +6,7 @@ SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 
 -- -------------------------------------------
--- TABLE `tbl_helpdesk_ticket_type`
+-- TABLE `tbl_helpdesk_type`
 -- -------------------------------------------
 DROP TABLE IF EXISTS `tbl_helpdesk_type`;
 CREATE TABLE IF NOT EXISTS `tbl_helpdesk_type` (
@@ -63,6 +63,7 @@ CREATE TABLE IF NOT EXISTS `tbl_helpdesk_ticket` (
   `end_date` datetime DEFAULT NULL,
   `estimated_time` int(11) NOT NULL,
   `actual_time` int(11) DEFAULT NULL,
+  `rating` int(11) DEFAULT NULL,
   `created_on` datetime NOT NULL,
   `assign_to_id` int(11) NOT NULL,
   `created_by_id` int(11) NOT NULL,
@@ -76,40 +77,6 @@ CREATE TABLE IF NOT EXISTS `tbl_helpdesk_ticket` (
   CONSTRAINT `fk_helpdesk_ticket_helpdesk_id` FOREIGN KEY (`helpdesk_id`) REFERENCES `tbl_helpdesk_type` (`id`),
   CONSTRAINT `fk_helpdesk_ticket_create_user_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_helpdesk_ticket_assign_to_id` FOREIGN KEY (`assign_to_id`) REFERENCES `tbl_user` (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
-
--- -------------------------------------------
--- TABLE `tbl_helpdesk_permission`
--- -------------------------------------------
-DROP TABLE IF EXISTS `tbl_helpdesk_permission`;
-CREATE TABLE IF NOT EXISTS `tbl_helpdesk_permission` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `title` varchar(256) COLLATE utf8_unicode_ci NOT NULL,
-  `description` text COLLATE utf8_unicode_ci DEFAULT NULL,
-  `helpdesk_id` int(11) NOT NULL,
-  `type_id` int(11) NOT NULL DEFAULT '0',
-  `state_id` int(11) NOT NULL DEFAULT '0',
-  `conclusion` varchar(256) COLLATE utf8_unicode_ci DEFAULT NULL,
-  `priority_id` int(11) NOT NULL DEFAULT '0',
-  `planned_start_date` datetime DEFAULT NULL,
-  `planned_end_date` datetime DEFAULT NULL,
-  `start_date` datetime DEFAULT NULL,
-  `end_date` datetime DEFAULT NULL,
-  `actual_time` int(11) NOT NULL,
-  `expired_date` datetime DEFAULT NULL,
-  `created_on` datetime DEFAULT NULL,
-  `assign_to_id` int(11) NOT NULL,
-  `created_by_id` int(11) NOT NULL,
-  PRIMARY KEY (`id`),
-  INDEX(`title`),
-  KEY `fk_helpdesk_permission_helpdesk_id` (`helpdesk_id`),
-  KEY `fk_helpdesk_permission_type_id` (`type_id`),
-  KEY `fk_helpdesk_permission_create_user_id` (`created_by_id`),
-  KEY `fk_helpdesk_permission_assign_to_id` (`assign_to_id`),
-  CONSTRAINT `fk_helpdesk_permission_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_helpdesk_ticket_type` (`id`),
-  CONSTRAINT `fk_helpdesk_permission_helpdesk_id` FOREIGN KEY (`helpdesk_id`) REFERENCES `tbl_helpdesk_type` (`id`),
-  CONSTRAINT `fk_helpdesk_permission_create_user_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_helpdesk_permission_assign_to_id` FOREIGN KEY (`assign_to_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------

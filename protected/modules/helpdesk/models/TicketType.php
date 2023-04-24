@@ -23,7 +23,6 @@ use Yii;
  * @property integer $type_id
  * @property integer $state_id
  * @property integer $created_by_id === Related data ===
- * @property Permission[] $permissions
  * @property Ticket[] $tickets
  * @property User $createdBy
  * @property Type $type
@@ -202,17 +201,6 @@ class TicketType extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getPermissions()
-    {
-        return $this->hasMany(Permission::className(), [
-            'type_id' => 'id'
-        ]);
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
     public function getTickets()
     {
         return $this->hasMany(Ticket::className(), [
@@ -246,12 +234,6 @@ class TicketType extends \app\components\TActiveRecord
     {
         $relations = [];
 
-        $relations['Permissions'] = [
-            'permissions',
-            'Permission',
-            'id',
-            'type_id'
-        ];
         $relations['Tickets'] = [
             'tickets',
             'Ticket',
@@ -288,9 +270,6 @@ class TicketType extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        Permission::deleteRelatedAll([
-            'type_id' => $this->id
-        ]);
         Ticket::deleteRelatedAll([
             'type_id' => $this->id
         ]);
@@ -317,18 +296,6 @@ class TicketType extends \app\components\TActiveRecord
         $json['state_id'] = $this->state_id;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
-            // permissions
-            $list = $this->permissions;
-
-            if (is_array($list)) {
-                $relationData = [];
-                foreach ($list as $item) {
-                    $relationData[] = $item->asJson();
-                }
-                $json['permissions'] = $relationData;
-            } else {
-                $json['permissions'] = $list;
-            }
             // tickets
             $list = $this->tickets;
 

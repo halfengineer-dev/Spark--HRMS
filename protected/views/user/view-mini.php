@@ -46,7 +46,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                     $this->context->addPanel('Project Status', 'pmsProjectStatuses', 'ProjectStatus', $model, null, false);
                     $this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model);
                     $this->context->addPanel('Tickets', 'helpdeskTickets', 'Ticket', $model);
-                    $this->context->addPanel('Permissions', 'helpdeskPermissions', 'Permission', $model);
                 }
                 $this->context->addPanel('Skills', 'skills', 'Skill', $model);
                 $this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);

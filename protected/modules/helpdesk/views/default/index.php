@@ -4,7 +4,6 @@ use yii\helpers\Url;
 use miloschuman\highcharts\Highcharts;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Type;
-use app\modules\helpdesk\models\Permission;
 use app\base\TBaseDashBox;
 use app\base\TDashboard;
 ?>
@@ -38,30 +37,6 @@ use app\base\TDashboard;
                     'data' => Ticket::find()->count(),
                     'header' => 'Tickets'
                 ],
-                [
-                    'url' => Url::toRoute([
-                        'permission/index'
-                    ]),
-
-                    'data' => Permission::find()->where([
-                        'in',
-                        'state_id',
-                        [
-                            Permission::STATE_NEW,
-                            Permission::STATE_ASSIGNED,
-                            Permission::STATE_INPROGRESS
-                        ]
-                    ])->count(),
-                    'header' => 'Pending Permissions'
-                ],
-                [
-                    'url' => Url::toRoute([
-                        'permission/index'
-                    ]),
-
-                    'data' => Permission::find()->count(),
-                    'header' => 'Permissions'
-                ]
             ]
         ]);
         ?>
@@ -103,39 +78,6 @@ use app\base\TDashboard;
                     'series' => [
                         [
                             'name' => Ticket::label(2),
-                            'data' => array_values($data)
-                        ]
-                    ]
-                ]
-            ]);
-            ?>
-         </div>
-				<div class="col-md-6">
-            <?php
-            $data = Permission::monthly();
-            echo Highcharts::widget([
-                'options' => [
-                    'credits' => array(
-                        'enabled' => false
-                    ),
-
-                    'title' => [
-                        'text' => 'Monthly  '
-                    ],
-                    'chart' => [
-                        'type' => 'spline'
-                    ],
-                    'xAxis' => [
-                        'categories' => array_keys($data)
-                    ],
-                    'yAxis' => [
-                        'title' => [
-                            'text' => 'Count'
-                        ]
-                    ],
-                    'series' => [
-                        [
-                            'name' => Permission::label(2),
                             'data' => array_values($data)
                         ]
                     ]
