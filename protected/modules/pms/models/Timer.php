@@ -35,7 +35,7 @@ class Timer extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) 'Timer-'. $this->id . ':' . $this->task;
+        return (string)  $this->id . ':' . $this->task;
     }
 
     public static function getTaskOptions()
