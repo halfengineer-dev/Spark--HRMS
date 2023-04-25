@@ -61,7 +61,7 @@ class ReportController extends TConsoleController
         if ($date == null) {
             $date = date('Y-m-d', strtotime('-1 days'));
         }
-        self::log(__FUNCTION__ . ' Send Assignment report: ' . $date);
+        self::log(__FUNCTION__ . ' Send Status report: ' . $date);
 
         if (! Record::isWorking($date) && ! $this->force) {
             self::log(__FUNCTION__ . ' Non Working day');

@@ -647,6 +647,10 @@ class Team extends \app\components\TActiveRecord
             ]
         ]);
 
+        if ($query->count() == 0) {
+            return 0;
+        }
+
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/assignment-status.php', [
             'query' => $query,
             'date' => $date
