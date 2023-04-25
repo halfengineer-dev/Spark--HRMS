@@ -87,9 +87,8 @@ class DashboardController extends TController
         $items['releases-today'] = [
             'label' => 'My Releases',
             'url' => Url::toRoute('/pms/release-sheet-item/today'),
-            'visible' => User::hasRankGreaterThan(5000) && ! User::hasDepartment('HR')
+            'visible' => User::hasRankGreaterThan(9000)
         ];
-
 
         if (! User::isAdmin()) {
             $items['leave-request'] = [
