@@ -590,7 +590,6 @@ class ProjectStatus extends \app\components\TActiveRecord
             if ($timer->state_id != PmsTimer::STATE_STOP) {
                 $timer->stopTimer();
             }
-            $this->work_done .= $timer->linkify() . '[' . $timer->getWorkTime() . ']' . "<br/>";
             $tasks[$timer->task->id] = $timer->task;
         }
 
