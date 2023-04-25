@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 <div class="wrapper">
 	<div class="card">
 		<div class="feedback-update">
-    <?=  \app\components\PageHeader::widget(['model' => $model, 'showToolbar' =>true]); ?>
+    <?=  \app\components\PageHeader::widget(['model' => $model]); ?>
     </div>
 	</div>
 
