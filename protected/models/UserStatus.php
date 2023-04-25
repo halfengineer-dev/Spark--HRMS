@@ -15,7 +15,6 @@ use app\components\helpers\TEmailTemplateHelper;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
 use app\modules\employee\models\Profile;
-use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectStatus;
@@ -978,33 +977,6 @@ class UserStatus extends \app\components\TActiveRecord
         return $work_time == null ? 0 : $work_time;
     }
 
-    public function todayPermissionTime()
-    {
-        $query = Permission::getMy($this->created_by_id);
-
-        $query->andWhere([
-            'like',
-            'DATE(`end_date`)',
-            $this->date
-        ]);
-        $query->andWhere([
-            'in',
-            'state_id',
-            [
-                Permission::STATE_UNDERREVIEW,
-                Permission::STATE_FIXED
-            ]
-        ]);
-
-        $work_time = $query->sum('actual_time');
-
-        foreach ($query->each() as $permission) {
-            $this->work_done .= $permission->linkify() . '[' . $permission->getState() . ']' . "<br/>";
-        }
-
-        return $work_time == null ? 0 : $work_time;
-    }
-
     public function areAllProjectStatusApproved()
     {
         $query = ProjectStatus::find()->where([
@@ -1054,7 +1026,6 @@ class UserStatus extends \app\components\TActiveRecord
         $time = 0;
         $time += $this->todayTaskTime();
         $time += $this->todayTicketTime();
-        $time += $this->todayPermissionTime();
 
         if ($time != $this->work_time) {
             self::log($this->work_time . ' ==> work time mismatch found : ' . $time);

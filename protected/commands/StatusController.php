@@ -196,7 +196,6 @@ class StatusController extends TConsoleController
 
                 $model->work_time += $model->todayTaskTime();
                 $model->work_time += $model->todayTicketTime();
-                $model->work_time += $model->todayPermissionTime();
 
                 if ($model->save()) {
                     $lastUserStatus = $model;

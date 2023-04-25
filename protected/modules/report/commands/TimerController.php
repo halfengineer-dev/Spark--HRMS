@@ -4,7 +4,6 @@ namespace app\modules\report\commands;
 use app\components\TConsoleController;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
-use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\pms\models\Task;
 use app\modules\qa\models\Request;
@@ -27,12 +26,6 @@ class TimerController extends TConsoleController
                 'state_id' => [
                     Request::STATE_COMPLETED,
                     Request::STATE_CLOSED
-                ]
-            ],
-            'app\modules\helpdesk\models\Permission' => [
-                'state_id' => [
-                    Permission::STATE_FIXED,
-                    Permission::STATE_UNDERREVIEW
                 ]
             ],
             'app\modules\helpdesk\models\Ticket' => [

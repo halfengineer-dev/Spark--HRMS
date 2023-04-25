@@ -30,6 +30,7 @@ use yii\helpers\Html;
  * @property integer $helpdesk_id
  * @property integer $type_id
  * @property integer $state_id
+ * @property integer $rating
  * @property string $conclusion
  * @property integer $priority_id
  * @property string $planned_start_date
@@ -285,6 +286,7 @@ class Ticket extends \app\components\TActiveRecord
                     // 'estimated_time',
                     // 'actual_time',
                     // 'assign_to_id',
+                    'rating',
                     'created_by_id'
                 ],
                 'integer'

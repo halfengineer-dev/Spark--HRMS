@@ -130,10 +130,6 @@ class SearchController extends TController
                 'title',
                 'description'
             ],
-            'app\modules\helpdesk\models\Permission' => [
-                'title',
-                'description'
-            ],
 
             'app\modules\pms\models\Milestone' => [
                 'title',

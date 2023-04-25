@@ -16,7 +16,6 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
-use app\modules\helpdesk\models\Permission;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Type;
 use app\modules\helpdesk\models\search\Ticket as TicketSearch;
@@ -78,7 +77,8 @@ class TicketController extends TController
                             'update',
                             'pending',
                             'convert',
-                            'assign-me'
+                            'assign-me',
+                            'add-feedback'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -224,25 +224,6 @@ class TicketController extends TController
         ]);
     }
 
-    public function actionConvert($id)
-    {
-        $model = $this->findModel($id);
-        if ($model != null) {
-            $data = $model->attributes;
-            $permission = new Permission();
-            $permission->loadDefaultValues();
-            $permission->setAttributes($data);
-
-            if ($permission->save()) {
-                $model->state_id = Ticket::STATE_FIXED;
-                $model->save();
-                return $this->redirect($permission->getUrl());
-            }
-            \Yii::$app->session->setFlash('danger', $permission->getErrorsString());
-            return $this->redirect($model->getUrl());
-        }
-    }
-
     /**
      * Displays a single Ticket model.
      *
@@ -299,7 +280,6 @@ class TicketController extends TController
             }
         }
 
-        
         $this->updateMenuItems();
         return $this->render('select', [
             'items' => $items
@@ -420,6 +400,28 @@ class TicketController extends TController
         return $this->render('update', [
             'model' => $model
         ]);
+    }
+
+    /**
+     * Updates an existing Ticket model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionAddFeedback($id)
+    {
+        $model = $this->findModel($id);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            if ($model->save()) {
+                return $this->goBack($model->getUrl());
+            }
+        }
     }
 
     /**
@@ -676,12 +678,6 @@ class TicketController extends TController
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone')
-                            // 'visible' => User::isAdmin ()
-                        ];
-                        $this->menu['convert'] = [
-                            'label' => '<span class="glyphicon glyphicon-copy"></span> Convert',
-                            'title' => Yii::t('app', 'Convert to permission'),
-                            'url' => $model->getUrl('convert')
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['update'] = [

@@ -32,8 +32,6 @@ use app\modules\employee\models\WorkHistory;
 use app\modules\gitlab\models\Commit as GitCommit;
 use app\modules\gitlab\models\Merge as GitMerge;
 use app\modules\gitlab\models\Node;
-use app\modules\helpdesk\models\Permission;
-use app\modules\helpdesk\models\Permission as HelpdeskPermission;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Ticket as HelpdeskTicket;
 use app\modules\hris\models\Benefit;
@@ -115,7 +113,6 @@ use yii\web\NotFoundHttpException;
  * @property Rule[] $rules
  * @property Template[] $templates
  * @property HelpdeskTicket[] $helpdeskTickets
- * @property HelpdeskPermission[] $helpdeskPermissions
  * @property UserStatus[] $userStatuses
  * @property PmsProjectStatus[] $pmsProjectStatuses
  * @property PmsTask[] $pmsTasks
@@ -783,12 +780,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'created_by_id'
         ];
 
-        $relations['HelpdeskPermissions'] = [
-            'helpdeskPermissions',
-            'HelpdeskPermission',
-            'id',
-            'created_by_id'
-        ];
         $relations['HelpdeskTickets'] = [
             'helpdeskTickets',
             'HelpdeskTicket',
@@ -2729,13 +2720,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    public function getHelpdeskPermissions()
-    {
-        return $this->hasMany(HelpdeskPermission::className(), [
-            'created_by_id' => 'id'
-        ]);
-    }
-
     public function getHelpdeskTickets()
     {
         return $this->hasMany(HelpdeskTicket::className(), [
@@ -3300,7 +3284,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     }
 
     /**
-     * On soft delete auto approve user project-status,user-status and reject user leave and ticket and permission Request
+     * On soft delete auto approve user project-status,user-status and reject user leave and ticket 
      *
      * @return boolean
      */
@@ -3319,23 +3303,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         foreach ($tickets->each() as $ticket) {
             $ticket->state_id = Ticket::STATE_REJECTED;
             $ticket->updateAttributes([
-                'state_id'
-            ]);
-        }
-
-        $permissions = $this->getHelpdeskPermissions()->andWhere([
-            'not in',
-            'state_id',
-            [
-                Permission::STATE_FIXED,
-                Permission::STATE_UNDERREVIEW,
-                Permission::STATE_HOLD
-            ]
-        ]);
-
-        foreach ($permissions->each() as $permission) {
-            $permission->state_id = Permission::STATE_REJECTED;
-            $permission->updateAttributes([
                 'state_id'
             ]);
         }
