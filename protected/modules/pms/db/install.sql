@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
   `actual_start_date` datetime DEFAULT NULL,
   `actual_end_date` datetime DEFAULT NULL,
   `conclusion` text COLLATE utf8mb4_unicode_ci,
+  `is_lock` int(11) NOT NULL DEFAULT '0',  
   `type_id` int(11) DEFAULT '0',  
   `state_id` int(11) NOT NULL DEFAULT '0',
   `company_id` int(11) NOT NULL DEFAULT '1',

@@ -71,7 +71,8 @@ class ProjectController extends TController
                             'clone',
                             'conclusion',
                             'high-priority',
-                            'priority'
+                            'priority',
+                            'unlock'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -124,6 +125,19 @@ class ProjectController extends TController
             'priority_id'
         ]);
         \Yii::$app->session->setFlash('info', 'Project priority updated Successfully');
+        $this->redirect($model->getUrl());
+    }
+
+    public function actionUnlock($id)
+    {
+        $model = $this->findModel($id);
+
+        $model->is_lock = ($model->is_lock) ? Project::IS_UNLOCK : Project::IS_LOCK;
+
+        if ($model->save()) {
+            //$model->updateFeeds($model->is_lock ? 'Project is Locked' : 'Project is unLocked');
+            \Yii::$app->session->setFlash('info', 'Record updated Successfully');
+        }
         $this->redirect($model->getUrl());
     }
 
@@ -827,6 +841,15 @@ class ProjectController extends TController
                             'title' => ($model->priority_id == Project::PRIORITY_MEDIUM) ? Yii::t('app', 'High') : Yii::t('app', 'Medium'),
                             'url' => [
                                 'priority',
+                                'id' => $model->id
+                            ],
+                            'visible' => User::hasRankGreaterThan(9000)
+                        ];
+                        $this->menu['unlock'] = [
+                            'label' => ($model->is_lock) ? Yii::t('app', 'Unlock') : Yii::t('app', 'Lock'),
+                            'title' => ($model->is_lock) ? Yii::t('app', 'Unlock') : Yii::t('app', 'Lock'),
+                            'url' => [
+                                'unlock',
                                 'id' => $model->id
                             ],
                             'visible' => User::hasRankGreaterThan(9000)

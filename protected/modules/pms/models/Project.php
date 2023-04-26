@@ -42,6 +42,7 @@ use app\modules\qa\models\Timer;
  * @property string $actual_start_date
  * @property string $actual_end_date
  * @property string $conclusion
+ * @property integer $is_lock
  * @property integer $type_id
  * @property integer $state_id
  * @property integer $company_id
@@ -118,6 +119,10 @@ class Project extends \app\components\TActiveRecord
     const PRIORITY_MEDIUM = 1;
 
     const PRIORITY_HIGH = 2;
+
+    const IS_LOCK = 1;
+
+    const IS_UNLOCK = 0;
 
     public function __toString()
     {
@@ -306,6 +311,8 @@ class Project extends \app\components\TActiveRecord
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
+        ]) . \yii\helpers\Html::tag('span', $this->is_lock ? 'Locked' : 'Unlocked', [
+            'class' => 'badge badge-' . $list[$this->is_lock]
         ]) : 'Not Defined';
     }
 
@@ -439,7 +446,8 @@ class Project extends \app\components\TActiveRecord
                     'manager_id',
                     'created_by_id',
                     'git_enabled',
-                    'time_tracker_required'
+                    'time_tracker_required',
+                    'is_lock'
                 ],
                 'integer'
             ],
@@ -575,6 +583,7 @@ class Project extends \app\components\TActiveRecord
             'actual_start_date' => Yii::t('app', 'Actual Start Date'),
             'actual_end_date' => Yii::t('app', 'Actual End Date'),
             'conclusion' => Yii::t('app', 'Conclusion'),
+            'is_lock' => Yii::t('app', 'Is Lock'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'company_id' => Yii::t('app', 'Company'),
