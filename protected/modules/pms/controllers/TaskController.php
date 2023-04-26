@@ -60,6 +60,7 @@ class TaskController extends TController
                             'issue',
                             'managed-tasks',
                             'today-inreview',
+                            'today-new',
                             'all-inreview',
                             'clone'
                         ],
@@ -190,6 +191,27 @@ class TaskController extends TController
         ]);
         $this->updateMenuItems();
         return $this->render('today-inreview', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
+    public function actionTodayNew($date = null)
+    {
+        if ($date == null) {
+            $date = date('Y-m-d');
+        }
+        $searchModel = new TaskSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        
+        $dataProvider->query->andWhere([
+            'like',
+            't.created_on',
+            $date
+        ]);
+        $this->updateMenuItems();
+        return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);

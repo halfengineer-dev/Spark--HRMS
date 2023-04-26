@@ -98,6 +98,7 @@ echo \app\components\TDetailView::widget([
             'format' => 'raw',
             'value' => $model->getRelatedDataLink('type_id')
         ],
+        'is_lock:boolean',
         'planned_start_date:date',
         'planned_end_date:date',
         'actual_start_date:date',

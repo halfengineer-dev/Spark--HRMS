@@ -136,6 +136,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'My Projects'), '//pms/project/my', 'th-list', User::isUser()),
                 self::addMenu(Yii::t('app', 'My Tasks'), '//pms/task/my', 'th-list', User::isUser()),
                 self::addMenu(Yii::t('app', 'Today InReview Tasks'), '//pms/task/today-inreview', 'list-ul', User::hasRankGreaterThan(5000)),
+                self::addMenu(Yii::t('app', 'Today New Tasks'), '//pms/task/today-new', 'list-ul', User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'All InReview Tasks'), '//pms/task/all-inreview', 'list-ul', User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Todays Releases'), '//pms/release-sheet-item/today', 'th-list', User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Missing Work'), '//pms/report/missing-work', 'th-list', User::isUser()),
