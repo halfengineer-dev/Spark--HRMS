@@ -195,7 +195,7 @@ class TaskController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionTodayNew($date = null)
     {
         if ($date == null) {
@@ -204,7 +204,7 @@ class TaskController extends TController
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
         $dataProvider = $searchModel->search($params);
-        
+
         $dataProvider->query->andWhere([
             'like',
             't.created_on',
@@ -463,7 +463,7 @@ class TaskController extends TController
             $project = $milestone->project;
         }
 
-        if (!is_numeric($id) || $project == null) {
+        if (! is_numeric($id) || $project == null) {
             throw new NotFoundHttpException('The requested Project does not exist.');
         }
         if (! $project->isAllowed()) {
@@ -479,6 +479,10 @@ class TaskController extends TController
          */
         if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
+        }
+
+        if ($project->is_lock) {
+            throw new HttpException(403, Yii::t('app', 'Project is locked'));
         }
 
         $model->project_id = $project->id;
