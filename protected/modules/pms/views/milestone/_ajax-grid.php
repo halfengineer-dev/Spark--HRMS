@@ -72,26 +72,18 @@ use yii\widgets\Pjax;
                                 return $data->getTotalActualTime();
                             }
                         ],
+                        [
+                            'class' => 'app\components\grid\TSumColumn',
+                            'attribute' => 'Pending Time',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getTotalPendingTime();
+                            }
+                        ],
                         'planned_end_date:date',
                         'actual_start_date:datetime',
                         'actual_end_date:datetime',
-                        [
-                            'class' => 'app\components\grid\TSumColumn',
-                            'attribute' => 'Total Tasks',
-                            'format' => 'raw',
-                            'value' => function ($data) {
-                                return $data->getTasks()->count();
-                            }
-                        ],
 
-                        [
-                            'class' => 'app\components\grid\TSumColumn',
-                            'attribute' => 'Pending Tasks',
-                            'format' => 'raw',
-                            'value' => function ($data) {
-                                return $data->getPendingTasks()->count();
-                            }
-                        ],
                         [
                             'attribute' => 'amountCurrency',
                             'format' => 'raw',
