@@ -715,6 +715,11 @@ class Milestone extends \app\components\TActiveRecord
         return round($this->getTasks()->sum('actual_time') / 3600);
     }
 
+    public function getTotalPendingTime()
+    {
+        return round($this->getPendingTasks()->sum('estimated_time') / 3600);
+    }
+
     public static function getNewMilestones($dates, $company_id = null, $is_extended = null)
     {
         $query = self::find()->alias('m')->cache();
