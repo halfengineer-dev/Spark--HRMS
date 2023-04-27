@@ -558,9 +558,9 @@ class Withdrawal extends \app\components\TActiveRecord
     public function invoiceUpdate()
     {
         $invoice = $this->invoice;
-        if ($invoice) {
+        if ($invoice && $invoice->amount == $this->amount) {
             $invoice->state_id = Invoice::STATE_PAID;
-            $invoice->transaction = $this->transaction;
+            $invoice->transaction = $this->transaction ? $this->transaction : 'w' . $this->id;
             $invoice->paid_on = date('Y-m-d H:i:s');
             $invoice->save();
         }
