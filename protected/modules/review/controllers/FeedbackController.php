@@ -690,7 +690,7 @@ class FeedbackController extends TController
                                     'id' => $model->id,
                                     'lastMonth' => $last->id
                                 ],
-                                'visible' => User::hasDepartment('HR') || User::hasRankGreaterThan(1000)
+                                'visible' => User::hasDepartment('HR') && User::hasRankGreaterThan(1000)
                             ];
                         }
 
