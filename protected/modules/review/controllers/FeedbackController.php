@@ -681,7 +681,7 @@ class FeedbackController extends TController
                         $last = $model->getPreviousAll()
                             ->andWhere([
                             'in',
-                            'state_id',
+                            'f.state_id',
                             [
                                 Feedback::STATE_PENDING_HR_REVIEW,
                                 Feedback::STATE_COMPLETED
