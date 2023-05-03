@@ -754,7 +754,7 @@ class Package extends \app\components\TActiveRecord
             if ($basic < 22000) {
                 $this->basic = 22000;
             } else {
-                $this->basic = $basic;
+                $this->basic = round($basic);
             }
         }
     }
