@@ -682,7 +682,7 @@ class FeedbackController extends TController
                             ->orderBy('ID DESC')
                             ->one();
                         if ($last) {
-                            $this->menu['update'] = [
+                            $this->menu['update-previous'] = [
                                 'label' => '<span class="glyphicon glyphicon-copy"></span>',
                                 'title' => Yii::t('app', 'Update from previous'),
                                 'url' => [
