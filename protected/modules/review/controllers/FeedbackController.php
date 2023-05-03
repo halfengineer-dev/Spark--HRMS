@@ -679,6 +679,14 @@ class FeedbackController extends TController
                     ];
                     if ($model != null) {
                         $last = $model->getPreviousAll()
+                            ->andWhere([
+                            'in',
+                            'state_id',
+                            [
+                                Feedback::STATE_PENDING_HR_REVIEW,
+                                Feedback::STATE_COMPLETED
+                            ]
+                        ])
                             ->orderBy('ID DESC')
                             ->one();
                         if ($last) {
