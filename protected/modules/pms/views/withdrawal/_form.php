@@ -85,7 +85,12 @@ if (User::isAdmin()) {
                 echo $form->field($model, 'invoice_id')->dropDownList($model->getInvoiceOptions(), [
                     'prompt' => '---SELECT---'
                 ])?>
+                
+			 <?php
 
+             echo $form->field($model, 'payment_link')->textInput([
+                'maxlength' => 255
+            ])?>
 
 		</div>
 	<div class="col-md-12 text-right">

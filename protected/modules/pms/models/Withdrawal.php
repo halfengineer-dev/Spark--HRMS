@@ -28,12 +28,14 @@ use app\models\EmailQueue;
  * @property integer $invoice_id
  * @property string $detail
  * @property string $converted_on
+ * @property string $payment_link
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
  * @property integer $created_by_id
  * @property Company $company
  * @property User $createdBy
+ *
  */
 class Withdrawal extends \app\components\TActiveRecord
 {
@@ -207,10 +209,15 @@ class Withdrawal extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'transaction'
+                    'transaction',
+                    'payment_link'
                 ],
                 'string',
                 'max' => 255
+            ],
+            [
+                'payment_link',
+                'url'
             ],
             [
                 [
@@ -286,6 +293,7 @@ class Withdrawal extends \app\components\TActiveRecord
             'invoice_id' => Yii::t('app', 'Invoice'),
             'detail' => Yii::t('app', 'Detail'),
             'converted_on' => Yii::t('app', 'Converted On'),
+            'payment_link' => Yii::t('app', 'Payment link'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
