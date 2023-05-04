@@ -54,6 +54,9 @@ use app\modules\attendance\models\Record;
 			<h6 class="mb-0 mr-5">
 				<span class="text-muted ">Extra Payable Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EPH)  ?></small>
 			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-muted ">Total Sick days : </span> <small><?= Record::getMonthSickData($id)  ?></small>
+			</h6>
 		</div>
 	</div>
 	<?php }?>
