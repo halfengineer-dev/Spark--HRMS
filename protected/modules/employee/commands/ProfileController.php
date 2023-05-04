@@ -307,11 +307,12 @@ class ProfileController extends TConsoleController
                     $absent[] = $record;
                     self::log('STATE_ABSENT true');
                 } // set counter to 0 if Present
-//                 else if ($record->state_id == Record::STATE_PRESENT) {
-//                     $absent = [];
-//                     self::log('STATE_PRESENT true');
-//                     break;
-//                 }
+                else if ($record->state_id == Record::STATE_PRESENT) {
+                    if (count($absent) < 2) {
+                        self::log('STATE_PRESENT true');
+                        break;
+                    }
+                }
             }
             $absent_count = count($absent);
             self::log('Absent Counts: ' . $absent_count);
