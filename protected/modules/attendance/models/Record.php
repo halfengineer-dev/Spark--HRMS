@@ -115,6 +115,20 @@ class Record extends \app\components\TActiveRecord
         ];
     }
 
+    public static function getSickOptions()
+    {
+        return [
+            self::IS_SICK => "Sick",
+            self::IS_NOT_SICK => "Not Sick"
+        ];
+    }
+
+    public function getIsSick()
+    {
+        $list = self::getSickOptions();
+        return isset($list[$this->is_sick]) ? $list[$this->is_sick] : 'Not Defined';
+    }
+
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -1648,7 +1662,7 @@ class Record extends \app\components\TActiveRecord
                 self::STATE_ABSENT
             ]
         ]);
-        //self::logQuery($query);
+        // self::logQuery($query);
         return (int) $query->count();
     }
 
@@ -1879,6 +1893,33 @@ class Record extends \app\components\TActiveRecord
                 'in',
                 'state_id',
                 $state
+            ])
+                ->andWhere([
+                '=',
+                'year(day)',
+                $year
+            ])
+                ->andWhere([
+                '=',
+                'month(day)',
+                $month
+            ])
+                ->count();
+        }
+    }
+
+    public static function getMonthSickData($id)
+    {
+        $date = (\Yii::$app->request->get('y')) ? \Yii::$app->request->get('y') : date('Y-m');
+        if ($id) {
+            $exp = explode('-', $date);
+            $year = $exp[0];
+            $month = $exp[1];
+            return Record::find()->where([
+                'user_id' => $id
+            ])
+                ->andWhere([
+                'is_sick' => self::IS_SICK
             ])
                 ->andWhere([
                 '=',

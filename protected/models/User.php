@@ -2218,6 +2218,31 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $absent_count;
     }
 
+    public function getSick($month, $year, $range = false)
+    {
+        $record = Record::find()->where([
+            'user_id' => $this->id
+        ])->andWhere([
+            'is_sick' => Record::IS_SICK
+        ]);
+
+        if ($range) {
+            $record->andFilterWhere([
+                'between',
+                'day',
+                $month,
+                $year
+            ]);
+        } else {
+            $record->andWhere([
+                'MONTH(`day`)' => $month,
+                'YEAR(`day`)' => $year
+            ]);
+        }
+
+        return $record;
+    }
+
     public function getTotalLeaves($month, $year)
     {
         $absent = $this->getAbsentDays($month, $year);
@@ -3284,7 +3309,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     }
 
     /**
-     * On soft delete auto approve user project-status,user-status and reject user leave and ticket 
+     * On soft delete auto approve user project-status,user-status and reject user leave and ticket
      *
      * @return boolean
      */

@@ -345,7 +345,6 @@ class ProjectStatusController extends TController
                 $model->addError('work_time', 'Work Time Should Not Be 00:00');
             }
             // Check only if time_tracker_required is true
-            // disabled
             if ($project->time_tracker_required) {
                 if (($minute - $work_time) > 15 * 60) {
                     // allow only 15 minutes extention

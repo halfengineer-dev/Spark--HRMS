@@ -192,7 +192,8 @@ class UserController extends TController
             'Hours' => 'Total Working Hours',
             'Salary' => 'Current Salary',
             'Tasks' => 'Tasks',
-            'Tickets' => 'Tickets'
+            'Tickets' => 'Tickets',
+            'Sick' => 'Is Sick'
         ];
 
         $user = User::findOne($id);
@@ -216,6 +217,9 @@ class UserController extends TController
                     $columns['Overall'] = $user->getAbsentDays($new, $year, true);
                     $columns['30 Days'] = $user->getAbsentDays($month, $year, true);
                     break;
+                case 'Sick':
+                    $columns['Overall'] = $user->getSick($new, $year, true)->count();
+                    $columns['30 Days'] = $user->getSick($month, $year, true)->count();
                 case 'Projects':
                     $columns['Overall'] = Team::myProjects($id)->count();
                     break;
@@ -252,6 +256,7 @@ class UserController extends TController
                 case 'Tickets':
                     $columns['Overall'] = $user->getTickets($new, $year)->count();
                     $columns['30 Days'] = $user->getTickets($week_start, $month)->count();
+
                     break;
             }
             $dataArray[] = $columns;
@@ -862,11 +867,11 @@ class UserController extends TController
                         'title' => Yii::t('app', 'Work Transfer'),
                         'url' => [
                             'transfer',
-                            'id' => $model->id,
+                            'id' => $model->id
                         ],
                         'visible' => User::isManager()
                     ];
-                
+
                     $this->menu['create-ticket'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span> Ticket',
                         'title' => Yii::t('app', 'Add Ticket'),
