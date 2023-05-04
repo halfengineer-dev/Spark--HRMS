@@ -99,6 +99,7 @@ class Record extends \app\components\TActiveRecord
         if ($this->day) {
             $title .= " [ " . date('l', strtotime($this->day)) . " ] :" . $this->getShiftType();
         }
+        $title .= " [ " . $this->getState() . " ]";
         return $title;
     }
 

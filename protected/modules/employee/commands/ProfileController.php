@@ -77,7 +77,7 @@ class ProfileController extends TConsoleController
 
             AnnouncementPost::addAnnouncement($title, $message);
             // Adds Claim for Birthday Coupon
-            //$user->addBirthdayClaim();
+            // $user->addBirthdayClaim();
         }
     }
 
@@ -300,13 +300,16 @@ class ProfileController extends TConsoleController
                 self::log($user->id . ':User: AttendanceRecordsUser :' . $record);
 
                 if ($record->isWeekend()) {
+                    self::log('isWeekend true');
                     continue;
                 }
                 if ($record->state_id == Record::STATE_ABSENT) {
                     $absent[] = $record;
+                    self::log('STATE_ABSENT true');
                 } // set counter to 0 if Present
                 else if ($record->state_id == Record::STATE_PRESENT) {
                     $absent = [];
+                    self::log('STATE_PRESENT true');
                     break;
                 }
             }
