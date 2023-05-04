@@ -69,8 +69,9 @@
         "preferred-install": "dist",
         "sort-packages": true,
 		"allow-plugins" : {
-			"yiisoft/yii2-composer" : true,
-			"wikimedia/composer-merge-plugin" : true
+			"yiisoft/yii2-composer": true,
+			"wikimedia/composer-merge-plugin": true,
+			"php-http/discovery": true
 		}
 	},
 	"extra" : {
