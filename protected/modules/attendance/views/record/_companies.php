@@ -87,6 +87,14 @@ Pjax::begin([
                     return $data->getFirstIn();
                 }
             ],
+            [
+                'attribute' => 'is_sick',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getSickOptions() : null,
+                'value' => function ($data) {
+                    return $data->getIsSick();
+                }
+            ],
             // 'in_time:time',
             'out_time:time',
             [
