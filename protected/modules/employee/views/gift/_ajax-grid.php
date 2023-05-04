@@ -10,7 +10,10 @@ use yii\widgets\Pjax;
  */
 
 ?>
-
+<?php
+if (! empty($menu))
+    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+?>
 <?php Pjax::begin(['id'=>'gift-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
