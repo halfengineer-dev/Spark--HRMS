@@ -53,7 +53,8 @@ class Project extends ProjectModel
                     'avg_rate',
                     'total_time',
                     'created_on',
-                    'manager_id'
+                    'manager_id',
+                    'is_lock'
                 ],
                 'safe'
             ]
@@ -123,6 +124,7 @@ class Project extends ProjectModel
             't.is_public' => $this->is_public,
             't.lead_id' => $this->lead_id,
             't.priority_id' => $this->priority_id,
+            't.is_lock' => $this->is_lock,
             't.old_project_id' => $this->old_project_id,
             't.state_id' => $this->state_id,
             't.progress_id' => $this->progress_id

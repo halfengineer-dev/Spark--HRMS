@@ -88,6 +88,16 @@ $form = TActiveForm::begin([
             ]);
             ?>
         </div>
+				<div class="col">
+					<label>Lock</label>
+            <?php
+            echo Html::dropDownList('is_lock', Html::encode($is_lock), Project::getLockOptions(), [
+                'prompt' => '---Select Lock---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>
 <?php TActiveForm::end(); ?>
   
 </div>
@@ -164,6 +174,14 @@ $form = TActiveForm::begin([
                 'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
                 'value' => function ($data) {
                     return $data->getPriorityBadge();
+                }
+            ],
+            [
+                'attribute' => 'is_lock',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getLockOptions() : null,
+                'value' => function ($data) {
+                    return $data->getLock();
                 }
             ],
            /* [
