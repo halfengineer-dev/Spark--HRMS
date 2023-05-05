@@ -984,7 +984,13 @@ class Record extends \app\components\TActiveRecord
             'u.role_id',
             User::ROLE_ADMIN
         ]);
-
+        $active_users->andWhere([
+            'not in',
+            'u.state_id',
+            [
+                User::STATE_DELETED
+            ]
+        ]);
         // to ignore user user joined later than this date and exit before this date
         $active_users->andWhere([
             '<=',
