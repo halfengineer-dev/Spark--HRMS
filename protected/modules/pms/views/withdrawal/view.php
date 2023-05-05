@@ -50,10 +50,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'value' => $model->getRelatedDataLink('invoice_id', true)
                 ],
                 'payment_link',
-                /* [
+                [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
-                ], */
+                ],
                 [
                     'attribute' => 'state_id',
                     'format' => 'raw',
