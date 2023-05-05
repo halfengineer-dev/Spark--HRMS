@@ -224,6 +224,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_withdrawal` (
   `invoice_id` int(11) DEFAULT NULL,
   `detail` text COLLATE utf8mb4_unicode_ci,
   `converted_on` datetime DEFAULT NULL,
+  `payment_link` varchar(255) DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,

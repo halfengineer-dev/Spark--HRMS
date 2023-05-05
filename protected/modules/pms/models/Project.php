@@ -217,6 +217,20 @@ class Project extends \app\components\TActiveRecord
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
     }
 
+    public static function getLockOptions()
+    {
+        return [
+            self::IS_LOCK => "Lock",
+            self::IS_UNLOCK => "Unlock"
+        ];
+    }
+
+    public function getLock()
+    {
+        $list = self::getLockOptions();
+        return isset($list[$this->is_lock]) ? $list[$this->is_lock] : 'Not Defined';
+    }
+
     public function getPriorityBadge()
     {
         $list = [
