@@ -53,6 +53,7 @@ use app\models\File;
  * @property integer $assign_to_id
  * @property integer $created_by_id === Related data ===
  * @property User $assignTo
+ * @property integer $responsible_user_id
  * @property User $createdBy
  * @property Project $project
  * @property TaskLink[] $taskLinks
@@ -350,7 +351,8 @@ class Task extends \app\components\TActiveRecord
                     'duplicate_id',
                     'priority_id',
                     'assign_to_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'responsible_user_id'
                 ],
                 'integer'
             ],
@@ -493,6 +495,7 @@ class Task extends \app\components\TActiveRecord
             'duplicate_id' => Yii::t('app', 'Duplicate'),
             'conclusion' => Yii::t('app', 'Conclusion'),
             'priority_id' => Yii::t('app', 'Priority'),
+            'responsible_user_id' => Yii::t('app', 'Responsible User'),
             'planned_start_date' => Yii::t('app', 'Planned Start Date'),
             'planned_end_date' => Yii::t('app', 'Planned End Date'),
             'start_date' => Yii::t('app', 'Actual Start Date'),
@@ -528,6 +531,17 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'assign_to_id'
+        ]);
+    }
+    
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getResponsibleUser()
+    {
+        return $this->hasOne(User::className(), [
+            'id' => 'responsible_user_id'
         ]);
     }
 
@@ -711,6 +725,11 @@ class Task extends \app\components\TActiveRecord
         $relations['milestone_id'] = [
             'milestone',
             'Milestone',
+            'id'
+        ];
+        $relations['responsible_user_id'] = [
+            'responsibleUser',
+            'User',
             'id'
         ];
         return $relations;
