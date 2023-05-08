@@ -51,35 +51,23 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'User');
         ]);
         ?>
 
-				<div class="col-md-3">
-					<label>Durtaion</label>
-            <?php
-
-            echo Html::dropDownList('duration', $duration, [
-                'yearly' => 'Yearly',
-                'monthly' => 'Monthly'
-            ], [
-                // 'prompt' => '---Select ---',
-                'class' => 'form-control'
-            ]);
-            ?>
-        </div>
+				
 
 				<div class="col-md-3">
-					<label><?php echo ($duration == 'yearly')? 'Year':'Month'?></label>
+					<label>Year</label>
 <?php
 echo DatePicker::widget([
     'name' => 'year',
-    'value' => ($duration == 'yearly') ? $year . '-01-01' : $year . '-01',
-    'dateFormat' => ($duration == 'yearly') ? 'yyyy' : 'yyyy-MM',
+    'value' => $year . '-01-01',
+    'dateFormat' => 'yyyy',
     'options' => [
         'autoclose' => true,
         'minViewMode' => '1'
     ],
     'clientOptions' => [
-        'maxDate' => ($duration == 'yearly') ? 'yyyy' : 'yyyy-MM',
+        'maxDate' => 'yyyy',
         'changeYear' => true,
-        'changeMonth' => ($duration == 'yearly') ? false : true
+        'changeMonth' => false
     ]
 ]);
 ?>

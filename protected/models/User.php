@@ -2426,7 +2426,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                     $state
                 ]);
             }
-            $count[$month] = (int) $query->count();
+            $count["$year-$month"] = (int) $query->count();
         }
         return $count;
     }
