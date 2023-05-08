@@ -420,6 +420,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_task` (
   `actual_time` int(11) NOT NULL,
   `created_on` datetime DEFAULT NULL,
   `assign_to_id` int(11) NOT NULL,
+  `responsible_user_id` int(11) DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   INDEX(`title`),
