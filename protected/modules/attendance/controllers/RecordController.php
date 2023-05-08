@@ -686,8 +686,8 @@ class RecordController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     $this->menu['sync-user-attendance'] = [
-                        'label' => '<span class="glyphicon glyphicon-ok"></span> Sync Record',
-                        'title' => Yii::t('app', 'Sync Record'),
+                        'label' => '<span class="glyphicon glyphicon-ok"></span> Auto Sync',
+                        'title' => Yii::t('app', 'Auto Sync'),
                         'url' => [
                             'sync-user-attendance',
                             'id' => $model->id
@@ -1047,10 +1047,10 @@ class RecordController extends TController
     public function actionSyncUserAttendance($id)
     {
         $model = $this->findModel($id);
+        $model->type_id = Record::TYPE_AUTO;
+        $msg = $model->syncUserAttendance();
 
-        $model->syncUserAttendance();
-
-        Yii::$app->session->setFlash('info', "Attendance synced sussessfully");
+        Yii::$app->session->setFlash('info', $msg);
         $this->redirect($model->getUrl());
     }
 

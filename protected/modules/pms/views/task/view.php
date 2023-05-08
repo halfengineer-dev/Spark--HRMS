@@ -37,7 +37,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<?php echo Release::widget(['project'=>$model->project]);?>
 	<?php echo Hold::widget(['project'=>$model->project]);?>
 	<?php if(!empty($message)){?>
-	<div class="alert alert-warning" style="text-align: center; color: red;">
+	<div class="alert alert-warning"
+		style="text-align: center; color: red;">
 		<h5><?= $message ?></h5>
 	</div>
 
@@ -118,6 +119,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'assign_to_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('assign_to_id', true)
+            ],
+            [
+                'attribute' => 'responsible_user_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('responsible_user_id', true)
             ],
             'created_on:datetime',
             [

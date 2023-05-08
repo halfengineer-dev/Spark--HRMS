@@ -1045,10 +1045,15 @@ class Record extends \app\components\TActiveRecord
 
     public function syncUserAttendance()
     {
+        $result = 'Nothing';
+
         if ($this->type_id == self::TYPE_MANUAL || $this->is_verified) {
-            self::log("MANUAL or Verified so skipping  Attandance date: " . $this);
+            self::log('MANUAL or Verified so skipping  Attandance date: ' . $this);
+            $result = 'Skipping MANUAL or Verified :' . $this->is_verified;
             $this->updateShiftType();
         } else {
+
+            $result = 'Attendance synced sussessfully';
             $this->getInTimeOptions();
             $this->getOutTimeOptions();
             $this->getTotalTime();
@@ -1083,7 +1088,8 @@ class Record extends \app\components\TActiveRecord
                 }
             }
         }
-        return $this->save();
+        $this->save();
+        return $result;
     }
 
     public static function getRecordCount($userId, $state, $date)
@@ -1825,7 +1831,7 @@ class Record extends \app\components\TActiveRecord
         $event = $this->getEvents(Event::TYPE_IN)
             ->orderBy('created_on ASC')
             ->one();
-        return ($event) ? $event->time : null;
+        return ($event) ? $event->time : $this->in_time;
     }
 
     public static function syncFromLast($date, $previousDay = null)
