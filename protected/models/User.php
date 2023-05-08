@@ -2396,7 +2396,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $date = new \DateTime();
         }
 
-        $date->modify('-12 months');
+        $date->modify('-1 months');
 
         $count = [];
         $query = self::find();
