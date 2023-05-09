@@ -332,9 +332,13 @@ class Department extends \app\components\TActiveRecord
 
     public function getUsers()
     {
-        $listQuery = User::findActive()->andWhere([
+        $listQuery = User::find()->alias('u')
+            ->where([
+            'u.state_id' => User::STATE_ACTIVE
+        ])
+            ->andWhere([
             'in',
-            'type_id',
+            'u.type_id',
             $this->getSubDepartmentsIds()
         ]);
 

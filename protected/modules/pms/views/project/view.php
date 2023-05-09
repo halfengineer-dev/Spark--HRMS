@@ -24,6 +24,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="project-view">
 			<?php
 $extra = '';
+$extra .= '&nbsp;&nbsp;&nbsp;' . $model->getLockBadge() . '&nbsp;&nbsp;&nbsp;';
 if ($model->getProjectPlatforms()
     ->active()
     ->count()) {

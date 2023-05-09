@@ -220,8 +220,8 @@ class Project extends \app\components\TActiveRecord
     public static function getLockOptions()
     {
         return [
-            self::IS_LOCK => "Lock",
-            self::IS_UNLOCK => "Unlock"
+            self::IS_LOCK => "Locked",
+            self::IS_UNLOCK => "Unlocked"
         ];
     }
 
@@ -229,6 +229,17 @@ class Project extends \app\components\TActiveRecord
     {
         $list = self::getLockOptions();
         return isset($list[$this->is_lock]) ? $list[$this->is_lock] : 'Not Defined';
+    }
+
+    public function getLockBadge()
+    {
+        $list = [
+            self::IS_UNLOCK => "success",
+            self::IS_LOCK => "warning"
+        ];
+        return isset($list[$this->is_lock]) ? \yii\helpers\Html::tag('span', $this->getLock(), [
+            'class' => 'badge badge-' . $list[$this->is_lock]
+        ]) : 'Not Defined';
     }
 
     public function getPriorityBadge()
@@ -325,8 +336,6 @@ class Project extends \app\components\TActiveRecord
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge badge-' . $list[$this->state_id]
-        ]) . \yii\helpers\Html::tag('span', $this->is_lock ? 'Locked' : 'Unlocked', [
-            'class' => 'badge badge-' . $list[$this->is_lock]
         ]) : 'Not Defined';
     }
 

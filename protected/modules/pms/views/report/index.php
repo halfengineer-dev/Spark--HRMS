@@ -181,7 +181,7 @@ $form = TActiveForm::begin([
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getLockOptions() : null,
                 'value' => function ($data) {
-                    return $data->getLock();
+                    return $data->getLockBadge();
                 }
             ],
            /* [
