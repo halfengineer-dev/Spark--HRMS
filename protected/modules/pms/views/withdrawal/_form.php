@@ -24,19 +24,24 @@ $form = TActiveForm::begin([
 ?>
 		<div class="col-md-9">
 		<div class="row">
-			<div class="col-md-6">
+			<div class="col-md-4">
 		<?php
 
 echo $form->field($model, 'amount')->textInput()?>
 		</div>
-			<div class="col-md-6">
+
+			<div class="col-md-4">
 		 <?php
 
 echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyTypeOptions(), [
     'prompt' => ''
 ])?>
 		</div>
+			<div class="col-md-4">
+		<?php
 
+echo $form->field($model, 'payment_link')->textInput()?>
+		</div>
 		</div>
 			 <?php
 
@@ -86,12 +91,6 @@ if (User::isAdmin()) {
                     'prompt' => '---SELECT---'
                 ])?>
                 
-			 <?php
-
-             echo $form->field($model, 'payment_link')->textInput([
-                'maxlength' => 255
-            ])?>
-
 		</div>
 	<div class="col-md-12 text-right">
       <?=Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'withdrawal-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'])?>
