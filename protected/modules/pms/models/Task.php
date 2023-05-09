@@ -368,6 +368,13 @@ class Task extends \app\components\TActiveRecord
                 'safe'
             ],
             [
+                'responsible_user_id',
+                'required',
+                'when' => function ($model) {
+                    return $model->type_id == self::TYPE_ISSUE;
+                }
+            ],
+            [
                 [
                     'estimated_time'
                 ],
@@ -533,7 +540,7 @@ class Task extends \app\components\TActiveRecord
             'id' => 'assign_to_id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
