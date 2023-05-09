@@ -340,7 +340,8 @@ class Department extends \app\components\TActiveRecord
 
         $listQuery->joinWith('role as r')->andWhere([
             '>',
-            'r.rank_id'
+            'r.rank_id',
+            1
         ]);
 
         return $listQuery;
