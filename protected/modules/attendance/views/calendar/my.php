@@ -34,28 +34,29 @@ use app\modules\attendance\models\Record;
     $present = $full_present + ($half_present / 2);
     ?>
 			<h6 class="mb-0 mr-5">
-				<span class="text-muted ">Total Present days : </span> <small><?= $present?></small>
+				<span class="text-success "> Present days : </span> <small><?= $present?></small>
 			</h6>
 			<h6 class="mb-0 mr-5">
-				<span class="text-muted ">Absent Days :</span> <small><?= Record::getMonthSummary($id,Record::STATE_ABSENT)  ?></small>
+				<span class="text-success">Extra Payable : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EXTRA_PAYABLE)  ?></small>
 			</h6>
 			<h6 class="mb-0 mr-5">
-				<span class="text-muted "> Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_HALFDAY)  ?></small>
+				<span class="text-success ">Extra Payable Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EPH)  ?></small>
 			</h6>
 			<h6 class="mb-0 mr-5">
-				<span class="text-muted ">UnApproved Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_UNAPPROVED_HD)  ?></small>
+				<span class="text-info "> Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_HALFDAY)  ?></small>
 			</h6>
 			<h6 class="mb-0 mr-5">
-				<span class="text-muted">Short Leave : </span> <small><?= Record::getMonthSummary($id,Record::STATE_SHORTLEAVE)  ?></small>
+				<span class="text-info ">UnApproved Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_UNAPPROVED_HD)  ?></small>
 			</h6>
 			<h6 class="mb-0 mr-5">
-				<span class="text-muted ">Extra Payable : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EXTRA_PAYABLE)  ?></small>
+				<span class="text-info">Short Leave : </span> <small><?= Record::getMonthSummary($id,Record::STATE_SHORTLEAVE)  ?></small>
+			</h6>
+			
+			<h6 class="mb-0 mr-5">
+				<span class="text-danger">Absent Days :</span> <small><?= Record::getMonthSummary($id,Record::STATE_ABSENT)  ?></small>
 			</h6>
 			<h6 class="mb-0 mr-5">
-				<span class="text-muted ">Extra Payable Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EPH)  ?></small>
-			</h6>
-			<h6 class="mb-0 mr-5">
-				<span class="text-muted ">Total Sick days : </span> <small><?= Record::getMonthSickData($id)  ?></small>
+				<span class="text-danger "> Sick days : </span> <small><?= Record::getMonthSickData($id)  ?></small>
 			</h6>
 		</div>
 	</div>
