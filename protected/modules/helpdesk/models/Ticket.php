@@ -200,7 +200,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getAssignToOptions()
     {
-        return self::listData($this->helpdesk->type->users);
+        return self::listData($this->helpdesk->type->getUsers()->all());
     }
 
     public function beforeValidate()
