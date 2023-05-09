@@ -100,7 +100,7 @@ $form = TActiveForm::begin([
         <?php echo  $form->field($model, 'conclusion')->textarea(['rows' => '6']);?>
                <?php }?>     
           
-                 <?php echo $form->field($model,'responsible_user_id')->dropDownList($model->getAssignToOptions()) ?>
+                 <?php echo $form->field($model,'responsible_user_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '---Select---']) ?>
           
         <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions()) ?>
 
