@@ -87,10 +87,12 @@ if (User::hasDepartment('HR') || User::hasDepartment('IT')) {
  <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
 	 		
  
-	 		<?php //echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
 		
 
-	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+	<?php if(User::isAdmin()){?>	
+		 		<?php echo $form->field($model, 'assign_to_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '']) ?>
+	
+	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>	
 	 
 	 			</div>
