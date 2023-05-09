@@ -338,6 +338,11 @@ class Department extends \app\components\TActiveRecord
             $this->getSubDepartmentsIds()
         ]);
 
+        $listQuery->joinWith('role as r')->andWhere([
+            '>',
+            'r.rank_id'
+        ]);
+
         return $listQuery;
     }
 
