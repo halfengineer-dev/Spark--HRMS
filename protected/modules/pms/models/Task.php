@@ -372,7 +372,11 @@ class Task extends \app\components\TActiveRecord
                 'required',
                 'when' => function ($model) {
                     return $model->type_id == self::TYPE_ISSUE;
-                }
+                },
+                'on' => [
+                    'add',
+                    'update'
+                ]
             ],
             [
                 [
@@ -525,6 +529,10 @@ class Task extends \app\components\TActiveRecord
 
         $scenarios['title'] = [
             'add'
+        ];
+
+        $scenarios['responsible_user_id'] = [
+            'update'
         ];
 
         return $scenarios;
