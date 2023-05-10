@@ -30,11 +30,11 @@ Pjax::begin([
 
             'id',
             [
-                'class' => 'app\components\grid\TSumColumn',
+                // 'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'amount',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getExchangedAmount();
+                    return $data->getAmountCurrency();
                 }
             ],
 
