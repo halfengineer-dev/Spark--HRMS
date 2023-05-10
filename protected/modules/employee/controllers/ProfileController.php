@@ -31,6 +31,7 @@ use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
+use app\modules\employee\models\Identity;
 
 /**
  * ProfileController implements the CRUD actions for Profile model.
@@ -129,6 +130,16 @@ class ProfileController extends TController
             }
             echo $e->getTraceAsString();
             exit();
+        }
+
+        $identity = Identity::find()->where([
+            'employee_id' => $id
+        ])->one();
+        if (empty($identity)) {
+            return $this->redirect([
+                'identity/add',
+                'id' => $model->id
+            ]);
         }
         $this->updateMenuItems($model);
         return $this->render('view', [
