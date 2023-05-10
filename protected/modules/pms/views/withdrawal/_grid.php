@@ -55,7 +55,7 @@ Pjax::begin([
                 }
             ],
             /* 'detail:html',*/
-            'converted_on:datetime',
+            //'converted_on:datetime',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

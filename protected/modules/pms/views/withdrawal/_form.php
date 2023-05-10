@@ -24,25 +24,36 @@ $form = TActiveForm::begin([
 ?>
 		<div class="col-md-9">
 		<div class="row">
-			<div class="col-md-4">
+			<div class="col-md-6">
 		<?php
 
 echo $form->field($model, 'amount')->textInput()?>
 		</div>
 
-			<div class="col-md-4">
+			<div class="col-md-6">
 		 <?php
 
 echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyTypeOptions(), [
     'prompt' => ''
 ])?>
 		</div>
-			<div class="col-md-4">
+			<div class="row">
+				<div class="col-md-6">
 		<?php
 
 echo $form->field($model, 'payment_link')->textInput()?>
 		</div>
+
+				<div class="col-md-6">
+  <?php
+
+echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), [
+    'prompt' => '---SELECT---'
+])?>
 		</div>
+
+
+			</div>
 			 <?php
 
     echo $form->field($model, 'detail')->widget(app\components\TRichTextEditor::className(), [
@@ -54,7 +65,7 @@ echo $form->field($model, 'payment_link')->textInput()?>
     ?>
 
 </div>
-	<div class="col-md-3">
+		<div class="col-md-3">
 
 
                   <?php
@@ -62,11 +73,7 @@ echo $form->field($model, 'payment_link')->textInput()?>
                 echo $form->field($model, 'transaction')->textInput([
                     'maxlength' => 255
                 ])?>
-  <?php
 
-echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), [
-    'prompt' => '---SELECT---'
-])?>
  <?php
 
 if (User::isAdmin()) {
@@ -92,10 +99,11 @@ if (User::isAdmin()) {
                 ])?>
                 
 		</div>
-	<div class="col-md-12 text-right">
+		<div class="col-md-12 text-right">
       <?=Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'withdrawal-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'])?>
    </div>
 <?php
 
 TActiveForm::end();
 ?>
+</div>

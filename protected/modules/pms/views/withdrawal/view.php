@@ -49,16 +49,18 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'format' => 'raw',
                     'value' => $model->getRelatedDataLink('invoice_id', true)
                 ],
+
+                'converted_on:datetime',
                 'payment_link:url',
                 [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
                 ],
-//                 [
-//                     'attribute' => 'state_id',
-//                     'format' => 'raw',
-//                     'value' => $model->getStateBadge()
-//                 ],
+                // [
+                // 'attribute' => 'state_id',
+                // 'format' => 'raw',
+                // 'value' => $model->getStateBadge()
+                // ],
                 'created_on:datetime',
                 [
                     'attribute' => 'created_by_id',
