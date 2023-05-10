@@ -93,6 +93,13 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'attribute' => 'responsible_user_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('responsible_user_id');
+                }
+            ],
+            [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,

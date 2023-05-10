@@ -40,6 +40,7 @@ class Task extends TaskModel
                 [
                     'created_by_id',
                     'assign_to_id',
+                    'responsible_user_id',
                     'priority_id'
                 ],
                 'string'
@@ -94,7 +95,8 @@ class Task extends TaskModel
         $query = TaskModel::find()->alias('t')
             ->joinWith('project as p')
             ->joinWith('createdBy as u')
-            ->joinWith('assignTo as a');
+            ->joinWith('assignTo as a')
+            ->joinWith('responsibleUser as ru');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -179,6 +181,17 @@ class Task extends TaskModel
                 'like',
                 'a.full_name',
                 $this->assign_to_id
+            ]);
+        }
+        if (is_numeric($this->responsible_user_id)) {
+            $query->andFilterWhere([
+                't.responsible_user_id' => $this->responsible_user_id
+            ]);
+        } else {
+            $query->andFilterWhere([
+                'like',
+                'ru.full_name',
+                $this->responsible_user_id
             ]);
         }
         if (is_numeric($this->project_id)) {
