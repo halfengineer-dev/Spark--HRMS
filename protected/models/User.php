@@ -2946,7 +2946,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $d = $this->managedDepartment;
         if ($d == null) {
-            return self::findActive()->andWhere([
+            return self::findActive()->alias('u')->andWhere([
                 'id' => $this->id
             ]);
         }
