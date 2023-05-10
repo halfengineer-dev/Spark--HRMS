@@ -28,7 +28,7 @@ $extra .= '&nbsp;&nbsp;&nbsp;' . $model->getLockBadge() . '&nbsp;&nbsp;&nbsp;';
 if ($model->getProjectPlatforms()
     ->active()
     ->count()) {
-    $extra = '&nbsp;&nbsp;&nbsp;Platforms:' . $model->getProjectPlatformsList();
+    $extra .= '&nbsp;&nbsp;&nbsp;Platforms:' . $model->getProjectPlatformsList();
     $m = $model->getMilestones()->one();
     if ($m) {
         $extra .= '&nbsp;&nbsp;&nbsp;Billing:' . $m->getType();
