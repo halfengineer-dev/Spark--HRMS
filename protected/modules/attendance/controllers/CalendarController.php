@@ -47,7 +47,9 @@ class CalendarController extends TController
                     [
                         'actions' => [
                             'index',
-                            'attendance'
+                            'attendance',
+                            'lock-unlock-month',
+                            'sync-user-month'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -376,7 +378,7 @@ class CalendarController extends TController
         if ($id == null) {
             $id = \Yii::$app->user->id;
         }
-        
+
         if (! User::hasAccess(1000, 'HR') && $id != \Yii::$app->user->id) {
             // can see only their attendance
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
@@ -462,12 +464,64 @@ class CalendarController extends TController
         ]);
     }
 
+    /**
+     * Unlock for a month
+     *
+     * @param string $ym
+     *            = 2022-05 default : date('Y-m')
+     * @example php console attendance/record/unlock-month 2022-04
+     */
+    public function actionLockUnlockMonth($ym, $is_verified, $user)
+    {
+        if ($ym == null) {
+            $ym = date('Y-m');
+        }
+        \Yii::$app->session->setFlash('info', 'Record ' . $is_verified);
+        Record::lockUnlockMonth($ym, $is_verified, $user);
+        return $this->redirect([
+            'user',
+            'id' => $user
+        ]);
+    }
+
+    /**
+     * TODO
+     * Sync month attendance
+     *
+     * @param string $ym
+     * @example php console attendance/record/sync-month user_id 2022-09
+     */
+    public function actionSyncUserMonth($user = null, $ym = null)
+    {
+        if ($user == null) {
+            self::log("User missing :");
+        }
+
+        if ($ym == null) {
+            $ym = date('Y-m');
+        }
+        $active_user = User::findOne($user);
+        \Yii::warning($active_user . ' :actionSyncUserMonth  :' . $ym);
+        for ($i = 1; $i <= 31; $i ++) {
+            $date = sprintf("%s-%02d", $ym, $i);
+            \Yii::warning("Updating Attendence for date :" . $date);
+            Record::syncUser($active_user, $date);
+        }
+        \Yii::warning("Updated Attendence for month :" . $ym);
+        return $this->redirect([
+            'user',
+            'id' => $user
+        ]);
+    }
+
     protected function updateItems($y = null, $uid = null, $cid = null)
     {
         $current = $y !== null ? strtotime($y . '-01') : time();
-
         $prev = date('Y-m', strtotime('-1 month', $current));
         $next = date('Y-m', strtotime('+1 month', $current));
+
+        $year_month = (\Yii::$app->request->get('y')) ? \Yii::$app->request->get('y') : date('Y-m');
+
         $this->menu['prev/'] = [
             'label' => '<span class="glyphicon glyphicon-chevron-left"></span>',
             'title' => \Yii::t('app', $prev),
@@ -483,6 +537,43 @@ class CalendarController extends TController
                 'y' => $next
             ])
             // 'visible' => User::isAdmin ()
+        ];
+        /*
+         * TODO
+         * $this->menu['Auto Sync'] = [
+         * 'label' => '<span class="glyphicon glyphicon-ok"></span> Auto Sync',
+         * 'title' => Yii::t('app', 'Auto Sync'),
+         * 'url' => [
+         * 'sync-user-month',
+         * 'user' => $uid,
+         * 'ym' => $year_month
+         * ],
+         * 'visible' => User::isAdmin()
+         * ];
+         */
+
+        $this->menu['lock'] = [
+            'label' => Yii::t('app', 'Lock'),
+            'title' => Yii::t('app', 'Lock'),
+            'url' => [
+                'lock-unlock-month',
+                'ym' => $year_month,
+                'is_verified' => Record::IS_VERIFIED,
+                'user' => $uid
+            ],
+            'visible' => User::hasRankGreaterThan(5000)
+        ];
+
+        $this->menu['unlock'] = [
+            'label' => Yii::t('app', 'UnLock'),
+            'title' => Yii::t('app', 'UnLock'),
+            'url' => [
+                'lock-unlock-month',
+                'ym' => $year_month,
+                'is_verified' => Record::IS_NOT_VERIFED,
+                'user' => $uid
+            ],
+            'visible' => User::hasRankGreaterThan(5000)
         ];
         $this->menu['sheet'] = [
             'label' => '<span class="glyphicon glyphicon-download"></span>',
