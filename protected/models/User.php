@@ -3447,7 +3447,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return ProjectStatus::find()->where([
             'in',
             'created_by_id',
-            $query->select('u.id')
+            $query->select('id')
         ])
             ->andWhere([
             'state_id' => ProjectStatus::STATE_SUBMITTED
