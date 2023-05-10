@@ -117,7 +117,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
         /*
          * TODO
-         * 
+         *
          * $this->context->addPanelUrl('Sick Leaves - Last 30 days', Url::toRoute([
          * 'leave-request/sick-leave',
          * 'id' => $model->id,
@@ -130,7 +130,6 @@ $this->params['breadcrumbs'][] = (string) $model;
          * ]));
          */
         $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
-
         $this->context->endPanel();
 
         ?>

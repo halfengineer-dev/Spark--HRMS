@@ -26,7 +26,7 @@ use yii\helpers\Html;
     echo $form->errorSummary($model);
     ?>
 </div>
-<div class="col-md-4 offset-4">
+<div class="col-md-8 offset-2">
        <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
 
      <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
