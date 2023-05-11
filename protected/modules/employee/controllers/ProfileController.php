@@ -70,7 +70,8 @@ class ProfileController extends TController
                             'probation-pending',
                             'ajax',
                             'select-account',
-                            'send-email'
+                            'send-email',
+                            'export-access-card-pdf'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -106,6 +107,13 @@ class ProfileController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
+    }
+
+    public function actionExportAccessCardPdf($id)
+    {
+        $model = $this->findModel($id);
+        $path = $model->getPdfFile();
+        return Yii::$app->response->sendFile($path);
     }
 
     /**
@@ -586,6 +594,14 @@ class ProfileController extends TController
                                 'id' => $model->id
                             ],
 
+                            'visible' => User::hasDepartment('HR')
+                        ];
+                        $this->menu['accesstest-card'] = [
+                            'label' => '<span class="glyphicon glyphicon-list-alt"></span> Access Card Export',
+                            'title' => Yii::t('app', 'Access Card Export'),
+                            'url' => $model->getUrl('export-access-card-pdf', [
+                                'id' => $model->id
+                            ]),
                             'visible' => User::hasDepartment('HR')
                         ];
 

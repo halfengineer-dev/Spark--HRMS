@@ -23,6 +23,9 @@ use Yii;
 use yii\helpers\Url;
 use app\models\EmailQueue;
 use app\modules\calling\models\Log;
+use app\components\TPdfWriter;
+use app\components\helpers\TFileHelper;
+
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -1806,6 +1809,19 @@ class Profile extends \app\components\TActiveRecord
             ]
         ]);
     }
+    public function getPdfFile($watermark = false)
+    {
+        $mpdf = new TPdfWriter();
+        
+        $html = Yii::$app->view->render('/profile/access_card', [
+            'model' => $this
+        ]);
+        $mpdf->WriteHTML($html);
+        $path = TFileHelper::getTempDirectory() . '/' . $this->id . '.pdf';
+        $mpdf->Output($path, 'F');
+        return $path;
+    }
+    
 
     public function getIsUserExitInProgress()
     {
