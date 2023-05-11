@@ -2968,7 +2968,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return $this->managedDepartment->getUsers()
             ->andWhere([
-            'id' => $id
+            'u.id' => $id
         ])
             ->cache()
             ->count();
