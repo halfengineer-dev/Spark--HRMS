@@ -49,6 +49,9 @@ use app\modules\attendance\models\Record;
 				<span class="text-info ">UnApproved Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_UNAPPROVED_HD)  ?></small>
 			</h6>
 			<h6 class="mb-0 mr-5">
+				<span class="text-info">Leave : </span> <small><?= Record::getMonthSummary($id,Record::STATE_LEAVE)  ?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
 				<span class="text-info">Short Leave : </span> <small><?= Record::getMonthSummary($id,Record::STATE_SHORTLEAVE)  ?></small>
 			</h6>
 			

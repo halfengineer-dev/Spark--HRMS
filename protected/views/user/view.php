@@ -69,6 +69,7 @@ if (is_null($model->profile)) {
 
                 $this->context->addPanel('Projects', 'pmsProjects', 'Project', $model);
                 $this->context->addPanel('Tasks', 'tasks', 'Task', $model, null, false);
+                $this->context->addPanel('Bugs', 'bugs', 'Task', $model, null, false);
                 $this->context->addPanel('Vehicles', 'vehicles', 'Vehicle', $model);
                 $this->context->addPanel('Project Status', 'pmsProjectStatuses', 'ProjectStatus', $model, null, false);
                 $this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model);
