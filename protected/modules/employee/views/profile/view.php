@@ -37,7 +37,7 @@ echo \app\components\PageHeader::widget([
 if (is_null($model->identity)) {
     echo Alert::widget([
         'options' => [
-            'class' => 'alert-warning'
+            'class' => 'alert-danger'
         ],
         'body' => "Kindly add Employee's Identity"
     ]);

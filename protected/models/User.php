@@ -411,6 +411,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ])->cache(100);
     }
 
+    public function getBugs()
+    {
+        return $this->hasMany(Task::className(), [
+            'responsible_user_id' => 'id'
+        ])->cache(100);
+    }
+
     public function getPendingTasks()
     {
         return $this->getTasks()
