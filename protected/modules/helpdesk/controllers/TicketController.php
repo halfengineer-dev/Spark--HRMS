@@ -419,7 +419,8 @@ class TicketController extends TController
         }
         if ($model->load($post)) {
             if ($model->save()) {
-                return $this->goBack($model->getUrl());
+                return $this->redirect($model->getUrl());
+                
             }
         }
     }
