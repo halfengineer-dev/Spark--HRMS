@@ -193,9 +193,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
                     'created_on',
                     'total_paid',
                     'total_time',
-                    'count',
-                    'tax_no',
-                    'registration_no'
+                    'count'
                 ],
                 'safe'
             ],
@@ -220,7 +218,9 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             [
                 [
                     'phone',
-                    'country'
+                    'country',
+                    'tax_no',
+                    'registration_no'
                 ],
                 'string',
                 'max' => 32
