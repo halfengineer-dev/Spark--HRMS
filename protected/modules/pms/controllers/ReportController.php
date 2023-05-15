@@ -278,7 +278,7 @@ class ReportController extends TController
     /**
      * Lists all Project Summary.
      */
-    public function actionMissing($duration = "30", $id = null, $platform_id = null, $manager_id = null, $milestone_type = null)
+    public function actionMissing($duration = "30", $id = null, $platform_id = null, $manager_id = null, $milestone_type = null, $is_lock = null)
     {
         $company_id = Yii::$app->user->company;
 
@@ -324,7 +324,9 @@ class ReportController extends TController
         $dataProvider->query->andFilterWhere([
             't.manager_id' => $manager_id
         ]);
-
+        $dataProvider->query->andFilterWhere([
+            't.is_lock' => $is_lock
+        ]);
         $dataProvider->query->joinWith('milestones as ml');
         $dataProvider->query->andFilterWhere([
             'ml.type_id' => $milestone_type
@@ -367,7 +369,8 @@ class ReportController extends TController
             'platform_id' => $platform_id,
             'manager_id' => $manager_id,
             'milestone_type' => $milestone_type,
-            'company_id' => $company_id
+            'company_id' => $company_id,
+            'is_lock' => $is_lock
         ]);
     }
 
