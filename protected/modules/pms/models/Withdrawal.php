@@ -565,8 +565,10 @@ class Withdrawal extends \app\components\TActiveRecord
 
     public function invoiceUpdate()
     {
+        self::log('invoice update');
         $invoice = $this->invoice;
         if ($invoice && $invoice->amount == $this->amount) {
+            self::log(' updateing ' . $invoice);
             $invoice->state_id = Invoice::STATE_PAID;
             $invoice->transaction = $this->transaction ? $this->transaction : 'w' . $this->id;
             $invoice->paid_on = date('Y-m-d H:i:s');
@@ -589,6 +591,7 @@ class Withdrawal extends \app\components\TActiveRecord
     {
         return $this->currency->getExchanged($this->amount);
     }
+
     public function getAmountCurrency()
     {
         return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
