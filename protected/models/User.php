@@ -3264,7 +3264,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function afterStateChange($old_state_id, $state_id)
     {
         $this->updateHistory("after State Change from :$old_state_id  to :$state_id");
-        self::afterStateChange($old_state_id, $state_id);
+        parent::afterStateChange($old_state_id, $state_id);
     }
 
     public function beforeSave($insert)
