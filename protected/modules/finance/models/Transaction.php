@@ -447,6 +447,7 @@ class Transaction extends \app\components\TActiveRecord
         if ($model && method_exists($model, 'handleTranscation')) {
             $model->handleTranscation($this);
         }
+        parent::afterStateChange($old_state_id, $state_id);
     }
 
     public function asJson($with_relations = false)

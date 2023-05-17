@@ -371,7 +371,7 @@ class Department extends \app\components\TActiveRecord
         return Package::find()->active()
             ->andWhere([
             'employee_id' => $this->getUsers()
-                ->select('id')
+                ->select('u.id')
         ])
             ->sum('ctc');
     }

@@ -127,7 +127,16 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
             ?>
 
          </div>
-
+	<div class="col">
+					<label>Lock</label>
+            <?php
+            echo Html::dropDownList('is_lock', Html::encode($is_lock), Project::getLockOptions(), [
+                'prompt' => '---Select Lock---',
+                'class' => 'form-control',
+                'onchange' => 'this.form.submit()'
+            ]);
+            ?>
+        </div>F
 			<div class="col">
 
             <?php

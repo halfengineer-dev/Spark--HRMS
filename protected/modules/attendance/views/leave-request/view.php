@@ -115,20 +115,17 @@ $this->params['breadcrumbs'][] = (string) $model;
 
         $this->context->addPanel('Team Leaves', 'teamLeaves', 'LeaveRequest', $model, null, false);
 
-        /*
-         * TODO
-         *
-         * $this->context->addPanelUrl('Sick Leaves - Last 30 days', Url::toRoute([
-         * 'leave-request/sick-leave',
-         * 'id' => $model->id,
-         * "month" => 12
-         * ]));
-         * $this->context->addPanelUrl('Sick Leaves - Last 12 months', Url::toRoute([
-         * 'leave-request/sick-leave',
-         * 'id' => $model->id,
-         * "month" => 12
-         * ]));
-         */
+        $this->context->addPanelUrl('Sick Leaves - Last 30 days', Url::toRoute([
+            'leave-request/sick-leave',
+            'id' => $model->id,
+            "month" => 1
+        ]));
+        $this->context->addPanelUrl('Sick Leaves - Last 12 months', Url::toRoute([
+            'leave-request/sick-leave',
+            'id' => $model->id,
+            "month" => 12
+        ]));
+
         $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
         $this->context->endPanel();
 
