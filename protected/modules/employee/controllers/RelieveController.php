@@ -483,14 +483,13 @@ class RelieveController extends TController
         }
 
         if ($reply->load($post)) {
-            $fromEmail = Account::findByEmail($reply->emailAccount);
-            $fromEmail = ! empty($fromEmail) ? $fromEmail->email : null;
+            $fromEmail = Account::getEmailAccount($eid);
             EmailQueue::add([
                 'subject' => $reply->subject,
                 'from' => $fromEmail,
                 'to' => $reply->email,
                 'html' => $reply->body
-            ], true);
+            ]);
             Yii::$app->session->setFlash('success', 'Confirmation Email sent successfully.');
             $model->state_id = Relieve::STATE_NOTICE_PERIOD;
             $model->save();
