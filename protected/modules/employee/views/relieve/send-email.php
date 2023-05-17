@@ -72,7 +72,6 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Send');
         'class' => 'btn btn-primary'
     ]);
 
-
     $uId = $model->id;
     echo TGridView::widget([
         'dataProvider' => $dataProvider,
@@ -112,12 +111,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Send');
                         ]);
                     }
                 ],
-                'urlCreator' => function ($action, $model, $key, $index) use ($uId, $t) {
+                'urlCreator' => function ($action, $model, $key, $index, $eid) use ($uId, $t) {
                     if ($action === 'view') {
                         $url = Url::toRoute([
                             '/' . $this->context->route,
                             'id' => $uId,
-                            'eid' => 1,
+                            'eid' => $eid,
                             't' => $model->type_id,
                             'template_id' => $model->id
                         ]);

@@ -493,10 +493,7 @@ class RelieveController extends TController
             Yii::$app->session->setFlash('success', 'Confirmation Email sent successfully.');
             $model->state_id = Relieve::STATE_NOTICE_PERIOD;
             $model->save();
-            return $this->redirect([
-                'view',
-                'id' => $model->id
-            ]);
+            return $this->redirect($model->getUrl());
         }
 
         $this->updateMenuItems($model);
@@ -504,6 +501,7 @@ class RelieveController extends TController
             'model' => $model,
             'reply' => $reply,
             't' => $t,
+            'eid' => $eid,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
