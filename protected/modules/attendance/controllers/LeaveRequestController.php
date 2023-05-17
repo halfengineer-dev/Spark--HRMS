@@ -25,13 +25,14 @@ use yii\helpers\ArrayHelper;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\modules\attendance\models\Holiday;
+use app\modules\attendance\models\Record;
 
 /**
  * LeaveRequestController implements the CRUD actions for LeaveRequest model.
  */
 class LeaveRequestController extends TController
 {
-    
+
     public function behaviors()
     {
         return [
@@ -49,44 +50,45 @@ class LeaveRequestController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                        return User::isAdmin();
+                            return User::isAdmin();
                         }
+                    ],
+
+                    [
+                        'actions' => [
+                            'index'
                         ],
-                        
-                        [
-                            'actions' => [
-                                'index'
-                            ],
-                            'allow' => true,
-                            'groups' => [
-                                'Directors',
-                                'HR'
-                            ]
+                        'allow' => true,
+                        'groups' => [
+                            'Directors',
+                            'HR'
+                        ]
+                    ],
+
+                    [
+                        'actions' => [
+                            'add',
+                            'view',
+                            'update',
+                            'clone',
+                            'my',
+                            'ajax',
+                            'pending',
+                            'monthwise-leave',
+                            'cancel',
+                            'monthwise-attendance',
+                            'sick-leave'
                         ],
-                        
-                        [
-                            'actions' => [
-                                'add',
-                                'view',
-                                'update',
-                                'clone',
-                                'my',
-                                'ajax',
-                                'pending',
-                                'monthwise-leave',
-                                'cancel',
-                                'monthwise-attendance'
-                            ],
-                            'allow' => true,
-                            'roles' => [
-                                '@'
-                            ]
+                        'allow' => true,
+                        'roles' => [
+                            '@'
                         ]
-                        ]
-                        ]
-                        ];
+                    ]
+                ]
+            ]
+        ];
     }
-    
+
     /**
      * Lists all LeaveRequest models.
      *
@@ -101,26 +103,26 @@ class LeaveRequestController extends TController
                 'l.created_by_id' => Yii::$app->user->id
             ]);
         }
-        
+
         if (! User::hasDepartment('HR')) {
-            
+
             $dataProvider->query->andWhere([
                 'in',
                 'u.type_id',
                 Department::find()->select('id')
-                ->where([
+                    ->where([
                     'type_id' => Yii::$app->user->identity->department->type_id
                 ])
             ]);
         }
-        
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     /**
      * Lists all LeaveRequest models.
      *
@@ -141,14 +143,14 @@ class LeaveRequestController extends TController
         $dataProvider->query->andWhere([
             'l.created_by_id' => Yii::$app->user->id
         ]);
-        
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionMy()
     {
         $searchModel = new LeaveRequestSearch();
@@ -156,14 +158,14 @@ class LeaveRequestController extends TController
         $dataProvider->query->andWhere([
             'l.created_by_id' => Yii::$app->user->id
         ]);
-        
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionMonthwiseLeave($id, $month = 1)
     {
         $searchModel = new LeaveRequestSearch();
@@ -183,7 +185,7 @@ class LeaveRequestController extends TController
         $leaves = LeaveRequest::find()->where([
             'created_by_id' => $leave_model->created_by_id
         ])
-        ->andWhere([
+            ->andWhere([
             'in',
             'state_id',
             [
@@ -191,8 +193,8 @@ class LeaveRequestController extends TController
                 LeaveRequest::STATE_APPROVED
             ]
         ])
-        ->all();
-        
+            ->all();
+
         if ($leaves != null) {
             foreach ($leaves as $leave) {
                 $dates = explode(",", $leave->start_date);
@@ -207,7 +209,7 @@ class LeaveRequestController extends TController
             $ids = array_unique($ids);
         }
         $dataProvider = $searchModel->search($params);
-        
+
         $dataProvider->query->andWhere([
             'in',
             'l.id',
@@ -220,7 +222,49 @@ class LeaveRequestController extends TController
             'month' => $month
         ]);
     }
-    
+
+    /**
+     * Get Sick records according to month
+     *
+     * @param integer $id
+     * @param number $month
+     * @return string
+     */
+    public function actionSickLeave($id, $month = 1)
+    {
+        $company_id = Yii::$app->user->company;
+
+        $searchModel = new RecordSearch();
+
+        $searchModel->company_id = $company_id;
+        $present = date('Y-m');
+        $dataProvider = $searchModel->searchAttendance(Yii::$app->request->queryParams);
+        $date = date('Y-m-d', strtotime('- ' . $month . ' months', strtotime($present)));
+
+        $dataProvider->query->andWhere([
+            'a.is_sick' => Record::IS_SICK
+        ]);
+
+        $present = date('Y-m');
+        $date = date("Y-m-d", strtotime("-{$month} month", strtotime($present)));
+        if ($month == '1') {
+            $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
+        }
+
+        $dataProvider->query->andWhere([
+            '>=',
+            'a.day',
+            $date
+        ]);
+
+        $this->updateMenuItems();
+
+        return $this->render('_sick', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
     public function actionMonthwiseAttendance($id, $month = 1)
     {
         $searchModel = new RecordSearch();
@@ -238,7 +282,7 @@ class LeaveRequestController extends TController
         if ($month == '1') {
             $date = date('Y-m-d', strtotime('-30 days' . date('Y-m-d')));
         }
-        
+
         $dataProvider = $searchModel->search($params);
         $dataProvider->query->andWhere([
             '>=',
@@ -253,7 +297,7 @@ class LeaveRequestController extends TController
             'menu' => $this->menu['add']
         ]);
     }
-    
+
     /**
      * Displays a single LeaveRequest model.
      *
@@ -268,7 +312,7 @@ class LeaveRequestController extends TController
             'model' => $model
         ]);
     }
-    
+
     /**
      * Creates a new LeaveRequest model.
      * If creation is successful, the browser will be redirected to the 'view' page.
@@ -293,7 +337,7 @@ class LeaveRequestController extends TController
         if ($model->load($post)) {
             $new_date = $post['LeaveRequest']['start_date'];
             $is_halfday = $post['LeaveRequest']['is_halfday'];
-            
+
             $dates = explode(",", $new_date);
             $count = count($dates);
             if ($count > 15) {
@@ -329,10 +373,10 @@ class LeaveRequestController extends TController
                 $holiday = Holiday::find()->where([
                     'day' => $date
                 ])
-                ->andWhere([
+                    ->andWhere([
                     'is_working' => Holiday::IS_NOT_WORKING
                 ])
-                ->one();
+                    ->one();
                 if ($holiday) {
                     Yii::$app->session->setFlash('error', "Holiday for the date: $date already exist");
                     return $this->render('add', [
@@ -355,7 +399,7 @@ class LeaveRequestController extends TController
                 }
             } elseif ($is_halfday) {
                 $havetoapplyon = date('Y-m-d', strtotime($new_date . ' -1 day'));
-                
+
                 $model->start_date = $new_date;
                 if ($model->save()) {
                     if ($current_date <= $havetoapplyon) {
@@ -367,13 +411,13 @@ class LeaveRequestController extends TController
                 }
             }
         }
-        
+
         $this->updateMenuItems();
         return $this->render('add', [
             'model' => $model
         ]);
     }
-    
+
     /**
      * Updates an existing LeaveRequest model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -393,82 +437,82 @@ class LeaveRequestController extends TController
         }
         if (! ($model->isEditAllowed()))
             throw new HttpException(403, Yii::t('app', 'You are not allowed to Update Approved Leaves.'));
-            
-            if ($model->load($post)) {
-                $new_date = $post['LeaveRequest']['start_date'];
-                $is_halfday = $post['LeaveRequest']['is_halfday'];
-                $dates = explode(",", $new_date);
-                $count = count($dates);
-                foreach ($dates as $date) {
-                    $holiday = Holiday::find()->where([
-                        'day' => $date
-                    ])
+
+        if ($model->load($post)) {
+            $new_date = $post['LeaveRequest']['start_date'];
+            $is_halfday = $post['LeaveRequest']['is_halfday'];
+            $dates = explode(",", $new_date);
+            $count = count($dates);
+            foreach ($dates as $date) {
+                $holiday = Holiday::find()->where([
+                    'day' => $date
+                ])
                     ->andWhere([
-                        'is_working' => Holiday::IS_NOT_WORKING
-                    ])
+                    'is_working' => Holiday::IS_NOT_WORKING
+                ])
                     ->one();
-                    if ($holiday) {
-                        Yii::$app->session->setFlash('error', "Holiday for the date: $date already exist");
-                        return $this->render('update', [
-                            'model' => $model
-                        ]);
-                    }
-                }
-                $end_date = ArrayHelper::getValue($dates, ($count - 1));
-                
-                if (! ($is_halfday)) {
-                    $havetoapplyon = date('Y-m-d', strtotime($dates[0] . ' - 3 day'));
-                    $model->start_date = $new_date;
-                    $model->is_halfday = LeaveRequest::IS_HALF_DAY_NO;
-                    $model->end_date = $end_date;
-                    if ($model->save()) {
-                        if ($current_date <= $havetoapplyon) {
-                            Yii::$app->session->setFlash('success', 'Your leave request has been updated successfully!');
-                        } else {
-                            Yii::$app->session->setFlash('success', 'You must apply 3 days before.');
-                        }
-                        return $this->redirect($model->getUrl());
-                    }
-                } elseif ($is_halfday) {
-                    $havetoapplyon = date('Y-m-d', strtotime($new_date . ' -1 day'));
-                    $model->start_date = $new_date;
-                    $model->is_halfday = LeaveRequest::IS_HALF_DAY_YES;
-                    if ($model->save()) {
-                        if ($current_date <= $havetoapplyon) {
-                            Yii::$app->session->setFlash('success', 'Your leave request has been update successfully!');
-                        } else {
-                            Yii::$app->session->setFlash('success', 'You must apply 1 day before.');
-                        }
-                        return $this->redirect($model->getUrl());
-                    }
+                if ($holiday) {
+                    Yii::$app->session->setFlash('error', "Holiday for the date: $date already exist");
+                    return $this->render('update', [
+                        'model' => $model
+                    ]);
                 }
             }
-            
-            $this->updateMenuItems($model);
-            return $this->render('update', [
-                'model' => $model
-            ]);
+            $end_date = ArrayHelper::getValue($dates, ($count - 1));
+
+            if (! ($is_halfday)) {
+                $havetoapplyon = date('Y-m-d', strtotime($dates[0] . ' - 3 day'));
+                $model->start_date = $new_date;
+                $model->is_halfday = LeaveRequest::IS_HALF_DAY_NO;
+                $model->end_date = $end_date;
+                if ($model->save()) {
+                    if ($current_date <= $havetoapplyon) {
+                        Yii::$app->session->setFlash('success', 'Your leave request has been updated successfully!');
+                    } else {
+                        Yii::$app->session->setFlash('success', 'You must apply 3 days before.');
+                    }
+                    return $this->redirect($model->getUrl());
+                }
+            } elseif ($is_halfday) {
+                $havetoapplyon = date('Y-m-d', strtotime($new_date . ' -1 day'));
+                $model->start_date = $new_date;
+                $model->is_halfday = LeaveRequest::IS_HALF_DAY_YES;
+                if ($model->save()) {
+                    if ($current_date <= $havetoapplyon) {
+                        Yii::$app->session->setFlash('success', 'Your leave request has been update successfully!');
+                    } else {
+                        Yii::$app->session->setFlash('success', 'You must apply 1 day before.');
+                    }
+                    return $this->redirect($model->getUrl());
+                }
+            }
+        }
+
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
     }
-    
+
     public function actionClone($id)
     {
         $old = $this->findModel($id);
         $model = new LeaveRequest();
         $model->loadDefaultValues();
         $model->state_id = LeaveRequest::STATE_PENDING;
-        
+
         $model->start_date = $old->start_date;
-        
+
         $model->end_date = $old->end_date;
-        
+
         $model->is_halfday = $old->is_halfday;
-        
+
         $model->is_shortleave = $old->is_shortleave;
-        
+
         $model->type_id = $old->type_id;
-        
+
         $model->description = $old->description;
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -482,7 +526,7 @@ class LeaveRequestController extends TController
             'model' => $model
         ]);
     }
-    
+
     /**
      * Deletes an existing LeaveRequest model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -495,7 +539,7 @@ class LeaveRequestController extends TController
         $model = $this->findModel($id);
         if ($model->state_id == LeaveRequest::STATE_PENDING && $model->created_by_id == \Yii::$app->user->identity->id) {
             $model->state_id = LeaveRequest::STATE_CANCELLED;
-            
+
             if ($model->save()) {
                 $model->updateHistory("Leave request cancelled by" . $model->createdBy . " on " . date('Y-m-d'));
             }
@@ -504,7 +548,7 @@ class LeaveRequestController extends TController
         $model->addError('start_date', 'Approved leave Cannot be updated');
         return $this->redirect($model->getUrl('view'));
     }
-    
+
     /**
      * Deletes an existing LeaveRequest model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
@@ -515,7 +559,7 @@ class LeaveRequestController extends TController
     public function actionDelete($id)
     {
         $model = $this->findModel($id);
-        
+
         if (\yii::$app->request->post()) {
             $model->delete();
             return $this->redirect([
@@ -526,7 +570,7 @@ class LeaveRequestController extends TController
             'model' => $model
         ]);
     }
-    
+
     /**
      * Truncate an existing LeaveRequest model.
      * If truncate is successful, the browser will be redirected to the 'index' page.
@@ -548,7 +592,7 @@ class LeaveRequestController extends TController
             'index'
         ]);
     }
-    
+
     /**
      * Finds the LeaveRequest model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -562,17 +606,17 @@ class LeaveRequestController extends TController
         if (($model = LeaveRequest::findOne($id)) !== null) {
             if ($accessCheck && ! ($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
-                
-                return $model;
+
+            return $model;
         } else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
-    
+
     protected function updateMenuItems($model = null)
     {
         switch (\Yii::$app->controller->action->id) {
-            
+
             case 'add':
                 {
                     $this->menu['index'] = [
@@ -647,7 +691,7 @@ class LeaveRequestController extends TController
                     ];
                 }
                 break;
-                
+
             default:
             case 'view':
                 {
@@ -667,7 +711,7 @@ class LeaveRequestController extends TController
                             'class' => 'btn btn-danger',
                             'visible' => ($model->state_id == LeaveRequest::STATE_PENDING && $model->my())
                         ];
-                        
+
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
@@ -693,7 +737,7 @@ class LeaveRequestController extends TController
                 }
         }
     }
-    
+
     public function actionMass($action = 'delete')
     {
         \Yii::$app->response->format = 'json';
