@@ -48,40 +48,52 @@ $this->params['breadcrumbs'][] = (string) $model;
 					</div>
 
 					<hr />
-                    <div class="card ">
-                        <div class="card-header">
-                            <h4>Rate Us</h4>
+                        <?php }?>
+                
+                <div class="card-header">
+						<h4>Description :</h4>
+					</div>
+					<div class="card-body">
+                        <?php  echo HtmlPurifier::process($model->description);?>
                         </div>
-                        <div class="card-body rateus_wrapper p-3">
-                            <!-- <h6 class="font-weight-normal">Add your Rating</h6> -->
-                                <?php
-                                $form = TActiveForm::begin([
-                                    'id' => 'feedback-form',
-                                    'action' => Url::toRoute([
-                                        '/helpdesk/ticket/add-feedback',
-                                        'id' => $model->id
-                                    ]),
-                                    'options' => [
-                                        'class' => 'row'
-                                    ]
-                                ]);
-                                    // echo $form->errorSummary($model);
-                                ?>
-                                <div class="col-md-12">
-                                    <?php
-                                    echo $form->field($model, 'rating')->widget(StarRating::class, [
-                                        'pluginOptions' => [
-                                            'size' => 'sm',
-                                            'stars' => 5,
-                                            'min' => 0,
-                                            'max' => 5,
-                                            'step' => 1
-                                        ]
-                                    ])->label(false);
-                                    ?>
-                                    <?= Html::submitButton(Yii::t('app', 'Save') ,['id' => 'feedback-form-submit','class' =>'btn btn-primary']) ?>
-                                </div>
 
+      <?php
+    if ($model->conclusion != null) {
+        ?>      
+ <div class="card-header">
+						<h4>Rate US :</h4>
+					</div>
+					
+				
+                                <?php
+        $form = TActiveForm::begin([
+            'id' => 'feedback-form',
+            'action' => Url::toRoute([
+                '/helpdesk/ticket/add-feedback',
+                'id' => $model->id
+            ]),
+            'options' => [
+                'class' => 'row'
+            ]
+        ]);
+        // echo $form->errorSummary($model);
+        ?>
+        <div class="col-md-12 mt-5">
+                                    <?php
+        echo $form->field($model, 'rating')
+            ->widget(StarRating::class, [
+            'pluginOptions' => [
+                'size' => 'sm',
+                'stars' => 5,
+                'min' => 0,
+                'max' => 5,
+                'step' => 1
+            ]
+        ])
+            ->label(false);
+        ?>
+                                    <?= Html::submitButton(Yii::t('app', 'Save') ,['id' => 'feedback-form-submit','class' =>'btn btn-primary']) ?>
+</div>
                                 <?php TActiveForm::end(); ?>
                                 <?php }?>
                                 <?php
@@ -89,22 +101,18 @@ $this->params['breadcrumbs'][] = (string) $model;
                                     ?>
 
                                    <div class="text-center">
-                                        <img src="<?= $this->theme->getUrl('img/thank-you_2.png');?>" class="mx-auto w-25">
-                                        <h5 class="mt-3">
-                                            for your valuable feedback
-                                        </h5>
-                                   </div>
+						<img src="<?= $this->theme->getUrl('img/thank-you_2.png');?>"
+							class="mx-auto w-25">
+						<h5 class="mt-3">for your valuable feedback</h5>
+					</div>
                                     
                                 <?php
                                 }
 
-                                ?>                                                                                                                                                              
-                        </div>
-                    </div>
+                                ?>    
 				</div>
 
 				<div class="col-sm-6">
-				
         
     <?php
 
@@ -156,13 +164,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ]
     ])?>
-        <div class="card-header mt-2">
-						<h4>Description :</h4>
-					</div>
-					<div class="card-body">
-                        <?php  echo HtmlPurifier::process($model->description);?>
-                        </div>
-				</div>
+</div>
 			</div>
 
 		</div>
