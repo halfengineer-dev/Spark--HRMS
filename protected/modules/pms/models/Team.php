@@ -570,7 +570,9 @@ class Team extends \app\components\TActiveRecord
 
         if (! empty($department)) {
             $query->andWhere([
-                'u.type_id' => $department->id
+                'in',
+                'u.type_id',
+                $department->getSubDepartmentsIds()
             ]);
         }
         // Except external users (having rank id = 1)
@@ -633,7 +635,9 @@ class Team extends \app\components\TActiveRecord
 
         if (! empty($department)) {
             $query->andWhere([
-                'u.type_id' => $department->id
+                'in',
+                'u.type_id',
+                $department->getSubDepartmentsIds()
             ]);
         }
         // Except external users (having rank id = 1)
