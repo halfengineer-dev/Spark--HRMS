@@ -501,7 +501,7 @@ class RelieveController extends TController
             'model' => $model,
             'reply' => $reply,
             't' => $t,
-            '$email_id' => $eid,
+            'eid' => $eid,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
