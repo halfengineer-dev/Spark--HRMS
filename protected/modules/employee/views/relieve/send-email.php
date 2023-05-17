@@ -111,12 +111,12 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Send');
                         ]);
                     }
                 ],
-                'urlCreator' => function ($action, $model, $key, $index, $eid) use ($uId, $t) {
+                'urlCreator' => function ($action, $model, $key, $index, $email_id) use ($uId, $t) {
                     if ($action === 'view') {
                         $url = Url::toRoute([
                             '/' . $this->context->route,
                             'id' => $uId,
-                            'eid' => $eid,
+                            'eid' => $email_id,
                             't' => $model->type_id,
                             'template_id' => $model->id
                         ]);
