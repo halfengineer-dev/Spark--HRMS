@@ -428,6 +428,7 @@ class Team extends \app\components\TActiveRecord
 
         foreach ($to_mails as $to) {
             $response = EmailQueue::add([
+                'from' => Yii::$app->user->identity->email,
                 'to' => $to,
                 'subject' => $subject,
                 'html' => $message
