@@ -10,6 +10,7 @@ use app\components\TConsoleController;
 use app\models\User;
 use app\models\Feed;
 use app\modules\comment\models\Comment;
+use Yii;
 
 class TestController extends TConsoleController
 {
@@ -146,6 +147,26 @@ class TestController extends TConsoleController
                 }
             }
         }
+    }
+
+    /**
+     * Discard table
+     */
+    public function actionDbDiscard()
+    {
+        $sqlDiscard = '' . PHP_EOL;
+        $sqlImport = '' . PHP_EOL;
+        $tables = Yii::$app->db->getSchema()->getTableNames();
+        foreach ($tables as $table) {
+            self::log("table: " . $table);
+            $sqlDiscard .= 'ALTER TABLE `' . $table . '` DISCARD TABLESPACE;' . PHP_EOL;
+            $sqlImport .= 'ALTER TABLE `' . $table . '` IMPORT TABLESPACE;' . PHP_EOL;
+        }
+        self::log("===================== ");
+        self::log($sqlDiscard);
+        self::log("===================== ");
+        self::log($sqlImport);
+        self::log("===================== ");
     }
 }
 
