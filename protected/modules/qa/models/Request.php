@@ -1426,7 +1426,10 @@ class Request extends \app\components\TActiveRecord
         $query = Request::find();
 
         if (! $closedProjectsQuery || $closedProjectsQuery->count() == 0) {
-            $closedProjectsQuery = Project::find()->andWhere([
+            $closedProjectsQuery = Project::find()->select([
+                'id'
+            ]);
+            $closedProjectsQuery->andWhere([
                 'in',
                 'state_id',
                 [
