@@ -1306,13 +1306,12 @@ class Request extends \app\components\TActiveRecord
             $user_id = [
                 $user_id
             ];
-        } 
-            $request->andWhere([
-                'in',
-                'assign_to_id',
-                $user_id
-            ]);
-        
+        }
+        $request->andWhere([
+            'in',
+            'assign_to_id',
+            $user_id
+        ]);
 
         if (! empty($dates)) {
             $dateStart = TArrayHelper::first($dates);
@@ -1375,6 +1374,7 @@ class Request extends \app\components\TActiveRecord
 
     public static function cleanupTimers($closedProjectsQuery = null)
     {
+        self::log('Request cleanupTimers');
         $query = Request::find();
 
         if ($closedProjectsQuery && $closedProjectsQuery->count() > 0) {
@@ -1418,5 +1418,31 @@ class Request extends \app\components\TActiveRecord
         Issue::deleteRelatedAll([
             'test_request_id' => $this->id
         ]);
+    }
+
+    public static function cleanupOldFiles($closedProjectsQuery = null)
+    {
+        self::log('Request cleanupOldFiles');
+        $query = Request::find();
+
+        if (! $closedProjectsQuery || $closedProjectsQuery->count() == 0) {
+            $closedProjectsQuery = Project::find()->andWhere([
+                'in',
+                'state_id',
+                [
+                    Project::STATE_CLOSED,
+                    Project::STATE_ARCHIVED,
+                    Project::STATE_FAILED
+                ]
+            ]);
+        }
+        $query->where([
+            'in',
+            'project_id',
+            $closedProjectsQuery
+        ]);
+        self::log('Request count() :' . $query->count());
+
+        self::deleteRelatedFiles($query, true);
     }
 }

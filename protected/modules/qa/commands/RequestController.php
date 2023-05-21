@@ -107,6 +107,7 @@ class RequestController extends TConsoleController
     public function actionCleanup()
     {
         Request::cleanupTimers();
+        Request::cleanupOldFiles();
     }
 }
 
