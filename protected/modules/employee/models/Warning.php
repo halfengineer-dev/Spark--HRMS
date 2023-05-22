@@ -328,6 +328,17 @@ class Warning extends \app\components\TActiveRecord
         }, $template->content);
         return $this->content;
     }
+    
+    public function updateTemplateContent($t)
+    {
+        $template = Template::find()->where([
+            'id' => $t
+        ])->one();
+        
+        return preg_replace_callback('/{(\w+)}/', function ($matches) {
+            return $this->{$matches[1]};
+        }, $template->content);
+    }
 
     public function asJson($with_relations = false)
     {
