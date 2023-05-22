@@ -34,7 +34,7 @@ echo $form->errorSummary($model);
  <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); ?>
 </div>
 	<div class="col-md-3">
-     <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+     <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(),['disabled' => true]) ?>
      
 		 <?php
 

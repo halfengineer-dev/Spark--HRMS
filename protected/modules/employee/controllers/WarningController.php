@@ -23,6 +23,7 @@ use app\modules\employee\models\search\Warning as WarningSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\employee\models\Template;
 
 /**
  * WarningController implements the CRUD actions for Warning model.
@@ -151,6 +152,15 @@ class WarningController extends TController
         }
         $model->title = 'Warning -' . $employee->full_name;
         $model->employee_id = $employee->id;
+
+        $t = Template::find()->where([
+            'type_id' => 5
+        ])->one();
+
+        if ($t != null) {
+            $model->type_id = $t->id;
+            $model->content = $model->updateTemplateContent($t->id);
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
