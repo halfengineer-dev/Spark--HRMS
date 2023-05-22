@@ -134,7 +134,7 @@ class WarningController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id, $t = null)
     {
         $model = new Warning();
         $model->loadDefaultValues();
@@ -153,11 +153,8 @@ class WarningController extends TController
         $model->title = 'Warning -' . $employee->full_name;
         $model->employee_id = $employee->id;
 
-        $t = Template::find()->where([
-            'type_id' => 5
-        ])->one();
-
         if ($t != null) {
+            $t = Template::findOne($t);
             $model->type_id = $t->id;
             $model->content = $model->updateTemplateContent($t->id);
         }
@@ -202,7 +199,7 @@ class WarningController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionUpdate($id)
+    public function actionUpdate($id, $t = null)
     {
         $model = $this->findModel($id);
 
@@ -211,7 +208,12 @@ class WarningController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        $model->updateContent();
+        if ($t != null) {
+            $t = Template::findOne($t);
+            $model->type_id = $t->id;
+            $model->content = $model->updateTemplateContent($t->id);
+        }
+
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->employee->getUrl());
         }
