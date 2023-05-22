@@ -76,5 +76,58 @@ class LdapController extends TConsoleController
             }
         }
     }
+
+    /**
+     */
+    public function actionSync()
+    {
+        self::log('Ldap unban listing ');
+
+        if (! defined('ENABLE_LDAP')) {
+            self::log('Ldap NOT enabled ');
+            return true;
+        }
+
+        if (! Yii::$app->ldap->connect()) {
+            // error
+            self::log('Ldap connection failed');
+        }
+        $search = Yii::$app->ldap->getDefaultProvider()->search();
+
+        $users = $search->users()->get();
+
+        self::log("Searching all users :" . count($users));
+        foreach ($users as $user) {
+
+            $id = $user['samaccountname'][0];
+
+            /*
+             * $time = Yii::$app->ldap->getDefaultProvider()
+             * ->make()
+             * ->user()
+             * ->getLastLogon($id);
+             *
+             * $date = date('Y-m-d h:i:s', $time);
+             */
+            self::log(":   user :" . $id);
+
+            $userQuery = User::find()->where([
+                'like',
+                'email',
+                $id
+            ]);
+
+            User::logQuery($userQuery);
+
+            $userModel = $userQuery->one();
+
+            if ($userModel) {
+                self::log("user :" . $userModel);
+                $userModel->ldapStateUpdate();
+            } else {
+                self::log("NOT  user :" . $id);
+            }
+        }
+    }
 }
 
