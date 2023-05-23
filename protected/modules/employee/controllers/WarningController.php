@@ -23,6 +23,7 @@ use app\modules\employee\models\search\Warning as WarningSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\employee\models\Template;
 
 /**
  * WarningController implements the CRUD actions for Warning model.
@@ -133,7 +134,7 @@ class WarningController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id, $t = null)
     {
         $model = new Warning();
         $model->loadDefaultValues();
@@ -151,6 +152,12 @@ class WarningController extends TController
         }
         $model->title = 'Warning -' . $employee->full_name;
         $model->employee_id = $employee->id;
+
+        if ($t != null) {
+            $t = Template::findOne($t);
+            $model->type_id = $t->id;
+            $model->content = $model->updateTemplateContent($t->id);
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -192,7 +199,7 @@ class WarningController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionUpdate($id)
+    public function actionUpdate($id, $t = null)
     {
         $model = $this->findModel($id);
 
@@ -201,7 +208,12 @@ class WarningController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        $model->updateContent();
+        if ($t != null) {
+            $t = Template::findOne($t);
+            $model->type_id = $t->id;
+            $model->content = $model->updateTemplateContent($t->id);
+        }
+
         if ($model->load($post) && $model->save()) {
             return $this->redirect($model->employee->getUrl());
         }
