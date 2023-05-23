@@ -614,6 +614,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             $this->getDateWithRoasterEnd()
         ]);
         $query->andWhere([
+            'project_id' => $this->project_id,
             'assign_to_id' => $this->created_by_id
         ]);
         self::log('Query Task = ' . $query->createCommand()->rawSql);
