@@ -1,5 +1,6 @@
 <?php
 use app\base\BasePageHeader;
+use app\components\TProgress;
 use app\components\WorldClock;
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
@@ -7,8 +8,7 @@ use app\modules\mailer\widgets\CampaignSelect;
 use app\modules\mailer\widgets\ContactGroupSelect;
 use app\modules\workflow\widgets\UserAction;
 use kartik\rating\StarRating;
-use yii\bootstrap4\Progress;
-use app\components\TProgress;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Client */
 
@@ -181,10 +181,20 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
+$this->context->addPanelUrl('Invoices [' . $model->getInvoices()
+    ->count() . ']', Url::toRoute([
+    'invoice/client',
+    'id' => $model->id
+]));
+$this->context->addPanelUrl('Projects [' . $model->getInvoices()
+    ->count() . ']', Url::toRoute([
+    'project/client',
+    'id' => $model->id
+]));
 // $this->context->addPanel('Agreements', 'agreements', 'Agreement', $model /* ,null,true */);
 $this->context->addPanel('Leads', 'leads', 'Lead', $model /* ,null,true */);
-$this->context->addPanel('Invoices', 'invoices', 'Invoice', $model /* ,null,true */);
-$this->context->addPanel('Projects', 'projects', 'Project', $model /* ,null,true */);
+// $this->context->addPanel('Invoices', 'invoices', 'Invoice', $model /* ,null,true */);
+// $this->context->addPanel('Projects', 'projects', 'Project', $model /* ,null,true */);
 $this->context->addPanel('Emails', 'inboxEmails', 'Email', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Call History', 'callHistory', 'Log', $model, null, false);

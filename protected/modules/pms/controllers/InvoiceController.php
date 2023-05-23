@@ -80,7 +80,8 @@ class InvoiceController extends TController
                             'clone',
                             'ajax',
                             'transaction',
-                            'report'
+                            'report',
+                            'client'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -137,6 +138,36 @@ class InvoiceController extends TController
                     'id' => $project->id
                 ]
             ];
+        }
+
+        $dataProvider = $searchModel->search($params);
+
+        $this->updateMenuItems($searchModel);
+
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all Invoice models.
+     *
+     * @return mixed
+     */
+    public function actionClient($id)
+    {
+        $searchModel = new InvoiceSearch();
+        $params = Yii::$app->request->queryParams;
+
+        if (is_numeric($id)) {
+            $client = Client::findOne($id);
+            if (is_null($client)) {
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+
+            $searchModel->client_id = $client->id;
+            $params['Invoice']['client_id'] = $client->id;
         }
 
         $dataProvider = $searchModel->search($params);
@@ -681,7 +712,7 @@ class InvoiceController extends TController
                             'url' => [
                                 'withdrawal/add',
                                 'id' => $model->id
-                            ],
+                            ]
                         );
                         $this->menu['transaction'] = array(
                             'label' => '<span class="fa fa-money"></span> Transaction',

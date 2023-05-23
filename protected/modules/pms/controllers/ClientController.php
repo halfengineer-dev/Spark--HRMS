@@ -59,7 +59,7 @@ class ClientController extends TController
                             'view',
                             'ajax',
                             'update',
-                            'index'
+                            'index',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {

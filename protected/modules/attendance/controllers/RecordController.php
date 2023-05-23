@@ -546,6 +546,15 @@ class RecordController extends TController
                         ],
                         'visible' => User::isManager()
                     ];
+                    $this->menu['report'] = [
+                        'label' => '<span class="glyphicon glyphicon-list"></span>',
+                        'title' => Yii::t('app', 'Attendance'),
+                        'url' => [
+                            'report',
+                            'id' => $model->user_id
+                        ],
+                        'visible' => User::isManager()
+                    ];
                     $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
@@ -944,7 +953,6 @@ class RecordController extends TController
 
     public function actionExport($company_id = null, $date = null, $user_id = null)
     {
-        $date = Yii::$app->request->post('date', $date);
         if ($date == null) {
             $date = date('Y-m', strtotime("last month"));
         }
@@ -1116,7 +1124,7 @@ class RecordController extends TController
     public function actionMonthlyReport($date, $user_id)
     {
         if ($date != null)
-            $date = date('Y-m-d', $date);
+            $date = date('Y-m-d', strtotime($date . '-01'));
 
         if (! empty($user_id)) {
             $user = User::findOne($user_id);

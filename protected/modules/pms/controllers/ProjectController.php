@@ -72,7 +72,8 @@ class ProjectController extends TController
                             'conclusion',
                             'high-priority',
                             'priority',
-                            'unlock'
+                            'unlock',
+                            'client'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -205,6 +206,30 @@ class ProjectController extends TController
         $searchModel = new ProjectSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    /**
+     * Lists all Project models.
+     *
+     * @return mixed
+     */
+    public function actionClient($id)
+    {
+        $searchModel = new ProjectSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        if (is_numeric($id)) {
+            $client = Client::findOne($id);
+            if (is_null($client)) {
+                throw new NotFoundHttpException('The requested client does not exist.');
+            }
+
+            $searchModel->client_id = $client->id;
+        }
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
