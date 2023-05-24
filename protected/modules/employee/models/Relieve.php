@@ -200,6 +200,22 @@ class Relieve extends \app\components\TActiveRecord
                 'date'
             ],
             [
+                'settlement_date',
+                function ($attribute, $params, $validator) {
+                    if ($this->$attribute > date('Y-m-d', strtotime('+90 days')) || $this->$attribute < date('Y-m-d', strtotime('-90 days'))) {
+                        $this->addError($attribute, 'Please enter valid Date ');
+                    }
+                }
+            ],
+            [
+                'last_working_date',
+                function ($attribute, $params, $validator) {
+                    if ($this->$attribute > date('Y-m-d', strtotime('+35 days')) || $this->$attribute < date('Y-m-d')) {
+                        $this->addError($attribute, 'Please enter valid Last working date ');
+                    }
+                }
+            ],
+            [
                 'settlement_amount',
                 'required',
                 'when' => function ($model) {
@@ -757,5 +773,15 @@ class Relieve extends \app\components\TActiveRecord
             $served_days = $served_days + 1;
         }
         return $served_days;
+    }
+
+    public function isOverdue()
+    {
+        $now = strtotime(date('Y-m-d'));
+        $settlement_date = $this->settlement_date ? strtotime($this->settlement_date) : time();
+        if ($now > $settlement_date && $this->state_id == self::STATE_UNDERCLEARANCE)
+            return true;
+
+        return false;
     }
 }

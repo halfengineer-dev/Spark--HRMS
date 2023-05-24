@@ -68,7 +68,6 @@ class RelieveController extends TController
                             'feedback',
                             'select-account',
                             'send-email',
-                            'clearance-overdue',
                             'underclearance'
                         ],
                         'allow' => true,
@@ -180,36 +179,6 @@ class RelieveController extends TController
         ]);
     }
 
-    public function actionClearanceOverdue()
-    {
-        $searchModel = new RelieveSearch();
-        $params = Yii::$app->request->queryParams;
-        $dataProvider = $searchModel->search($params);
-
-        $dataProvider->query->andWhere([
-            'AND',
-            [
-                '<=',
-                'DATE(r.settlement_date)',
-                date('Y-m-d')
-            ],
-            [
-                'not in',
-                'r.state_id',
-                [
-                    Relieve::STATE_EXIT,
-                    Relieve::STATE_CANCELLED,
-                    Relieve::STATE_REJECTED
-                ]
-            ]
-        ]);
-        $this->updateMenuItems($searchModel);
-        return $this->render('clearance-overdue', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
-        ]);
-    }
-
     public function actionSettlement($id)
     {
         $model = $this->findModel($id);
@@ -245,11 +214,6 @@ class RelieveController extends TController
         // ]);
         $dataProvider->query->andWhere([
             'AND',
-            [
-                '<=',
-                'DATE(r.settlement_date)',
-                date('Y-m-d')
-            ],
             [
                 'in',
                 'r.state_id',
