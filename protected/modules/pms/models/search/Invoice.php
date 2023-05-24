@@ -152,14 +152,10 @@ class Invoice extends InvoiceModel
         ])
             ->andFilterWhere([
             'like',
-            'cl.name',
-            $this->client_id
-        ])
-            ->andFilterWhere([
-            'like',
             'i.created_on',
             $this->created_on
         ]);
+
         if (is_numeric($this->project_id)) {
             $query->andFilterWhere([
                 'p.id' => $this->project_id
@@ -171,7 +167,18 @@ class Invoice extends InvoiceModel
                 $this->project_id
             ]);
         }
-        // echo $query->createCommand()->rawSql;exit;
+        if (is_numeric($this->client_id)) {
+            $query->andFilterWhere([
+                'p.client_id' => $this->client_id
+            ]);
+        } else {
+
+            $query->andFilterWhere([
+                'like',
+                'cl.name',
+                $this->client_id
+            ]);
+        }
         return $dataProvider;
     }
 

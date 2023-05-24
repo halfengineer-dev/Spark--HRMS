@@ -31,6 +31,7 @@ use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\helpers\Url;
+use app\modules\pms\models\Milestone;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -355,10 +356,29 @@ class ProjectController extends TController
             if ($model->save()) {
 
                 if ($model->transfer_task) {
+                    $oldMilestone = $old->getMilestones()
+                        ->orderBy('id')
+                        ->one();
+                    if ($oldMilestone) {
+
+                        $milestone = new Milestone();
+                        $milestone->setAttributes($oldMilestone->attributes);
+                        $milestone->title = $oldMilestone->title;
+                        $milestone->title = $oldMilestone->title;
+                        $milestone->description = $oldMilestone->description;
+                        $milestone->code = 1;
+                        $milestone->planned_start_date = date('Y-m-d');
+                        $milestone->planned_end_date = date('Y-m-d', strtotime('+1 month'));
+                        $milestone->state_id = self::STATE_ACTIVE;
+                        $milestone->type_id = 0;
+                        $milestone->is_extended = 1;
+                        $milestone->save();
+                    }
                     $transfered = 0;
                     foreach ($projectTask->each() as $task) {
                         self::log($task . ' transfering to new project');
                         $task->project_id = $model->id;
+                        $task->milestone_id = $milestone->id;
                         if ($task->save()) {
                             $model->addTeam($task->assignTo);
                         }

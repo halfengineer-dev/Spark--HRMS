@@ -186,7 +186,7 @@ $this->context->addPanelUrl('Invoices [' . $model->getInvoices()
     'invoice/client',
     'id' => $model->id
 ]));
-$this->context->addPanelUrl('Projects [' . $model->getInvoices()
+$this->context->addPanelUrl('Projects [' . $model->getProjects()
     ->count() . ']', Url::toRoute([
     'project/client',
     'id' => $model->id
