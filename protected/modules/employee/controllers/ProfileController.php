@@ -21,6 +21,7 @@ use app\models\File;
 use app\models\User;
 use app\modules\company\models\Company;
 use app\modules\employee\models\Designation;
+use app\modules\employee\models\Identity;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\ReplyForm;
 use app\modules\employee\models\Template;
@@ -31,7 +32,6 @@ use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
-use app\modules\employee\models\Identity;
 
 /**
  * ProfileController implements the CRUD actions for Profile model.
@@ -107,13 +107,6 @@ class ProfileController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
-    }
-
-    public function actionExportAccessCardPdf($id)
-    {
-        $model = $this->findModel($id);
-        $path = $model->getPdfFile();
-        return Yii::$app->response->sendFile($path);
     }
 
     /**
@@ -596,10 +589,11 @@ class ProfileController extends TController
 
                             'visible' => User::hasDepartment('HR')
                         ];
-                        $this->menu['accesstest-card'] = [
+                        $this->menu['export-access-card-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-list-alt"></span> Access Card Export',
                             'title' => Yii::t('app', 'Access Card Export'),
-                            'url' => $model->getUrl('export-access-card-pdf', [
+                            'url' => Url::toRoute([
+                                '/attendance/access-card/export-pdf',
                                 'id' => $model->id
                             ]),
                             'visible' => User::hasDepartment('HR')

@@ -14,6 +14,8 @@ namespace app\modules\attendance\models;
 use app\models\User;
 use Yii;
 use yii\caching\TagDependency;
+use app\components\TPdfWriter;
+use app\components\helpers\TFileHelper;
 
 /**
  * This is the model class for table "tbl_attendance_access_card".
@@ -225,6 +227,19 @@ class AccessCard extends \app\components\TActiveRecord
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
+    }
+    
+    public function getPdfFile($watermark = false)
+    {
+        $mpdf = new TPdfWriter();
+        
+        $html = Yii::$app->view->render('/profile/access_card', [
+            'model' => $this
+        ]);
+        $mpdf->WriteHTML($html);
+        $path = TFileHelper::getTempDirectory() . '/' . $this->id . '.pdf';
+        $mpdf->Output($path, 'F');
+        return $path;
     }
 
     /**

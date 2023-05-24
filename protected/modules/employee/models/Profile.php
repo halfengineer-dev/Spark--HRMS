@@ -11,21 +11,20 @@
  */
 namespace app\modules\employee\models;
 
+use app\components\TPdfWriter;
+use app\components\helpers\TFileHelper;
 use app\models\Department;
+use app\models\EmailQueue;
 use app\models\File;
 use app\models\User;
 use app\modules\attendance\models\AccessCard;
+use app\modules\calling\models\Log;
 use app\modules\company\models\Company;
 use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
 use app\modules\ytd\models\Investment;
 use Yii;
 use yii\helpers\Url;
-use app\models\EmailQueue;
-use app\modules\calling\models\Log;
-use app\components\TPdfWriter;
-use app\components\helpers\TFileHelper;
-
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -513,7 +512,7 @@ class Profile extends \app\components\TActiveRecord
             'employee_id' => 'id'
         ])->cache(60);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -864,7 +863,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -1538,7 +1537,7 @@ class Profile extends \app\components\TActiveRecord
 
     public function getControllerID()
     {
-       //  return '/user';
+        // return '/user';
         return '/employee/' . parent::getControllerID();
     }
 
@@ -1809,10 +1808,11 @@ class Profile extends \app\components\TActiveRecord
             ]
         ]);
     }
+
     public function getPdfFile($watermark = false)
     {
         $mpdf = new TPdfWriter();
-        
+
         $html = Yii::$app->view->render('/profile/access_card', [
             'model' => $this
         ]);
@@ -1821,7 +1821,6 @@ class Profile extends \app\components\TActiveRecord
         $mpdf->Output($path, 'F');
         return $path;
     }
-    
 
     public function getIsUserExitInProgress()
     {
