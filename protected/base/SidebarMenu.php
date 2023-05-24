@@ -202,7 +202,6 @@ trait SidebarMenu
 
                 self::addMenu(Yii::t('app', 'User Clearance'), '#', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
                     self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
-                    self::addMenu(Yii::t('app', 'Clearance Overdue'), '//employee/relieve/clearance-overdue', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
                     self::addMenu(Yii::t('app', 'UnderClearance'), '//employee/relieve/underclearance', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000))
                 ]),
 

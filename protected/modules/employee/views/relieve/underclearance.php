@@ -33,6 +33,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Clearance Overdue');
         'id' => 'underclearance-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'rowOptions' => function ($model, $index, $widget, $grid) {
+
+            return [
+                'data-id' => $model->id,
+                'style' => "cursor:pointer;",
+                'class' => $model->isOverdue() ? 'lesshour' : 'normal'
+            ];
+        },
         'columns' => [
             [
                 'class' => 'yii\grid\CheckboxColumn',
