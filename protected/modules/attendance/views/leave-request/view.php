@@ -117,12 +117,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 
         $this->context->addPanelUrl('Sick Leaves - Last 30 days', Url::toRoute([
             'leave-request/sick-leave',
-            'id' => $model->id,
+            'id' => $model->created_by_id,
             "month" => 1
         ]));
         $this->context->addPanelUrl('Sick Leaves - Last 12 months', Url::toRoute([
             'leave-request/sick-leave',
-            'id' => $model->id,
+            'id' => $model->created_by_id,
             "month" => 12
         ]));
 
