@@ -325,7 +325,7 @@ trait SidebarMenu
                 self::addModule('ytd')
             ], true);
         }
-        $nav_left[] = self::adddivider(User::hasDepartment("Finance") && User::hasRankGreaterThan(1000));
+        $nav_left[] = self::adddivider(User::hasDepartment("Finance"));
         if (yii::$app->hasModule('fileshare'))
             $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
 
