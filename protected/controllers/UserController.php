@@ -182,18 +182,18 @@ class UserController extends TController
     public function actionSummary($id, $date = null)
     {
         $models = [
-            'Absent' => 'Absent Days',
             'Projects' => 'Projects',
             'Experience' => 'Experience',
+            'Tasks' => 'Tasks',
+            'Salary' => 'Current Salary',
+            'Tickets' => 'Tickets',
             'Skills' => 'Skills',
             'Awards' => 'Awards',
             'Warnings' => 'Warnings',
-            'Leaves' => 'Approved Leaves',
             'Hours' => 'Total Working Hours',
-            'Salary' => 'Current Salary',
-            'Tasks' => 'Tasks',
-            'Tickets' => 'Tickets',
-            'Sick' => 'Is Sick'
+            'Sick' => 'Sick',
+            'Absent' => 'Absent Days',
+            'Leaves' => 'Approved Leaves'
         ];
 
         $user = User::findOne($id);
@@ -213,50 +213,66 @@ class UserController extends TController
 
             switch ($key) {
 
-                case 'Absent':
-                    $columns['Overall'] = $user->getAbsentDays($new, $year, true);
-                    $columns['30 Days'] = $user->getAbsentDays($month, $year, true);
-                    break;
-                case 'Sick':
-                    $columns['Overall'] = $user->getSick($new, $year, true)->count();
-                    $columns['30 Days'] = $user->getSick($month, $year, true)->count();
                 case 'Projects':
                     $columns['Overall'] = Team::myProjects($id)->count();
+                    $columns['30 Days'] = null;
                     break;
+
                 case 'Experience':
                     $columns['Overall'] = $user->getExperience();
+                    $columns['30 Days'] = null;
                     break;
-                case 'Skills':
-                    $columns['Overall'] = $user->userSkills;
+
+                case 'Tasks':
+                    $columns['Overall'] = $user->getTask($new, $year)->count();
+                    $columns['30 Days'] = $user->getTask($week_start, $month)->count();
                     break;
-                case 'Awards':
-                    $columns['Overall'] = $user->profile ? $user->profile->getAwards()->count() : 0;
-                    break;
-                case 'Warnings':
-                    $columns['Overall'] = $user->profile ? $user->profile->getWarnings()->count() : 0;
-                    break;
-                case 'Leaves':
-                    $columns['Overall'] = $user->getApprovedLeaves($new, $year)->count();
-                    $columns['30 Days'] = $user->getApprovedLeaves($week_start, $month)->count();
-                    break;
-                case 'Hours':
-                    $columns['Overall'] = $user->getTotalWorkingHours($new, $year) != null ? $user->getTotalWorkingHours($new, $year) : 0;
-                    $columns['30 Days'] = $user->getTotalWorkingHours($week_start, $month) != null ? $user->getTotalWorkingHours($week_start, $month) : 0;
-                    break;
+
                 case 'Salary':
                     if (User::isAdmin()) {
                         $columns['Overall'] = $user->lastSalary($new, $year);
                         $columns['30 Days'] = $user->lastSalary($week_start, $month);
                     }
                     break;
-                case 'Tasks':
-                    $columns['Overall'] = $user->getTask($new, $year)->count();
-                    $columns['30 Days'] = $user->getTask($week_start, $month)->count();
-                    break;
+
                 case 'Tickets':
                     $columns['Overall'] = $user->getTickets($new, $year)->count();
                     $columns['30 Days'] = $user->getTickets($week_start, $month)->count();
+                    break;
 
+                case 'Skills':
+                    $columns['Overall'] = $user->userSkills;
+                    $columns['30 Days'] = null;
+                    break;
+
+                case 'Awards':
+                    $columns['Overall'] = $user->profile ? $user->profile->getAwards()->count() : 0;
+                    $columns['30 Days'] = null;
+                    break;
+
+                case 'Warnings':
+                    $columns['Overall'] = $user->profile ? $user->profile->getWarnings()->count() : 0;
+                    $columns['30 Days'] = null;
+                    break;
+
+                case 'Hours':
+                    $columns['Overall'] = $user->getTotalWorkingHours($new, $year) != null ? $user->getTotalWorkingHours($new, $year) : 0;
+                    $columns['30 Days'] = $user->getTotalWorkingHours($week_start, $month) != null ? $user->getTotalWorkingHours($week_start, $month) : 0;
+                    break;
+
+                case 'Sick':
+                    $columns['Overall'] = $user->getSick($new, $year, true)->count();
+                    $columns['30 Days'] = $user->getSick($month, $year, true)->count();
+                    break;
+
+                case 'Absent':
+                    $columns['Overall'] = $user->getAbsentDays($new, $year, true);
+                    $columns['30 Days'] = $user->getAbsentDays($month, $year, true);
+                    break;
+
+                case 'Leaves':
+                    $columns['Overall'] = $user->getApprovedLeaves($new, $year)->count();
+                    $columns['30 Days'] = $user->getApprovedLeaves($week_start, $month)->count();
                     break;
             }
             $dataArray[] = $columns;

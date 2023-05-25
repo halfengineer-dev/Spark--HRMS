@@ -258,6 +258,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if (! isset($this->profile)) {
             return null;
         }
+        $releive = $this->profile->getRelieves()
+            ->andWhere([
+            'state_id' => Relieve::STATE_EXIT
+        ])
+            ->orderBy('id desc')
+            ->one();
+        if ($releive && ! empty($releive->last_working_date)) {
+            $current = date_diff(date_create($this->profile->joining_date), date_create($releive->last_working_date));
+
+            return $current->y . " Years " . $current->m . ' months';
+        }
         $current = date_diff(date_create($this->profile->joining_date), date_create(date('Y-m-d')));
 
         return $current->y . " Years " . $current->m . ' months';
@@ -275,6 +286,21 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         $months = 0;
         $months = WorkHistory::getTotalExperience($this->id);
+        $releive = $this->profile->getRelieves()
+            ->andWhere([
+            'state_id' => Relieve::STATE_EXIT
+        ])
+            ->orderBy('id desc')
+            ->one();
+        if ($releive && ! empty($releive->last_working_date)) {
+            $current = date_diff(date_create($this->profile->joining_date), date_create($releive->last_working_date));
+            $months += $current->m + ($current->y * 12);
+            if (floor($months / 12) == 0) {
+                return $months % 12 . ' months';
+            } else {
+                return floor($months / 12) . " Years " . $months % 12 . ' months';
+            }
+        }
         $current = date_diff(date_create($this->profile->joining_date), date_create(date('Y-m-d')));
         $months += $current->m + ($current->y * 12);
         if (floor($months / 12) == 0) {

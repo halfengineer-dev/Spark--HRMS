@@ -200,10 +200,18 @@ class Relieve extends \app\components\TActiveRecord
                 'date'
             ],
             [
+                'submit_date',
+                function ($attribute, $params, $validator) {
+                    if ($this->$attribute > date('Y-m-d', strtotime('+30 days')) || $this->$attribute < date('Y-m-d')) {
+                        $this->addError($attribute, 'Please enter valid submit date');
+                    }
+                }
+            ],
+            [
                 'settlement_date',
                 function ($attribute, $params, $validator) {
                     if ($this->$attribute > date('Y-m-d', strtotime('+90 days')) || $this->$attribute < date('Y-m-d', strtotime('-90 days'))) {
-                        $this->addError($attribute, 'Please enter valid Date ');
+                        $this->addError($attribute, 'Please enter valid settlement Date ');
                     }
                 }
             ],
