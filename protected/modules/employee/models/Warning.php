@@ -328,13 +328,13 @@ class Warning extends \app\components\TActiveRecord
         }, $template->content);
         return $this->content;
     }
-    
+
     public function updateTemplateContent($t)
     {
         $template = Template::find()->where([
             'id' => $t
         ])->one();
-        
+
         return preg_replace_callback('/{(\w+)}/', function ($matches) {
             return $this->{$matches[1]};
         }, $template->content);
@@ -453,8 +453,7 @@ class Warning extends \app\components\TActiveRecord
     public function getdesignation()
     {
         $user = User::findOne([
-            'id' => $this->employee_id,
-            'state_id' => User::STATE_ACTIVE
+            'id' => $this->employee_id
         ]);
         if ($user != null) {
             $salary = $user->lastSalary();
