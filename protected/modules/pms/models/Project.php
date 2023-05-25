@@ -497,6 +497,17 @@ class Project extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'planned_start_date',
+                    'planned_end_date'
+                ],
+                function ($attribute, $params, $validator) {
+                    if ($this->$attribute < date('Y-m-d')) {
+                        $this->addError($attribute, 'date should not be less than current date');
+                    }
+                }
+            ],
+            [
+                [
                     'title'
                 ],
                 'string',

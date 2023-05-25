@@ -169,6 +169,26 @@ class AccessCard extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'issue_date'
+                ],
+                function ($attribute, $params, $validator) {
+                    if ($this->$attribute > date('Y-m-d', strtotime('+30 days')) || $this->$attribute < date('Y-m-d')) {
+                        $this->addError($attribute, 'Date should not be greater than 1 month and not less than from current date');
+                    }
+                }
+            ],
+            [
+                [
+                    'valid_till'
+                ],
+                function ($attribute, $params, $validator) {
+                    if ($this->$attribute > date('Y-m-d', strtotime('+1 year')) || $this->$attribute < date('Y-m-d')) {
+                        $this->addError($attribute, 'Date should not be greater than 1year and not less than from current date');
+                    }
+                }
+            ],
+            [
+                [
                     'card_id'
                 ],
                 'string',
