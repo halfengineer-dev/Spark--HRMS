@@ -242,7 +242,8 @@ class LeaveRequestController extends TController
         $date = date('Y-m-d', strtotime('- ' . $month . ' months', strtotime($present)));
 
         $dataProvider->query->andWhere([
-            'a.is_sick' => Record::IS_SICK
+            'a.is_sick' => Record::IS_SICK,
+            'a.created_by_id' => $id
         ]);
 
         $present = date('Y-m');
