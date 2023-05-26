@@ -253,9 +253,30 @@ class TeamController extends TController
             }
         }
 
+        $usersQuery = User::find()->alias('u')
+            ->where([
+            'u.state_id' => User::STATE_ACTIVE
+        ])
+            ->select('u.id')
+            ->column();
+        $workTimeQuery = Task::getMy($usersQuery);
+        $workTimeQuery->andWhere([
+            '<=',
+            'DATE(planned_start_date)',
+            date('Y-m-d')
+        ]);
+        $requestQuery = Request::getMy($usersQuery);
+        $requestQuery->andWhere([
+            '<=',
+            'DATE(planned_start_date)',
+            date('Y-m-d')
+        ]);
+        $total_time = $workTimeQuery->sum('estimated_time');
+        $total_time += $requestQuery->sum('estimated_time');
         return $this->render('todo', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
+            'dataProvider' => $dataProvider,
+            'total_time' => $total_time
         ]);
     }
 
