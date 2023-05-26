@@ -508,7 +508,7 @@ class Task extends \app\components\TActiveRecord
             'duplicate_id' => Yii::t('app', 'Duplicate'),
             'conclusion' => Yii::t('app', 'Conclusion'),
             'priority_id' => Yii::t('app', 'Priority'),
-            'responsible_user_id' => Yii::t('app', 'Responsible User'),
+            'responsible_user_id' => Yii::t('app', 'Bug caused by '),
             'planned_start_date' => Yii::t('app', 'Planned Start Date'),
             'planned_end_date' => Yii::t('app', 'Planned End Date'),
             'start_date' => Yii::t('app', 'Actual Start Date'),
