@@ -1384,13 +1384,13 @@ class Record extends \app\components\TActiveRecord
 
         $total_time = (int) $this->total_time;
 
-        $lastUserStatus = $this->getUserStatus()->one();
+        /* $lastUserStatus = $this->getUserStatus()->one();
 
         if ($lastUserStatus != null) {
             // lets use work time for attendance
             self::log(' lastUserStatus -> final_time :' . $lastUserStatus->final_time);
             $total_time = (int) $lastUserStatus->final_time;
-        }
+        } */
 
         if ($leave && $total_time == 0) {
             $state_id = $leave->is_halfday ? self::STATE_HALFDAY : self::STATE_LEAVE;
