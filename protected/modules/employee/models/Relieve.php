@@ -202,7 +202,7 @@ class Relieve extends \app\components\TActiveRecord
             [
                 'submit_date',
                 function ($attribute, $params, $validator) {
-                    if ($this->$attribute > date('Y-m-d', strtotime('+30 days')) || $this->$attribute < date('Y-m-d')) {
+                    if ($this->$attribute > date('Y-m-d', strtotime('+32 days')) || $this->$attribute < date('Y-m-d')) {
                         $this->addError($attribute, 'Please enter valid submit date');
                     }
                 }
@@ -210,16 +210,8 @@ class Relieve extends \app\components\TActiveRecord
             [
                 'settlement_date',
                 function ($attribute, $params, $validator) {
-                    if ($this->$attribute > date('Y-m-d', strtotime('+90 days')) || $this->$attribute < date('Y-m-d', strtotime('-90 days'))) {
+                    if ($this->$attribute > date('Y-m-d', strtotime('+93 days')) || $this->$attribute < date('Y-m-d', strtotime('-93 days'))) {
                         $this->addError($attribute, 'Please enter valid settlement Date ');
-                    }
-                }
-            ],
-            [
-                'last_working_date',
-                function ($attribute, $params, $validator) {
-                    if ($this->$attribute > date('Y-m-d', strtotime('+35 days')) || $this->$attribute < date('Y-m-d')) {
-                        $this->addError($attribute, 'Please enter valid Last working date ');
                     }
                 }
             ],
