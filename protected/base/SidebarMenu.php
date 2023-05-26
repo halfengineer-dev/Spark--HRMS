@@ -302,34 +302,36 @@ trait SidebarMenu
                 self::addMenu(\Yii::t('app', 'Summary'), '//target/report/summary', 'tasks', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Month-wise Summary'), '//target/report/monthly-summary', 'tasks', User::hasRankGreaterThan(9000))
             ]);
+
+            $nav_left[] = self::adddivider(User::hasDepartment("Finance"));
         }
-        $nav_left[] = self::adddivider(User::hasRankGreaterThan(9000));
         if (yii::$app->hasModule('finance')) {
-            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money ', (User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)) || User::hasAccess(5000, 'HR'), [
+            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money ', (User::hasDepartment("Finance")) || User::hasAccess(5000, 'HR'), [
                 self::addMenu(Yii::t('app', 'Home'), '//finance', 'home', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Bank Summary'), '//finance/bank-summary', 'bank', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'columns', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'money', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Expenses'), '//finance/expense', 'life-ring', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Bank Summary'), '//finance/bank-summary', 'bank', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'columns', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'money', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Expenses'), '//finance/expense', 'life-ring', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'money', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money', User::isAdmin() || User::hasDepartment("Finance")),
-                self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building-o', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'credit-card ', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'credit-card ', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building-o', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'credit-card ', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'credit-card ', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Inventory'), '//inventory', 'list-alt', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Inventory Types'), '//inventory/type', 'list-alt', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Inventory Items'), '//inventory/item', 'list-alt', User::hasDepartment("Finance") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money ', User::hasDepartment("Finance") && User::hasRankGreaterThan(5000)),
+                self::addMenu(Yii::t('app', 'Inventory Types'), '//inventory/type', 'list-alt', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Inventory Items'), '//inventory/item', 'list-alt', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money ', User::hasDepartment("Finance")),
                 self::addModule('payroll'),
                 self::addModule('paypal'),
                 self::addModule('ytd')
             ], true);
+            $nav_left[] = self::adddivider(User::hasDepartment("Finance"));
         }
-        $nav_left[] = self::adddivider(User::hasDepartment("Finance"));
-        if (yii::$app->hasModule('fileshare'))
-            $nav_left['fileshare'] = \app\modules\fileshare\Module::subNav();
+
+        self::addModule('fileshare');
 
         if (yii::$app->hasModule('asset')) {
+
             $nav_left['asset'] = \app\modules\asset\Module::subNav();
         }
         $nav_left[] = self::addMenu(Yii::t('app', 'Apps'), '//app', 'list', User::hasAccess(1000, 'IT'));
