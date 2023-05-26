@@ -399,12 +399,18 @@ class Team extends \app\components\TActiveRecord
             'DATE(planned_start_date)',
             date('Y-m-d')
         ]);
+
+        $workTimeQuery->orderBy('planned_end_date ASC');
+
         $requestQuery = Request::getMy($usersQuery);
         $requestQuery->andWhere([
             '<=',
             'DATE(planned_start_date)',
             date('Y-m-d')
         ]);
+
+        $requestQuery->orderBy('planned_end_date ASC');
+
         $total_time = $workTimeQuery->sum('estimated_time');
         $total_time += $requestQuery->sum('estimated_time');
 

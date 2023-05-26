@@ -1163,7 +1163,7 @@ class Task extends \app\components\TActiveRecord
             'DATE(planned_start_date)',
             date('Y-m-d')
         ]);
-
+        $data->orderBy('planned_end_date ASC');
         $html = '';
         if ($data->count()) {
             $html .= '<ul>';
@@ -1187,6 +1187,7 @@ class Task extends \app\components\TActiveRecord
             'DATE(planned_start_date)',
             date('Y-m-d')
         ]);
+        $request->orderBy('planned_end_date ASC');
         if ($request->count()) {
             $html .= '<h4> Test Requests [' . \Yii::$app->formatter->asHours($request->sum('estimated_time')) . '] </h4>';
             $html .= '<ul>';
