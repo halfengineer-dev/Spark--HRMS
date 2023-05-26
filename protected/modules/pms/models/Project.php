@@ -520,14 +520,14 @@ class Project extends \app\components\TActiveRecord
                 'string',
                 'max' => 255
             ],
-            [
-                [
-                    'planned_end_date'
-                ],
-                'compare',
-                'compareAttribute' => 'planned_start_date',
-                'operator' => '>='
-            ],
+//             [
+//                 [
+//                     'planned_end_date'
+//                 ],
+//                 'compare',
+//                 'compareAttribute' => 'planned_start_date',
+//                 'operator' => '>='
+//             ],
             [
                 [
                     'client_id'
