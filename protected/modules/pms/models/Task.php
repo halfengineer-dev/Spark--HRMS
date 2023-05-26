@@ -303,7 +303,7 @@ class Task extends \app\components\TActiveRecord
                 $this->created_by_id = User::getCurrentUser();
             }
         }
-        if ($this->type_id != self::TYPE_ISSUE && ! empty($this->responsible_user_id)) {
+        if ($this->type_id != self::TYPE_ISSUE) {
             $this->responsible_user_id = null;
         }
         return parent::beforeValidate();
