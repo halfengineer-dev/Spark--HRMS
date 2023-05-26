@@ -545,9 +545,11 @@ class ProjectStatus extends \app\components\TActiveRecord
             'date' => $this->date
         ])
             ->andWhere([
-            '!=',
+            'not in',
             'created_by_id',
-            $this->created_by_id
+            [
+                $this->created_by_id
+            ]
         ]);
         if ($query->count() > 0) {
             return false;
