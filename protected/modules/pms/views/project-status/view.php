@@ -100,6 +100,7 @@ if (isset($model->project->git_enabled) && $model->project->git_enabled) {
     $this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
     $this->context->addPanel('GitEvents', 'gitEvents', 'Event', $model);
 }
+$this->context->addPanel('DependsOn', 'pendingApproval', 'ProjectStatus', $model, null, false);
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 

@@ -25,6 +25,7 @@ use app\components\helpers\TEmailTemplateHelper;
 use app\modules\gitlab\models\Event;
 use app\modules\gitlab\models\Merge;
 use app\modules\finance\models\Currency;
+use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -514,8 +515,9 @@ class ProjectStatus extends \app\components\TActiveRecord
                         $this->addError('title', 'Unmerged requests found on git');
                         return false;
                     }
+                    $queryPending = $this->getPendingApproval();
                     // If team project status are pending then return false
-                    if (! $this->getApproval()) {
+                    if ($queryPending->count() > 0) {
                         $this->addError('title', 'Team Project Status pending.!!');
                         return false;
                     }
@@ -538,7 +540,7 @@ class ProjectStatus extends \app\components\TActiveRecord
      *
      * @return boolean
      */
-    public function getApproval()
+    public function getPendingApproval()
     {
         $query = $this->createdBy->getTeamPendingProjectStatus()
             ->andWhere([
@@ -551,10 +553,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                 $this->created_by_id
             ]
         ]);
-        if ($query->count() > 0) {
-            return false;
-        }
-        return true;
+        return $query;
     }
 
     public function getDateWithRoaster()
