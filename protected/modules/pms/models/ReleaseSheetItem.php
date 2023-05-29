@@ -202,6 +202,21 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 ],
                 'safe'
             ],
+
+            [
+                [
+
+                    'release_date',
+                    'client_date'
+                ],
+
+                function ($attribute, $params, $validator) {
+                    if ($this->isNewRecord && ($this->$attribute < date('Y-m-d') || $this->$attribute > date('Y-m-d', strtotime('+30 days')))) {
+                        $this->addError($attribute, 'Date should not be greater than 1 month date and not less than from current date.');
+                    }
+                }
+            ],
+
             [
                 [
                     'client_date',
