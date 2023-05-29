@@ -265,6 +265,30 @@ class Claim extends \app\components\TActiveRecord
                 ],
                 'safe'
             ],
+
+            [
+                [
+                    'date',
+                    'for_date'
+                ],
+                'date'
+            ],
+
+            [
+                [
+                    'date',
+                    'for_date'
+                ],
+                function ($attribute, $params, $validator) {
+                    if ($this->isNewRecord) {
+
+                        if ($this->$attribute > date('Y-m-d') || $this->$attribute < date('Y-m-d', strtotime('-89 days'))) {
+                            $this->addError($attribute, 'please add cuurent date or less than 3 months date');
+                        }
+                    }
+                }
+            ],
+
             [
                 [
                     'title'

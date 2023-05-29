@@ -92,7 +92,7 @@ class Fine extends \app\components\TActiveRecord
 
         return $allowed_states;
     }
-    
+
     public function isEditAllowed()
     {
         if (in_array($this->state_id, [
@@ -102,7 +102,7 @@ class Fine extends \app\components\TActiveRecord
         ]) && ! User::isAdmin()) {
             return false;
         }
-        
+
         return $this->isAllowed();
     }
 
@@ -221,6 +221,23 @@ class Fine extends \app\components\TActiveRecord
                 ],
                 'safe'
             ],
+
+            [
+                [
+                    'end_time'
+                ],
+                'date'
+            ],
+
+            [
+                'end_time',
+                function ($attribute, $params, $vlalidator) {
+                    if ($this->isNewRecord && ($this->$attribute < date('Y-m-d') || $this->$attribute > date('Y-m-d', strtotime('+31 days')))) {
+                        $this->addError($attribute, 'End time should not be greater than 1months date and not less than from current date');
+                    }
+                }
+            ],
+
             [
                 [
                     'amount',
