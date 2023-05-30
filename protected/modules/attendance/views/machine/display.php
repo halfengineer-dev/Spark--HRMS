@@ -24,7 +24,7 @@ use app\modules\attendance\models\Event;
 							</tr>
 							<tr>
 								<td>Current Event :</td>
-								<td> <?= $last_event->getDateTime($last_event->date)?>  <?= $last_event->time?></td>
+								<td> <?=  $last_event->date?>  <?= $last_event->time?></td>
 
 								<td>Status :</td>
 								<td><span
@@ -33,8 +33,8 @@ use app\modules\attendance\models\Event;
 							</tr>
 							<tr>
 								<td>Last Event :</td>
-								<td><?=  $last_out->getDateTime($last_out->date) ?>  <?=  $last_out->time?></td>
-								
+								<td><?=   $last_out->date ?>  <?=  $last_out->time?></td>
+
 								<td>Last Event Type:</td>
 								<td> <?= $last_out->getType()?></td>
 							</tr>

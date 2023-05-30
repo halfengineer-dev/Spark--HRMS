@@ -471,9 +471,4 @@ class Event extends \app\components\TActiveRecord
 
         return $event;
     }
-
-    public function getDateTime($date)
-    {
-        return Yii::$app->formatter->asDate($date, 'd-M-Y');
-    }
 }
