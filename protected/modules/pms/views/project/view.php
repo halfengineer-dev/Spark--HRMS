@@ -6,6 +6,7 @@ use app\modules\pms\widgets\Hold;
 use app\modules\pms\widgets\Release;
 use app\modules\pms\widgets\Report;
 use yii\helpers\Url;
+use app\modules\pms\widgets\Execution;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Project */
 
@@ -64,6 +65,12 @@ echo BasePageHeader::widget([
     ]);
     ?>
 
+<?php
+
+echo Execution::widget([
+    'project' => $model
+]);
+?>
            </div>
 	</div>
 
