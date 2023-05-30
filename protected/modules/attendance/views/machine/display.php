@@ -9,52 +9,55 @@ use app\modules\attendance\models\Event;
 	<div class="container-fluid">
 		<div class="identity_box">
 			<div class='row'>
-				<div class="col-md-6">
-					<table class="table_identity" width="80%">
+				<div class="col-md-8">
+					<table
+						class="table_identity table table-striped table-bordered detail-view"
+						width="80%">
 						<tbody>
 							<tr>
 								<td>User Name :</td>
-								<td><?php echo $last_event->user->full_name;?></td>
-							</tr>
-							<tr>
-								<td>Department :</td>
-								<td><?php echo $last_event->user->department;?></td>
-							</tr>
-							<tr>
+								<td><?php echo $last_event->user;?></td>
+
+
 								<td>Permission :</td>
-								<td><?php echo $last_event->state;?></td>
+								<td cl><?php echo $last_event->state;?></td>
 							</tr>
 							<tr>
+								<td>Current Event :</td>
+								<td> <?= $last_event->getDateTime($last_event->date)?>  <?= $last_event->time?></td>
+
 								<td>Status :</td>
 								<td><span
-									class="badge badge-<?= $last_event->type == 'In' ? 'success' : 'danger'?>"><?= $last_event->type?></span></td>
+									class="badge badge-<?= $last_event->type == 'In' ? 'success' : 'danger'?>"><?= $last_event->type?> </span>
+							
 							</tr>
 							<tr>
-								<td>Date :</td>
-								<td><?= Yii::$app->formatter->asDate($last_event->date,'d-M-Y')?></td>
+								<td>Last Event :</td>
+								<td><?=  $last_out->getDateTime($last_out->date) ?>  <?=  $last_out->time?></td>
+								
+								<td>Last Event Type:</td>
+								<td> <?= $last_out->getType()?></td>
 							</tr>
 							<tr>
-								<td>Time :</td>
-								<td><?= $last_event->time?></td>
+								<td>Difference :</td>
+								<td><?= $last_event->getEventDiff()?></td>
+								<td>Gate No. :</td>
+								<td><?= $last_event->machineEvent?></td>
 							</tr>
 							<tr>
 								<td>In Count :</td>
 								<td><?= $last_event->getPreviousEventsAll()->andWhere(['type_id' => Event::TYPE_IN])->count()?></td>
-							</tr>
-							<tr>
+
 								<td>Out Count :</td>
 								<td><?= $last_event->getPreviousEventsAll()->andWhere(['type_id' => Event::TYPE_OUT])->count()?></td>
 							</tr>
-							<tr>
-								<td>Gate No. :</td>
-								<td><?= $last_event->machineEvent?></td>
-							</tr>
+
 						</tbody>
 					</table>
 
 				</div>
-				<div class="col-md-6 text-right">
-					<div class="identity_img">
+				<div class="col-md-4 text-right">
+					<div class="text-center">
 				<?php
     $model = $last_event->machineEvent;
     echo Html::img($last_event->user->getImageUrl(650), [

@@ -304,6 +304,15 @@ class Ticket extends \app\components\TActiveRecord
                 ],
                 'safe'
             ],
+
+            [
+                'planned_start_date',
+                function ($attribute, $params, $validator) {
+                    if ($this->isNewRecord && ($this->$attribute > date('Y-m-d', strtotime('+30 days')) || $this->$attribute < date('Y-m-d'))) {
+                        $this->addError($attribute, 'Please enter current date or greater than 1 month date');
+                    }
+                }
+            ],
             [
                 [
                     'estimated_time'

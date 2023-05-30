@@ -398,8 +398,19 @@ class Task extends \app\components\TActiveRecord
                 'compare',
                 'compareAttribute' => 'planned_start_date',
                 'operator' => '>=',
-                'message' => "End date can not be less than Start date.",
+                'message' => "End date can not be less than from Start date.",
                 'type' => 'date'
+            ],
+            [
+                [
+                    'planned_end_date'
+                ],
+                function ($attribute, $params, $validator) {
+                    $start_date = date('Y-m-d', strtotime("$this->planned_start_date +7 days"));
+                    if ($this->$attribute > $start_date) {
+                        $this->addError($attribute, 'End Date should not be greater than 7days');
+                    }
+                }
             ],
             [
                 [

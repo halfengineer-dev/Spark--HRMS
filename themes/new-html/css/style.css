@@ -1242,7 +1242,10 @@ svg {
 {
 	border-collapse:collapse
 }
-.table_identity tr:first-child td:last-child {
+.table_identity tr td:last-child,.table_identity tr td:nth-child(2)  {
     color: #000;
     font-weight: bold;
+}
+.table-striped tbody tr:nth-of-type(2n+1) {
+	background-color: rgba(224, 239, 224, 0.29);
 }

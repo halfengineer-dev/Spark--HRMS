@@ -573,6 +573,9 @@ class Milestone extends \app\components\TActiveRecord
                 case self::STATE_ONGOING:
                     $this->project->sendMailToTeam($subject, $content);
                     break;
+                case self::STATE_CANCELLED:
+                    $this->cancelTask();
+                    break;
             }
         }
         $type = 'Created: ';
@@ -597,6 +600,32 @@ class Milestone extends \app\components\TActiveRecord
         $msg = 'Milestone: [' . $this->id . ']' . ' State Changed : from ' . $this->getStateOptions()[$old_state] . ' to ' . $this->getStateOptions()[$this->state_id];
         $msg .= $this->linkify(null, true);
         return $msg;
+    }
+
+    public function getOpenTasks()
+    {
+        $query = $this->getTasks()->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_NEW,
+                Task::STATE_INPROGRESS,
+                Task::STATE_ASSIGNED
+            ]
+        ]);
+
+        return $query;
+    }
+
+    public function cancelTask()
+    {
+        $query = $this->getOpenTasks();
+        foreach ($query->each() as $model) {
+            $model->state_id = Task::STATE_CLOSED;
+            $model->updateAttributes([
+                'state_id'
+            ]);
+        }
     }
 
     public function getControllerID()

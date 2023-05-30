@@ -59,12 +59,6 @@ echo \app\components\TDetailView::widget([
         ]
     ])?>
 
-
-<?php  ?>
-
-
-
-
 		</div>
 	</div>
 
