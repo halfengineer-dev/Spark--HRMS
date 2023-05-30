@@ -282,8 +282,8 @@ trait SidebarMenu
         ], true);
 
         $nav_left[] = self::adddivider(User::isUser());
-        if (yii::$app->hasModule('training'))
-            $nav_left['training'] = \app\modules\training\Module::subNav();
+
+        $nav_left[] = self::addModule('training');
 
         if (yii::$app->hasModule('skill')) {
             $nav_left['skill'] = self::addMenu(\Yii::t('app', 'Skills'), '#', 'key ', User::isUser(), [
@@ -302,9 +302,8 @@ trait SidebarMenu
                 self::addMenu(\Yii::t('app', 'Summary'), '//target/report/summary', 'tasks', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Month-wise Summary'), '//target/report/monthly-summary', 'tasks', User::hasRankGreaterThan(9000))
             ]);
-
-            $nav_left[] = self::adddivider(User::hasDepartment("Finance"));
         }
+        $nav_left[] = self::adddivider(User::hasRankGreaterThan(9000));
         if (yii::$app->hasModule('finance')) {
             $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money ', (User::hasDepartment("Finance")) || User::hasAccess(5000, 'HR'), [
                 self::addMenu(Yii::t('app', 'Home'), '//finance', 'home', User::isAdmin()),
@@ -328,15 +327,13 @@ trait SidebarMenu
             $nav_left[] = self::adddivider(User::hasDepartment("Finance"));
         }
 
-        self::addModule('fileshare');
+        $nav_left[] = self::addModule('fileshare');
 
-        if (yii::$app->hasModule('asset')) {
+        $nav_left[] = self::addModule('asset');
 
-            $nav_left['asset'] = \app\modules\asset\Module::subNav();
-        }
         $nav_left[] = self::addMenu(Yii::t('app', 'Apps'), '//app', 'list', User::hasAccess(1000, 'IT'));
-        if (yii::$app->hasModule('helpdesk'))
-            $nav_left['helpdesk'] = \app\modules\helpdesk\Module::subNav();
+
+        $nav_left[] = self::addModule('helpdesk');
 
         $this->nav_left = $nav_left;
         return $this->nav_left;
