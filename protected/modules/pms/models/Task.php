@@ -407,8 +407,8 @@ class Task extends \app\components\TActiveRecord
                 ],
                 function ($attribute, $params, $validator) {
                     $start_date = date('Y-m-d', strtotime("$this->planned_start_date +7 days"));
-                    if ($this->$attribute > $start_date) {
-                        $this->addError($attribute, 'End Date should not be greater than 7days');
+                    if ($this->isNewRecord && $this->$attribute > $start_date) {
+                        $this->addError($attribute, 'End date should not be greater than 7 days from start date');
                     }
                 }
             ],
