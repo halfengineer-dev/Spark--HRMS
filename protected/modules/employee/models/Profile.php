@@ -300,6 +300,35 @@ class Profile extends \app\components\TActiveRecord
                 ],
                 'safe'
             ],
+
+            [
+                [
+                    'joining_date',
+                    'date_of_birth',
+                    'exit_date',
+                    'probation_till',
+                ],
+                'date'
+            ],
+            [
+                'joining_date',
+                function ($attribute, $params, $validator) {
+                    
+                        if ($this->isNewRecord && ($this->$attribute > date('Y-m-d') || $this->$attribute < date('Y-m-d', strtotime('-30 days')))) {
+                            $this->addError($attribute, 'please fill valid date ');
+                        }
+                    }
+            ],
+
+            [
+                [
+                    'exit_date',
+                    'probation_till',
+                ],
+                'compare',
+                'compareAttribute' => 'joining_date',
+                'operator' => '>='
+            ],
             [
                 [
                     'full_name',
@@ -510,7 +539,7 @@ class Profile extends \app\components\TActiveRecord
             'employee_id' => 'id'
         ])->cache(60);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -1535,7 +1564,7 @@ class Profile extends \app\components\TActiveRecord
 
     public function getControllerID()
     {
-       //  return '/user';
+        // return '/user';
         return '/employee/' . parent::getControllerID();
     }
 

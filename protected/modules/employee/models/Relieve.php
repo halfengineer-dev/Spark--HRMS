@@ -199,22 +199,34 @@ class Relieve extends \app\components\TActiveRecord
                 ],
                 'date'
             ],
+
             [
-                'submit_date',
-                function ($attribute, $params, $validator) {
-                    if ($this->$attribute > date('Y-m-d', strtotime('+32 days')) || $this->$attribute < date('Y-m-d')) {
-                        $this->addError($attribute, 'Please enter valid submit date');
+                    'submit_date',
+                    function ($attribute, $params, $validator) {
+                        if ($this->isNewRecord && ($this->$attribute > date('Y-m-d', strtotime('+32 days')) || $this->$attribute < date('Y-m-d'))) {
+                            $this->addError($attribute, 'Please enter valid submit date');
+                        }
                     }
-                }
             ],
+            
             [
-                'settlement_date',
-                function ($attribute, $params, $validator) {
-                    if ($this->$attribute > date('Y-m-d', strtotime('+93 days')) || $this->$attribute < date('Y-m-d', strtotime('-93 days'))) {
-                        $this->addError($attribute, 'Please enter valid settlement Date ');
+                    'settlement_date',
+                    function ($attribute, $params, $validator) {
+                        if ($this->isNewRecord && ($this->$attribute > date('Y-m-d', strtotime('+93 days')) || $this->$attribute < date('Y-m-d', strtotime('-93 days')))) {
+                            $this->addError($attribute, 'Please enter valid settlement Date ');
+                        }
                     }
-                }
             ],
+
+            [
+                [
+                    'last_working_date'
+                ],
+                'compare',
+                'compareAttribute' => 'submit_date',
+                'operator' => '>='
+            ],
+
             [
                 'settlement_amount',
                 'required',
