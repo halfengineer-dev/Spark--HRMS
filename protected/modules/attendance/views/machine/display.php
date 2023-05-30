@@ -54,7 +54,11 @@ use app\modules\attendance\models\Event;
 
 						</tbody>
 					</table>
-
+<?php
+$this->context->startPanel();
+$this->context->addPanel('Events', 'previousEvents', 'Event', $last_event, null, false);
+$this->context->endPanel();
+?>
 				</div>
 				<div class="col-md-4 text-right">
 					<div class="text-center">
