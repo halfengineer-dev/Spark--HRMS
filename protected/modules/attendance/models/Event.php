@@ -444,19 +444,36 @@ class Event extends \app\components\TActiveRecord
 
     public function getEventDiff()
     {
+        $event = $this->getEventTypeOff();
+
+        if (! empty($event)) {
+            $diff = strtotime($this->time) - strtotime($event->time);
+            \Yii::info(' This Time:' . $diff);
+            return \Yii::$app->formatter->asHours($diff);
+        }
+    }
+
+    public function getEventTypeOff()
+    {
         $event = $this->getPreviousEvents()
             ->andWhere([
             '<',
             'id',
             $this->id
         ])
+            ->andWhere([
+            '!=',
+            'type_id',
+            $this->type_id
+        ])
             ->orderBy('id DESC')
             ->one();
 
-        if (! empty($event)) {
-            $diff = strtotime($this->time) - strtotime($event->time);
-            \Yii::info($this->time . ' - ' . $event->time, ' This Time');
-            return \Yii::$app->formatter->asHours($diff);
-        }
+        return $event;
+    }
+
+    public function getDateTime($date)
+    {
+        return Yii::$app->formatter->asDate($date, 'd-M-Y');
     }
 }
