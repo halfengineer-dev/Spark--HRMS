@@ -32,7 +32,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'tasks',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getPendingTasks()->count();
+                    return $data->getPendingTasks()->count();
                 }
             ],
             [
@@ -58,11 +58,13 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
             'created_on:datetime',
 
             [
