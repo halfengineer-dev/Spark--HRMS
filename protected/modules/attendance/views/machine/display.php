@@ -31,6 +31,7 @@ use app\modules\attendance\models\Event;
 									class="badge badge-<?= $last_event->type == 'In' ? 'success' : 'danger'?>"><?= $last_event->type?> </span>
 							
 							</tr>
+							<?php if ( $last_out ){?>
 							<tr>
 								<td>Last Event :</td>
 								<td><?=   $last_out->date ?>  <?=  $last_out->time?></td>
@@ -38,6 +39,7 @@ use app\modules\attendance\models\Event;
 								<td>Last Event Type:</td>
 								<td> <?= $last_out->getType()?></td>
 							</tr>
+							<?php }?>
 							<tr>
 								<td>Difference :</td>
 								<td><?= $last_event->getEventDiff()?></td>
