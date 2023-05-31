@@ -185,14 +185,14 @@ class LeaveRequestController extends TController
         $leaves = LeaveRequest::find()->where([
             'created_by_id' => $leave_model->created_by_id
         ])
-            ->andWhere([
-            'in',
-            'state_id',
-            [
-                LeaveRequest::STATE_PENDING,
-                LeaveRequest::STATE_APPROVED
-            ]
-        ])
+//             ->andWhere([
+//             'in',
+//             'state_id',
+//             [
+//                 LeaveRequest::STATE_PENDING,
+//                 LeaveRequest::STATE_APPROVED
+//             ]
+//         ])
             ->all();
 
         if ($leaves != null) {

@@ -1,5 +1,4 @@
 <?php
-
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Platform */
 /* @var $dataProvider yii\data\ActiveDataProvider */

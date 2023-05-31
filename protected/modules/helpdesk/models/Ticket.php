@@ -319,17 +319,7 @@ class Ticket extends \app\components\TActiveRecord
                 ],
                 'validateTime'
             ],
-            [
-                [
-                    'title'
-                ],
-                'unique',
-                'targetAttribute' => [
-                    'title',
-                    'created_by_id',
-                    'state_id'
-                ]
-            ],
+
             [
                 [
                     'title',
