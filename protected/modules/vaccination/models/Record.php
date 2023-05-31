@@ -11,10 +11,8 @@
  */
 namespace app\modules\vaccination\models;
 
-use Yii;
-use app\models\Feed;
 use app\models\User;
-use yii\helpers\ArrayHelper;
+use Yii;
 use yii\helpers\Url;
 
 /**
@@ -246,6 +244,16 @@ class Record extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
+
+            [
+                'day',
+                function ($attribute, $params, $validator) {
+                    if ($this->isNewRecord && $this->$attribute > date('Y-m-d')) {
+                        $this->addError($attribute, 'Date should not be greater than current date');
+                    }
+                }
+            ],
+
             [
                 [
                     'dose_type_id'
@@ -552,7 +560,7 @@ class Record extends \app\components\TActiveRecord
             $date->modify('+1 months');
             $year = $date->format('Y');
             $month = $date->format('m');
-            
+
             $query->where([
                 "MONTH($dateAttribute)" => $month,
                 "YEAR($dateAttribute)" => $year
