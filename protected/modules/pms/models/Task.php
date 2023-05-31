@@ -35,6 +35,7 @@ use app\models\File;
  * @property string $title
  * @property string $description
  * @property integer $project_id
+ * @property integer $git_commit_required
  * @property integer $type_id
  * @property integer $state_id
  * @property integer $platform_id
@@ -354,7 +355,8 @@ class Task extends \app\components\TActiveRecord
                     'priority_id',
                     'assign_to_id',
                     'created_by_id',
-                    'responsible_user_id'
+                    'responsible_user_id',
+                    'git_commit_required'
                 ],
                 'integer'
             ],
@@ -511,6 +513,7 @@ class Task extends \app\components\TActiveRecord
             'title' => Yii::t('app', 'Title'),
             'description' => Yii::t('app', 'Description'),
             'project_id' => Yii::t('app', 'Project'),
+            'git_commit_required' => Yii::t('app', 'Git Commit Required'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'platform_id' => Yii::t('app', 'Platform'),
@@ -843,7 +846,7 @@ class Task extends \app\components\TActiveRecord
                     // $this->end_date = null;
                     break;
                 case self::STATE_UNDERREVIEW:
-                    if (isset($this->project->git_enabled) && $this->project->git_enabled) {
+                    if ($this->project->git_enabled && $this->git_commit_required) {
                         if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRank(1000))) {
                             $this->addError('state_id', 'You cannot mark the task under-review as there is no commit on the task.');
                             return false;

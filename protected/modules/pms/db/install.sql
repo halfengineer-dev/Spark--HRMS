@@ -404,6 +404,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_task` (
   `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
   `description` text COLLATE utf8mb4_unicode_ci,
   `project_id` int(11) NOT NULL,
+  `git_commit_required` tinyint(1) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `platform_id` int(11) DEFAULT NULL,
