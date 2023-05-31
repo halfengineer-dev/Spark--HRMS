@@ -72,6 +72,16 @@ class EventController extends TController
                         'roles' => [
                             '@'
                         ]
+                    ],
+                    [
+                        'actions' => [
+                            'ajax'
+                        ],
+                        'allow' => true,
+                        'roles' => [
+                            '*',
+                            '?'
+                        ]
                     ]
                 ]
             ]
