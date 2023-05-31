@@ -268,17 +268,21 @@ class MachineController extends TController
 
     public function actionDisplay($id)
     {
+        $model = $this->findModel($id, false);
+
         $this->layout = 'guest-meal';
 
         $last_event = Event::find()->where([
-            'machine_event_id' => $id
+            'machine_event_id' => $model->id
         ])
             ->orderBy('id DESC')
             ->limit(1)
             ->one();
 
+        if ($last_event == null) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
         $last_out = $last_event->getEventTypeOff();
-
         return $this->render('display', [
             'last_event' => $last_event,
             'last_out' => $last_out
