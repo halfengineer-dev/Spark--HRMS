@@ -79,7 +79,7 @@ if (! empty($menu))
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>',
-                'visible' => User::isGuest()
+                'visible' => ! User::isGuest()
             ]
         ]
     ]);
