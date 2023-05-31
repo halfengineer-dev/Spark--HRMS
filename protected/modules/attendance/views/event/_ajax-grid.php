@@ -2,6 +2,7 @@
 use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -77,7 +78,8 @@ if (! empty($menu))
 
             [
                 'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
+                'header' => '<a>Actions</a>',
+                'visible' => User::isGuest()
             ]
         ]
     ]);
