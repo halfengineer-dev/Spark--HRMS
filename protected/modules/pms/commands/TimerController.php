@@ -149,6 +149,8 @@ class TimerController extends TConsoleController
 
     public function actionStopWhenOut()
     {
+        self::log('timers actionStopWhenOut  ' );
+        
         $query = Timer::find()->alias('t');
 
         $query->where([
@@ -166,7 +168,7 @@ class TimerController extends TConsoleController
         foreach ($query->each() as $timer) {
             if (! $timer->createdBy->getCurrentlyStatus(true)) {
                 $timer->stopTimer();
-                self::log($timer . ' :stopTimer  :');
+                self::log($timer->createdBy . ' :stopTimer  :' . $timer);
             }
         }
     }

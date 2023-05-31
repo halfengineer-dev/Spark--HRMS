@@ -117,6 +117,11 @@ class Client extends ClientModel
             'c.name',
             $this->name
         ])
+        ->andFilterWhere([
+            'like',
+            'c.company_name',
+            $this->company_name
+        ])
             ->andFilterWhere([
             'like',
             'c.email',
