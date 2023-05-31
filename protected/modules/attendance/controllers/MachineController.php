@@ -277,7 +277,11 @@ class MachineController extends TController
             ->limit(1)
             ->one();
 
-        $last_out = $last_event->getEventTypeOff();
+        $last_out = null;
+        if ($last_event) {
+
+            $last_out = $last_event->getEventTypeOff();
+        }
 
         return $this->render('display', [
             'last_event' => $last_event,
