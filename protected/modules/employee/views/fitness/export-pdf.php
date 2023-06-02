@@ -17,7 +17,7 @@
 					<tr>
 						<td style="padding-top: 20px; width: 220px;">Name (In Block
 							Letters)</td>
-						<td style="border-bottom: 1px dotted #000;"><?= $user->full_name?></td>
+						<td style="border-bottom: 1px dotted #000;"></td>
 
 					</tr>
 					<tr>
@@ -26,7 +26,7 @@
 					</tr>
 					<tr>
 						<td style="padding-top: 20px">Blood group/ Anemic(Blood Count)</td>
-						<td style="border-bottom: 1px dotted #000;"><?= $model->getBlood()?></td>
+						<td style="border-bottom: 1px dotted #000;"></td>
 					</tr>
 					<tr>
 						<td style="padding-top: 20px">Heart and Lungs:</td>
@@ -37,8 +37,8 @@
 						<td>
 							<table width="100%">
 								<tr>
-									<td style="border-bottom: 1px dotted #000;">L:   <?= $model->eyesight_left?></td>
-									<td style="border-bottom: 1px dotted #000;">R:   <?= $model->eyesight_right?></td>
+									<td style="border-bottom: 1px dotted #000;">L:</td>
+									<td style="border-bottom: 1px dotted #000;">R:</td>
 								</tr>
 							</table>
 						</td>
@@ -61,7 +61,7 @@
 					</tr>
 					<tr>
 						<td style="padding-top: 20px">Allergies, if any:</td>
-						<td style="border-bottom: 1px dotted #000;"><?= $model->allergic_to?></td>
+						<td style="border-bottom: 1px dotted #000;"></td>
 					</tr>
 					<tr>
 						<td colspan="2" style="padding-top: 20px">List of prescribed

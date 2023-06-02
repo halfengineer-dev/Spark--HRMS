@@ -1,10 +1,9 @@
 <?php
 use app\models\User;
+use app\modules\attendance\models\Record;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Url;
-use yii\helpers\Html;
-use app\modules\attendance\models\LeaveRequest;
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\LeaveRequest */
 
@@ -25,10 +24,46 @@ $this->params['breadcrumbs'][] = (string) $model;
             <?=  \app\components\PageHeader::widget(['model' => $model]); ?>
         </div>
 	</div>
+		<?php if(isset($model) && User::hasAccess(1000, 'HR')){?>
+<div class="row bg-white mx-auto mb-20 p-2 summary-row">
+		<div class="col-12 d-flex flex-wrap align-items-center">
+			<h4 class="mr-4">Summary :</h4>
+			<?php
+    $full_present = Record::getTotalPresentMonthDays($model->created_by_id, $model->created_on);
+    $half_present = Record::getTotalPresentMonthDays($model->created_by_id, $model->created_on, true);
+    $present = $full_present + ($half_present / 2);
+    ?>
+			<h6 class="mb-0 mr-5">
+				<span class="text-success "> Present days : </span> <small><?= $present?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-info "> Half day : </span> <small><?= Record::getMonthSummary($model->created_by_id,Record::STATE_HALFDAY,$model->created_on)  ?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-info ">UnApproved Half day : </span> <small><?= Record::getMonthSummary($model->created_by_id,Record::STATE_UNAPPROVED_HD,$model->created_on)  ?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-info">Leave : </span> <small><?= Record::getMonthSummary($model->created_by_id,Record::STATE_LEAVE,$model->created_on)  ?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-info">Short Leave : </span> <small><?= Record::getMonthSummary($model->created_by_id,Record::STATE_SHORTLEAVE,$model->created_on)  ?></small>
+			</h6>
 
+			<h6 class="mb-0 mr-5">
+				<span class="text-danger">Absent Days :</span> <small><?= Record::getMonthSummary($model->created_by_id,Record::STATE_ABSENT,$model->created_on)  ?></small>
+			</h6>
+			<h6 class="mb-0 mr-5">
+				<span class="text-danger "> Sick days : </span> <small><?= Record::getMonthSickData($model->created_by_id,$model->created_on)  ?></small>
+			</h6>
+		</div>
+	</div>
+<?php }?>
 	<div class="card">
 		<div class="card-body">
 			<div class="row">
+
+
+
 				<div class="col-md-6">
 					<div class="card-header">
 						<h4>Description :</h4>

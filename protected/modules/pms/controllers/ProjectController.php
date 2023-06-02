@@ -232,8 +232,11 @@ class ProjectController extends TController
                 throw new NotFoundHttpException('The requested client does not exist.');
             }
 
-            $searchModel->client_id = $client->id;
+            $dataProvider->query->andWhere([
+                'c.id' => $client->id
+            ]);
         }
+
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
