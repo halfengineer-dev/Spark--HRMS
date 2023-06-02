@@ -422,6 +422,7 @@ class RecordController extends TController
     public function actionReport($id)
     {
         if (! empty($id)) {
+         
             if (($model = User::findOne($id)) !== null) {
                 $profile = Profile::find()->where([
                     'id' => $id
@@ -538,8 +539,8 @@ class RecordController extends TController
             case 'record-user':
                 {
                     $this->menu['calendar/user'] = [
-                        'label' => '<span class="glyphicon glyphicon-calendar"></span>',
-                        'title' => Yii::t('app', 'Attendance'),
+                        'label' => '<span class="glyphicon glyphicon-calendar"></span> Calender',
+                        'title' => Yii::t('app', 'Calender'),
                         'url' => [
                             'calendar/user',
                             'id' => $model->user_id
@@ -547,8 +548,8 @@ class RecordController extends TController
                         'visible' => User::isManager()
                     ];
                     $this->menu['report'] = [
-                        'label' => '<span class="glyphicon glyphicon-list"></span>',
-                        'title' => Yii::t('app', 'Attendance'),
+                        'label' => '<span class="glyphicon glyphicon-list"></span> Report',
+                        'title' => Yii::t('app', 'Report'),
                         'url' => [
                             'report',
                             'id' => $model->user_id

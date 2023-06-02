@@ -22,6 +22,8 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\components\TPdfWriter;
+use app\modules\employee\models\Template;
 
 /**
  * FitnessController implements the CRUD actions for Fitness model.
@@ -56,7 +58,8 @@ class FitnessController extends TController
                             'view',
                             'update',
                             'ajax',
-                            'view'
+                            'view',
+                            'export-pdf'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -108,6 +111,18 @@ class FitnessController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
+    }
+
+    /**
+     * Export pdf
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionExportPdf($id)
+    {
+        $model = $this->findModel($id);
+        $path = $model->getPdfFile();
+        return Yii::$app->response->sendFile($path);
     }
 
     /**
@@ -330,6 +345,15 @@ class FitnessController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['export-pdf'] = [
+                            'label' => '<span class="fa fa-file-pdf-o"> Export Pdf </span>',
+                            'title' => Yii::t('app', 'Download Pdf'),
+                            'url' => [
+                                'export-pdf',
+                                'id' => $model->id
+                            ],
+                            'visible' => User::hasAccess(1000, 'HR')
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
