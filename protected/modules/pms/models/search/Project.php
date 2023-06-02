@@ -88,7 +88,8 @@ class Project extends ProjectModel
         $query = ProjectModel::find()->alias('t')
             ->joinWith('createdBy as u')
             ->joinWith('type as ty')
-            ->joinWith('manager as m');
+            ->joinWith('manager as m')
+            ->joinWith('client as c');
 
         if (! User::hasRankGreaterThan(10000)) {
 
