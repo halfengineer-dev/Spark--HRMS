@@ -59,7 +59,8 @@ class Template extends \app\components\TActiveRecord
             "Warning",
             "Termination",
             'Settlement',
-            "Others"
+            "Others",
+            'Fitness'
         ];
     }
 
