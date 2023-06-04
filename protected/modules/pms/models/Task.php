@@ -108,9 +108,9 @@ class Task extends \app\components\TActiveRecord
     public static function getProjectOptions()
     {
         if (User::hasRankGreaterThan(9000)) {
-            return self::listData(Project::findActive()->all());
+            return self::listData(Project::findActive()->orderBy('id DESC')->all());
         }
-        return self::listData(Project::getMy()->all());
+        return self::listData(Project::getMy()->orderBy('id DESC')->all());
     }
 
     public static function getTypeOptions()
