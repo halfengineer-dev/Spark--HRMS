@@ -54,6 +54,8 @@ $form = TActiveForm::begin([
       <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
          </div>
 		</div>
+		
+		<?php echo $form->field($model, 'git_commit_required')->checkbox()?>
 	</div>
 	<div class="col-md-3">
    
