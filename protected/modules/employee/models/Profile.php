@@ -306,24 +306,24 @@ class Profile extends \app\components\TActiveRecord
                     'joining_date',
                     'date_of_birth',
                     'exit_date',
-                    'probation_till',
+                    'probation_till'
                 ],
                 'date'
             ],
             [
                 'joining_date',
                 function ($attribute, $params, $validator) {
-                    
-                        if ($this->isNewRecord && ($this->$attribute > date('Y-m-d') || $this->$attribute < date('Y-m-d', strtotime('-30 days')))) {
-                            $this->addError($attribute, 'please fill valid date ');
-                        }
+
+                    if ($this->isNewRecord && ($this->$attribute > date('Y-m-d') || $this->$attribute < date('Y-m-d', strtotime('-30 days')))) {
+                        $this->addError($attribute, 'please fill valid date ');
                     }
+                }
             ],
 
             [
                 [
                     'exit_date',
-                    'probation_till',
+                    'probation_till'
                 ],
                 'compare',
                 'compareAttribute' => 'joining_date',
@@ -1690,10 +1690,13 @@ class Profile extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasRankGreaterThan(10000)) {
+        if (User::isAdmin()) {
             return true;
         }
         if (\Yii::$app->user->identity->hasAccess(1000, 'HR')) {
+            return true;
+        }
+        if (\Yii::$app->user->identity->hasAccess(100, 'Finance')) {
             return true;
         }
         if (\Yii::$app->user->id == $this->id) {
