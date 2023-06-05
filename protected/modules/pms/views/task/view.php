@@ -97,7 +97,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'start_date:datetime',
             'end_date:datetime',
             'estimatedTime',
-
+            'git_commit_required:boolean',
             [
                 'attribute' => 'actual_time',
                 'format' => 'raw',

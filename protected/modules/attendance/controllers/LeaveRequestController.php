@@ -184,16 +184,16 @@ class LeaveRequestController extends TController
         $date = date('Y-m-d', strtotime('- ' . $month . ' months'));
         $leaves = LeaveRequest::find()->where([
             'created_by_id' => $leave_model->created_by_id
-        ])
-//             ->andWhere([
-//             'in',
-//             'state_id',
-//             [
-//                 LeaveRequest::STATE_PENDING,
-//                 LeaveRequest::STATE_APPROVED
-//             ]
-//         ])
-            ->all();
+        ])->
+        // ->andWhere([
+        // 'in',
+        // 'state_id',
+        // [
+        // LeaveRequest::STATE_PENDING,
+        // LeaveRequest::STATE_APPROVED
+        // ]
+        // ])
+        all();
 
         if ($leaves != null) {
             foreach ($leaves as $leave) {
@@ -335,6 +335,7 @@ class LeaveRequestController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+
         if ($model->load($post)) {
             $new_date = $post['LeaveRequest']['start_date'];
             $is_halfday = $post['LeaveRequest']['is_halfday'];
@@ -343,6 +344,12 @@ class LeaveRequestController extends TController
             $count = count($dates);
             if ($count > 15) {
                 Yii::$app->session->setFlash('error', "You are only allowed to add maximum 15 days leave.");
+                return $this->render('add', [
+                    'model' => $model
+                ]);
+            }
+            if ($model->is_halfday && $count > 1) {
+                \Yii::$app->session->setFlash('danger', 'You are not allowed to select multiple dates for half day.');
                 return $this->render('add', [
                     'model' => $model
                 ]);

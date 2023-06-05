@@ -485,6 +485,8 @@ class TaskController extends TController
             throw new HttpException(403, Yii::t('app', 'Project is locked'));
         }
 
+        $model->git_commit_required = $project->git_enabled;
+
         $model->project_id = $project->id;
         $model->assign_to_id = $project->manager_id;
 

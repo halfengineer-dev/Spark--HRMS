@@ -471,4 +471,9 @@ class Event extends \app\components\TActiveRecord
 
         return $event;
     }
+
+    public function isAllowed()
+    {
+        return true;
+    }
 }
