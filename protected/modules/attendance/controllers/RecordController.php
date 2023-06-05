@@ -422,7 +422,7 @@ class RecordController extends TController
     public function actionReport($id)
     {
         if (! empty($id)) {
-         
+
             if (($model = User::findOne($id)) !== null) {
                 $profile = Profile::find()->where([
                     'id' => $id
@@ -976,6 +976,7 @@ class RecordController extends TController
             'u.role_id',
             User::ROLE_ADMIN
         ]);
+
         $profile->andWhere([
             'or',
             [
@@ -994,6 +995,7 @@ class RecordController extends TController
             \Yii::$app->session->setFlash('warning', 'No data found');
             return $this->redirect(\Yii::$app->request->referrer);
         }
+
         foreach ($profile->each() as $user) {
             $result['user_id'] = $user->id != null ? $user->id : "";
             $result['emp_code'] = $user != null ? $user->emp_code : "";
@@ -1030,6 +1032,7 @@ class RecordController extends TController
         $dataProvider = new ArrayDataProvider([
             'allModels' => $data
         ]);
+
         return $this->render('export', [
             'dataProvider' => $dataProvider
         ]);
