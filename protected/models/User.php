@@ -2003,7 +2003,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ])->one();
         if ($model == null) {
 
-            return false;
+            return 'Absent';
         }
 
         if ($badge) {
