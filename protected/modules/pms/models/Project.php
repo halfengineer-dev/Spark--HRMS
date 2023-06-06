@@ -885,6 +885,21 @@ class Project extends \app\components\TActiveRecord
             ->orderBy('release_date DESC');
     }
 
+    public function getNextReleaseDates()
+    {
+        $query = $this->getReleaseSheetItems();
+        $query->orderBy('release_date ASC');
+        $query->andWhere([
+            'state_id' => ReleaseSheetItem::STATE_PENDING
+        ]);
+        $query->andWhere([
+            '>=',
+            'release_date',
+            date('Y-m-d')
+        ]);
+        return $query;
+    }
+
     public function inReleaseToday($release_date = null)
     {
         if ($release_date == null) {

@@ -192,21 +192,21 @@ $form = TActiveForm::begin([
             ],*/
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>Total (Hrs)</a>',
+                'header' => 'Total (Hrs)',
                 'value' => function ($data) {
                     return $data->getTotalTime();
                 }
             ],
-            [
+           /*  [
                 'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>Tasks</a>',
+                'header' => 'Tasks',
                 'value' => function ($data) {
                     return $data->getOpenTasksCount();
                 }
-            ],
+            ], */
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>Estimated Hours </a>',
+                'header' => 'Estimated (Hrs)',
                 'value' => function ($data) {
                     $query = $data->getOpenTasks();
                     $pending_task_time = (int) $query->sum('estimated_time');
@@ -253,7 +253,7 @@ $form = TActiveForm::begin([
                 'header' => '<a>Releases</a>',
                 'filter' => false,
                 'value' => function ($data) {
-                    $query = $data->getLastReleases(true)->query;
+                    $query = $data->getReleaseSheetItems();
                     $lastRelease = $query->andWhere([
                         'state_id' => ReleaseSheetItem::STATE_RELEASED
                     ])->one();
@@ -264,10 +264,9 @@ $form = TActiveForm::begin([
                 'header' => '<a>Next Releases</a>',
                 'filter' => false,
                 'value' => function ($data) {
-                    $query = $data->getLastReleases(true)->query;
-                    $nextRelease = $query->andWhere([
-                        'state_id' => ReleaseSheetItem::STATE_PENDING
-                    ])->one();
+                    $query = $data->getNextReleaseDates();
+
+                    $nextRelease = $query->one();
                     return $nextRelease ? $nextRelease->release_date : '';
                 }
             ],
