@@ -113,6 +113,12 @@ class Team extends TeamModel
             'd.title',
             $this->department_id
         ]);
+        $query->andFilterWhere([
+            'like',
+            'u.full_name',
+            $this->created_by_id
+        ]);
+        
 
         if (is_numeric($this->project_id)) {
             $query->andFilterWhere([

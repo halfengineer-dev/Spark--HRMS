@@ -91,7 +91,7 @@ class Invoice extends \app\components\TActiveRecord
 
     public static function getProjectOptions()
     {
-        return self::listData(Project::find()->all());
+        return self::listData(Project::findActive()->all());
     }
 
     public static function getCurrencyOptions()
@@ -258,6 +258,18 @@ class Invoice extends \app\components\TActiveRecord
                 ],
                 'date'
             ],
+
+            [
+                [
+                    'invoiced_on'
+                ],
+                function ($attribute, $params, $validator) {
+                    if ($this->isNewRecord && $this->$attribute < date('Y-m-d')) {
+                        $this->addError($attribute, 'Invoiced on date should not be less than from current date');
+                    }
+                }
+            ],
+
             [
                 [
                     'description'
@@ -422,7 +434,7 @@ class Invoice extends \app\components\TActiveRecord
             'id' => 'milestone_id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -433,7 +445,6 @@ class Invoice extends \app\components\TActiveRecord
             'invoice_id' => 'id'
         ]);
     }
-    
 
     public static function getHasManyRelations()
     {
@@ -518,10 +529,10 @@ class Invoice extends \app\components\TActiveRecord
             $this->addError('amount', 'Milestones is negative. No new invoice allowed');
             return false;
         }
-       if ($pending < 0) {
+        if ($pending < 0) {
             $this->addError('amount', 'Milestones is negative.');
             return false;
-        } 
+        }
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PAID:

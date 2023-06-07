@@ -44,7 +44,7 @@ while (strtotime($date) <= strtotime($cur_date)) {
     ?>
  
  			<td><a class="btn btn-warning"
-											href="<?=Url::toRoute(['monthly-report','date' => $day,'user_id' => $model->id]);?>">View
+											href="<?=Url::toRoute(['//attendance/calendar/user','id' => $model->id,'y' => $day]);?>">View
 												Attendance</a> <a class="btn btn-info"
 											href="<?=Url::toRoute(['export','export' => 1,'company_id' => $model->profile->company_id,'date' => $cur_date,'user_id' => $model->id]);?>">Export
 										</a></td>

@@ -34,7 +34,7 @@ use yii\helpers\Html;
 			<div class="col-sm-4">
                  <?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
             </div>
-            <div class="col-sm-4">
+			<div class="col-sm-4">
                     <?php
                     echo $form->field($model, 'invoiced_on')->widget(yii\jui\DatePicker::class, [
                         // 'dateFormat' => 'php:Y-m-d',
@@ -65,8 +65,9 @@ use yii\helpers\Html;
 		  
 		  		  <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 		  	
-	<?php if(User::isAdmin()){?>	
-	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+<?php if(User::isAdmin()){?>
+	 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions()) ?>
+	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
 	 <?php }?>		
 
 		 <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions(), ['prompt' => '---SELECT---'])  ?>
