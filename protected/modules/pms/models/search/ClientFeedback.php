@@ -111,7 +111,7 @@ class ClientFeedback extends ClientFeedbackModel
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'c.created_on',
             $this->created_on
         ])
             ->andFilterWhere([

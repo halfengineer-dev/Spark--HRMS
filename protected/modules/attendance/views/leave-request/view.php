@@ -4,6 +4,7 @@ use app\modules\attendance\models\Record;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Url;
+use app\modules\attendance\models\LeaveRequest;
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\LeaveRequest */
 
@@ -33,6 +34,10 @@ $this->params['breadcrumbs'][] = (string) $model;
     $half_present = Record::getTotalPresentMonthDays($model->created_by_id, $model->created_on, true);
     $present = $full_present + ($half_present / 2);
     ?>
+    		<h6 class="mb-0 mr-5">
+				<span class="text-danger ">Balance Leaves: </span> <small> <?= LeaveRequest::getBalanceLeaveDays($model);?></small>
+			</h6>
+
 			<h6 class="mb-0 mr-5">
 				<span class="text-success "> Present days : </span> <small><?= $present?></small>
 			</h6>
@@ -55,6 +60,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<h6 class="mb-0 mr-5">
 				<span class="text-danger "> Sick days : </span> <small><?= Record::getMonthSickData($model->created_by_id,$model->created_on)  ?></small>
 			</h6>
+			
 		</div>
 	</div>
 <?php }?>

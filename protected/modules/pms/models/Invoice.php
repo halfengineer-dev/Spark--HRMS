@@ -258,6 +258,18 @@ class Invoice extends \app\components\TActiveRecord
                 ],
                 'date'
             ],
+
+            [
+                [
+                    'invoiced_on'
+                ],
+                function ($attribute, $params, $validator) {
+                    if ($this->isNewRecord && $this->$attribute < date('Y-m-d')) {
+                        $this->addError($attribute, 'Invoiced on date should not be less than from current date');
+                    }
+                }
+            ],
+
             [
                 [
                     'description'

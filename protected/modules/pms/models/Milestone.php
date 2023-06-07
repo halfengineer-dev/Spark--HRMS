@@ -184,6 +184,17 @@ class Milestone extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'planned_start_date'
+                ],
+                function ($attribute, $params, $validator) {
+                    if ($this->isNewRecord && $this->$attribute < date('Y-m-d')) {
+                        $this->addError($attribute, 'Planned start date should not be less than from current date');
+                    }
+                }
+            ],
+
+            [
+                [
                     'planned_end_date'
                 ],
                 'compare',
