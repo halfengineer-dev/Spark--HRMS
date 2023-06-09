@@ -21,15 +21,16 @@ use app\modules\attendance\models\Record;
 			<table align="center" width="100%" border="1" cellspacing="0"
 				cellpadding="5px" class="table-bordered">
 				<tr bgcolor="#f1f1f1">
-					<td colspan="7" width="100%" style="text-align: center;"><b> <?php echo $data['company']['legal_name']; ?> </b></td>
+					<td colspan="8" width="100%" style="text-align: center;"><b> <?php echo $data['company']['legal_name']; ?> </b></td>
 				</tr>
 				<tr bgcolor="#f1f1f1">
-					<td colspan="7" width="100%" style="text-align: center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('h:i:s',strtotime($date))." )";?></b></td>
+					<td colspan="8" width="100%" style="text-align: center;"><b>Date : <?php echo date('d F Y',strtotime($date)) ." ( ". date('h:i:s',strtotime($date))." )";?></b></td>
 				</tr>
 				<tr align="center">
 					<td width="10%">Promis ID</td>
 					<td width="20%">Name</td>
 					<td width="15%">Shift</td>
+					<td width="15%">Roaster</td>
 					<td width="10%">State</td>
 					<td width="10%">Department</td>
 					<td width="15%">Comments</td>
@@ -62,8 +63,9 @@ use app\modules\attendance\models\Record;
                     ?> 
           			<tr align="center">
 					<td><?php echo $user->user->id; ?></td>
-					<td><?php echo $user->user->full_name; ?></td>
+					<td><?php echo $user->user->linkify(null,true); ?></td>
 					<td><?= $user->getShiftType()?></td>
+					<td><?php  echo ( $user->user->profile) ? $user->user->profile->getWorkingHours() :'';?></td>
 					<td><?php echo $user->getState(); ?></td>
 					<td><?php echo $user->user->department; ?></td>
 					<td><?php echo $leave ?></td>
