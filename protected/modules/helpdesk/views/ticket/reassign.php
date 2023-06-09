@@ -24,19 +24,15 @@ $this->params['breadcrumbs'][] = [
         'index'
     ]
 ];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Index');
-;
+$this->params['breadcrumbs'][] = (string) $model;
+
 ?>
 <div class="wrapper">
 	<div class="card">
 
 		<div class="ticket-index">
-
-<?=  \app\components\PageHeader::widget(['title' => 'Ticket']); ?>
-
-
-  </div>
-
+            <?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+  		</div>
 	</div>
 	<div class="card ">
 		<div class="content-section">
@@ -56,7 +52,7 @@ echo TGridView::widget([
             'label' => 'Users',
             'format' => 'raw',
             'value' => function ($data) {
-            return $data . " " . $data->getPresent();
+                return $data . " " . $data->getPresent();
             }
         ],
         [
