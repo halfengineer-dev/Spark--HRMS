@@ -54,20 +54,10 @@ use app\models\File;
                 'attribute' => 'bill_file',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    // return ($data->bill_file != null) ? File::findByKey($data->bill_file) : '';
-                    if (($data->bill_file != null)) {
-                        return Html::a(File::findByKey($data->bill_file), Url::toRoute([
-                            'expense/get-bill',
-                            'id' => $data->id
-                        ]));
-                    } else {
-                        return '';
-                    }
+                    return $data->getRelatedDataLink('bill_file');
                 }
             ],
-            /* ['attribute' => 'check_file','filter'=>$searchModel->getFileOptions(),
-			'value' => function ($data) { return $data->getFileOptions($data->check_file);  },],*/
-           'check_no',
+            'check_no',
             [
                 'attribute' => 'recurring_type_id',
                 'filter' => isset($searchModel) ? $searchModel->getRecurringTypeOptions() : null,
