@@ -430,5 +430,31 @@ class ProfileController extends TConsoleController
             ]);
         }
     }
+
+    /**
+     * Automatically update profile pic from local path to file storage
+     *
+     * php console.php profile/update-image-path
+     */
+    public function actionUpdateImagePath()
+    {
+        $query = Profile::find();
+        self::log(' User count:' . $query->count());
+        foreach ($query->each() as $model) {
+            self::log($model . '==> checking profile now ' . $model->profile_image);
+            if (is_numeric($model->profile_image) ) {
+                $fileObject = $model->profileImage;
+            }else {
+                
+           
+            
+            if ($this->dryRun == false && $model->role_id != User::ROLE_ADMIN) {
+                $model->updateHistory('auto marked deleted');
+                $model->state_id = User::STATE_DELETED;
+
+                $model->save();
+            }
+        }
+    }
 }
 
