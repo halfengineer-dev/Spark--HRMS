@@ -70,7 +70,9 @@ class ProfileController extends TController
                             'probation-pending',
                             'ajax',
                             'select-account',
-                            'send-email'
+                            'send-email',
+                            'image-upload',
+                            'image'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -88,6 +90,23 @@ class ProfileController extends TController
                         ]
                     ]
                 ]
+            ]
+        ];
+    }
+
+    public function actions()
+    {
+        return [
+            'image' => [
+                'class' => 'app\components\actions\ImageAction',
+                'modelClass' => Profile::class,
+                'attribute' => 'profile_image'
+            ],
+            'image-upload' => [
+                'class' => 'app\components\actions\ImageUpload',
+                'modelClass' => Profile::class,
+                'attribute' => 'profile_image',
+                'useFileObject' => true
             ]
         ];
     }
