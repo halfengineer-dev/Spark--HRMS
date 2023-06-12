@@ -47,12 +47,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'bill_file',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('bill_file')
+                    'value' => $model->getRelatedDataLink('bill_file', true)
                 ],
                 [
                     'attribute' => 'check_file',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('check_file')
+                    'value' => $model->getRelatedDataLink('check_file', true)
                 ],
                 'check_no',
                 'invoice_no',
