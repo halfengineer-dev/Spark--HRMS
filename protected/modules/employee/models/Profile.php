@@ -967,7 +967,7 @@ class Profile extends \app\components\TActiveRecord
             'id' => 'profile_image'
         ]);
     }
-
+    
     public function getLastReview()
     {
         $goal = Goal::find()->where([
