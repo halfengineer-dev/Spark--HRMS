@@ -42,7 +42,7 @@ class ReportController extends TConsoleController
             return 0;
         }
         $h = intval(date('G', strtotime($date)));
-        if ($h >= 9 and h <= 20) {
+        if ($h >= 9 and $h <= 20) {
             self::log(__FUNCTION__ . ' Non Working hours ' . $h);
             return 0;
         }
