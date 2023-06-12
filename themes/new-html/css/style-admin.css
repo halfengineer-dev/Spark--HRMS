@@ -3022,3 +3022,24 @@ div#attendance-grid-view table td:last-child {
 	border-bottom: unset !important;
 	background-color: #fff !important;
 }
+
+#modalCaptureImage .pakainfo #live_camera {
+	height: 270px !important;
+}
+#modalCaptureImage .pakainfo #live_camera video {
+	height: 300px !important;
+	width:440px !important;
+}
+
+#modalCaptureImage #preview {
+	width: 132px !important;
+	height: 170px !important;
+	text-align: right;
+	margin-left: auto;
+}
+#modalCaptureImage #preview  img{
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
