@@ -180,7 +180,7 @@ class StatusController extends TConsoleController
             ])
                 ->one();
             $attendance = $user->getAttendanceRecord($date);
-            if ($lastUserStatus == null && Record::isWorking($date) && $attendance->state_id != Record::STATE_ABSENT) {
+            if ($attendance && $lastUserStatus == null && Record::isWorking($date) && $attendance->state_id != Record::STATE_ABSENT) {
 
                 $model = new UserStatus();
                 $model->loadDefaultValues();

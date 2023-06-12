@@ -3,6 +3,7 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap4\Alert;
 use app\models\User;
+use app\components\profileimage\ProfileImage;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Profile */
 
@@ -45,6 +46,11 @@ if (is_null($model->identity)) {
 ?>
 	<div class="card">
 		<div class="card-body">
+			<div class="card card-profile-img">
+				<div class="col-md-12">
+            	<?= ProfileImage::widget(['model' =>$model,'uploadUrl' => ['/employee/profile/image-upload']]) ?>
+            	<?= ProfileImage::widget(['model' =>$model,'uploadUrl' => ['/employee/profile/image-upload'],'isWebCam' => true]) ?>
+         	</div>
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -110,26 +116,21 @@ if (is_null($model->identity)) {
         ]
     ])?>
 
-
-
-<?php
-
-?>
-
 <?php
 
 echo $model->job_description;
 ?>
 
 		</div>
-	</div>
-	<div class="card">
-		<div class="card-body">
+		</div>
+		<div class="card">
+			<div class="card-body">
     <?php
     if (isset($model->identity)) {
         echo \app\components\TDetailView::widget([
             'id' => 'identity-detail-view',
             'model' => $model->identity,
+            'showToolbar' => false,
             'attributes' => [
                 // 'id',
                 'adhaar_number',
@@ -158,7 +159,7 @@ echo $model->job_description;
     }
     ?>
     </div>
-	</div>
+		</div>
   <?php
 
 echo UserAction::widget([
@@ -168,11 +169,9 @@ echo UserAction::widget([
 ]);
 ?>
 
-
-
 	<div class="card">
-		<div class="card-body">
-			<div class="profile-panel">
+			<div class="card-body">
+				<div class="profile-panel">
 
 <?php
 $this->context->startPanel();
@@ -223,8 +222,8 @@ $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */)
 $this->context->endPanel();
 ?>
 				</div>
+			</div>
 		</div>
-	</div>
 
 <?php
 
@@ -233,5 +232,5 @@ echo CommentsWidget::widget([
 ]);
 ?>
 
-
+</div>
 </div>

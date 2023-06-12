@@ -47,12 +47,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'bill_file',
                     'format' => 'raw',
-                    'value' => ($model->bill_file != null) ? File::findByKey($model->bill_file)->linkify() : ""
+                    'value' => $model->getRelatedDataLink('bill_file')
                 ],
                 [
                     'attribute' => 'check_file',
                     'format' => 'raw',
-                    'value' => ($model->check_file != null) ? File::findByKey($model->check_file)->linkify() : ""
+                    'value' => $model->getRelatedDataLink('check_file')
                 ],
                 'check_no',
                 'invoice_no',

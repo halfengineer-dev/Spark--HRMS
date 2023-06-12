@@ -73,6 +73,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\VarDumper;
 use yii\httpclient\Client;
 use yii\web\NotFoundHttpException;
+use app\components\helpers\TStringHelper;
 
 /**
  * This is the model class for table "tbl_user".
@@ -3516,25 +3517,39 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getProfileImagePath()
     {
-        $file = null;
-        $image = $this->profile->profileImage;
+        $filename = null;
+        $imageFile = $this->profile->profileImage;
 
-        if ($image != null) {
-            $file = $image->getFullPath();
+        if ($imageFile != null) {
+
+            $filename = Yii::$app->runtimePath . '/' . TStringHelper::basename($imageFile->key);
+
+            if (! empty($imageFile->account_id)) {
+                try {
+                    $provider = File::getProvider($imageFile->account_id);
+                    if ($provider) {
+                        self::log("Downloading file :" . $imageFile->id . ' - ' . $imageFile);
+                        file_put_contents($filename, $provider->get($imageFile->key));
+                    }
+                } catch (\Exception $e) {
+                    self::log($e->getMessage());
+                    self::log($e->getTraceAsString());
+                }
+            }
         }
 
-        if ($file == null || ! is_file($file)) {
+        if ($filename == null || ! is_file($filename)) {
             $images = $this->profile->profileImage;
             if (! empty($images) && $images instanceof File) {
-                $file = $images->getFullPath();
+                $filename = $images->getFullPath();
             } elseif (! empty($images) && is_array($images)) {
-                $file = $images[0]->getFullPath();
+                $filename = $images[0]->getFullPath();
             }
-            if ($file == null || ! is_file($file)) {
-                $file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
+            if ($filename == null || ! is_file($filename)) {
+                $filename = Yii::$app->view->theme->basePath . '/img/default.jpeg';
             }
         }
-        return $file;
+        return $filename;
     }
 
     public function getTranaferList()

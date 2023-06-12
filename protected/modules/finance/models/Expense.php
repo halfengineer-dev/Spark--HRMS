@@ -16,6 +16,7 @@ use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
 use yii\helpers\VarDumper;
+use app\models\File;
 
 /**
  * This is the model class for table "tbl_finance_expense".
@@ -416,6 +417,28 @@ class Expense extends \app\components\TActiveRecord
         ])->cache();
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBillFile()
+    {
+        return $this->hasOne(File::className(), [
+            'id' => 'bill_file'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCheckFile()
+    {
+        return $this->hasOne(File::className(), [
+            'id' => 'check_file'
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -456,16 +479,17 @@ class Expense extends \app\components\TActiveRecord
             'Currency',
             'id'
         ];
+        $relations['bill_file'] = [
+            'billFile',
+            'File',
+            'id'
+        ];
+        $relations['check_file'] = [
+            'checkFile',
+            'File',
+            'id'
+        ];
         return $relations;
-    }
-
-    public function getFeeds()
-    {
-        return $this->hasMany(Feed::class, [
-            'model_id' => 'id'
-        ])->andWhere([
-            'model_type' => self::class
-        ]);
     }
 
     public function beforeDelete()
