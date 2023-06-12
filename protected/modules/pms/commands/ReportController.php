@@ -32,6 +32,9 @@ class ReportController extends TConsoleController
      */
     public function actionAssignment($date = null)
     {
+        if ($date == null) {
+            $date = date('Y-m-d H:i:s');
+        }
         self::log(__FUNCTION__ . ' Send Assignment report: ' . $date);
 
         if (! Record::isWorking($date) && ! $this->force) {
