@@ -38,13 +38,13 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
-     /*        [
+           [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ], */
+            ], 
              'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
