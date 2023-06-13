@@ -48,6 +48,10 @@ class AccessCard extends \app\components\TActiveRecord
 
     const STATE_DELETED = 2;
 
+    const TYPE_PERMANENT = 0;
+
+    const TYPE_TEMPORARY = 1;
+
     public static function getStateOptions()
     {
         return [
@@ -87,9 +91,8 @@ class AccessCard extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            self::TYPE_PERMANENT => "Permanent",
+            self::TYPE_TEMPORARY => "Temporary"
         ];
     }
 

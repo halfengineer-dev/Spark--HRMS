@@ -360,6 +360,7 @@ class Request extends \app\components\TActiveRecord
                     'test_plan_id',
                     'project_id',
                     'estimated_time',
+                    'state_id',
                     // 'result',
                     'planned_start_date',
                     'planned_end_date',
