@@ -3043,3 +3043,8 @@ div#attendance-grid-view table td:last-child {
 	object-fit: cover;
 }
 
+.rateus_wrapper .rating-container .caption{
+	font-size: 18px;
+	margin-top: 10px;
+		display: block;
+}

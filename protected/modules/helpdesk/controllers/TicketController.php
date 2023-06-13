@@ -418,9 +418,12 @@ class TicketController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post)) {
-            if ($model->save()) {
-                return $this->goBack($model->getUrl());
-            }
+            $model->rating = $post['Ticket']['rating'];
+            $model->updateAttributes([
+                'rating'
+            ]);
+            $model->updateFeeds($model->rating . ' Rating Updated');
+            return $this->redirect($model->getUrl());
         }
     }
 

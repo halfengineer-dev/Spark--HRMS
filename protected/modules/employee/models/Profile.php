@@ -11,18 +11,20 @@
  */
 namespace app\modules\employee\models;
 
+use app\components\TPdfWriter;
+use app\components\helpers\TFileHelper;
 use app\models\Department;
+use app\models\EmailQueue;
 use app\models\File;
 use app\models\User;
 use app\modules\attendance\models\AccessCard;
+use app\modules\calling\models\Log;
 use app\modules\company\models\Company;
 use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
 use app\modules\ytd\models\Investment;
 use Yii;
 use yii\helpers\Url;
-use app\models\EmailQueue;
-use app\modules\calling\models\Log;
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -890,7 +892,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'id'
-        ])->cache();
+        ]);
     }
 
     /**
@@ -1837,6 +1839,19 @@ class Profile extends \app\components\TActiveRecord
                 Relieve::STATE_NOTICE_PERIOD
             ]
         ]);
+    }
+
+    public function getPdfFile($watermark = false)
+    {
+        $mpdf = new TPdfWriter();
+
+        $html = Yii::$app->view->render('/profile/access_card', [
+            'model' => $this
+        ]);
+        $mpdf->WriteHTML($html);
+        $path = TFileHelper::getTempDirectory() . '/' . $this->id . '.pdf';
+        $mpdf->Output($path, 'F');
+        return $path;
     }
 
     public function getIsUserExitInProgress()

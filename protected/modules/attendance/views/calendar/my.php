@@ -54,7 +54,9 @@ use app\modules\attendance\models\Record;
 			<h6 class="mb-0 mr-5">
 				<span class="text-info">Short Leave : </span> <small><?= Record::getMonthSummary($id,Record::STATE_SHORTLEAVE)  ?></small>
 			</h6>
-			
+			<h6 class="mb-0 mr-5">
+				<span class="text-info">Balance Leave : </span> <small><?= Record::getMonthSummary($id,Record::STATE_SHORTLEAVE)  ?></small>
+			</h6>
 			<h6 class="mb-0 mr-5">
 				<span class="text-danger">Absent Days :</span> <small><?= Record::getMonthSummary($id,Record::STATE_ABSENT)  ?></small>
 			</h6>
