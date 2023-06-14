@@ -25,6 +25,7 @@ use app\components\helpers\TFileHelper;
  * @property string $card_id
  * @property string $issue_date
  * @property string $valid_till
+ * @property integer $issue_card
  * @property integer $state_id
  * @property integer $type_id
  * @property string $created_on
@@ -104,6 +105,24 @@ class AccessCard extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
+    const IS_NOT_CARD_ISSUE = 0;
+
+    const IS_CARD_ISSUE = 1;
+
+    public static function getIssueCardOptions()
+    {
+        return [
+            "NO",
+            "Yes"
+        ];
+    }
+
+    public function getIssuecard()
+    {
+        $list = self::getIssueCardOptions();
+        return isset($list[$this->issue_card]) ? $list[$this->issue_card] : 'Not Defined';
+    }
+
     public function getCreateUser()
     {
         return $this->hasOne(User::className(), [
@@ -151,7 +170,8 @@ class AccessCard extends \app\components\TActiveRecord
                     'user_id',
                     'state_id',
                     'type_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'issue_card'
                 ],
                 'integer'
             ],
@@ -257,6 +277,7 @@ class AccessCard extends \app\components\TActiveRecord
             'card_id' => Yii::t('app', 'Card'),
             'issue_date' => Yii::t('app', 'Issue Date'),
             'valid_till' => Yii::t('app', 'Valid Till'),
+            'issue_card' => Yii::t('app', 'Issue Card'),
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'created_on' => Yii::t('app', 'Created On'),

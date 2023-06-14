@@ -187,6 +187,7 @@ echo Execution::widget([
                         }
 
                         $this->context->addPanelPage('Performance', $model, '_performance');
+                        $this->context->addPanel('Bugs', 'bugs', 'Task', $model);
 
                         $this->context->endPanel();
                         ?>

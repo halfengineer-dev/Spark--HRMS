@@ -302,6 +302,13 @@ class Project extends \app\components\TActiveRecord
         return $html;
     }
 
+    public function getBugs()
+    {
+        return $this->hasMany(Task::className(), [
+            'project_id' => 'id'
+        ]);
+    }
+
     public static function getStateOptions()
     {
         return [
