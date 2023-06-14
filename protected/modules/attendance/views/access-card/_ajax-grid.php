@@ -21,7 +21,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'access-card-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'access-card-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -39,6 +39,14 @@ echo TGridView::widget([
             'card_id',
             'issue_date:date',
             'valid_till:date',
+            [
+                'attribute' => 'issue_card',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getIssueCardOptions() : null,
+                'value' => function ($data) {
+                return $data->getIssueCard();
+                }
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

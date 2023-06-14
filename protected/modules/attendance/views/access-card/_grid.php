@@ -31,6 +31,14 @@ use yii\widgets\Pjax;
             'issue_date:date',
             'valid_till:date',
             [
+                'attribute' => 'issue_card',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getIssueCardOptions() : null,
+                'value' => function ($data) {
+                    return $data->getIssueCard();
+                }
+            ],
+            [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
@@ -38,14 +46,14 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
-           [
+            [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ], 
-             'created_on:datetime',
+            ],
+            'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',

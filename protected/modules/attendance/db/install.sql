@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS `tbl_attendance_access_card` (
   `user_id` int(11) NOT NULL DEFAULT '0',
   `card_id` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
   `issue_date` date NOT NULL,
+  `issue_card` int(11) NOT NULL DEFAULT '0',
   `valid_till` date NOT NULL,
   `state_id` int(11) NOT NULL DEFAULT '0',
   `type_id` int(11) NOT NULL DEFAULT '0',

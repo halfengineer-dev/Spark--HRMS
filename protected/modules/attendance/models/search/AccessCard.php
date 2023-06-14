@@ -26,7 +26,8 @@ class AccessCard extends AccessCardModel
                 [
                     'id',
                     'state_id',
-                    'type_id'
+                    'type_id',
+                    'issue_card'
                 ],
                 'integer'
             ],
@@ -74,8 +75,8 @@ class AccessCard extends AccessCardModel
     public function search($params)
     {
         $query = AccessCardModel::find()->alias("a")
-        ->joinWith('user as u')
-        ->joinWith('createUser as cu');
+            ->joinWith('user as u')
+            ->joinWith('createUser as cu');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -92,6 +93,7 @@ class AccessCard extends AccessCardModel
 
         $query->andFilterWhere([
             'a.state_id' => $this->state_id,
+            'a.issue_card' => $this->issue_card,
             'a.type_id' => $this->type_id
         ]);
 

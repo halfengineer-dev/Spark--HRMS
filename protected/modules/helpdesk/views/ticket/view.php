@@ -58,7 +58,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         </div>
 
       <?php
-    if ($model->conclusion != null) {
+    if ($model->conclusion != null && $model->created_by_id == Yii::$app->user->identity->id) {
         ?>      
  <div class="card-header">
 						<h4>Rate US :</h4>
@@ -95,7 +95,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                                     <?= Html::submitButton(Yii::t('app', 'Save') ,['id' => 'feedback-form-submit','class' =>'btn btn-primary']) ?>
 </div>
                                 <?php TActiveForm::end(); ?>
-                                <?php }?>
+                              
                                 <?php
                                 if ($model->rating != null) {
                                     ?>
@@ -107,7 +107,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 					</div>
                                     
                                 <?php
-                                }
+                                }}
 
                                 ?>    
 				</div>

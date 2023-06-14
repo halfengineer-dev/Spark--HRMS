@@ -52,6 +52,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
 			],
+            [
+                'attribute' => 'issue_card',
+                'value' => $model->getIssuecard(),
+            ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
