@@ -4,10 +4,6 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\helpdesk\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\HtmlPurifier;
-use app\components\TActiveForm;
-use kartik\rating\StarRating;
-use yii\helpers\Html;
-use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Ticket */
 
@@ -57,59 +53,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                         <?php  echo HtmlPurifier::process($model->description);?>
                         </div>
 
-      <?php
-    if ($model->conclusion != null) {
-        ?>      
- <div class="card-header">
-						<h4>Rate US :</h4>
-					</div>
-					
-				
-                                <?php
-        $form = TActiveForm::begin([
-            'id' => 'feedback-form',
-            'action' => Url::toRoute([
-                '/helpdesk/ticket/add-feedback',
-                'id' => $model->id
-            ]),
-            'options' => [
-                'class' => 'row'
-            ]
-        ]);
-        // echo $form->errorSummary($model);
-        ?>
-        <div class="col-md-12 mt-5">
-                                    <?php
-        echo $form->field($model, 'rating')
-            ->widget(StarRating::class, [
-            'pluginOptions' => [
-                'size' => 'sm',
-                'stars' => 5,
-                'min' => 0,
-                'max' => 5,
-                'step' => 1
-            ]
-        ])
-            ->label(false);
-        ?>
-                                    <?= Html::submitButton(Yii::t('app', 'Save') ,['id' => 'feedback-form-submit','class' =>'btn btn-primary']) ?>
-</div>
-                                <?php TActiveForm::end(); ?>
-                                <?php }?>
-                                <?php
-                                if ($model->rating != null) {
-                                    ?>
-
-                                   <div class="text-center">
-						<img src="<?= $this->theme->getUrl('img/thank-you_2.png');?>"
-							class="mx-auto w-25">
-						<h5 class="mt-3">for your valuable feedback</h5>
-					</div>
-                                    
-                                <?php
-                                }
-
-                                ?>    
 				</div>
 
 				<div class="col-sm-6">
