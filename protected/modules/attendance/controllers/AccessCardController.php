@@ -57,8 +57,9 @@ class AccessCardController extends TController
                             'add',
                             'view',
                             'update',
-                            'export-pdf',
-                            'ajax'
+                            'ajax',
+                            'issue-card',
+                            'export-pdf'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -104,7 +105,7 @@ class AccessCardController extends TController
             'state_id' => 1
         ]);
         $mpdf = new TPdfWriter();
-        
+
         $html = Yii::$app->view->render('@app/modules/attendance/views/access-card/access_card.php', [
             'model' => $model
         ]);
@@ -127,6 +128,26 @@ class AccessCardController extends TController
         return $this->render('view', [
             'model' => $model
         ]);
+    }
+
+    /**
+     * Update Issue Card
+     *
+     * @param integer $id
+     */
+    public function actionIssueCard($id)
+    {
+        $model = $this->findModel($id);
+
+        $model->issue_card = ($model->issue_card) ? AccessCard::IS_NOT_CARD_ISSUE : AccessCard::IS_CARD_ISSUE;
+
+        if (! $model->save()) {
+            \Yii::$app->session->setFlash('info', 'NOt updated. ' . $model->getErrorsString());
+        } else {
+            \Yii::$app->session->setFlash('info', 'Record updated Successfully');
+        }
+
+        $this->redirect($model->getUrl());
     }
 
     /**
@@ -315,6 +336,15 @@ class AccessCardController extends TController
                         'visible' => User::hasAccess(1000, 'HR')
                     ];
                     if ($model != null) {
+                        $this->menu['issue-card'] = [
+                            'label' => ($model->issue_card) ? Yii::t('app', 'Card Not Issued') : Yii::t('app', 'Issue Card'),
+                            'title' => ($model->issue_card) ? Yii::t('app', 'Card Not Issued') : Yii::t('app', 'Issue Card'),
+                            'url' => [
+                                'issue-card',
+                                'id' => $model->id
+                            ],
+                            'visible' => User::hasRankGreaterThan(9000)
+                        ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
