@@ -39,7 +39,8 @@ class File
                 'allow' => true,
                 'groups' => [
                     'HR',
-                    'Directors'
+                    'Directors',
+                    'PC'
                 ]
             ],
             [

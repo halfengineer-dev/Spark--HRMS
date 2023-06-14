@@ -21,6 +21,9 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\modules\employee\models\Profile;
+use app\components\helpers\TFileHelper;
+use app\components\TPdfWriter;
 
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
@@ -54,6 +57,7 @@ class AccessCardController extends TController
                             'add',
                             'view',
                             'update',
+                            'export-pdf',
                             'ajax'
                         ],
                         'allow' => true,
@@ -91,6 +95,23 @@ class AccessCardController extends TController
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
+    }
+
+    public function actionExportPdf($id)
+    {
+        $model = Profile::findOne($id);
+        $a = $model->getAccessCard()->andWhere([
+            'state_id' => 1
+        ]);
+        $mpdf = new TPdfWriter();
+        
+        $html = Yii::$app->view->render('@app/modules/attendance/views/access-card/access_card.php', [
+            'model' => $model
+        ]);
+        $mpdf->WriteHTML($html);
+        $path = TFileHelper::getTempDirectory() . '/' . $this->id . '.pdf';
+        $mpdf->Output($path, 'F');
+        return Yii::$app->response->sendFile($path);
     }
 
     /**

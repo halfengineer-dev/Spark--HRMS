@@ -30,14 +30,14 @@ echo TBaseDashBox::widget([
                 '/qa/request/my'
             ]),
             'data' => Request::getMy()->count(),
-            'header' => "My" . Request::label(2)
+            'header' => "My " . Request::label(2)
         ],
         [
             'url' => Url::toRoute([
                 '/qa/request/pending'
             ]),
             'data' => Request::getPendingRequest()->count(),
-            'header' => "Pending" . Request::label(2)
+            'header' => "Pending " . Request::label(2)
         ],
         [
             'url' => Url::toRoute([
