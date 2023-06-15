@@ -367,6 +367,18 @@ class IssueController extends TController
                             'url' => $model->getUrl('delete')
                             // 'visible' => User::isAdmin ()
                         ];
+
+                        $this->menu['pms/task/add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Convert to Task',
+                            'title' => Yii::t('app', 'Convert to task'),
+                            'url' => Url::toRoute([
+                                '/pms/task/add',
+                                'id' => $model->testRequest->project_id,
+                                'bug' => $model->id,
+                                'type' => $model->type_id
+                            ]),
+                            'visible' => User::hasRankGreaterThan(1000)
+                        ];
                     }
                 }
         }
