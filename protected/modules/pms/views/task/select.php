@@ -3,6 +3,7 @@ use app\models\User;
 use app\components\TActiveForm;
 use kartik\time\TimePicker;
 use yii\helpers\Html;
+use app\modules\qa\models\Issue;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -62,67 +63,73 @@ echo $form->field($model, 'description')->widget(app\components\TRichTextEditor:
 
 					<div class="col-sm-6">
 				 
-         <?php
-
-        echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
-            'options' => [
-                'placeholder' => 'Enter estimated time...'
-            ],
-            'pluginOptions' => [
-                'format' => 'HH:ii',
-                'autoclose' => true,
-                'showMeridian' => false,
-                'defaultTime' => '00:30'
-            ]
-        ]);
-        ?> 
+       		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+       
 </div>
 				</div>
 				<div class="row">
 					<div class="col-sm-6">
+		 <?php echo $form->field($model, 'test_request_id')->textInput(['maxlength' => 256])?>
 		 
-		<?php
-
-echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'minDate' => date('Y-m-d'),
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])?>
+	
 </div>
 					<div class="col-sm-6">
-<?php
 
-echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
-
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'minDate' => date('Y-m-d'),
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])?>
+		 <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
 		
 </div>
 				</div>
 	<?php if(User::isAdmin()){?> 		
  <?php echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); */ ?>
  <?php }?>	
+ 
+ 	<?php echo $form->field($model, 'git_commit_required')->checkbox()?>
 	</div>
 			<div class="col-md-3">
+			
+				<?php
 
-<?php echo $form->field($model, 'test_request_id')->textInput(['maxlength' => 256])?>
+    echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'minDate' => date('Y-m-d'),
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ])?>
 
-		 <?php echo $form->field($model, 'duplicate_id')->textInput(['maxlength' => 256]) ?>
-		 
-		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
-	 	
+<?php
+
+echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
+
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+        'minDate' => date('Y-m-d'),
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
+
+  <?php
+
+echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+    'options' => [
+        'placeholder' => 'Enter estimated time...'
+    ],
+    'pluginOptions' => [
+        'format' => 'HH:ii',
+        'autoclose' => true,
+        'showMeridian' => false,
+        'defaultTime' => '00:30'
+    ]
+]);
+?> 
+    <?php echo $form->field($model,'responsible_user_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '---Select---','value' => ($issue && !empty($issue->created_by_id)) ? $issue->created_by_id : ''] ) ?>
+    
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '--SELECT--']) ?>
 	     <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
 		 <?php }?>		
@@ -134,7 +141,6 @@ echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
 	 
 		 <?php echo $form->field($model, 'priority_id')->dropDownList($model->getPriorityOptions()) ?>
 		 
-
 	 			</div>
 
 			<div class="col-md-12 text-right">
