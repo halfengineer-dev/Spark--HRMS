@@ -2,9 +2,9 @@
 use app\base\BasePageHeader;
 use app\models\User;
 use app\modules\workflow\widgets\UserAction;
+use yii\bootstrap4\Alert;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use yii\bootstrap4\Alert;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\User */
@@ -101,15 +101,23 @@ if (is_null($model->profile)) {
 			<div class="col-md-3 pr0">
 				<div class="card profile-panel1">
 					<div class="card-body">
+					
                   <?php
-                echo Html::img($model->getImageUrl(250), [
-                    'class' => 'img-fluid',
-                    'alt' => $model,
-                    'width' => '100%'
-                ])?>
-                  <!--  <p>
-                     <?=Html::a('Download image ', $model->imageUrl, ['class' => 'btn btn-warning'])?>
-                     </p> -->
+                $fileModel = \app\models\File::getImageFile($model->profile);
+                if ($fileModel) {
+                    echo Html::img($fileModel->getImageUrl(250), [
+                        'class' => 'img-fluid',
+                        'alt' => $model,
+                        'width' => '100%'
+                    ]);
+                } else {
+                    echo Html::img($model->getImageUrl(250), [
+                        'class' => 'img-fluid',
+                        'alt' => $model,
+                        'width' => '100%'
+                    ]);
+                }
+                ?>
                   <?php
                 echo \app\components\TDetailView::widget([
                     'showToolbar' => false,
