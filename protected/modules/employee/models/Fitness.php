@@ -456,37 +456,15 @@ class Fitness extends \app\components\TActiveRecord
     public function getPdfFile($watermark = false)
     {
         $mpdf = new TPdfWriter();
-        $content = Yii::$app->view->render('/fitness/export-pdf.php', [
-            'model' => $this
-        ]);
 
-        $pre_interview = Template::findOne([
+        $fitness_heading = Template::findOne([
             'type_id' => 9
         ]);
 
         if ($watermark) {
             $mpdf->enableWaterMark('TOXSL');
         }
-        $mpdf->WriteHTML($pre_interview->content);
-
-        $footerDescription = "<table name='footer' width=\"1000\">
-           <tr>
-             <td style='font-size: 20px; padding-bottom: 20px;'>Employee Signature</td>
-           </tr>
-         </table>";
-        
-        $mpdf->SetHTMLFooter($footerDescription);
-        $mpdf->AddPage();
-        $mpdf->WriteHTML($content);
-
-        $footer = "<table name='footer' width=\"1000\">
-           <tr>
-             <td style='font-size: 20px; padding-bottom: 20px;'>Signature of the candidate<br><br> Date:_____________</td>
-             <td style='font-size: 20px; padding-bottom: 20px;' align='right'>Name and Signature of Medical Officer<br>with seal</td>
-           </tr>
-         </table>";
-
-        $mpdf->SetHTMLFooter($footer);
+        $mpdf->WriteHTML($fitness_heading->content);
 
         $path = TFileHelper::getTempDirectory() . '/' . $this->id . '.pdf';
         $mpdf->Output($path, 'F');

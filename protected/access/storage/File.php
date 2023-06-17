@@ -45,6 +45,16 @@ class File
             ],
             [
                 'actions' => [
+                    'view',
+                    'project'
+                ],
+                'allow' => true,
+                'roles' => [
+                    '@'
+                ]
+            ],
+            [
+                'actions' => [
                     'image'
                 ],
                 'allow' => true,

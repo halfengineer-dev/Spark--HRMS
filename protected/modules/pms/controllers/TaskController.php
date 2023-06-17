@@ -26,6 +26,7 @@ use app\modules\pms\models\search\Team;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\qa\models\Issue;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -432,7 +433,7 @@ class TaskController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id, $m = null, $ticket_id = null, $type = 1)
+    public function actionAdd($id, $m = null, $ticket_id = null, $type = 1, $bug = null)
     {
         $model = new Task();
         $model->loadDefaultValues();
@@ -499,6 +500,31 @@ class TaskController extends TController
             $model->description = $ticket->description;
         }
 
+        if ($bug != null) {
+            $issue = Issue::findOne($bug);
+            if ($issue == null) {
+                throw new NotFoundHttpException('The requested Issue does not exist.');
+            }
+            if (! User::hasRankGreaterThan(1000)) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to do this'));
+            }
+            if ($issue->state_id == Issue::STATE_DISCARD) {
+                throw new HttpException(403, Yii::t('app', 'Discarded bug cannot be converted to task.'));
+            }
+            $model->title = $issue->title;
+
+            $model->description = $issue->description;
+            if (! empty($issue->getFiles()))
+                foreach ($issue->getFiles()->each() as $file) {
+                    $model->description .= $file->linkify();
+                }
+            $model->test_request_id = $issue->test_request_id;
+            $model->project_id = $issue->testRequest->project->id;
+            $model->type_id = 0;
+            $issue->state_id = Issue::STATE_ACCEPTED;
+            $issue->save();
+        }
+
         $model->checkRelatedData([
             'assign_to_id' => User::class,
             'created_by_id' => User::class,
@@ -522,6 +548,14 @@ class TaskController extends TController
 
                 return $this->redirect($model->getUrl());
             }
+        }
+
+        if ($bug) {
+            $this->updateMenuItems();
+            return $this->render('select', [
+                'model' => $model,
+                'issue' => $issue
+            ]);
         }
 
         $this->updateMenuItems();
