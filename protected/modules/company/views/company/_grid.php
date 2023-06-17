@@ -28,9 +28,14 @@ use yii\widgets\Pjax;
             'id',
             [
                 'attribute' => 'logo_file',
-                'format' => 'image',
+                'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getImageUrl(true);
+                    return Html::img($data->getImageUrl(true), [
+                        'class' => 'img-responsive',
+                        'alt' => $data,
+                        'width' => '100',
+                        'height' => '100'
+                    ]);
                 }
             ],
             'title',

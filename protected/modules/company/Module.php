@@ -20,6 +20,7 @@ class Module extends TModule
     public $controllerNamespace = 'app\modules\company\controllers';
 
     public $defaultRoute = 'company';
+
     public static function subNav()
     {
         return TController::addMenu(\Yii::t('app', 'Companies'), '#', 'industry ', User::hasDepartment("HR") && User::hasRankGreaterThan(5000), [
@@ -38,11 +39,9 @@ class Module extends TModule
     public static function getRules()
     {
         return [
-            
-            'company/<id:\d+>/<title>' => 'company/company/view'
-            // 'company/post/<id:\d+>/<file>' => 'company/post/image',
-            // 'company/category/<id:\d+>/<title>' => 'company/category/type'
-        
+
+            'company/<id:\d+>/<title>' => 'company/company/view',
+            'company/image/<id:\d+>/<file>' => 'company/company/image'
         ];
     }
 }

@@ -795,7 +795,7 @@ class Company extends \app\components\TActiveRecord
         if ($thumbnail)
             $params['thumbnail'] = is_numeric($thumbnail) ? $thumbnail : 100;
 
-        return Yii::$app->getUrlManager()->createAbsoluteUrl($params);
+        return Yii::$app->getUrlManager()->createUrl($params);
     }
 
     public function isAllowed()

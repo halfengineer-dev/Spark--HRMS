@@ -85,6 +85,23 @@ class CompanyController extends TController
         ];
     }
 
+    public function actions()
+    {
+        return [
+            'image' => [
+                'class' => 'app\components\actions\ImageAction',
+                'modelClass' => Company::class,
+                'attribute' => 'logo_file'
+            ],
+            'image-upload' => [
+                'class' => 'app\components\actions\ImageUpload',
+                'modelClass' => Company::class,
+                'attribute' => 'logo_file',
+                'useFileObject' => true
+            ]
+        ];
+    }
+
     /**
      * Lists all Company models.
      *
@@ -231,43 +248,6 @@ class CompanyController extends TController
         return $this->render('update', [
             'model' => $model
         ]);
-    }
-
-    public function actionImage($id, $file = null, $thumbnail = false)
-    {
-        $model = $this->findModel($id, false);
-
-        $file = File::find()->where([
-            'OR',
-            [
-                'id' => $model->logo_file
-            ],
-            [
-                'key' => $model->logo_file
-            ]
-        ])->one();
-
-        $logo_file = null;
-
-        if (! empty($file)) {
-            $logo_file = $file->getFullPath();
-        } else if (! empty($model->files)) {
-            $logo_file = $model->files[0]->getFullPath();
-        }
-
-        if (! is_file($logo_file)) {
-
-            $logo_file = Yii::$app->view->theme->basePath . '/img/default.jpeg';
-        }
-        if ($thumbnail) {
-            $h = is_numeric($thumbnail) ? $thumbnail : 100;
-
-            $thumb_path = UPLOAD_PATH . 'thumbnail_' . basename($logo_file);
-            $img = Image::thumbnail($logo_file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
-            $img->save($thumb_path);
-            $logo_file = $thumb_path;
-        }
-        return Yii::$app->response->sendFile($logo_file);
     }
 
     public function actionMove($id)
