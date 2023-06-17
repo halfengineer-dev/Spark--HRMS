@@ -597,4 +597,17 @@ class Withdrawal extends \app\components\TActiveRecord
         return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
         // return $this->amount . ' [' . $this->currency->name . ']';
     }
+
+    public function checkAndUpdate()
+    {
+        $content = @file_get_contents($this->payment_link);
+
+        if ($content && preg_match('/Paid/', $content)) {
+            // paid and so mark it
+            self::log('paid and so marked it');
+            $this->state_id = self::STATE_RECIEVED;
+            return $this->save();
+        }
+        return false;
+    }
 }

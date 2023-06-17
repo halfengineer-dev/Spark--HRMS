@@ -57,7 +57,8 @@ class WithdrawalController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'mass'
+                            'mass',
+                            'check'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -98,6 +99,23 @@ class WithdrawalController extends TController
         return $this->render('view', [
             'model' => $model
         ]);
+    }
+
+    /**
+     * Displays a single Withdrawal model.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionCheck($id)
+    {
+        $model = $this->findModel($id);
+        if ($model->checkAndUpdate()) {
+            \Yii::$app->session->setFlash('success', 'Marked paid !!!');
+        } else {
+            \Yii::$app->session->setFlash('error', 'still pending !!!');
+        }
+        return $this->redirect($model->getUrl());
     }
 
     /**
@@ -346,6 +364,12 @@ class WithdrawalController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['check'] = [
+                            'label' => '<span class="glyphicon glyphicon-cog">Check</span>',
+                            'title' => Yii::t('app', 'Check'),
+                            'url' => $model->getUrl('check')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
