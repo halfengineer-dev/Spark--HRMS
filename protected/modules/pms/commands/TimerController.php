@@ -14,6 +14,7 @@ use app\modules\pms\models\Timer;
 use app\modules\pms\models\Project;
 use app\modules\qa\models\Request;
 use app\modules\qa\models\Issue;
+use app\modules\pms\models\Withdrawal;
 
 class TimerController extends TConsoleController
 {
@@ -149,8 +150,8 @@ class TimerController extends TConsoleController
 
     public function actionStopWhenOut()
     {
-        self::log('timers actionStopWhenOut  ' );
-        
+        self::log('timers actionStopWhenOut  ');
+
         $query = Timer::find()->alias('t');
 
         $query->where([
@@ -203,7 +204,7 @@ class TimerController extends TConsoleController
         }
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/release-sheet-report.php', [
             'query' => $query,
-            'date' => $date,
+            'date' => $date
         ]);
         $managersQuery = User::getUsersByRank(5000);
         $sub = '[Report]' . "Release Summary " . ' [ ' . $date . ' ]';
@@ -258,6 +259,33 @@ class TimerController extends TConsoleController
                     'html' => $html
                 ], false);
             }
+        }
+    }
+
+    public function actionWithdrawal()
+    {
+        self::log('actionWithdrawal');
+
+        $query = Withdrawal::find()->alias('t');
+
+        $query->where([
+            'in',
+            't.state_id',
+            [
+                Withdrawal::STATE_PENDING
+            ]
+        ]);
+        $query->andWhere([
+            'not',
+            't.url',
+            null
+        ]);
+        self::log('Withdrawals  : ' . $query->count());
+
+        $query->orderBy('t.id ASC');
+
+        foreach ($query->each() as $withdrawal) {
+            $withdrawal->checkAndUpdate();
         }
     }
 }
