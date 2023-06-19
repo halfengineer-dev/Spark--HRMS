@@ -103,20 +103,13 @@ if (is_null($model->profile)) {
 					<div class="card-body">
 					
                   <?php
-                $fileModel = \app\models\File::getImageFile($model->profile);
-                if ($fileModel) {
-                    echo Html::img($fileModel->getImageUrl(250), [
-                        'class' => 'img-fluid',
-                        'alt' => $model,
-                        'width' => '100%'
-                    ]);
-                } else {
-                    echo Html::img($model->getImageUrl(250), [
-                        'class' => 'img-fluid',
-                        'alt' => $model,
-                        'width' => '100%'
-                    ]);
-                }
+
+                echo Html::img($model->getImageUrl(250), [
+                    'class' => 'img-fluid',
+                    'alt' => $model,
+                    'width' => '100%'
+                ]);
+
                 ?>
                   <?php
                 echo \app\components\TDetailView::widget([
