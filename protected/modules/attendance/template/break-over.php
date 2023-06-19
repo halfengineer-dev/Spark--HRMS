@@ -18,10 +18,12 @@
 					<th>Event Type</th>
 					<th>Gate</th>
 					<th>Event Time</th>
+					<th>Event Difference</th>
 				</tr>
 			</thead>
 			<tbody>
             <?php
+            $total_diff = 0;
             foreach ($events as $event) {
                 ?>
             <tr>
@@ -30,9 +32,17 @@
 					<td><?php echo $event->getType(); ?></td>
 					<td><?php echo $event->machineEvent; ?></td>
 					<td><?php echo date('H:i a',strtotime($event->time)); ?></td>
+					<td><?php echo $event->getEventDifference() ?></td>
 				</tr>
+				
+				<?php $total_diff += $event->getEventDifference(true)?>
             <?php } ?>
-         </tbody>
+            <tr>
+					<td colspan='5'>Total time taken:</td>
+					<td><?php echo  \Yii::$app->formatter->asHours($total_diff) ?></td>
+				</tr>
+
+			</tbody>
 		</table>
 	</td>
 </tr>

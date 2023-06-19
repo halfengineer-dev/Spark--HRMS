@@ -442,6 +442,22 @@ class Event extends \app\components\TActiveRecord
         return $query;
     }
 
+    public function getEventDifference($total = false)
+    {
+        $event = $this->getEventTypeOff();
+
+        if (! empty($event)) {
+
+            if ($event->type_id == Event::TYPE_OUT) {
+                $diff = strtotime($this->time) - strtotime($event->time);
+                if ($total) {
+                    return $diff;
+                }
+                return \Yii::$app->formatter->asHours($diff);
+            }
+        }
+    }
+
     public function getEventDiff()
     {
         $event = $this->getEventTypeOff();
