@@ -3524,17 +3524,20 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
             $filename = Yii::$app->runtimePath . '/' . TStringHelper::basename($imageFile->key);
 
-            if (! empty($imageFile->account_id)) {
-                try {
-                    $provider = File::getProvider($imageFile->account_id);
-                    if ($provider) {
-                        self::log("Downloading file :" . $imageFile->id . ' - ' . $imageFile);
-                        file_put_contents($filename, $provider->get($imageFile->key));
+            try {
+                $provider = File::getProvider($imageFile->account_id);
+                if ($provider) {
+                    self::log("Downloading file :" . $imageFile->id . ' - ' . $imageFile);
+
+                    $content = $provider->get($imageFile->key);
+                    if ($content) {
+                        self::log("Saving file :" . $imageFile->id . ' - ' . $filename);
+                        file_put_contents($filename, $content);
                     }
-                } catch (\Exception $e) {
-                    self::log($e->getMessage());
-                    self::log($e->getTraceAsString());
                 }
+            } catch (\Exception $e) {
+                self::log($e->getMessage());
+                self::log($e->getTraceAsString());
             }
         }
 
