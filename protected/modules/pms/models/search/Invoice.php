@@ -47,6 +47,13 @@ class Invoice extends InvoiceModel
                 'string'
             ],
             [
+                'client_id',
+                'integer',
+                'when' => function ($model) {
+                    return is_numeric($model->client_id);
+                }
+            ],
+            [
                 'project_id',
                 'integer',
                 'when' => function ($model) {
@@ -110,7 +117,6 @@ class Invoice extends InvoiceModel
         }
 
         $query->andFilterWhere([
-            // 'i.amount' => $this->amount,
             'i.currency_type_id' => $this->currency_type_id,
             'i.gst' => $this->gst,
             'i.transaction_type_id' => $this->transaction_type_id,
