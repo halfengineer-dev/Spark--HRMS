@@ -671,9 +671,6 @@ class Ticket extends \app\components\TActiveRecord
                     return false;
                     break;
                 case self::STATE_ASSIGNED:
-                    if ($this->createdBy->isSelf()) {
-                        return false;
-                    }
                     break;
                 case self::STATE_INPROGRESS:
                     if (! $this->assignTo->isSelf()) {
