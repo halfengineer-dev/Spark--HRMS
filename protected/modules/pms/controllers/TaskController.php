@@ -417,7 +417,7 @@ class TaskController extends TController
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
         $message = "";
-        if ($model->commits == null) {
+        if ($model->git_commit_required && $model->commits == null) {
             if ($model->actual_time != null)
                 $message = '** Work Has Done But No Commit Is There';
         }
