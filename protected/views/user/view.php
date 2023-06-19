@@ -103,7 +103,7 @@ if (is_null($model->profile)) {
 					<div class="card-body">
 					
                   <?php
-                $fileModel = \app\models\File::getImageFile($model->profile);
+                $fileModel = ($model->profile) ? $model->profile->getImageFile() : '';
                 if ($fileModel) {
                     echo Html::img($fileModel->getImageUrl(250), [
                         'class' => 'img-fluid',
