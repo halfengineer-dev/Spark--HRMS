@@ -6,7 +6,7 @@ define('PROJECT_NAME', 'ProMIS.ONE');
 
 define('ENABLE_ERP', true);
 define('ENABLE_LDAP', 'toxsltech.com');
-//define('ENABLE_MEM_CACHE', 'cache');
+define('ENABLE_MEM_CACHE', 'cache');
 define('ENABLE_IP_LOCK', true);
 
 if (is_file('.dev')) {
