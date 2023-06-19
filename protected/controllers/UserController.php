@@ -307,6 +307,7 @@ class UserController extends TController
                 $file = $thumb_path;
             }
         }
+        @ob_clean();
         return Yii::$app->response->sendFile($file);
     }
 
