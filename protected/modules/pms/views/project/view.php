@@ -88,7 +88,7 @@ echo Execution::widget([
                             'task/project',
                             'id' => $model->id
                         ]));
-
+                        $this->context->addPanel('Bugs', 'bugs', 'Task', $model);
                         $this->context->addPanelUrl('Team [' . $model->getTeams()
                             ->count() . ']', Url::toRoute([
                             'team/project',
@@ -187,7 +187,6 @@ echo Execution::widget([
                         }
 
                         $this->context->addPanelPage('Performance', $model, '_performance');
-                        $this->context->addPanel('Bugs', 'bugs', 'Task', $model);
 
                         $this->context->endPanel();
                         ?>
