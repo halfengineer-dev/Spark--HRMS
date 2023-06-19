@@ -677,7 +677,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         if (! is_numeric($this->country)) {
             return $this->country;
         }
-        $countries = World::countries();
+        $countries = array_values(World::countries());
         return $countries[$this->country];
     }
 
