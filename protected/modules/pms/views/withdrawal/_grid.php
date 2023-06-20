@@ -54,8 +54,8 @@ Pjax::begin([
                     return $data->getRelatedDataLink('invoice_id', true);
                 }
             ],
-            /* 'detail:html',*/
-            //'converted_on:datetime',
+            'payment_link:url',
+            'converted_on:datetime',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
