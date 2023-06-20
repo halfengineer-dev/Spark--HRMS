@@ -600,6 +600,10 @@ class Withdrawal extends \app\components\TActiveRecord
 
     public function checkAndUpdate()
     {
+        if (empty($this->payment_link)) {
+            return false;
+        }
+
         $content = @file_get_contents($this->payment_link);
 
         if ($content && preg_match('/Paid/', $content)) {
