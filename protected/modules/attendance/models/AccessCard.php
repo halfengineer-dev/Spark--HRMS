@@ -180,7 +180,8 @@ class AccessCard extends \app\components\TActiveRecord
                     'card_id',
                     'issue_date',
                     'valid_till',
-                    'created_by_id'
+                    'created_by_id',
+                    'state_id'
                 ],
                 'required'
             ],
