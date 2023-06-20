@@ -573,6 +573,7 @@ class Withdrawal extends \app\components\TActiveRecord
             $invoice->transaction = $this->transaction ? $this->transaction : 'w' . $this->id;
             $invoice->paid_on = date('Y-m-d H:i:s');
             $invoice->save();
+            $invoice->updateHistory('marked by withdrawal');
         }
     }
 
