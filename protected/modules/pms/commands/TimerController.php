@@ -277,8 +277,9 @@ class TimerController extends TConsoleController
         ]);
         $query->andWhere([
             'not',
-            't.url',
-            null
+            [
+                't.payment_link' => null
+            ]
         ]);
         self::log('Withdrawals  : ' . $query->count());
 
