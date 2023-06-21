@@ -31,27 +31,46 @@ class EmailQueue extends SmtpEmailQueue
      */
     protected function unsubscribeCheck($to)
     {
-        $found1 = User::findByEmail($to);
-        $found2 = Department::findByEmail($to);
-        $found3 = Client::findByEmail($to);
-        $found4 = Profile::findByEmail($to);
-
-        self::log("$found1 :$found2 :$found3 :$found4 ");
-
         if (in_array($to, [
             'support@jiwebtech.com'
         ])) {
-            return parent::unsubscribeCheck($to);
+            return true;
         }
-        // if not group or client then must be user
-        if ($found2 == null && $found3 == null && $found4 == null) {
 
-            if ($found1 == null || $found1->hasRank(0, 10)) {
+        $found1 = User::findByEmail($to);
+        if ($found1) {
+            if ($found1->hasRank(0, 10)) {
 
                 $this->discard();
                 return false;
             }
+            return true;
         }
+        $found2 = Department::findByEmail($to);
+        if ($found2) {
+            if (! $found2->isActive()) {
+
+                $this->discard();
+                return false;
+            }
+            return true;
+        }
+
+        $found3 = Client::findByEmail($to);
+        if ($found3) {
+            if (! $found3->isActive()) {
+
+                $this->discard();
+                return false;
+            }
+            return true;
+        }
+        $found4 = Profile::findByEmail($to);
+        if ($found4) {
+            return true;
+        }
+
+        self::log("none matching so check next ");
 
         return parent::unsubscribeCheck($to);
     }
