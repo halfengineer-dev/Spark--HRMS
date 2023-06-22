@@ -183,6 +183,7 @@ class Vehicle extends \app\components\TActiveRecord
                     'parking_slot_id',
                     'company_id',
                     'created_by_id',
+                    'state_id',
                     'created_on'
                 ],
                 'required'
