@@ -74,7 +74,9 @@ class ProjectController extends TController
                             'high-priority',
                             'priority',
                             'unlock',
-                            'client'
+                            'client',
+                            'assign',
+                            'delete-user',
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -83,8 +85,7 @@ class ProjectController extends TController
                     ],
                     [
                         'actions' => [
-                            'assign',
-                            'delete-user',
+
                             'message',
                             'git-sync'
                         ],
