@@ -1308,6 +1308,13 @@ class Record extends \app\components\TActiveRecord
 
     public function updateAttendanceState()
     {
+        $settings = new SettingsForm();
+
+        if (! $settings->enable) {
+            self::log("Not enabled");
+            return 0;
+        }
+
         $state_id = self::STATE_ABSENT;
 
         if ($this->isToday() && $this->user->getCurrentlyStatus(true)) {
@@ -1384,7 +1391,7 @@ class Record extends \app\components\TActiveRecord
 
         $total_time = (int) $this->total_time;
 
-         $lastUserStatus = $this->getUserStatus()->one();
+        $lastUserStatus = $this->getUserStatus()->one();
 
         if ($lastUserStatus != null) {
             // lets use work time for attendance
@@ -1453,6 +1460,16 @@ class Record extends \app\components\TActiveRecord
             $state_id = self::STATE_ABSENT;
             self::log(' mark absent in morning hour are less than 5:15 hours:' . $state_id);
         }
+
+        // / mark absent if project status rejected
+        $rejectedProjectStatus = $this->getProjectStatus()->andWhere([
+            'state_id' => ProjectStatus::STATE_REJECTED
+        ]);
+        if ($rejectedProjectStatus->count() > 0) {
+            $state_id = self::STATE_ABSENT;
+            self::log(' mark absent if project status rejected :' . $state_id);
+        }
+
         self::log(' final:' . $state_id);
         return $state_id;
     }
