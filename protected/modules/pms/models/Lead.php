@@ -150,6 +150,7 @@ class Lead extends \app\components\TActiveRecord
                     'title',
                     'client_id',
                     'company_id',
+                    'state_id',
                     'created_by_id'
                 ],
                 'required'

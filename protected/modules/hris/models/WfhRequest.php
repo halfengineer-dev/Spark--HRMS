@@ -168,6 +168,7 @@ class WfhRequest extends \app\components\TActiveRecord
                     'user_id',
                     'type_id',
                     'created_on',
+                    'state_id',
                     'created_by_id'
                 ],
                 'required'

@@ -196,6 +196,7 @@ class ProjectReport extends \app\components\TActiveRecord
                     'content',
                     'learnings',
                     'project_id',
+                    'state_id',
                     'created_by_id'
                 ],
                 'required'
