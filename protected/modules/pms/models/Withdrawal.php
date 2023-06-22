@@ -572,8 +572,12 @@ class Withdrawal extends \app\components\TActiveRecord
             $invoice->state_id = Invoice::STATE_PAID;
             $invoice->transaction = $this->transaction ? $this->transaction : 'w' . $this->id;
             $invoice->paid_on = date('Y-m-d H:i:s');
-            $invoice->save();
-            $invoice->updateHistory('marked by withdrawal');
+            if ($invoice->save()) {
+                self::log('invoice updated');
+                $invoice->updateHistory('marked by withdrawal');
+            }
+        } else {
+            self::log('invoice NOT updated  :' . ($invoice->amount == $this->amount));
         }
     }
 
