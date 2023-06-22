@@ -1,8 +1,10 @@
 
 
 <?php
+use app\modules\asset\models\Connection;
 use app\modules\asset\models\Log;
 use app\modules\pms\models\Task;
+use app\modules\attendance\models\AccessCard;
 
 ?>
 <!DOCTYPE html>
@@ -59,15 +61,14 @@ img {
 						<td style="font-size: 14px;" width="50%">Designation :  <?php echo $model->employee->designation;?></td>
 					</tr>
 					<tr>
-						<td style="font-size: 14px;" width="50%">Emp. Code :  <?php echo $model->employee->emp_code;?></td>
+						<td style="font-size: 14px;" width="50%">Emp. ID:  <?php echo $model->employee->id;?></td>
 						<td style="font-size: 14px;" width="50%">Department :  <?php echo $model->employee->user->department;?></td>
 					</tr>
 				</table>
 			</td>
 		</tr>
 		<tr>
-			<td><br>
-			<br></td>
+			<td><br> <br></td>
 		</tr>
 		<tr>
 			<td>
@@ -99,7 +100,7 @@ img {
 						<td width="20%"></td>
 					</tr>
 					<tr>
-						<td style="font-size: 14px;" width="30%">Offfice Assets
+						<td style="font-size: 14px;" width="30%">Office Assets
 							<ul>
 								<li>&nbsp;Access/Identity Card</li>
 								<li>&nbsp;Laptop</li>
@@ -107,20 +108,34 @@ img {
 								<li>&nbsp;Data Cable</li>
 							</ul>
 						</td>
-						<td style="font-size: 14px;" width="50%">
-                        <?php
-                        $assets = Log::find()->where([
-                            'user_id' => $model->employee_id
-                        ])->andWhere([
-                            'state_id' => Log::STATE_ACTIVE
-                        ]);
-                        if ($assets->count() > 0) {
-                            foreach ($assets->each() as $asset) {
-                                echo $asset->device;
-                            }
-                        }
-                        ?>
-                     </td>
+						<td style="font-size: 14px;" width="50%">&nbsp;
+						
+							<?php
+    $assets = AccessCard::find()->where([
+        'user_id' => $model->employee_id
+    ])->andWhere([
+        'state_id' => AccessCard::STATE_ACTIVE
+    ]);
+    if ($assets->count() > 0) {
+        foreach ($assets->each() as $asset) {
+            echo $asset->card_id;
+        }
+    }
+    ?> <br>
+    <?php
+    $assets = Log::find()->where([
+        'user_id' => $model->employee_id
+    ])->andWhere([
+        'state_id' => Log::STATE_ACTIVE
+    ]);
+    if ($assets->count() > 0) {
+        foreach ($assets->each() as $asset) {
+            echo $asset->device;
+        }
+    }
+    ?><br><br><br>
+
+						</td>
 						<td width="20%"></td>
 					</tr>
 					<tr>
