@@ -2,6 +2,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use kartik\select2\Select2;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Expense */
@@ -45,7 +46,18 @@ $form = TActiveForm::begin([
 	
       <div id="expense_file">
          <?php echo $form->field($model, 'check_file')->fileInput()  ?>
-          <?php echo $form->field($model, 'vendor_id')->dropDownList($model->getVendorOptions(),['prompt' => '']) ?>
+          <?php
+
+echo $form->field($model, 'vendor_id')->widget(Select2::classname(), [
+            'data' => $model->getVendorOptions(),
+            'options' => [
+                'placeholder' => '---SELECT---'
+            ],
+            'pluginOptions' => [
+                'allowClear' => true
+            ]
+        ]);
+        ?>
          
       </div>
 		<div id="check_no_div">
