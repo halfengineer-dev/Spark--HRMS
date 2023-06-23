@@ -420,6 +420,14 @@ class Request extends \app\components\TActiveRecord
                 'message' => "End date can not be less than Start date.",
                 'type' => 'date'
             ],
+            
+            [
+                [
+                    'planned_end_date',
+                    'planned_start_date'
+                ],
+                'date'
+            ],
             [
                 [
                     'title'
