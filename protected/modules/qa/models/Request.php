@@ -423,13 +423,6 @@ class Request extends \app\components\TActiveRecord
             
             [
                 [
-                    'planned_end_date',
-                    'planned_start_date'
-                ],
-                'date'
-            ],
-            [
-                [
                     'title'
                 ],
                 'string',
