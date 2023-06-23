@@ -3570,4 +3570,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return $data;
     }
+
+    public static function getLastAddedUser()
+    {
+        return User::find()->alias('u')
+            ->joinWith('role as r')
+            ->where([
+            '>=',
+            'r.rank_id',
+            User::hasRankGreaterThan(10)
+        ])
+            ->one();
+    }
 }

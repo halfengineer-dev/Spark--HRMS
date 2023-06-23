@@ -33,6 +33,7 @@ use yii\imagine\Image;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
+use app\modules\employee\models\Profile;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -354,6 +355,16 @@ class UserController extends TController
     public function actionAdd($profile_id = null)
     {
         $model = new User();
+
+        // if last added user profile not exist
+        $lastAddedUser = User::getLastAddedUser();
+        $exist = Profile::find()->where([
+            'id' => $lastAddedUser->id
+        ])->exists();
+        if (! $exist) {
+            throw new HttpException(403, Yii::t('app', 'Please complete profile first of' . $lastAddedUser->full_name));
+        }
+
         $model->loadDefaultValues();
         $model->role_id = UserRole::findByTitle('Employee');
         $model->state_id = User::STATE_INACTIVE;
