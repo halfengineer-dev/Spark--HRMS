@@ -538,19 +538,17 @@ class CalendarController extends TController
             ])
             // 'visible' => User::isAdmin ()
         ];
-        /*
-         * TODO
-         * $this->menu['Auto Sync'] = [
-         * 'label' => '<span class="glyphicon glyphicon-ok"></span> Auto Sync',
-         * 'title' => Yii::t('app', 'Auto Sync'),
-         * 'url' => [
-         * 'sync-user-month',
-         * 'user' => $uid,
-         * 'ym' => $year_month
-         * ],
-         * 'visible' => User::isAdmin()
-         * ];
-         */
+
+        $this->menu['Auto Sync'] = [
+            'label' => '<span class="glyphicon glyphicon-ok"></span> Auto Sync',
+            'title' => Yii::t('app', 'Auto Sync'),
+            'url' => [
+                'sync-user-month',
+                'user' => $uid,
+                'ym' => $year_month
+            ],
+            'visible' => User::isAdmin()
+        ];
 
         $this->menu['lock'] = [
             'label' => Yii::t('app', 'Lock'),
