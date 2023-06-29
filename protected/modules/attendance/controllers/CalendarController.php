@@ -560,7 +560,7 @@ class CalendarController extends TController
                 'is_verified' => Record::IS_VERIFIED,
                 'user' => $uid
             ],
-            'visible' => User::hasAccess(5000, 'HR')
+            'visible' => User::hasRankGreaterThan(5000)
         ];
 
         $this->menu['unlock'] = [
@@ -572,7 +572,7 @@ class CalendarController extends TController
                 'is_verified' => Record::IS_NOT_VERIFED,
                 'user' => $uid
             ],
-            'visible' => User::hasAccess(5000, 'HR')
+            'visible' => User::hasRankGreaterThan(5000)
         ];
         $this->menu['sheet'] = [
             'label' => '<span class="glyphicon glyphicon-download"></span>',
