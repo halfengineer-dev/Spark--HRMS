@@ -500,9 +500,10 @@ class CalendarController extends TController
         if ($ym == null) {
             $ym = date('Y-m');
         }
+        $days = intval(date('t', strtotime($ym)));
         $active_user = User::findOne($user);
         \Yii::warning($active_user . ' :actionSyncUserMonth  :' . $ym);
-        for ($i = 1; $i <= 31; $i ++) {
+        for ($i = 1; $i <= $days; $i ++) {
             $date = sprintf("%s-%02d", $ym, $i);
             \Yii::warning("Updating Attendence for date :" . $date);
             Record::syncUser($active_user, $date);
@@ -547,7 +548,7 @@ class CalendarController extends TController
                 'user' => $uid,
                 'ym' => $year_month
             ],
-            'visible' => User::isAdmin()
+            'visible' => User::hasAccess(5000, 'HR')
         ];
 
         $this->menu['lock'] = [
@@ -559,7 +560,7 @@ class CalendarController extends TController
                 'is_verified' => Record::IS_VERIFIED,
                 'user' => $uid
             ],
-            'visible' => User::hasRankGreaterThan(5000)
+            'visible' => User::hasAccess(5000, 'HR')
         ];
 
         $this->menu['unlock'] = [
@@ -571,7 +572,7 @@ class CalendarController extends TController
                 'is_verified' => Record::IS_NOT_VERIFED,
                 'user' => $uid
             ],
-            'visible' => User::hasRankGreaterThan(5000)
+            'visible' => User::hasAccess(5000, 'HR')
         ];
         $this->menu['sheet'] = [
             'label' => '<span class="glyphicon glyphicon-download"></span>',
