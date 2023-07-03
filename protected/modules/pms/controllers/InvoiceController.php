@@ -163,7 +163,7 @@ class InvoiceController extends TController
         if (is_numeric($id)) {
             $client = Client::findOne($id);
             if (is_null($client)) {
-                throw new NotFoundHttpException('The requested project does not exist.');
+                throw new NotFoundHttpException('The requested client does not exist.');
             }
 
             $searchModel->client_id = $client->id;

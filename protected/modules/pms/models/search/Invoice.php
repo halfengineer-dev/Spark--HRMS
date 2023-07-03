@@ -26,8 +26,8 @@ class Invoice extends InvoiceModel
             [
                 [
                     'id',
-
                     'currency_type_id',
+
                     'gst',
                     'transaction_type_id',
                     'type_id',
@@ -40,7 +40,6 @@ class Invoice extends InvoiceModel
             [
                 [
                     'amount',
-                    'client_id',
                     'created_by_id',
                     'transaction'
                 ],
@@ -148,11 +147,6 @@ class Invoice extends InvoiceModel
         ])
             ->andFilterWhere([
             'like',
-            'i.description',
-            $this->description
-        ])
-            ->andFilterWhere([
-            'like',
             'cb.full_name',
             $this->created_by_id
         ])
@@ -164,7 +158,7 @@ class Invoice extends InvoiceModel
 
         if (is_numeric($this->project_id)) {
             $query->andFilterWhere([
-                'p.id' => $this->project_id
+                'i.project_id' => $this->project_id
             ]);
         } else {
             $query->andFilterWhere([
@@ -175,7 +169,7 @@ class Invoice extends InvoiceModel
         }
         if (is_numeric($this->client_id)) {
             $query->andFilterWhere([
-                'p.client_id' => $this->client_id
+                'i.client_id' => $this->client_id
             ]);
         } else {
 
