@@ -39,7 +39,7 @@ class EmailQueue extends SmtpEmailQueue
 
         $found1 = User::findByEmail($to);
         if ($found1) {
-            if ($found1->hasRank(0, 10)) {
+            if (! $found1->isActive() || $found1->hasRank(0, 10)) {
 
                 $this->discard();
                 return false;
