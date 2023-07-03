@@ -577,7 +577,7 @@ class Withdrawal extends \app\components\TActiveRecord
                 $invoice->updateHistory('marked by withdrawal');
             }
         } else {
-            self::log('invoice NOT updated  :' . ($invoice->amount == $this->amount));
+            self::log('invoice NOT updated  :');
         }
     }
 
