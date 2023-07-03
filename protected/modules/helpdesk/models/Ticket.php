@@ -500,7 +500,9 @@ class Ticket extends \app\components\TActiveRecord
         if ($this->helpdesk->manager_id == Yii::$app->user->id) {
             return true;
         }
-
+        if ($this->helpdesk->manager->type_id == Yii::$app->user->identity->type_id) {
+            return true;
+        }
         if (User::hasRankGreaterThan(5000) && Yii::$app->user->identity->isManagedUser($this->created_by_id)) {
             return true;
         }

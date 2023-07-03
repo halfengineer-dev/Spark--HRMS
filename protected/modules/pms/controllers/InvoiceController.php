@@ -171,10 +171,11 @@ class InvoiceController extends TController
         }
 
         $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andFilterWhere([
+            'i.client_id' => $searchModel->client_id
+        ]);
 
-        $this->updateMenuItems($searchModel);
-
-        return $this->render('index', [
+        return $this->render('client', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
