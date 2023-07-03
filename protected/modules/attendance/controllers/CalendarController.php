@@ -539,41 +539,43 @@ class CalendarController extends TController
             ])
             // 'visible' => User::isAdmin ()
         ];
+        if (\Yii::$app->controller->action->id != 'holiday') {
 
-        $this->menu['Auto Sync'] = [
-            'label' => '<span class="glyphicon glyphicon-ok"></span> Auto Sync',
-            'title' => Yii::t('app', 'Auto Sync'),
-            'url' => [
-                'sync-user-month',
-                'user' => $uid,
-                'ym' => $year_month
-            ],
-            'visible' => User::hasAccess(5000, 'HR')
-        ];
+            $this->menu['Auto Sync'] = [
+                'label' => '<span class="glyphicon glyphicon-ok"></span> Auto Sync',
+                'title' => Yii::t('app', 'Auto Sync'),
+                'url' => [
+                    'sync-user-month',
+                    'user' => $uid,
+                    'ym' => $year_month
+                ],
+                'visible' => User::hasAccess(5000, 'HR')
+            ];
 
-        $this->menu['lock'] = [
-            'label' => Yii::t('app', 'Lock'),
-            'title' => Yii::t('app', 'Lock'),
-            'url' => [
-                'lock-unlock-month',
-                'ym' => $year_month,
-                'is_verified' => Record::IS_VERIFIED,
-                'user' => $uid
-            ],
-            'visible' => User::hasRankGreaterThan(5000)
-        ];
+            $this->menu['lock'] = [
+                'label' => Yii::t('app', 'Lock'),
+                'title' => Yii::t('app', 'Lock'),
+                'url' => [
+                    'lock-unlock-month',
+                    'ym' => $year_month,
+                    'is_verified' => Record::IS_VERIFIED,
+                    'user' => $uid
+                ],
+                'visible' => User::hasRankGreaterThan(5000)
+            ];
 
-        $this->menu['unlock'] = [
-            'label' => Yii::t('app', 'UnLock'),
-            'title' => Yii::t('app', 'UnLock'),
-            'url' => [
-                'lock-unlock-month',
-                'ym' => $year_month,
-                'is_verified' => Record::IS_NOT_VERIFED,
-                'user' => $uid
-            ],
-            'visible' => User::hasRankGreaterThan(5000)
-        ];
+            $this->menu['unlock'] = [
+                'label' => Yii::t('app', 'UnLock'),
+                'title' => Yii::t('app', 'UnLock'),
+                'url' => [
+                    'lock-unlock-month',
+                    'ym' => $year_month,
+                    'is_verified' => Record::IS_NOT_VERIFED,
+                    'user' => $uid
+                ],
+                'visible' => User::hasRankGreaterThan(5000)
+            ];
+        }
         $this->menu['sheet'] = [
             'label' => '<span class="glyphicon glyphicon-download"></span>',
             'title' => \Yii::t('app', 'download'),
