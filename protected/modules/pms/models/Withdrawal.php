@@ -538,7 +538,7 @@ class Withdrawal extends \app\components\TActiveRecord
                 'model' => $this,
                 'to' => 'hr-finance@toxsltech.com',
                 'subject' => 'New : ' . $this->getSubject(),
-                'html' => 'New Withdrawal'
+                'html' => 'New Withdrawal: ' . $this->linkify(null, true)
             ]);
             return;
         }
@@ -583,7 +583,7 @@ class Withdrawal extends \app\components\TActiveRecord
 
     public function getSubject()
     {
-        $subject = 'Withdrawal-' . $this->id . ' :State Changed to ' . $this->getState();
+        $subject = 'Withdrawal-' . $this->id . ' :State Changed to :' . $this->getState();
         return $subject;
     }
 
