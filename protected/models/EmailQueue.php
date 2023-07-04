@@ -37,7 +37,9 @@ class EmailQueue extends SmtpEmailQueue
             return true;
         }
 
-        $found1 = User::findByEmail($to);
+        $found1 = User::findOne([
+            'email' => $to
+        ]);
         if ($found1) {
             if (! $found1->isActive() || $found1->hasRank(0, 10)) {
 
