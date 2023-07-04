@@ -853,6 +853,9 @@ class Task extends \app\components\TActiveRecord
 
                     break;
                 case self::STATE_INPROGRESS:
+                    if ($this->assign_to_id != Yii::$app->user->identity->id) {
+                        return false;
+                    }
                     $this->start_date = date("Y-m-d H:i:s");
                     // $this->end_date = null;
                     break;

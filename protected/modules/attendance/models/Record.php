@@ -1237,7 +1237,7 @@ class Record extends \app\components\TActiveRecord
     {
         if ($event->type_id == Event::TYPE_IN) {
             \Yii::warning('Event Id : ' . $event->id);
-            $query = Event::findActive()->andWhere([
+            $query = Event::find()->andWhere([
                 'user_id' => $event->user_id,
                 'date' => date('Y-m-d')
             ]);
@@ -1252,12 +1252,6 @@ class Record extends \app\components\TActiveRecord
                 '>=',
                 'created_on',
                 date("Y-m-d H:i:s", strtotime('-45 minutes'))
-            ]);
-            // does not consider cafeteria gate for last Out event (for longer break)
-            $query->andWhere([
-                '!=',
-                'machine_event_id',
-                3
             ]);
 
             \Yii::warning('First Event : ' . $firstEvent);
@@ -1469,7 +1463,7 @@ class Record extends \app\components\TActiveRecord
         $rejectedProjectStatus = $this->getProjectStatus()->andWhere([
             'state_id' => ProjectStatus::STATE_REJECTED
         ]);
-        if ($rejectedProjectStatus->count() > 0) {
+        if ($this->user->role->rank_id >= 10 && $rejectedProjectStatus->count() > 0) {
             $state_id = self::STATE_ABSENT;
             self::log(' mark absent if project status rejected :' . $state_id);
         }
