@@ -1469,7 +1469,7 @@ class Record extends \app\components\TActiveRecord
         $rejectedProjectStatus = $this->getProjectStatus()->andWhere([
             'state_id' => ProjectStatus::STATE_REJECTED
         ]);
-        if ($rejectedProjectStatus->count() > 0) {
+        if ($this->user->role->rank_id >=10 && $rejectedProjectStatus->count() > 0) {
             $state_id = self::STATE_ABSENT;
             self::log(' mark absent if project status rejected :' . $state_id);
         }
