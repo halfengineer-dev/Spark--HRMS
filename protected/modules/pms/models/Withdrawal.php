@@ -611,12 +611,13 @@ class Withdrawal extends \app\components\TActiveRecord
 
         $content = @file_get_contents($this->payment_link);
 
-        if ($content && preg_match('/Paid/', $content)) {
+        if (! empty($content) && preg_match('/Paid/', $content)) {
 
             $this->state_id = self::STATE_RECIEVED;
             if ($this->save()) {
                 // paid and so mark it
                 self::log('paid and so marked it');
+                return true;
             }
         }
         return false;
