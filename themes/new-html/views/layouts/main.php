@@ -18,6 +18,7 @@ use app\components\TMenuFilter;
 use app\widgets\CompanySelect;
 use app\models\User;
 use app\models\App;
+use app\modules\helpdesk\widgets\PendingTicket;
 
 $user = Yii::$app->user->identity;
 
@@ -89,9 +90,8 @@ $this->beginPage()?>
 					<div class="panel-header">
 						<div class="logo">
 							<a href="<?= Url::home();?>"> ProMIS.<span>ONE</span>
-							</a>
-							<a class="show_collaps" href="<?= Url::home();?>">
-								<img src="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" alt="">
+							</a> <a class="show_collaps" href="<?= Url::home();?>"> <img
+								src="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" alt="">
 							</a>
 						</div>
 					</div>
@@ -146,11 +146,11 @@ if ($apps->count() > 0) {
     foreach ($apps->each() as $model) {
         ?>
 					<div class="col-4 px-0">
-											<a href="<?= $model->url?>" target="_blank"> 
+											<a href="<?= $model->url?>" target="_blank">
 												<h3><?= $model->title?></h3>
 											</a>
 
-											
+
 
 										</div>
 					<?php }?>
@@ -164,7 +164,7 @@ if ($apps->count() > 0) {
 								</div> <!-- -------------Apps modal end --------------></li>
 								
 								<?php }?>
-
+						    <li><?php echo PendingTicket::widget(['visible'=>true]);?></li>
 							<li><?php echo Approval::widget(['visible'=>true]);?></li>
 							<li class="dropdown"><span class="d-none d-xl-block"> <a href="#"
 									id="show-help" title="Help"><i class="fa fa-question-circle"></i>
