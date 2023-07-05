@@ -12,9 +12,19 @@ class PendingTicket extends TBaseWidget
 
     public function renderHtml()
     {
-        $count = Ticket::findActive(Ticket::STATE_NEW)->andWhere([
+        $count = Ticket::find()->where([
+            'in',
+            'state_id',
+            [
+                Ticket::STATE_NEW,
+                Ticket::STATE_INPROGRESS,
+                Ticket::STATE_ASSIGNED
+            ]
+        ])
+            ->andWhere([
             'assign_to_id' => Yii::$app->user->id
-        ])->count();
+        ])
+            ->count();
 
         echo $this->render('_ticket', [
             'id' => $this->id,
