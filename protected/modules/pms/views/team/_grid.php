@@ -54,9 +54,9 @@ use yii\widgets\Pjax;
                 'attribute' => 'user_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getRelatedDataLink('user_id') . $data->user->getPresent();
+                    return $data->getRelatedDataLink('user_id') . $data->user->getPresent();
                 }
-                ],
+            ],
 
             [
                 'attribute' => 'skills',

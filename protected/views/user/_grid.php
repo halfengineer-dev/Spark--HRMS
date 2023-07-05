@@ -1,6 +1,7 @@
 <?php
 use app\components\grid\TGridView;
 use yii\widgets\Pjax;
+use yii\helpers\Html;
 /**
  *
  * @var yii\web\View $this
@@ -20,6 +21,17 @@ use yii\widgets\Pjax;
         'filterModel' => $searchModel,
         'columns' => [
             'id',
+            [
+                'attribute' => 'profile_file',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Html::img($data->getImageUrl(250), [
+                        'class' => 'img-fluid',
+                        'alt' => $data,
+                        'width' => '100%'
+                    ]);
+                }
+            ],
             'full_name',
             'email:email',
             /* 'password',*/
@@ -34,8 +46,7 @@ use yii\widgets\Pjax;
             /* 'country',*/
             /* 'zipcode',*/
             /* 'language',*/
-            /* ['attribute' => 'profile_file','filter'=>$searchModel->getFileOptions(),
-			'value' => function ($data) { return $data->getFileOptions($data->profile_file);  },],*/
+            
             /* 'tos',*/
            // 'role_id',
         		

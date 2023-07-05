@@ -1,7 +1,8 @@
 <?php
 use app\components\grid\TGridView;
-use yii\widgets\Pjax;
 use app\models\User;
+use yii\helpers\Html;
+use yii\widgets\Pjax;
 /**
  *
  * @var yii\web\View $this
@@ -24,6 +25,17 @@ use app\models\User;
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
+            [
+                'attribute' => 'profile_file',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Html::img($data->getImageUrl(250), [
+                        'class' => 'img-fluid',
+                        'alt' => $data,
+                        'width' => '100%'
+                    ]);
+                }
+            ],
             'full_name',
             'email:email',
             /* 'password',*/
@@ -83,7 +95,7 @@ use app\models\User;
                 'label' => 'Rating',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getLatestRating() ? $data->getLatestRating() : 0;
+                    return $data->getLatestRating() ? $data->getLatestRating() : 0;
                 }
             ],
             [

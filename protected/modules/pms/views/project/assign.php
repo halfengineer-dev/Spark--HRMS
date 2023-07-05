@@ -44,6 +44,17 @@ use app\base\BasePageHeader;
                 'visible' => User::hasRankGreaterThan('1000')
             ],
             'id',
+            [
+                'attribute' => 'profile_file',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Html::img($data->getImageUrl(250), [
+                        'class' => 'img-fluid',
+                        'alt' => $data,
+                        'width' => '100%'
+                    ]);
+                }
+            ],
             'full_name',
             [
                 'attribute' => 'skills',
@@ -56,9 +67,9 @@ use app\base\BasePageHeader;
                 'header' => '<a>Assigned Tasks</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getPendingTasks()->count();
+                    return $data->getPendingTasks()->count();
                 }
-                ],
+            ],
             [
                 'attribute' => 'type_id',
                 'label' => 'Department',
@@ -72,7 +83,7 @@ use app\base\BasePageHeader;
                 'label' => 'Designation',
                 'filter' => isset($searchModel) ? $searchModel->getRoleOptions() : null,
                 'value' => function ($data) {
-                return $data->role;
+                    return $data->role;
                 }
             ],
 
@@ -83,7 +94,7 @@ use app\base\BasePageHeader;
                 'value' => function ($data) {
                     return $data->getStateBadge();
                 }
-            ],
+            ]
         ]
     ]);
     ?>

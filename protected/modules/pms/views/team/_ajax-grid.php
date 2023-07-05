@@ -36,6 +36,17 @@ echo TGridView::widget([
     'columns' => [
         'id',
         [
+            'attribute' => 'user_id',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return Html::img($data->user->getImageUrl(250), [
+                    'class' => 'img-fluid',
+                    'alt' => $data->user,
+                    'width' => '100%'
+                ]);
+            }
+        ],
+        [
 
             'attribute' => 'user_id',
             'format' => 'raw',
