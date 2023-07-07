@@ -24,6 +24,8 @@ class SettingsForm extends SettingsFormCommon
 
     public $useUserStatustimeForAttendace = 0;
 
+    public $markAbsentifProjectStatusRejected = 0;
+
     /**
      *
      * @return array the validation rules.
@@ -40,7 +42,8 @@ class SettingsForm extends SettingsFormCommon
             [
                 [
                     'useUserStatustimeForAttendace',
-                    'enable'
+                    'enable',
+                    'markAbsentifProjectStatusRejected'
                 ],
                 'integer'
             ]
@@ -54,7 +57,8 @@ class SettingsForm extends SettingsFormCommon
     public function attributeLabels()
     {
         return TArrayHelper::merge(parent::attributeLabels(), [
-            'useUserStatustimeForAttendace' => \yii::t('app', 'Use user status time for attendance')
+            'useUserStatustimeForAttendace' => \yii::t('app', 'Use user status time for attendance'),
+            'markAbsentifProjectStatusRejected' => \Yii::t('app', 'Mark absent if project status rejected')
         ]);
     }
 }
