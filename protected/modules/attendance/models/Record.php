@@ -1462,15 +1462,16 @@ class Record extends \app\components\TActiveRecord
             self::log(' mark absent in morning hour are less than 5:15 hours:' . $state_id);
         }
 
-        // / mark absent if project status rejected
-        $rejectedProjectStatus = $this->getProjectStatus()->andWhere([
-            'state_id' => ProjectStatus::STATE_REJECTED
-        ]);
-        if ($rejectedProjectStatus->count() > 0) {
-            $state_id = self::STATE_ABSENT;
-            self::log(' mark absent if project status rejected :' . $state_id);
+        if ($settings->markAbsentifProjectStatusRejected) {
+            // / mark absent if project status rejected
+            $rejectedProjectStatus = $this->getProjectStatus()->andWhere([
+                'state_id' => ProjectStatus::STATE_REJECTED
+            ]);
+            if ($rejectedProjectStatus->count() > 0) {
+                $state_id = self::STATE_ABSENT;
+                self::log(' mark absent if project status rejected :' . $state_id);
+            }
         }
-
         self::log(' final:' . $state_id);
         return $state_id;
     }
