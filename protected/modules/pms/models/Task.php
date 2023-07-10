@@ -66,6 +66,10 @@ class Task extends \app\components\TActiveRecord
 {
 
     public $old_assign_to_id = null;
+    
+    public $user;
+    
+    public $total_bugs;
 
     const PRIORITY_MEDIUM = 0;
 
