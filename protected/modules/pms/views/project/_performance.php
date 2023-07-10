@@ -163,6 +163,13 @@ echo TDashboard::widget([
                 'report/status',
                 'id' => $model->id
             ])
+        ],
+        'bugs' => [
+            'label' => 'Bugs',
+            'url' => Url::toRoute([
+                'report/bugs',
+                'id' => $model->id
+            ])
         ]
     ]
 ]);

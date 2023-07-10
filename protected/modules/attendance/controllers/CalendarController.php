@@ -561,7 +561,7 @@ class CalendarController extends TController
                     'is_verified' => Record::IS_VERIFIED,
                     'user' => $uid
                 ],
-                'visible' => User::hasRankGreaterThan(5000)
+                'visible' => User::hasAccess(5000, 'HR')
             ];
 
             $this->menu['unlock'] = [
@@ -573,7 +573,7 @@ class CalendarController extends TController
                     'is_verified' => Record::IS_NOT_VERIFED,
                     'user' => $uid
                 ],
-                'visible' => User::hasRankGreaterThan(5000)
+                'visible' => User::hasAccess(5000, 'HR')
             ];
         }
         $this->menu['sheet'] = [

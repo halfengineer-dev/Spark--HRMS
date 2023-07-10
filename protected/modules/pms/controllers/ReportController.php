@@ -79,7 +79,8 @@ class ReportController extends TController
                             'missing-work',
                             'timer',
                             'qa',
-                            'status'
+                            'status',
+                            'bugs'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -668,6 +669,36 @@ class ReportController extends TController
             'dataProvider' => $dataProvider,
             'company_id' => $company_id,
             'client' => $client,
+            'total' => $total
+        ]);
+    }
+
+    public function actionBugs($id = null, $company_id = null, $client = null)
+    {
+        $query = Task::find()->alias('t')->joinWith('responsibleUser as r');
+        $query->andFilterWhere([
+            't.project_id' => $id
+        ]);
+        $query->select([
+            'r.full_name as user',
+            't.project_id',
+            'COUNT(t.id) as total_bugs'
+        ]);
+        $query->groupBy('t.responsible_user_id');
+        $data = [];
+        $total = 0;
+
+        foreach ($query->each() as $items) {
+            $total = (int) $total + $items->total_bugs;
+            $data[] = [
+                'name' => (string) $items->user,
+                'y' => $items->total_bugs
+            ];
+        }
+
+        return $this->render('bugs', [
+            'id' => $id,
+            'data' => $data,
             'total' => $total
         ]);
     }
