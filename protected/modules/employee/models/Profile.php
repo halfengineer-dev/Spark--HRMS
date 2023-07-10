@@ -234,6 +234,10 @@ class Profile extends \app\components\TActiveRecord
                 $this->created_by_id = self::getCurrentUser();
             }
         } else {}
+
+        if ($this->user) {
+            $this->full_name = $this->user->full_name;
+        }
         return parent::beforeValidate();
     }
 
@@ -969,7 +973,7 @@ class Profile extends \app\components\TActiveRecord
             'id' => 'profile_image'
         ]);
     }
-    
+
     public function getLastReview()
     {
         $goal = Goal::find()->where([
