@@ -306,6 +306,10 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(Task::className(), [
             'project_id' => 'id'
+        ])->andOnCondition([
+            '!=',
+            'responsible_user_id',
+            ''
         ]);
     }
 

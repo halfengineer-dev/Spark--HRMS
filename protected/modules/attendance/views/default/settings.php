@@ -39,9 +39,26 @@ echo $form->field($model, 'enable')
 			<div class="row justify-content-center">
 				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch">
 <?php
-echo $form->field($model, 'useWorktimeForAttendace')
+echo $form->field($model, 'useUserStatustimeForAttendace')
     ->checkbox([
-    'id' => $model->getFormAttributeId('useWorktimeForAttendace'),
+    'id' => $model->getFormAttributeId('useUserStatustimeForAttendace'),
+    'class' => 'custom-control-input',
+    'onchange' => 'this.form.submit()'
+])
+    ->label(true, [
+    'class' => 'custom-control-label'
+]);
+?>
+</div>
+
+			</div>
+
+			<div class="row justify-content-center">
+				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch">
+<?php
+echo $form->field($model, 'markAbsentifProjectStatusRejected')
+    ->checkbox([
+    'id' => $model->getFormAttributeId('markAbsentifProjectStatusRejected'),
     'class' => 'custom-control-input',
     'onchange' => 'this.form.submit()'
 ])

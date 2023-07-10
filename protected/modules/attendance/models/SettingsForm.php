@@ -20,9 +20,11 @@ use app\modules\settings\models\SettingsFormCommon;
 class SettingsForm extends SettingsFormCommon
 {
 
-    public $useWorktimeForAttendace = 1;
-
     public $enable = 1;
+
+    public $useUserStatustimeForAttendace = 0;
+
+    public $markAbsentifProjectStatusRejected = 0;
 
     /**
      *
@@ -33,14 +35,15 @@ class SettingsForm extends SettingsFormCommon
         return TArrayHelper::merge(parent::rules(), [
             [
                 [
-                    'useWorktimeForAttendace'
+                    'useUserStatustimeForAttendace'
                 ],
                 'required'
             ],
             [
                 [
-                    'useWorktimeForAttendace',
-                    'enable'
+                    'useUserStatustimeForAttendace',
+                    'enable',
+                    'markAbsentifProjectStatusRejected'
                 ],
                 'integer'
             ]
@@ -54,7 +57,8 @@ class SettingsForm extends SettingsFormCommon
     public function attributeLabels()
     {
         return TArrayHelper::merge(parent::attributeLabels(), [
-            'useWorktimeForAttendace' => \yii::t('app', 'Use work time for attendance')
+            'useUserStatustimeForAttendace' => \yii::t('app', 'Use user status time for attendance'),
+            'markAbsentifProjectStatusRejected' => \Yii::t('app', 'Mark absent if project status rejected')
         ]);
     }
 }

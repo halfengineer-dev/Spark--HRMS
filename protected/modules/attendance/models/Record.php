@@ -1389,12 +1389,14 @@ class Record extends \app\components\TActiveRecord
 
         $total_time = (int) $this->total_time;
 
-        $lastUserStatus = $this->getUserStatus()->one();
+        if ($settings->useUserStatustimeForAttendace && $this->user->hasRankGreaterThan(10)) {
+            $lastUserStatus = $this->getUserStatus()->one();
 
-        if ($lastUserStatus != null) {
-            // lets use work time for attendance
-            self::log(' lastUserStatus -> final_time :' . $lastUserStatus->final_time);
-            $total_time = (int) $lastUserStatus->final_time;
+            if ($lastUserStatus != null) {
+                // lets use work time for attendance
+                self::log(' lastUserStatus -> final_time :' . $lastUserStatus->final_time);
+                $total_time = (int) $lastUserStatus->final_time;
+            }
         }
 
         if ($leave && $total_time == 0) {
@@ -1433,8 +1435,9 @@ class Record extends \app\components\TActiveRecord
             self::log(' joining_date == case :' . $state_id);
             return $state_id;
         }
+
         // It means total_time > 0
-        // // mark short leave in moring hour are less than 7:30 hours
+        // mark half day if working hours are less than 5:30 hours
         if ($total_time >= 18900 && $total_time < 27000) {
             if ($leave) {
                 $state_id = self::STATE_HALFDAY;
@@ -1459,15 +1462,16 @@ class Record extends \app\components\TActiveRecord
             self::log(' mark absent in morning hour are less than 5:15 hours:' . $state_id);
         }
 
-        // / mark absent if project status rejected
-        $rejectedProjectStatus = $this->getProjectStatus()->andWhere([
-            'state_id' => ProjectStatus::STATE_REJECTED
-        ]);
-        if ($this->user->role->rank_id >= 10 && $rejectedProjectStatus->count() > 0) {
-            $state_id = self::STATE_ABSENT;
-            self::log(' mark absent if project status rejected :' . $state_id);
+        if ($settings->markAbsentifProjectStatusRejected) {
+            // / mark absent if project status rejected
+            $rejectedProjectStatus = $this->getProjectStatus()->andWhere([
+                'state_id' => ProjectStatus::STATE_REJECTED
+            ]);
+            if ($rejectedProjectStatus->count() > 0) {
+                $state_id = self::STATE_ABSENT;
+                self::log(' mark absent if project status rejected :' . $state_id);
+            }
         }
-
         self::log(' final:' . $state_id);
         return $state_id;
     }
