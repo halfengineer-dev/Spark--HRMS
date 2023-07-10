@@ -76,7 +76,7 @@ class ProjectController extends TController
                             'unlock',
                             'client',
                             'assign',
-                            'delete-user',
+                            'delete-user'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -238,7 +238,7 @@ class ProjectController extends TController
             ]);
         }
 
-        $this->updateMenuItems();
+        $this->updateMenuItems($client);
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -859,6 +859,21 @@ class ProjectController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+                }
+                break;
+            case 'client':
+                {
+                    if ($model != null) {
+                        $this->menu['add'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                            'title' => Yii::t('app', 'add'),
+                            'url' => [
+                                'add',
+                                'id' => $model->id
+                            ],
+                            'visible' => User::hasRole("Project Coordinator")
+                        ];
+                    }
                 }
                 break;
             case 'clone':
