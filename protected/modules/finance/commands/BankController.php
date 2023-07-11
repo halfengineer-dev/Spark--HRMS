@@ -303,7 +303,9 @@ class BankController extends TConsoleController
                     if ($api->isFailure()) {
                         $model->state_id = Transaction::STATE_FAILED;
                     }
-
+                    if ($api->isPending()) {
+                        $model->state_id = Transaction::STATE_PENDING;
+                    }
                     $model->response = json_encode($out);
                     $model->save();
                 }
@@ -366,7 +368,9 @@ class BankController extends TConsoleController
                     if ($api->isFailure()) {
                         $model->state_id = Transaction::STATE_FAILED;
                     }
-
+                    if ($api->isPending()) {
+                        $model->state_id = Transaction::STATE_PENDING;
+                    }
                     $model->response = json_encode($out);
                     $model->save();
                 }
