@@ -2589,6 +2589,19 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         return (int) $taskQuery->sum('actual_time');
     }
+    
+    public function getRequestTimeByDate($end_date)
+    {
+        $taskQuery = Request::find()->cache()->where([
+            'assign_to_id' => $this->id
+        ]);
+        
+        $taskQuery->andWhere([
+            'DATE(`end_date`)' => $end_date
+        ]);
+        
+        return (int) $taskQuery->sum('actual_time');
+    }
 
     public function getTaskEstimatedTimeByDate($end_date)
     {
@@ -2601,6 +2614,41 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
 
         return (int) $taskQuery->sum('estimated_time');
+    }
+    
+    public function getRequestEstimatedTimeByDate($end_date)
+    {
+        $taskQuery = Request::find()->cache()->where([
+            'assign_to_id' => $this->id
+        ]);
+        
+        $taskQuery->andWhere([
+            'DATE(`end_date`)' => $end_date
+        ]);
+        
+        return (int) $taskQuery->sum('estimated_time');
+    }
+    
+    public function getTotalEstimatedTime($date) {
+        
+        $totalEstimateTime = $this->getRequestEstimatedTimeByDate($date) + $this->getTaskEstimatedTimeByDate($date);
+        
+        if($totalEstimateTime) {
+            return $totalEstimateTime;
+        } else {
+            return 0;
+        }
+    }
+    
+    public function getTotalActualTime($date) {
+        
+        $totalActualTime = $this->getRequestTimeByDate($date) + $this->getTaskTimeByDate($date);
+        
+        if($totalActualTime) {
+            return $totalActualTime;
+        } else {
+            return 0;
+        }
     }
 
     public function getTickets($start_date = null, $end_date = null)
