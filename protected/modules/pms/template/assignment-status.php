@@ -36,8 +36,8 @@ use app\modules\qa\models\Request;
 				<tr>
 					<th>S.No.</th>
 					<th>Full Name</th>
-					<th>Tasks Estimated Time</th>
-					<th>Tasks Time</th>
+					<th>Tasks/TR Estimated Time</th>
+					<th>Tasks/TR Time</th>
 					<th>Status Time</th>
 					<th>Details</th>
 				</tr>
@@ -45,22 +45,23 @@ use app\modules\qa\models\Request;
 			</thead>
 			<tbody>
 	<?php
-$totalTaskEstimatedTime = 0;
 $totalWorkTime = 0;
-$totalTaskTime = 0;
+$totalEstimatedTime = 0;
+$totalTime = 0;
 foreach ($query->each() as $key => $user) {
-    $taskEstimatedTime = $user->getTaskEstimatedTimeByDate($date);
-    $taskTime = $user->getTaskTimeByDate($date);
+    $estimatedTime = $user->getTotalEstimatedTime($date);
+    $actualTime = $user->getTotalActualTime($date);
     $workTime = $user->getPmsProjectStatusTimeByDate($date);
-    $totalTaskEstimatedTime = $totalTaskEstimatedTime + $taskEstimatedTime;
-    $totalTaskTime = $totalTaskTime + $taskTime;
     $totalWorkTime = $totalWorkTime + $workTime;
+    $totalEstimatedTime = $totalEstimatedTime + $estimatedTime;
+    $totalTime = $totalTime + $actualTime;
+
     ?>
 			<tr>
 					<td><?php echo ($key+1) ?></td>
 					<td><?php echo $user->linkify(null, true) . ' [' . $user->getIsPresent(false,$date) . ']'; ?></td>
-					<td><?php echo Yii::$app->formatter->asHours($taskEstimatedTime);?></td>
-					<td><?php echo Yii::$app->formatter->asHours($taskTime);?></td>
+					<td><?php echo Yii::$app->formatter->asHours($estimatedTime);?></td>
+					<td><?php echo Yii::$app->formatter->asHours($actualTime);?></td>
 					<td><?php echo Yii::$app->formatter->asHours($workTime);?></td>
 					<td></td>
 				</tr>
@@ -70,8 +71,8 @@ foreach ($query->each() as $key => $user) {
 			   <tr>
 					<td></td>
 					<td><b> Total </b></td>
-					<td><b><?php echo Yii::$app->formatter->asHours($totalTaskEstimatedTime);?></b></td>
-					<td><b><?php echo Yii::$app->formatter->asHours($totalTaskTime);?></b></td>
+					<td><b><?php echo Yii::$app->formatter->asHours($totalEstimatedTime);?></b></td>
+					<td><b><?php echo Yii::$app->formatter->asHours($totalTime);?></b></td>
 					<td><b><?php echo Yii::$app->formatter->asHours($totalWorkTime);?></b></td>
 					<td></td>
 				</tr>
