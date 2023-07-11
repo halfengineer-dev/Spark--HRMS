@@ -17,6 +17,6 @@ return [
     'user.passwordchangeExpireDays' => 180, // days
     //'domain' => 'promis.one',
     'extBaseUrl' => 'http://promis.toxsl.com/',
-    'bug-report-link' => 'http://192.168.10.33/helpdesk/ticket/category/6',
+    'bug-report-link' => 'http://192.168.10.33/helpdesk/ticket/select',
     'enableTabsCount' => 1,
 ];
