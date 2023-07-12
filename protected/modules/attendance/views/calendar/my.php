@@ -31,10 +31,14 @@ use app\modules\attendance\models\Record;
     $date = (\Yii::$app->request->get('y')) ? \Yii::$app->request->get('y') : date('Y-m');
     $full_present = Record::getTotalPresentMonthDays($id, $date);
     $half_present = Record::getTotalPresentMonthDays($id, $date, true);
-    $present = $full_present + ($half_present / 2);
+    $paidDays = $full_present + ($half_present / 2);
     ?>
+    
+    		<h6 class="mb-0 mr-5">
+				<span class="text-success "> Total Paid days : </span> <small><?= $paidDays?></small>
+			</h6>
 			<h6 class="mb-0 mr-5">
-				<span class="text-success "> Present days : </span> <small><?= $present?></small>
+				<span class="text-success "> Present days : </span> <small><?= Record::getMonthSummary($id,Record::STATE_PRESENT)  ?></small>
 			</h6>
 			<h6 class="mb-0 mr-5">
 				<span class="text-success">Extra Payable : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EXTRA_PAYABLE)  ?></small>
@@ -54,7 +58,7 @@ use app\modules\attendance\models\Record;
 			<h6 class="mb-0 mr-5">
 				<span class="text-info">Short Leave : </span> <small><?= Record::getMonthSummary($id,Record::STATE_SHORTLEAVE)  ?></small>
 			</h6>
-			
+
 			<h6 class="mb-0 mr-5">
 				<span class="text-danger">Absent Days :</span> <small><?= Record::getMonthSummary($id,Record::STATE_ABSENT)  ?></small>
 			</h6>
