@@ -72,7 +72,6 @@ class TicketController extends TController
                             'reassign',
                             'search',
                             'select',
-                            'category',
                             'conclusion',
                             'update',
                             'pending',
@@ -283,14 +282,6 @@ class TicketController extends TController
         $this->updateMenuItems();
         return $this->render('select', [
             'items' => $items
-        ]);
-    }
-
-    public function actionCategory($id)
-    {
-        $model = Type::findOne($id);
-        return $this->render('category', [
-            'model' => $model
         ]);
     }
 
