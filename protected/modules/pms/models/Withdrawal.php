@@ -600,7 +600,6 @@ class Withdrawal extends \app\components\TActiveRecord
     public function getAmountCurrency()
     {
         return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
-        // return $this->amount . ' [' . $this->currency->name . ']';
     }
 
     public function checkAndUpdate()
@@ -616,7 +615,8 @@ class Withdrawal extends \app\components\TActiveRecord
             $this->state_id = self::STATE_RECIEVED;
             if ($this->save()) {
                 // paid and so mark it
-                self::log('paid and so marked it');
+                self::log('paid online and so marked it');
+                $this->updateHistory('paid online and so marked it');
                 return true;
             }
         }
