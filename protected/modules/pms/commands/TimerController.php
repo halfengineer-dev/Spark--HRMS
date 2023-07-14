@@ -287,7 +287,7 @@ class TimerController extends TConsoleController
 
         foreach ($query->each() as $withdrawal) {
             if ($withdrawal->checkAndUpdate()) {
-                $this->updateHistory('automatcially marked it');
+                $withdrawal->updateHistory('automatcially marked it');
             }
         }
     }
