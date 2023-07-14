@@ -607,7 +607,7 @@ class Withdrawal extends \app\components\TActiveRecord
         if (empty($this->payment_link)) {
             return false;
         }
-
+        self::log('checkAndUpdate :' . $this->payment_link);
         $content = @file_get_contents($this->payment_link);
 
         if (! empty($content) && preg_match('/Paid/', $content)) {
