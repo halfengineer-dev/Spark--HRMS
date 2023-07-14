@@ -46,13 +46,7 @@ if (is_null($model->identity)) {
 ?>
 	<div class="card">
 		<div class="card-body">
-			<div class="card card-profile-img">
-			<?php if(User::hasAccess(1000, 'HR')){?>
-				<div class="col-md-12">
-            	<?= ProfileImage::widget(['model' =>$model,'uploadUrl' => ['/employee/profile/image-upload']]) ?>
-            	<?= ProfileImage::widget(['model' =>$model,'uploadUrl' => ['/employee/profile/image-upload'],'isWebCam' => true]) ?>
-         	    </div>
-         	<?php }?>
+				
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -123,7 +117,6 @@ if (is_null($model->identity)) {
 echo $model->job_description;
 ?>
 
-		</div>
 		</div>
 		<div class="card">
 			<div class="card-body">

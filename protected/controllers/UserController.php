@@ -921,6 +921,15 @@ class UserController extends TController
                         ]
                         // 'visible' => User::isAdmin() || User::hasDepartment('HR')
                     ];
+                    $this->menu['employee/profile/update-image'] = [
+                        'label' => '<span class="glyphicon glyphicon-pencil"></span> Update Profile Image',
+                        'title' => Yii::t('app', 'Update Profile'),
+
+                        'url' => [
+                            'employee/profile/update-image',
+                            'id' => $model->id
+                        ]
+                    ];
                     $this->menu['changepassword'] = [
                         'label' => '<span class="glyphicon glyphicon-paste"></span>',
                         'title' => Yii::t('app', 'changepassword'),
