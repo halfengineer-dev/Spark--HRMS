@@ -83,7 +83,10 @@ class ProfileController extends TController
                     ],
                     [
                         'actions' => [
-                            'view'
+                            'view',
+                            'image-upload',
+                            'image',
+                            'update-image'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -125,6 +128,15 @@ class ProfileController extends TController
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionUpdateImage($id)
+    {
+        $model = $this->findModel($id);
+
+        return $this->render('update-image', [
+            'model' => $model
         ]);
     }
 
