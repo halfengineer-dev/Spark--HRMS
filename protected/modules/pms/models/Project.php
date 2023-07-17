@@ -1678,7 +1678,7 @@ class Project extends \app\components\TActiveRecord
         ]);
         foreach ($query->each() as $model) {
             $model->state_id = TestRequest::STATE_CLOSED;
-            $model->save();
+            $model->save(false);
         }
     }
 
