@@ -420,7 +420,7 @@ class Request extends \app\components\TActiveRecord
                 'message' => "End date can not be less than Start date.",
                 'type' => 'date'
             ],
-            
+
             [
                 [
                     'title'
@@ -643,6 +643,10 @@ class Request extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+
+        if (\Yii::$app instanceof yii\console\Application) {
+            return true;
+        }
         if (! $this->project->isActive()) {
             return false;
         }
@@ -698,33 +702,36 @@ class Request extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+        if (! \Yii::$app instanceof yii\console\Application) {
+           // only if not update from command line
 
-        if ($insert || $old_state != $this->state_id) {
-            $sub = $this->getSubject();
-            $content = $this->getBodyContent($old_state);
-            switch ($this->state_id) {
-                case self::STATE_REJECTED:
-                    $sub = 'New Test Request : ' . $this->id . $this->title;
-                    $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assignTo;
-                    $this->assignTaskMail($sub);
-                    break;
-                case self::STATE_ASSIGNED:
-                    $sub = 'New Test Request : ' . $this->id . $this->title;
-                    $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assignTo;
-                    $this->updateHistory('New Test Request Assigned to: ' . $this->assign_to_id);
-                    $this->assignTaskMail($sub);
-                    break;
-                case self::STATE_COMPLETED:
-                    $this->mailSendToAdmin($sub, $content);
-                    break;
-                case self::STATE_CLOSED:
-                    $this->mailSendToAdmin($sub, $content);
-                    $this->deleteTimers();
-                    break;
+            $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+
+            if ($insert || $old_state != $this->state_id) {
+                $sub = $this->getSubject();
+                $content = $this->getBodyContent($old_state);
+                switch ($this->state_id) {
+                    case self::STATE_REJECTED:
+                        $sub = 'New Test Request : ' . $this->id . $this->title;
+                        $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assignTo;
+                        $this->assignTaskMail($sub);
+                        break;
+                    case self::STATE_ASSIGNED:
+                        $sub = 'New Test Request : ' . $this->id . $this->title;
+                        $content = 'A New [' . $this->id . ']' . $this->title . ' Assigned to ' . $this->assignTo;
+                        $this->updateHistory('New Test Request Assigned to: ' . $this->assign_to_id);
+                        $this->assignTaskMail($sub);
+                        break;
+                    case self::STATE_COMPLETED:
+                        $this->mailSendToAdmin($sub, $content);
+                        break;
+                    case self::STATE_CLOSED:
+                        $this->mailSendToAdmin($sub, $content);
+                        $this->deleteTimers();
+                        break;
+                }
             }
         }
-
         return parent::afterSave($insert, $changedAttributes);
     }
 
