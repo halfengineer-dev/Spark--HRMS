@@ -605,6 +605,7 @@ class AwardNominee extends \app\components\TActiveRecord
 
     public function calculateRating()
     {
+        $rating = 0;
         $event_type = $this->event->type_id;
         $start_date = date('Y-m-d', strtotime($this->created_on));
         if ($event_type == AwardEvent::TYPE_QUARTERLY) {
