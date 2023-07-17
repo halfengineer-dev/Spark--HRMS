@@ -104,7 +104,7 @@ if (is_null($model->profile)) {
 					
                   <?php
 
-                echo Html::img($model->getImageUrl(250), [
+                echo Html::img($model->getImageUrl(350), [
                     'class' => 'img-fluid',
                     'alt' => $model,
                     'width' => '100%'
