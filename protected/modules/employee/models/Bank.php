@@ -251,7 +251,7 @@ class Bank extends \app\components\TActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
-            'name' => Yii::t('app', 'Name'),
+            'name' => Yii::t('app', 'Bank Name'),
             'account' => Yii::t('app', 'Account'),
             'passbook_name' => Yii::t('app', 'Passbook Name'),
             'ifsc_no' => Yii::t('app', 'Ifsc No'),
