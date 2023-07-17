@@ -3048,3 +3048,20 @@ div#attendance-grid-view table td:last-child {
 	margin-top: 10px;
 		display: block;
 }
+
+.card.card-profile-img .justify-content-center {
+	justify-content: left !important;
+}
+
+.card.card-profile-img {
+	position: relative;
+}
+.card.card-profile-img #image-capture {
+	position: absolute;
+	left: 216px;
+	bottom: -29px;
+}
+
+.image_area label {
+	width: 300px;
+}
