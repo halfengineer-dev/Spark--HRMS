@@ -101,9 +101,9 @@ if (is_null($model->profile)) {
 			<div class="col-md-3 pr0">
 				<div class="card profile-panel1">
 					<div class="card-body">
-					
+						<a
+							href="<?=Url::toRoute(['employee/profile/update-image','id' => $model->id])?>">
                   <?php
-
                 echo Html::img($model->getImageUrl(350), [
                     'class' => 'img-fluid',
                     'alt' => $model,
@@ -111,6 +111,13 @@ if (is_null($model->profile)) {
                 ]);
 
                 ?>
+                </a>
+                <div class="text-center p-2">
+                  <a
+							href="<?=Url::toRoute(['employee/profile/update-image','id' => $model->id])?>"
+							class="btn btn-info"> Upload Image </a>
+                </div>
+               
                   <?php
                 echo \app\components\TDetailView::widget([
                     'showToolbar' => false,

@@ -63,8 +63,8 @@ echo \app\components\PageHeader::widget([
 
 						<li class="py-2">Caps, hats and glasses are not acceptable.
 							Religious headwear is allowed but it must not cover your face.</li>
-						<li class="py-2">Allowed Photo Size – 3.5 cm x 4.5 cm.</li>
-						<li class="py-2">Size of file should be between 10 KB-50 KB.</li>
+						<!--<li class="py-2">Allowed Photo Size – 3.5 cm x 4.5 cm.</li> -->
+						<li class="py-2">Size of file should not be greater than 1mb.</li>
 					</ol>
 				</div>
 			</div>
