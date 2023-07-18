@@ -257,7 +257,9 @@ class TaskController extends TController
         $dataProvider = $searchModel->search($params);
 
         if (! is_null($bugs) && is_numeric($bugs)) {
-            $dataProvider->query->type_id = Task::TYPE_ISSUE;
+            $dataProvider->query->andWhere([
+                't.type_id' => Task::TYPE_ISSUE
+            ]);
         }
         $this->updateMenuItems($searchModel);
         if (Yii::$app->request->isAjax && $id != null) {

@@ -2717,7 +2717,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getTimers()
     {
-        $timersQuery = Timer::find();
+        $timersQuery = Timer::find()->alias('t');
         $timersQuery->joinWith('task as ta');
         $timersQuery->andWhere([
             'ta.project_id' => $this->id
@@ -2728,7 +2728,9 @@ class Project extends \app\components\TActiveRecord
     public function getWorkingUsersCount()
     {
         return $this->getTimers()
-            ->active()
+            ->andWhere([
+            't.state_id' => Timer::STATE_START
+        ])
             ->count();
     }
 }
