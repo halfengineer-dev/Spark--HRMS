@@ -321,7 +321,7 @@ class Profile extends \app\components\TActiveRecord
                 function ($attribute, $params, $validator) {
 
                     if ($this->isNewRecord && ($this->$attribute > date('Y-m-d') || $this->$attribute < date('Y-m-d', strtotime('-30 days')))) {
-                        $this->addError($attribute, 'please fill valid date ');
+                        $this->addError($attribute, 'Please fill valid date ');
                     }
                 }
             ],
