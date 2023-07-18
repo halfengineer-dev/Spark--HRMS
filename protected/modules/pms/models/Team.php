@@ -423,23 +423,24 @@ class Team extends \app\components\TActiveRecord
         $subject = '[TODO] [' . $department . '] :' . " [ " . $date . " ]";
 
         $to_mails = [
-            $department->email
+            'to' => $department->email
         ];
 
         if ($department->type_id == Department::TYPE_TECHNICAL) {
-            $to_mails[] = 'pc@toxsltech.com';
+            $to_mails['cc'] = 'pc@toxsltech.com';
         } else {
-            $to_mails[] = 'shiv@toxsltech.com';
+            $to_mails['cc'] = 'shiv@toxsltech.com';
         }
 
-        foreach ($to_mails as $to) {
-            $response = EmailQueue::add([
-                'from' => Yii::$app->user->identity->email,
-                'to' => $to,
-                'subject' => $subject,
-                'html' => $message
-            ]);
-        }
+        // foreach ($to_mails as $to) {
+        $response = EmailQueue::add([
+            'from' => Yii::$app->user->identity->email,
+            'to' => $to_mails['to'],
+            'cc' => $to_mails['cc'],
+            'subject' => $subject,
+            'html' => $message
+        ]);
+        // }
         return $response;
     }
 
