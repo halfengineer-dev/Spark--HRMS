@@ -364,7 +364,8 @@ class Profile extends \app\components\TActiveRecord
                 ],
                 'file',
                 'skipOnEmpty' => true,
-                'extensions' => 'png, jpg,jpeg'
+                'extensions' => 'png, jpg,jpeg',
+                'maxSize' => 1024 * 1024 * 1
             ],
             [
                 [
