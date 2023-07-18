@@ -307,9 +307,7 @@ class Project extends \app\components\TActiveRecord
         return $this->hasMany(Task::className(), [
             'project_id' => 'id'
         ])->andOnCondition([
-            '!=',
-            'responsible_user_id',
-            ''
+            'type_id' => Task::TYPE_ISSUE
         ]);
     }
 
@@ -2715,5 +2713,22 @@ class Project extends \app\components\TActiveRecord
                 ]
             ]
         ]);
+    }
+
+    public function getTimers()
+    {
+        $timersQuery = Timer::find();
+        $timersQuery->joinWith('task as ta');
+        $timersQuery->andWhere([
+            'ta.project_id' => $this->id
+        ]);
+        return $timersQuery;
+    }
+
+    public function getWorkingUsersCount()
+    {
+        return $this->getTimers()
+            ->active()
+            ->count();
     }
 }

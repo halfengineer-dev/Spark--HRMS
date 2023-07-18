@@ -88,7 +88,13 @@ echo Execution::widget([
                             'task/project',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanel('Bugs', 'bugs', 'Task', $model);
+                        $this->context->addPanelUrl('Bugs [' . $model->getBugs()
+                            ->Count() . ']', Url::toRoute([
+                            'task/project',
+                            'id' => $model->id,
+                            'bugs' => 1
+                        ]));
+                        $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
                         $this->context->addPanelUrl('Team [' . $model->getTeams()
                             ->count() . ']', Url::toRoute([
                             'team/project',
@@ -105,11 +111,7 @@ echo Execution::widget([
                             'id' => $model->id,
                             'model' => get_class($model)
                         ]));
-                        $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
-                            ->count() . ']', Url::toRoute([
-                            '/qa/request/project',
-                            'id' => $model->id
-                        ]));
+
                         $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
                             ->count() . ']', Url::toRoute([
                             'milestone/index',
@@ -148,7 +150,11 @@ echo Execution::widget([
                                 ]));
                             }
                         }
-
+                        $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
+                            ->count() . ']', Url::toRoute([
+                            '/qa/request/project',
+                            'id' => $model->id
+                        ]));
                         $this->context->addPanelUrl('Project Status [' . $model->getProjectStatuses()
                             ->count() . ']', Url::toRoute([
                             'project-status/project',

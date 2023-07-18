@@ -238,7 +238,7 @@ class TaskController extends TController
         ]);
     }
 
-    public function actionProject($id)
+    public function actionProject($id, $bugs = null)
     {
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
@@ -255,6 +255,10 @@ class TaskController extends TController
             $params['Task']['project_id'] = $project->id;
         }
         $dataProvider = $searchModel->search($params);
+
+        if (! is_null($bugs) && is_numeric($bugs)) {
+            $dataProvider->query->type_id = Task::TYPE_ISSUE;
+        }
         $this->updateMenuItems($searchModel);
         if (Yii::$app->request->isAjax && $id != null) {
             return $this->renderAjax('_ajax-grid', [
@@ -703,7 +707,7 @@ class TaskController extends TController
 
         $model->planned_start_date = $old->planned_start_date;
         $model->planned_end_date = $old->planned_end_date;
-        
+
         $model->git_commit_required = $old->git_commit_required;
         if (strtotime($model->planned_end_date) < time()) {
 

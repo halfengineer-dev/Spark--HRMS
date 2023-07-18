@@ -136,6 +136,7 @@ $form = TActiveForm::begin([
         'columns' => [
             'id',
             'title',
+
             [
                 'attribute' => 'manager_id',
                 'format' => 'raw',
@@ -184,12 +185,14 @@ $form = TActiveForm::begin([
                     return $data->getLockBadge();
                 }
             ],
-           /* [
-                'attribute' => 'progress_id',
+
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => 'Working Users',
                 'value' => function ($data) {
-                    return $data->progress_id;
+                    return $data->getWorkingUsersCount();
                 }
-            ],*/
+            ],
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => 'Total (Hrs)',
@@ -197,13 +200,6 @@ $form = TActiveForm::begin([
                     return $data->getTotalTime();
                 }
             ],
-           /*  [
-                'class' => 'app\components\grid\TSumColumn',
-                'header' => 'Tasks',
-                'value' => function ($data) {
-                    return $data->getOpenTasksCount();
-                }
-            ], */
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => 'Estimated (Hrs)',

@@ -53,6 +53,13 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => 'Working Users',
+                'value' => function ($data) {
+                    return $data->getWorkingUsersCount();
+                }
+            ],
+            [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getPriorityOptions() : null,
