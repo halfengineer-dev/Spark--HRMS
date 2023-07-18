@@ -73,6 +73,13 @@ use yii\widgets\Pjax;
                 }
             ],
             [
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => 'Working Users',
+                'value' => function ($data) {
+                    return $data->project->getWorkingUsersCount();
+                }
+            ],
+            [
                 'attribute' => 'testing_count',
                 'value' => function ($data) {
                     return $data->getReleaseTestRequests()->count();
@@ -95,12 +102,7 @@ use yii\widgets\Pjax;
             ],
 
             'comment:html',
-            // [
-            // 'label' => 'Release Date',
-            // 'value' => function ($data) {
-            // return $data->release_date;
-            // }
-            // ],
+
             [
                 'label' => 'Last Release',
                 'value' => function ($data) {
