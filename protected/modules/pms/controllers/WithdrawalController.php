@@ -62,7 +62,7 @@ class WithdrawalController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::hasRankGreaterThan(10000) || (User::hasDepartment("Finance") && User::hasRankGreaterThan(5000));
+                            return User::hasRankGreaterThan(9000) || (User::hasAccess(5000, "Finance"));
                         }
                     ]
                 ]
