@@ -25,8 +25,6 @@ use yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use app\modules\qa\models\Issue;
-use app\modules\gitlab\models\Commit;
-use app\modules\qa\models\Timer;
 
 /**
  * This is the model class for table "tbl_pms_project".
