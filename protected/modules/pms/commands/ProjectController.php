@@ -217,6 +217,15 @@ class ProjectController extends TConsoleController
             'is_lock' => Project::IS_UNLOCK,
             'track_budget' => 1
         ]);
+        $query->andWhere([
+            'in',
+            'state_id',
+            [
+                self::STATE_MAINTANCE,
+                self::STATE_DEV
+            ]
+        ]);
+
         foreach ($query->each() as $project) {
             self::log(' Lock Project :' . $project);
             $project->is_lock = Project::IS_LOCK;
