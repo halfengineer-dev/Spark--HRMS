@@ -16,6 +16,7 @@ use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use Yii;
 use app\models\EmailQueue;
+use yii\helpers\Json;
 
 /**
  * This is the model class for table "tbl_pms_withdrawal".
@@ -608,12 +609,18 @@ class Withdrawal extends \app\components\TActiveRecord
             return false;
         }
         self::log('checkAndUpdate :' . $this->payment_link);
-        $content = @file_get_contents($this->payment_link);
+        $content = @file_get_contents($this->payment_link . '?json=1');
 
-        if (! empty($content) && preg_match('/Paid/', $content)) {
+        if (! empty($content)) {
+            $data = Json::decode($content, true);
 
-            $this->state_id = self::STATE_RECIEVED;
-            if ($this->save()) {
+            if ($data && $data['state_id'] == 1) {
+                $this->state_id = self::STATE_RECIEVED;
+                $this->transaction = $data['remote_tx'];
+            } elseif (preg_match('/Paid/', $content)) {
+                $this->state_id = self::STATE_RECIEVED;
+            }
+            if ($this->state_id == self::STATE_RECIEVED && $this->save()) {
                 // paid and so mark it
                 self::log('paid online and so marked it');
                 $this->updateHistory('paid online and so marked it');
