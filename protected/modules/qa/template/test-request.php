@@ -16,11 +16,11 @@
 		<p>
 			<strong>Project :</strong> <?= $model->project->title; ?></p>
 		<p>
-			<strong>Test Request :</strong> <?=  $model->linkify();?></p>
+			<strong>Test Request :</strong> <?=  $model->linkify(null, true);?></p>
 		<p>
-			<strong>Assigned To :</strong> <?=  $model->assignTo->linkify();?></p>
+			<strong>Assigned To :</strong> <?=  $model->assignTo->linkify(null, true);?></p>
 		<p>
-			<strong>Created by :</strong> <?=  $model->createdBy->linkify();?></p>
+			<strong>Created by :</strong> <?=  $model->createdBy->linkify(null, true);?></p>
 
 	</td>
 </tr>
