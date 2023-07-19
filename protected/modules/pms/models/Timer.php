@@ -35,7 +35,7 @@ class Timer extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string)  $this->id . ':' . $this->task;
+        return (string) $this->id . ':' . $this->task;
     }
 
     public static function getTaskOptions()
@@ -536,5 +536,10 @@ class Timer extends \app\components\TActiveRecord
     protected function processFeed($insert, $changedAttributes)
     {
         // Skipp for now
+    }
+
+    public function isActive()
+    {
+        return ($this->state_id == self::STATE_START);
     }
 }

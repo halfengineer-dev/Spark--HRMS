@@ -209,5 +209,22 @@ class ProjectController extends TConsoleController
             $status->save();
         }
     }
+
+    public function actionAutoLock()
+    {
+        self::log('Lock Projects dryRun=' . $this->dryRun);
+        $query = Project::find()->where([
+            'is_lock' => Project::IS_UNLOCK,
+            'track_budget' => 1
+        ]);
+        foreach ($query->each() as $project) {
+            self::log(' Lock Project :' . $project);
+            $project->is_lock = Project::IS_LOCK;
+
+            $project->updateAttributes([
+                'is_lock'
+            ]);
+        }
+    }
 }
 

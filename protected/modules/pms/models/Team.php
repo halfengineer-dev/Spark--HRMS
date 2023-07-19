@@ -372,12 +372,30 @@ class Team extends \app\components\TActiveRecord
         return ceil(self::getWorkTime() / 3600);
     }
 
+    public function getTimers()
+    {
+        $timersQuery = Timer::find()->alias('t');
+        $timersQuery->joinWith('task as ta');
+        return $timersQuery->andWhere([
+            'ta.project_id' => $this->project_id,
+            't.created_by_id' => $this->user_id
+        ]);
+    }
+
     public function getLastWorkDay()
     {
-        $query = $this->getProjectStatues();
+        $query = $this->getTimers();
         $query->orderBy('id DESC');
         $s = $query->one();
-        return $s ? $s->date : 'never';
+        if ($s) {
+            return $s->isActive() ? \yii\helpers\Html::tag('span', 'Now', [
+                'class' => 'badge badge-success'
+            ]) : Yii::$app->formatter->asRelativeTime($s->created_on);
+        }
+
+        return \yii\helpers\Html::tag('span', 'never', [
+            'class' => 'badge badge-danger'
+        ]);
     }
 
     public function getTotalRate()
