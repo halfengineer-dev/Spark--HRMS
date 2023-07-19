@@ -94,12 +94,6 @@ use yii\widgets\Pjax;
                     return $data->getProjectTasksQuery()->count();
                 }
             ],
-            [
-                'attribute' => 'mergeCount',
-                'value' => function ($data) {
-                    return $data->getMergeCount();
-                }
-            ],
 
             'comment:html',
 
