@@ -388,7 +388,7 @@ class Team extends \app\components\TActiveRecord
         $query->orderBy('id DESC');
         $s = $query->one();
         if ($s) {
-            return $s->isActive() ? \yii\helpers\Html::tag('span', 'Now', [
+            return $s->isActive() ? \yii\helpers\Html::tag('span', 'Working', [
                 'class' => 'badge badge-success'
             ]) : Yii::$app->formatter->asRelativeTime($s->created_on);
         }
