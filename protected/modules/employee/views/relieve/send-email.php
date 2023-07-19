@@ -50,7 +50,8 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Send');
     ?>
     <div class="col-md-12">
 
-		<?php echo $form->field($reply, 'emailAccount')->textInput() ?>
+		<?php // echo $form->field($reply, 'emailAccount')->textInput() ?>
+		 <?php echo $form->field($reply, 'emailAccount')->dropDownList($reply->getEmailList()) ?>
 		<?php echo $form->field ( $reply, 'email' )->textInput ()?>
 		<?php echo $form->field ( $reply, 'subject' )->textInput ()?>
 		<?php echo  $form->field($reply, 'body')->widget ( TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ] ] );?>
@@ -73,7 +74,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Send');
     ]);
 
     $uId = $model->id;
-    $eid = $reply->email;
+   // $eid = $reply->email;
     echo TGridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
