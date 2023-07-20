@@ -506,6 +506,7 @@ class Currency extends \app\components\TActiveRecord
     public static function sync()
     {
         $all = Currency::getActiveCurrencies();
+        self::log(" Sync All : " . implode(', ', $all));
         foreach ($all as $c) {
             $c->checkRateNow();
         }
@@ -514,22 +515,23 @@ class Currency extends \app\components\TActiveRecord
     public function checkRateNow()
     {
         $name = $this->name;
-        $url = 'https://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
+        $url = 'https://api.currencybeacon.com/v1/latest?api_key=Go3kyETRKa7GmjaqKmhlV8DWhIcU0DdI&base=USD&symbols=' . $name;
 
         $response = @file_get_contents($url);
 
         if ($response == null) {
+            self::log("Failed: " . $url);
             return null;
         }
-
+        self::log($name . " :=> checkRateNow : " . $response);
         $data = json_decode($response, true);
 
-        if (isset($data['USD_' . $name])) {
+        if (isset($data['rates'][$name])) {
 
             $new_model = new CurrencyLog();
             $new_model->currency_id = $this->id;
-
-            $new_model->ex_rate = $data['USD_' . $name];
+            self::log($name . " :=> CurrencyLog added : " . $data['rates'][$name]);
+            $new_model->ex_rate = $data['rates'][$name];
             $new_model->state_id = self::STATE_ACTIVE;
 
             $new_model->save();

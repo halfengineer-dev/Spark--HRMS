@@ -23,8 +23,7 @@ class CurrencyController extends TConsoleController
 
     public function actionSync($reset = false)
     {
-        self::log(__FUNCTION__ . 'Sync Currency');
-        self::log("Sync ");
+        self::log(__FUNCTION__ . ' Currency  => ' . $this->force);
 
         if ($this->force || date('d') == '01') {
             try {
