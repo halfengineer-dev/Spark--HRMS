@@ -511,7 +511,7 @@ class Currency extends \app\components\TActiveRecord
         }
     }
 
-    protected function checkRateNow()
+    public function checkRateNow()
     {
         $name = $this->name;
         $url = 'https://free.currencyconverterapi.com/api/v6/convert?compact=ultra&apiKey=d8f1e7df03d0d75a1115&q=USD_' . $name;
