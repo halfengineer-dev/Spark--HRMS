@@ -612,7 +612,7 @@ class Withdrawal extends \app\components\TActiveRecord
         $content = @file_get_contents($this->payment_link . '?json=1');
 
         if (! empty($content)) {
-            $data = Json::decode($content, true);
+            $data = json_decode($content, true);
 
             if ($data && $data['state_id'] == 1) {
                 $this->state_id = self::STATE_RECIEVED;
