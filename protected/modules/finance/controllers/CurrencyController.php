@@ -41,18 +41,19 @@ class CurrencyController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'sync',
+                            'sync-all',
                             'mass',
                             'index',
                             'add',
                             'view',
                             'update',
-                            'ajax'
+                            'ajax',
+                            'sync'
                         ],
                         'allow' => true,
                         'groups' => [
                             'Directors',
-                            'Finance',
+                            'Finance'
                         ]
                     ]
                 ]
@@ -251,7 +252,15 @@ class CurrencyController extends TController
         ]);
     }
 
-    public function actionSync()
+    public function actionSync($id)
+    {
+        $model = $this->findModel($id);
+        $model->checkRateNow();
+
+        return $this->redirect($model->getUrl());
+    }
+
+    public function actionSyncAll()
     {
         Currency::sync();
 
@@ -307,7 +316,7 @@ class CurrencyController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-                    $this->menu['sync'] = [
+                    $this->menu['sync-all'] = [
                         'label' => '<span class="glyphicon glyphicon-cog"></span>',
                         'title' => Yii::t('app', 'Sync'),
                         'url' => [
@@ -361,6 +370,12 @@ class CurrencyController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['sync'] = [
+                            'label' => '<span class="glyphicon glyphicon-cog"></span>',
+                            'title' => Yii::t('app', 'Sync'),
+                            'url' => $model->getUrl('Sync')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
