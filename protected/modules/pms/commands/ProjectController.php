@@ -221,8 +221,8 @@ class ProjectController extends TConsoleController
             'in',
             'state_id',
             [
-                self::STATE_MAINTANCE,
-                self::STATE_DEV
+                Project::STATE_MAINTANCE,
+                Project::STATE_DEV
             ]
         ]);
 
