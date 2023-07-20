@@ -320,7 +320,7 @@ class CurrencyController extends TController
                         'label' => '<span class="glyphicon glyphicon-cog"></span>',
                         'title' => Yii::t('app', 'Sync'),
                         'url' => [
-                            'sync'
+                            'sync-all'
                         ],
                         'visible' => User::isAdmin()
                     ];
@@ -373,7 +373,7 @@ class CurrencyController extends TController
                         $this->menu['sync'] = [
                             'label' => '<span class="glyphicon glyphicon-cog"></span>',
                             'title' => Yii::t('app', 'Sync'),
-                            'url' => $model->getUrl('Sync')
+                            'url' => $model->getUrl('sync')
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['clone'] = [
