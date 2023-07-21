@@ -42,7 +42,7 @@ use yii\helpers\Html;
                     'class' => 'form-control'
                 ],
                 'clientOptions' => [
-                    'minDate' => date('Y-m-d', strtotime('-59 days')),
+                    'minDate' => date('Y-m-d', strtotime($model->isNewRecord ? '-2 months':'-13 months')),               
                     'maxDate' => date('Y-m-d', strtotime('+30 days')),
                     'changeMonth' => true,
                     'changeYear' => true
@@ -55,7 +55,7 @@ use yii\helpers\Html;
                         'class' => 'form-control'
                     ],
                     'clientOptions' => [
-                        'minDate' => date('Y-m-d', strtotime('-59 days')),
+                        'minDate' => date('Y-m-d', strtotime($model->isNewRecord ? '-1 month':'-13 months')),
                         'maxDate' => date('Y-m-d', strtotime('+1 years')),
                         'changeMonth' => true,
                         'changeYear' => true
