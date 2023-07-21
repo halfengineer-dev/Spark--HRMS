@@ -73,6 +73,7 @@ class ProfileController extends TController
                             'send-email',
                             'image-upload',
                             'image',
+                            'update-image',
                             'export-access-card-pdf'
                         ],
                         'allow' => true,
@@ -84,9 +85,6 @@ class ProfileController extends TController
                     [
                         'actions' => [
                             'view',
-                            'image-upload',
-                            'image',
-                            'update-image'
                         ],
                         'allow' => true,
                         'roles' => [

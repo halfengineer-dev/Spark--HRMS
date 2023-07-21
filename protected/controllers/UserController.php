@@ -919,7 +919,7 @@ class UserController extends TController
                             '/employee/profile/view',
                             'id' => $model->id
                         ]
-                        // 'visible' => User::isAdmin() || User::hasDepartment('HR')
+//                         'visible' => User::isAdmin() || User::hasDepartment('HR')
                     ];
                     $this->menu['employee/profile/update-image'] = [
                         'label' => '<span class="glyphicon glyphicon-pencil"></span> Update Profile Image',
@@ -928,7 +928,8 @@ class UserController extends TController
                         'url' => [
                             'employee/profile/update-image',
                             'id' => $model->id
-                        ]
+                        ],
+                        'visible' =>  User::hasDepartment('HR')
                     ];
                     $this->menu['changepassword'] = [
                         'label' => '<span class="glyphicon glyphicon-paste"></span>',

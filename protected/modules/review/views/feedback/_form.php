@@ -76,20 +76,21 @@ use yii\helpers\Html;
 	<div class="row">
 		<div class="col-lg-12">
 		 <?php
-$start_date = date('Y-m-01',strtotime($model->created_on));
-$end_date = date('Y-m-d',strtotime('+1 month',strtotime($start_date)));
+$start_date = ($model->created_on) ? date('Y-m-01', strtotime($model->created_on)) : '';
+$end_date = ($start_date) ? date('Y-m-d', strtotime('+1 month', strtotime($start_date))) : '';
 $searchModel = new UserStatusSearch();
 $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 $dataProvider->query->andWhere([
     't.created_by_id' => $model->goal->user->id
 ]);
-$dataProvider->query->andFilterWhere([
-    'between',
-    'DATE(t.date)',
-    $start_date,
-    $end_date
-]);
-
+if ($start_date && $end_date) {
+    $dataProvider->query->andFilterWhere([
+        'between',
+        'DATE(t.date)',
+        $start_date,
+        $end_date
+    ]);
+}
 ?>
         <?php
         echo $this->render('@app/views/user-status/learn_today', [
