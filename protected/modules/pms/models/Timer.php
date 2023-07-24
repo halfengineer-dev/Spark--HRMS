@@ -455,28 +455,19 @@ class Timer extends \app\components\TActiveRecord
         return Yii::$app->formatter->asHours($this->work_time);
     }
 
-    public function teamTimers()
+    public static function teamTimers()
     {
         $query = self::find()->alias('t');
 
-        $query->andFilterWhere([
-            't.work_time' => $this->work_time,
-            't.task_id' => $this->task_id,
-            't.state_id' => self::STATE_START,
-            't.stopped_on' => $this->stopped_on
-        ]);
-
-        $users = User::findActive();
-        $ids = [];
-        foreach ($users->each() as $user) {
-            $ids[] = $user->id;
-        }
-        $query->andWhere([
-            'in',
-            't.created_by_id',
-            $ids
-        ]);
         $query->joinWith('createdBy as u');
+
+        $query->andFilterWhere([
+            't.state_id' => self::STATE_START
+        ]);
+        $query->andFilterWhere([
+
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
 
         $query->andWhere([
             'DATE(t.created_on)' => date('Y-m-d')
@@ -493,11 +484,11 @@ class Timer extends \app\components\TActiveRecord
         return $dataProvider;
     }
 
-    public function teamNoTimers()
+    public static function teamNoTimers()
     {
-        $users = User::find()->alias('u')->joinWith('role as r');
+        $usersQuery = User::find()->alias('u')->joinWith('role as r');
 
-        $users->andWhere([
+        $usersQuery->andWhere([
             'u.state_id' => User::STATE_ACTIVE
         ])->andWhere([
             'not in',
@@ -507,10 +498,17 @@ class Timer extends \app\components\TActiveRecord
                 100000
             ]
         ]);
+        $usersQuery->orderBy([
+            'u.last_visit_time' => SORT_DESC
+        ]);
+        // $usersQuery->andWhere([
+        // 'DATE(`last_visit_time`)',
+        // date('Y-m-d')
+        // ]);
 
         $not_running_timers = [];
 
-        foreach ($users->each() as $user) {
+        foreach ($usersQuery->each() as $user) {
             if ($user->todayTimer == null) {
 
                 $not_running_timers[] = $user;

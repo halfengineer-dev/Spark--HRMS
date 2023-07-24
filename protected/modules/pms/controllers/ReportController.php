@@ -1295,16 +1295,8 @@ class ReportController extends TController
 
     public function actionTimer()
     {
-        $model = new Timer();
-        $searchModel = new TimerSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
         $this->updateMenuItems();
-        return $this->render('timer', [
-            'model' => $model,
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
-        ]);
+        return $this->render('timer');
     }
 
     public function actionAssignmentStatus($date = null, $minhours = 0, $maxhours = 16)

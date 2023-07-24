@@ -1,5 +1,6 @@
 <?php
 use yii\jui\Tabs;
+use app\modules\pms\models\Timer;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\Task */
@@ -34,14 +35,14 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
 
                 'content' => $this->render('_timer-report', [
                     'tab' => 1,
-                    'dataProvider' => $model->teamTimers()
+                    'dataProvider' => Timer::teamTimers()
                 ])
             ],
             [
                 'label' => 'Not Running',
                 'content' => $this->render('_list-report', [
                     'tab' => 2,
-                    'dataProvider' => $model->teamNoTimers()
+                    'dataProvider' => Timer::teamNoTimers()
                 ])
             ]
         ],
