@@ -12,7 +12,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
-<?php if (User::isAdmin()) echo Html::a('','#',['class'=>'multiple-delete glyphicon glyphicon-trash','id'=>"bulk_delete_timer-grid"])?>
 <?php Pjax::begin(['id'=>'timer-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
     echo TGridView::widget([
@@ -20,12 +19,6 @@ use yii\widgets\Pjax;
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-            [
-                'name' => 'check',
-                'class' => 'yii\grid\CheckboxColumn',
-                'visible' => User::isAdmin()
-            ],
-
             'id',
             [
                 'attribute' => 'work_time',
@@ -67,32 +60,4 @@ use yii\widgets\Pjax;
     ]);
     ?>
 <?php Pjax::end(); ?>
-<script> 
-$('#bulk_delete_timer-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#timer-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['timer/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#timer-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 

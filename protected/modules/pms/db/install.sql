@@ -219,7 +219,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_withdrawal` (
   `id` int NOT NULL AUTO_INCREMENT,
   `amount` int(11) NOT NULL,
   `currency_type_id` int(11) NOT NULL DEFAULT '1',
-  `transaction` varchar(32) DEFAULT NULL,
+  `transaction` varchar(128) DEFAULT NULL,
   `company_id` int(11) NOT NULL,
   `invoice_id` int(11) DEFAULT NULL,
   `detail` text COLLATE utf8mb4_unicode_ci,
