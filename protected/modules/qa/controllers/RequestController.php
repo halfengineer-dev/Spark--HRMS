@@ -62,7 +62,8 @@ class RequestController extends TController
                             'reassign',
                             'qa-reassign',
                             'index',
-                            'inreview'
+                            'inreview',
+                            'clone'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -98,8 +99,7 @@ class RequestController extends TController
                             'update',
                             'view',
                             'ajax',
-                            'issue',
-                            'clone'
+                            'issue'
                         ],
                         'allow' => true,
                         'roles' => [
