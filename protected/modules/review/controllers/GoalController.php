@@ -30,6 +30,7 @@ use Yii;
 use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\employee\models\Relieve;
 
 /**
  * GoalController implements the CRUD actions for Goal model.
@@ -422,6 +423,17 @@ class GoalController extends TController
                 ]
             ]
         ]);
+
+        $releive = Relieve::getNoticePeriodUserIds();
+
+        if (! empty($releive)) {
+            $dataProvider->query->andWhere([
+                'not in',
+                'user_id',
+                $releive
+            ]);
+        }
+
         return $this->render('expired-goals', [
             'endDateBefore' => $endDateBefore,
             'searchModel' => $searchModel,
