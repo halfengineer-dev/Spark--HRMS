@@ -201,21 +201,21 @@ class Relieve extends \app\components\TActiveRecord
             ],
 
             [
-                    'submit_date',
-                    function ($attribute, $params, $validator) {
-                        if ($this->isNewRecord && ($this->$attribute > date('Y-m-d', strtotime('+32 days')) || $this->$attribute < date('Y-m-d'))) {
-                            $this->addError($attribute, 'Please enter valid submit date');
-                        }
+                'submit_date',
+                function ($attribute, $params, $validator) {
+                    if ($this->isNewRecord && ($this->$attribute > date('Y-m-d', strtotime('+32 days')) || $this->$attribute < date('Y-m-d'))) {
+                        $this->addError($attribute, 'Please enter valid submit date');
                     }
+                }
             ],
-            
+
             [
-                    'settlement_date',
-                    function ($attribute, $params, $validator) {
-                        if ($this->isNewRecord && ($this->$attribute > date('Y-m-d', strtotime('+93 days')) || $this->$attribute < date('Y-m-d', strtotime('-93 days')))) {
-                            $this->addError($attribute, 'Please enter valid settlement Date ');
-                        }
+                'settlement_date',
+                function ($attribute, $params, $validator) {
+                    if ($this->isNewRecord && ($this->$attribute > date('Y-m-d', strtotime('+93 days')) || $this->$attribute < date('Y-m-d', strtotime('-93 days')))) {
+                        $this->addError($attribute, 'Please enter valid settlement Date ');
                     }
+                }
             ],
 
             [
@@ -795,5 +795,12 @@ class Relieve extends \app\components\TActiveRecord
             return true;
 
         return false;
+    }
+
+    public static function getNoticePeriodUserIds($state = self::STATE_NOTICE_PERIOD)
+    {
+        return Relieve::findActive($state)->select('employee_id')
+            ->distinct()
+            ->column();
     }
 }

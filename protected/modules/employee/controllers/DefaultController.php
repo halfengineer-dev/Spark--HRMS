@@ -15,6 +15,7 @@ use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
+use app\modules\employee\models\SettingsForm;
 
 /**
  * Default controller for the `employee` module
@@ -33,7 +34,8 @@ class DefaultController extends TController
                 'rules' => [
                     [
                         'actions' => [
-                            'index'
+                            'index',
+                            'settings'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -53,5 +55,23 @@ class DefaultController extends TController
     public function actionIndex()
     {
         return $this->render('index');
+    }
+
+    public function actionSettings()
+    {
+        $model = new SettingsForm();
+
+        if ($model->load(\Yii::$app->request->post())) {
+            if ($model->validate() && $model->save()) {
+
+                return $this->redirect([
+                    'settings'
+                ]);
+            }
+        }
+        return $this->render('settings', [
+
+            'model' => $model
+        ]);
     }
 }
