@@ -555,6 +555,8 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_roaster` (
   `working_in_night_shift` tinyint(1) DEFAULT '0',
   `time_tracking_required` int(11) NOT NULL DEFAULT '1',
   `working_hours`time NOT NULL,
+  `effective_from_date` date DEFAULT NULL,
+  `effective_till_date` date DEFAULT NULL,
   `leaves_allowed` int(11) DEFAULT NULL,
   `no_saturday_working` int(11) DEFAULT '0',
   `is_payable` int(11) DEFAULT '0',
