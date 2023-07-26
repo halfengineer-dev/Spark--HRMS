@@ -111,7 +111,7 @@ echo $project->title;
 			<td><?php echo ++$key; ?></td>
 			<td><?php echo $teams->user->full_name; ?></td>
 			<td><?php echo $teams->user->department; ?></td>
-			<td><?php echo $teams->user->employee->designation; ?></td>
+			<td><?php echo isset($teams->user->employee->designation) ? $teams->user->employee->designation : '' ?></td>
 			<td><?php echo $teams->user->getPendingTasks()->count(); ?></td>
 			<td></td>
 		</tr>
