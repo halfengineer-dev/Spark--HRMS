@@ -876,7 +876,7 @@ class Expense extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasDepartment('HR')) {
+        if (User::hasDepartment('Finance')) {
             return true;
         }
 
