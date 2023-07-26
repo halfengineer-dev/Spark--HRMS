@@ -632,15 +632,10 @@ class Team extends \app\components\TActiveRecord
         if ($department) {
 
             $sub .= $department;
-
-            EmailQueue::add([
-                'to' => $department->email,
-                'subject' => $sub,
-                'html' => $html
-            ]);
         }
         EmailQueue::add([
-            'to' => $department && $department->type_id == Department::TYPE_TECHNICAL ? 'pc@toxsltech.com' : 'shiv@toxsltech.com',
+            'to' => $department && $department->type_id == Department::TYPE_TECHNICAL ? 'pc@toxsltech.com' : 'hr@toxsltech.com',
+            'cc' => ($department) ? $department->email : null,
             'subject' => $sub,
             'html' => $html
         ]);
@@ -690,15 +685,10 @@ class Team extends \app\components\TActiveRecord
         if ($department) {
 
             $sub .= $department;
-
-            EmailQueue::add([
-                'to' => $department->email,
-                'subject' => $sub,
-                'html' => $html
-            ]);
         }
         EmailQueue::add([
-            'to' => $department && $department->type_id == Department::TYPE_TECHNICAL ? 'pc@toxsltech.com' : 'shiv@toxsltech.com',
+            'to' => $department && $department->type_id == Department::TYPE_TECHNICAL ? 'pc@toxsltech.com' : 'hr@toxsltech.com',
+            'cc' => ($department) ? $department->email : null,
             'subject' => $sub,
             'html' => $html
         ]);
