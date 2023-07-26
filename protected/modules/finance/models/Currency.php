@@ -614,7 +614,7 @@ class Currency extends \app\components\TActiveRecord
         if (User::isAdmin()) {
             return true;
         }
-        if (User::hasAccess(5000, 'HR')) {
+        if (User::hasAccess(5000, 'Finance')) {
             return true;
         }
 

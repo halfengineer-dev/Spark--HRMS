@@ -83,7 +83,7 @@ class IncomeType extends \app\components\TActiveRecord
                 $this->created_on = date('Y-m-d H:i:s');
             }
             if (empty($this->created_by_id)) {
-                $this->created_by_id =  self::getCurrentUser();
+                $this->created_by_id = self::getCurrentUser();
             }
         } else {}
         return parent::beforeValidate();
@@ -326,5 +326,14 @@ class IncomeType extends \app\components\TActiveRecord
 
             $model->save();
         }
+    }
+
+    public function isAllowed()
+    {
+        if (User::hasDepartment('Finance')) {
+            return true;
+        }
+
+        return parent::isAllowed();
     }
 }

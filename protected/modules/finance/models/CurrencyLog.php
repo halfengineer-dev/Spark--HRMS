@@ -12,6 +12,7 @@
 namespace app\modules\finance\models;
 
 use Yii;
+use app\models\User;
 
 /**
  * This is the model class for table "tbl_finance_currency_log".
@@ -336,7 +337,7 @@ class CurrencyLog extends \app\components\TActiveRecord
                 $month
             ]);
 
-            //self::logQuery($query);
+            // self::logQuery($query);
             $data = $query->one();
 
             if ($data) {
@@ -344,5 +345,14 @@ class CurrencyLog extends \app\components\TActiveRecord
             }
         }
         return $count;
+    }
+
+    public function isAllowed()
+    {
+        if (User::hasDepartment('Finance')) {
+            return true;
+        }
+
+        return parent::isAllowed();
     }
 }

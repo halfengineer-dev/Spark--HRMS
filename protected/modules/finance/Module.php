@@ -8,8 +8,6 @@ namespace app\modules\finance;
 use app\components\TController;
 use app\components\TModule;
 use app\modules\finance\models\BankSummary;
-use app\modules\finance\models\Cheque;
-use app\modules\finance\models\ChequeTemplate;
 use app\modules\finance\models\ExpenseType;
 use app\modules\finance\models\Expense;
 use app\modules\finance\models\Income;
@@ -71,35 +69,6 @@ class Module extends TModule
             }
         }
         $data['BankSummary'] = $bankSummary->count();
-
-        // // Get Created Cheques
-        $cheques = Cheque::find()->where([
-            'created_by_id' => $from_user_id
-        ]);
-
-        if ($to_user_id != null) {
-            foreach ($cheques->each() as $cheque) {
-                $cheque->created_by_id = $to_user_id;
-                $cheque->updateAttributes([
-                    'created_by_id'
-                ]);
-            }
-        }
-        $data['Cheque'] = $cheques->count();
-
-        // // Get Created Cheque
-        $chequeTemplate = ChequeTemplate::find()->where([
-            'created_by_id' => $from_user_id
-        ]);
-        if ($to_user_id != null) {
-            foreach ($chequeTemplate->each() as $template) {
-                $template->created_by_id = $to_user_id;
-                $template->updateAttributes([
-                    'created_by_id'
-                ]);
-            }
-        }
-        $data['Cheque Template'] = $chequeTemplate->count();
 
         // //get Expense Type Created
         $expenseType = ExpenseType::find()->where([

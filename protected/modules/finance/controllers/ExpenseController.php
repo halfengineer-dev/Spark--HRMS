@@ -487,14 +487,6 @@ class ExpenseController extends TController
                             'url' => $model->getUrl('vendor')
                             // 'visible' => User::isAdmin ()
                         );
-                        $this->menu['cheque/add'] = array(
-                            'label' => '<span class="glyphicon glyphicon-plus">Cheque</span>',
-                            'title' => Yii::t('app', 'Cheque'),
-                            'url' => [
-                                'cheque/add',
-                                'id' => $model->id
-                            ]
-                        );
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
