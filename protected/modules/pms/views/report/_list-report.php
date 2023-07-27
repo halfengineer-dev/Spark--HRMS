@@ -20,10 +20,11 @@ use yii\widgets\Pjax;
         'columns' => [
             'id',
             'full_name',
+            'department',
             [
                 'attribute' => 'Attendance',
                 'value' => function ($data) {
-                    return $data->isPresentToday();
+                    return $data->getPresent();
                 }
             ],
             [
