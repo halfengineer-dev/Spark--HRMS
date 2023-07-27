@@ -490,7 +490,7 @@ class Vendor extends \app\components\TActiveRecord
         if (User::isAdmin())
             return true;
 
-        if (User::hasDepartment("HR")) {
+        if (User::hasDepartment("Finance")) {
             return true;
         }
 

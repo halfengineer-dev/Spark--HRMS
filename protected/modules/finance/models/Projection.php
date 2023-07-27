@@ -431,7 +431,7 @@ class Projection extends \app\components\TActiveRecord
             $date->modify('+1 months');
             $year = $date->format('Y');
             $month = $date->format('m');
-            
+
             $query->where([
                 "MONTH($dateAttribute)" => $month,
                 "YEAR($dateAttribute)" => $year
@@ -499,5 +499,14 @@ class Projection extends \app\components\TActiveRecord
         }
 
         return $amount;
+    }
+
+    public function isAllowed()
+    {
+        if (User::hasDepartment('Finance')) {
+            return true;
+        }
+
+        return parent::isAllowed();
     }
 }

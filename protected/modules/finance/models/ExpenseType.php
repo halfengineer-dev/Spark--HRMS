@@ -327,4 +327,13 @@ class ExpenseType extends \app\components\TActiveRecord
             $model->save();
         }
     }
+
+    public function isAllowed()
+    {
+        if (User::hasDepartment('Finance')) {
+            return true;
+        }
+
+        return parent::isAllowed();
+    }
 }

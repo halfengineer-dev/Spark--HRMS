@@ -318,4 +318,13 @@ class VendorType extends \app\components\TActiveRecord
             }
         }
     }
+
+    public function isAllowed()
+    {
+        if (User::hasDepartment('Finance')) {
+            return true;
+        }
+
+        return parent::isAllowed();
+    }
 }

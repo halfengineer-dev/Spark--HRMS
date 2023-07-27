@@ -315,8 +315,6 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'money', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money', User::isAdmin() || User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building-o', User::hasDepartment("Finance")),
-                self::addMenu(Yii::t('app', 'Cheque'), '//finance/cheque', 'credit-card ', User::hasDepartment("Finance")),
-                self::addMenu(Yii::t('app', 'Cheque Template'), '//finance/cheque-template', 'credit-card ', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Inventory'), '//inventory', 'list-alt', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Inventory Types'), '//inventory/type', 'list-alt', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Inventory Items'), '//inventory/item', 'list-alt', User::hasDepartment("Finance")),
