@@ -260,6 +260,7 @@ class FeedbackController extends TController
                     $feedback->attitude = 0;
                     $feedback->communication = 0;
                     $feedback->updateOthersData();
+
                     $feedback->department_id = $goal->user->department->id;
                     $feedback->save();
                 }
@@ -381,10 +382,9 @@ class FeedbackController extends TController
             $model->training_ability = $old->training_ability;
             $model->attitude = $old->attitude;
             $model->communication = $old->communication;
-            $model->punctuality = $old->punctuality;
             $model->manegerial_ability = $old->manegerial_ability;
-            $model->others = $old->others;
             $model->training_required = $old->training_required;
+            $model->updateOthersData();
         }
         if ($model->goal->manager->isActive()) {
             $model->manager_id = $model->goal->manager_id;
