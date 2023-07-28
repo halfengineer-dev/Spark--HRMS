@@ -65,6 +65,7 @@ class EventController extends ApiTxController
             ->one();
 
         if (empty($card)) {
+            AccessCard::log($cid . ' :  Not found in records');
             $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
             $response['status'] = 403;
             return $response;
@@ -106,6 +107,7 @@ class EventController extends ApiTxController
                 }
             }
             $response['status'] = 403;
+            AccessCard::log($card->user . ' :  Error : ' . $response['msg']);
         } elseif ($card->state_id == AccessCard::STATE_ACTIVE) {
             $model->state_id = Event::STATE_ALLOWED;
             $response['status'] = 200;

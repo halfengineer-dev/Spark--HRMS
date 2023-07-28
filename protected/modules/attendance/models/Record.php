@@ -1238,7 +1238,7 @@ class Record extends \app\components\TActiveRecord
     public static function updateAttendance($event)
     {
         if ($event->type_id == Event::TYPE_IN) {
-            \Yii::warning('Event Id : ' . $event->id);
+            self::log('Event Id : ' . $event->id);
             $query = Event::find()->andWhere([
                 'user_id' => $event->user_id,
                 'date' => date('Y-m-d')
@@ -1259,7 +1259,7 @@ class Record extends \app\components\TActiveRecord
             \Yii::warning('First Event : ' . $firstEvent);
             \Yii::warning('Query Count : ' . $query->count());
             if (! $firstEvent && $query->count() == 0) {
-                \Yii::warning('In : ' . $query->count());
+                self::log('In : ' . $query->count());
                 // out for longer time than 45 minutes
                 $to = $event->user->email;
                 $sub = 'Warning: [Attendance]' . "Longer break - " . $event->user;
