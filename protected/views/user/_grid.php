@@ -25,10 +25,10 @@ use yii\helpers\Html;
                 'attribute' => 'profile_file',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return Html::img($data->getImageUrl(250), [
+                    return Html::img($data->getImageUrl(50), [
                         'class' => 'img-fluid',
                         'alt' => $data,
-                        'width' => '100%'
+                        'width' => '50px'
                     ]);
                 }
             ],
