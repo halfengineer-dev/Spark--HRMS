@@ -602,7 +602,8 @@ class Feedback extends \app\components\TActiveRecord
 
     public function getOverallRate()
     {
-        $overall = intval(($this->skill + $this->hardwork + $this->performance + $this->attitude + $this->communication + $this->punctuality) / 6);
+        $total = ($this->skill + $this->hardwork + $this->performance + $this->attitude + $this->communication + $this->punctuality);
+        $overall = round($total / 6);
         return $overall;
     }
 
