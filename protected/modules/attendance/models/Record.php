@@ -1284,10 +1284,13 @@ class Record extends \app\components\TActiveRecord
             'day' => $event->date
         ])->one();
         if (! empty($record)) {
-            $record->state_id = self::STATE_PRESENT;
-            $record->work_type_id = self::TYPE_WFO;
-            $record->in_time = strtotime($event->created_on);
-            $record->save();
+
+            if ($record->state_id != self::STATE_PRESENT) {
+                $record->state_id = self::STATE_PRESENT;
+                $record->work_type_id = self::TYPE_WFO;
+                $record->in_time = strtotime($event->created_on);
+                $record->save();
+            }
             return $record;
         }
 
