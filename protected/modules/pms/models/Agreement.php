@@ -42,18 +42,18 @@ use Yii;
  */
 class Agreement extends \app\components\TActiveRecord
 {
-
+    
     public function __toString()
     {
         return (string) $this->title;
     }
-
+    
     const STATE_INACTIVE = 0;
-
+    
     const STATE_ACTIVE = 1;
-
+    
     const STATE_DELETED = 2;
-
+    
     public static function getStateOptions()
     {
         return [
@@ -62,13 +62,13 @@ class Agreement extends \app\components\TActiveRecord
             self::STATE_DELETED => "Deleted"
         ];
     }
-
+    
     public function getState()
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-
+    
     public function getStateBadge()
     {
         $list = [
@@ -80,7 +80,7 @@ class Agreement extends \app\components\TActiveRecord
             'class' => 'badge badge-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
+    
     public static function getActionOptions()
     {
         return [
@@ -89,13 +89,13 @@ class Agreement extends \app\components\TActiveRecord
             self::STATE_DELETED => "Delete"
         ];
     }
-
+    
     const TYPE_SLA = 0;
-
+    
     const TYPE_EXECUTION_PLAN = 1;
-
+    
     const TYPE_REPORT = 2;
-
+    
     public static function getTypeOptions()
     {
         return [
@@ -104,13 +104,13 @@ class Agreement extends \app\components\TActiveRecord
             "TYPE_REPORT"
         ];
     }
-
+    
     public function getType()
     {
         $list = self::getTypeOptions();
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
-
+    
     public static function getProjectOptions()
     {
         return self::listData(Project::findActive()->all());
@@ -119,7 +119,7 @@ class Agreement extends \app\components\TActiveRecord
     {
         return self::listData(Client::findActive()->all());
     }
-
+    
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -132,7 +132,7 @@ class Agreement extends \app\components\TActiveRecord
         } else {}
         return parent::beforeValidate();
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -141,7 +141,7 @@ class Agreement extends \app\components\TActiveRecord
     {
         return '{{%pms_agreement}}';
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -264,7 +264,7 @@ class Agreement extends \app\components\TActiveRecord
             ]
         ];
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -293,7 +293,7 @@ class Agreement extends \app\components\TActiveRecord
             'created_on' => Yii::t('app', 'Created On')
         ];
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -304,7 +304,7 @@ class Agreement extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -315,11 +315,11 @@ class Agreement extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
-
+    
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -327,7 +327,7 @@ class Agreement extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public static function getHasOneRelations()
     {
         $relations = [];
@@ -343,19 +343,19 @@ class Agreement extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public function isAllowed()
     {
         if (User::isAdmin())
             return true;
-
-        if (User::hasRankGreaterThan(9000)) {
-            return true;
-        }
-
-        return false;
+            
+            if (User::hasRankGreaterThan(9000)) {
+                return true;
+            }
+            
+            return false;
     }
-
+    
     public function getFeeds()
     {
         return $this->hasMany(Feed::class, [
@@ -364,7 +364,7 @@ class Agreement extends \app\components\TActiveRecord
             'model_type' => self::class
         ]);
     }
-
+    
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -373,17 +373,17 @@ class Agreement extends \app\components\TActiveRecord
         // TODO : start here
         return true;
     }
-
+    
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
         // TODO : start here
-
+        
         return true;
     }
-
+    
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -409,7 +409,7 @@ class Agreement extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -421,7 +421,7 @@ class Agreement extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -434,19 +434,19 @@ class Agreement extends \app\components\TActiveRecord
         }
         return $json;
     }
-
+    
     public function getControllerID()
     {
         return '/pms/' . parent::getControllerID();
     }
-
+    
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-
+            
             $model->title = \Helper::faker()->text(10);
             $model->content = \Helper::faker()->text;
             $model->is_scope = \Helper::faker()->boolean;
@@ -466,7 +466,7 @@ class Agreement extends \app\components\TActiveRecord
             $model->save();
         }
     }
-
+    
     public function loadDefaultValues($skipIfSet = true)
     {
         parent::loadDefaultValues();
