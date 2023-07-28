@@ -182,7 +182,7 @@ class TeamController extends TController
 
         $dataProvider = $searchModel->search($params);
 
-        if (Yii::$app->request->isAjax && $id != null) {
+        if (Yii::$app->request->isAjax) {
             $this->updateMenuItems($searchModel);
             return $this->renderAjax('_ajax-grid', [
                 'searchModel' => $searchModel,
