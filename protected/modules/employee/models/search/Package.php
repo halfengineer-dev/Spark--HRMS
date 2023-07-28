@@ -108,7 +108,7 @@ class Package extends PackageModel
         }
 
         $query->andFilterWhere([
-            'p.ctc' => $this->ctc,
+            // 'p.ctc' => $this->ctc,
             'p.basic' => $this->basic,
             // 'p.in_hand' => $this->in_hand,
             'p.hra' => $this->hra,
@@ -130,7 +130,7 @@ class Package extends PackageModel
             'p.state_id' => $this->state_id,
             'p.type_id' => $this->type_id
         ]);
-
+        $query->andFilterCompare('p.ctc', $this->ctc);
         $query->andFilterCompare('p.in_hand', $this->in_hand);
 
         $query->andFilterWhere([
