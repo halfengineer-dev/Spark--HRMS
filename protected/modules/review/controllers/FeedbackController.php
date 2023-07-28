@@ -245,23 +245,6 @@ class FeedbackController extends TController
                     'MONTH(`t`.`month_year`)' => date('m', strtotime($month))
                 ]);
 
-                $punctuality = 0;
-                $start_date = date('Y-m-d', strtotime('-1 month'));
-                $end_date = date('Y-m-d');
-
-                $LeaveDays = $goal->getLeaveDays($start_date, $end_date, true);
-                $AbsentDays = $goal->getAbsentDays($start_date, $end_date, true);
-
-                if ($AbsentDays == 0 && $LeaveDays == 0) {
-                    $punctuality = 10;
-                }
-                if ($AbsentDays > 3 || $LeaveDays > 5) {
-                    $punctuality = 5;
-                }
-                if ($AbsentDays > 5) {
-                    $punctuality = 0;
-                }
-
                 $model_count = $query->count();
                 if (! ($model_count > 0)) {
 
@@ -276,7 +259,7 @@ class FeedbackController extends TController
                     $feedback->rating = 0;
                     $feedback->attitude = 0;
                     $feedback->communication = 0;
-                    $feedback->punctuality = $punctuality;
+                    $feedback->updateOthersData();
                     $feedback->department_id = $goal->user->department->id;
                     $feedback->save();
                 }
@@ -326,31 +309,12 @@ class FeedbackController extends TController
                 throw new HttpException(403, 'The goal state is completed.');
             }
 
-            $start_date = date('Y-m-d', strtotime('-1 month'));
-            $end_date = date('Y-m-d');
-
             $model->goal_id = $id;
             $model->month_year = $goal->start_date;
             $model->manager_id = $goal->manager_id;
             $model->type_id = $goal->type_id;
             $model->department_id = $goal->user->type_id;
-            $absent = $goal->getAbsentDays($start_date, $end_date, true);
-            $absent = (int) ceil($absent);
-            $model->others = 'Approved Leaves : ' . $goal->getLeaveDays($start_date, $end_date, true) . PHP_EOL;
-            $model->others .= 'Unapproved Leaves : ' . $absent . PHP_EOL;
-            $model->others .= 'Completed Tasks : ' . $goal->getCompletedTasks($start_date, $end_date, 'Task') . PHP_EOL;
-            $model->others .= 'Completed Test Requests : ' . $goal->getCompletedTasks($start_date, $end_date, 'Request') . PHP_EOL;
-            $model->others .= 'Completed Tickets: ' . $goal->getCompletedTasks($start_date, $end_date, 'Ticket') . PHP_EOL;
-            $model->others .= 'Completed Projects : ' . $goal->getCompletedProjects($start_date, $end_date) . PHP_EOL;
-            $model->others .= 'Not Sent Status : ' . $goal->getUserStatusNotSent($goal->user_id, $start_date, $end_date) . PHP_EOL;
-            $model->others .= 'Attendance : ' . $goal->getUserReviewAttendances($goal->user_id, $start_date, $end_date, true) . PHP_EOL;
-            $model->others .= 'Working Hour : ' . $goal->getReviewWorkingHours($goal->user_id, $start_date, $end_date) . PHP_EOL;
-        }
-
-        $model->punctuality = (10 - $absent);
-
-        if ($model->punctuality <= 0) {
-            $model->punctuality = 1;
+            $model->updateOthersData();
         }
 
         $model->checkRelatedData([

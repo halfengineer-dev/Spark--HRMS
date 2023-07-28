@@ -837,4 +837,26 @@ class Feedback extends \app\components\TActiveRecord
         $this->punctuality = 5;
         $this->manegerial_ability = 5;
     }
+
+    public function updateOthersData()
+    {
+        $start_date = date('Y-m-d', strtotime('-1 month'));
+        $end_date = date('Y-m-d');
+        $absent = $this->goal->getAbsentDays($start_date, $end_date, true);
+        $absent = (int) ceil($absent);
+        $this->others = 'Approved Leaves : ' . $this->goal->getLeaveDays($start_date, $end_date, true) . PHP_EOL;
+        $this->others .= 'Unapproved Leaves : ' . $absent . PHP_EOL;
+        $this->others .= 'Completed Tasks : ' . $this->goal->getCompletedTasks($start_date, $end_date, 'Task') . PHP_EOL;
+        $this->others .= 'Completed Test Requests : ' . $this->goal->getCompletedTasks($start_date, $end_date, 'Request') . PHP_EOL;
+        $this->others .= 'Completed Tickets: ' . $this->goal->getCompletedTasks($start_date, $end_date, 'Ticket') . PHP_EOL;
+        $this->others .= 'Completed Projects : ' . $this->goal->getCompletedProjects($start_date, $end_date) . PHP_EOL;
+        $this->others .= 'Not Sent Status : ' . $this->goal->getUserStatusNotSent($this->goal->user_id, $start_date, $end_date) . PHP_EOL;
+        $this->others .= 'Attendance : ' . $this->goal->getUserReviewAttendances($this->goal->user_id, $start_date, $end_date, true) . PHP_EOL;
+        $this->others .= 'Working Hour : ' . $this->goal->getReviewWorkingHours($this->goal->user_id, $start_date, $end_date) . PHP_EOL;
+        $this->punctuality = (10 - $absent);
+
+        if ($this->punctuality <= 0) {
+            $this->punctuality = 1;
+        }
+    }
 }
