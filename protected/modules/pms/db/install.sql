@@ -176,6 +176,29 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_agreement` (
   CONSTRAINT `fk_pms_agreement_client_id` FOREIGN KEY (`client_id`) REFERENCES `tbl_pms_client` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- -------------------------------------------
+
+-- TABLE `tbl_pms_template`
+
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_pms_template`;
+CREATE TABLE `tbl_pms_template` (
+`id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `content` text COLLATE utf8mb4_unicode_ci,
+  `type_id` int(11) NOT NULL,
+  `state_id` int(11) NOT NULL,
+  `created_on` datetime NOT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX(`title`),
+  INDEX(`state_id`),
+  INDEX(`created_on`),
+  INDEX(`created_by_id`),
+ KEY `fk_pms_template_created_by_id` (`created_by_id`),
+ CONSTRAINT `fk_pms_template_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 
 -- -------------------------------------------
 -- TABLE `tbl_pms_invoice`
