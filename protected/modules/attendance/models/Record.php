@@ -776,10 +776,12 @@ class Record extends \app\components\TActiveRecord
 
     public static function markFromFeeds($date, $user)
     {
-        $attendance = Record::find()->andWhere([
+        $attendance = Record::find()->cache()
+            ->andWhere([
             'user_id' => $user->id,
             'day' => $date
-        ])->one();
+        ])
+            ->one();
 
         if ($attendance == null) {
             $attendance = new Record();
