@@ -88,6 +88,7 @@ CREATE TABLE IF NOT EXISTS `tbl_review_feedback` (
   `rating` int(11) NOT NULL DEFAULT '0',
   `created_by_id` int(11) NOT NULL,
   `created_on` datetime NOT NULL,
+  `updated_on` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_review_feedback_goal_id` (`goal_id`),
   KEY `fk_review_feedback_created_by_id` (`created_by_id`),
