@@ -69,13 +69,15 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Departments'), '//department', 'building', User::hasAccess(5000, 'HR')),
                 self::addMenu(Yii::t('app', 'Activities'), '//feed/index/', 'feed', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Files'), '//file/index/', 'file', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Logger'), '//logger/log/', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Login History'), '//login-history/', 'history', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Backup'), '//backup/', 'download', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Emails'), '//smtp/email-queue/', 'envelope', (User::isAdmin())),
                 self::addMenu(\Yii::t('app', 'Settings'), '//settings', 'th-list', User::isUser()),
                 self::adddivider(),
                 self::addModule('company'),
+                self::adddivider(User::isAdmin()),
+                self::addModule('backup'),
+                self::adddivider(User::isAdmin()),
+                self::addModule('logger'),
                 self::adddivider(User::isAdmin()),
                 self::addModule('gitlab'),
                 self::adddivider(User::isAdmin()),
@@ -227,6 +229,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Categories'), '//announcement/category', 'list-ul', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Policies'), '//policy', 'trophy', ! User::isGuest()),
                 self::addMenu(Yii::t('app', 'Processes'), '//policy/process', 'trophy', ! User::isGuest()),
+                self::addMenu(Yii::t('app', 'Settings'), '//employee/default/settings', 'cog', ! User::isGuest()),
                 self::adddivider(User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Status'), '#', 'check-square-o', User::hasDepartment("HR"), [
                     self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
@@ -263,7 +266,8 @@ trait SidebarMenu
                     self::addMenu(\Yii::t('app', 'Absent Reports'), '//attendance/record/absent-report', 'bars', User::hasDepartment("HR")),
                     self::addMenu(\Yii::t('app', 'Attendance Report'), '//attendance/record/attendance-report', 'bars', User::hasDepartment("HR")),
                     self::addMenu(\Yii::t('app', 'Updation Reports'), '//attendance/record/updation-report', 'list-ul', User::hasDepartment("HR")),
-                    self::addMenu(\Yii::t('app', 'Calendar'), '//attendance/calendar', 'calendar-times-o', User::hasDepartment("HR"))
+                    self::addMenu(\Yii::t('app', 'Calendar'), '//attendance/calendar', 'calendar-times-o', User::hasDepartment("HR")),
+                    self::addMenu(Yii::t('app', 'Settings'), '//attendance/default/settings', 'cog', ! User::isGuest()),
                 ]),
                 self::adddivider(User::hasDepartment("HR")),
                 self::addModule('vaccination'),
@@ -278,9 +282,11 @@ trait SidebarMenu
             self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Blog'), '//blog/post', 'newspaper-o', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Features'), '//feature/', 'tasks', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Sitemap'), '//sitemap/', 'sitemap', User::isAdmin()),
             self::addModule('seo', User::hasAccess(5000, 'HR')),
             self::addModule('help'),
-            self::addModule('wiki')
+            self::addModule('wiki'),
+            self::addModule('contact')
         ], true);
 
         $nav_left[] = self::adddivider(User::isUser());
