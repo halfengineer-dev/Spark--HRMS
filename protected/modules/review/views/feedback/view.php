@@ -4,6 +4,7 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap4\Progress;
 use app\components\TProgress;
+use app\modules\attendance\models\Record;
 /* @var $this yii\web\View */
 /* @var $model app\modules\review\models\Feedback */
 
@@ -44,6 +45,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                         // 'value' => $model->getMonthYear()
                         // ],
 
+                        'goal_id',
                         [
                             'attribute' => 'goal_id',
                             'format' => 'raw',
@@ -53,14 +55,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                         [
                             'attribute' => 'type',
                             'value' => $model->type
-                        ],
-                        [
-                            'attribute' => 'workload',
-                            'value' => $model->workload
-                        ],
-                        [
-                            'attribute' => 'training_required',
-                            'type' => 'html'
                         ],
 
                         [
@@ -85,9 +79,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 					<h5>Comment:</h5>
                 <?= $model->comment?>
                 <br> <br>
-					<h5>Others:</h5> 
+
+					<h5>Training Required</h5>
+                       <?= $model->training_required?>
+<h5>Others:</h5> 
                 <?= $model->others?>
-                </div>
+                  <br> <br>
+
+				</div>
 			</div>
 		</div>
 		<div class="col-md-6">
@@ -127,6 +126,16 @@ $this->params['breadcrumbs'][] = (string) $model;
                     return TProgress::widget([
                         'percent' => ($data->hardwork * 10),
                         'label' => $data->hardwork
+                    ]);
+                }
+            ],
+            [
+                'attribute' => 'workload',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return TProgress::widget([
+                        'percent' => ($data->workload * 10),
+                        'label' => $data->workload
                     ]);
                 }
             ],
@@ -203,10 +212,8 @@ if (User::isAdmin() || User::isManager()) {
 
                 <?php
         $this->context->startPanel();
-        $this->context->addPanel('Project Status', 'projectStatuses', 'ProjectStatus', $model, null, false);
         $this->context->addPanel('Previous Feedbacks', 'previousAll', 'Feedback', $model /* ,null,true */);
         $this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model, null, false);
-        $this->context->addPanel('Attendance', 'attendanceRecordsUser', 'Record', $model, null, false);
         $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
         $this->context->endPanel();
         ?>
