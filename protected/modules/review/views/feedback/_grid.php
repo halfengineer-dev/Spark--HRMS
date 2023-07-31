@@ -14,7 +14,6 @@ use yii\widgets\Pjax;
 ?>
 <?php Pjax::begin(['id'=>'feedback-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
-
     echo TGridView::widget([
         'id' => 'feedback-grid-view',
         'dataProvider' => $dataProvider,
@@ -57,9 +56,9 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                return $data->type;
+                    return $data->type;
                 }
-                ],
+            ],
             
            /*  [
                 'attribute' => 'manager_id',
@@ -88,7 +87,14 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-            'created_on:datetime',
+            [
+                'attribute' => 'updated_on',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getCreatedDate();
+                }
+            ],
+
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>'

@@ -43,6 +43,7 @@ use Yii;
  * @property integer $rating
  * @property integer $created_by_id
  * @property string $created_on === Related data ===
+ * @property string $updated_on
  * @property User $createdBy
  * @property Goal $goal
  */
@@ -347,7 +348,9 @@ class Feedback extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-        } else {}
+        } else {
+            $this->updated_on = date('Y-m-d H:i:s');
+        }
         return parent::beforeValidate();
     }
 
@@ -859,5 +862,13 @@ class Feedback extends \app\components\TActiveRecord
         if ($this->punctuality <= 0) {
             $this->punctuality = 1;
         }
+    }
+
+    public function getCreatedDate()
+    {
+        if (! empty($this->updated_on)) {
+            return $this->updated_on;
+        }
+        return $this->created_on;
     }
 }
