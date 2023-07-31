@@ -1394,7 +1394,7 @@ class Record extends \app\components\TActiveRecord
 
         $total_time = (int) $this->total_time;
 
-        if ($settings->useUserStatustimeForAttendace && $this->user->hasRankGreaterThan(10)) {
+        if ($settings->useUserStatustimeForAttendace && $this->user->hasRank(10)) {
             $lastUserStatus = $this->getUserStatus()->one();
 
             if ($lastUserStatus != null) {
