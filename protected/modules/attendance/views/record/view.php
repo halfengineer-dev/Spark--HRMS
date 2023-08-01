@@ -44,12 +44,11 @@ echo BasePageHeader::widget([
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('user_id')
             ],
-
-            /* [
-                'attribute' => 'state_id',
+            [
+                'attribute' => 'work_type_id',
                 'format' => 'raw',
-                'value' => $model->getStateBadge()
-            ], */
+                'value' => $model->getWorkType()
+            ],
             [
                 'attribute' => 'in_time',
                 'format' => 'time',
