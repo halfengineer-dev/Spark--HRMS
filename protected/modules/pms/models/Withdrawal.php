@@ -534,15 +534,14 @@ class Withdrawal extends \app\components\TActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         parent::afterSave($insert, $changedAttributes);
-        if ($insert) {
-            EmailQueue::add([
-                'model' => $this,
-                'to' => 'hr-finance@toxsltech.com',
-                'subject' => 'New : ' . $this->getSubject(),
-                'html' => 'New Withdrawal: ' . $this->linkify(null, true)
-            ]);
-            return;
-        }
+
+        $sub = $this->getState();
+        EmailQueue::add([
+            'model' => $this,
+            'to' => 'hr-finance@toxsltech.com',
+            'subject' => $sub . ' :' . $this->getSubject(),
+            'html' => $sub . ' Withdrawal: ' . $this->linkify(null, true) . $this->getBodyContent()
+        ]);
 
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
@@ -588,7 +587,7 @@ class Withdrawal extends \app\components\TActiveRecord
         return $subject;
     }
 
-    public function getBodyContent($old_state)
+    public function getBodyContent($old_state = 0)
     {
         return ' State Changed from :  ' . $this->getStateOptions()[$old_state] . ' to : ' . $this->getStateOptions()[$this->state_id];
     }
