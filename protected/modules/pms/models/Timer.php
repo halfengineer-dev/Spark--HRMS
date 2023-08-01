@@ -499,6 +499,7 @@ class Timer extends \app\components\TActiveRecord
             ]
         ]);
         $usersQuery->orderBy([
+            'u.type_id' => SORT_DESC,
             'u.last_visit_time' => SORT_DESC
         ]);
         // $usersQuery->andWhere([

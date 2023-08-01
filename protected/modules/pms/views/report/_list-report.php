@@ -23,6 +23,7 @@ use yii\widgets\Pjax;
             'department',
             [
                 'attribute' => 'Attendance',
+                'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getPresent();
                 }
