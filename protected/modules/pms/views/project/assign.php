@@ -51,7 +51,7 @@ use app\base\BasePageHeader;
                     return Html::img($data->getImageUrl(250), [
                         'class' => 'img-fluid',
                         'alt' => $data,
-                        'width' => '100%'
+                        'width' => '50px'
                     ]);
                 }
             ],
