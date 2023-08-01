@@ -42,7 +42,7 @@ echo TGridView::widget([
                 return Html::img($data->user->getImageUrl(250), [
                     'class' => 'img-fluid',
                     'alt' => $data->user,
-                    'width' => '50%'
+                    'width' => '100px'
                 ]);
             }
         ],
