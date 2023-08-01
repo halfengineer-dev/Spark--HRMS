@@ -551,12 +551,6 @@ class Withdrawal extends \app\components\TActiveRecord
                 case self::STATE_RECIEVED:
                     $this->invoiceUpdate();
                 case self::STATE_CANCELLED:
-                    EmailQueue::add([
-                        'model' => $this,
-                        'to' => $this->createdBy->email,
-                        'subject' => $this->getSubject(),
-                        'html' => $this->getBodyContent($old_state)
-                    ]);
 
                     break;
             }
