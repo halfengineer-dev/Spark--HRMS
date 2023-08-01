@@ -31,7 +31,7 @@ echo TBaseDashBox::widget([
                 'Record[day]' => date('Y-m-d')
             ]),
 
-            'data' => Record::getPresentInOffice()->count(),
+            'data' => Record::getPresent()->count(),
             'header' => "Present Users"
         ],
         [
