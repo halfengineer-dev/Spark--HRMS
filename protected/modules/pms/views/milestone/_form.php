@@ -90,7 +90,7 @@ echo $form->field($model, 'estimated_time')
 ?> 
     <?php if ( $model->project->track_budget ) echo $form->field($model, 'amount')->textInput() ?>
     	 
-	 <?php echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
+	 <?php if ( $model->project->track_budget ) echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
     
  	   <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
 	 		 
