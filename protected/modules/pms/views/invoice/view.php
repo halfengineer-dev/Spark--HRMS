@@ -110,7 +110,7 @@ echo UserAction::widget([
         $entity = $model->company->entities[0];
         // $link = $model->getAbsoluteUrl('pay');
         $link = $entity->website . Url::to([
-            '/payment',
+            '/stripe/payment',
             'a' => $model->amount,
             'c' => $model->currency . '',
             'd' => preg_replace('/[^A-Za-z0-9\-]/', '', $model)
