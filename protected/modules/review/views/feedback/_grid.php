@@ -60,12 +60,12 @@ use yii\widgets\Pjax;
                 }
             ],
             
-           /*  [
+            [
                 'attribute' => 'manager_id',
                 'value' => function ($data) {
-                    return $data->getManager();
+                    return $data->manager;
                 }
-            ],  */
+            ], 
             [
                 'attribute' => 'department_id',
                 'format' => 'raw',
