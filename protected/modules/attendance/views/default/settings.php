@@ -69,7 +69,22 @@ echo $form->field($model, 'markAbsentifProjectStatusRejected')
 </div>
 
 			</div>
+			<div class="row justify-content-center">
+				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch">
+<?php
+echo $form->field($model, 'markPresentFromFeeds')
+    ->checkbox([
+    'id' => $model->getFormAttributeId('markPresentFromFeeds'),
+    'class' => 'custom-control-input',
+    'onchange' => 'this.form.submit()'
+])
+    ->label(true, [
+    'class' => 'custom-control-label'
+]);
+?>
+</div>
 
+			</div>
  <?php TActiveForm::end(); ?>
 		
 		<!-- settings -->

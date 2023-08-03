@@ -1930,14 +1930,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function hasDepartment($name)
     {
-        if (User::isAdmin())
-            return true;
-
         $user = Yii::$app->user->identity;
-        $department = Department::findByTitle($name);
 
         if ($user == null)
             return false;
+
+        if (User::isAdmin())
+            return true;
+
+        $department = Department::findByTitle($name);
 
         if ($department == null)
             return false;
@@ -2589,17 +2590,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         return (int) $taskQuery->sum('actual_time');
     }
-    
+
     public function getRequestTimeByDate($end_date)
     {
         $taskQuery = Request::find()->cache()->where([
             'assign_to_id' => $this->id
         ]);
-        
+
         $taskQuery->andWhere([
             'DATE(`end_date`)' => $end_date
         ]);
-        
+
         return (int) $taskQuery->sum('actual_time');
     }
 
@@ -2615,36 +2616,36 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         return (int) $taskQuery->sum('estimated_time');
     }
-    
+
     public function getRequestEstimatedTimeByDate($end_date)
     {
         $taskQuery = Request::find()->cache()->where([
             'assign_to_id' => $this->id
         ]);
-        
+
         $taskQuery->andWhere([
             'DATE(`end_date`)' => $end_date
         ]);
-        
+
         return (int) $taskQuery->sum('estimated_time');
     }
-    
-    public function getTotalEstimatedTime($date) {
-        
+
+    public function getTotalEstimatedTime($date)
+    {
         $totalEstimateTime = $this->getRequestEstimatedTimeByDate($date) + $this->getTaskEstimatedTimeByDate($date);
-        
-        if($totalEstimateTime) {
+
+        if ($totalEstimateTime) {
             return $totalEstimateTime;
         } else {
             return 0;
         }
     }
-    
-    public function getTotalActualTime($date) {
-        
+
+    public function getTotalActualTime($date)
+    {
         $totalActualTime = $this->getRequestTimeByDate($date) + $this->getTaskTimeByDate($date);
-        
-        if($totalActualTime) {
+
+        if ($totalActualTime) {
             return $totalActualTime;
         } else {
             return 0;

@@ -21,7 +21,21 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 </div>
 
 	</div>
+	<div class="row">
+		<div class="col-md-12">
+		       <?php
 
+        if ($model->milestone && $model->milestone->isDelayed()) {
+            ?>
+		       <div class="alert alert-danger"
+				style="text-align: center; color: red;">
+				<h3>Milestone OVERDUE</h3>
+				<p>The Actual Time taken is greater than Estimated Time and so new
+					task not allowed</p>
+			</div>
+		   <?php }?>
+           </div>
+	</div>
 	<div class="content-section clearfix card">
 
 		<?= $this->render ( '_form', [ 'model' => $model ] )?></div>

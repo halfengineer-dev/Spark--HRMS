@@ -835,6 +835,7 @@ class Task extends \app\components\TActiveRecord
         if (! $this->project->isAllowed()) {
             return false;
         }
+        
         if (! $this->project->isActive()) {
             return false;
         }

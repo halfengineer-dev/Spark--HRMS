@@ -67,7 +67,7 @@ use yii\widgets\Pjax;
                             'class' => 'app\components\grid\TSumColumn',
                             'label' => 'Actual Time',
                             'format' => 'raw',
-                            'visible' => User::hasRankGreaterThan(9000),
+                            'visible' => User::hasRankGreaterThan(1000),
                             'value' => function ($data) {
                                 return $data->getTotalActualTime();
                             }
