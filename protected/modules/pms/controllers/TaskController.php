@@ -545,11 +545,6 @@ class TaskController extends TController
 
         if ($model->load($post)) {
 
-            self::log('  overrun :' . $model->milestone->isDelayed());
-            if (! User::hasRankGreaterThan(9000) && $model->milestone->isDelayed()) {
-                self::log('  Form Error :milestone overrun');
-                throw new HttpException(400, Yii::t('app', 'milestone overrun'));
-            }
             $model->actual_time = isset($post['Task']['actual_time']) ? $post['Task']['actual_time'] : '0';
             $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
             if ($model->save()) {

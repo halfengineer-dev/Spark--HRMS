@@ -66,9 +66,9 @@ class Task extends \app\components\TActiveRecord
 {
 
     public $old_assign_to_id = null;
-    
+
     public $user;
-    
+
     public $total_bugs;
 
     const PRIORITY_MEDIUM = 0;
@@ -835,12 +835,18 @@ class Task extends \app\components\TActiveRecord
         if (! $this->project->isAllowed()) {
             return false;
         }
-        
+
         if (! $this->project->isActive()) {
             return false;
         }
 
         $this->updateActualTime();
+
+        self::log('  overrun :' . $this->milestone->isDelayed());
+        if (! User::hasRankGreaterThan(9000) && $this->milestone->isDelayed()) {
+            self::log('  Form Error :milestone overrun');
+            $this->addError('title', 'milestone overrun');
+        }
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
