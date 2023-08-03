@@ -549,12 +549,11 @@ class LeaveRequestController extends TController
             $model->state_id = LeaveRequest::STATE_CANCELLED;
 
             if ($model->save()) {
-                $model->updateHistory("Leave request cancelled by" . $model->createdBy . " on " . date('Y-m-d'));
+                $model->updateHistory("Leave request cancelled");
             }
-            return $this->redirect($model->getUrl('view'));
         }
-        $model->addError('start_date', 'Approved leave Cannot be updated');
-        return $this->redirect($model->getUrl('view'));
+        \Yii::$app->session->setFlash('error', 'Approved leave Cannot be updated');
+        return $this->redirect($model->getUrl());
     }
 
     /**

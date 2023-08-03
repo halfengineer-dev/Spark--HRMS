@@ -977,7 +977,7 @@ class TaskController extends TController
             if ($model->actual_time > 2 * $model->getOldAttribute('actual_time')) {
                 $model->addError('actual_time', 'Increasing actual time not allowed');
             }
-            if ($model->save()) {
+            if (! $model->hasErrors() && $model->save()) {
                 $model->updateHistory('Marked in-Review');
                 return $this->redirect($model->getUrl());
             }
