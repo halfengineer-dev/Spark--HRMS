@@ -24,6 +24,7 @@ use Yii;
 use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\pms\models\Template;
 
 /**
  * AgreementController implements the CRUD actions for Agreement model.
@@ -57,6 +58,7 @@ class AgreementController extends TController
                             'add',
                             'add-ep',
                             'add-sla',
+                            'add-cr',
                             'view',
                             'update',
                             'pdf',
@@ -172,6 +174,11 @@ class AgreementController extends TController
                     'add-sla',
                     'id' => $project->id
                 ]);
+            } elseif ($model->type_id == Agreement::TYPE_HAND_OVER) {
+                return $this->redirect([
+                    'add-cr',
+                    'id' => $project->id
+                ]);
             } else {
 
                 return $this->redirect([
@@ -284,6 +291,62 @@ class AgreementController extends TController
 
             if ($model->content == null) {
                 $model->content = $this->previewEp($model);
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl('update'));
+            }
+        }
+        $this->updateMenuItems();
+        return $this->render('add-ep', [
+            'model' => $model
+        ]);
+    }
+
+    public function actionAddCr($id)
+    {
+        $model = new Agreement();
+
+        $model->loadDefaultValues();
+        $model->state_id = Agreement::STATE_INACTIVE;
+        $model->type_id = 1;
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+
+            if (! $project) {
+
+                throw new NotFoundHttpException('The requested project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            $model->project_id = $id;
+        }
+
+        $model->checkRelatedData([
+            'created_by_id' => User::class,
+            'project_id' => Project::class
+        ]);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        $template = Template::findActive()->andWhere([
+            'title' => 'Hand Over'
+        ])->one();
+        if ($model->load($post)) {
+
+            $model->title = Html::encode($project->title) . '_' . date('Y-m-d');
+
+            if ($model->content == null) {
+               
+                  if ($template) {
+                    $model->content  = $model->updateContent($template);
+                }  
             }
             if ($model->save()) {
                 return $this->redirect($model->getUrl('update'));
@@ -550,11 +613,11 @@ class AgreementController extends TController
     {
         $model = $this->findModel($id);
         $post = \yii::$app->request->post();
-         if (\yii::$app->request->isAjax && $model->load($post)) {
-             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-             return TActiveForm::validate($model);
-         }
-         if ($model->load($post) && $model->save()) {
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
             return $this->redirect($model->getUrl('update'));
         }
         $this->updateMenuItems();
