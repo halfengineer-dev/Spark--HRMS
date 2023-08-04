@@ -123,7 +123,7 @@ class Template extends \app\components\TActiveRecord
             [
                 [
                     'title',
-                    'type_id',
+                   // 'type_id',
                     'state_id',
                     'created_on',
                     'created_by_id'
