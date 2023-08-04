@@ -29,7 +29,7 @@ echo $form->errorSummary($model);
 	<div class="col-md-8">
      <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
      <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); */ ?>
-     <?php //echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+     <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
      <?php if(User::isAdmin()){?>
            <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
       <?php }?>    
