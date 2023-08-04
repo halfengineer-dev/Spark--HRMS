@@ -24,7 +24,6 @@ class m230727_180730_add_table_pms_template extends Migration
         if (! $table) {
             
             $this->execute("
-             DROP TABLE IF EXISTS `tbl_pms_template`;
             CREATE TABLE `tbl_pms_template` (
             `id` int(11) NOT NULL AUTO_INCREMENT,
               `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -46,6 +45,6 @@ class m230727_180730_add_table_pms_template extends Migration
 
     public function safeDown()
     {
-        echo "m230727_180730_add_table_pms_template migrating down by doing nothing....\n";
+        //echo "m230727_180730_add_table_pms_template migrating down by doing nothing....\n";
     }
 }
