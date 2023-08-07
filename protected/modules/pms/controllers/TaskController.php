@@ -836,6 +836,12 @@ class TaskController extends TController
             case 'index':
                 {
                     if (isset($model->project_id)) {
+                        $this->menu['close-all'] = [
+                            'label' => '<span class="glyphicon glyphicon-ok"></span>',
+                            'title' => Yii::t('app', 'CloseAll'),
+                            'url' => $model->project->getUrl('close-all'),
+                            'visible' => User::hasRole("Project Coordinator")
+                        ];
                         $this->menu['add'] = [
                             'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),
@@ -872,24 +878,23 @@ class TaskController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
-                        /*
-                         * $previous = $model->getPreviousItem();
-                         * if ($previous) {
-                         * $this->menu['previous'] = [
-                         * 'label' => '<span class="glyphicon glyphicon-arrow-left"></span>',
-                         * 'title' => Yii::t('app', 'Previous'),
-                         * 'url' => $previous->getUrl()
-                         * ];
-                         * }
-                         * $next = $model->getNextItem();
-                         * if ($next) {
-                         * $this->menu['next'] = [
-                         * 'label' => '<span class="glyphicon glyphicon-arrow-right"></span>',
-                         * 'title' => Yii::t('app', 'Next'),
-                         * 'url' => $next->getUrl()
-                         * ];
-                         * }
-                         */
+                        $previous = $model->getPreviousItem();
+                        if ($previous) {
+                            $this->menu['previous'] = [
+                                'label' => '<span class="glyphicon glyphicon-arrow-left"></span>',
+                                'title' => Yii::t('app', 'Previous'),
+                                'url' => $previous->getUrl()
+                            ];
+                        }
+                        $next = $model->getNextItem();
+                        if ($next) {
+                            $this->menu['next'] = [
+                                'label' => '<span class="glyphicon glyphicon-arrow-right"></span>',
+                                'title' => Yii::t('app', 'Next'),
+                                'url' => $next->getUrl()
+                            ];
+                        }
+
                         if (isset($model->project_id)) {
                             $this->menu['add'] = [
                                 'label' => '<span class="glyphicon glyphicon-plus "></span>',
