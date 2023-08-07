@@ -60,6 +60,17 @@ echo TGridView::widget([
             'attribute' => 'user_id',
             'format' => 'raw',
             'value' => function ($data) {
+                return Html::img($data->user->getImageUrl(250), [
+                    'class' => 'img-fluid',
+                    'alt' => $data->user,
+                    'width' => '100px'
+                ]);
+            }
+        ],
+        [
+            'attribute' => 'user_id',
+            'format' => 'raw',
+            'value' => function ($data) {
                 return $data->getRelatedDataLink('user_id') . " " . $data->user->getPresent();
             }
         ],
