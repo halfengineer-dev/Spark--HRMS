@@ -835,7 +835,7 @@ class TaskController extends TController
             case 'my':
             case 'index':
                 {
-                    if (isset($model->project_id)) {
+                    if (isset($model->project_id) && $model->project) {
                         $this->menu['close-all'] = [
                             'label' => '<span class="glyphicon glyphicon-ok"></span>',
                             'title' => Yii::t('app', 'CloseAll'),
