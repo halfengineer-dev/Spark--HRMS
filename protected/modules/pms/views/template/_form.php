@@ -38,9 +38,9 @@ echo $form->errorSummary($model);
 			<p class="help-block" align="left">Allowed templete keys are:</p>
 			<ul>
 		<?php
-// foreach (Agreement::getKeys() as $key => $value) {
-//     echo "<li> {{$key}} => $value ";
-// }
+ foreach (Agreement::getKeys() as $key => $value) {
+     echo "<li> {{$key}} => $value ";
+ }
 ?>
 
 </ul>
@@ -49,4 +49,5 @@ echo $form->errorSummary($model);
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'template-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>
    <?php TActiveForm::end(); ?>
+</div>
 </div>
