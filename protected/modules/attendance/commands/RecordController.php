@@ -123,7 +123,7 @@ class RecordController extends TConsoleController
      * Sync month attendance
      *
      * @param string $ym
-     * @example php console attendance/record/sync-month user_id 2022-09
+     * @example php console attendance/record/sync-user-month user_id 2022-09
      */
     public function actionSyncUserMonth($user = null, $ym = null)
     {
