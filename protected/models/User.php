@@ -3334,12 +3334,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function afterSave($insert, $changedAttributes)
     {
         Yii::$app->cache->flush();
+
         parent::afterSave($insert, $changedAttributes);
     }
 
     public function afterStateChange($old_state_id, $state_id)
     {
         $this->updateHistory("after State Change from :$old_state_id  to :$state_id");
+        if ($this->profile) {
+            $this->profile->state_id = $this->state_id;
+            $this->profile->save();
+        }
         parent::afterStateChange($old_state_id, $state_id);
     }
 
