@@ -411,6 +411,9 @@ class Gift extends \app\components\TActiveRecord
         if (\Yii::$app->user->id == $this->employee_id) {
             return true;
         }
+        if ($this->isWorkflowAllowed()) {
+            return true;
+        }
         return parent::isAllowed();
     }
 
