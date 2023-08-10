@@ -1114,7 +1114,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
     {
         if ($this->total_time > 0) {
 
-            return round($this->total_paid / $this->total_time);
+            return round($this->total_paid / $this->total_time * 100 / 20);
         }
         return 0;
     }
