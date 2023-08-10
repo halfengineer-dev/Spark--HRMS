@@ -63,6 +63,7 @@ Pjax::begin([
                     return $data->getPeriod();
                 }
             ],
+            'amount',
             [
                 'attribute' => 'event_id',
                 'format' => 'raw',

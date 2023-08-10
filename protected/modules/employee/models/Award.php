@@ -149,8 +149,7 @@ class Award extends \app\components\TActiveRecord
             [
                 [
                     'content',
-                    'remark',
-                    'amount'
+                    'remark'
                 ],
                 'string'
             ],
@@ -161,7 +160,8 @@ class Award extends \app\components\TActiveRecord
                     'state_id',
                     'created_by_id',
                     'period_id',
-                    'event_id'
+                    'event_id',
+                    'amount'
                 ],
                 'integer'
             ],
