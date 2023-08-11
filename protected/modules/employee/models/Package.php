@@ -735,7 +735,7 @@ class Package extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasAccess(5000, 'HR')) {
+        if (User::hasAccess(5000, 'HR') || User::hasDepartment('Finance')) {
             return true;
         }
         if (\Yii::$app->user->id == $this->employee_id && $this->state_id != Package::STATE_INACTIVE) {

@@ -65,7 +65,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-o', User::isUser())
             ]),
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::hasAccess(5000, 'HR'), [
-                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::hasAccess(5000, 'HR')),
+                self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::hasAccess(5000, 'HR') || User::hasAccess(5000, 'Finance')),
                 self::addMenu(Yii::t('app', 'Departments'), '//department', 'building', User::hasAccess(5000, 'HR')),
                 self::addMenu(Yii::t('app', 'Activities'), '//feed/index/', 'feed', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Files'), '//file/index/', 'file', User::isAdmin()),
@@ -94,7 +94,7 @@ trait SidebarMenu
                 self::addModule('storage')
             ], true),
             self::adddivider(User::hasAccess(5000, 'HR')),
-            'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::hasAccess(5000, 'HR'), [
+            'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::hasAccess(5000, 'Finance') || User::hasAccess(5000, 'HR'), [
                 self::addMenu(Yii::t('app', 'Users'), '//user-role', 'user', User::hasAccess(5000, 'HR')),
                 self::addMenu(Yii::t('app', 'Departments'), '//department', 'building', User::hasAccess(5000, 'HR')),
                 self::addMenu(Yii::t('app', 'Skills'), '//skill/type/index', 'graduation-cap', User::isAdmin()),
@@ -103,7 +103,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'newspaper-o', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Polls'), '//poll/type/index', 'ioxhost', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Features'), '//feature/type/index', 'briefcase', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Awards'), '//employee/award-type/index', 'user', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Awards'), '//employee/award-type/index', 'user', User::hasDepartment("HR") || User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Expenses'), '//finance/expense-type', 'briefcase', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Income'), '//finance/income-type', 'money', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Assets'), '//asset/type/index', 'bars', User::isAdmin()),
@@ -199,10 +199,10 @@ trait SidebarMenu
         $nav_left[] = self::adddivider(User::isUser());
         if (yii::$app->hasModule('hris')) {
             $nav_left['hris'] = self::addMenu(Yii::t('app', 'HRIS'), '#', 'clipboard ', User::isUser(), [
-                self::addMenu(Yii::t('app', 'Profiles'), '//employee/profile', 'user', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Packages'), '//employee/package ', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
+                self::addMenu(Yii::t('app', 'Profiles'), '//employee/profile', 'user', User::hasDepartment("Finance") || User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Packages'), '//employee/package ', 'users', User::hasDepartment("Finance") || User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
                 self::addMenu(Yii::t('app', 'Users Pending For Confirmation'), '//employee/profile/user-confirmation', 'users', User::hasDepartment("HR") || User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Gratuity'), '//employee/gratuity ', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
+                self::addMenu(Yii::t('app', 'Gratuity'), '//employee/gratuity ', 'users', User::hasDepartment("Finance") || User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
 
                 self::addMenu(Yii::t('app', 'User Clearance'), '#', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
                     self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
@@ -267,7 +267,7 @@ trait SidebarMenu
                     self::addMenu(\Yii::t('app', 'Attendance Report'), '//attendance/record/attendance-report', 'bars', User::hasDepartment("HR")),
                     self::addMenu(\Yii::t('app', 'Updation Reports'), '//attendance/record/updation-report', 'list-ul', User::hasDepartment("HR")),
                     self::addMenu(\Yii::t('app', 'Calendar'), '//attendance/calendar', 'calendar-times-o', User::hasDepartment("HR")),
-                    self::addMenu(Yii::t('app', 'Settings'), '//attendance/default/settings', 'cog', ! User::isGuest()),
+                    self::addMenu(Yii::t('app', 'Settings'), '//attendance/default/settings', 'cog', ! User::isGuest())
                 ]),
                 self::adddivider(User::hasDepartment("HR")),
                 self::addModule('vaccination'),
