@@ -61,7 +61,8 @@ class BonusController extends TController
                         'allow' => true,
                         'groups' => [
                             'HR',
-                            'Directors'
+                            'Directors',
+                            'Finance'
                         ]
                     ],
                     [

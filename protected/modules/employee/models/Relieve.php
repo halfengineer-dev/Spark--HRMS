@@ -568,7 +568,7 @@ class Relieve extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasAccess(1000, 'HR')) {
+        if (User::hasAccess(1000, 'HR') || User::hasDepartment('Finance')) {
             return true;
         }
         if (\Yii::$app->user->id == $this->employee_id) {

@@ -79,6 +79,7 @@ class ProfileController extends TController
                         'allow' => true,
                         'groups' => [
                             'HR',
+                            'Finance',
                             'Directors'
                         ]
                     ],

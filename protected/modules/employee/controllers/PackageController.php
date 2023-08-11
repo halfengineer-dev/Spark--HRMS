@@ -71,7 +71,8 @@ class PackageController extends TController
                         'allow' => true,
                         'groups' => [
                             'HR',
-                            'Directors'
+                            'Directors',
+                            'Finance'
                         ]
                     ],
                     [
