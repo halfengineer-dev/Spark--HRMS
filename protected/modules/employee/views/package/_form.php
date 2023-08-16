@@ -15,7 +15,7 @@ use yii\helpers\Url;
 
     <?php
     $form = TActiveForm::begin([
-        // 'layout' => 'horizontal',
+         'layout' => 'horizontal',
         'id' => 'package-form',
         'options' => [
             'class' => 'row'

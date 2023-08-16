@@ -47,4 +47,5 @@ class m230727_180730_add_table_pms_template extends Migration
     {
         //echo "m230727_180730_add_table_pms_template migrating down by doing nothing....\n";
     }
+    
 }

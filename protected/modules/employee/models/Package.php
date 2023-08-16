@@ -41,6 +41,7 @@ use yii\helpers\Url;
  * @property integer $insurance
  * @property integer $pt
  * @property integer $gratuity
+ * @property integer $night_shift_allowance
  * @property integer $stipend
  * @property integer $state_id
  * @property integer $type_id
@@ -270,7 +271,8 @@ class Package extends \app\components\TActiveRecord
                     'type_id',
                     'employee_id',
                     'created_by_id',
-                    'designation_id'
+                    'designation_id',
+                    'night_shift_allowance'
                 ],
                 'integer'
             ],
@@ -357,6 +359,7 @@ class Package extends \app\components\TActiveRecord
             'pt' => Yii::t('app', 'Professional Tax'),
             'designation_id' => Yii::t('app', 'Designation'),
             'gratuity' => Yii::t('app', 'Gratuity'),
+            'night_shift_allowance' => \Yii::t('app','Night Shift Allowance'),
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'employee_id' => Yii::t('app', 'Employee'),

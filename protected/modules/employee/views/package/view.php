@@ -72,6 +72,7 @@ echo Yii::$app->formatter->asCurrency($model->ctc * 12, 'INR');
             'esi',
             'employer_esi',
             'stipend:boolean',
+            'night_shift_allowance:boolean',
             [
                 'attribute' => 'type_id',
                 'value' => function ($data) {
