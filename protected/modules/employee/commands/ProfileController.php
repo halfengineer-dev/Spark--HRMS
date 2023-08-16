@@ -430,5 +430,32 @@ class ProfileController extends TConsoleController
             ]);
         }
     }
+
+    /**
+     * Sync User state with profile
+     *
+     * @return boolean
+     */
+    public function actionSyncUserState()
+    {
+        $query = User::find();
+
+        self::log('User Sync  ' . $query->count());
+        foreach ($query->each() as $user) {
+            self::log('User :  ' . $user);
+            $profile = $user->profile;
+
+            if ($profile) {
+                self::log('Profile State change  ' . $user);
+                $profile->state_id = $user->state_id;
+
+                $profile->updateAttributes([
+                    'state_id'
+                ]);
+            }
+        }
+
+        return true;
+    }
 }
 
