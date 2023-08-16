@@ -341,6 +341,23 @@ class Team extends \app\components\TActiveRecord
         ]);
     }
 
+    public static function getPendingStatus($dept)
+    {
+        if ($dept) {
+            return ProjectStatus::find()->alias('p')
+                ->joinWith('createdBy as c')
+                ->where([
+                'p.state_id' => ProjectStatus::STATE_SUBMITTED
+            ])
+                ->andWhere([
+                'in',
+                'c.type_id',
+                $dept->getSubDepartmentsIds()
+            ]);
+        }
+        return true;
+    }
+
     public function getWorkTime()
     {
         return $this->getProjectStatues()->sum('work_time');
@@ -676,11 +693,13 @@ class Team extends \app\components\TActiveRecord
             return 0;
         }
 
+        $pendingStatus = self::getPendingStatus($department);
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/assignment-status.php', [
             'query' => $query,
-            'date' => $date
+            'date' => $date,
+            'pendingStatus' => $pendingStatus
         ]);
-        $sub = '[Report]' . $date . " : User Status :";
+        $sub = '[Report]' . $date . " : User Task and Status :";
 
         if ($department) {
 

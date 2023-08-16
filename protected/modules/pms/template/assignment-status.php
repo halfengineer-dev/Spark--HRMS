@@ -1,6 +1,4 @@
 <?php
-use app\modules\pms\models\Task;
-use app\modules\qa\models\Request;
 
 /**
  *
@@ -80,3 +78,31 @@ foreach ($query->each() as $key => $user) {
 		</table>
 	</td>
 </tr>
+
+<?php if($pendingStatus){?>
+<tr>
+	<td style="padding: 20px 40px;">
+		<table width="100%" class="table" style="margin-top: 20px;" border="1">
+			<thead>
+				<tr>
+					<th>S.No.</th>
+					<th>Project Status</th>
+				</tr>
+			</thead>
+			<tbody>
+	<?php
+
+    foreach ($pendingStatus->each() as $key => $status) {
+        ?>
+			<tr>
+					<td><?php echo ($key+1) ?></td>
+					<td><?php echo $status->linkify(null, true); ?></td>
+				</tr>
+  			<?php
+    }
+    ?>
+			</tbody>
+		</table>
+	</td>
+</tr>
+<?php }?>

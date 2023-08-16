@@ -824,6 +824,13 @@ class Task extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
+        $settings = new SettingsForm();
+
+        if (! $settings->enable) {
+            self::log("Not enabled");
+            return 0;
+        }
+
         if (! parent::beforeSave($insert)) {
             return false;
         }
@@ -846,6 +853,14 @@ class Task extends \app\components\TActiveRecord
         if (! User::hasRankGreaterThan(9000) && $this->milestone->isDelayed()) {
             self::log('  Form Error :milestone overrun');
             $this->addError('title', 'milestone overrun');
+        }
+
+        if (! User::hasRankGreaterThan(9000) && $this->planned_end_date != $this->oldAttributes['planned_end_date']) {
+            if ($settings->allowExtendTaskEndDate) {
+                return true;
+            }
+            $this->addError('planned_end_date', 'You are not allowed to extend end date');
+            return false;
         }
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
