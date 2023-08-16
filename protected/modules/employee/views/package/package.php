@@ -41,9 +41,7 @@ $form = TActiveForm::begin([
         <div class="col-lg-6">
              <?php echo $form->field($model, 'gross')->textInput()->label('Gross Amount' . ' [Monthly] ') ?>
              <?=$form->field($model, 'stipend')->checkbox();?>
-             <?php if(isset($model->night_shift_allowance)){?>
 	     	<?php echo $form->field($model, 'night_shift_allowance')->checkbox()  ?>
-	     	<?php }?>
              <div class="text-center">
            <?= Html::submitButton(Yii::t('app', 'Submit') , ['id'=> 'package-form','class' =>'btn btn-success']) ?>
            </div>
