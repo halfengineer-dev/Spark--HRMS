@@ -57,6 +57,8 @@ class Package extends \app\components\TActiveRecord
 {
 
     public $total;
+    
+    public $night_shift_allowance;
 
     const TYPE_OFFERED = 0;
 
