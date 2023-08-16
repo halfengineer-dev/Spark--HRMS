@@ -40,7 +40,7 @@ foreach ($models as $model) {
 			<td width="33.33%">Working In Night Shift</td>
 			<td width="33.33%"><?php
 
-	if ($model->currentRoaster && $model->currentRoaster->working_in_night_shift == 0) {
+    if ($model->currentRoaster && $model->currentRoaster->working_in_night_shift == 0) {
         echo "No";
     } else {
         echo "Yes";
@@ -56,7 +56,19 @@ foreach ($models as $model) {
 		</tr>
 		<tr>
 			<td width="33.33%">Lunch Timings</td>
-			<td width="33.33%"><?php echo Yii::$app->formatter->asTime($model->currentRoaster->lunch_start_time);?> to <?php echo Yii::$app->formatter->asTime($model->currentRoaster->lunch_end_time);?></td>
+			
+			<?php
+
+    $lunch_start_time = '';
+    $lunch_end_time = '';
+    if ($model->currentRoaster && $model->currentRoaster->lunch_start_time) {
+        $lunch_start_time = Yii::$app->formatter->asTime($lunch_start_time);
+    }
+    if ($model->currentRoaster && $model->currentRoaster->lunch_end_time) {
+        $lunch_end_time = Yii::$app->formatter->asTime($lunch_end_time);
+    }
+    ?>
+			<td width="33.33%"><?php echo $lunch_start_time;?> to <?php $lunch_end_time;?></td>
 		</tr>
 	</table>
 	<br>
