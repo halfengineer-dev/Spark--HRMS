@@ -156,7 +156,7 @@ class PackageController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id, $goal_id = null, $amount = null, $gross = null, $stipend = false)
+    public function actionAdd($id, $goal_id = null, $amount = null, $gross = null, $stipend = false, $night_shift_allowance = null)
     {
         if ($gross == null) {
             return $this->redirect([
@@ -164,6 +164,7 @@ class PackageController extends TController
                 'id' => $id
             ]);
         }
+
         $model = new Package();
         $model->loadDefaultValues();
         $model->state_id = Package::STATE_INACTIVE;
@@ -171,6 +172,11 @@ class PackageController extends TController
         $model->total = 0;
         $model->gross = $gross;
         $model->stipend = $stipend;
+
+        if ($night_shift_allowance) {
+            $model->ctc = 2000;
+            $model->gross = $gross + 2000;
+        }
         if (is_numeric($id)) {
             $employee = Profile::findOne($id);
         }
@@ -202,6 +208,7 @@ class PackageController extends TController
             $model->calculateSalary();
         }
         if ($model->load($post) && $model->validate()) {
+
             // if package added by review-report than skip the calculations
 
             if (! isset($post['update'])) {
@@ -346,7 +353,8 @@ class PackageController extends TController
                 'add',
                 'id' => $profile->id,
                 'gross' => $model->gross,
-                'stipend' => $model->stipend
+                'stipend' => $model->stipend,
+                'night_shift_allowance' => $model->night_shift_allowance
             ]);
         }
         $this->updateMenuItems();
