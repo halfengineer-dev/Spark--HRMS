@@ -855,13 +855,13 @@ class Task extends \app\components\TActiveRecord
             $this->addError('title', 'milestone overrun');
         }
 
-        if (! User::hasRankGreaterThan(9000) && $this->planned_end_date != $this->oldAttributes['planned_end_date']) {
-            if ($settings->allowExtendTaskEndDate) {
-                return true;
-            }
-            $this->addError('planned_end_date', 'You are not allowed to extend end date');
-            return false;
-        }
+       // if (! User::hasRankGreaterThan(9000) && $this->planned_end_date != $this->oldAttributes['planned_end_date']) {
+         //   if ($settings->allowExtendTaskEndDate) {
+         //       return true;
+         //   }
+          //  $this->addError('planned_end_date', 'You are not allowed to extend end date');
+          //  return false;
+      //  }
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
