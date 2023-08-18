@@ -491,6 +491,9 @@ class Ticket extends \app\components\TActiveRecord
         if (User::hasRankGreaterThan(10000)) {
             return true;
         }
+        if (User::hasDepartment('HR')) {
+            return true;
+        }
         if ($this->created_by_id == Yii::$app->user->id) {
             return true;
         }
