@@ -34,7 +34,6 @@ class Bank extends BankModel
                     'id',
                     'type_id',
                     'state_id',
-                    'company_id',
                     'created_by_id'
                 ],
                 'integer'
@@ -42,6 +41,7 @@ class Bank extends BankModel
             [
                 [
                     'title',
+                    'company_id',
                     'debit_account_no',
                     'swift_code',
                     'ifsc_code',
@@ -80,7 +80,7 @@ class Bank extends BankModel
      */
     public function search($params)
     {
-        $query = BankModel::find();
+        $query = BankModel::find()->alias('b')->joinwith('company as c');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -96,61 +96,44 @@ class Bank extends BankModel
         }
 
         $query->andFilterWhere([
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'company_id' => $this->company_id,
-            'created_by_id' => $this->created_by_id
+            'b.type_id' => $this->type_id,
+            'b.state_id' => $this->state_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'b.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'b.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'iban',
+            'b.iban',
             $this->iban
         ])
             ->andFilterWhere([
             'like',
-            'debit_account_no',
+            'b.debit_account_no',
             $this->debit_account_no
         ])
             ->andFilterWhere([
             'like',
-            'swift_code',
-            $this->swift_code
-        ])
-            ->andFilterWhere([
-            'like',
-            'ifsc_code',
-            $this->ifsc_code
-        ])
-            ->andFilterWhere([
-            'like',
-            'bank_key',
+            'b.bank_key',
             $this->bank_key
         ])
             ->andFilterWhere([
             'like',
-            'bank_name',
+            'b.bank_name',
             $this->bank_name
         ])
             ->andFilterWhere([
             'like',
-            'address',
-            $this->address
-        ])
-            ->andFilterWhere([
-            'like',
-            'created_on',
-            $this->created_on
+            'c.title',
+            $this->company_id
         ]);
 
         return $dataProvider;
