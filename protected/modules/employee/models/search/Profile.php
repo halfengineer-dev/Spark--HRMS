@@ -31,21 +31,20 @@ class Profile extends ProfileModel
             [
                 [
 
-                    'designation_id',
-                    'gender_type_id',
                     'matrial_type_id',
                     'notice_period_days',
                     'time_tracking_required',
                     'type_id',
                     'state_id',
                     'company_id',
-                    'created_by_id'
                 ],
                 'integer'
             ],
             [
                 [
                     'id',
+                    'designation_id',
+                    'gender_type_id',
                     'full_name',
                     'offered_designation',
                     'job_description',
@@ -60,7 +59,8 @@ class Profile extends ProfileModel
                     'alternate_contact',
                     'working_in_night_shift',
                     'working_hours',
-                    'created_on'
+                    'created_on',
+                    'created_by_id'
                 ],
                 'safe'
             ]

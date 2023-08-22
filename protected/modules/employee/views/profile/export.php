@@ -22,7 +22,7 @@ foreach ($models as $model) {
 		</tr>
 		<tr>
 			<td width="50%">Department</td>
-			<td width="50%"><?php echo $model->user->department;?></td>
+			<td width="50%"><?php echo isset($model->user->department)? $model->user->department : '';?></td>
 		</tr>
 
 		<tr>
