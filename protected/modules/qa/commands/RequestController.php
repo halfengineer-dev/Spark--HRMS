@@ -45,24 +45,26 @@ class RequestController extends TConsoleController
                 Request::STATE_INREVIEW
             ]
         ]);
+        
+        if (($query->count() > 0) || ($queryCompleted->count() > 0)) {
+            $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/report.php', [
+                'query' => $query,
+                'queryCompleted' => $queryCompleted
+            ]);
+            $subject = '[Report] Test Requests :' . ' [ ' . $date . ' ]';
 
-        $message = TEmailTemplateHelper::renderFile('@app/modules/qa/template/report.php', [
-            'query' => $query,
-            'queryCompleted' => $queryCompleted
-        ]);
-        $subject = '[Report] Test Requests :' . ' [ ' . $date . ' ]';
+            $to_mails = 'pc@toxsltech.com';
 
-        $to_mails = 'pc@toxsltech.com';
-
-        EmailQueue::add([
-            'to' => $to_mails,
-            'subject' => $subject,
-            'html' => $message
-        ], true);
+            EmailQueue::add([
+                'to' => $to_mails,
+                'subject' => $subject,
+                'html' => $message
+            ], true);
+        }
     }
 
     /**
-     * Report on request completed today
+     * Revert the issues to in-review
      */
     public function actionRevert()
     {

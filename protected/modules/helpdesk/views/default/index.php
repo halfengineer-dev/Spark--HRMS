@@ -15,7 +15,7 @@ use app\base\TDashboard;
             'items' => [
                 [
                     'url' => Url::toRoute([
-                        'ticket/index'
+                        'ticket/pending'
                     ]),
 
                     'data' => Ticket::find()->where([
@@ -24,7 +24,9 @@ use app\base\TDashboard;
                         [
                             Ticket::STATE_NEW,
                             Ticket::STATE_ASSIGNED,
-                            Ticket::STATE_INPROGRESS
+                            Ticket::STATE_INPROGRESS,
+                            Ticket::STATE_UNDERREVIEW
+                            
                         ]
                     ])->count(),
                     'header' => 'Pending Tickets'

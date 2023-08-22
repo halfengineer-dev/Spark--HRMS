@@ -23,6 +23,7 @@
 			
 			<tbody>
 			<?php
+			if($query->count() > 0) {
 foreach ($query->each() as $key => $request) {
     ?>
 			<tr>
@@ -36,7 +37,9 @@ foreach ($query->each() as $key => $request) {
 					<td><?php echo $request->type;?></td>
 					<td><?php echo $request->getIssues()->active() ->count(); ?></td>
 				</tr>
-  			<?php } ?>
+  			<?php } }else {?>
+  			<tr> <td colspan="9">No pending test requests found</td></tr>
+  			<?php }?>
 		</tbody>
 			</tbody>
 		</table>
@@ -61,6 +64,7 @@ foreach ($query->each() as $key => $request) {
 			
 			<tbody>
 			<?php
+			if($queryCompleted->count() > 0) {
 foreach ($queryCompleted->each() as $key => $request) {
     ?>
 			<tr>
@@ -74,7 +78,9 @@ foreach ($queryCompleted->each() as $key => $request) {
 					<td><?php echo $request->type;?></td>
 					<td><?php echo $request->getIssues()->active() ->count(); ?></td>
 				</tr>
-  			<?php } ?>
+  			<?php } }else{?>
+  			 <tr> <td colspan="9">No completed test requests Found</td></tr>
+  			 <?php }?>
 		</tbody>
 			</tbody>
 		</table>

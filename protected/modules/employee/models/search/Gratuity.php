@@ -21,18 +21,41 @@ use app\modules\employee\models\Gratuity as GratuityModel;
  */
 class Gratuity extends GratuityModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'amount', 'employee_id', 'duration', 'state_id', 'type_id', 'transaction_no', 'created_by_id'], 'integer'],
-            [['from_date', 'to_date', 'paid_on', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'amount',
+                    'duration',
+                    'state_id',
+                    'type_id',
+                    'transaction_no',
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'created_by_id',
+                    'employee_id',
+                    'from_date',
+                    'to_date',
+                    'paid_on',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -40,9 +63,12 @@ class Gratuity extends GratuityModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -54,16 +80,16 @@ class Gratuity extends GratuityModel
     {
         $query = GratuityModel::find();
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
@@ -74,14 +100,34 @@ class Gratuity extends GratuityModel
             'state_id' => $this->state_id,
             'type_id' => $this->type_id,
             'transaction_no' => $this->transaction_no,
-            'created_by_id' => $this->created_by_id,
+            'created_by_id' => $this->created_by_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'from_date', $this->from_date])
-            ->andFilterWhere(['like', 'to_date', $this->to_date])
-            ->andFilterWhere(['like', 'paid_on', $this->paid_on])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere([
+            'like',
+            'id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'from_date',
+            $this->from_date
+        ])
+            ->andFilterWhere([
+            'like',
+            'to_date',
+            $this->to_date
+        ])
+            ->andFilterWhere([
+            'like',
+            'paid_on',
+            $this->paid_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'created_on',
+            $this->created_on
+        ]);
 
         return $dataProvider;
     }
