@@ -362,7 +362,7 @@ class UserController extends TController
             'id' => $lastAddedUser->id
         ])->exists();
         if (! $exist) {
-            throw new HttpException(403, Yii::t('app', 'Please complete profile first of' . $lastAddedUser->full_name));
+                throw new HttpException(403, Yii::t('app', 'Please complete profile first of' . $lastAddedUser->full_name));
         }
 
         $model->loadDefaultValues();
@@ -919,7 +919,7 @@ class UserController extends TController
                             '/employee/profile/view',
                             'id' => $model->id
                         ]
-//                         'visible' => User::isAdmin() || User::hasDepartment('HR')
+                        // 'visible' => User::isAdmin() || User::hasDepartment('HR')
                     ];
                     $this->menu['employee/profile/update-image'] = [
                         'label' => '<span class="glyphicon glyphicon-pencil"></span> Update Profile Image',
@@ -929,7 +929,7 @@ class UserController extends TController
                             'employee/profile/update-image',
                             'id' => $model->id
                         ],
-                        'visible' =>  User::hasDepartment('HR')
+                        'visible' => User::hasDepartment('HR')
                     ];
                     $this->menu['changepassword'] = [
                         'label' => '<span class="glyphicon glyphicon-paste"></span>',
