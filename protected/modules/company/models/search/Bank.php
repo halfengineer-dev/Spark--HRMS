@@ -132,7 +132,7 @@ class Bank extends BankModel
         ])
             ->andFilterWhere([
             'like',
-            'c.title',
+            'c.legal_name',
             $this->company_id
         ]);
 
