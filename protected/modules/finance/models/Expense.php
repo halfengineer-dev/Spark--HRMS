@@ -508,7 +508,7 @@ class Expense extends \app\components\TActiveRecord
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
 
-        if ($old_state == self::STATE_PAID && ! User::isAdmin()) {
+        if ($old_state == self::STATE_PAID && ! User::isManager()) {
             $this->addError('state_id', 'Cannot be updated in state: ' . $this->state);
             return false;
         }
