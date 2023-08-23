@@ -658,6 +658,9 @@ class Expense extends \app\components\TActiveRecord
         $model->description = $title;
         $model->company_id = $company_id;
 
+        if (! $model->save()) {
+            self::log('Error : ' . $model->getErrorsString());
+        }
         return $model->save();
     }
 
