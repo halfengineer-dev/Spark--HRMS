@@ -385,6 +385,9 @@ class Withdrawal extends \app\components\TActiveRecord
         }
         // TODO : start here
         if (\Yii::$app instanceof yii\console\Application) {
+            if ($this->state_id == self::STATE_RECIEVED) {
+                $this->converted_on = date('Y-m-d H:i:s');
+            }
             return true;
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
