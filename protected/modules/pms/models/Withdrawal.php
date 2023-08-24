@@ -385,9 +385,7 @@ class Withdrawal extends \app\components\TActiveRecord
         }
         // TODO : start here
         if (\Yii::$app instanceof yii\console\Application) {
-            if ($this->state_id == self::STATE_RECIEVED) {
-                $this->converted_on = date('Y-m-d H:i:s');
-            }
+           
             return true;
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
@@ -613,11 +611,14 @@ class Withdrawal extends \app\components\TActiveRecord
             if ($data && $data['state_id'] == 1) {
                 $this->state_id = self::STATE_RECIEVED;
                 $this->transaction = $data['remote_tx'];
+                $this->converted_on = date('Y-m-d H:i:s');
             } elseif (preg_match('/Paid/', $content)) {
                 $this->state_id = self::STATE_RECIEVED;
+                $this->converted_on = date('Y-m-d H:i:s');
             }
             if ($this->state_id == self::STATE_RECIEVED && $this->save()) {
                 // paid and so mark it
+                
                 self::log('paid online and so marked it');
                 $this->updateHistory('paid online and so marked it');
                 return true;
