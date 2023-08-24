@@ -15,6 +15,7 @@ use app\components\World;
 use app\components\helpers\TRegExHelper;
 use app\models\User;
 use app\modules\calling\models\Log;
+use app\modules\calling\models\Message;
 use app\modules\company\models\Company;
 use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\emailreader\models\Email;
@@ -1048,7 +1049,12 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             'to_mobile' => $this->phone
         ])->cache(10);
     }
-
+    public function getMessages()
+    {
+        return $this->hasMany(Message::className(), [
+            'to_mobile' => 'phone'
+        ]);
+    }
     public function getRatingOptions()
     {
         return [

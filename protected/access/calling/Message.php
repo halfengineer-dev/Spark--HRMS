@@ -34,7 +34,8 @@ class Message
                     'ajax',
                     'send-now',
                     'parse',
-                    'send'
+                    'send',
+					'chat'
                 ],
                 'allow' => true,
                 'matchCallback' => function () {

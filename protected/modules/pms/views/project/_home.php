@@ -119,6 +119,11 @@ echo \app\components\TDetailView::widget([
             'value' => $model->getRelatedDataLink('client_id', true) . (($model->client) ? $model->client->getRatingBadge() : ''),
             'visible' => User::hasRankGreaterThan(9000)
         ],
+        [
+            'attribute' => 'phone',
+            'format' => 'clickToCall',
+            'value' => $model->client->phone
+        ],
             
             /* 'description:html', */
             

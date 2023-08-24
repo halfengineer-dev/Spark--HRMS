@@ -198,6 +198,7 @@ $this->context->addPanel('Leads', 'leads', 'Lead', $model /* ,null,true */);
 $this->context->addPanel('Emails', 'inboxEmails', 'Email', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Call History', 'callHistory', 'Log', $model, null, false);
+$this->context->addPanel('Messages', 'messages', 'Message', $model);
 $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
 
 $this->context->endPanel();

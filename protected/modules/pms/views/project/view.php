@@ -148,6 +148,11 @@ echo Execution::widget([
                                     'project-report/index',
                                     'ProjectReport[project_id]' => $model->id
                                 ]));
+                                $this->context->addPanelUrl('Messages [' . $model->client->getMessages()
+                                    ->count() . ']', Url::toRoute([
+                                    '/calling/message/chat',
+                                    'phone' => $model->client->phone
+                                ]));
                             }
                         }
                         $this->context->addPanelUrl('TestRequests [' . $model->getTestRequests()
