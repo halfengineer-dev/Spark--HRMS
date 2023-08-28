@@ -46,7 +46,7 @@ class Mobile
                 ],
                 'allow' => true,
                 'matchCallback' => function () {
-                    return User::hasAccess(5000, 'HR');
+                    return User::hasAccess(5000, 'HR') || User::hasAccess(9000, 'PC');
                 }
             ],
             [
