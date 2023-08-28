@@ -31,20 +31,20 @@ class Employee extends EmployeeModel
             [
                 [
                     'id',
-                    'record_id',
-                    'user_id',
                     'is_payable',
                     'state_id',
-                    'type_id',
-                    'created_by_id'
+                    'type_id'
                 ],
                 'integer'
             ],
             [
                 [
                     'in_time',
+                    'record_id',
                     'out_time',
-                    'created_on'
+                    'user_id',
+                    'created_on',
+                    'created_by_id'
                 ],
                 'safe'
             ]
@@ -75,7 +75,9 @@ class Employee extends EmployeeModel
      */
     public function search($params)
     {
-        $query = EmployeeModel::find();
+        $query = EmployeeModel::find()->alias('e')
+            ->joinWith('createdBy as u')
+            ->joinWith('record as r');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -91,32 +93,44 @@ class Employee extends EmployeeModel
         }
 
         $query->andFilterWhere([
-            'record_id' => $this->record_id,
-            'user_id' => $this->user_id,
-            'is_payable' => $this->is_payable,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'created_by_id' => $this->created_by_id
+            'e.is_payable' => $this->is_payable,
+            'e.state_id' => $this->state_id,
+            'e.type_id' => $this->type_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'e.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'in_time',
+            'e.in_time',
             $this->in_time
         ])
             ->andFilterWhere([
             'like',
-            'out_time',
+            'e.out_time',
             $this->out_time
         ])
             ->andFilterWhere([
             'like',
-            'created_on',
+            'r.title',
+            $this->record_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'u.full_name',
+            $this->user_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'u.full_name',
+            $this->created_by_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'e.created_on',
             $this->created_on
         ]);
 
