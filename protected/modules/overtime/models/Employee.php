@@ -433,6 +433,7 @@ class Employee extends \app\components\TActiveRecord
                     if ($this->type_id == self::TYPE_REQUESTED && ! User::hasRankGreaterThan(5000)) {
                         return false;
                     }
+                    
                     break;
                 case self::STATE_REJECTED:
                     if ($this->type_id == self::TYPE_REQUESTED && ! User::hasRankGreaterThan(5000)) {

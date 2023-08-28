@@ -33,7 +33,6 @@ class Record extends RecordModel
                     'id',
                     'state_id',
                     'type_id',
-                    'created_by_id'
                 ],
                 'integer'
             ],
@@ -42,7 +41,8 @@ class Record extends RecordModel
                     'title',
                     'date',
                     'description',
-                    'created_on'
+                    'created_on',
+                    'created_by_id'
                 ],
                 'safe'
             ]
@@ -73,7 +73,7 @@ class Record extends RecordModel
      */
     public function search($params)
     {
-        $query = RecordModel::find();
+        $query = RecordModel::find()->alias('r')->joinWith('createdBy as u');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -89,30 +89,29 @@ class Record extends RecordModel
         }
 
         $query->andFilterWhere([
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'created_by_id' => $this->created_by_id
+            'r.state_id' => $this->state_id,
+            'r.type_id' => $this->type_id,
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'r.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'title',
+            'r.title',
             $this->title
         ])
             ->andFilterWhere([
             'like',
-            'date',
+            'r.date',
             $this->date
         ])
             ->andFilterWhere([
             'like',
-            'description',
-            $this->description
+            'u.full_name',
+            $this->created_by_id
         ])
             ->andFilterWhere([
             'like',
