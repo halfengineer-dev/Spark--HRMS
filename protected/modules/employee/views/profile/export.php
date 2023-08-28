@@ -61,14 +61,16 @@ foreach ($models as $model) {
 
     $lunch_start_time = '';
     $lunch_end_time = '';
+    
+   
     if ($model->currentRoaster && $model->currentRoaster->lunch_start_time) {
-        $lunch_start_time = Yii::$app->formatter->asTime($lunch_start_time);
+        $lunch_start_time = Yii::$app->formatter->asTime($model->currentRoaster->lunch_start_time);
     }
     if ($model->currentRoaster && $model->currentRoaster->lunch_end_time) {
-        $lunch_end_time = Yii::$app->formatter->asTime($lunch_end_time);
+        $lunch_end_time = Yii::$app->formatter->asTime($model->currentRoaster->lunch_end_time);
     }
     ?>
-			<td width="33.33%"><?php echo $lunch_start_time;?> to <?php $lunch_end_time;?></td>
+			<td width="33.33%"><?php echo $lunch_start_time;?> to <?php echo $lunch_end_time;?></td>
 		</tr>
 	</table>
 	<br>
