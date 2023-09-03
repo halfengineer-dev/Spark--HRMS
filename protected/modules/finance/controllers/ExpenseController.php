@@ -154,6 +154,16 @@ class ExpenseController extends TController
 
     public function actionVendor($id, $q = null)
     {
+        $expense = $this->findModel($id);
+        if (! is_null($expense->vendor)) {
+
+            return $this->redirect([
+                '/finance/expense/transaction',
+                'id' => $id,
+                'vendor_id' => $expense->vendor->id
+            ]);
+        }
+
         $query = Vendor::findActive();
         $query->andFilterWhere([
             'like',
