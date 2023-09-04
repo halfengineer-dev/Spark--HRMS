@@ -35,7 +35,8 @@ class Message
                     'send-now',
                     'parse',
                     'send',
-					'chat'
+                    'chat',
+                    'reply'
                 ],
                 'allow' => true,
                 'ranks' => [
