@@ -122,7 +122,8 @@ echo \app\components\TDetailView::widget([
         [
             'attribute' => 'phone',
             'format' => 'clickToCall',
-            'value' => $model->client->phone
+            'value' => $model->client->phone,
+            'visible' => User::hasRankGreaterThan(9000)
         ],
             
             /* 'description:html', */
