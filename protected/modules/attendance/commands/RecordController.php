@@ -297,11 +297,10 @@ class RecordController extends TConsoleController
      */
     public function actionSyncMonth($ym = null)
     {
-        $today = date('Y-m-d');
         if ($ym == null) {
             $ym = date('Y-m');
         }
-        self::log("Attendence for month :" . $ym);
+        self::log("Attendence for month :" . $ym . ' and  force:' . $this->force);
 
         for ($i = 1; $i <= 31; $i ++) {
             $date = sprintf("%s-%02d", $ym, $i);
@@ -309,7 +308,7 @@ class RecordController extends TConsoleController
             if (! self::isValidDate($date)) {
                 continue;
             }
-            Record::sync($date);
+            Record::sync($date, $this->force);
         }
         self::log("Updated Attendence for month :" . $ym);
     }

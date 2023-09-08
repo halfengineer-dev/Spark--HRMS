@@ -976,9 +976,9 @@ class Record extends \app\components\TActiveRecord
         return ($dayname == 'Sunday') or ($dayname == 'Saturday');
     }
 
-    public static function sync($date)
+    public static function sync($date, $force = false)
     {
-        self::log(__FUNCTION__ . ' Syncing Attendance :' . $date);
+        self::log(__FUNCTION__ . ' Syncing Attendance :' . $date . ' and  force:' . $force);
 
         $active_users = User::find()->alias('u')->joinWith('profile as p');
         $active_users->andWhere([
@@ -1012,11 +1012,11 @@ class Record extends \app\components\TActiveRecord
             ]
         ]);
         foreach ($active_users->each() as $active_user) {
-            self::syncUser($active_user, $date);
+            self::syncUser($active_user, $date, $force);
         }
     }
 
-    public static function syncUser($active_user, $date)
+    public static function syncUser($active_user, $date, $force = false)
     {
         $attendence = Record::findOne([
             'day' => $date,
@@ -1034,27 +1034,29 @@ class Record extends \app\components\TActiveRecord
             $in = $attendence->getInTimeOptions();
             self::log("Check-in Time :$active_user  Time : " . Yii::$app->formatter->asTime($in));
 
-            $attendence->state_id = $attendence->updateAttendanceState();
+            $attendence->state_id = $attendence->updateAttendanceState($force);
             $attendence->updateShiftType();
             $attendence->save();
         } else {
 
-            $attendence->syncUserAttendance();
+            $attendence->syncUserAttendance($force);
         }
 
         self::log($attendence . ": Checking Attandance state: " . $attendence->getState());
     }
 
-    public function syncUserAttendance()
+    public function syncUserAttendance($force = false)
     {
+        self::log(__FUNCTION__ . ' ==>  force:' . $force);
+
         $result = 'Nothing';
 
-        if ($this->type_id == self::TYPE_MANUAL || $this->is_verified) {
+        if (! $force && $this->type_id == self::TYPE_MANUAL || $this->is_verified) {
             self::log('MANUAL or Verified so skipping  Attandance date: ' . $this);
             $result = 'Skipping MANUAL or Verified :' . $this->is_verified;
             $this->updateShiftType();
         } else {
-
+            $this->type_id == self::TYPE_AUTO;
             $result = 'Attendance synced sussessfully';
             $this->getInTimeOptions();
             $this->getOutTimeOptions();
