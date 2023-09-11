@@ -86,7 +86,7 @@ class ClaimController extends TController
     {
         $searchModel = new ClaimSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        if (! User::isAdmin() && ! User::hasDepartment("HR")) {
+        if (! User::isAdmin() && ! User::hasDepartment("HR") && ! User::hasDepartment("Finance")) {
             $dataProvider->query->andWhere([
                 'c.created_by_id' => \Yii::$app->user->id
             ]);
@@ -358,7 +358,7 @@ class ClaimController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => (User::hasAccess(5000, 'HR'))
+                        'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
                     ];
                 }
                 break;
@@ -372,20 +372,20 @@ class ClaimController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => (User::hasAccess(5000, 'HR'))
+                        'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone'),
-                            'visible' => (User::hasAccess(5000, 'HR'))
+                            'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update'),
-                            'visible' => (User::hasAccess(5000, 'HR'))
+                            'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
