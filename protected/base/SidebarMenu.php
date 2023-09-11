@@ -326,6 +326,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Inventory Types'), '//inventory/type', 'list-alt', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Inventory Items'), '//inventory/item', 'list-alt', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money ', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Claims'), '//hris/claim', 'check', ! User::isGuest()),
                 self::addModule('payroll'),
                 self::addModule('paypal'),
                 self::addModule('ytd')
