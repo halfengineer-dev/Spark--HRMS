@@ -859,8 +859,10 @@ class Feedback extends \app\components\TActiveRecord
         $this->others .= 'Working Hour : ' . $this->goal->getReviewWorkingHours($this->goal->user_id, $start_date, $end_date) . PHP_EOL;
         $this->punctuality = (10 - $absent);
 
-        if ($this->punctuality <= 0) {
-            $this->punctuality = 1;
+        if ($this->punctuality < 0) {
+            $this->punctuality = 0;
+        } elseif ($this->punctuality < 4) {
+            $this->punctuality = 3;
         }
     }
 
