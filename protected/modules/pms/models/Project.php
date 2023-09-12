@@ -25,6 +25,7 @@ use yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use app\modules\qa\models\Issue;
+use app\modules\videocall\models\Session;
 
 /**
  * This is the model class for table "tbl_pms_project".
@@ -664,6 +665,17 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(Agreement::className(), [
             'project_id' => 'id'
+        ]);
+    }
+    
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSessions()
+    {
+        return $this->hasMany(Session::className(), [
+            'model_id' => 'id'
         ]);
     }
 

@@ -117,6 +117,12 @@ trait SidebarMenu
             'Communications' => self::addMenu(Yii::t('app', 'Communications'), '#', 'tasks', User::hasAccess(9000), [
                 self::addModule('calling'),
                 self::adddivider(),
+                self::addMenu(Yii::t('app', 'Videocall'), '#', 'file-text-o', User::hasAccess(9000), [
+                    self::addMenu(Yii::t('app', 'Home'), '//videocalle', 'file-text-o', User::hasRankGreaterThan(9000)),
+                    self::addMenu(Yii::t('app', 'Server'), '/videocall/server', 'hourglass-end', User::hasRankGreaterThan(9000)),
+                    self::addMenu(Yii::t('app', 'Session'), '/videocall/session', 'hourglass-end', User::hasRankGreaterThan(9000))
+                ]),
+                self::adddivider(),
                 self::addModule('mailer'),
                 self::adddivider(),
                 self::addModule('emailreader'),

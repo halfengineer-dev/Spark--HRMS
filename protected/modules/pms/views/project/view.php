@@ -196,7 +196,7 @@ echo Execution::widget([
                                 'id' => $model->id
                             ]));
                         }
-
+                        $this->context->addPanel('Video Call', 'sessions', 'Session', $model, null, false);
                         $this->context->addPanelPage('Performance', $model, '_performance');
 
                         $this->context->endPanel();
