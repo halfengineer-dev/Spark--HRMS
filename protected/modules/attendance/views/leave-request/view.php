@@ -92,7 +92,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'start_date:html',
             /* 'end_date:datetime', */
             'is_halfday:boolean',
-            'is_shortleave:boolean',
+            /* 'is_shortleave:boolean', */
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()

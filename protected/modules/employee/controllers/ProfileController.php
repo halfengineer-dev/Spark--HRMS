@@ -232,7 +232,7 @@ class ProfileController extends TController
     {
         $searchModel = new ProfileSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $dataProvider->query->where([
+        $dataProvider->query->andWhere([
             '>',
             'DATE(probation_till)',
             date('Y-m-d')

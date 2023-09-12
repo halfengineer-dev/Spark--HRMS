@@ -325,6 +325,17 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
+    
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMilestone()
+    {
+        return $this->hasOne(Milestone::className(), [
+            'id' => 'milestone_id'
+        ]);
+    }
 
     public function getReleases()
     {

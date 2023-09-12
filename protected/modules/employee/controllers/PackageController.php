@@ -406,11 +406,10 @@ class PackageController extends TController
     public function actionClone($id)
     {
         $old = $this->findModel($id);
-
         $model = new Package();
         $model->loadDefaultValues();
         $model->state_id = Package::STATE_ACTIVE;
-        $model->effective_from_date = Goal::updateStartDate($this->end_date);
+        $model->effective_from_date = Goal::updateStartDate($model->effective_from_date);
         $model->next_review_date = Goal::updateEndDate($model->effective_from_date);
 
         $model->gross = $old->gross;
