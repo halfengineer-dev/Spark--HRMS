@@ -3045,9 +3045,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $this->managedDepartment->getUsers()
             ->andWhere([
             'u.id' => $id
-        ])
-            ->cache()
-            ->count();
+        ])->cache()
+        ->count();
     }
 
     /**
@@ -3156,6 +3155,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getPmsProjects()
     {
         return Project::getMy($this->id);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUserGoals()
+    {
+        return $this->hasOne(TargetGoal::className(), [
+            'user_id' => 'id'
+        ]);
     }
 
     /**

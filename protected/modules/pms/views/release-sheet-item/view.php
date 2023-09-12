@@ -44,7 +44,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'format' => 'raw',
                     // 'filter' => isset($searchModel) ? $searchModel->getMilestoneOptions() : null,
                     'value' => function ($data) {
-                        return isset($data->milestone) ? $data->milestone : '';
+                     return isset($data->milestone) ? $data->milestone: '';
                     }
                 ],
                 [

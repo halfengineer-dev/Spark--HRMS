@@ -36,7 +36,7 @@ class Gratuity extends GratuityModel
                     'duration',
                     'state_id',
                     'type_id',
-                    'transaction_no',
+                    'transaction_no'
                 ],
                 'integer'
             ],
@@ -78,7 +78,9 @@ class Gratuity extends GratuityModel
      */
     public function search($params)
     {
-        $query = GratuityModel::find();
+        $query = GratuityModel::find()->alias('g')
+            ->joinWith('employee as e')
+            ->joinWith('createdBy u');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -94,34 +96,41 @@ class Gratuity extends GratuityModel
         }
 
         $query->andFilterWhere([
-            'amount' => $this->amount,
-            'employee_id' => $this->employee_id,
-            'duration' => $this->duration,
-            'state_id' => $this->state_id,
-            'type_id' => $this->type_id,
-            'transaction_no' => $this->transaction_no,
-            'created_by_id' => $this->created_by_id
+            'g.amount' => $this->amount,
+            'g.duration' => $this->duration,
+            'g.state_id' => $this->state_id,
+            'g.type_id' => $this->type_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'g.id',
             $this->id
         ])
             ->andFilterWhere([
             'like',
-            'from_date',
+            'e.full_name',
+            $this->employee_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'g.from_date',
             $this->from_date
         ])
             ->andFilterWhere([
             'like',
-            'to_date',
+            'g.to_date',
             $this->to_date
         ])
             ->andFilterWhere([
             'like',
-            'paid_on',
+            'g.paid_on',
             $this->paid_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'u.full_name',
+            $this->created_by_id
         ])
             ->andFilterWhere([
             'like',
