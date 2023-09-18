@@ -727,7 +727,7 @@ class TaskController extends TController
                 $model->estimated_time = Task::getSeconds($post['Task']['estimated_time']);
             }
             if ($model->save()) {
-                return $this->redirect($model->getUrl());
+                return $this->redirect($model->getUrl('reassign'));
             }
         }
         $this->updateMenuItems($model);
