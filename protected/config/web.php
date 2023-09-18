@@ -382,4 +382,7 @@ $config['modules']['scheduler'] = [
 $config['modules']['storage'] = [
     'class' => 'app\modules\storage\Module'
 ];
+$config['modules']['videocall'] = [
+    'class' => 'app\modules\videocall\Module'
+];
 return $config;

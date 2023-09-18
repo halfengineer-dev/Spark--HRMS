@@ -32,6 +32,7 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\helpers\Url;
 use app\modules\pms\models\Milestone;
+use app\modules\videocall\models\Session;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
@@ -902,6 +903,18 @@ class ProjectController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['session'] = [
+                            'label' => '<span class="glyphicon glyphicon-plus"></span> Video Call',
+                            'title' => Yii::t('app', 'Video Call'),
+                            'url' => Url::toRoute([
+                                '/videocall/session/add',
+                                'title' => $model->title,
+                                'model_id' => $model->id,
+                                'model_type' => get_class($model),
+                                'type_id' => Session::TYPE_PROJECT
+                            ])
+                            // 'visible' => User::hasRole("Project Coordinator")
+                        ];
                         $this->menu['priority'] = [
                             'label' => ($model->priority_id == Project::PRIORITY_MEDIUM) ? Yii::t('app', 'High') : Yii::t('app', 'Medium'),
                             'title' => ($model->priority_id == Project::PRIORITY_MEDIUM) ? Yii::t('app', 'High') : Yii::t('app', 'Medium'),

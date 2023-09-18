@@ -112,4 +112,7 @@
 [submodule "protected/modules/storage"]
 	path = protected/modules/storage
 	url = http://192.168.10.21/yii2/modules/storage.git
+[submodule "protected/modules/videocall"]
+	path = protected/modules/videocall
+	url = http://192.168.10.21/yii2/modules/videocall.git
  
