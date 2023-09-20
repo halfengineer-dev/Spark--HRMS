@@ -152,10 +152,10 @@ class Gratuity extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-            if ($this->duration < 5) {
+           if ($this->duration < 5) {
                 $this->addError('duration', $this->getAttributeLabel("Experience is less than 5 years"));
                 return false;
-            }
+            } 
         }
         return parent::beforeValidate();
     }
@@ -347,7 +347,7 @@ class Gratuity extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        if (! User::hasAccess(5000, 'HR')) {
+        if (! User::hasAccess(5000, 'HR') && ! User::hasAccess(5000, 'Finance')) {
             return false;
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
@@ -470,7 +470,7 @@ class Gratuity extends \app\components\TActiveRecord
     {
         if (User::isAdmin())
             return true;
-        if (User::hasAccess(1000, 'HR')) {
+            if (User::hasAccess(1000, 'HR') || User::hasAccess(1000, 'Finance') ) {
             return true;
         }
         if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
