@@ -74,7 +74,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ?>
       </div>
 	</div>
-	<?php if(User::hasAccess(5000,'HR')){?>
+	<?php if(User::hasAccess(5000,'HR') || User::hasAccess(5000,'Finance')){?>
 	<div class="card">
 		<div class="card-body">
 			<div class="gratuity-panel">
