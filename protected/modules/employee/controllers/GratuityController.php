@@ -409,25 +409,25 @@ class GratuityController extends TController
                             'label' => '<span class="glyphicon glyphicon-refresh">payment</span>',
                             'title' => Yii::t('app', 'payment'),
                             'url' => $model->getUrl('process'),
-                            'visible' => User::hasAccess(5000, 'HR') && $model->state_id == Gratuity::STATE_APPROVED
+                            'visible' => User::hasAccess(1000, 'Finance') && $model->state_id == Gratuity::STATE_APPROVED
                         ];
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone'),
-                            'visible' => User::hasAccess(5000, 'HR')
+                            'visible' => User::hasAccess(1000, 'HR') || User::hasAccess(1000, 'Finance')
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update'),
-                            'visible' => User::hasAccess(5000, 'HR')
+                            'visible' => User::hasAccess(5000, 'HR') || User::hasAccess(1000, 'Finance')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete'),
-                            'visible' => User::hasAccess(5000, 'HR')
+                            'visible' => User::hasAccess(5000, 'HR') || User::hasAccess(1000, 'Finance')
                         ];
                     }
                 }
