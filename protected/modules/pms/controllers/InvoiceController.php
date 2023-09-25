@@ -441,7 +441,7 @@ class InvoiceController extends TController
             'default_font' => 'dejavusans'
         ]);
         $mpdf->WriteHTML($html);
-
+        $mpdf->enableImageWaterMark($model->company->getImagePath());
         $mpdf->Output($model . '.pdf', 'D');
         exit();
     }
