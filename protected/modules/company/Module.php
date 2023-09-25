@@ -40,7 +40,8 @@ class Module extends TModule
     {
         return [
 
-            'company/<id:\d+>/<title>' => 'company/company/view',
+            'company' => 'company/company',
+            'company/image/<id:\d+>' => 'company/company/image',
             'company/image/<id:\d+>/<file>' => 'company/company/image'
         ];
     }
