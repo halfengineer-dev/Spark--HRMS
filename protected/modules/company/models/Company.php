@@ -778,9 +778,9 @@ class Company extends \app\components\TActiveRecord
     {
         $file = File::findOne($this->logo_file);
         if (! empty($file)) {
-            $logo_file = $file->getFullPath();
+            $logo_file = $file->getDownloadedPath();
         } else if (! empty($this->files)) {
-            $logo_file = $this->files[0]->getFullPath();
+            $logo_file = $this->files[0]->getDownloadedPath();
         }
         return $logo_file;
     }
