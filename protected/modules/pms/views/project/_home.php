@@ -89,10 +89,10 @@ use app\modules\videocall\models\Session;
 			<div class="col-md-6">
 				<div class="row">
 					<div class="col-md-12 text-right"><?php
-    echo VideoCall::widget([
+   /* echo VideoCall::widget([
         'model' => $model,
         'type' => Session::TYPE_PROJECT
-    ])?></div>
+    ])*/?></div>
 				</div>
 			 
 		 <?php
