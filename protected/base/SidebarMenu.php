@@ -310,6 +310,8 @@ trait SidebarMenu
         if (yii::$app->hasModule('target')) {
             $nav_left['target'] = self::addMenu(\Yii::t('app', 'Targets'), '#', 'key ', User::hasRankGreaterThan(9000), [
                 self::addMenu(\Yii::t('app', 'Home'), '//target', 'tachometer', User::hasRankGreaterThan(10000)),
+                self::addMenu(\Yii::t('app', 'Users'), '//target/user', 'tasks', User::hasRankGreaterThan(10000)),
+
                 self::addMenu(\Yii::t('app', 'Types'), '//target/type', 'envelope-o', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Goals'), '//target/goal', 'tasks', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Records'), '//target/record', 'money', User::hasRankGreaterThan(9000)),
