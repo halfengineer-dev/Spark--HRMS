@@ -1523,7 +1523,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function hashPassword($password)
     {
-        $password = utf8_encode(Yii::$app->security->generatePasswordHash(yii::$app->name . $password));
+        $password = Yii::$app->security->generatePasswordHash(yii::$app->name . $password);
         return $password;
     }
 
