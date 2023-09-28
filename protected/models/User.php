@@ -1536,7 +1536,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function validatePassword($password)
     {
-        return Yii::$app->security->validatePassword(yii::$app->name . $password, utf8_decode($this->password));
+        return Yii::$app->security->validatePassword(yii::$app->name . $password, $this->password);
     }
 
     /**
@@ -3045,8 +3045,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $this->managedDepartment->getUsers()
             ->andWhere([
             'u.id' => $id
-        ])->cache()
-        ->count();
+        ])
+            ->cache()
+            ->count();
     }
 
     /**
