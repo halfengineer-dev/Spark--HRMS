@@ -62,7 +62,7 @@ class ReleaseSheetItemController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=5000'
+                            '>=9000'
                         ]
                     ],
                     [

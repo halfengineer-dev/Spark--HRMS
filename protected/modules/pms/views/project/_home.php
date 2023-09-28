@@ -7,6 +7,8 @@ use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\ListView;
+use app\modules\videocall\widgets\VideoCall;
+use app\modules\videocall\models\Session;
 ?>
 <div class="card">
 	<div class="card-body">
@@ -85,6 +87,14 @@ use yii\widgets\ListView;
     				</div>
 			</div>
 			<div class="col-md-6">
+				<div class="row">
+					<div class="col-md-12 text-right"><?php
+   /* echo VideoCall::widget([
+        'model' => $model,
+        'type' => Session::TYPE_PROJECT
+    ])*/?></div>
+				</div>
+			 
 		 <?php
 echo \app\components\TDetailView::widget([
     'id' => 'project-detail-view',
