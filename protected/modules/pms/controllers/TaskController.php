@@ -997,7 +997,11 @@ class TaskController extends TController
     {
         $model = $this->findModel($id);
         $model->assign_to_id = Yii::$app->user->id;
-        $model->save();
-        return $this->redirect($model->getUrl());
+        if($model->save()) {
+            \Yii::$app->session->setFlash('success', 'Request assign successfully!!!');
+            return $this->redirect($model->getUrl());
+        } else {
+            \Yii::$app->session->setFlash('error', 'Error while assigning request to yourself!!!');
+        }
     }
 }
