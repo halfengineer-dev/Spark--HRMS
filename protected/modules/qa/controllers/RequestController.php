@@ -99,7 +99,8 @@ class RequestController extends TController
                             'update',
                             'view',
                             'ajax',
-                            'issue'
+                            'issue',
+                            'assign-me'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -609,6 +610,18 @@ class RequestController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
+    
+    public function actionAssignMe($id)
+    {
+        $model = $this->findModel($id);
+        $model->assign_to_id = Yii::$app->user->id;
+        if($model->save()) {
+            \Yii::$app->session->setFlash('success', 'Request assign successfully!!!');
+        } else {
+            \Yii::$app->session->setFlash('error', 'Error while assigning request to yourself!!!');
+        }
+        return $this->redirect($model->getUrl());
+    }
 
     /**
      * Finds the Request model based on its primary key value.
@@ -709,6 +722,12 @@ class RequestController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['assign-me'] = [
+                            'label' => '<span class="glyphicon glyphicon-user"></span> AssignMe',
+                            'title' => Yii::t('app', 'Assign to me'),
+                            'url' => $model->getUrl('assign-me')
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),

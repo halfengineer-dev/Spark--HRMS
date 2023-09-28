@@ -719,7 +719,11 @@ class TicketController extends TController
         if (User::isAdmin() || in_array(Yii::$app->user->identity->type_id, $sub_dept_ids)) {
 
             $model->assign_to_id = Yii::$app->user->id;
-            $model->save();
+            if($model->save()) {
+                \Yii::$app->session->setFlash('success', 'Ticket assign successfully!!!');
+            } else {
+                \Yii::$app->session->setFlash('error', 'Error while assigning ticket to yourself!!!');
+            }
         }
 
         return $this->redirect($model->getUrl());
