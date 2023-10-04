@@ -385,4 +385,7 @@ $config['modules']['storage'] = [
 $config['modules']['videocall'] = [
     'class' => 'app\modules\videocall\Module'
 ];
+$config['modules']['tails'] = [
+    'class' => 'app\modules\tails\Module'
+];
 return $config;
