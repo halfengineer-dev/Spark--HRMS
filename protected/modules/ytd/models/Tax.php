@@ -505,7 +505,7 @@ class Tax extends \app\components\TActiveRecord
         if ($this->hasAttribute('employee_id') && $this->employee_id == Yii::$app->user->id) {
             return true;
         }
-        if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
+        if ((User::hasDepartment('HR') || User::hasDepartment('Finance')) && User::hasRankGreaterThan(5000)) {
             return true;
         }
 
