@@ -59,7 +59,7 @@ class InvestmentController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::hasDepartment('HR') && User::hasRankGreaterThan(5000);
+                            return (User::hasDepartment('HR') || User::hasDepartment('Finance')) && User::hasRankGreaterThan(5000);
                         }
                     ],
                     [

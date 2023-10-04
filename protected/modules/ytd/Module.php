@@ -28,11 +28,11 @@ class Module extends TModule
     // public $defaultRoute = 'ytd';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'YTD'), '#', 'key ', (User::hasDepartment("HR") && User::hasRankGreaterThan(5000)), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//ytd', 'lock', (User::hasDepartment("HR") && User::hasRankGreaterThan(5000))),
-            TController::addMenu(\Yii::t('app', 'Settings'), '//ytd/setting', 'lock', (User::hasDepartment("HR") && User::hasRankGreaterThan(5000))),
-            TController::addMenu(\Yii::t('app', 'Investments'), '//ytd/investment', 'lock', (User::hasDepartment("HR") && User::hasRankGreaterThan(5000))),
-            TController::addMenu(\Yii::t('app', 'Taxes'), '//ytd/tax', 'lock', (User::hasDepartment("HR") && User::hasRankGreaterThan(5000)))
+        return TController::addMenu(\Yii::t('app', 'YTD'), '#', 'key ', ((User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000)), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//ytd', 'lock', ((User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000))),
+            TController::addMenu(\Yii::t('app', 'Settings'), '//ytd/setting', 'lock', ((User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000))),
+            TController::addMenu(\Yii::t('app', 'Investments'), '//ytd/investment', 'lock', ((User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000))),
+            TController::addMenu(\Yii::t('app', 'Taxes'), '//ytd/tax', 'lock', ((User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000)))
         ]);
     }
 
