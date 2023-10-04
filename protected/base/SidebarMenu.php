@@ -348,6 +348,8 @@ trait SidebarMenu
         $nav_left[] = self::addMenu(Yii::t('app', 'Apps'), '//app', 'list', User::hasAccess(1000, 'IT'));
 
         $nav_left[] = self::addModule('helpdesk');
+        
+        $nav_left[] = self::addModule('tails');
 
         $this->nav_left = $nav_left;
         return $this->nav_left;
