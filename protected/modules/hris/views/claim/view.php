@@ -81,7 +81,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         'model' => $model,
         'attribute' => 'state_id',
         'states' => $model->getStateOptions(),
-        'visible' => User::isAdmin() || User::hasDepartment("HR")
+        'visible' => User::isAdmin() || User::hasDepartment("HR")  || User::hasDepartment("Finance")
     ]);
     ?>
 
