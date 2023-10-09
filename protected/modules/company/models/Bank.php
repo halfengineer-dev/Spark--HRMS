@@ -16,6 +16,7 @@ use app\models\User;
 use app\modules\finance\models\BankSummary as FinanceBankSummary;
 use app\modules\finance\models\Transaction as FinanceTransaction;
 use app\modules\finance\models\Currency;
+use app\modules\pms\models\Payment;
 
 /**
  * This is the model class for table "tbl_company_bank".
@@ -45,12 +46,13 @@ class Bank extends \app\components\TActiveRecord
     {
         return (string) $this->title . '[' . $this->company . ']';
     }
+
     const TYPE_WIRE = 0;
-    
+
     const TYPE_ACH = 1;
-    
+
     const TYPE_OTHERS = 2;
-    
+
     public static function getTypeOptions()
     {
         return [
@@ -510,6 +512,22 @@ class Bank extends \app\components\TActiveRecord
     public function getURN()
     {
         return 'URN' . substr($this->bank_key, 0, 5);
+    }
+    
+    public function getPaymentMethodData($bank, $value) 
+    {
+        if ($value == Payment::TYPE_WIRETRANSFER) 
+        {
+            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->title.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr><tr><th style="text-align:left">IBAN Code :</th><td>'.$bank->iban.'</td></tr><tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr></table>';
+            
+            
+        }  else if ($value == Payment::TYPE_PAYPAL_PAYONEER) 
+        {
+            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->title.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr><tr><th style="text-align:left">IBAN Code :</th><td>'.$bank->iban.'</td></tr><tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr></table>';
+            
+        }
+        
+        return $html;
     }
 
     public function isAllowed()
