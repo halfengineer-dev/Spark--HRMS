@@ -396,4 +396,18 @@ class App extends \app\components\TActiveRecord
 
         return Yii::$app->getUrlManager()->createUrl($params);
     }
+    
+    public function check( $port = 22)
+    {
+        $powerOn = 0;
+        $connection = @fsockopen($this->url, $port);
+        
+        if (is_resource($connection)) {
+            
+            $powerOn = 1;
+            @fclose($connection);
+        }
+        self::log("App is:  " . ($powerOn ? 'working' : 'down'));
+        return $powerOn;
+    }
 }

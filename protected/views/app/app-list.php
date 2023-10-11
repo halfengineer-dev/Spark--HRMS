@@ -24,13 +24,28 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 				<?php
 
     foreach ($apps->each() as $model) {
-        ?><li><a href="<?= $model->url ?>" target="_blank">
+        ?>
+        
+       
+        
+       
+        <li class="position-relative p-2">
+ <?php
+
+        $res = $model->check();
+        if (! $res) {
+            ?>
+<span class=" position-absolute text-danger"> <i class="fa fa-times "></i></span>
+<?php }?>
+
+ <a href="<?= $model->url ?>" target="_blank">
         <?php if(!empty($model->icon)){?>
         			 <span> <img src="<?= $model->getImageUrl() ?>" />
 					</span>
 					<?php }?>
 						<h3><?= $model->title ?></h3>
-				</a></li>
+				</a>
+				</li>
 				<?php } ?>
 			</ul>
 		</div>
