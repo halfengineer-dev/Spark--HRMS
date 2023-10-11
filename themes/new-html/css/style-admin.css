@@ -2770,7 +2770,6 @@ div#attendance-grid-view table td:last-child {
  margin-right: 17px;
  margin-bottom: 18px;
  border-radius: 6px;
- text-align: center;
   box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
 }
 .app-list a span {
