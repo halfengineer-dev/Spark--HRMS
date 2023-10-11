@@ -31,11 +31,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
        
         <li class="position-relative p-2">
  <?php
-
+		//TODO
         $res = $model->check();
         if (! $res) {
             ?>
-<span class=" position-absolute text-danger"> <i class="fa fa-times "></i></span>
+<!-- <span class=" position-absolute text-danger"> <i class="fa fa-times "></i></span>-->
 <?php }?>
 
  <a href="<?= $model->url ?>" target="_blank">
