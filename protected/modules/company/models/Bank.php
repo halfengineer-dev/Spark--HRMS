@@ -518,13 +518,30 @@ class Bank extends \app\components\TActiveRecord
     {
         if ($value == Payment::TYPE_WIRETRANSFER) 
         {
-            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->title.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr><tr><th style="text-align:left">IBAN Code :</th><td>'.$bank->iban.'</td></tr><tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr></table>';
+            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->title.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr>';
             
+            if($bank->iban) 
+            {
+                $html .= '<tr><th style="text-align:left">IBAN Code :</th><td>'.$bank->iban.'</td></tr>';
+            }
             
+            if($bank->ifsc_code)
+            {
+                $html .= '<tr><th style="text-align:left">IFSC Code :</th><td>'.$bank->ifsc_code.'</td></tr>';
+            }
+            
+            $html .= '<tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr></table><br>';
+
         }  else if ($value == Payment::TYPE_PAYPAL_PAYONEER) 
         {
-            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->title.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr><tr><th style="text-align:left">IBAN Code :</th><td>'.$bank->iban.'</td></tr><tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr></table>';
+            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->title.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr>';
             
+            if($bank->iban)
+            {
+                $html .= '<tr><th style="text-align:left">IBAN Code :</th><td>'.$bank->iban.'</td></tr>';
+            }
+            
+            $html .= '<tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr></table>';
         }
         
         return $html;

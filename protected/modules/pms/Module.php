@@ -54,11 +54,11 @@ class Module extends TModule
     public static function getRules()
     {
         return [
-
             'pms/<id:\d+>/<title>' => 'pms/type/view',
             'task/<id:\d+>/<title>' => 'pms/task/view',
             'project/<id:\d+>/<title>' => 'pms/project/view',
-            'pms/release-sheet' => 'pms/release-sheet-item'
+            'pms/release-sheet' => 'pms/release-sheet-item',
+            'payment/<id:\d+>' => 'pms/invoice/payment'
         ];
     }
 

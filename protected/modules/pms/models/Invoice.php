@@ -445,7 +445,7 @@ class Invoice extends \app\components\TActiveRecord
             'invoice_id' => 'id'
         ]);
     }
-
+    
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -489,6 +489,11 @@ class Invoice extends \app\components\TActiveRecord
         $relations['milestone_id'] = [
             'milestone',
             'Milestone',
+            'id'
+        ];
+        $relations['company_id'] = [
+            'company',
+            'Company',
             'id'
         ];
         return $relations;
