@@ -48,9 +48,15 @@ use yii\widgets\DetailView;
                      <td style="padding:20px 30px 0px; " colspan="5">
                         <table style="width: 100%; border-bottom: 1px solid #ebebeb;">
                            <tr>
-                              <td style="padding:0 0 20px;width:50%;text-align:left"  colspan="5" >
+                           <?php if($model->company == 'ToXSL') {?>
+                              <td style="padding:0 0 10px;width:50%;text-align:left"  colspan="5" >
                                  <img src="<?= $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="logo">
                               </td>
+                              <?php } else if($model->company == 'OZVID') {?>
+                               <td style="padding:0 0 10px;width:50%;text-align:left"  colspan="5" >
+                                 <img src="<?= $this->theme->getUrl('img/pdf-img/ozvid_logo.png')?>" alt="logo">
+                              </td>
+                              <?php }?>
                               <td colspan="5"
                                  style="padding:0 0 10px; width: 100%; text-align: right; margin: 0; font-size: 35px; font-weight:800; color: #0083eb; text-transform: uppercase;">
                                  <b>Invoice</b>
@@ -145,13 +151,16 @@ use yii\widgets\DetailView;
                                  </td>
                            </tr>
                           <tr>
-                          <td></td>
+                           <td colspan="3" style="text-align: left; padding: 3px 0;">
+                           </td>
                           <td colspan="3"
-                                 style="text-align: right; margin: 0;font-size: 18px; color: #000; padding: 15px 0 0px;">
+                                 style="text-align: right; margin: 0;font-size: 18px; color: #000; padding: 15px 0 0px;"> <p style="margin: 0;font-size:19px; color: #000;">
                                  <?php if (!empty($model->paid_on)) { ?>
                                  <b>Paid On: 	
-                                   <?= \Yii::$app->formatter->asDate($model->paid_on, 'medium');  ?></b><br>
-                                 <?php } ?>
+                                   <?= \Yii::$app->formatter->asDate($model->paid_on, 'medium');  ?></b></p>
+                                 <?php } else { ?>
+                                     <b>Pending</b>
+                                <?php } ?>
                                  </td>
                           </tr>
                         </table>
@@ -367,7 +376,7 @@ use yii\widgets\DetailView;
                      <td style="padding:20px 10px 10px; " colspan="5">
                         <table style="width: 100%; border-bottom: 1px solid #ebebeb;">
                            <tr>
-                              <td style="padding:0 0 30px;width:45%;text-align:left" >
+                              <td style="padding:0 0 10px;width:45%;text-align:left" >
                                  <img src="<?= $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="logo">
                               </td>
                            </tr>
@@ -378,20 +387,18 @@ use yii\widgets\DetailView;
 
                      <!--- body start-->
                      <tr>
-                    <td style="padding:25px 30px;" colspan="5" width="100%">
+                    <td style="padding:10px 30px;" colspan="5" width="100%">
                      <table style=" border: 1px solid #ebebeb; width: 100%; border-spacing: 0;">
-                       
+                       <?php  if($model->withdrawals) { ?>
                               <tr style="background: #edf1ff">
 
                               <td style="color: #000; text-transform:uppercase ; font-size: 20px; font-weight: 450; padding: 10px 10px;text-align: left;">
                                  <b>Payment Link</b>
-                                 </td>
-
+                              </td>
                               </tr>
                               <tr>
                                  <td style="padding: 30px 15px; text-align: left;">
                                     <?php
-                                    if($model->withdrawals) {
                                     foreach ($model->withdrawals as $withdrawls) {
                                        ?>
                                        <p
@@ -437,31 +444,25 @@ use yii\widgets\DetailView;
 <tr>
                                     <td style="padding: 10px; text-align: center;" >
                                        
-                                          <?php
+                                     <?php
                 echo '<hr>';
                 $link = $model->getAbsoluteUrl('pay');
-                $link = $entity->website . Url::to([
-                    '/payment',
-                    'a' => $model->amount,
-                    'c' => $model->currency . '',
-                    'd' => $model . ''
-                ]); ?>
-                <a href="<?= $link ?>"><?= $link ?></a>
+                $link1 = Url::to([$entity->website . '/paypal/transaction/add',
+                            'a' => $model->amount,
+                            'c' => $model->currency,
+                            'd' => $model . ''
+       ],true); ?>
+                <a href="<?= $link1 ?>"><?= $link?></a>                <br>
                 <br>
-                <br>
-               <?php echo '<barcode code="' . $link . '" size="1.0" type="QR" error="M" class="barcode" />';
-
-                ?>
+               <?php echo '<barcode code="' . $link1 . '" size="1.0" type="QR" error="M" class="barcode" />'; ?>
                                     </td>
                                  </tr>
-                
-                                       
-                                       
                                     </table>
                                  </td>
                               </tr>
+                              
                               <?php } else if ($value == Payment::TYPE_WIRETRANSFER) {
-                                 $banksQuery = $model->company->getBanks()->andWhere([
+                                $banksQuery = $model->company->getBanks()->andWhere([
                                     'state_id' => Bank::STATE_ACTIVE,
                                     'type_id' => Bank::TYPE_WIRE
                                 ]);
@@ -485,7 +486,6 @@ use yii\widgets\DetailView;
                     echo $bank->getPaymentMethodData($bank, $value);
                 }
                 ?>
-										
    </td>
 </tr>
 </table>
@@ -506,7 +506,20 @@ use yii\widgets\DetailView;
       <b> <?= $key +1  .'. '.$payment->getTransactionType($value)?></b>
    </td>
 </tr>
+<tr>
+<td style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; font-size: 8px; text-align: left; border-bottom: 1px solid #ebebeb;">
+ <?php  if($model->withdrawals) { 
+     foreach ($model->withdrawals as $withdrawls) {
+                                       ?>
+                                       <p
+                                          style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; font-size:12px;">
+                                          <?= Html::a($withdrawls->payment_link, $withdrawls->payment_link); ?>
+                                       </p>
 
+                                       <?php
+                                    } } ?>
+</td>
+</tr>
 <tr>
    <td style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; font-size: 8px; text-align: left;">
 									    <?php

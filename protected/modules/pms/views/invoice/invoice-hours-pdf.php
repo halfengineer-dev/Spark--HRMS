@@ -30,12 +30,15 @@
                   <td style="width: 100%; padding:0 0 20px; " colspan="5">
                      <table style="width: 100%; border-spacing: 0; border-bottom: 1px solid #ebebeb; ">
                         <tr>
-                           <td style="padding:0px 0 20px; text-align: left; width: 50%;" colspan="3">
-                              
-                                <img
-                                       src="<?= $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="logo">
-                            
-                           </td>
+                           <?php if($model->company == 'ToXSL') {?>
+                              <td style="padding:0 0 10px;width:50%;text-align:left"  colspan="5" >
+                                 <img src="<?= $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="logo">
+                              </td>
+                              <?php } else {?>
+                               <td style="padding:0 0 10px;width:50%;text-align:left"  colspan="5" >
+                                 <img src="<?= $this->theme->getUrl('img/pdf-img/ozvid_logo.png')?>" alt="logo">
+                              </td>
+                              <?php }?>
                            <td style="padding:0px 0 20px; text-align: right;">
                               <a href="#0" style="text-decoration: none">
                                  <h1 style="font-size: 30px; margin: 0; color:#0079fe; font-weight: 500;"><b>INVOICE</b></h1>
@@ -97,13 +100,19 @@
                         <tr>
                            <td colspan="3" style="text-align: left; padding: 3px 0;">
                            </td>
-                           <td colspan="2" style="text-align: right;">  <p style="margin: 0;font-size:22px; color: #000;"><b>Paid On: </b>2023-10-10</p></td>
+                           <td colspan="2" style="text-align: right;">  <p style="margin: 0;font-size:22px; color: #000;">
+                           <?php if (!empty($model->paid_on)) { ?>
+                                 <b>Paid On: 	
+                                   <?= \Yii::$app->formatter->asDate($model->paid_on, 'medium');  ?></b>
+                                 <?php }  else { ?>
+                                     <b>Pending</b>
+                                <?php } ?>
+                           </td>
                         </tr>
                      </table>
                   </td>
-
                </tr>
-
+               
                <tr>
                   <td style="padding:10px 0 20px ;" colspan="5" width="100%">
                      <table

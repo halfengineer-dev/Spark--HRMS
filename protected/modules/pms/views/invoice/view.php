@@ -70,6 +70,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'value' => $model->getTransactionType()
             ],
             [
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('company_id')
+            ],
+            [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ],

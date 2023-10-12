@@ -63,7 +63,6 @@ class InvoiceController extends TController
                     ],
                     [
                         'actions' => [
-                            'export-pdf',
                             'preview',
                             'export-hours-pdf',
                             'invoice-payment'
@@ -462,30 +461,6 @@ class InvoiceController extends TController
         $mpdf->WriteHTML($html);
 
         $mpdf->Output($project . '-invoices.pdf', 'D');
-        exit();
-    }
-
-    public function actionExportPdf($id)
-    {
-        $model = $this->findModel($id);
-        $html = $this->renderPartial('template', [
-            'model' => $model,
-            'pdf' => true
-        ]);
-        // echo $html;
-        $mpdf = new TPdfWriter([
-            'margin_left' => 0,
-            'margin_right' => 0,
-            'margin_top' => 0,
-            'margin_bottom' => 0,
-            'margin_header' => 0,
-            'margin_footer' => 0,
-            'default_font_size' => 9,
-            'default_font' => 'dejavusans'
-        ]);
-        $mpdf->WriteHTML($html);
-        $mpdf->enableImageWaterMark($model->company->getImagePath());
-        $mpdf->Output($model . '.pdf', 'D');
         exit();
     }
 
