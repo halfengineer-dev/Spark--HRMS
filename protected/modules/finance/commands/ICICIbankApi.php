@@ -229,7 +229,7 @@ class ICICIbankApi extends Component
 
     public function isSuceess()
     {
-        return $this->last_call['response']['RESPONSE'] == 'SUCCESS' || $this->last_call['response']['STATUS'] == 'SUCCESS';
+        return $this->last_call['response']['RESPONSE'] == 'SUCCESS' && $this->last_call['response']['STATUS'] == 'SUCCESS';
     }
 
     public function isPending()
