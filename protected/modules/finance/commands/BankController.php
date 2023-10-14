@@ -245,11 +245,11 @@ class BankController extends TConsoleController
             ->limit($this->limit)
             ->orderBy('id asc');
 
-        self::log(__FUNCTION__ . 'Processing Transactions: ' . $query->count());
+        self::log(__FUNCTION__ . ': Processing Transactions: ' . $query->count());
 
         foreach ($query->each() as $model) {
             self::log('========================================================');
-            self::log($model->id . ' process ' . $model);
+            self::log($model->id . ': processing: ' . $model);
 
             if ($this->force != true) {
 
@@ -266,7 +266,8 @@ class BankController extends TConsoleController
             $bank = $model->bank;
 
             if ($bank == null) {
-                return 0;
+                self::log(__FUNCTION__ . ': Transactions bank account null: ');
+                continue;
             }
 
             $api = new ICICIbankApi([
@@ -332,15 +333,15 @@ class BankController extends TConsoleController
             ->limit($this->limit)
             ->orderBy('id asc');
 
-        self::log(__FUNCTION__ . 'Pending Transactions Count: ' . $query->count());
+        self::log(__FUNCTION__ . ': Pending Transactions Count: ' . $query->count());
         foreach ($query->each() as $model) {
 
-            self::log($model->id . 'Updating Transaction : ' . $model);
+            self::log($model->id . ': Updating Transaction : ' . $model);
 
             $bank = $model->bank;
 
             if ($bank == null) {
-                self::log(__FUNCTION__ . ' Transactions bank account null: ');
+                self::log(__FUNCTION__ . ': Transactions bank account null: ');
                 continue;
             }
 
