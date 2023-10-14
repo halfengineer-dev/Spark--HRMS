@@ -173,6 +173,7 @@ class BankController extends TConsoleController
             ]);
 
             var_dump($out);
+            
         } catch (Exception $e) {
             echo $e->getMessage();
             echo $e->getTraceAsString();
@@ -332,7 +333,7 @@ class BankController extends TConsoleController
             ->limit($this->limit)
             ->orderBy('id asc');
 
-        self::log(__FUNCTION__ . 'Update Transactions: ' . $query->count());
+        self::log(__FUNCTION__ . 'Pending Transactions Count: ' . $query->count());
         foreach ($query->each() as $model) {
 
             $bank = $model->bank;
@@ -340,7 +341,7 @@ class BankController extends TConsoleController
             if ($bank == null) {
                 return 0;
             }
-            self::log($model->id . 'Updating Transactions' . $model);
+            self::log($model->id . 'Updating Transaction : ' . $model);
 
             $api = new ICICIbankApi([
                 // 'modeUAT' => 1,
