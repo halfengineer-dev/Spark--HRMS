@@ -491,14 +491,15 @@ class InvoiceController extends TController
             $msg['member'][] = $member;
             $msg['time'][] = \Yii::$app->formatter->asHours($userTime);
         }
-        $table = '<table style="border-collapse:collapse;margin:auto" cellpadding="5" border="1" width="70%" bordercolor="#ddd"><tr><th>Team Member</th><th>Working Hours</th></tr>';
+        $table = '<table style="border-collapse:collapse;margin:auto" cellpadding="5" border="1" width="100%" bordercolor="#ddd"><tr><th>Team Member</th><th>Working Hours</th></tr>';
         for ($i = 0; $i < count($team); $i ++) {
             $a[$i] = '<tr><td style="text-align:left;">' . $msg['member'][$i] . '</td><td>' . $msg['time'][$i] . '</td></tr>';
         }
-        $form->content = $model->project . '</b><br>' . $model->description . '<br><b>Total Working Hours: </b>' . $time . '<br>' . $table . implode(' ', $a) . '</table>';
+        $form->content = '<br><b>Total Working Hours: </b>' . $time . '<br>' . $table . implode(' ', $a) . '</table>';
         if ($form->load($post)) {
             $html = $this->renderPartial('invoice-hours-pdf', [
                 'model' => $model,
+                'form' => $form,
                 'pdf' => true,
                 'team' => $team
             ]);

@@ -223,48 +223,8 @@
                         <tr>
 
                            <td style="padding:15px 30px; " colspan="4">
-         <table style="width: 100%; border-spacing: 0; border-collapse: collapse; padding: 20px 0">
-            <tr>
-               <td style="padding:10px 0 20px;">
-               <h6 style="margin: 0; font-size:20px; text-align: center; padding-bottom: 10px;">Total Working
-                                 Hours:
-                                 <?php echo $model->milestone->getTotalActualTime() ?></h6>
-               </td>
-            </tr>
-         </table>
-         <?php
-         foreach ($team as $id => $member) {
-             $userTime = $model->milestone->getTasks()
-             ->andWhere([
-                 'assign_to_id' => $id
-             ])
-             ->sum('actual_time');
-             $msg['member'][] = $member;
-             $msg['time'][] = \Yii::$app->formatter->asHours($userTime);
-         }
-         ?>
-                              <table style="width: 100%; border-spacing: 0; border: 1px solid #ebebeb; border-collapse: collapse; padding: 20px 0">
-         
-                                 <tr style="background: #fff">
-                                    <th style="padding: 13px 15px;color: #000; font-size:18px; font-weight: 600;border: 1px solid #ebebeb; text-transform:uppercase ;"><b>Team Member</b></th>
-                                    <th style="padding: 13px 15px;color: #000; font-size:18px; font-weight: 600;border: 1px solid #ebebeb; text-transform:uppercase ;"><b>Working Hours</b></th>
-                                 </tr>
-                                 <?php 
-                                 
-                                 
-                                 for ($i = 0; $i < count($team); $i ++) { ?>
-                                 <tr>
-                                    <td
-                                       style="padding: 13px 15px; font-size:18px; font-weight: 400;  border: 1px solid #ebebeb;">
-                                       <?= $msg['member'][$i]?></td>
-                                    <td
-                                       style="padding: 13px 15px; font-size:18px; font-weight: 500;  border: 1px solid #ebebeb; text-align: center;">
-                                       <?= $msg['time'][$i]?>
-                                    </td>
-                                 </tr>
-                                 <?php }?>
-                              </table>
-         
+       
+         			<?= $form->content?>
                            </td>
                           
                      
