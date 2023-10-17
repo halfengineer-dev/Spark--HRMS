@@ -123,6 +123,18 @@ class WarningController extends TController
     {
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
+        $user_id = \Yii::$app->user->id;
+        $ip = \Yii::$app->request->getUserIP();
+        $content = 'Warning Access : User id : {user_id} IP : {ip}';
+        $msg = str_replace([
+            '{user_id}',
+            '{ip}'
+        ], [
+            $user_id,
+            $ip
+        ], $content);
+        
+        $model->updateHistory($msg);
         return $this->render('view', [
             'model' => $model
         ]);
