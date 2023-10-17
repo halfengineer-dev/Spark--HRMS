@@ -230,8 +230,8 @@
                      
                         </tr>
                            <tr>
-                              <td colspan="2"></td>
-                           <td colspan="2" style="text-align: right;padding:20px 30px; " >
+                              <td colspan="2" style="border:none; border-top: 1px solid #ebebeb" ></td>
+                           <td colspan="2" style="text-align: right;padding:20px 30px; border:none; border-top: 1px solid #ebebeb" >
                                     
                                           <table style="width: 100%; border-spacing: 0; border: 1px solid #ebebeb; padding: 20px;">
                                                 <tr>
