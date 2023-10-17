@@ -795,9 +795,10 @@ class Package extends \app\components\TActiveRecord
             $this->insurance = 400;
             $this->pt = 200;
             if ($this->basic <= 15000) {
-
-                $this->employer_pf = floor($this->basic * 12 / 100);
-                $this->pf = floor($this->basic * 13 / 100);
+                if ($this->pf) {
+                    $this->employer_pf = floor($this->basic * 12 / 100);
+                    $this->pf = floor($this->basic * 13 / 100);
+                }
                 $this->esi = floor($this->gross * 0.75 / 100);
                 $this->employer_esi = floor($this->gross * 3.25 / 100);
 
