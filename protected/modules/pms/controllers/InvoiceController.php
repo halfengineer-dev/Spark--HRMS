@@ -491,9 +491,9 @@ class InvoiceController extends TController
             $msg['member'][] = $member;
             $msg['time'][] = \Yii::$app->formatter->asHours($userTime);
         }
-        $table = '<table style="border-collapse:collapse;margin:auto" cellpadding="5" border="1" width="100%" bordercolor="#ddd"><tr><th>Team Member</th><th>Working Hours</th></tr>';
+        $table = '<table style="border-collapse:collapse;margin:auto; border-spacing:0; " cellpadding="10" border="1" width="100%" bordercolor="#ddd" ><tr><th style="border-collapse:collapse;">Team Member</th><th style="border-collapse:collapse;">Working Hours</th></tr>';
         for ($i = 0; $i < count($team); $i ++) {
-            $a[$i] = '<tr><td style="text-align:left;">' . $msg['member'][$i] . '</td><td>' . $msg['time'][$i] . '</td></tr>';
+            $a[$i] = '<tr><td style="text-align:left; border-collapse:collapse; padding: 15px 30px;" >' . $msg['member'][$i] . '</td><td style="border-collapse:collapse; text-align:center">' . $msg['time'][$i] . '</td></tr>';
         }
         $form->content = '<br><b>Total Working Hours: </b>' . $time . '<br>' . $table . implode(' ', $a) . '</table>';
         if ($form->load($post)) {
