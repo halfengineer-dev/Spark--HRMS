@@ -837,7 +837,10 @@ class Tax extends \app\components\TActiveRecord
 
     public static function getLast12Months($month_id = null)
     {
-        $date = new \DateTime(date('Y-03'));
+        $years = explode('-', $month_id);
+        $year = $years[1];
+
+        $date = new \DateTime(date($year . '-03'));
 
         $date->modify('-' . 1 . 'years');
 
@@ -846,9 +849,11 @@ class Tax extends \app\components\TActiveRecord
             $date->modify('+1 months');
             $months[] = $date->format('Y-m');
         }
-        if ($month_id) {
+
+        /*if ($month_id) {
             return array_search($month_id, $months);
-        }
+        } */
+
         return $months;
     }
 

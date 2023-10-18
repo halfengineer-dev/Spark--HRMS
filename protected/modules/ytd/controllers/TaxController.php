@@ -130,9 +130,10 @@ class TaxController extends TController
         $model = $this->findModel($id);
         $this->updateMenuItems($model);
         $package = $model->employee->currentPackage;
-        $asc_months = Tax::getLast12Months();
+        $asc_months = Tax::getLast12Months($model->year);
         $dataArray = [];
         $columns = [];
+        
         foreach ($asc_months as $key => $month) {
             // $columns['month'] = $key;
             $last_package = $model->getPaidSalaries();
