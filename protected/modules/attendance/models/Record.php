@@ -276,12 +276,14 @@ class Record extends \app\components\TActiveRecord
             }
         }
 
+        
         if (empty($this->roaster_id)) {
-
-            if ($this->user->profile->getCurrentRoaster()) {
-                $this->roaster_id = $this->user->profile->getCurrentRoaster()->id;
-            }
+         
+          if ($this->user->profile->getCurrentRoaster()) {
+               $this->roaster_id = $this->user->profile->getCurrentRoaster()->id;
+          }
         }
+         
 
         return parent::beforeValidate();
     }
@@ -474,6 +476,19 @@ class Record extends \app\components\TActiveRecord
             'id'
         ];
         return $relations;
+    }
+
+    public function getEmailsIn()
+    {
+        return EmailQueue::find()->where([
+            'like',
+            'from',
+            $this->user->profile->private_email
+        ])->andWhere([
+            '=',
+            'DATE(created_on)',
+            $this->day
+        ]);
     }
 
     public function beforeDelete()
