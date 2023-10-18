@@ -166,7 +166,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'id' => $model->created_by_id,
             "month" => 12
         ]));
-
+        $this->context->addPanel('Emails In', 'EmailsIn', 'EmailQueue', $model, 'smtp' /* ,null,true */);
         $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
         $this->context->endPanel();
 

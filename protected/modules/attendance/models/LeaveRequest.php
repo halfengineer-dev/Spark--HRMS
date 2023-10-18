@@ -482,6 +482,20 @@ class LeaveRequest extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getEmailsIn()
+    {
+        $dates = explode(",", $this->start_date);
+        return EmailQueue::find()->where([
+            'like',
+            'from',
+            $this->createdBy->profile->private_email
+        ])->andWhere([
+            'in',
+            'DATE(created_on)',
+            $dates
+        ]);
+    }
+
     public function getSixMonthsAttendance()
     {
         $present = date('Y-m');

@@ -147,6 +147,7 @@ $this->context->addPanel('Previous', 'previousRecords', 'Record', $model, null, 
 $this->context->addPanel('Events', 'events', 'Event', $model, null, false);
 $this->context->addPanel('ProjectStatus', 'projectStatus', 'ProjectStatus', $model, null, false);
 $this->context->addPanel('UserStatus', 'userStatus', 'UserStatus', $model, null, false);
+$this->context->addPanel('Emails In', 'EmailsIn', 'EmailQueue', $model, 'smtp' /* ,null,true */);
 $this->context->addPanel('Activities', 'feeds', 'Feed', $model, null, false);
 
 $this->context->endPanel();
