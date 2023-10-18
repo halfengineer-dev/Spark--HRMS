@@ -168,7 +168,7 @@ class PackageController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id, $goal_id = null, $amount = null, $gross = null, $stipend = false, $night_shift_allowance = null,$pf = true)
+    public function actionAdd($id, $goal_id = null, $amount = null, $gross = null, $stipend = false, $night_shift_allowance = null)
     {
         if ($gross == null) {
             return $this->redirect([
@@ -184,7 +184,6 @@ class PackageController extends TController
         $model->total = 0;
         $model->gross = $gross;
         $model->stipend = $stipend;
-        $model->pf = $pf;
 
         if ($night_shift_allowance) {
             $model->ctc = 2000;
@@ -683,7 +682,6 @@ class PackageController extends TController
 
         $model->stipend = $stipend;
         
-        $model->pf = $pf;
         $model->calculateSalary();
         $response['data'] = $model->asJson();
 
