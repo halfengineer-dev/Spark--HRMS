@@ -518,7 +518,7 @@ class Bank extends \app\components\TActiveRecord
     {
         if ($value == Payment::TYPE_WIRETRANSFER) 
         {
-            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->title.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr>';
+            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->bank_name.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr>';
             
             if($bank->iban) 
             {
@@ -534,7 +534,7 @@ class Bank extends \app\components\TActiveRecord
 
         }  else if ($value == Payment::TYPE_PAYPAL_PAYONEER) 
         {
-            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->title.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr>';
+            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->bank_name.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr>';
             
             if($bank->iban)
             {
