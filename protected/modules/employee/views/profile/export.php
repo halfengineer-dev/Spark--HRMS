@@ -32,27 +32,20 @@ foreach ($models as $model) {
 		
 		<tr>
 			<td width="33.33%">Working Hours</td>
-			<td width="33.33%"><?= (($model->currentRoaster)?$model->currentRoaster->working_hours:'') . ' Hours ';?>
-			</td>
-		
-		
-		<tr>
-			<td width="33.33%">Working In Night Shift</td>
-			<td width="33.33%"><?php
+			<?php
 
-    if ($model->currentRoaster && $model->currentRoaster->working_in_night_shift == 0) {
-        echo "No";
-    } else {
-        echo "Yes";
+    $start_time = '';
+    $end_time = '';
+
+    if ($model->currentRoaster && $model->currentRoaster->start_time) {
+        $start_time = Yii::$app->formatter->asTime($model->currentRoaster->start_time, 'short');
     }
-
+    if ($model->currentRoaster && $model->currentRoaster->end_time) {
+        $end_time = Yii::$app->formatter->asTime($model->currentRoaster->end_time, 'short');
+    }
     ?>
-		</td>
-		
-		
-		<tr>
-			<td width="33.33%">Reporting Manager</td>
-			<td width="33.33%"><?= $model->user->department->manager; ?></td>
+			<td width="33.33%"><?php echo $start_time;?> to <?php echo $end_time;?>
+			</td>
 		</tr>
 		<tr>
 			<td width="33.33%">Lunch Timings</td>
@@ -61,13 +54,12 @@ foreach ($models as $model) {
 
     $lunch_start_time = '';
     $lunch_end_time = '';
-    
-   
+
     if ($model->currentRoaster && $model->currentRoaster->lunch_start_time) {
-        $lunch_start_time = Yii::$app->formatter->asTime($model->currentRoaster->lunch_start_time);
+        $lunch_start_time = Yii::$app->formatter->asTime($model->currentRoaster->lunch_start_time, 'short');
     }
     if ($model->currentRoaster && $model->currentRoaster->lunch_end_time) {
-        $lunch_end_time = Yii::$app->formatter->asTime($model->currentRoaster->lunch_end_time);
+        $lunch_end_time = Yii::$app->formatter->asTime($model->currentRoaster->lunch_end_time, 'short');
     }
     ?>
 			<td width="33.33%"><?php echo $lunch_start_time;?> to <?php echo $lunch_end_time;?></td>

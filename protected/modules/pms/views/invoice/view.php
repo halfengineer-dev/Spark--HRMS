@@ -106,6 +106,7 @@ echo UserAction::widget([
 </div>
 	<div class="card">
 		<div class="card-body">
+<?php if($model->company && $model->company->entities) {?>
 
 			<b>1. Online/Paypal:</b>
 			<p
@@ -124,9 +125,9 @@ echo UserAction::widget([
 
         echo '<hr>';
         ?></p>
+<?php } ?>
 		</div>
 	</div>
-
 	<div class="card">
 		<div class="card-body">
 			<div class="invoice-panel">
