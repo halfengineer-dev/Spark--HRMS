@@ -101,13 +101,14 @@ class AccessCardController extends TController
     public function actionExportPdf($id)
     {
         $model = Profile::findOne($id);
-        $a = $model->getAccessCard()->andWhere([
+        $access_card = $model->getAccessCard()->andOnCondition([
             'state_id' => 1
-        ]);
+        ])->one();
         $mpdf = new TPdfWriter();
 
         $html = Yii::$app->view->render('@app/modules/attendance/views/access-card/access_card.php', [
-            'model' => $model
+            'model' => $model,
+            'access_card' => $access_card
         ]);
         $mpdf->WriteHTML($html);
         $path = TFileHelper::getTempDirectory() . '/' . $this->id . '.pdf';

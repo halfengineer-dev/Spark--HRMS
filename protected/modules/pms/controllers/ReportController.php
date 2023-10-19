@@ -902,13 +902,17 @@ class ReportController extends TController
 
         $series = [];
 
+        $states = [
+            Invoice::STATE_SUBMITTED
+        ];
+        
         foreach ($pcs->each() as $pc) {
             $series[$pc->id]['id'] = $pc->id;
             $series[$pc->id]['name'] = $pc->linkify() . $pc->getPresent();
             $series[$pc->id]['projects'] = $pc->getProjectsManagedActive()->count();
             $series[$pc->id]['releases'] = $pc->myReleases($asc_dates)->count();
             $series[$pc->id]['TR'] = Request::getManaged($pc->id, $asc_dates)->count();
-            $series[$pc->id]['new'] = Invoice::getExpectedTotal($asc_dates, $company_id, $pc->id);
+            $series[$pc->id]['new'] = Invoice::getExpectedTotal($asc_dates, $company_id, $pc->id, $states);
             $series[$pc->id]['paid'] = Invoice::totalPaidonDays($asc_dates, $company_id, $pc->id);
 
             $q = Task::getTasksPerUsersQuery($asc_dates, null, $company_id, $pc->id);
