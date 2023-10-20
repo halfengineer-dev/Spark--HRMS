@@ -1220,6 +1220,7 @@ class Task extends \app\components\TActiveRecord
             date('Y-m-d')
         ]);
         $data->orderBy('planned_end_date ASC');
+        $data->orderBy('priority_id desc');  
         $html = '';
         if ($data->count()) {
             $html .= '<ul>';
