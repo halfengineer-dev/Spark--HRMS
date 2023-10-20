@@ -15,8 +15,8 @@ use yii\widgets\DetailView;
 
 <body style="background-color:#fff;color: #202020; ">
    <?php
-   $contact = $model->company->contacts[0];
-   $entity = $model->company->entities[0];
+   $contact = ($model->company && $model->company->contacts) ? $model->company->contacts[0] : '';
+   $entity = ($model->company && $model->company->entities) ? $model->company->entities[0] : '';
    $client = $model->client;
    ?>
    <htmlpagefooter name="ToxslSignature">
@@ -48,11 +48,11 @@ use yii\widgets\DetailView;
                      <td style="padding:20px 30px 0px; " colspan="5">
                         <table style="width: 100%; border-bottom: 1px solid #ebebeb;">
                            <tr>
-                           <?php if($model->company == 'ToXSL') {?>
+                           <?php if($model->company && $model->company == 'ToXSL') {?>
                               <td style="padding:0 0 10px;width:50%;text-align:left"  colspan="5" >
                                  <img src="<?= $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="logo">
                               </td>
-                              <?php } else if($model->company == 'OZVID') {?>
+                              <?php } else if($model->company && $model->company == 'OZVID') {?>
                                <td style="padding:0 0 10px;width:50%;text-align:left"  colspan="5" >
                                  <img src="<?= $this->theme->getUrl('img/pdf-img/ozvid_logo.png')?>" alt="logo">
                               </td>
@@ -92,7 +92,7 @@ use yii\widgets\DetailView;
                               </td>
                               <td colspan="3" style="text-align: right;  padding: 3px 0;">
                                  <p style="color: #000; margin: 0; font-weight: 600; font-size: 18px;">
-                                    <?php echo $model->company->legal_name ?>
+                                    <?php echo  ($model->company && $model->company->legal_name) ? $model->company->legal_name : ''?>
                                  </p>
                               </td>
                            </tr>
@@ -104,7 +104,7 @@ use yii\widgets\DetailView;
                               </td>
                               <td colspan="3" style="text-align: right; padding: 3px 0;" rowspan="2">
                                  <p style="color: #000; margin: 0; font-weight: 400; font-size: 18px;">
-                                    <?php echo $model->company->address ?>
+                                    <?php echo ($model->company && $model->company->address) ? $model->company->address :'' ?>
 
                                  </p>
                               </td>
@@ -121,14 +121,14 @@ use yii\widgets\DetailView;
                            <tr>
                               <td colspan="2"
                                  style="margin: 0;font-size: 18px; color: #000; text-align: left; padding: 3px 0;">
-                                 <?php if (!empty($client->registration_no)) { ?>
+                                 <?php if (!empty($client && $client->registration_no)) { ?>
                                     <b> Registration No./CIN : </b>
                                     <?= $client->registration_no ?><br>
                                  <?php } ?>
                               </td>
                               <td colspan="3" 
                                  style="text-align: right; margin: 0;font-size: 18px; color: #000; padding: 3px 0; white-space:nowrap;">
-                                 <?php if (!empty($entity->registration_no)) { ?>
+                                 <?php if (!empty($entity && $entity->registration_no)) { ?>
                                     <b>Registration No./CIN : </b>
                                     <?= $entity->registration_no ?><br>
                                  <?php } ?>
@@ -137,14 +137,14 @@ use yii\widgets\DetailView;
                            <tr>
                               <td colspan="2"
                                  style="margin: 0;font-size: 18px; color: #000; text-align: left; padding: 3px 0;">
-                                 <?php if (!empty($client->tax_no)) { ?>
+                                 <?php if (!empty($client && $client->tax_no)) { ?>
                                     <b> Tax No./GST : </b>
                                     <?= $client->tax_no ?>
                                  <?php } ?>
                               </td>
                               <td colspan="3"
                                  style="text-align: right; margin: 0;font-size: 18px; color: #000; padding: 8px 0;">
-                                 <?php if (!empty($entity->gst)) { ?>
+                                 <?php if (!empty($entity && $entity->gst)) { ?>
                                     <b>Tax No./GST : </b>
                                     <?= $entity->gst ?><br>
                                  <?php } ?>
@@ -376,9 +376,15 @@ use yii\widgets\DetailView;
                      <td style="padding:20px 10px 10px; " colspan="5">
                         <table style="width: 100%; border-bottom: 1px solid #ebebeb;">
                            <tr>
-                              <td style="padding:0 0 10px;width:45%;text-align:left" >
+                              <?php if($model->company && $model->company == 'ToXSL') {?>
+                              <td style="padding:0 0 10px;width:50%;text-align:left"  colspan="5" >
                                  <img src="<?= $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="logo">
                               </td>
+                              <?php } else if($model->company && $model->company == 'OZVID') {?>
+                               <td style="padding:0 0 10px;width:50%;text-align:left"  colspan="5" >
+                                 <img src="<?= $this->theme->getUrl('img/pdf-img/ozvid_logo.png')?>" alt="logo">
+                              </td>
+                              <?php }?>
                            </tr>
                         </table>
                      </td>
@@ -432,6 +438,7 @@ use yii\widgets\DetailView;
         foreach ($payment->transaction_type_id as $key => $value) {
             if ($value == Payment::TYPE_ONLINE_UPWORK) {
                 ?>
+                <?php if($entity) {?>
                               <tr>
                                  <td style="border: 1px solid #ebebeb; padding: 10px 0 20px;">
                                     <table style="width: 100%; border-spacing: 0; ">
@@ -447,11 +454,7 @@ use yii\widgets\DetailView;
                                      <?php
                 echo '<hr>';
                 $link = $model->getAbsoluteUrl('pay');
-                $link1 = Url::to([$entity->website . '/paypal/transaction/add',
-                            'a' => $model->amount,
-                            'c' => $model->currency,
-                            'd' => $model . ''
-       ],true); ?>
+                $link1 = $entity->website . '/paypal/transaction/add?a='.$model->amount.'&c='. $model->currency.'&d='. $model . ''; ?>
                 <a href="<?= $link1 ?>"><?= $link?></a>                <br>
                 <br>
                <?php echo '<barcode code="' . $link1 . '" size="1.0" type="QR" error="M" class="barcode" />'; ?>
@@ -460,6 +463,7 @@ use yii\widgets\DetailView;
                                     </table>
                                  </td>
                               </tr>
+                              <?php } ?>
                               
                               <?php } else if ($value == Payment::TYPE_WIRETRANSFER) {
                                 $banksQuery = $model->company->getBanks()->andWhere([
