@@ -87,34 +87,6 @@ if (User::hasRankGreaterThan('1000') && ! User::isAdmin()) {
 }
 ?>
 	</div>
-			<script> 
-$('#bulk_delete_team-grid').click(function(e) {
-	e.preventDefault();
-	 var keys = $('#team-grid-view').yiiGridView('getSelectedRows');
-
-	 if ( keys != '' ) {
-		var ok = confirm("Do you really want to delete these items?");
-
-		if( ok ) {
-			$.ajax({
-				url  : '<?php echo Url::toRoute(['team/mass','action'=>'delete','model'=>get_class($searchModel)])?>', 
-				type : "POST",
-				data : {
-					ids : keys,
-				},
-				success : function( response ) {
-					if ( response.status == "OK" ) {
-						 $.pjax.reload({container: '#team-pjax-grid'});
-					}
-				}
-		     });
-		}
-	 } else {
-		alert('Please select items to delete');
-	 }
-});
-
-</script>
 		</div>
 	</div>
 <?= TodoFormListWidget::widget(['page' => 5]); ?>

@@ -89,10 +89,15 @@ use app\modules\videocall\models\Session;
 			<div class="col-md-6">
 				<div class="row">
 					<div class="col-md-12 text-right"><?php
-   /* echo VideoCall::widget([
-        'model' => $model,
-        'type' => Session::TYPE_PROJECT
-    ])*/?></div>
+    $class_name = 'app\modules\videocall\widgets\VideoCall';
+    if (class_exists($class_name) && (User::hasRankGreaterThan(9000))) {
+
+        echo VideoCall::widget([
+            'model' => $model,
+            'type' => Session::TYPE_PROJECT
+        ]);
+    }
+    ?></div>
 				</div>
 			 
 		 <?php
