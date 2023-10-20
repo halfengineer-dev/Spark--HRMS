@@ -889,7 +889,7 @@ class Task extends \app\components\TActiveRecord
                     break;
                 case self::STATE_UNDERREVIEW:
                     if ($this->project->git_enabled && $this->git_commit_required) {
-                        if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRank(1000))) {
+                        if (! $this->hasCommit() && ! (Yii::$app->user->identity->hasRank(9000))) {
                             $this->addError('state_id', 'You cannot mark the task under-review as there is no commit on the task.');
                             return false;
                         }
@@ -1228,6 +1228,9 @@ class Task extends \app\components\TActiveRecord
                 $html .= '<li title="' . $task->title . '">';
                 if ($task->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
+                }
+                if ($task->priority_id == self::PRIORITY_HIGH || $task->priority_id == self::PRIORITY_CRITICAL) {
+                    $html .= '<span class="badge badge-primary"> ' . $task->priority . ' </span> ';
                 }
                 $date = date('Y-m-d', strtotime($task->planned_end_date));
                 $html .= $task->linkify(null, $absolute) . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' . $task->getStateBadge() . $badge;

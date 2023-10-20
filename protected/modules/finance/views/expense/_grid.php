@@ -39,6 +39,14 @@ use app\models\File;
                     return $data->amount;
                 }
             ],
+            [
+                'attribute' => 'currency',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel : null,
+                'value' => function ($data) {
+                    return $data->currency;
+                }
+            ],
             'day:date',
             'due_date:date',
             'invoice_no',

@@ -62,7 +62,7 @@ echo $form->field($model, 'date')->widget(\kartik\datetime\DateTimePicker::class
     'pluginOptions' => [
         'autoclose' => true,
         'todayBtn' => true,
-        'startDate' => date('Y-m-d'),
+        'startDate' => date('Y-m-d H:i:s'),
         'endDate' => date('Y-m-d', strtotime('+60 days')),
         'todayHighlight' => true
     ]
