@@ -30,7 +30,7 @@
                   <td style="width: 100%; padding:0 0 20px; " colspan="5">
                      <table style="width: 100%; border-spacing: 0; border-bottom: 1px solid #ebebeb; ">
                         <tr>
-                           <?php if($model->company == 'ToXSL') {?>
+                           <?php if($model->company && $model->company == 'ToXSL') {?>
                               <td style="padding:0 0 10px;width:50%;text-align:left"  colspan="5" >
                                  <img src="<?= $this->theme->getUrl('img/pdf-img/toxsl_logo.svg')?>" alt="logo">
                               </td>
@@ -73,7 +73,7 @@
                               <h5 style="font-size: 25px; margin: 0; color: #000; "><?= $client->name;?></h5>
                            </td>
                            <td colspan="2" style="text-align: right; padding: 3px 0;">
-                              <p style="color: #000; margin: 0; font-weight: 600; font-size:18px;"><?php echo $model->company->legal_name?></p>
+                              <p style="color: #000; margin: 0; font-weight: 600; font-size:18px;"><?php echo ($model->company && $model->company->legal_name) ? $model->company->legal_name : ''?></p>
                            </td>
                         </tr>
                         <tr>
@@ -81,7 +81,7 @@
                               <p style="margin: 0;font-size:18px; color: #000;"><b><?= $client->company_name;?></b></p>
                            </td>
                            <td colspan="2" style="text-align: right; padding: 3px 0;" rowspan="3">
-                              <p style="color: #000; margin: 0; font-weight: 400; font-size:18px;"><?php echo $model->company->address?>
+                              <p style="color: #000; margin: 0; font-weight: 400; font-size:18px;"><?php echo ($model->company && $model->company->address) ? $model->company->address : ''?>
                               </p>
                            </td>
                         </tr>
