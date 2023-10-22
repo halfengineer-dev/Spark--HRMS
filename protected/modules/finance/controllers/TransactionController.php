@@ -201,7 +201,7 @@ class TransactionController extends TController
         $model->remarks = $old->remarks;
 
         $model->type_id = $old->type_id;
-        
+
         $model->bank_id = $old->bank_id;
 
         $post = \yii::$app->request->post();
@@ -270,11 +270,14 @@ class TransactionController extends TController
             'state_id' => Transaction::STATE_NEW
         ]);
 
+        $count = 0;
         foreach ($query->each() as $model) {
             $model->state_id = Transaction::STATE_APPROVED;
-            $model->save();
+            if ($model->save()) {
+                $count ++;
+            }
         }
-        \Yii::$app->session->setFlash('success', 'Transactions Approved : ' . $query->count());
+        \Yii::$app->session->setFlash('success', 'Transactions Approved : ' . $count);
         return $this->redirect([
             'index'
         ]);
