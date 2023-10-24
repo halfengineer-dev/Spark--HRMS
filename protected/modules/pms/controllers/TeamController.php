@@ -313,11 +313,14 @@ class TeamController extends TController
         $dataProvider->pagination = false;
         $usersQuery = Yii::$app->user->identity->type->getUserIds();
         $workTimeQuery = Task::getMy($usersQuery);
+        
         $workTimeQuery->andWhere([
             '<=',
             'DATE(planned_start_date)',
             date('Y-m-d')
-        ]);
+        ])->orderBy('priority_id desc'); 
+        
+        
         $requestQuery = Request::getMy($usersQuery);
         $requestQuery->andWhere([
             '<=',

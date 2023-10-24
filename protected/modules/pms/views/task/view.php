@@ -4,6 +4,8 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\pms\models\Project;
 use app\modules\pms\widgets\Release;
 use app\modules\pms\widgets\TimerWidget;
+use app\modules\tails\models\Request;
+use app\modules\tails\widgets\TailsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
@@ -67,8 +69,18 @@ $this->params['breadcrumbs'][] = (string) $model;
 						<p> <?php  echo HtmlPurifier::process($model->description);?></p>
 					</div>
 				</div>
-
 				<div class="col-sm-6">
+				<?php
+
+    $class_name = 'app\modules\tails\widgets\TailsWidget';
+    if (class_exists($class_name)) {
+        ?>
+						<div class="col-md-12 text-right mb-1">
+				
+				<?= TailsWidget::widget(['model' => $model,'type' => Request::TYPE_CODING ])?>
+				
+				       </div>
+					<?php }?>
     <?php
 
     echo \app\components\TDetailView::widget([

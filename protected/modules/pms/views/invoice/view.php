@@ -1,8 +1,10 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\company\models\Bank;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use app\modules\pms\models\Payment;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Invoice */
 
@@ -106,7 +108,7 @@ echo UserAction::widget([
 </div>
 	<div class="card">
 		<div class="card-body">
-
+<?php if($model->company && $model->company->entities) {?>
 			<b>1. Online/Paypal:</b>
 			<p
 				style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; text-align: left;">
@@ -124,6 +126,31 @@ echo UserAction::widget([
 
         echo '<hr>';
         ?></p>
+			<b>2. Paypal/Payoneer</b>
+        <?php
+        $banksQuery = $model->company->getBanks()->andWhere([
+            'state_id' => Bank::STATE_ACTIVE,
+            'type_id' => Bank::TYPE_ACH
+        ]);
+        
+        foreach ($banksQuery->each() as $bank) {
+            echo $bank->getPaymentMethodData($bank, Payment::TYPE_PAYPAL_PAYONEER);
+        }
+        ?>
+        <hr>
+        <b>3. WireTransfer/ACH/NEFT</b>
+        <?php
+        $banksQuery = $model->company->getBanks()->andWhere([
+            'state_id' => Bank::STATE_ACTIVE,
+            'type_id' => Bank::TYPE_WIRE
+        ]);
+        
+        foreach ($banksQuery->each() as $bank) {
+            echo $bank->getPaymentMethodData($bank, Payment::TYPE_WIRETRANSFER);
+        }
+        ?>
+         <hr>
+         <?php } ?>
 		</div>
 	</div>
 
