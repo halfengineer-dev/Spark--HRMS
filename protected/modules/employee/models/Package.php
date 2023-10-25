@@ -57,7 +57,7 @@ class Package extends \app\components\TActiveRecord
 {
 
     public $total;
-    
+
     const TYPE_OFFERED = 0;
 
     const TYPE_APPRAISAL = 1;
@@ -359,7 +359,7 @@ class Package extends \app\components\TActiveRecord
             'pt' => Yii::t('app', 'Professional Tax'),
             'designation_id' => Yii::t('app', 'Designation'),
             'gratuity' => Yii::t('app', 'Gratuity'),
-            'night_shift_allowance' => \Yii::t('app','Night Shift Allowance'),
+            'night_shift_allowance' => \Yii::t('app', 'Night Shift Allowance'),
             'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'employee_id' => Yii::t('app', 'Employee'),
@@ -762,7 +762,7 @@ class Package extends \app\components\TActiveRecord
         }
     }
 
-    public function calculateSalary()
+    public function calculateSalary($pf = false)
     {
         $this->calculateBasic();
 
@@ -795,23 +795,30 @@ class Package extends \app\components\TActiveRecord
             $this->insurance = 400;
             $this->pt = 200;
             if ($this->basic <= 15000) {
-                $this->employer_pf = floor($this->basic * 12 / 100);
-                $this->pf = floor($this->basic * 13 / 100);
+                
+                $this->employer_pf = floor($this->basic * 13 / 100);
+                $this->pf = floor($this->basic * 12 / 100);
                 
                 $this->esi = floor($this->gross * 0.75 / 100);
                 $this->employer_esi = floor($this->gross * 3.25 / 100);
-
+                
                 $this->insurance = 0;
                 $this->pt = 0;
             }
-
+            
             if ($this->basic >= 15001 && $this->basic <= 21000) {
 
                 $this->employer_esi = floor($this->gross * 3.25 / 100);
                 $this->esi = floor($this->gross * 0.75 / 100);
-
+                
                 $this->insurance = 0;
                 $this->pt = 0;
+            }
+            
+            if ($pf && $this->basic > 15000)
+            {
+                $this->employer_pf = floor(13 / 100 * 15000);
+                $this->pf = floor(12 / 100 * 15000);
             }
         }
 

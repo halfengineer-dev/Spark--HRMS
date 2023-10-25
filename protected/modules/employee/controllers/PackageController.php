@@ -682,7 +682,7 @@ class PackageController extends TController
 
         $model->stipend = $stipend;
         
-        $model->calculateSalary();
+        $model->calculateSalary($pf);
         $response['data'] = $model->asJson();
 
         $response['status'] = '200';
