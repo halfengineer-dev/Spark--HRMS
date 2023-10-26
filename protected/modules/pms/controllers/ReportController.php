@@ -903,7 +903,8 @@ class ReportController extends TController
         $series = [];
 
         $states = [
-            Invoice::STATE_SUBMITTED
+            Invoice::STATE_SUBMITTED,
+            Invoice::STATE_PAID
         ];
         
         foreach ($pcs->each() as $pc) {
