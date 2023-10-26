@@ -31,7 +31,7 @@ use app\modules\pms\models\Invoice;
             'id',
             [
 
-                'attribute' => 'amount',
+                'attribute' => 'amountCurrency',
                 'format' => 'raw',
                 'footer' => Invoice::getTotalAmount($dataProvider->query)
             ],
@@ -69,7 +69,7 @@ use app\modules\pms\models\Invoice;
                     return $data->getRelatedDataLink('project_id');
                 }
             ],
-            [
+            /* [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',
                 'value' => function ($data) {
@@ -77,7 +77,6 @@ use app\modules\pms\models\Invoice;
                 },
                 'visible' => User::hasRankGreaterThan(9000)
             ],
-            /* 'milestone_id',*/
             [
                 'attribute' => 'client_id',
                 'format' => 'raw',
@@ -85,9 +84,9 @@ use app\modules\pms\models\Invoice;
                     return $data->getRelatedDataLink('client_id');
                 },
                 'visible' => User::hasRankGreaterThan(10000)
-            ],
-            /* 'company_id',*/
-             'created_on:datetime',
+            ],*/
+             'company_id',
+            'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
