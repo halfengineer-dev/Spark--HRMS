@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 </head>
 <body>
-	<h3 style="text-align: center">Responsibility Letter</h3>
+	<h2 style="text-align: center">Responsibility Letter</h2>
 	  <?php
 foreach ($models as $model) {
     ?>
@@ -79,6 +79,10 @@ foreach ($models as $model) {
 	<br>
 	<br>
 	<br>
+	<br>
+	<br>
+	<br>
+	
 	<table width="100%">
 
 		<tr>

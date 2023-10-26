@@ -65,17 +65,17 @@ class Investment extends InvestmentModel
                     'previous_pt',
                     'previous_tds',
                     'income_from_other_source',
-                    'employee_id',
                     'type_id',
-                    'state_id',
-                    'created_by_id'
+                    'state_id'
                 ],
                 'integer'
             ],
             [
                 [
+                    'employee_id',
                     'created_on',
-                    'year'
+                    'year',
+                    'created_by_id'
                 ],
                 'safe'
             ]
@@ -106,7 +106,9 @@ class Investment extends InvestmentModel
      */
     public function search($params)
     {
-        $query = InvestmentModel::find();
+        $query = InvestmentModel::find()->alias('i')
+            ->joinWith('createdBy as c')
+            ->joinWith('employee as e');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -122,54 +124,62 @@ class Investment extends InvestmentModel
         }
 
         $query->andFilterWhere([
-            'scheme_type_id' => $this->scheme_type_id,
-            'total_house_rent' => $this->total_house_rent,
-            'lta_total' => $this->lta_total,
-            'housing_loan_interest' => $this->housing_loan_interest,
-            'lic' => $this->lic,
-            'pf' => $this->pf,
-            'ppf' => $this->ppf,
-            'vpf' => $this->vpf,
-            'nsc' => $this->nsc,
-            'ulip' => $this->ulip,
-            'elss' => $this->elss,
-            'tution_fees' => $this->tution_fees,
-            'housing_loan_repayment' => $this->housing_loan_repayment,
-            'stamp_duty' => $this->stamp_duty,
-            'infrastructure_bonds' => $this->infrastructure_bonds,
-            'bank_fixed_deposit' => $this->bank_fixed_deposit,
-            'post_office_deposit' => $this->post_office_deposit,
-            'senior_citizen_savings' => $this->senior_citizen_savings,
-            'sukanya_scheme' => $this->sukanya_scheme,
-            'others' => $this->others,
-            'pension_funds' => $this->pension_funds,
-            'central_gov_pension_scheme' => $this->central_gov_pension_scheme,
-            'national_pension_scheme' => $this->national_pension_scheme,
-            'medical_individual' => $this->medical_individual,
-            'medical_parents' => $this->medical_parents,
-            'health_check_up' => $this->health_check_up,
-            'interest_on_loan' => $this->interest_on_loan,
-            'deduction_on_deposits' => $this->deduction_on_deposits,
-            'other_deductions' => $this->other_deductions,
-            'previous_income' => $this->previous_income,
-            'previous_pf' => $this->previous_pf,
-            'previous_pt' => $this->previous_pt,
-            'previous_tds' => $this->previous_tds,
-            'income_from_other_source' => $this->income_from_other_source,
-            'employee_id' => $this->employee_id,
-            'type_id' => $this->type_id,
-            'state_id' => $this->state_id,
-            'created_by_id' => $this->created_by_id
+            'i.scheme_type_id' => $this->scheme_type_id,
+            'i.total_house_rent' => $this->total_house_rent,
+            'i.lta_total' => $this->lta_total,
+            'i.housing_loan_interest' => $this->housing_loan_interest,
+            'i.lic' => $this->lic,
+            'i.pf' => $this->pf,
+            'i.ppf' => $this->ppf,
+            'i.vpf' => $this->vpf,
+            'i.nsc' => $this->nsc,
+            'i.ulip' => $this->ulip,
+            'i.elss' => $this->elss,
+            'i.tution_fees' => $this->tution_fees,
+            'i.housing_loan_repayment' => $this->housing_loan_repayment,
+            'i.stamp_duty' => $this->stamp_duty,
+            'i.infrastructure_bonds' => $this->infrastructure_bonds,
+            'i.bank_fixed_deposit' => $this->bank_fixed_deposit,
+            'i.post_office_deposit' => $this->post_office_deposit,
+            'i.senior_citizen_savings' => $this->senior_citizen_savings,
+            'i.sukanya_scheme' => $this->sukanya_scheme,
+            'i.others' => $this->others,
+            'i.pension_funds' => $this->pension_funds,
+            'i.central_gov_pension_scheme' => $this->central_gov_pension_scheme,
+            'i.national_pension_scheme' => $this->national_pension_scheme,
+            'i.medical_individual' => $this->medical_individual,
+            'i.medical_parents' => $this->medical_parents,
+            'i.health_check_up' => $this->health_check_up,
+            'i.interest_on_loan' => $this->interest_on_loan,
+            'i.deduction_on_deposits' => $this->deduction_on_deposits,
+            'i.other_deductions' => $this->other_deductions,
+            'i.previous_income' => $this->previous_income,
+            'i.previous_pf' => $this->previous_pf,
+            'i.previous_pt' => $this->previous_pt,
+            'i.previous_tds' => $this->previous_tds,
+            'i.income_from_other_source' => $this->income_from_other_source,
+            'i.type_id' => $this->type_id
         ]);
 
         $query->andFilterWhere([
             'like',
-            'id',
+            'i.id',
             $this->id
-        ])->andFilterWhere([
+        ])
+            ->andFilterWhere([
             'like',
-            'created_on',
+            'i.created_on',
             $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'e.full_name',
+            $this->employee_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'c.full_name',
+            $this->created_by_id
         ]);
 
         return $dataProvider;

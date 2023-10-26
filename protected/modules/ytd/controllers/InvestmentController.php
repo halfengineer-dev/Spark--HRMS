@@ -106,7 +106,7 @@ class InvestmentController extends TController
         $searchModel = new InvestmentSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
-            'employee_id' => User::getCurrentUser()
+            'e.employee_id' => User::getCurrentUser()
         ]);
         $this->updateMenuItems();
         return $this->render('index', [

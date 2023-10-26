@@ -194,8 +194,8 @@ class ProfileController extends TController
             'format' => 'A4-P',
             'margin_left' => 20,
             'margin_right' => 20,
-            'margin_top' => 25,
-            'margin_bottom' => 25,
+            'margin_top' => 10,
+            'margin_bottom' => 10,
             'margin_header' => 0,
             'margin_footer' => 0
         ]);
