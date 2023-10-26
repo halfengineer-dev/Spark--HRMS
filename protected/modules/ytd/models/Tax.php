@@ -829,9 +829,11 @@ class Tax extends \app\components\TActiveRecord
     {
         $query = SalarySheet::find()->where([
             'employee_id' => $this->employee_id
-        ])->andWhere([
+        ])
+            ->andWhere([
             'month' => $month_id
-        ]);
+        ])
+            ->orderBy('id desc');
         return $query->one();
     }
 
@@ -850,9 +852,11 @@ class Tax extends \app\components\TActiveRecord
             $months[] = $date->format('Y-m');
         }
 
-        /*if ($month_id) {
-            return array_search($month_id, $months);
-        } */
+        /*
+         * if ($month_id) {
+         * return array_search($month_id, $months);
+         * }
+         */
 
         return $months;
     }
