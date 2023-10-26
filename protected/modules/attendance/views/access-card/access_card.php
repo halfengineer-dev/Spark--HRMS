@@ -8,6 +8,7 @@ use yii\helpers\Html;
 <meta charset="UTF-8">
 </head>
 <body>
+<?php $contact = ($model->company  && $model->company->contact) ? $model->company->contact : ''?>
 	<table style="margin: auto; text-align: center">
 		<tr>
 
@@ -53,7 +54,9 @@ use yii\helpers\Html;
 					</tr>
 					<tr>
 						<td colspan="2" style="text-align: center; font-size: 12px;">C-127,
-							Phase 8, Industrial Area, Sector 72, Mohali, Punjab</td>
+							Phase 8, Industrial Area, Sector 72, Mohali, Punjab <br>
+							Contact No.: <?= $contact ? $contact->landline_no : ''?> , <?= $contact ? $contact->mobile_no : ''?>
+							</td>
 					</tr>
 					<tr>
 						<td colspan="2"
