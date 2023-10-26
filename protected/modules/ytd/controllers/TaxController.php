@@ -138,7 +138,7 @@ class TaxController extends TController
             // $columns['month'] = $key;
             $last_package = $model->getPaidSalaries();
             $salary_sheet = $model->getEmployeeSalaryPackage($month);
-            $columns['gross'] = $salary_sheet ? Tax::getSalaryGross($salary_sheet) : ($last_package['last_salary_month'] < $key ? $package->gross : 0);
+            $columns['gross'] = $salary_sheet ? Tax::getSalaryGross($salary_sheet) : ($last_package['last_salary_month'] < $month ? $package->gross : 0);
             $columns['in_hand'] = ($salary_sheet) ? $salary_sheet->in_hand : ($last_package['last_salary_month'] < $month ? $package->in_hand : 0);
             $columns['deductions'] = ($salary_sheet) ? ($salary_sheet->pt + $salary_sheet->insurance) : ($last_package['last_salary_month'] < $month ? ($package->pt + $package->insurance) : 0);
             $columns['tax'] = $model->getTaxValue($key);
