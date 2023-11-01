@@ -807,12 +807,12 @@ class Record extends \app\components\TActiveRecord
             $attendance->total_time = 0;
 
             $attendance->state_id = self::STATE_PRESENT;
-            $attendance->work_type_id = self::TYPE_WFH;
+            $attendance->work_type_id = self::TYPE_WFO;
             $attendance->save();
         }
         if ($attendance->state_id == Record::STATE_ABSENT) {
             $attendance->state_id = Record::STATE_PRESENT; // temporary show
-            $attendance->work_type_id = self::TYPE_WFH;
+            $attendance->work_type_id = self::TYPE_WFO;
             $attendance->save();
         }
     }
