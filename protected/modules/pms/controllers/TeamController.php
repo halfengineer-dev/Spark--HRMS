@@ -260,17 +260,9 @@ class TeamController extends TController
             ->select('u.id')
             ->column();
         $workTimeQuery = Task::getMy($usersQuery);
-        $workTimeQuery->andWhere([
-            '<=',
-            'DATE(planned_start_date)',
-            date('Y-m-d')
-        ]);
+        
         $requestQuery = Request::getMy($usersQuery);
-        $requestQuery->andWhere([
-            '<=',
-            'DATE(planned_start_date)',
-            date('Y-m-d')
-        ]);
+       
         $total_time = $workTimeQuery->sum('estimated_time');
         $total_time += $requestQuery->sum('estimated_time');
         return $this->render('todo', [
@@ -293,12 +285,6 @@ class TeamController extends TController
             ]);
         } else {
 
-            $dataProvider->query->andWhere([
-                'in',
-                'u.type_id',
-                Yii::$app->user->identity->type->getSubDepartmentsIds()
-            ]);
-
             $dataProvider->query->joinWith('role as r');
             $dataProvider->query->andWhere([
                 'not in',
@@ -311,21 +297,15 @@ class TeamController extends TController
         }
 
         $dataProvider->pagination = false;
-        $usersQuery = Yii::$app->user->identity->type->getUserIds();
-        $workTimeQuery = Task::getMy($usersQuery);
-        
-        $workTimeQuery->andWhere([
-            '<=',
-            'DATE(planned_start_date)',
-            date('Y-m-d')
-        ])->orderBy('priority_id desc'); 
-        
-        
-        $requestQuery = Request::getMy($usersQuery);
-        $requestQuery->andWhere([
-            '<=',
-            'DATE(planned_start_date)',
-            date('Y-m-d')
+        $workTimeQuery = Task::getMy($dataProvider->query);
+        $workTimeQuery->orderBy([
+            'planned_end_date' => SORT_ASC,
+            'priority_id' => SORT_DESC
+        ]);
+
+        $requestQuery = Request::getMy($dataProvider->query);
+        $requestQuery->orderBy([
+            'created_on' => SORT_ASC
         ]);
         $total_time = $workTimeQuery->sum('estimated_time');
         $total_time += $requestQuery->sum('estimated_time');
@@ -347,16 +327,13 @@ class TeamController extends TController
         ]);
 
         $workTimeQuery = Task::getMy($user_id);
-        $workTimeQuery->andWhere([
-            '<=',
-            'DATE(planned_start_date)',
-            date('Y-m-d')
+        $workTimeQuery->orderBy([
+            'planned_end_date' => SORT_ASC,
+            'priority_id' => SORT_DESC
         ]);
         $requestQuery = Request::getMy($user_id);
-        $requestQuery->andWhere([
-            '<=',
-            'DATE(planned_start_date)',
-            date('Y-m-d')
+        $requestQuery->orderBy([
+            'created_on' => SORT_ASC
         ]);
         $total_time = $workTimeQuery->sum('estimated_time');
         $total_time += $requestQuery->sum('estimated_time');

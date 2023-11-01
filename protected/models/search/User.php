@@ -110,7 +110,7 @@ class User extends UserModel
             'u.tos' => $this->tos,
             'u.role_id' => $this->role_id,
             'u.state_id' => $this->state_id,
-            'u.type_id' => $this->type_id,
+            // 'u.type_id' => $this->type_id,
             'u.last_visit_time' => $this->last_visit_time,
             'u.last_action_time' => $this->last_action_time,
             'u.last_password_change' => $this->last_password_change,
@@ -118,6 +118,13 @@ class User extends UserModel
             // 'u.updated_on' => $this->updated_on,
             'u.created_by_id' => $this->created_by_id
         ]);
+        if (isset($this->type_id)) {
+            $query->andWhere([
+                'in',
+                'u.type_id',
+                $this->type->getSubDepartmentsIds()
+            ]);
+        }
 
         $query->andFilterWhere([
             'like',
