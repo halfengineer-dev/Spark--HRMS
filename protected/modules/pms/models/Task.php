@@ -1238,7 +1238,7 @@ class Task extends \app\components\TActiveRecord
                 if ($task->priority_id == self::PRIORITY_HIGH || $task->priority_id == self::PRIORITY_CRITICAL) {
                     $html .= '<span class="badge badge-primary"> ' . $task->priority . ' </span> ';
                 }
-                $date = date('Y-m-d', strtotime($task->planned_end_date));
+                $date = date('Y-m-d', strtotime($task->planned_end_date ?? date('Y-m-d')));
                 $html .= $task->linkify(null, $absolute) . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' . $task->getStateBadge() . $badge;
                 $html .= '</li>';
             }
