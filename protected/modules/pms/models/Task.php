@@ -1214,16 +1214,18 @@ class Task extends \app\components\TActiveRecord
     public static function getMyTasksFormatted($user_id, $absolute = false)
     {
         $data = self::getMy($user_id);
-        $data->andWhere([
-            '<=',
-            'DATE(planned_start_date)',
-            date('Y-m-d')
-        ]);
-       $data->orderBy([
+        // $data->andWhere([
+        // '<=',
+        // 'DATE(planned_start_date)',
+        // date('Y-m-d')
+        // ]);
+        $data->orderBy([
             'planned_end_date' => SORT_ASC,
             'priority_id' => SORT_DESC
-        ]);  
-        
+        ]);
+
+        $data->limit(30);
+
         $html = '';
         if ($data->count()) {
             $html .= '<ul>';
