@@ -432,7 +432,7 @@ class Feed extends TActiveRecord
 
             $query->where([
                 'created_by_id' => \Yii::$app->user->id
-            ])->orWhere([
+            ])->andWhere([
                 'in',
                 'project_id',
 

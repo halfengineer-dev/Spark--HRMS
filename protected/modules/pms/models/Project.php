@@ -2699,7 +2699,7 @@ class Project extends \app\components\TActiveRecord
 
             $query->where([
                 'created_by_id' => \Yii::$app->user->id
-            ])->orWhere([
+            ])->andWhere([
                 'not in',
                 'model_type',
                 [

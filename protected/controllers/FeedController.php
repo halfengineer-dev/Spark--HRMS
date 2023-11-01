@@ -250,8 +250,10 @@ class FeedController extends TController
         $query = Feed::find()->cache();
 
         if (! User::hasRankGreaterThan(9000)) {
-
             $query->where([
+                'created_by_id' => \Yii::$app->user->id
+            ]);
+            $query->andWhere([
                 'not in',
                 'model_type',
                 [
