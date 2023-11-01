@@ -58,31 +58,33 @@ $form = TActiveForm::begin([
 		<?php echo $form->field($model, 'git_commit_required')->checkbox()?>
 	</div>
 	<div class="col-md-3">
-   
+   	<?php if($model->isNewRecord || User::hasRankGreaterThan(9000)){?>
              <?php
-            echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
-                'options' => [
-                    'class' => 'form-control'
-                ],
-                'clientOptions' => [
-                    'minDate' => date('Y-m-d'),
-                    'changeMonth' => true,
-                    'changeYear' => true
-                ]
-            ])?>
+        echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
+            'options' => [
+                'class' => 'form-control'
+            ],
+            'clientOptions' => [
+                'minDate' => date('Y-m-d'),
+                'changeMonth' => true,
+                'changeYear' => true
+            ]
+        ])?>
+
 
              <?php
-            echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
+        echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
 
-                'options' => [
-                    'class' => 'form-control'
-                ],
-                'clientOptions' => [
-                    'minDate' => date('Y-m-d'),
-                    'changeMonth' => true,
-                    'changeYear' => true
-                ]
-            ])?>
+            'options' => [
+                'class' => 'form-control'
+            ],
+            'clientOptions' => [
+                'minDate' => date('Y-m-d'),
+                'changeMonth' => true,
+                'changeYear' => true
+            ]
+        ])?>
+            <?php }?>
                   <?php
                 echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
                     'options' => [
