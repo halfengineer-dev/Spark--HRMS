@@ -1219,8 +1219,11 @@ class Task extends \app\components\TActiveRecord
             'DATE(planned_start_date)',
             date('Y-m-d')
         ]);
-        $data->orderBy('planned_end_date ASC');
-        $data->orderBy('priority_id desc');  
+       $data->orderBy([
+            'planned_end_date' => SORT_ASC,
+            'priority_id' => SORT_DESC
+        ]);  
+        
         $html = '';
         if ($data->count()) {
             $html .= '<ul>';
