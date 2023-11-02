@@ -297,13 +297,14 @@ class TeamController extends TController
         }
 
         $dataProvider->pagination = false;
-        $workTimeQuery = Task::getMy($dataProvider->query);
+        $usersQuery = Yii::$app->user->identity->type->getUserIds();  
+        $workTimeQuery = Task::getMy($usersQuery);
         $workTimeQuery->orderBy([
             'planned_end_date' => SORT_ASC,
             'priority_id' => SORT_DESC
         ]);
 
-        $requestQuery = Request::getMy($dataProvider->query);
+        $requestQuery = Request::getMy($usersQuery);
         $requestQuery->orderBy([
             'created_on' => SORT_ASC
         ]);
