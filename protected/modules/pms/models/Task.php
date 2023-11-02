@@ -1252,7 +1252,7 @@ class Task extends \app\components\TActiveRecord
         $testsCount = $request->count();
 
         if ($testsCount) {
-            $html .= '<h4> Test Requests [' . $testsCount . '][' . \Yii::$app->formatter->asHours($request->sum('estimated_time')) . '] </h4>';
+            $html .= '<h4> Test Requests [ ' . $testsCount . ' ][ ' . \Yii::$app->formatter->asHours($request->sum('estimated_time')) . ' ] </h4>';
             $html .= '<ol>';
             foreach ($request->each() as $request) {
                 $badge = $request->getTimerStatus();
