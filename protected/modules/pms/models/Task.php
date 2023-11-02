@@ -1224,49 +1224,47 @@ class Task extends \app\components\TActiveRecord
             'priority_id' => SORT_DESC
         ]);
 
-        $data->limit(30);
-
+        // $data->limit(30);
+        $tasksCount = $data->count();
         $html = '';
-        if ($data->count()) {
-            $html .= '<ul>';
+        if ($tasksCount) {
+
+            $html .= '<h4> Tasks [ ' . $tasksCount . ' ][ ' . \Yii::$app->formatter->asHours($data->sum('estimated_time')) . ' ] </h4>';
+            $html .= '<ol>';
             foreach ($data->each() as $task) {
                 $badge = $task->getTimerStatus();
-                $html .= '<li title="' . $task->title . '">';
+                $html .= '<li>';
                 if ($task->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
                 if ($task->priority_id == self::PRIORITY_HIGH || $task->priority_id == self::PRIORITY_CRITICAL) {
-                    $html .= '<span class="badge badge-primary"> ' . $task->priority . ' </span> ';
+                    $html .= '<span class="badge badge-warning"> ' . $task->priority . ' </span> ';
                 }
                 $date = date('Y-m-d', strtotime($task->planned_end_date ?? date('Y-m-d')));
                 $html .= $task->linkify(null, $absolute) . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' . $task->getStateBadge() . $badge;
                 $html .= '</li>';
             }
-            $html .= '</ul>';
-
-            $html = '<h4> Tasks [' . \Yii::$app->formatter->asHours($data->sum('estimated_time')) . '] </h4>' . $html;
+            $html .= '</ol>';
         }
         $request = Request::getMy($user_id);
-        $request->andWhere([
-            '<=',
-            'DATE(planned_start_date)',
-            date('Y-m-d')
-        ]);
+
         $request->orderBy('planned_end_date ASC');
-        if ($request->count()) {
-            $html .= '<h4> Test Requests [' . \Yii::$app->formatter->asHours($request->sum('estimated_time')) . '] </h4>';
-            $html .= '<ul>';
+        $testsCount = $request->count();
+
+        if ($testsCount) {
+            $html .= '<h4> Test Requests [' . $testsCount . '][' . \Yii::$app->formatter->asHours($request->sum('estimated_time')) . '] </h4>';
+            $html .= '<ol>';
             foreach ($request->each() as $request) {
                 $badge = $request->getTimerStatus();
                 $date = date('Y-m-d', strtotime($request->planned_end_date));
-                $html .= '<li title="' . $request->title . '">';
+                $html .= '<li>';
                 if ($request->isDelayed()) {
                     $html .= '<span class="badge badge-danger"> Delayed </span> ';
                 }
                 $html .= $request->linkify(null, $absolute) . ' - ' . $request->project . ' [' . $date . '] ' . ' ] ' . ' [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
                 $html .= '</li>';
             }
-            $html .= '</ul>';
+            $html .= '</ol>';
         }
 
         $html .= Ticket::getTodoTicket($user_id, $absolute);
