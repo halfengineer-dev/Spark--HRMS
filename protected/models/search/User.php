@@ -118,7 +118,7 @@ class User extends UserModel
             // 'u.updated_on' => $this->updated_on,
             'u.created_by_id' => $this->created_by_id
         ]);
-        if (isset($this->type_id)) {
+        if (isset($this->type_id) && is_numeric($this->type_id)) {
             $query->andWhere([
                 'in',
                 'u.type_id',
