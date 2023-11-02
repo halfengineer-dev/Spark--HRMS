@@ -284,7 +284,12 @@ class TeamController extends TController
                 'u.id' => $user
             ]);
         } else {
-
+            
+            $dataProvider->query->andWhere([
+                'in',
+                'u.type_id',
+                Yii::$app->user->identity->type->getSubDepartmentsIds()
+            ]);
             $dataProvider->query->joinWith('role as r');
             $dataProvider->query->andWhere([
                 'not in',
