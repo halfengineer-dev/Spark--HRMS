@@ -445,7 +445,7 @@ class Invoice extends \app\components\TActiveRecord
             'invoice_id' => 'id'
         ]);
     }
-    
+
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -1009,8 +1009,9 @@ class Invoice extends \app\components\TActiveRecord
                     'user_id' => $target_user->id,
                     'state_id' => Goal::STATE_DEFINED
                 ])->one();
-                self::log('Goal found : ' . $goal->id);
                 if ($goal) {
+
+                    self::log('Goal found : ' . $goal->id);
                     // checks if already target record created for this date
                     $record = Record::find()->where([
                         'user_id' => $target_user->id,
