@@ -253,16 +253,13 @@ class TeamController extends TController
             }
         }
 
-        $usersQuery = User::find()->alias('u')
-            ->where([
-            'u.state_id' => User::STATE_ACTIVE
-        ])
-            ->select('u.id')
-            ->column();
-        $workTimeQuery = Task::getMy($usersQuery);
-        
-        $requestQuery = Request::getMy($usersQuery);
-       
+        $usersQuery = clone $dataProvider->query;
+        $userListdata = $usersQuery->select('u.id')->column();
+
+        $workTimeQuery = Task::getMy($userListdata);
+
+        $requestQuery = Request::getMy($userListdata);
+
         $total_time = $workTimeQuery->sum('estimated_time');
         $total_time += $requestQuery->sum('estimated_time');
         return $this->render('todo', [
@@ -284,7 +281,7 @@ class TeamController extends TController
                 'u.id' => $user
             ]);
         } else {
-            
+
             $dataProvider->query->andWhere([
                 'in',
                 'u.type_id',
@@ -302,7 +299,7 @@ class TeamController extends TController
         }
 
         $dataProvider->pagination = false;
-        $usersQuery = Yii::$app->user->identity->type->getUserIds();  
+        $usersQuery = Yii::$app->user->identity->type->getUserIds();
         $workTimeQuery = Task::getMy($usersQuery);
         $workTimeQuery->orderBy([
             'planned_end_date' => SORT_ASC,
