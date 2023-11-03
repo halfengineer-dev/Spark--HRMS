@@ -9,7 +9,7 @@ use yii\helpers\HtmlPurifier;
  */
 ?>
 <section class="py-70">
-	<div class="container-fluid">
+	<div class="container-fluid  pt-50">
 		<div class="row">
 			<div class="col-md-12">
 				<h2 class="h1 bottomline">
@@ -17,23 +17,23 @@ use yii\helpers\HtmlPurifier;
 				</h2>
 			</div>
 		</div>
-		
+
 		<div class="row other-wrapper">
 			<div class="col-sm-12">
 				<?php
-				$about = Page::findActive()->andWhere([
-					'type_id' => Page::TYPE_TERMS_AND_CONDITION
-				])
-				->orderBy('id desc')
-				->one();
-				if ($about) {
-					echo HtmlPurifier::process($about->description);
-				} else {
-					echo "<div class='empty'><p>Info will be available soon</p></div>";
-				}
-				?>
+    $about = Page::findActive()->andWhere([
+        'type_id' => Page::TYPE_TERMS_AND_CONDITION
+    ])
+        ->orderBy('id desc')
+        ->one();
+    if ($about) {
+        echo HtmlPurifier::process($about->description);
+    } else {
+        echo "<div class='empty'><p>Info will be available soon</p></div>";
+    }
+    ?>
 			</div>
 		</div>
 	</div>
-	
+
 </section>

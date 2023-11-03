@@ -1,15 +1,8 @@
 <?php
 use app\components\TActiveForm;
-use yii\helpers\Html;
 use yii\helpers\Url;
-
-/* @var $this yii\web\View */
-/* @var $form yii\bootstrap\ActiveForm */
-/* @var $model \app\models\LoginForm */
-
-// $this->title = 'Sign In';
+use yii\helpers\Html;
 ?>
-
 <?php
 $fieldOptions1 = [
     'options' => [
@@ -36,88 +29,132 @@ if (Yii::$app->session->hasFlash('success')) :
 <?php endif;
 
 ?>
+<div class="login_wrapper">
+	<div class="container-fluid h-100 px-0">
+		<div class="row flex-lg-row flex-column-reverse main-height">
+			<div class="col-lg-6">
+				<div class="login-left px-md-4">
 
-<div class="row pt-5 pb-5">
-	<div class="col-md-12 col-lg-12 col-xl-10 offset-xl-1">
-		<div class="row justify-content-center">
-			<div class="col-md-7 col-lg-6 col-sm-12  order-lg-1 order-2">
-				<div class="login-bg">
-
-					<h2>
-						<span class="login-title">Welcome To</span> <br>All-In-One Project
-						Management Information System
-					</h2>
-					<div class="content-bottom">
-						<div class="content-bottom">
-							<h4>
+					<div class="inner-content">
+						<h2 class="title mb-4">
+							<span class="wel-title">Welcome To</span> <br>All-In-One Project
+							Management Information System
+						</h2>
+						<div class="bottom-content">
+							<div class="content-bottom">
 								<span class="icon-align"> <i class="fa fa-check"
-									aria-hidden="true"></i></span><span> How to Use </span>
-							</h4>
-							<p class="style">Use your login email and password.</p>
-						</div>
-						<div class="content-bottom">
-							<h4>
+									aria-hidden="true"></i></span>
+								<div class="right-cont">
+									<h4>How to Use</h4>
+									<p class="style">Use your login email and password.</p>
+								</div>
+							</div>
+							<div class="content-bottom">
 								<span class="icon-align"> <i class="fa fa-unlock-alt"
 									aria-hidden="true"></i>
-								</span><span> Suggestion </span>
-							</h4>
-							<p class="style"><?php  if(defined('ENABLE_LDAP')) {?>Your PC login username and password should work.<?php }?>  Make sure you have caps off. </p>
-						</div>
-						<div class="content-bottom">
-							<h4>
+								</span>
+								<div class="right-cont">
+									<h4>Suggestion</h4>
+									<p class="style">Your PC login username and password should
+										work. Make sure you have caps off.</p>
+								</div>
+							</div>
+							<div class="content-bottom">
 								<span class="icon-align"> <i class="fa fa-code-fork"
 									aria-hidden="true"></i>
-								</span> <span> Help </span>
-							</h4>
-							<p class="style">If you need any help, please contact support team. <?php  if(defined('ENABLE_LDAP')) {?>  You can try <a
-									href='http://192.168.10.24/help/content/more?id=8&title=promis'
-									target='_blank'>IT Help Page</a> .<?php }?></p>
+								</span>
+								<div class="right-cont">
+									<h4>Help</h4>
+									<p class="style">
+										If you need any help, please contact support team. You can try
+										<a href="" target="_blank">IT Help Page</a> .
+									</p>
+								</div>
+							</div>
 						</div>
+						<hr>
+						<ul class="login_left">
+
+							<li><a
+								href="<?php
+
+        echo Url::toRoute([
+            '/terms'
+        ])?>"> Terms of services</a></li>
+							<li><a
+								href="<?php
+
+        echo Url::toRoute([
+            '/about'
+        ])?>"> About Us</a></li>
+							<li><a
+								href="<?php
+
+        echo Url::toRoute([
+            '/privacy'
+        ])?>"> Privacy Policy</a></li>
+						</ul>
+						<ul class="social_left text-center">
+							<li><a href="<?=Yii::$app->params['twitter']?>" target="_blank"><i
+									class="fa fa-twitter"></i></a></li>
+							<li><a href="<?=Yii::$app->params['facebook']?>" target="_blank"><i
+									class="fa fa-facebook"></i></a></li>
+							<li><a href="<?=Yii::$app->params['youtube']?>" target="_blank"><i
+									class="fa fa-youtube"></i></a></li>
+						</ul>
 					</div>
+					<div class="image"></div>
 				</div>
 			</div>
-			<div
-				class="col-md-12 col-lg-6 col-sm-12 order-lg-2 order-1 mb-5 mb-lg-0">
-				<div class="login-box">
-					<h4>Login</h4>
-					<br>
-                  <?php
-                $form = TActiveForm::begin([
-                    'id' => 'login-form',
-                    'enableAjaxValidation' => false,
-                    'enableClientValidation' => false,
+			<div class="col-lg-6">
+				<div class="login-right">
+					<h1 class="title">Login to ProMIS.ONE</h1>
+					 <?php
+    $form = TActiveForm::begin([
+        'id' => 'login-form',
+        'enableAjaxValidation' => false,
+        'enableClientValidation' => false,
 
-                    'options' => [
-                        'class' => 'form-signin'
-                    ]
-                ]);
-                ?>
-                  <span id="reauth-email"
-						class="reauth-email"></span>
-                  <?= $form->field ( $model, 'username', $fieldOptions1 )->label ( false )->textInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain username':$model->getAttributeLabel ( 'email' ) ] )?>
-                  <?= $form->field ( $model, 'password', $fieldOptions2 )->label ( false )->passwordInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain password': $model->getAttributeLabel ( 'password' ) ] )?>
-                  <div class="row">
-						<div class="col-md-6 col-6">
-							<div id="remember" class="checkbox">
-                           <?php echo $form->field($model, 'rememberMe')->checkbox();?>
-                        </div>
+        'options' => [
+            'class' => 'login-form mt-4'
+        ]
+    ]);
+    ?>
+
+
+						<div class="row">
+						<div class="col-md-12">
+							<div class="form-group">
+								<div class="position-relative">
+								  <?= $form->field ( $model, 'username', $fieldOptions1 )->textInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain username':$model->getAttributeLabel ( 'email' ) ] )?>
+								</div>
+							</div>
+							<div class="form-group">
+								<div class="position-relative">
+									 <?= $form->field ( $model, 'password', $fieldOptions2 )->passwordInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain password': $model->getAttributeLabel ( 'password' ) ] )?>
+								</div>
+							</div>
 						</div>
-						<div class="col-md-6 col-6 text-right">
-							<a class="forgot-password"
-								href="<?php echo Url::toRoute(['user/recover'])?>">Forgot
-								Password? </a>
+						<div class="col-md-6">
+							<div class="remember-me">
+							  <?php echo $form->field($model, 'rememberMe')->checkbox();?>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="forgot-password float-none float-md-right">
+
+								<a class="forgot-password"
+									href="<?php echo Url::toRoute(['user/recover'])?>">Forgot Password? </a>
+							</div>
+						</div>
+						<div class="col-md-12">
+						  <?=Html::submitButton ( 'Login', [ 'class' => 'btn btn-block btn-theme','id' => 'login','name' => 'login-button' ] )?>
+							
 						</div>
 					</div>
-                  <?=Html::submitButton ( 'Login', [ 'class' => 'btn btn-block btn-theme','id' => 'login','name' => 'login-button' ] )?>
-                  <h4 class="text-center dont-text"></h4>
-                  <?php TActiveForm::end()?>
-              </div>
+					    <?php TActiveForm::end()?>
+				</div>
 			</div>
-
-
 		</div>
-
 	</div>
 </div>
-
-<!-- /container -->

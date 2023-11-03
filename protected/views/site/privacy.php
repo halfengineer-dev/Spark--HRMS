@@ -9,7 +9,7 @@ use yii\helpers\HtmlPurifier;
  */
 ?>
 <section class="py-70">
-	<div class="container-fluid">
+	<div class="container-fluid pt-50">
 		<div class="row">
 			<div class="col-md-12">
 				<h2 class="h1 bottomline">
