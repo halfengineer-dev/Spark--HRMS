@@ -82,7 +82,7 @@ if (! defined('ENABLE_ERP')) {
                     ?>
                      <li class=""><a
 							href="<?=Url::toRoute(Yii::$app->user->loginUrl);?>"
-							class="mega-link"> <span class="menu-text login">Login</span>
+							class="mega-link"> <span class="btn-theme btn">Login</span>
 						</a></li>
 					</ul>
 				</div>
@@ -97,6 +97,7 @@ if (! defined('ENABLE_ERP')) {
 	</div>
 	<!-------------body wrapper end------------------->
 	<!-------------------- Footer Start ------------------->
+	<?php if(Yii::$app->controller->action->id != 'login'){?>
 	<footer>
 		<div class="container">
 			<div class="row">
@@ -146,6 +147,21 @@ echo date('Y')?>  <a
 			</div>
 		</div>
 	</footer>
+	<?php }else{?>
+  <footer class="login_footer">
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <p class="mb-0">&copy; 2016-<?php
+
+echo date('Y')?>  <a
+            target="_blank" href="<?=Url::home();?>"><?=Yii::$app->name?></a>
+          | All Rights Reserved. Powered By <a target="_blank"
+            href="<?=Yii::$app->params['companyUrl'];?>"><?=Yii::$app->params['company']?></a>
+        </p>
+      </div>
+    </div>
+  </footer>
+  <?php }?>
 	<!-- Footer END -->
 	<!-- .vc_body END  -->
 	<a id="back-top" href="#" data-action="backtop"
