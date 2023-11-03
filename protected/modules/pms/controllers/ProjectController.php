@@ -518,6 +518,15 @@ class ProjectController extends TController
         $dataProvider->query->andWhere([
             'u.state_id' => User::STATE_ACTIVE
         ]);
+        $dataProvider->query->joinWith('role as r');
+        $dataProvider->query->andWhere([
+            'not in',
+            'r.rank_id',
+            [
+                1,
+                100000
+            ]
+        ]);
         $dataProvider->query->andWhere([
             'not',
             [
