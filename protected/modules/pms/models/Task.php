@@ -61,6 +61,7 @@ use app\models\File;
  * @property TaskLink[] $taskLinks0
  * @property Timer[] $timers
  * @property TaskType $type
+ * @property Milestone $milestone
  */
 class Task extends \app\components\TActiveRecord
 {
@@ -412,9 +413,12 @@ class Task extends \app\components\TActiveRecord
                     'planned_end_date'
                 ],
                 function ($attribute, $params, $validator) {
-                    $start_date = date('Y-m-d', strtotime("$this->planned_start_date +7 days"));
-                    if ($this->isNewRecord && $this->$attribute > $start_date) {
+                    $end_date = date('Y-m-d', strtotime("$this->planned_start_date +7 days"));
+                    if ($this->isNewRecord && $this->$attribute > $end_date) {
                         $this->addError($attribute, 'End date should not be greater than 7 days from start date');
+                    }
+                    if ($this->milestone && $this->$attribute > $this->milestone->planned_end_date) {
+                        $this->addError($attribute, 'End date should not be more than from milestone end date');
                     }
                 }
             ],
@@ -426,6 +430,9 @@ class Task extends \app\components\TActiveRecord
                 function ($attribute, $params, $validator) {
                     if ($this->isNewRecord && $this->$attribute < date('Y-m-d')) {
                         $this->addError($attribute, 'Start date should not be less than from current date');
+                    }
+                    if ($this->milestone && $this->$attribute > $this->milestone->planned_end_date) {
+                        $this->addError($attribute, 'Start date should not be more than from milestone end date');
                     }
                 }
             ],
@@ -910,7 +917,7 @@ class Task extends \app\components\TActiveRecord
                     if (! User::hasRankGreaterThan(9000)) {
                         return false;
                     }
-                    
+
                     break;
                 case self::STATE_CLOSED:
                     if (empty($this->end_date)) {

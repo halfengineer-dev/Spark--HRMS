@@ -555,6 +555,7 @@ class TaskController extends TController
 
             $model->actual_time = isset($post['Task']['actual_time']) ? $post['Task']['actual_time'] : '0';
             $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
+            
             if ($model->save()) {
 
                 return $this->redirect($model->getUrl('reassign'));
