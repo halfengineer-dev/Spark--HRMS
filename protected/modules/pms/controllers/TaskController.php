@@ -58,12 +58,20 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
+                            'clone'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=9000'
+                        ]
+                    ],
+                    [
+                        'actions' => [
                             'issue',
                             'managed-tasks',
                             'today-inreview',
                             'today-new',
-                            'all-inreview',
-                            'clone'
+                            'all-inreview'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -374,12 +382,12 @@ class TaskController extends TController
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
 
-        $oldEndDate = strtotime($model->planned_end_date);
-        $currentDate = strtotime(date('Y-m-d'));
+//         $oldEndDate = strtotime($model->planned_end_date);
+//         $currentDate = strtotime(date('Y-m-d'));
 
-        if ($oldEndDate < $currentDate) {
-            $model->planned_end_date = date('Y-m-d', strtotime('+1 day'));
-        }
+//         if ($oldEndDate < $currentDate) {
+//             $model->planned_end_date = date('Y-m-d', strtotime('+1 day'));
+//         }
         if ($assign_to_id) {
             $user = User::findOne($assign_to_id);
             if ($user && $user->isActive()) {
@@ -997,7 +1005,7 @@ class TaskController extends TController
     {
         $model = $this->findModel($id);
         $model->assign_to_id = Yii::$app->user->id;
-        if($model->save()) {
+        if ($model->save()) {
             \Yii::$app->session->setFlash('success', 'Request assign successfully!!!');
             return $this->redirect($model->getUrl());
         } else {

@@ -752,6 +752,24 @@ class Ticket extends \app\components\TActiveRecord
         return parent::afterSave($insert, $changedAttributes);
     }
 
+    public function mailSendToDirectors()
+    {
+        $sub = $this->getSubject();
+        $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/escalate.php', [
+            'model' => $this
+        ]);
+        if (! empty($message)) {
+            $to_email = 'shallu.singh@toxsltech.com';
+
+            EmailQueue::add([
+                'from' => yii::$app->user->identity->email,
+                'to' => $to_email,
+                'subject' => $sub,
+                'html' => $message
+            ], true);
+        }
+    }
+
     public function mailSendToAssignedUser($sub, $content)
     {
         $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/user.php', [

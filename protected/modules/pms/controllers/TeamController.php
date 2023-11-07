@@ -253,6 +253,16 @@ class TeamController extends TController
             }
         }
 
+        $dataProvider->query->joinWith('role as r');
+        $dataProvider->query->andWhere([
+            'not in',
+            'r.rank_id',
+            [
+                1,
+                100000
+            ]
+        ]);
+
         $usersQuery = clone $dataProvider->query;
         $userListdata = $usersQuery->select('u.id')->column();
 

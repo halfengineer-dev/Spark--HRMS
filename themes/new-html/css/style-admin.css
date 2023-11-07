@@ -3064,3 +3064,6 @@ div#attendance-grid-view table td:last-child {
 .image_area label {
 	width: 300px;
 }
+.selectable {
+    user-select: none;
+}

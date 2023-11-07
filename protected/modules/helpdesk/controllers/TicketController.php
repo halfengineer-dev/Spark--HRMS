@@ -77,7 +77,8 @@ class TicketController extends TController
                             'pending',
                             'convert',
                             'assign-me',
-                            'add-feedback'
+                            'add-feedback',
+                            'escalate'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -181,6 +182,24 @@ class TicketController extends TController
         ]);
     }
 
+    /**
+     * Send email
+     *
+     * @param integer $id
+     * @return string
+     */
+    public function actionEscalate($id)
+    {
+        $model = $this->findModel($id);
+
+        $model->mailSendToDirectors();
+        Yii::$app->session->setFlash('success', 'Email has been sent successfully.');
+        return $this->redirect([
+            'view',
+            'id' => $model->id
+        ]);
+    }
+
     public function actionReassign($id, $assign_to_id = null)
     {
         $model = $this->findModel($id);
@@ -243,9 +262,9 @@ class TicketController extends TController
             $user_id,
             $ip
         ], $content);
-        
+
         $model->updateHistory($msg);
-        
+
         return $this->render('view', [
             'model' => $model
         ]);
@@ -681,6 +700,7 @@ class TicketController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
@@ -714,6 +734,11 @@ class TicketController extends TController
                             'title' => Yii::t('app', 'Reassign'),
                             'url' => $model->getUrl('reassign')
                         ];
+                        $this->menu['escalate'] = [
+                            'label' => '<span class="glyphicon glyphicon-exclamation-sign"></span> Escalate',
+                            'title' => Yii::t('app', 'Escalate'),
+                            'url' => $model->getUrl('escalate')
+                        ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
@@ -732,7 +757,7 @@ class TicketController extends TController
         if (User::isAdmin() || in_array(Yii::$app->user->identity->type_id, $sub_dept_ids)) {
 
             $model->assign_to_id = Yii::$app->user->id;
-            if($model->save()) {
+            if ($model->save()) {
                 \Yii::$app->session->setFlash('success', 'Ticket assign successfully!!!');
             } else {
                 \Yii::$app->session->setFlash('error', 'Error while assigning ticket to yourself!!!');
