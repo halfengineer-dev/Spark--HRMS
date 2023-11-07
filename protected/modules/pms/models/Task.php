@@ -418,7 +418,7 @@ class Task extends \app\components\TActiveRecord
                         $this->addError($attribute, 'End date should not be greater than 7 days from start date');
                     }
                     if ($this->milestone && $this->$attribute > $this->milestone->planned_end_date) {
-                        $this->addError($attribute, 'End date should not be more than from milestone end date');
+                        $this->addError($attribute, 'End date should not be more than from milestone end date: ' . $this->milestone->planned_end_date);
                     }
                 }
             ],
@@ -432,7 +432,7 @@ class Task extends \app\components\TActiveRecord
                         $this->addError($attribute, 'Start date should not be less than from current date');
                     }
                     if ($this->milestone && $this->$attribute > $this->milestone->planned_end_date) {
-                        $this->addError($attribute, 'Start date should not be more than from milestone end date');
+                        $this->addError($attribute, 'Start date should not be more than from milestone end date: ' . $this->milestone->planned_end_date);
                     }
                 }
             ],

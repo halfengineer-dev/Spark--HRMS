@@ -80,6 +80,7 @@ $form = TActiveForm::begin([
             ],
             'clientOptions' => [
                 'minDate' => date('Y-m-d'),
+                'maxDate' => $model->milestone ? $model->milestone->planned_end_date : date('Y-m-d', strtotime('+7 days')),
                 'changeMonth' => true,
                 'changeYear' => true
             ]
