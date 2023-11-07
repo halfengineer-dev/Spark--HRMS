@@ -681,6 +681,9 @@ class TaskController extends TController
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
             }
         }
+        if ($project->is_lock) {
+            throw new HttpException(403, Yii::t('app', 'Project is locked'));
+        }
         $model = new Task();
         $model->loadDefaultValues();
         $model->state_id = Task::STATE_NEW;
