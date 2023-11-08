@@ -810,6 +810,6 @@ class Company extends \app\components\TActiveRecord
             return true;
         }
 
-        return parent::isAllowed();
+        return false;
     }
 }

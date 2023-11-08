@@ -276,14 +276,12 @@ class Record extends \app\components\TActiveRecord
             }
         }
 
-        
         if (empty($this->roaster_id)) {
-         
-          if ($this->user->profile->getCurrentRoaster()) {
-               $this->roaster_id = $this->user->profile->getCurrentRoaster()->id;
-          }
+
+            if ($this->user->profile->getCurrentRoaster()) {
+                $this->roaster_id = $this->user->profile->getCurrentRoaster()->id;
+            }
         }
-         
 
         return parent::beforeValidate();
     }
@@ -1121,6 +1119,23 @@ class Record extends \app\components\TActiveRecord
             'day',
             $date
         ]);
+        return $records->count();
+    }
+
+    public static function getSickRecordCount($userId, $date)
+    {
+        $records = Record::find()->where([
+            'user_id' => $userId
+        ])->andWhere([
+            'is_sick' => self::IS_SICK
+        ]);
+        if ($date) {
+            $records->andWhere([
+                '>=',
+                'day',
+                $date
+            ]);
+        }
         return $records->count();
     }
 

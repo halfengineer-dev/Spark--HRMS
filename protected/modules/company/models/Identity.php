@@ -449,6 +449,6 @@ class Identity extends \app\components\TActiveRecord
             return true;
         }
 
-        return parent::isAllowed();
+        return false;
     }
 }

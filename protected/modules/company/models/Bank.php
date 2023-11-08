@@ -560,6 +560,6 @@ class Bank extends \app\components\TActiveRecord
             return true;
         }
 
-        return parent::isAllowed();
+        return false;
     }
 }

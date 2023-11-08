@@ -31,15 +31,21 @@ use yii\widgets\Pjax;
             'id',
             'full_name',
             [
+                'label' => 'Sick',
+                'value' => function ($data) use ($date) {
+                    return Record::getSickRecordCount($data->id, $date);
+                }
+            ],
+            [
                 'label' => 'Absent',
                 'value' => function ($data) use ($date) {
-                    return  Record::getRecordCount($data->id,Record::STATE_ABSENT,$date);
+                    return Record::getRecordCount($data->id, Record::STATE_ABSENT, $date);
                 }
             ],
             [
                 'label' => 'Leave',
                 'value' => function ($data) use ($date) {
-                return  Record::getRecordCount($data->id,Record::STATE_LEAVE,$date);
+                    return Record::getRecordCount($data->id, Record::STATE_LEAVE, $date);
                 }
             ]
         ]

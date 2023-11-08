@@ -163,7 +163,7 @@ class Bank extends \app\components\TActiveRecord
                 ],
                 'string',
                 'max' => 16,
-                'min' => 12
+                'min' => 11
             ],
             [
                 [

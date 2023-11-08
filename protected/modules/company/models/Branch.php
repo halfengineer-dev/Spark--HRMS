@@ -35,7 +35,7 @@ class Branch extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title. '['. $this->company .']';
+        return (string) $this->title . '[' . $this->company . ']';
     }
 
     public static function getTypeOptions()
@@ -392,17 +392,17 @@ class Branch extends \app\components\TActiveRecord
             $model->save();
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
             return true;
         }
-        
+
         if (User::hasDepartment('Finance') && User::hasRankGreaterThan(5000)) {
             return true;
         }
-        
-        return parent::isAllowed();
+
+        return false;
     }
 }
