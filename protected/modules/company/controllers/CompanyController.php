@@ -65,6 +65,7 @@ class CompanyController extends TController
                         'allow' => true,
                         'groups' => [
                             'HR',
+                            'Finance',
                             'Directors'
                         ]
                     ],

@@ -263,7 +263,7 @@ class TicketController extends TController
             $ip
         ], $content);
 
-        $model->updateHistory($msg);
+        $model->updateFeeds($msg);
 
         return $this->render('view', [
             'model' => $model
