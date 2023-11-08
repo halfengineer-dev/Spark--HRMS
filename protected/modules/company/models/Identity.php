@@ -445,6 +445,9 @@ class Identity extends \app\components\TActiveRecord
         if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
             return true;
         }
+        if (User::hasDepartment('Finance') && User::hasRankGreaterThan(5000)) {
+            return true;
+        }
 
         return parent::isAllowed();
     }

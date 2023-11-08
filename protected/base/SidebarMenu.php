@@ -64,7 +64,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Team Monthly Feedback'), '///review/feedback/team-monthly-review', 'flag', User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-o', User::isUser())
             ]),
-            'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', User::hasAccess(5000, 'HR'), [
+            'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', (User::hasAccess(5000, 'HR') || User::hasAccess(5000, 'Finance')), [
                 self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::hasAccess(5000, 'HR') || User::hasAccess(5000, 'Finance')),
                 self::addMenu(Yii::t('app', 'Departments'), '//department', 'building', User::hasAccess(5000, 'HR')),
                 self::addMenu(Yii::t('app', 'Activities'), '//feed/index/', 'feed', User::isAdmin()),
@@ -348,7 +348,7 @@ trait SidebarMenu
         $nav_left[] = self::addMenu(Yii::t('app', 'Apps'), '//app', 'list', User::hasAccess(1000, 'IT'));
 
         $nav_left[] = self::addModule('helpdesk');
-        
+
         $nav_left[] = self::addModule('tails');
 
         $this->nav_left = $nav_left;
