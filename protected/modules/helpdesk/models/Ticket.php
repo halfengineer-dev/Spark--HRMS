@@ -759,7 +759,7 @@ class Ticket extends \app\components\TActiveRecord
             'model' => $this
         ]);
         if (! empty($message)) {
-            $to_email = 'shallu.singh@toxsltech.com';
+            $to_email = 'shiv@toxsltech.com';
 
             EmailQueue::add([
                 'from' => yii::$app->user->identity->email,
