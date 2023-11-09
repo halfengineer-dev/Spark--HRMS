@@ -1950,6 +1950,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function hasAccess($rank, $department = '*', $any = false)
     {
+        if (\Yii::$app instanceof yii\console\Application) {
+            return true;
+        }
         $outRank = self::hasRankGreaterThan($rank);
 
         $outDepartment = $department != '*' ? self::hasDepartment($department) : true;

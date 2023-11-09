@@ -106,6 +106,11 @@ class TBaseActiveRecord extends ActiveRecord
                 $this->beforeStateChange($this->oldAttributes['state_id'], $this->state_id);
             }
         }
+
+        if (\Yii::$app instanceof yii\console\Application) {
+            return true;
+        }
+        
         return WorkflowType::beforeModelSave($this, $insert);
     }
 

@@ -16,7 +16,6 @@ use Yii;
 
 /**
  * This is the model class for table "tbl_employee_roaster".
- * This is the model class for table "tbl_employee_roaster".
  *
  * @property integer $id
  * @property integer $user_id
@@ -434,6 +433,7 @@ class Roaster extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+
         if (! User::hasAccess(1000, 'HR')) {
             return false;
         }
