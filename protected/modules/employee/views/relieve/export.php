@@ -32,6 +32,11 @@ img {
 .bold {
 	font-weight: 900;
 }
+table {
+	margin-left: 5px;
+	border: 1px solid black;
+}
+
 
 .tg-amwm {
 	font-weight: bold;
@@ -49,7 +54,6 @@ img {
 </head>
 <body>
 	<h3 class="tg-amwm">User Exit Checklist</h3>
-	<span> Date : <?= date('Y-m-d') ?></span>
 
 	<table width="100%">
 		<tr>
@@ -195,9 +199,6 @@ img {
 			</td>
 		</tr>
 	</table>
-	<br>
-	<br>
-	<br>
 </body>
 </html>
 

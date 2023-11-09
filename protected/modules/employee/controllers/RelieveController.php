@@ -154,14 +154,15 @@ class RelieveController extends TController
         }
 
         $title = "User Exit Checklist";
-        $mpdf = new TPdfWriter([ // 'mode' => 'utf-8',
-                                  // 'format' => 'A4-P',
-                                  // 'margin_left' => 20,
-                                  // 'margin_right' => 20,
-                                  // 'margin_top' => 25,
-                                  // 'margin_bottom' => 25,
-                                  // 'margin_header' => 0,
-                                  // 'margin_footer' => 0
+        $mpdf = new TPdfWriter([
+            'mode' => 'utf-8',
+            'format' => 'A4-P',
+            'margin_left' => 20,
+            'margin_right' => 20,
+            'margin_top' => 25,
+            'margin_bottom' => 25,
+            'margin_header' => 0,
+            'margin_footer' => 0
         ]);
         $mpdf->WriteHTML($html);
         $mpdf->Output($title . '.pdf', 'I');
