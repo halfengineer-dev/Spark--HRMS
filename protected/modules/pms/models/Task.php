@@ -1234,10 +1234,15 @@ class Task extends \app\components\TActiveRecord
 
         // $data->limit(30);
         $tasksCount = $data->count();
-        $html = '';
+        $html = '<div>';
         if ($tasksCount) {
+            $pending = $data->sum('estimated_time') - $data->sum('actual_time');
 
-            $html .= '<h4> Tasks [ ' . $tasksCount . ' ][ ' . \Yii::$app->formatter->asHours($data->sum('estimated_time')) . ' ] </h4>';
+            if ($pending < 36000) {
+                $html = '<div class="badge-warning">';
+            }
+
+            $html .= '<h4> Tasks [ ' . $tasksCount . ' ][ ' . \Yii::$app->formatter->asHours($pending) . ' ] </h4>';
             $html .= '<ol>';
             foreach ($data->each() as $task) {
                 $badge = $task->getTimerStatus();
@@ -1253,6 +1258,7 @@ class Task extends \app\components\TActiveRecord
                 $html .= '</li>';
             }
             $html .= '</ol>';
+            $html .= '</div>';
         }
         $request = Request::getMy($user_id);
 
@@ -1260,7 +1266,8 @@ class Task extends \app\components\TActiveRecord
         $testsCount = $request->count();
 
         if ($testsCount) {
-            $html .= '<h4> Test Requests [ ' . $testsCount . ' ][ ' . \Yii::$app->formatter->asHours($request->sum('estimated_time')) . ' ] </h4>';
+            $pending = $data->sum('estimated_time') - $data->sum('actual_time');
+            $html .= '<h4> Test Requests [ ' . $testsCount . ' ][ ' . \Yii::$app->formatter->asHours($pending) . ' ] </h4>';
             $html .= '<ol>';
             foreach ($request->each() as $request) {
                 $badge = $request->getTimerStatus();

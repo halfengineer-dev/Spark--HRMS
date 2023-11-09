@@ -270,8 +270,8 @@ class TeamController extends TController
 
         $requestQuery = Request::getMy($userListdata);
 
-        $total_time = $workTimeQuery->sum('estimated_time');
-        $total_time += $requestQuery->sum('estimated_time');
+        $total_time = $workTimeQuery->sum('estimated_time') - $workTimeQuery->sum('actual_time');
+        $total_time += $requestQuery->sum('estimated_time') - $requestQuery->sum('actual_time');
         return $this->render('todo', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
@@ -320,8 +320,9 @@ class TeamController extends TController
         $requestQuery->orderBy([
             'created_on' => SORT_ASC
         ]);
-        $total_time = $workTimeQuery->sum('estimated_time');
-        $total_time += $requestQuery->sum('estimated_time');
+
+        $total_time = $workTimeQuery->sum('estimated_time') - $workTimeQuery->sum('actual_time');
+        $total_time += $requestQuery->sum('estimated_time') - $requestQuery->sum('actual_time');
         return $this->render('todo', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
@@ -348,8 +349,8 @@ class TeamController extends TController
         $requestQuery->orderBy([
             'created_on' => SORT_ASC
         ]);
-        $total_time = $workTimeQuery->sum('estimated_time');
-        $total_time += $requestQuery->sum('estimated_time');
+        $total_time = $workTimeQuery->sum('estimated_time') - $workTimeQuery->sum('actual_time');
+        $total_time += $requestQuery->sum('estimated_time') - $requestQuery->sum('actual_time');
         return $this->render('todo', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,

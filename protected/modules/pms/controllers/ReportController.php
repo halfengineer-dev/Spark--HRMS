@@ -906,7 +906,7 @@ class ReportController extends TController
             Invoice::STATE_SUBMITTED,
             Invoice::STATE_PAID
         ];
-        
+
         foreach ($pcs->each() as $pc) {
             $series[$pc->id]['id'] = $pc->id;
             $series[$pc->id]['name'] = $pc->linkify() . $pc->getPresent();
@@ -945,9 +945,10 @@ class ReportController extends TController
             $q = Task::getTasksPerUsersQuery($asc_dates, Task::STATE_INPROGRESS, $company_id, $pc->id);
             // $cn = $q->count();
             $hn = floor($q->sum('estimated_time') / 3600);
+            $hnd = floor($q->sum('actual_time') / 3600);
 
             // $series[$pc->id]['Pending (Count)'] = $cn;
-            $series[$pc->id]['Pending (Hours)'] = $hn;
+            $series[$pc->id]['Pending (Hours)'] = $hn - $hnd;
         }
         $pcInvoiceData = new ArrayDataProvider([
             'allModels' => $series
