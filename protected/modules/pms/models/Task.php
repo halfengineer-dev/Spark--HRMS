@@ -1266,7 +1266,7 @@ class Task extends \app\components\TActiveRecord
         $testsCount = $request->count();
 
         if ($testsCount) {
-            $pending = $data->sum('estimated_time') - $data->sum('actual_time');
+            $pending =  $request->sum('estimated_time') - $request->sum('actual_time');
             $html .= '<h4> Test Requests [ ' . $testsCount . ' ][ ' . \Yii::$app->formatter->asHours($pending) . ' ] </h4>';
             $html .= '<ol>';
             foreach ($request->each() as $request) {
