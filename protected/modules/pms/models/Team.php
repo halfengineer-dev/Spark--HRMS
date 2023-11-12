@@ -595,7 +595,7 @@ class Team extends \app\components\TActiveRecord
         $query->select([
             'u.*',
             'COUNT(t.id) as task_count',
-            '( SUM(t.estimated_time)- SUM(t.actual_time) )as work_time'
+            '( SUM(t.estimated_time)- SUM(t.actual_time) ) as work_time'
         ]);
 
         $query->orderBy('work_time ASC');
