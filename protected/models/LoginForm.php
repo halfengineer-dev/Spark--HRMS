@@ -19,7 +19,7 @@ class LoginForm extends Model
 
     public $password;
 
-    public $rememberMe = true;
+    public $rememberMe = 1;
 
     private $_user = false;
 
