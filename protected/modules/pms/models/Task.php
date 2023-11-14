@@ -27,6 +27,7 @@ use yii\db\ActiveQuery;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use app\models\File;
+use app\components\helpers\TStringHelper;
 
 /**
  * This is the model class for table "tbl_pms_task".
@@ -522,6 +523,36 @@ class Task extends \app\components\TActiveRecord
                 'range' => array_keys(self::getStateOptions())
             ]
         ];
+    }
+
+    public static function validateTitle($title)
+    {
+        $aCommonWords = [
+            'the',
+            'to',
+            'in',
+            'have',
+            'with',
+            'that',
+            'Implement',
+            'Work',
+            'on',
+            'Updation',
+            'Resolve',
+            'funtionality',
+            'Create',
+            'test'
+        ];
+
+        $title = explode(' ', $title);
+
+        foreach ($title as $key => $value) {
+            if (in_array($value, $aCommonWords)) {
+                unset($title[$key]);
+            }
+        }
+
+        return implode(' ', $title);
     }
 
     /**
@@ -1266,7 +1297,7 @@ class Task extends \app\components\TActiveRecord
         $testsCount = $request->count();
 
         if ($testsCount) {
-            $pending =  $request->sum('estimated_time') - $request->sum('actual_time');
+            $pending = $request->sum('estimated_time') - $request->sum('actual_time');
             $html .= '<h4> Test Requests [ ' . $testsCount . ' ][ ' . \Yii::$app->formatter->asHours($pending) . ' ] </h4>';
             $html .= '<ol>';
             foreach ($request->each() as $request) {
@@ -1283,6 +1314,27 @@ class Task extends \app\components\TActiveRecord
         }
 
         $html .= Ticket::getTodoTicket($user_id, $absolute);
+        return $html;
+    }
+
+    public function getTasksByTitle($absolute = false)
+    {
+        $html = '';
+        $html .= '<ol>';
+        $badge = $this->getTimerStatus();
+        $html .= '<li class="mt-1">';
+        if ($this->isDelayed()) {
+            $html .= '<span class="badge badge-danger"> Delayed </span> ';
+        }
+        if ($this->priority_id == self::PRIORITY_HIGH || $this->priority_id == self::PRIORITY_CRITICAL) {
+            $html .= '<span class="badge badge-warning"> ' . $this->priority . ' </span> ';
+        }
+        $date = date('Y-m-d', strtotime($this->planned_end_date ?? date('Y-m-d')));
+        $html .= $this->linkify(null, $absolute) . ' - ' . $this->project . ' [' . $date . '] ' . ' ] ' . $this->getStateBadge() . $badge;
+        $html .= '</li>';
+
+        $html .= '</ol>';
+
         return $html;
     }
 

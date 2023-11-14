@@ -516,11 +516,11 @@ class MilestoneController extends TController
                             'visible' => User::hasRankGreaterThan(9000) && ($model->project->track_budget)
                         ];
                         if (isset($model->project_id)) {
-                            $this->menu['/pms/task/add'] = [
+                            $this->menu['/pms/task/search'] = [
                                 'label' => '<span class="glyphicon glyphicon-plus"></span>Add Task',
-                                'title' => Yii::t('app', 'Add'),
+                                'title' => Yii::t('app', 'Search'),
                                 'url' => [
-                                    '/pms/task/add',
+                                    '/pms/task/search',
                                     'id' => $model->project_id,
                                     'm' => $model->id
                                 ]

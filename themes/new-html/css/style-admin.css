@@ -1422,6 +1422,7 @@ pre {
 	color: #212121;
 	border-bottom: unset !important;
 	border-top: 3px solid #1fae66 !important;
+	background: #1fae66 !important;
 }
 
 .grid-view .summary {
