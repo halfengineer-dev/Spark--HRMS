@@ -8,6 +8,9 @@ use yii\helpers\Url;
 		<div class="card-body">
         		<?php
         $this->context->startPanel();
+        $this->context->addPanelUrl('My', Url::toRoute([
+            'pms/calendar/my-record'
+        ]));
 
         $this->context->addPanelUrl('Release', Url::toRoute([
             'pms/calendar/my'

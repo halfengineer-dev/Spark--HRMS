@@ -167,26 +167,26 @@ if ($apps->count() > 0) {
 						    <li><?php echo PendingTicket::widget(['visible'=>true]);?></li>
 							<li><?php echo Approval::widget(['visible'=>true]);?></li>
 							<li class="dropdown"><span class="d-none d-xl-block"> <a href="#"
-									id="show-help" title="Help"><i class="fa fa-question-circle"></i>
+									id="show-help" title="Help"><i class="fa fa-question-circle f-16"></i>
 										Help</a>
 							</span> <span class="d-block d-xl-none"> <a href="#"
 									id="show-help" title="Help"><i
-										class="fa fa-question-circle f-20"></i></a>
+										class="fa fa-question-circle f-16"></i></a>
 							</span></li>
 							<li><span class="d-none d-xl-block"> <a
 									href="<?php  echo Url::toRoute(['/asset/intercom/list' ]); ?>"
-									title="Intercom"> <i class="fab fa-intercom"></i> Intercom
+									title="Intercom"> <i class="fab fa-intercom f-16"></i> Intercom
 								</a>
 							</span> <span class="d-block d-xl-none"> <a
 									href="<?php  echo Url::toRoute(['/asset/intercom/list' ]); ?>"
-									title="Intercom"> <i class="fab fa-intercom f-20"></i></a>
+									title="Intercom"> <i class="fab fa-intercom f-16"></i></a>
 							</span></li>
 							<li><a
 								href="<?php
         echo Url::toRoute([
             '/favorite/item'
         ]);
-        ?>"> <span class="fa fa-star"></span>
+        ?>" title="Favorite"> <span class="fa fa-star f-16"></span>
 							</a></li>
 							<li><?php //echo NotificationWidget::widget();?></li>
 							<li><a
@@ -194,7 +194,7 @@ if ($apps->count() > 0) {
         echo Url::toRoute([
             '/calendar/index'
         ]);
-        ?>"> <span class="zmdi zmdi-calendar mainicon"></span>
+        ?>" title="Calender"> <span class="zmdi zmdi-calendar main-icon"></span>
 							</a></li>
 							<li><a href="javascript:;" class="dropdown-toggle user-drop"
 								data-toggle="dropdown">
