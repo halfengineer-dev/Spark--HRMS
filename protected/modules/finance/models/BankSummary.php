@@ -445,7 +445,7 @@ class BankSummary extends \app\components\TActiveRecord
     {
         self::log('addSummary ');
 
-        if ($data == null) {
+        if ($data == null || empty($data['CURRENCY'])) {
             return;
         }
         $model = new self();
