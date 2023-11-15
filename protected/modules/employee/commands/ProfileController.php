@@ -295,8 +295,11 @@ class ProfileController extends TConsoleController
             $records = $user->getAttendanceRecordsUser()
                 ->orderBy('id DESC')
                 ->limit($days);
+            
             self::log($user->id . ':User: getAttendanceRecordsUser :' . $records->count());
+            
             foreach ($records->each() as $record) {
+                
                 self::log($user->id . ':User: AttendanceRecordsUser :' . $record);
 
                 if ($record->isWeekend()) {
@@ -315,19 +318,21 @@ class ProfileController extends TConsoleController
                 }
             }
             $absent_count = count($absent);
+            
             self::log('Absent Counts: ' . $absent_count);
+            
             if ($absent_count >= 3) {
                 if ($user->state_id != User::STATE_BANNED) {
                     $user->state_id = User::STATE_BANNED;
                     $user->updateHistory('Auto Ban after 3 days' . implode(',', $absent));
                     $user->save();
                 }
-            } else if ($user->state_id == User::STATE_BANNED) {
-                $user->state_id = User::STATE_ACTIVE;
-                $user->updateHistory('Auto active ' . implode(',', $absent));
-                self::log('Auto active done');
-                $user->save();
-            }
+//             } else if ($user->state_id == User::STATE_BANNED) {
+//                 $user->state_id = User::STATE_ACTIVE;
+//                 $user->updateHistory('Auto active ' . implode(',', $absent));
+//                 self::log('Auto active done');
+//                 $user->save();
+//             }
         }
     }
 
