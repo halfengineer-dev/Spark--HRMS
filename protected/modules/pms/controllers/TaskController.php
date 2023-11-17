@@ -27,6 +27,8 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\modules\qa\models\Issue;
+use yii\data\ActiveDataProvider;
+use app\components\helpers\TStringHelper;
 
 /**
  * TaskController implements the CRUD actions for Task model.
@@ -100,7 +102,9 @@ class TaskController extends TController
                             'ajax',
                             'my',
                             'add',
-                            'assign-me'
+                            'assign-me',
+                            'search',
+                            'task-search'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -382,12 +386,12 @@ class TaskController extends TController
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
 
-//         $oldEndDate = strtotime($model->planned_end_date);
-//         $currentDate = strtotime(date('Y-m-d'));
+        // $oldEndDate = strtotime($model->planned_end_date);
+        // $currentDate = strtotime(date('Y-m-d'));
 
-//         if ($oldEndDate < $currentDate) {
-//             $model->planned_end_date = date('Y-m-d', strtotime('+1 day'));
-//         }
+        // if ($oldEndDate < $currentDate) {
+        // $model->planned_end_date = date('Y-m-d', strtotime('+1 day'));
+        // }
         if ($assign_to_id) {
             $user = User::findOne($assign_to_id);
             if ($user && $user->isActive()) {
@@ -441,13 +445,122 @@ class TaskController extends TController
         ]);
     }
 
+    public function actionTaskSearch($value)
+    {
+        $results = [];
+        \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+
+        $results = [];
+        $response = [];
+        $query = Task::find();
+
+        $query->where([
+            'like',
+            'title',
+            $value
+        ])->limit(50);
+
+        foreach ($query->each() as $data) {
+            $results[] = $data['title'];
+        }
+
+        if (! empty($data)) {
+            $response['status'] = 'OK';
+            $response['data'] = $results;
+        }
+
+        return $response;
+    }
+
+    public function actionSearch($id, $m = null, $ticket_id = null, $type = 1, $bug = null)
+    {
+        $q = null;
+        $model = new Task();
+        $post = Yii::$app->request->post();
+
+        if (is_numeric($id)) {
+            $project = Project::findOne($id);
+        }
+        $searchModel = new TaskSearch();
+        $query = Task::find()->alias('t');
+        if ($model->load($post)) {
+            $q = $model->title;
+
+            $q = Task::validateTitle($q);
+
+            $query->andFilterWhere([
+                'like',
+                't.title',
+                $q
+            ]);
+
+            $query->andWhere([
+                't.project_id' => $project->id
+            ]);
+            $dataProvider = new ActiveDataProvider([
+                'query' => $query,
+                'sort' => [
+                    'defaultOrder' => [
+                        'id' => SORT_DESC
+                    ]
+                ]
+            ]);
+
+            $query2 = Task::find()->alias('ta')
+                ->andFilterWhere([
+                'like',
+                'ta.title',
+                $q
+            ])
+                ->andWhere([
+                'not in',
+                'ta.project_id',
+                $project->id
+            ]);
+
+            $alldataProvider = new ActiveDataProvider([
+                'query' => $query2,
+                'sort' => [
+                    'defaultOrder' => [
+                        'id' => SORT_DESC
+                    ]
+                ]
+            ]);
+            return $this->render('search', [
+                'model' => $model,
+                'searchModel' => $searchModel,
+                'dataProvider' => $dataProvider,
+                'alldataProvider' => $alldataProvider,
+                'project' => $project,
+                'keyword' => $q,
+                'id' => $id,
+                'm' => $m,
+                'ticket_id' => $ticket_id,
+                'type' => $type,
+                'bug' => $bug
+            ]);
+        }
+
+        $this->updateMenuItems();
+        return $this->render('search', [
+            'model' => $model,
+            'project' => $project,
+            'keyword' => $q,
+            'id' => $id,
+            'm' => $m,
+            'ticket_id' => $ticket_id,
+            'type' => $type,
+            'bug' => $bug
+        ]);
+    }
+
     /**
      * Creates a new Task model.
      * If creation is successful, the browser will be redirected to the 'view' page.
      *
      * @return mixed
      */
-    public function actionAdd($id, $m = null, $ticket_id = null, $type = 1, $bug = null)
+    public function actionAdd($id, $m = null, $ticket_id = null, $type = 1, $bug = null, $q = null)
     {
         $model = new Task();
         $model->loadDefaultValues();
@@ -462,6 +575,9 @@ class TaskController extends TController
             $project = Project::findOne($id);
         }
 
+        if ($q) {
+            $model->title = $q;
+        }
         if (is_numeric($m)) {
 
             $milestone = Milestone::findOne($m);
@@ -555,7 +671,7 @@ class TaskController extends TController
 
             $model->actual_time = isset($post['Task']['actual_time']) ? $post['Task']['actual_time'] : '0';
             $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
-            
+
             if ($model->save()) {
 
                 return $this->redirect($model->getUrl('reassign'));
@@ -858,7 +974,7 @@ class TaskController extends TController
                             'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),
                             'url' => [
-                                'add',
+                                'search',
                                 'id' => $model->project_id
                             ]
                             // 'visible' => User::isAdmin ()
