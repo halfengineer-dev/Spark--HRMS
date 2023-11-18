@@ -104,7 +104,8 @@ class TaskController extends TController
                             'add',
                             'assign-me',
                             'search',
-                            'task-search'
+                            'task-search',
+                            'create'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -569,10 +570,16 @@ class TaskController extends TController
         $model->planned_start_date = date('Y-m-d H:i:s');
         $model->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
         $model->platform_id = 1;
+
         $model->type_id = $type;
 
         if (is_numeric($id)) {
+
             $project = Project::findOne($id);
+
+            if (! $project->git_enabled) {
+                $model->type_id = 6;
+            }
         }
 
         if ($q) {
@@ -827,6 +834,112 @@ class TaskController extends TController
         $model->test_request_id = $old->test_request_id;
 
         $model->milestone_id = $old->milestone_id;
+
+        $model->duplicate_id = $old->duplicate_id;
+
+        $model->priority_id = $old->priority_id;
+
+        $model->planned_start_date = $old->planned_start_date;
+        $model->planned_end_date = $old->planned_end_date;
+
+        $model->git_commit_required = $old->git_commit_required;
+        if (strtotime($model->planned_end_date) < time()) {
+
+            $model->planned_start_date = date('Y-m-d');
+            $model->planned_end_date = date('Y-m-d', strtotime('+1 day'));
+        }
+        $model->estimated_time = gmdate('H:i', $old->estimated_time);
+
+        $model->actual_time = 0;
+
+        $post = Yii::$app->request->post();
+        if (Yii::$app->request->isAjax && $model->load($post)) {
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            if (isset($post['Task']['estimated_time'])) {
+                $model->estimated_time = Task::getSeconds($post['Task']['estimated_time']);
+            }
+            if ($model->save()) {
+                return $this->redirect($model->getUrl('reassign'));
+            }
+        }
+        $this->updateMenuItems($model);
+        return $this->render('update', [
+            'model' => $model
+        ]);
+    }
+
+    /**
+     * Clone an existing Task model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionCreate($id, $project_id = null, $m = null)
+    {
+        $old = $this->findModel($id);
+
+        $project = Project::findOne($project_id);
+
+        if ($project) {
+            if ($project == null) {
+                throw new NotFoundHttpException('The requested Project does not exist.');
+            }
+            if (! $project->isAllowed()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+            }
+            if (! $project->isActive()) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
+            }
+            if ($project->track_budget && $project->nextReleaseCount() == 0) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
+            }
+            if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
+                throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
+            }
+        }
+
+        if ($project->is_lock) {
+            throw new HttpException(403, Yii::t('app', 'Project is locked'));
+        }
+
+        $model = new Task();
+        $model->loadDefaultValues();
+
+        if (is_numeric($m)) {
+
+            $milestone = Milestone::findOne($m);
+
+            if ($milestone == null) {
+                throw new NotFoundHttpException('The requested milestone does not exist.');
+            }
+
+            if (! $milestone->isActive()) {
+                throw new NotFoundHttpException('The requested milestone not active');
+            }
+
+            $model->milestone_id = $milestone->id;
+            $model->project_id = $milestone->project_id;
+            $project = $milestone->project;
+        }
+
+        $model->state_id = Task::STATE_NEW;
+
+        $model->title = $old->title;
+
+        $model->description = $old->description;
+
+        $model->project_id = $project->id;
+        $model->assign_to_id = $old->assign_to_id;
+
+        $model->type_id = $old->type_id;
+
+        $model->platform_id = $old->platform_id;
+
+        $model->test_request_id = $old->test_request_id;
 
         $model->duplicate_id = $old->duplicate_id;
 

@@ -62,11 +62,11 @@ $this->beginPage()?>
 	class="sticky-header <?php echo Yii::$app->session->get('is_collapsed') ?>">
       <?php
     $this->beginBody()?>
-      <section>
+      <section class="theme-logo-bg">
 		<!-- sidebar left start-->
 		<div class="sidebar-left">
 			<!--responsive view logo start-->
-			<div class="logo theme-logo-bg d-xl-none d-block">
+			<div class="logo d-xl-none d-block">
 				<a href="<?= Url::home();?>"> ProMIS.<span>ONE</span></a>
 			</div>
 			<!--responsive view logo end-->
@@ -86,7 +86,7 @@ $this->beginPage()?>
 			<!-- header section start-->
 			<div class="header-section green light-color">
 				<!--logo and logo icon start-->
-				<div class="logo theme-logo-bg d-none d-xl-block">
+				<div class="logo d-none d-xl-block">
 					<div class="panel-header">
 						<div class="logo">
 							<a href="<?= Url::home();?>"> ProMIS.<span>ONE</span>
