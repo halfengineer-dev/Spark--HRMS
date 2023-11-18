@@ -274,7 +274,7 @@ ul.pagination {
 
 .logo a {
  font-size: 20px;
- color: #fff;
+ color: #1fae66;
  margin: 0;
  text-decoration: none;
  display: inline-block;
@@ -1724,10 +1724,6 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 
 .theme-logo-bg {
  background: #00012e !important;
-}
-
-.logo.theme-logo-bg a {
- color: #1fae66;
 }
 
 #fee-record-pjax-ajax-grid a {

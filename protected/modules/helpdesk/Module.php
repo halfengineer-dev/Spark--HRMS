@@ -38,9 +38,9 @@ class Module extends TModule
             TController::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/ticket', 'ticket', User::isAdmin()),
             TController::addMenu(\Yii::t('app', 'All Tickets'), '//helpdesk/ticket/all-tickets', 'ticket', User::hasDepartment('IT')),
             TController::addMenu(\Yii::t('app', 'My Tickets'), '//helpdesk/ticket/my', 'ticket', User::isUser()),
-            TController::addMenu(\Yii::t('app', 'Pending Tickets'), '//helpdesk/ticket/pending', 'ticket', (User::hasDepartment('IT') || User::hasDepartment('HR')))
-            // self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'lock', Module::isAdmin()),
-            // self::addMenu(\Yii::t('app', 'Type'), '//helpdesk/type', 'lock', User::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Pending Tickets'), '//helpdesk/ticket/pending', 'ticket', (User::hasDepartment('IT') || User::hasDepartment('HR'))),
+            TController::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'ticket', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
+            TController::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/type', 'ticket', User::hasDepartment("HR") && User::hasRankGreaterThan(5000))
         ]);
     }
 

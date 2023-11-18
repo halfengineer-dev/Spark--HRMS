@@ -109,8 +109,6 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Assets'), '//asset/type/index', 'bars', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'QA'), '//qa/type', 'question', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor-type', 'question', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Ticket-Type'), '//helpdesk/ticket-type', 'ticket', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Tickets'), '//helpdesk/type', 'ticket', User::isAdmin()),
                 self::addMenu(\Yii::t('app', 'Categories'), '//todo/category', 'lock', User::isAdmin())
             ]),
             self::adddivider(User::hasAccess(9000)),

@@ -53,6 +53,22 @@ class TypeController extends TController
                         'matchCallback' => function () {
                             return User::isAdmin();
                         }
+                    ],
+                    [
+                        'actions' => [
+                            'delete',
+                            'index',
+                            'add',
+                            'update',
+                            'clone',
+                            'view',
+                            'ajax',
+                            'mass'
+                        ],
+                        'allow' => true,
+                        'matchCallback' => function () {
+                            return User::hasDepartment("HR") && User::hasRankGreaterThan(5000);
+                        }
                     ]
                 ]
             ]

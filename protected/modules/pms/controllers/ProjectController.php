@@ -137,11 +137,13 @@ class ProjectController extends TController
         $model = $this->findModel($id);
 
         $model->is_lock = ($model->is_lock) ? Project::IS_UNLOCK : Project::IS_LOCK;
-
         if (! $model->save()) {
             \Yii::$app->session->setFlash('info', 'NOt updated. ' . $model->getErrorsString());
         } else {
-            \Yii::$app->session->setFlash('info', 'Record updated Successfully');
+            $msg = "Project : ";
+            $msg .= ($model->is_lock) ? "Locked" : "Unlocked";
+            $model->updateHistory($msg);
+            \Yii::$app->session->setFlash('info', $msg);
         }
 
         $this->redirect($model->getUrl());
