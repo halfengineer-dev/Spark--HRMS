@@ -32,7 +32,6 @@ class Project extends ProjectModel
                     'lead_id',
                     'old_project_id',
                     'state_id',
-                    'company_id',
                     'priority_id',
                     'progress_id',
                     'platform',
@@ -54,7 +53,8 @@ class Project extends ProjectModel
                     'total_time',
                     'created_on',
                     'manager_id',
-                    'is_lock'
+                    'is_lock',
+                    'company_id'
                 ],
                 'safe'
             ]
@@ -89,7 +89,8 @@ class Project extends ProjectModel
             ->joinWith('createdBy as u')
             ->joinWith('type as ty')
             ->joinWith('manager as m')
-            ->joinWith('client as c');
+            ->joinWith('client as c')
+            ->joinWith('company as cp');
 
         if (! User::hasRankGreaterThan(10000)) {
 

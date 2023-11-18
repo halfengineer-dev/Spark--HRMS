@@ -375,4 +375,17 @@ class TicketType extends \app\components\TActiveRecord
             }
         }
     }
+    
+    public function isAllowed()
+    {
+        if (User::isAdmin()) {
+            return true;
+        }
+        
+        if ($this->isWorkflowAllowed()) {
+            return true;
+        }
+        
+        return false;
+    }
 }
