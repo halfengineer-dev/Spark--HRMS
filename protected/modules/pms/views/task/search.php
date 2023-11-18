@@ -87,15 +87,13 @@ if (isset($keyword) && ! empty($keyword)) {
         echo ListView::widget([
             'dataProvider' => $dataProvider,
             'options' => [
-                'tag' => 'div',
-                'class' => 'row'
+                'tag' => 'div'
             ],
-           /*  'itemOptions' => [
-                'class' => 'col-md-6'
-            ], */
+
             'viewParams' => [
                 'keyword' => $keyword,
-                'project_id' => $project->id
+                'project_id' => $project->id,
+                'm' => $m
             ],
 
             'itemView' => '_search'
@@ -116,11 +114,12 @@ if (isset($keyword) && ! empty($keyword)) {
     echo ListView::widget([
         'dataProvider' => $alldataProvider,
         'options' => [
-            'tag' => 'div',
-            'class' => 'row'
+            'tag' => 'div'
         ],
         'viewParams' => [
-            'keyword' => $keyword
+            'keyword' => $keyword,
+            'project_id' => $project->id,
+            'm' => $m
         ],
 
         'itemView' => '_search'

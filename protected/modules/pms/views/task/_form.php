@@ -104,9 +104,9 @@ $form = TActiveForm::begin([
        <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions(),['disabled' => !User::hasRankGreaterThan(10000)]) ?>
         <?php echo  $form->field($model, 'conclusion')->textarea(['rows' => '6']);?>
                <?php }?>     
-          
+           <?php if($model->project->git_enabled){?>
                  <?php echo $form->field($model,'responsible_user_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '---Select---']) ?>
-          
+          <?php }?>
         <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions()) ?>
 
             <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => '---Select---'])  ?>

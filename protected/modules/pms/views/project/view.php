@@ -88,12 +88,14 @@ echo Execution::widget([
                             'task/project',
                             'id' => $model->id
                         ]));
-                        $this->context->addPanelUrl('Bugs [' . $model->getBugs()
-                            ->Count() . ']', Url::toRoute([
-                            'task/project',
-                            'id' => $model->id,
-                            'bugs' => 1
-                        ]));
+                        if ($model->git_enabled) {
+                            $this->context->addPanelUrl('Bugs [' . $model->getBugs()
+                                ->Count() . ']', Url::toRoute([
+                                'task/project',
+                                'id' => $model->id,
+                                'bugs' => 1
+                            ]));
+                        }
                         $this->context->addPanel('Timers', 'timers', 'Timer', $model /* ,null,true */);
                         $this->context->addPanelUrl('Team [' . $model->getTeams()
                             ->count() . ']', Url::toRoute([

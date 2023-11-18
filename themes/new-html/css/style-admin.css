@@ -314,12 +314,12 @@ ul.pagination {
     sidebar left
 -----------------------*/
 .sidebar-left {
- left: 0;
- position: absolute;
- top: 59px;
- width: 200px;
+    left: 0;
+    position: absolute;
+    top: 59px;
+    width: 200px;
+    background: #00012e;
 }
-
 .sidebar-collapsed .side-navigation .menu-list.nav-hover ul,
  .sidebar-collapsed .side-navigation li.nav-hover a span {
  display: block;
@@ -667,11 +667,12 @@ a.dropdown-toggle.user-drop {
     sticky header
 -----------------------*/
 .sticky-header .logo {
- position: fixed;
- top: 0;
- left: 0;
- width: 200px;
- z-index: 100;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    z-index: 100;
+    background: #00012e;
 }
 
 .sticky-header .sidebar-left {
@@ -1696,7 +1697,7 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
  .sidebar-collapsed .side-navigation li.nav-hover.active a span,
  .sidebar-collapsed .side-navigation li a span, .sidebar-collapsed .side-navigation li.nav-hover ul
  {
- background-color: #29282e;
+ background-color: #252e44;
 }
 
 .side-navigation>li.active>a, .side-navigation>li.active>a:hover,
@@ -1721,8 +1722,8 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-body, .theme-logo-bg {
- background: #222 !important;
+.theme-logo-bg {
+ background: #00012e !important;
 }
 
 .logo.theme-logo-bg a {
@@ -2757,9 +2758,9 @@ div#attendance-grid-view table td:last-child {
 }
 
 .sidebar-divider {
- border-bottom: 1px solid rgba(255, 255, 255, 0.2);
- padding-bottom: 10px;
- margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
 }
 
 .app, .right-notification .fa-check-circle, .fa-ticket {
