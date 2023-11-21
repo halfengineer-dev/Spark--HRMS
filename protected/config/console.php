@@ -224,4 +224,7 @@ $config['modules']['scheduler'] = [
 $config['modules']['storage'] = [
     'class' => 'app\modules\storage\Module'
 ];
+$config['modules']['tails'] = [
+    'class' => 'app\modules\tails\Module'
+];
 return $config;
