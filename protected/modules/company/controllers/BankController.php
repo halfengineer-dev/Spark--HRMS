@@ -192,6 +192,8 @@ class BankController extends TController
         $model->bank_name = $old->bank_name;
 
         $model->address = $old->address;
+        
+        $model->country = $old->country;
 
         $model->type_id = $old->type_id;
         // $model->state_id = $old->state_id

@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS `tbl_company_bank` (
   `iban` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `bank_key` varchar(32) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `address` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
   `created_on` datetime NOT NULL,

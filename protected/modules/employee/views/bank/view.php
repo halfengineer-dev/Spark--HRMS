@@ -37,6 +37,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'account',
                 'passbook_name',
                 'ifsc_no',
+                'country',
                 [
                     'attribute' => 'type_id',
                     'value' => $model->getType()

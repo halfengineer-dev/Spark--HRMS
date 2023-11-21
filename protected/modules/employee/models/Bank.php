@@ -11,8 +11,10 @@
  */
 namespace app\modules\employee\models;
 
+use app\components\World;
 use app\models\User;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "tbl_employee_bank".
@@ -20,6 +22,7 @@ use Yii;
  * @property integer $id
  * @property string $name
  * @property string $account
+ * @property string $country
  * @property string $passbook_name
  * @property string $ifsc_no
  * @property integer $type_id
@@ -98,6 +101,21 @@ class Bank extends \app\components\TActiveRecord
     {
         return self::listData(Profile::findActive()->all());
     }
+    
+    public function getCountry()
+    {
+        if (! is_numeric($this->country)) {
+            return $this->country;
+        }
+        $countries = array_values(World::countries());
+        return $countries[$this->country];
+    }
+    
+    public static function getCountryOptions()
+    {
+        $countries = World::countries();
+        return array_combine($countries, $countries);
+    }
 
     public function beforeValidate()
     {
@@ -137,6 +155,7 @@ class Bank extends \app\components\TActiveRecord
                     'account',
                     'type_id',
                     'state_id',
+                    'country',
                     'created_by_id',
                     'employee_id'
                 ],
@@ -173,6 +192,14 @@ class Bank extends \app\components\TActiveRecord
                 ],
                 'string',
                 'max' => 255
+            ],
+            
+            [
+                [
+                    'country'
+                ],
+                'string',
+                'max' => 64
             ],
 
             [
@@ -253,8 +280,8 @@ class Bank extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'name' => Yii::t('app', 'Bank Name'),
             'account' => Yii::t('app', 'Account'),
+            'country' => Yii::t('app', 'Country'),
             'passbook_name' => Yii::t('app', 'Passbook Name'),
-            'ifsc_no' => Yii::t('app', 'Ifsc No'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -340,6 +367,7 @@ class Bank extends \app\components\TActiveRecord
         $json['id'] = $this->id;
         $json['name'] = $this->name;
         $json['account'] = $this->account;
+        $json['country'] = $this->country;
         $json['passbook_name'] = $this->passbook_name;
         $json['ifsc_no'] = $this->ifsc_no;
         $json['type_id'] = $this->type_id;
@@ -392,6 +420,7 @@ class Bank extends \app\components\TActiveRecord
 
             $model->name = $faker->name;
             $model->account = $faker->bankAccountNumber;
+            $model->country = $faker->country;
             $model->passbook_name = $faker->name;
             $model->ifsc_no = $faker->numerify();
             $model->type_id = $types[rand(0, count($types) - 1)];
@@ -413,10 +442,11 @@ class Bank extends \app\components\TActiveRecord
 
             $model->account = isset($item['account']) ? $item['account'] : $faker->text(10);
 
+            $model->country = isset($item['country']) ? $item['country'] : $faker->country;
             $model->passbook_name = isset($item['passbook_name']) ? $item['passbook_name'] : $faker->name;
 
             $model->ifsc_no = isset($item['ifsc_no']) ? $item['ifsc_no'] : $faker->text(10);
-
+            
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
 

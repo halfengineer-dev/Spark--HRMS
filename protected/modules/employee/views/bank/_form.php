@@ -1,5 +1,4 @@
 <?php
-
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
@@ -13,22 +12,22 @@ use app\models\User;
                         </header>
 <div class="card-body">
 
-    <?php 
-$form = TActiveForm::begin([
-					// 'layout' => 'horizontal',
-						'id'	=> 'bank-form',
-						'options'=>[
-							'class'=>'row'
-						]
-						]);
-						
-?>
+    <?php
+    $form = TActiveForm::begin([
+        // 'layout' => 'horizontal',
+        'id' => 'bank-form',
+        'options' => [
+            'class' => 'row'
+        ]
+    ]);
+
+    ?>
 <div class="col-md-12">
-	<?php						
-echo $form->errorSummary($model);	
+	<?php
+echo $form->errorSummary($model);
 ?>
 </div>
-<div class="col-md-6">
+	<div class="col-md-6">
          <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
 
 
@@ -43,11 +42,11 @@ echo $form->errorSummary($model);
 		 <?php echo $form->field($model, 'passbook_name')->textInput(['maxlength' => 255])  ?>
 	 		
 </div>
-<div class="col-md-6">
+	<div class="col-md-6">
 
 		 <?php echo $form->field($model, 'ifsc_no')->textInput(['maxlength' => 255])  ?>
 	 		
-
+      <?php echo $form->field($model, 'country')->dropDownList($model->getCountryOptions(), ['prompt' => '']) ?>
 
 		 <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 	 		
@@ -61,7 +60,7 @@ echo $form->errorSummary($model);
 	 		
 </div>
 
-	   <div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-right">
 		<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'bank-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 

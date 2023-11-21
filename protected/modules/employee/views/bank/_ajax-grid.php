@@ -1,10 +1,10 @@
 <?php
-
 use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\employee\models\search\Bank $searchModel
@@ -18,20 +18,22 @@ if (! empty($menu))
 ?>
 
 
-
 <?php Pjax::begin(['id'=>'bank-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'bank-ajax-grid-view',
+    <?php
+
+echo TGridView::widget([
+        'id' => 'bank-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
             'name',
             'account',
-             'passbook_name',
-             'ifsc_no',
+            'passbook_name',
+            'ifsc_no',
+            'country',
           /*  ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
            /* [
@@ -49,8 +51,12 @@ if (! empty($menu))
 				'value' => function ($data) { return $data->getRelatedDataLink('employee_id');  },
 				],*/
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
+            [
+                'class' => 'app\components\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
 <?php Pjax::end(); ?>
 

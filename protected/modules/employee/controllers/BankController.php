@@ -146,6 +146,7 @@ class BankController extends TController
         $model->account = $old->account;
         $model->passbook_name = $old->passbook_name;
         $model->ifsc_no = $old->ifsc_no;
+        $model->country = $old->country;
         $model->type_id = $old->type_id;
         // $model->state_id = $old->state_id;
         // $model->created_on = $old->created_on;
