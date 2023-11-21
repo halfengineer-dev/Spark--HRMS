@@ -12,9 +12,11 @@
 namespace app\modules\company\models;
 
 use Yii;
+use app\components\World;
 use app\models\User;
 use app\modules\finance\models\BankSummary as FinanceBankSummary;
 use app\modules\finance\models\Transaction as FinanceTransaction;
+use yii\helpers\ArrayHelper;
 use app\modules\finance\models\Currency;
 use app\modules\pms\models\Payment;
 
@@ -30,6 +32,7 @@ use app\modules\pms\models\Payment;
  * @property string $bank_name
  * @property string $iban
  * @property string $address
+ * @property string $country
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
@@ -61,7 +64,7 @@ class Bank extends \app\components\TActiveRecord
             "Others"
         ];
     }
-
+    
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -114,6 +117,21 @@ class Bank extends \app\components\TActiveRecord
     {
         return self::listData(Company::findActive()->all());
     }
+    
+    public function getCountry()
+    {
+        if (! is_numeric($this->country)) {
+            return $this->country;
+        }
+        $countries = array_values(World::countries());
+        return $countries[$this->country];
+    }
+    
+    public static function getCountryOptions()
+    {
+        $countries = World::countries();
+        return array_combine($countries, $countries);
+    }
 
     public function beforeValidate()
     {
@@ -152,6 +170,7 @@ class Bank extends \app\components\TActiveRecord
                     'ifsc_code',
                     'bank_name',
                     'address',
+                    'country',
                     'created_on',
                     'company_id',
                     'created_by_id'
@@ -184,6 +203,13 @@ class Bank extends \app\components\TActiveRecord
                 ],
                 'string',
                 'max' => 255
+            ],
+            [
+                [
+                    'country'
+                ],
+                'string',
+                'max' => 64
             ],
             [
                 [
@@ -267,6 +293,7 @@ class Bank extends \app\components\TActiveRecord
             'bank_name' => Yii::t('app', 'Bank Name'),
             'iban' => Yii::t('app', 'IBAN'),
             'address' => Yii::t('app', 'Address'),
+            'country' => Yii::t('app', 'Country'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -407,6 +434,7 @@ class Bank extends \app\components\TActiveRecord
         $json['bank_key'] = $this->bank_key;
         $json['bank_name'] = $this->bank_name;
         $json['address'] = $this->address;
+        $json['country'] = $this->country;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['created_on'] = $this->created_on;
@@ -472,6 +500,7 @@ class Bank extends \app\components\TActiveRecord
             $model->bank_key = $faker->text(10);
             $model->bank_name = $faker->name;
             $model->address = $faker->text(10);
+            $model->country = $faker->country;
             $model->type_id = 0;
             $model->state_id = $states[rand(0, count($states))];
             $model->company_id = 1;
@@ -501,6 +530,8 @@ class Bank extends \app\components\TActiveRecord
 
             $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
 
+            $model->country = isset($item['country']) ? $item['country'] : $faker->country;
+            
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
 
@@ -530,7 +561,7 @@ class Bank extends \app\components\TActiveRecord
                 $html .= '<tr><th style="text-align:left">IFSC Code :</th><td>'.$bank->ifsc_code.'</td></tr>';
             }
             
-            $html .= '<tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr></table><br>';
+            $html .= '<tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr><tr><th style="text-align:left">Country :</th><td>'.$bank->country.'</td></tr></table><br>';
 
         }  else if ($value == Payment::TYPE_PAYPAL_PAYONEER) 
         {
@@ -541,7 +572,7 @@ class Bank extends \app\components\TActiveRecord
                 $html .= '<tr><th style="text-align:left">IBAN Code :</th><td>'.$bank->iban.'</td></tr>';
             }
             
-            $html .= '<tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr></table>';
+            $html .= '<tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr><tr><th style="text-align:left">Country :</th><td>'.$bank->country.'</td></tr></table>';
         }
         
         return $html;

@@ -38,8 +38,15 @@ Pjax::begin([
             /* 'ifsc_no',
             ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
+            [
+                'attribute' => 'country',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('country');
+                }
+            ],
 
-             'created_on:datetime',
+            'created_on:datetime',
            /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

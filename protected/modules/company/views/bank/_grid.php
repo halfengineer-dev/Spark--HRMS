@@ -36,6 +36,13 @@ Pjax::begin([
             'bank_name',
             'iban',
             // 'address',
+            [
+                'attribute' => 'country',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('country');
+                }
+            ],
             'balance',
             [
                 'attribute' => 'type_id',
@@ -60,6 +67,7 @@ Pjax::begin([
                     return $data->getRelatedDataLink('company_id');
                 }
             ],
+            
             /* [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

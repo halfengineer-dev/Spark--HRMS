@@ -44,6 +44,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'attribute' => 'type_id',
                     'value' => $model->getType()
                 ],
+                'country',
+                
+                
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',

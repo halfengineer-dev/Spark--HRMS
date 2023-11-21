@@ -254,6 +254,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_bank` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
   `account` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
   `passbook_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `ifsc_no` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
