@@ -525,35 +525,7 @@ class Task extends \app\components\TActiveRecord
         ];
     }
 
-    public static function validateTitle($title)
-    {
-        $aCommonWords = [
-            'the',
-            'to',
-            'in',
-            'have',
-            'with',
-            'that',
-            'Implement',
-            'Work',
-            'on',
-            'Updation',
-            'Resolve',
-            'funtionality',
-            'Create',
-            'test'
-        ];
-
-        $title = explode(' ', $title);
-
-        foreach ($title as $key => $value) {
-            if (in_array($value, $aCommonWords)) {
-                unset($title[$key]);
-            }
-        }
-
-        return implode(' ', $title);
-    }
+ 
 
     /**
      *

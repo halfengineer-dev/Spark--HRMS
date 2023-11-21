@@ -90,7 +90,7 @@ class Task extends TaskModel
      *
      * @return ActiveDataProvider
      */
-    public function search($params)
+    public function search($params, $filter = false)
     {
         $query = TaskModel::find()->alias('t')
             ->joinWith('project as p')
@@ -131,11 +131,6 @@ class Task extends TaskModel
             'like',
             't.id',
             $this->id
-        ])
-            ->andFilterWhere([
-            'like',
-            't.title',
-            $this->title
         ])
             ->andFilterWhere([
             'like',
@@ -206,6 +201,52 @@ class Task extends TaskModel
             ]);
         }
 
+        if ($filter) {
+
+            $query->andWhere($this->filterTitle());
+        } else {
+            $query->andFilterWhere([
+                'like',
+                't.title',
+                $this->title
+            ]);
+        }
         return $dataProvider;
+    }
+
+    public function filterTitle()
+    {
+        $aCommonWords = [
+            'the',
+            'to',
+            'in',
+            'have',
+            'with',
+            'that',
+            'Implement',
+            'Work',
+            'on',
+            'Updation',
+            'Resolve',
+            'Create',
+            'test'
+        ];
+        $title = str_ireplace($aCommonWords, '', $this->title);
+        $title = preg_replace('/\s+/', ' ', $title);
+        $titleKeywords = explode(' ', $title);
+        $titleKeywords = array_filter($titleKeywords, 'trim');
+        $titleKeywords[] = $this->title;
+        $list = [
+            'OR'
+        ];
+        foreach ($titleKeywords as $q) {
+            $list[] = [
+                'like',
+                't.title',
+                $q
+            ];
+        }
+
+        return $list;
     }
 }

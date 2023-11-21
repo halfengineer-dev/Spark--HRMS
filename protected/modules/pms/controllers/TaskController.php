@@ -475,78 +475,24 @@ class TaskController extends TController
 
     public function actionSearch($id, $m = null, $ticket_id = null, $type = 1, $bug = null)
     {
-        $q = null;
-        $model = new Task();
-        $post = Yii::$app->request->post();
+        $searchModel = new TaskSearch();
+        $params = Yii::$app->request->queryParams;
+
+        $dataProvider = $searchModel->search($params, true);
 
         if (is_numeric($id)) {
-            $project = Project::findOne($id);
-        }
-        $searchModel = new TaskSearch();
-        $query = Task::find()->alias('t');
-        if ($model->load($post)) {
-            $q = $model->title;
-
-            $q = Task::validateTitle($q);
-
-            $query->andFilterWhere([
-                'like',
-                't.title',
-                $q
-            ]);
-
-            $query->andWhere([
-                't.project_id' => $project->id
-            ]);
-            $dataProvider = new ActiveDataProvider([
-                'query' => $query,
-                'sort' => [
-                    'defaultOrder' => [
-                        'id' => SORT_DESC
-                    ]
-                ]
-            ]);
-
-            $query2 = Task::find()->alias('ta')
-                ->andFilterWhere([
-                'like',
-                'ta.title',
-                $q
-            ])
-                ->andWhere([
-                'not in',
-                'ta.project_id',
-                $project->id
-            ]);
-
-            $alldataProvider = new ActiveDataProvider([
-                'query' => $query2,
-                'sort' => [
-                    'defaultOrder' => [
-                        'id' => SORT_DESC
-                    ]
-                ]
-            ]);
-            return $this->render('search', [
-                'model' => $model,
-                'searchModel' => $searchModel,
-                'dataProvider' => $dataProvider,
-                'alldataProvider' => $alldataProvider,
-                'project' => $project,
-                'keyword' => $q,
-                'id' => $id,
-                'm' => $m,
-                'ticket_id' => $ticket_id,
-                'type' => $type,
-                'bug' => $bug
-            ]);
+            // $searchModel->project_id = $id;
+            // Project::findOne($id);
+            /*
+             * $dataProvider->query->orderBy(
+             * 't.project_id' => $project->id
+             * ]);
+             */
         }
 
-        $this->updateMenuItems();
         return $this->render('search', [
-            'model' => $model,
-            'project' => $project,
-            'keyword' => $q,
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
             'id' => $id,
             'm' => $m,
             'ticket_id' => $ticket_id,
