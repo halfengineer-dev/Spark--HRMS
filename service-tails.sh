@@ -18,5 +18,6 @@ echo "Starting in latest changes for SCRIPTs..."
 while true
 do
 	php $SCRIPT_DIR/service-tails.php
+	sleep 25
 done
 echo "Complete!"
