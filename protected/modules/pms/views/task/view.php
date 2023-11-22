@@ -45,31 +45,116 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
 
 			<?php }?>
-<div class="card">
-		<div class="card-body">
-			<div class="row">
-				<div class="col-sm-6">
+	<div class="row">
+		<div class="col-md-8">
+
+			<div class="card">
+				<div class="card-body">
+					<div class="row">
+						<div class="col-md-12">
 				<?php
     if ($model->conclusion != null) {
         ?>		<div class="card-header">
-						<h4>Conclusion :</h4>
+								<h4>Conclusion :</h4>
+							</div>
+							<div class="card-body">
+								<p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+							</div>
+
+							<hr />
+						<?php }?>
+<?php
+
+echo \app\components\TDetailView::widget([
+    'id' => 'task-detail-view',
+    'model' => $model,
+    'attributes' => [
+        'id',
+        [
+            'attribute' => 'project_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('project_id', true)
+        ],
+        [
+            'attribute' => 'type_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('type_id')
+        ],
+
+        [
+            'attribute' => 'platform_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('platform_id')
+        ],
+        'planned_start_date:date',
+        'planned_end_date:date',
+        'start_date:datetime',
+        'end_date:datetime',
+        'estimatedTime',
+        'git_commit_required:boolean',
+        [
+            'attribute' => 'actual_time',
+            'format' => 'raw',
+            'value' => TimerWidget::widget([
+                'model' => $model
+            ])
+        ],
+        [
+            'attribute' => 'milestone_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('milestone_id', true)
+        ],
+        [
+            'attribute' => 'priority_id',
+            'format' => 'raw',
+            'value' => $model->getPriority('priority_id')
+        ],
+        [
+            'attribute' => 'assign_to_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('assign_to_id', true)
+        ],
+        [
+            'attribute' => 'responsible_user_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('responsible_user_id', true)
+        ],
+        'created_on:datetime',
+        [
+            'attribute' => 'created_by_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('created_by_id')
+        ],
+        [
+            'attribute' => 'test_request_id',
+            'format' => 'raw',
+            'value' => $model->getRelatedDataLink('test_request_id', true)
+        ],
+        'duplicate_id'
+        // 'conclusion',
+    ]
+])?>
+</div>
 					</div>
-					<div class="card-body">
-						<p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+					<div class="row">
+						<div class="col-md-12">
+							<div class="card-header">
+
+								<h4>Description :</h4>
+							</div>
+							<div class="card-body">
+								<p> <?php  echo HtmlPurifier::process($model->description);?></p>
+							</div>
+						</div>
 					</div>
 
-					<hr />
-						<?php }?>
-						
-					
-					<div class="card-header">
-						<h4>Description :</h4>
-					</div>
-					<div class="card-body">
-						<p> <?php  echo HtmlPurifier::process($model->description);?></p>
-					</div>
 				</div>
-				<div class="col-sm-6">
+
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="card">
+				<div class="card-body">
 				<?php
 
     $class_name = 'app\modules\tails\widgets\TailsWidget';
@@ -81,80 +166,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 				
 				       </div>
 					<?php }?>
-    <?php
-
-    echo \app\components\TDetailView::widget([
-        'id' => 'task-detail-view',
-        'model' => $model,
-        'attributes' => [
-            'id',
-            [
-                'attribute' => 'project_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id', true)
-            ],
-            [
-                'attribute' => 'type_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('type_id')
-            ],
-
-            [
-                'attribute' => 'platform_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('platform_id')
-            ],
-            'planned_start_date:date',
-            'planned_end_date:date',
-            'start_date:datetime',
-            'end_date:datetime',
-            'estimatedTime',
-            'git_commit_required:boolean',
-            [
-                'attribute' => 'actual_time',
-                'format' => 'raw',
-                'value' => TimerWidget::widget([
-                    'model' => $model
-                ])
-            ],
-            [
-                'attribute' => 'milestone_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('milestone_id', true)
-            ],
-            [
-                'attribute' => 'priority_id',
-                'format' => 'raw',
-                'value' => $model->getPriority('priority_id')
-            ],
-            [
-                'attribute' => 'assign_to_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('assign_to_id', true)
-            ],
-            [
-                'attribute' => 'responsible_user_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('responsible_user_id', true)
-            ],
-            'created_on:datetime',
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('created_by_id')
-            ],
-            [
-                'attribute' => 'test_request_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('test_request_id', true)
-            ],
-            'duplicate_id'
-            // 'conclusion',
-        ]
-    ])?>
-</div>
 			</div>
-
+			</div>
 		</div>
 	</div>
 <?php
