@@ -45,8 +45,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 	</div>
 
 			<?php }?>
+			
 	<div class="row">
-		<div class="col-md-8">
+		<div class="col-md-7">
 
 			<div class="card">
 				<div class="card-body">
@@ -152,7 +153,7 @@ echo \app\components\TDetailView::widget([
 
 			</div>
 		</div>
-		<div class="col-md-4">
+		<div class="col-md-5">
 			<div class="card">
 				<div class="card-body">
 				<?php
@@ -160,7 +161,7 @@ echo \app\components\TDetailView::widget([
     $class_name = 'app\modules\tails\widgets\TailsWidget';
     if (class_exists($class_name)) {
         ?>
-						<div class="col-md-12 text-right mb-1">
+						<div class="col-md-12">
 				
 				<?=TailsWidget::widget(['prompt' => 'Write ' . $model->platform . '  code for :' . $model->title,'model' => $model,'type' => Request::TYPE_CODING,'visible' => User::hasRankGreaterThan(1000)])?>
 				
@@ -170,6 +171,8 @@ echo \app\components\TDetailView::widget([
 			</div>
 		</div>
 	</div>
+	<div class="card">
+		<div class="card-body">
 <?php
 
 echo UserAction::widget([
@@ -178,7 +181,9 @@ echo UserAction::widget([
     'states' => $model->getStateOptions()
 ]);
 ?>
-<div class="card">
+			</div>
+	</div>
+	<div class="card">
 		<div class="card-body">
 			<div class="task-panel">
 <?php
