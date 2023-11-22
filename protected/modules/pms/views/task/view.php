@@ -162,7 +162,7 @@ echo \app\components\TDetailView::widget([
         ?>
 						<div class="col-md-12 text-right mb-1">
 				
-				<?= TailsWidget::widget(['model' => $model,'type' => Request::TYPE_CODING ])?>
+				<?= TailsWidget::widget(['prompt' =>'Write ' . $model->platform . '  code for :' . $model->title,'model' => $model,'type' => Request::TYPE_CODING ])?>
 				
 				       </div>
 					<?php }?>
