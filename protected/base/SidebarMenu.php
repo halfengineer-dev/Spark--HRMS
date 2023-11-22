@@ -91,7 +91,9 @@ trait SidebarMenu
                 self::adddivider(User::isAdmin()),
                 self::addModule('scheduler'),
                 self::adddivider(User::isAdmin()),
-                self::addModule('storage')
+                self::addModule('storage'),
+                self::adddivider(User::isAdmin()),
+                self::addModule('tails')
             ], true),
             self::adddivider(User::hasAccess(5000, 'HR')),
             'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::hasAccess(5000, 'Finance') || User::hasAccess(5000, 'HR'), [
@@ -347,8 +349,7 @@ trait SidebarMenu
 
         $nav_left[] = self::addModule('helpdesk');
 
-        $nav_left[] = self::addModule('tails');
-
+       
         $this->nav_left = $nav_left;
         return $this->nav_left;
     }
