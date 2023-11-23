@@ -3,6 +3,7 @@ use app\components\TActiveForm;
 use app\models\User;
 use kartik\time\TimePicker;
 use yii\helpers\Html;
+use app\modules\tails\widgets\SpeechWidget;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -28,7 +29,7 @@ $form = TActiveForm::begin([
     ?>
    </div>
 	<div class="col-md-9">
-      <?php echo $form->field($model, 'title',['errorOptions' => ['encode' => false]])->textInput(['maxlength' => 256]) ?>
+      <?php echo $form->field($model, 'title',['errorOptions' => ['encode' => false]])->widget(SpeechWidget::class,['options'=>['maxlength' => 256]]) ?> 
       <?php
     echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
         'options' => [
