@@ -116,7 +116,7 @@ use yii\helpers\Url;
                         'header' => '<a>Actions</a>',
                         'template' => '{view}{clone}',
                         'buttons' => [
-                            'clone' => function ($url, $model, $project) {
+                            'clone' => function ($url, $model, $key) {
                                 $options = [
                                     'title' => Yii::t('yii', 'Clone'),
                                     'aria-label' => Yii::t('yii', 'Clone'),
@@ -125,7 +125,7 @@ use yii\helpers\Url;
                                 return Html::a('<span class="fa fa-clone"></span> Clone', Url::toRoute([
                                     '/pms/task/create',
                                     'id' => $model->id,
-                                    'project_id' => $project
+                                    'project_id' => Yii::$app->request->get('id')
                                 ]), $options);
                             }
                         ]
