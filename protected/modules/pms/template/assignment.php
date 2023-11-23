@@ -40,9 +40,9 @@ use app\modules\pms\models\Task;
 	<tbody>
 	<?php
 foreach ($query->each() as $key => $user) {
-
-    $taskCount = Task::getMy($user->id)->count();
-    $taskTime = Task::getMy($user->id)->sum('estimated_time');
+    $queryTask = Task::getMy($user->id);
+    $taskCount = $queryTask->count();
+    $taskTime = $queryTask->sum('estimated_time') - $queryTask->sum('actual_time');
 
     ?>
 			<tr>
