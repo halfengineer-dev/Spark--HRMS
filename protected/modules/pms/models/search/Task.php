@@ -229,7 +229,13 @@ class Task extends TaskModel
             'Updation',
             'Resolve',
             'Create',
-            'test'
+            'test',
+            'this',
+            'by',
+            'task',
+            'and',
+            'please',
+            'perform'
         ];
         $title = str_ireplace($aCommonWords, '', $this->title);
         $title = preg_replace('/\s+/', ' ', $title);

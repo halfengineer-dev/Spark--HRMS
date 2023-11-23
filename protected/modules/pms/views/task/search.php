@@ -3,6 +3,7 @@ use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use app\modules\tails\widgets\SpeechWidget;
 ?>
 
 <div class="wrapper">
@@ -35,7 +36,7 @@ use yii\helpers\Url;
                     ?> 	
                       <div class="d-md-flex align-items-start w-100">
 							<div class="flex-grow-1 ">
-					 <?php echo $form->field($searchModel, 'title')->textInput(['maxlength' => 256,'class' => 'form-control w-100']) ?>
+					 <?php echo $form->field($searchModel, 'title')->widget(SpeechWidget::class,['options'=>['maxlength' => 256,'class' => 'form-control w-100']]) ?>
 							 <br> <br> <br>
 							</div>
 							<div class="text-center ml-sm-3">
