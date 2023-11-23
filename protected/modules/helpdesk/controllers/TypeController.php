@@ -117,7 +117,7 @@ class TypeController extends TController
         $model = new Type();
         $model->loadDefaultValues();
         $model->state_id = Type::STATE_ACTIVE;
-
+        $model->type_id = 0;
         /*
          * if (is_numeric($id)) {
          * $post = Post::findOne($id);
