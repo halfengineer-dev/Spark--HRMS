@@ -1,6 +1,7 @@
 <?php
 use app\components\TActiveForm;
 use app\models\User;
+use app\modules\tails\widgets\SpeechWidget;
 use yii\helpers\Html;
 
 /* @var $this yii\web\View */
@@ -26,9 +27,8 @@ use yii\helpers\Html;
 
    	<div class="col-md-9">
       <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
-	 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
-	 
-	  <?php echo  $form->field($model, 'steps_to_reproduce')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
+      		 <?php echo  $form->field($model, 'description')->widget ( SpeechWidget::class, [  'type' => SpeechWidget::TYPE_TEXTAREA,'options' => [ 'rows' => 6 ]]); //$form->field($model, 'agenda')->textarea(['rows' => 6]); ?>
+      		  <?php echo  $form->field($model, 'steps_to_reproduce')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
 	</div>
 
 	<div class="col-md-3">
