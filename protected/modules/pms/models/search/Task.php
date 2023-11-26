@@ -237,7 +237,7 @@ class Task extends TaskModel
             'please',
             'perform'
         ];
-        $title = str_ireplace($aCommonWords, '', $this->title);
+        $title = str_ireplace($aCommonWords, ' ', $this->title);
         $title = preg_replace('/\s+/', ' ', $title);
         $titleKeywords = explode(' ', $title);
         $titleKeywords = array_filter($titleKeywords, 'trim');
