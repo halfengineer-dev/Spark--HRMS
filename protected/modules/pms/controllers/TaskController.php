@@ -475,20 +475,52 @@ class TaskController extends TController
 
     public function actionSearch($id, $m = null, $ticket_id = null, $type = 1, $bug = null)
     {
+        if (is_numeric($id)) {
+            
+            $project = Project::findOne($id);
+        }
+        
+        if (is_numeric($m)) {
+            
+            $milestone = Milestone::findOne($m);
+            if ($milestone == null) {
+                throw new NotFoundHttpException('The requested milestone does not exist.');
+            }
+            
+            if (! $milestone->isActive()) {
+                throw new NotFoundHttpException('The requested milestone not active');
+            }
+            
+  
+            $project = $milestone->project;
+        }
+        
+        if (! is_numeric($id) || $project == null) {
+            throw new NotFoundHttpException('The requested Project does not exist.');
+        }
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        if (! $project->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
+        }
+        /*
+         * if ($project->track_budget && $project->nextReleaseCount() == 0) {
+         * throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without next release plan'));
+         * }
+         */
+        if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
+        }
+        
+        if ($project->is_lock) {
+            throw new HttpException(403, Yii::t('app', 'Project is locked'));
+        }
+        
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
 
         $dataProvider = $searchModel->search($params, true);
-
-        if (is_numeric($id)) {
-            // $searchModel->project_id = $id;
-            // Project::findOne($id);
-            /*
-             * $dataProvider->query->orderBy(
-             * 't.project_id' => $project->id
-             * ]);
-             */
-        }
 
         return $this->render('search', [
             'searchModel' => $searchModel,
