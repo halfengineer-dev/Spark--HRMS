@@ -587,7 +587,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'assign_to_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -598,7 +598,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'responsible_user_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -609,7 +609,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::className(), [
             'id' => 'created_by_id'
-        ]);
+        ])->cache();
     }
 
     /**
@@ -620,7 +620,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(Project::className(), [
             'id' => 'project_id'
-        ])->cache(10);
+        ]);
     }
 
     /**
@@ -631,7 +631,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(TaskType::className(), [
             'id' => 'type_id'
-        ]);
+        ])->cache();
     }
 
     /**
