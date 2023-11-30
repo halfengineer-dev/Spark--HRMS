@@ -19,6 +19,7 @@ use app\widgets\CompanySelect;
 use app\models\User;
 use app\models\App;
 use app\modules\helpdesk\widgets\PendingTicket;
+use app\modules\scheduler\widget\SchedulerWidget;
 
 $user = Yii::$app->user->identity;
 
@@ -167,8 +168,8 @@ if ($apps->count() > 0) {
 						    <li><?php echo PendingTicket::widget(['visible'=>true]);?></li>
 							<li><?php echo Approval::widget(['visible'=>true]);?></li>
 							<li class="dropdown"><span class="d-none d-xl-block"> <a href="#"
-									id="show-help" title="Help"><i class="fa fa-question-circle f-16"></i>
-										Help</a>
+									id="show-help" title="Help"><i
+										class="fa fa-question-circle f-16"></i> Help</a>
 							</span> <span class="d-block d-xl-none"> <a href="#"
 									id="show-help" title="Help"><i
 										class="fa fa-question-circle f-16"></i></a>
@@ -186,7 +187,8 @@ if ($apps->count() > 0) {
         echo Url::toRoute([
             '/favorite/item'
         ]);
-        ?>" title="Favorite"> <span class="fa fa-star f-16"></span>
+        ?>"
+								title="Favorite"> <span class="fa fa-star f-16"></span>
 							</a></li>
 							<li><?php //echo NotificationWidget::widget();?></li>
 							<li><a
@@ -194,7 +196,8 @@ if ($apps->count() > 0) {
         echo Url::toRoute([
             '/calendar/index'
         ]);
-        ?>" title="Calender"> <span class="zmdi zmdi-calendar main-icon"></span>
+        ?>"
+								title="Calender"> <span class="zmdi zmdi-calendar main-icon"></span>
 							</a></li>
 							<li><a href="javascript:;" class="dropdown-toggle user-drop"
 								data-toggle="dropdown">
@@ -236,7 +239,7 @@ if ($apps->count() > 0) {
             <?=Breadcrumbs::widget(['links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
             <!--body wrapper start-->
 			<section class="main_wrapper">
-              
+              <?= SchedulerWidget::widget ()?>
                   <?= ShadowWidget::widget ()?>
                   <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>	
