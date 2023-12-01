@@ -163,7 +163,7 @@ echo \app\components\TDetailView::widget([
         ?>
 						<div class="col-md-12">
 				
-				<?=TailsWidget::widget(['prompt' => 'Write ' . $model->platform . '  code for :' . $model->title,'model' => $model,'type' => Request::TYPE_CODING,'visible' => User::hasRankGreaterThan(1000)])?>
+				<?=TailsWidget::widget(['type' => $model->platform ,'model' => $model,'visible' => User::hasRankGreaterThan(1000)])?>
 				
 				       </div>
 					<?php }?>
