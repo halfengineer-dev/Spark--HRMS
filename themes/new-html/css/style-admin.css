@@ -3069,3 +3069,28 @@ div#attendance-grid-view table td:last-child {
 .selectable {
     user-select: none;
 }
+#task-title-msg {
+	border: none;
+	background: transparent;
+	font-size: 12px !important;
+	margin-top: 3px;
+	padding: 0;
+	position: absolute;
+	bottom: -20px;
+}
+.form-group{
+	position: relative;
+}
+#task-title-button {
+    position: absolute;
+    border-radius: 0;
+    left: 0;
+    top: 0;
+    height: 34px;
+    width: 34px;
+    opacity: 1;
+    border: none;
+}
+input#task-title {
+    padding-left: 40px;
+}
