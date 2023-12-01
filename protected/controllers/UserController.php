@@ -54,7 +54,7 @@ class UserController extends TController
                         'actions' => [
                             'view',
                             'logout',
-                            'changepassword',
+                            'change-password',
                             'theme-param',
                             'ajax',
                             'image'
@@ -107,7 +107,7 @@ class UserController extends TController
                             'login',
                             'signup',
                             'recover',
-                            'resetpassword',
+                            'reset-password',
                             'login-user',
                             'profileImage',
                             'download',
@@ -362,7 +362,7 @@ class UserController extends TController
             'id' => $lastAddedUser->id
         ])->exists();
         if (! $exist) {
-                throw new HttpException(403, Yii::t('app', 'Please complete profile first of' . $lastAddedUser->full_name));
+            throw new HttpException(403, Yii::t('app', 'Please complete profile first of' . $lastAddedUser->full_name));
         }
 
         $model->loadDefaultValues();
@@ -455,7 +455,7 @@ class UserController extends TController
         ]);
     }
 
-    public function actionResetpassword($token)
+    public function actionResetPassword($token)
     {
         $this->layout = 'guest-main';
         $model = User::findByPasswordResetToken($token);
@@ -736,7 +736,7 @@ class UserController extends TController
         return $this->goHome();
     }
 
-    public function actionChangepassword($id = null)
+    public function actionChangePassword($id = null)
     {
         if ($id == null) {
             $id = Yii::$app->user->id;

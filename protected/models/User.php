@@ -13,7 +13,6 @@ namespace app\models;
 
 use app\components\helpers\TArrayHelper;
 use app\components\helpers\TEmailTemplateHelper;
-use app\components\ldap\LdapUserTrait;
 use app\models\File as UserFiles;
 use app\modules\asset\models\Log;
 use app\modules\attendance\models\AccessCard;
@@ -74,6 +73,7 @@ use yii\helpers\VarDumper;
 use yii\httpclient\Client;
 use yii\web\NotFoundHttpException;
 use app\components\helpers\TStringHelper;
+use app\modules\ldap\components\LdapUserTrait;
 
 /**
  * This is the model class for table "tbl_user".

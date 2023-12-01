@@ -9,13 +9,14 @@ namespace app\commands;
 use app\components\TConsoleController;
 use app\models\User;
 use Yii;
+use LdapRecord\Models\ActiveDirectory\User as LdapUser;
 
 class LdapController extends TConsoleController
 {
 
     /**
      */
-    public function actionIndex()
+    public function actionCleanup()
     {
         self::log('Ldap listing ');
 
@@ -28,29 +29,15 @@ class LdapController extends TConsoleController
             // error
             self::log('Ldap connection failed');
         }
-        $search = Yii::$app->ldap->getDefaultProvider()->search();
-
-        $users = $search->users()->get();
+        $users = LdapUser::get();
 
         self::log("Searching all users :" . count($users));
         foreach ($users as $user) {
 
-            $id = $user['samaccountname'][0];
-
-            /*
-             * $time = Yii::$app->ldap->getDefaultProvider()
-             * ->make()
-             * ->user()
-             * ->getLastLogon($id);
-             *
-             * $date = date('Y-m-d h:i:s', $time);
-             */
-            self::log(":   user :" . $id);
+            self::log(":   user :" . $user->email);
 
             $userQuery = User::find()->where([
-                'like',
-                'email',
-                $id
+                'email' => $user->email
             ]);
 
             User::logQuery($userQuery);
@@ -63,16 +50,13 @@ class LdapController extends TConsoleController
                 self::log("user :" . $userModel);
                 if ($userModel->state_id == User::STATE_DELETED) {
                     if ($this->force) {
-                        Yii::$app->ldap->getDefaultProvider()
-                            ->make()
-                            ->user()
-                            ->delete($id);
+                        $user->delete();
                     }
 
-                    self::log("Delete  user :" . $id);
+                    self::log("Delete  user :" . $userModel->id);
                 }
             } else {
-                self::log("NOT  user :" . $id);
+                self::log("NOT  user :" . $user);
             }
         }
     }
@@ -92,29 +76,15 @@ class LdapController extends TConsoleController
             // error
             self::log('Ldap connection failed');
         }
-        $search = Yii::$app->ldap->getDefaultProvider()->search();
-
-        $users = $search->users()->get();
+        $users = LdapUser::get();
 
         self::log("Searching all users :" . count($users));
         foreach ($users as $user) {
 
-            $id = $user['samaccountname'][0];
-
-            /*
-             * $time = Yii::$app->ldap->getDefaultProvider()
-             * ->make()
-             * ->user()
-             * ->getLastLogon($id);
-             *
-             * $date = date('Y-m-d h:i:s', $time);
-             */
-            self::log(":   user :" . $id);
+            self::log(":   user :" . $user->email);
 
             $userQuery = User::find()->where([
-                'like',
-                'email',
-                $id
+                'email' => $user->email
             ]);
 
             User::logQuery($userQuery);
@@ -125,7 +95,7 @@ class LdapController extends TConsoleController
                 self::log("user :" . $userModel);
                 $userModel->ldapStateUpdate();
             } else {
-                self::log("NOT  user :" . $id);
+                self::log("NOT  user :" . $user);
             }
         }
     }

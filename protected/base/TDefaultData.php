@@ -14,7 +14,6 @@ namespace app\base;
 use app\models\User;
 use app\models\UserRole;
 use app\modules\announcement\models\Category;
-use app\modules\attendance\models\Machine;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Currency;
 use app\modules\helpdesk\models\TicketType;

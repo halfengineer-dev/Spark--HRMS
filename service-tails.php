@@ -28,6 +28,6 @@ function cmd($application, $cmd)
     }
 }
 
-if (Yii::$app->hasModule('calling')) {
+if (Yii::$app->hasModule('tails')) {
      cmd($application, '/tails/llama/process');
 }

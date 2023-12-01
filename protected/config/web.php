@@ -198,7 +198,12 @@ if (YII_ENV == 'dev') {
     ];
 }
 if (defined('ENABLE_LDAP')) {
-    $config['components']['ldap'] = @include ('ldap.php');
+    $config['components']['ldap'] = [
+        'class' => 'app\modules\ldap\components\Connection'
+    ];
+    $config['modules']['ldap'] = [
+        'class' => 'app\modules\ldap\Module'
+    ];
 }
 if (defined('ENABLE_MEM_CACHE')) {
     $config['components']['cache'] = require ('memcache.php');

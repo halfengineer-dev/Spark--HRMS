@@ -11,9 +11,25 @@
 # store the current dir
 CUR_DIR=$(pwd)
 SCRIPT_DIR=$(dirname $0)
+VENDOR_DIR=$SCRIPT_DIR/vendor
 
 echo "Starting in latest changes for SCRIPTs..."
 
+if [ ! -d "$VENDOR_DIR" ]; then
+  echo "first time run so install required things"
+  # script statements if $DIR doesn't exist.
+  composer install --prefer-dist
+
+
+	if [ -f "console.php" ]
+	then
+	  echo "php console.php migrate"
+	  php console.php migrate  --interactive=0
+	  php console.php module/migrate 
+	  php console.php cache/flush-all 
+	fi
+fi
+echo "Complete!"
 
 while true
 do

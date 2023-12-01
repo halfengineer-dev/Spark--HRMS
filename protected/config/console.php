@@ -99,7 +99,12 @@ $config['modules']['backup'] = [
     'class' => 'app\modules\backup\Module'
 ];
 if (defined('ENABLE_LDAP')) {
-    $config['components']['ldap'] = @include ('ldap.php');
+    $config['components']['ldap'] = [
+        'class' => 'app\modules\ldap\components\Connection'
+    ];
+    $config['modules']['ldap'] = [
+        'class' => 'app\modules\ldap\Module'
+    ];
 }
 $config['modules']['installer'] = [
     'class' => 'app\modules\installer\Module',

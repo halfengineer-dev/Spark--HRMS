@@ -2,24 +2,22 @@
 use app\assets\AppAsset;
 use app\components\FlashMessage;
 use app\components\TActiveForm;
+use app\models\App;
+use app\models\User;
 use app\modules\announcement\widgets\Announcements;
 use app\modules\attendance\widgets\Summary;
 use app\modules\help\widgets\RemoteHelpWidget;
+use app\modules\helpdesk\widgets\PendingTicket;
+use app\modules\meal\widgets\MealCount;
+use app\modules\scheduler\widget\SchedulerWidget;
 use app\modules\shadow\components\ShadowWidget;
 use app\modules\workflow\widgets\Approval;
-use app\modules\workflow\widgets\Workflow;
+use app\widgets\CompanySelect;
 use app\widgets\TopNavbar;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
-use app\modules\meal\widgets\MealCount;
-use app\components\TMenuFilter;
-use app\widgets\CompanySelect;
-use app\models\User;
-use app\models\App;
-use app\modules\helpdesk\widgets\PendingTicket;
-use app\modules\scheduler\widget\SchedulerWidget;
 
 $user = Yii::$app->user->identity;
 
@@ -209,8 +207,9 @@ if ($apps->count() > 0) {
 									<li><a href="<?php echo $user->getUrl();?>"> <i
 											class="fa fa-user pull-right"></i> Profile
 									</a></li>
-									<li><a href="<?php  echo $user->getUrl('changepassword');?>"> <span
-											class="fa fa-key pull-right"></span> <span>Change Password</span>
+									<li><a href="<?php  echo $user->getUrl('change-password');?>">
+											<span class="fa fa-key pull-right"></span> <span>Change
+												Password</span>
 									</a></li>
 									<li><a href="<?php echo $user->getUrl('update');?>"> <span
 											class="fa fa-pencil pull-right"></span> Update
