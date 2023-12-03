@@ -72,11 +72,7 @@ class LdapController extends TConsoleController
             return true;
         }
 
-        if (! Yii::$app->ldap->connect()) {
-            // error
-            self::log('Ldap connection failed');
-        }
-        $users = LdapUser::get();
+        $users = Yii::$app->ldap->findAll();
 
         self::log("Searching all users :" . count($users));
         foreach ($users as $user) {

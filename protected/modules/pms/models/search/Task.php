@@ -204,6 +204,7 @@ class Task extends TaskModel
         if ($filter) {
 
             $query->andWhere($this->filterTitle());
+            $query->limit(20);
         } else {
             $query->andFilterWhere([
                 'like',
