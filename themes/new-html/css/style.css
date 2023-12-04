@@ -1269,9 +1269,9 @@ header {
   display: inline-block;
 }
 .login_wrapper {
-  overflow: hidden;
-  height: 100vh;
-  background-color: #fff;
+	overflow: hidden;
+	background-color: #fff;
+	padding: 200px 0 150px;
 }
 .social_left {
 	list-style: none;
@@ -1307,10 +1307,7 @@ header {
   flex-direction: column;
   justify-content: center;
 }
-.inner-content {
-  margin-left: 150px;
-  padding-right: 150px;
-}
+
 .right-cont >h4 {
   color: #000;
   font-size: 20px;
@@ -1333,6 +1330,9 @@ header {
 .style a {
     color: #1fae66;
     font-weight: 600;
+}
+.style a:hover {
+	text-decoration: underline;
 }
 .content-bottom {
   margin-bottom: 18px;
@@ -1358,15 +1358,17 @@ header {
 .login-form label {
 	color: #fff;
 }
+.innerdiv {
+	background: #1fae66;
+	border-radius: 10px;
+}
 .login-right {
-	padding: 40px 35px;
 	max-width: 100%;
 	margin: 0 auto;
 	display: flex;
 	flex-direction: column;
 	height: 100%;
 	justify-content: center;
-	background: #1fae66;
 }
 .title {
   font-size: 32px;
@@ -1494,28 +1496,16 @@ hr{
     margin-bottom: 0.2rem;
 }
 @media screen and (max-width:1600px) {
-	.inner-content {
-		margin-left: 75px;
-		padding-right: 100px;
-	}
 	.logo {
 		left: 100px;
 	}
 }
 @media screen and (max-width:1300px) {
-	.inner-content {
-		margin-left: 30px;
-		padding-right: 70px;
-	}
 	.logo {
 		left: 50px;
 	}
 }
 @media screen and (max-width:1199px) {
-	.inner-content {
-		margin-left: 0px;
-		padding-right: 0px;
-	}
 	.logo {
 		left: 25px;
 	}
@@ -1531,11 +1521,6 @@ hr{
 		margin: 68px auto 0;
 		
 	}
-	.inner-content {
-		padding: 45px 45px 70px;
-		max-width: 600px;
-		margin: 0 auto;
-	}
 	.login_wrapper {
 		height: 100%;
 	}
@@ -1544,12 +1529,7 @@ hr{
 	}
 }
 @media screen and (max-width:767px) {
-	.inner-content,.login-right{
-		max-width: 100%;
-	}
-	.inner-content {
-		padding: 30px 30px 90px;
-	}
+
 	.logo {
 		position: unset;
 	}

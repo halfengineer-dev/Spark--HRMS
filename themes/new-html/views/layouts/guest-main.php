@@ -148,19 +148,55 @@ echo date('Y')?>  <a
 		</div>
 	</footer>
 	<?php }else{?>
-  <footer class="login_footer">
-    <div class="row">
-      <div class="col-md-12 text-center">
-        <p class="mb-0">&copy; 2016-<?php
+  	<footer>
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="copyright text-center">
+						<ul class="footer_bottom_ul">
+							<li><a href="<?php
+
+echo Url::toRoute([
+        '/site/terms'
+    ])?>"> Terms
+									of services</a></li>
+							<li><a href="<?php
+
+echo Url::toRoute([
+        '/site/about'
+    ])?>"> About
+									Us</a></li>
+							<li><a href="<?php
+
+echo Url::toRoute([
+        '/site/privacy'
+    ])?>">
+									Privacy Policy</a></li>
+						</ul>
+						<ul class="social">
+							<li><a href="<?=Yii::$app->params['twitter']?>" target="_blank"><i
+									class="fa fa-twitter"></i></a></li>
+							<li><a href="<?=Yii::$app->params['facebook']?>" target="_blank"><i
+									class="fa fa-facebook"></i></a></li>
+							<li><a href="<?=Yii::$app->params['youtube']?>" target="_blank"><i
+									class="fa fa-youtube"></i></a></li>
+						</ul>
+						<div class="row">
+							<div class="col-md-12 text-center">
+								<p class="mb-0">&copy; 2016-<?php
 
 echo date('Y')?>  <a
-            target="_blank" href="<?=Url::home();?>"><?=Yii::$app->name?></a>
-          | All Rights Reserved. Powered By <a target="_blank"
-            href="<?=Yii::$app->params['companyUrl'];?>"><?=Yii::$app->params['company']?></a>
-        </p>
-      </div>
-    </div>
-  </footer>
+										target="_blank" href="<?=Url::home();?>"><?=Yii::$app->name?></a>
+									| All Rights Reserved. Powered By <a target="_blank"
+										href="<?=Yii::$app->params['companyUrl'];?>"><?=Yii::$app->params['company']?></a>
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
   <?php }?>
 	<!-- Footer END -->
 	<!-- .vc_body END  -->
