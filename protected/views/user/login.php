@@ -30,16 +30,13 @@ if (Yii::$app->session->hasFlash('success')) :
 
 ?>
 <div class="login_wrapper">
-	<div class="container-fluid h-100 px-0">
+	<div class="container h-100 px-0">
 		<div class="row flex-lg-row flex-column-reverse main-height">
-			<div class="col-lg-8">
-				<div class="login-left px-md-4">
-
+			<div class="col-lg-6">
+				<div class="login-left">
 					<div class="inner-content">
 						<h2 class="title mb-4">
-							<span class="wel-title">Welcome To</span> <br>All-In-One Project
-							Management Information System
-						</h2>
+							<span class="wel-title">Welcome To</span> ProMIS.ONE</h2>
 						<div class="bottom-content">
 							<div class="content-bottom">
 								<span class="icon-align"> <i class="fa fa-check"
@@ -72,44 +69,15 @@ if (Yii::$app->session->hasFlash('success')) :
 								</div>
 							</div>
 						</div>
-						<hr class="mt-4 mb-4">
-						<ul class="login_left">
-
-							<li><a
-								href="<?php
-
-        echo Url::toRoute([
-            '/terms'
-        ])?>"> Terms of services</a></li>
-							<li><a
-								href="<?php
-
-        echo Url::toRoute([
-            '/about'
-        ])?>"> About Us</a></li>
-							<li><a
-								href="<?php
-
-        echo Url::toRoute([
-            '/privacy'
-        ])?>"> Privacy Policy</a></li>
-						</ul>
-						<ul class="social_left text-center">
-							<li><a href="<?=Yii::$app->params['twitter']?>" target="_blank"><i
-									class="fa fa-twitter"></i></a></li>
-							<li><a href="<?=Yii::$app->params['facebook']?>" target="_blank"><i
-									class="fa fa-facebook"></i></a></li>
-							<li><a href="<?=Yii::$app->params['youtube']?>" target="_blank"><i
-									class="fa fa-youtube"></i></a></li>
-						</ul>
 					</div>
 					<div class="image"></div>
 				</div>
 			</div>
-			<div class="col-lg-4">
+			<div class="col-lg-5 offset-lg-1">
 				<div class="login-right">
 				<div class="row">
-				<div class="col-lg-9 mx-auto">
+				<div class="col-lg-12 mx-auto">
+					<div class="innerdiv p-lg-5 p-3">
 					<h1 class="title">Login to ProMIS.ONE</h1>
 					 <?php
 						$form = TActiveForm::begin([
@@ -156,6 +124,7 @@ if (Yii::$app->session->hasFlash('success')) :
 							</div>
 						</div>
 					    <?php TActiveForm::end()?>
+					</div>
 					</div>
 					</div>
 				</div>
