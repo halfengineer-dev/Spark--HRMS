@@ -78,7 +78,8 @@ class TicketController extends TController
                             'convert',
                             'assign-me',
                             'add-feedback',
-                            'escalate'
+                            'escalate',
+                            'transfer'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -582,6 +583,22 @@ class TicketController extends TController
         ]);
     }
 
+    public function actionTransfer($id)
+    {
+        $model = $this->findModel($id);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->goBack($model->getUrl());
+        }
+        return $this->render('transfer', [
+            'model' => $model
+        ]);
+    }
+
     /**
      * Finds the Ticket model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -738,6 +755,11 @@ class TicketController extends TController
                             'label' => '<span class="glyphicon glyphicon-exclamation-sign"></span> Escalate',
                             'title' => Yii::t('app', 'Escalate'),
                             'url' => $model->getUrl('escalate')
+                        ];
+                        $this->menu['transfer'] = [
+                            'label' => '<span class="glyphicon glyphicon-user">Transfer</span>',
+                            'title' => Yii::t('app', 'transfer ticket'),
+                            'url' => $model->getUrl('transfer')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
