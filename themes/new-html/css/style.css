@@ -24,6 +24,7 @@ body,html
 {
 	width: 100%;
 	height: 100%;
+
 }
 .main_wrapper 
 {
@@ -689,17 +690,20 @@ article.blog-post {
 }
 .form-control-feedback {
 	position: absolute;
-	top: 35px;
-	right: 22px;
+	top: 30px;
+	left: 0;
 	z-index: 2;
 	display: block;
-	width: 40px;
-	height: 40px;
-	line-height: 40px;
+	width: 50px;
+	height: 50px;
+	line-height: 50px;
 	text-align: center;
 	pointer-events: none;
 	font-size: 17px;
-	color: #1fae66;
+	background: #f79b2c;
+	color: #fff;
+	border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
 }
 .login-bg h2
 {
@@ -1293,12 +1297,15 @@ header {
 	text-align: center;
 	line-height: 40px;
 }
+.social_left li a:hover{
+	border: 1px solid #f79b2c;	
+	background: #f79b2c;
+}
 .login-left {
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #1fae6621;
 }
 .inner-content {
   margin-left: 150px;
@@ -1331,38 +1338,42 @@ header {
   margin-bottom: 18px;
 }
 .content-bottom i {
-  color: #1fae66;
-  font-size: 20px;
-  width: 40px;
-  height: 40px;
-  background: #ffffff;
-  text-align: center;
-  line-height: 40px;
-  border-radius: 50px;
-  box-shadow: rgb(31 174 102 / 12%) 5px 1px 6px, rgb(31 174 102 / 20%) 0px 1px 8px;
+	color: #fff;
+	font-size: 20px;
+	width: 40px;
+	height: 40px;
+	background: #f79b2c;
+	text-align: center;
+	line-height: 40px;
+	border-radius: 50px;
+	box-shadow: rgb(31 174 102 / 12%) 5px 1px 6px, rgb(31 174 102 / 20%) 0px 1px 8px;
 }
-
+.sidebox {
+	background: #1fae66;
+}
 .logo {
   position: absolute;
   left: 150px;
 }
-
-.login-right {
-  padding: 40px 35px;
-  max-width: 600px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  justify-content: center;
+.login-form label {
+	color: #fff;
 }
-
+.login-right {
+	padding: 40px 35px;
+	max-width: 100%;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	justify-content: center;
+	background: #1fae66;
+}
 .title {
   font-size: 32px;
   font-weight: 500;
   margin-bottom: 5px;
   font-family: 'Nunito Sans', sans-serif;
-  color: #1fae66;
+  color: #fff;
 }
 .inner-content .title{
   color: #000;
@@ -1378,12 +1389,12 @@ header {
   font-family: 'Nunito Sans', sans-serif;
 }
 .forgot-password a {
-    color: #1fae66;
-    font-weight: 600;
+	color: #fff;
+	font-weight: 600;
+	text-decoration: underline;
 }
 .forgot-password a:hover{
   color: #000;
-  text-decoration: none;
 }
 .btn-theme {
     background-color: #1fae66;
@@ -1401,11 +1412,12 @@ header {
   background-color: transparent;
 }
 
-.form-control {
+.login-form .form-control {
   height: 50px;
-  border-radius: 8px;
+  border-radius: 5px;
   border: 1px solid #e4e4e4;
-  box-shadow: rgb(31 174 102 / 10%) 0px 2px 5px 0px, rgba(0, 0, 0, 0.05) 0px -1px 1px 0px;
+  box-shadow: rgb(31 174 102 / 10%) 0px 2px 5px 0px, rgba(0, 0, 0, 0.1) 0px -1px 1px 0px;
+  padding-left: 65px;
 }
 
 .form-control:focus {
@@ -1446,8 +1458,30 @@ footer a:hover{
 }
 hr{
   border-color: #1fae66;
-  margin: 30px;
 }
+.login-form .form-group .form-group{
+	margin:0;
+}
+.btn-yellow {
+    background-color: #f79b2c;
+    color: #fff;
+    border-radius: 8px;
+    padding: 0 30px;
+    width: 100%;
+    border: 1px solid #f79b2c;
+    font-weight: 800;
+    height: 50px;
+    line-height: 50px;
+	box-shadow: 0px 0px 4px rgba(0,0,0,0.3) !important;
+	font-family:'Nunito Sans' !important;
+	font-size: 18px;
+}
+.btn-yellow:hover {
+  color: #fff;
+  background-color: #df7e0a;
+  border: 1px solid #df7e0a;
+}
+
 .login_left li {
   display: inline-block;
 }
