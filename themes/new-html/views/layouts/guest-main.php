@@ -44,22 +44,22 @@ echo $this->theme->getUrl('js/custom.js')?>"></script>
 $this->beginBody()?>
       <!----------------- Header Start--------------------- -->
 	<header>
-		<nav class="navbar navbar-expand-md bg-white">
-			<div class="container-fluid">
-				<div class="logo">
-					<a href="<?=Url::home();?>" class="navbar-brand"><img
+
+  <nav class="navbar navbar-expand-md bg-white">
+  <div class="container-fluid">
+  <div class="logo"> <a class="navbar-brand" href="<?=Url::home();?>"><img
 						src="<?php
 
 echo $this->theme->getUrl('img/logo.png')?>"
-						class="img-fluid" alt="logo"> </a>
-				</div>
-				<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-					data-bs-target="#collapsibleNavbar">
-					<span class="navbar-toggler-icon"></span>
-				</button>
-				<div class="collapse navbar-collapse" id="collapsibleNavbar">
+						class="img-fluid" alt="logo"> </a></div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar" aria-controls="collapsibleNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+
+
 					<ul
-						class="nav navbar-navme-auto text-sm-center text-xs-center align-items-center">
+						class="nav navbar-nav ms-auto text-sm-center text-xs-center align-items-center">
 						<li class=""><a href="<?=Url::home();?>" class="mega-link"> <span
 								class="menu-text">Home</span>
 						</a></li>
