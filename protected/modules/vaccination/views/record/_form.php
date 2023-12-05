@@ -18,7 +18,6 @@ $form = TActiveForm::begin([
         'class' => 'row'
     ]
 ]);
-// echo $form->errorSummary($model);
 ?>
          <div class="col-md-6">
                <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '', 'disabled' => (isset(\Yii::$app->request->queryParams['id'])) ?? false]) ?>
@@ -43,7 +42,6 @@ $form = TActiveForm::begin([
                   <?php
 
                 echo $form->field($model, 'next_date')->widget(yii\jui\DatePicker::class, [
-                    // 'dateFormat' => 'php:Y-m-d',
                     'options' => [
                         'class' => 'form-control'
                     ],
@@ -53,7 +51,7 @@ $form = TActiveForm::begin([
                     ]
                 ])?>
                               <?php echo $form->field($model, 'certificate_file')->fileInput() ?>
-                              <?php // echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+                            
                         <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
       <?php }?>         </div>
 	<div class="col-md-12 text-end">
