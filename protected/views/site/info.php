@@ -16,9 +16,9 @@
 			<div class="card-body">
 			
 				<ul class="nav nav-tabs" role="tablist">
-					<li class="nav-item d-inline-block w-auto"><a class="nav-link active" data-toggle="tab"
+					<li class="nav-item d-inline-block w-auto"><a class="nav-link active" data-bs-toggle="tab"
 						href="#general">General</a></li>
-					<li class="nav-item d-inline-block w-auto"><a class="nav-link" data-toggle="tab"
+					<li class="nav-item d-inline-block w-auto"><a class="nav-link" data-bs-toggle="tab"
 						href="#technical">Technical</a></li>
 				</ul>
 				<!-- Tab panes -->

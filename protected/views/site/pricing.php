@@ -3,7 +3,7 @@
    ?>
 <br>
 <!-- ******PRICE PLAN****** -->
-<section id="price-plan" class="price-plan section">
+<section id="price-plan" class="price-plan section mt-lg-5 pt-5">
    <div class="container-fluid ">
       <h2 class="h1 bottomline-center text-center">
          <strong>Find a plan </strong> <span class="font-light">that’s right for you..</span>

@@ -65,7 +65,7 @@
 											<b> User Name: </b> admin
 										</h5>
 									</div>
-									<div class="col-sm-6 text-right">
+									<div class="col-sm-6 text-end">
 										<h5>
 											<b> Password:</b> admin
 										</h5>
