@@ -34,35 +34,35 @@ use app\modules\attendance\models\Record;
     $paidDays = $full_present + ($half_present / 2);
     ?>
     
-    		<h6 class="mb-0 mr-5">
+    		<h6 class="mb-0 me-5">
 				<span class="text-success "> Total Paid days : </span> <small><?= $paidDays?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-success "> Present days : </span> <small><?= Record::getMonthSummary($id,Record::STATE_PRESENT)  ?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-success">Extra Payable : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EXTRA_PAYABLE)  ?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-success ">Extra Payable Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EPH)  ?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-info "> Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_HALFDAY)  ?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-info ">UnApproved Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_UNAPPROVED_HD)  ?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-info">Leave : </span> <small><?= Record::getMonthSummary($id,Record::STATE_LEAVE)  ?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-info">Short Leave : </span> <small><?= Record::getMonthSummary($id,Record::STATE_SHORTLEAVE)  ?></small>
 			</h6>
 
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-danger">Absent Days :</span> <small><?= Record::getMonthSummary($id,Record::STATE_ABSENT)  ?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-danger "> Sick days : </span> <small><?= Record::getMonthSickData($id)  ?></small>
 			</h6>
 		</div>

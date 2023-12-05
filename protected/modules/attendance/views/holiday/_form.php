@@ -68,7 +68,7 @@ echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class, [
 	 <?php }?>		
  <?php /*echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) */ ?>
 	 		
- <div class="form-group col-md-12 text-right">
+ <div class="form-group col-md-12 text-end">
 	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'holiday-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
 	</div>
 

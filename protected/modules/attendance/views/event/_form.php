@@ -63,7 +63,7 @@ echo $form->field($model, 'time')->widget(TimePicker::classname(), [
 ?> 
     <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(), ['prompt' => '']) ?>
 </div>
-	<div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-end">
 	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'event-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 <?php TActiveForm::end(); ?>
