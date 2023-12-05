@@ -38,37 +38,8 @@ if (Yii::$app->session->hasFlash('success')) :
 					<div class="inner-content">
 						<h2 class="title mb-4">
 							<span class="wel-title">Welcome To</span> ProMIS.ONE</h2>
-						<div class="bottom-content">
-							<div class="content-bottom">
-								<span class="icon-align"> <i class="fa fa-check"
-									aria-hidden="true"></i></span>
-								<div class="right-cont">
-									<h4>How to Use</h4>
-									<p class="style">Use your login email and password.</p>
-								</div>
-							</div>
-							<div class="content-bottom">
-								<span class="icon-align"> <i class="fa fa-unlock-alt"
-									aria-hidden="true"></i>
-								</span>
-								<div class="right-cont">
-									<h4>Suggestion</h4>
-									<p class="style">Your PC login username and password should
-										work. Make sure you have caps off.</p>
-								</div>
-							</div>
-							<div class="content-bottom">
-								<span class="icon-align"> <i class="fa fa-code-fork"
-									aria-hidden="true"></i>
-								</span>
-								<div class="right-cont">
-									<h4>Help</h4>
-									<p class="style">
-										If you need any help, please contact support team. You can try
-										<a href="" target="_blank">IT Help Page</a> .
-									</p>
-								</div>
-							</div>
+							<div class="vediobox">
+							<iframe width="100%" height="100%" src="https://www.youtube.com/embed/yAoLSRbwxL8?si=NyGmGLFETrKA3Kmu" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 						</div>
 					</div>
 					<div class="image"></div>
@@ -127,6 +98,52 @@ if (Yii::$app->session->hasFlash('success')) :
 					</div>
 					</div>
 				</div>
+			</div>
+			<div class="col-md-12 mt-5">
+			<div class="bottom-content row">
+			<div class="col-md-4 mb-3">
+					<div class="card card-body mb-0 h-100">
+							<div class="content-bottom d-flex justify-content-start align-items-center h-100">
+								<span class="icon-align"> <i class="fa fa-check"
+									aria-hidden="true"></i></span>
+								<div class="right-cont">
+									<h4>How to Use</h4>
+									<p class="style">Use your login email and password.</p>
+								</div>
+							</div>
+					</div>
+					</div>
+					<div class="col-md-4 mb-3">
+					<div class="card card-body mb-0 h-100">
+							<div class="content-bottom d-flex justify-content-start align-items-center h-100">
+								<span class="icon-align"> <i class="fa fa-unlock-alt"
+									aria-hidden="true"></i>
+								</span>
+								<div class="right-cont">
+									<h4>Suggestion</h4>
+									<p class="style">Your PC login username and password should
+										work. Make sure you have caps off.</p>
+								</div>
+							</div>
+					</div>
+					</div>
+					<div class="col-md-4 mb-3">
+					<div class="card card-body mb-0 h-100">
+							<div class="content-bottom d-flex justify-content-start align-items-center h-100">
+								<span class="icon-align"> <i class="fa fa-code-fork"
+									aria-hidden="true"></i>
+								</span>
+								<div class="right-cont">
+									<h4>Help</h4>
+									<p class="style">
+										If you need any help, please contact support team. You can try
+										<a href="" target="_blank">IT Help Page</a> .
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					</div>
 			</div>
 		</div>
 	</div>
