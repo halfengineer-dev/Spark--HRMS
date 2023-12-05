@@ -27,7 +27,7 @@ $this->head()?>
 <link rel="stylesheet"
 	href="<?php
 
-echo $this->theme->getUrl('css/font-awesome.css')?>">
+echo $this->theme->getUrl('css/all.css')?>">
 <link href="<?php
 
 echo $this->theme->getUrl('css/style.css')?>"

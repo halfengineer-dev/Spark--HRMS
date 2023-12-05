@@ -3,7 +3,7 @@
    <style>
    @font-face {
    font-family: 'Lato-Regular';
-       src: url(<?php echo Yii::$app->urlManager->createAbsoluteUrl('/');  ?>/themes/new-html/fonts/Lato-Regular.ttf);
+       src: url(<?php echo Yii::$app->urlManager->createAbsoluteUrl('/');  ?>/themes/new-html/fonts/Roboto-Regular.ttf);
 }
       body {
           font-family: 'Lato-Regular';
@@ -46,7 +46,7 @@
                         <tr>
                      <td align="left">
                        <a target="_blank" style="text-decoration: none;  display: block;"href="<?php echo Yii::$app->urlManager->createAbsoluteUrl ( '/' )?>">
-                        <img src="<?php	echo Yii::$app->urlManager->createAbsoluteUrl ( '/' );?>/themes/new-html/img/promis_logo.png" alt="logo" style="border: 0px;">
+                        <img src="<?php	echo Yii::$app->urlManager->createAbsoluteUrl ( '/' );?>/themes/new-html/img/logo.png" alt="logo" style="border: 0px;">
                      </a>
                    </td>
                    <td style="text-align: right;">

@@ -15,8 +15,8 @@
 @font-face {
  font-family: 'Roboto-Regular';
  src: url(../fonts/Roboto-Regular.ttf),
-  url(../fonts/roboto-regular-webfont.woff),
-  url(../fonts/roboto-regular-webfont.woff2);
+  url(../fonts/roboto-regular.woff),
+  url(../fonts/roboto-regular.woff2);
 }
 a{
 	text-decoration: none;
