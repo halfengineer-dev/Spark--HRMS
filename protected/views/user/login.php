@@ -3,6 +3,7 @@ use app\components\TActiveForm;
 use yii\helpers\Url;
 use yii\helpers\Html;
 ?>
+<link rel="stylesheet" href="<?php echo $this->theme->getUrl('css/login.css')?>">
 <?php
 $fieldOptions1 = [
     'options' => [
@@ -93,7 +94,7 @@ if (Yii::$app->session->hasFlash('success')) :
 
 
 						<div class="row">
-							<div class="col-md-12">
+							<div class="col-md-12 mb-3">
 								<div class="form-group">
 									<div class="position-relative">
 									<?= $form->field ( $model, 'username', $fieldOptions1 )->textInput ( [ 'placeholder' => defined('ENABLE_LDAP')? 'Domain username':$model->getAttributeLabel ( 'email' ) ] )?>
