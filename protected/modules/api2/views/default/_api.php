@@ -63,7 +63,6 @@ foreach ($model as $class => $apis) {
         ?>
 			</div>
 		</td>
-	<!-- <td><input type="radio">Js_json</td> -->
 	
 	<tr>
 		<td colspan="5">
