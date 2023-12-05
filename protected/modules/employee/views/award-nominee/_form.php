@@ -68,7 +68,7 @@ echo $form->errorSummary($model);
         }
         ?>
 	</div>
-	<div class="col-md-12 text-right">
+	<div class="col-md-12 text-end">
       <?=Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'award-nominee-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'])?>
    </div>
    <?php

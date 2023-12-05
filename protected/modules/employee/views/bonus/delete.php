@@ -77,7 +77,7 @@ $form = TActiveForm::begin([
         ]);
         ?>
          echo $form->errorSummary($model);	
-         ?>         <div class="col-md-12 text-right">
+         ?>         <div class="col-md-12 text-end">
             <?= Html::submitButton('Confirm', ['id'=> 'bonus-form-submit','class' =>'btn btn-success']) ?>
          </div>
          <?php TActiveForm::end(); ?>

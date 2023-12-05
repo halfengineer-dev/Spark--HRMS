@@ -111,7 +111,7 @@ echo $form->errorSummary($model);
 	 			
 	 			</div>
 
-	<div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-end">
  <?php if(!$model->isNewRecord){?>
         <button class="btn btn-info mb-10" name="update" type="submit"
 			href=<?=Url::toRoute(['add','id'=>$model->employee_id])?>>Update</button>
