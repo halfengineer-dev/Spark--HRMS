@@ -58,7 +58,7 @@ use yii\helpers\Html;
     <?php echo $form->field($model, 'is_sticky')->checkbox()//$form->field($model, 'is_sticky')->widget(kartik\widgets\SwitchInput::class,[]) ?>
 	 <?php echo $form->field($department, 'department_id')->checkboxList(ArrayHelper::map(Department::find()->all(), 'id', 'title')) ?>	
 </div>
-<div class="form-group col-md-12 text-right">
+<div class="form-group col-md-12 text-end">
 	
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'post-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
  </div>
