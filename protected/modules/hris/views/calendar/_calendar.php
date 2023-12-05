@@ -23,7 +23,7 @@ use yii2fullcalendar\yii2fullcalendar;
 		 <?php
 echo yii2fullcalendar::widget([
     'id' => 'calendar-' . Yii::$app->controller->action->id,
-    'themeSystem' => 'bootstrap4',
+    'themeSystem' => 'bootstrap5',
     'events' => $events,
     'clientOptions' => [
         'defaultDate' => $y
