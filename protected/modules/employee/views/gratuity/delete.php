@@ -51,10 +51,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'value' => $model->getRelatedDataLink('employee_id')
                 ],
                 'duration',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
                     'attribute' => 'type_id',
                     'value' => $model->getType()

@@ -45,10 +45,7 @@ echo \app\components\TDetailView::widget([
                 'total_bonus_amount',
                 'paid_bonus_amount',
                 'install_amount',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+
             [
                     'attribute' => 'type_id',
                     'value' => $model->getType()

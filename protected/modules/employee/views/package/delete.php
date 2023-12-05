@@ -44,10 +44,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             'insurance',
             'pt',
             'gratuity',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),

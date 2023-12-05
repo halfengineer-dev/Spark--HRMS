@@ -39,10 +39,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'total_bonus_amount',
                 'paid_bonus_amount',
                 'install_amount',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
                 [
                     'attribute' => 'employee_id',
                     'format' => 'raw',

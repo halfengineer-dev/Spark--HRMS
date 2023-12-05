@@ -65,10 +65,7 @@ echo \app\components\TDetailView::widget([
                     'attribute' => 'type_id',
                     'value' => $model->getType()
                 ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+     
             'remark:html',
                 'created_on:datetime',
                 [
