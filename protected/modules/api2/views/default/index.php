@@ -137,7 +137,7 @@ span#copyBtn {
     }
     ?>
     
-<!--     <span class="pull-right">
+<!--     <span class="float-end">
 						<div class=" dropdown"><a
 							class=" dropdown-toggle text-muted waves-effect text-white waves-dark"
 							href="" data-bs-toggle="dropdown" 
