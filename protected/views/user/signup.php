@@ -2,12 +2,6 @@
  <?php
 use app\components\TActiveForm;
 use yii\helpers\Html;
-
-/* @var $this yii\web\View */
-/* @var $form yii\bootstrap\ActiveForm */
-/* @var $model \app\models\SignupForm */
-
-// $this->title = 'Signup';
 ?>
 
 <div class="container-fluid py-5">
@@ -33,7 +27,7 @@ use yii\helpers\Html;
                <?=$form->field ( $model, 'password', [ 'template' => '{input}{error}' ] )->passwordInput ( [ 'maxlength' => true,'placeholder' => 'Password' ] )->label ( false )?>
                <?=$form->field ( $model, 'confirm_password', [ 'template' => '{input}{error}' ] )->passwordInput ( [ 'maxlength' => true,'placeholder' => 'Confirm Password' ] )->label ( false )?>
                <?=Html::submitButton ( 'Signup', [ 'class' => 'btn btn-block btn-theme','name' => 'signup-button' ] )?>
-               <!-- /form -->
+   
                <?php TActiveForm::end(); ?>
             </div>
          
