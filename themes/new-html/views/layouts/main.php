@@ -2,6 +2,7 @@
 use app\assets\AppAsset;
 use app\components\FlashMessage;
 use app\components\TActiveForm;
+use app\components\widgets\CriticalErrorWidget;
 use app\models\App;
 use app\models\User;
 use app\modules\announcement\widgets\Announcements;
@@ -9,7 +10,6 @@ use app\modules\attendance\widgets\Summary;
 use app\modules\help\widgets\RemoteHelpWidget;
 use app\modules\helpdesk\widgets\PendingTicket;
 use app\modules\meal\widgets\MealCount;
-use app\modules\scheduler\widget\SchedulerWidget;
 use app\modules\shadow\components\ShadowWidget;
 use app\modules\workflow\widgets\Approval;
 use app\widgets\CompanySelect;
@@ -238,7 +238,7 @@ if ($apps->count() > 0) {
             <?=Breadcrumbs::widget(['links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
             <!--body wrapper start-->
 			<section class="main_wrapper">
-              <?= SchedulerWidget::widget ()?>
+			<?= CriticalErrorWidget::widget()?>
                   <?= ShadowWidget::widget ()?>
                   <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>	
