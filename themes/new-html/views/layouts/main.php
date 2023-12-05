@@ -240,7 +240,7 @@ if ($apps->count() > 0) {
 			<section class="main_wrapper">
               <?= SchedulerWidget::widget ()?>
                   <?= ShadowWidget::widget ()?>
-                  <?php //Summary::Widget() ?>
+                  <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>	
      				<?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
                   <?= RemoteHelpWidget::widget();?>
