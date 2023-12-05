@@ -120,11 +120,7 @@ Pjax::begin([
                 }
             ],
             'created_on:datetime',
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+    
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>',

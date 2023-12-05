@@ -44,10 +44,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'card_id',
             'issue_date:date',
             'valid_till:date',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
