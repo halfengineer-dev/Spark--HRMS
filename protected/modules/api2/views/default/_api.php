@@ -104,7 +104,7 @@ foreach ($model as $class => $apis) {
                  <div class="input-group-append cross-icon">
 								<span class="input-group-text"><i class="fa fa-remove"></i></span>
 							</div>
-							<!--                 <div class="cross-icon ml-2">
+							<!--                 <div class="cross-iconme-2">
 							 <a id="remove" style="cursor: pointer;"><i class="fa fa-remove"></i></a>
                     </div> -->
 						</div>
