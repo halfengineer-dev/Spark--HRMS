@@ -19,12 +19,7 @@ foreach ($model as $class => $apis) {
 <?=$class;?>
 </th>
 	</tr>
-	<tr>
-		<!-- <th>API</th>
-		<th>POST PARAMATERS</th> -->
-
-		<!-- <th>Response</th> -->
-	</tr>
+	
 <?php
 
     foreach ($apis as $api => $posts) {
@@ -104,9 +99,7 @@ foreach ($model as $class => $apis) {
                  <div class="input-group-append cross-icon">
 								<span class="input-group-text"><i class="fa fa-remove"></i></span>
 							</div>
-							<!--                 <div class="cross-iconme-2">
-							 <a id="remove" style="cursor: pointer;"><i class="fa fa-remove"></i></a>
-                    </div> -->
+							
 						</div>
 					</div>
 			<?php
