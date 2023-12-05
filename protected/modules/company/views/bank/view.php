@@ -47,10 +47,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'country',
                 
                 
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             'created_on:datetime',
                 [
                     'attribute' => 'company_id',
