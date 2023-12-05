@@ -76,7 +76,7 @@ echo $form->errorSummary($model);
 
 	
 				<div
-					class="col-md-12 mt-2 text-right">
+					class="col-md-12 mt-2 text-end">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'ticket-type-form-submit','class' =>'btn btn-success']) ?>
     </div>
