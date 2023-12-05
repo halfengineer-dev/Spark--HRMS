@@ -33,10 +33,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             'terms_and_conditions',
             'validity',
             'amount',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
