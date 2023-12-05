@@ -52,7 +52,7 @@ echo $form->errorSummary($model);
 	</div>
 			<div class="col-md-12">
 				<div class="form-group">
-					<div class="bottom-admin-button btn-space-bottom text-right">
+					<div class="bottom-admin-button btn-space-bottom text-end">
                			 <?= Html::submitButton( Yii::t('app', 'Save'), ['id'=> 'task-form-submit','class' => 'btn btn-success mt-0']) ?>
             		</div>
 			   </div>
