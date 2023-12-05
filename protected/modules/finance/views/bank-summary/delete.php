@@ -75,7 +75,7 @@ $form = TActiveForm::begin([
 ?>
 </div>
 	
-		<div class="col-md-12 mt-2 text-right">
+		<div class="col-md-12 mt-2 text-end">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'bank-summary-form-submit','class' =>'btn btn-success']) ?>
 
