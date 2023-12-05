@@ -267,6 +267,7 @@ if ($apps->count() > 0) {
 		</div>
 		<!-- body content end-->
 	</section>
+	
 	<!--common scripts for all pages-->
 	<script src="<?php echo $this->theme->getUrl ('js/scripts.js')?>"></script>
 	<script src="<?php echo $this->theme->getUrl ('js/custom-modal.js')?>"></script>
