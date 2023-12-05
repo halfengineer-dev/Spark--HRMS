@@ -149,7 +149,7 @@ td a.btn {
  margin: 0 2px !important;
 }
 
-a.btn, a span.glyphicon, a.pull-right, button.btn {
+a.btn, a span.glyphicon, a.float-end, button.btn {
  font-size: 12px;
 }
 
@@ -2151,7 +2151,7 @@ table.table.table-bordered ul li {
  font-family: 'Roboto-Regular' !important;
 }
 
-.zmdi.zmdi-apps.mainicon {
+.fa.fa-apps.mainicon {
  line-height: normal;
 }
 
@@ -2419,7 +2419,7 @@ div#team-grid-view ul li a {
   width: 32% !important;
   padding: 30px 10px !important;
  }
- .addbuttons-main a.btn.btn-success.pull-right {
+ .addbuttons-main a.btn.btn-success.float-end {
   float: none !important;
  }
  .pr0 {
