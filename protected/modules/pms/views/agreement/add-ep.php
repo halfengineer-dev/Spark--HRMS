@@ -5,7 +5,7 @@
 
 /* $this->title = Yii::t('app', 'Add'); */
 use app\components\TActiveForm;
-use yii\bootstrap4\Html;
+use yii\bootstrap5\Html;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Agreements'),
