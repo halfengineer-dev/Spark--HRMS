@@ -755,19 +755,18 @@ class Ticket extends \app\components\TActiveRecord
     public function mailSendToDirectors()
     {
         $sub = $this->getSubject();
-        
+
         $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/ticket.php', [
             'model' => $this
         ]);
         if (! empty($message)) {
-            $to_email = User::get
+            // $to_email = User::
 
-            EmailQueue::add([
+            EmailQueue::sendEmailToAdmins([
                 'from' => yii::$app->user->identity->email,
-                'to' => $to_email,
                 'subject' => $sub,
                 'html' => $message
-            ], true);
+            ], false);
         }
     }
 
