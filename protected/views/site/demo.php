@@ -17,9 +17,8 @@
 					<strong>Demonstration</strong>
 				</h2>
 			</div>
-			<!-- col-md-12 -->
 		</div>
-		<!-- row -->
+	
 		<div class="row">
 			<div class="col-md-6">
 				<div class="card">
