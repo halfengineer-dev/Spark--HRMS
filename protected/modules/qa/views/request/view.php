@@ -131,7 +131,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ?>
     			
 
-			<ul class="pull-right btn-group list-inline">
+			<ul class="float-end btn-group list-inline">
 				<li> <?php echo Html::a('Failed',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_FAIL]),['class'=>'btn btn-warning'])?>
 					</li>
 				<li><?php echo Html::a('Pass',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_PASS]),['class'=>'btn btn-warning'])?>
