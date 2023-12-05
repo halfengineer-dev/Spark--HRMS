@@ -28,7 +28,7 @@
 		"yiisoft/yii2" : "*",
 		"yiisoft/yii2-jui" : "*",
 		"yiisoft/yii2-imagine" : "*",
-		"yiisoft/yii2-bootstrap4" : "*",
+		"yiisoft/yii2-bootstrap5" : "*",
 		"yiisoft/yii2-authclient" : "*",
 		"psr/log" : "2.0.0",
 		"mpdf/mpdf" : "*",
