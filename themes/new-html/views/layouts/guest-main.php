@@ -53,13 +53,13 @@ $this->beginBody()?>
 echo $this->theme->getUrl('img/logo.png')?>"
 						class="img-fluid" alt="logo"> </a>
 				</div>
-				<button class="navbar-toggler" type="button" data-toggle="collapse"
-					data-target="#collapsibleNavbar">
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+					data-bs-target="#collapsibleNavbar">
 					<span class="navbar-toggler-icon"></span>
 				</button>
 				<div class="collapse navbar-collapse" id="collapsibleNavbar">
 					<ul
-						class="nav navbar-nav ml-auto text-sm-center text-xs-center align-items-center">
+						class="nav navbar-navme-auto text-sm-center text-xs-center align-items-center">
 						<li class=""><a href="<?=Url::home();?>" class="mega-link"> <span
 								class="menu-text">Home</span>
 						</a></li>
@@ -200,9 +200,6 @@ echo date('Y')?>  <a
   <?php }?>
 	<!-- Footer END -->
 	<!-- .vc_body END  -->
-	<a id="back-top" href="#" data-action="backtop"
-		class="back-top visible"> <i class="fa fa-angle-up"> </i>
-	</a>
 	<script type="text/javascript">
          $(document).ready(function() {
 

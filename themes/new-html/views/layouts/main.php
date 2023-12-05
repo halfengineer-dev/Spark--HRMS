@@ -198,7 +198,7 @@ if ($apps->count() > 0) {
 								title="Calender"> <span class="zmdi zmdi-calendar main-icon"></span>
 							</a></li>
 							<li><a href="javascript:;" class="dropdown-toggle user-drop"
-								data-toggle="dropdown">
+								data-bs-toggle="dropdown">
                            <?php echo Yii::$app->user->identity->full_name;?>
                            <span class=" fa fa-angle-down"></span>
 							</a>
@@ -240,7 +240,7 @@ if ($apps->count() > 0) {
 			<section class="main_wrapper">
               <?= SchedulerWidget::widget ()?>
                   <?= ShadowWidget::widget ()?>
-                  <?= Summary::Widget() ?>
+                  <?php //Summary::Widget() ?>
                   <?= Announcements::widget() ?>	
      				<?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
                   <?= RemoteHelpWidget::widget();?>
