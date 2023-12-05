@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Todays Attendance Report');
         'today',
         'email' => Yii::$app->user->identity->email
     ])?>"
-							class="btn btn-xs btn-success pull-right"><i
+							class="btn btn-xs btn-success float-end"><i
 							class="fa fa-envelope"></i> Email </a>
 
 						 <?php
