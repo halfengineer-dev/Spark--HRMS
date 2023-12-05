@@ -52,10 +52,7 @@ echo \app\components\TDetailView::widget([
                 'is_payable',
                 'in_time:datetime',
                 'out_time:datetime',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
