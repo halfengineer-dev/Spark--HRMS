@@ -55,10 +55,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'value' => $model->getFrequency()
             ],
             'priority_id',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
                 'attribute' => 'test_request_id',
                 'format' => 'raw',
