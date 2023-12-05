@@ -39,7 +39,10 @@ if (Yii::$app->session->hasFlash('success')) :
 						<h2 class="title mb-4">
 							<span class="wel-title">Welcome To</span> ProMIS.ONE</h2>
 							<div class="vediobox">
-							<iframe width="100%" height="100%" src="https://www.youtube.com/embed/yAoLSRbwxL8?si=NyGmGLFETrKA3Kmu" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+							<video width="100%" height="100%"  controls autoplay>
+								<source src="<?php echo $this->theme->getUrl('img/loginvedio.mp4')?>" type="video/mp4">
+								<source src="<?php echo $this->theme->getUrl('img/loginvedio.mp4')?>" type="video/ogg">
+							</video>
 						</div>
 					</div>
 					<div class="image"></div>
