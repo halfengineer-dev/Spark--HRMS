@@ -22,7 +22,7 @@
 		"source" : "https://github.com/yiisoft/yii2"
 	},
 	"minimum-stability" : "stable",
-    "prefer-stable": true,
+	"prefer-stable" : true,
 	"require" : {
 		"php" : ">=8.1.0",
 		"yiisoft/yii2" : "*",
@@ -46,8 +46,7 @@
 		"kartik-v/yii2-widget-datepicker" : "*",
 		"kartik-v/yii2-widget-timepicker" : "dev-master",
 		"kartik-v/yii2-widget-fileinput" : "*",
-		"kartik-v/yii2-widget-select2" : "*",
-		"adldap2/adldap2" : "*",
+		"kartik-v/yii2-widget-select2" : "*",	
 		"sjaakp/yii2-telex" : "*",
 		"powerkernel/yii2-flag-icon-css" : "*",
 		"yiisoft/yii2-httpclient" : "*",
@@ -65,13 +64,13 @@
 		}
 	],
 	"config" : {
-		"optimize-autoloader": true,
-        "preferred-install": "dist",
-        "sort-packages": true,
+		"optimize-autoloader" : true,
+		"preferred-install" : "dist",
+		"sort-packages" : true,
 		"allow-plugins" : {
-			"yiisoft/yii2-composer": true,
-			"wikimedia/composer-merge-plugin": true,
-			"php-http/discovery": true
+			"yiisoft/yii2-composer" : true,
+			"wikimedia/composer-merge-plugin" : true,
+			"php-http/discovery" : true
 		}
 	},
 	"extra" : {
