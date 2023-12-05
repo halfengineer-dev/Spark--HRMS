@@ -30,7 +30,7 @@ if (Yii::$app->session->hasFlash('success')) :
 
 ?>
 <div class="login_wrapper">
-	<div class="container h-100 px-0">
+	<div class="container h-100">
 		<div class="row flex-lg-row flex-column-reverse main-height">
 			<div class="col-lg-6">
 				<div class="login-left">
@@ -77,7 +77,7 @@ if (Yii::$app->session->hasFlash('success')) :
 				<div class="login-right">
 				<div class="row">
 				<div class="col-lg-12 mx-auto">
-					<div class="innerdiv p-lg-5 p-3">
+					<div class="innerdiv p-lg-5 p-md-5 p-sm-5 p-3">
 					<h1 class="title">Login to ProMIS.ONE</h1>
 					 <?php
 						$form = TActiveForm::begin([
@@ -106,16 +106,14 @@ if (Yii::$app->session->hasFlash('success')) :
 									</div>
 								</div>
 							</div>
-							<div class="col-md-6">
+							<div class="col-6">
 								<div class="remember-me">
 								<?php echo $form->field($model, 'rememberMe')->checkbox();?>
 								</div>
 							</div>
-							<div class="col-md-6">
-								<div class="forgot-password float-none float-md-right">
-
-									<a class="forgot-password"
-										href="<?php echo Url::toRoute(['user/recover'])?>">Forgot Password? </a>
+							<div class="col-6 text-end">
+								<div class="forgot-password">
+									<a href="<?php echo Url::toRoute(['user/recover'])?>">Forgot Password? </a>
 								</div>
 							</div>
 							<div class="col-md-12">
