@@ -43,7 +43,7 @@ echo $form->field($model, 'description')->widget(TRichTextEditor::class, [
    
 	</div>
 
-	<div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-end">
 	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'	=> 'page-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 <?php TActiveForm::end(); ?>

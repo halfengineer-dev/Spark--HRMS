@@ -31,7 +31,7 @@
       <?php echo $form->field($model, 'model_type')->textInput(['maxlength' => 128]) ?>
      <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
       
-      <div class="form-group col-md-12 text-right">
+      <div class="form-group col-md-12 text-end">
    			 <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'file-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
      
       </div>
