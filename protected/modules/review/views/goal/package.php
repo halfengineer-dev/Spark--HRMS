@@ -45,7 +45,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Select');
 			<div class="form-group">
 			<?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
 			</div>
-			<div class="form-group text-center mt-4 ml-4">
+			<div class="form-group text-center mt-4me-4">
          <?= Html::submitButton(Yii::t('app', 'Review') , ['id'=> 'review-form-submit','class' =>'btn btn-success']) ?>
     </div>
 			

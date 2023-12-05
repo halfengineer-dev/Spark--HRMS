@@ -56,7 +56,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Target');
      <div class="col-md-6">
      	<?php echo  $form->field($model, 'other_targets')->textarea(['rows' => 6]); ?>
      </div>
-			<div class="form-group col-md-12 text-right">
+			<div class="form-group col-md-12 text-end">
 	 <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Add') : Yii::t('app', 'Update'), ['id'=> 'goal-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
  				</div>
 

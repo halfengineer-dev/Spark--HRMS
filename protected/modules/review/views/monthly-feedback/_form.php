@@ -82,7 +82,7 @@ echo $form->errorSummary($model);
 <?php echo  /*$form->field($model, 'comment')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] );*/ $form->field($model, 'comment')->textarea(['rows' => 6]);  ?>
 
 </div>
-<div class="form-group col-md-12 text-right">
+<div class="form-group col-md-12 text-end">
 	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'monthly-feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
  </div>
 <?php TActiveForm::end(); ?>
