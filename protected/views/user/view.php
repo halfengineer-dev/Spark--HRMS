@@ -2,7 +2,7 @@
 use app\base\BasePageHeader;
 use app\models\User;
 use app\modules\workflow\widgets\UserAction;
-use yii\bootstrap4\Alert;
+use yii\bootstrap5\Alert;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
