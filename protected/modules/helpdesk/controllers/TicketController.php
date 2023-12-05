@@ -193,12 +193,10 @@ class TicketController extends TController
     {
         $model = $this->findModel($id);
 
+        $model->priority_id = 3;
         $model->mailSendToDirectors();
         Yii::$app->session->setFlash('success', 'Email has been sent successfully.');
-        return $this->redirect([
-            'view',
-            'id' => $model->id
-        ]);
+        return $this->redirect($model->getUrl());
     }
 
     public function actionReassign($id, $assign_to_id = null)
