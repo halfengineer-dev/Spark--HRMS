@@ -22,7 +22,7 @@ AppAsset::register($this);
 	<link rel="shortcut icon"
 	href="<?= $this->theme->getUrl('img/favicon.png')?>" type="image/png">
 <link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>">
+	href="<?php echo $this->theme->getUrl('css/all.css')?>">
 <link id="theme-style" rel="stylesheet"
 	href="<?php echo $this->theme->getUrl('assets/css/styles.css')?>">
 </head>

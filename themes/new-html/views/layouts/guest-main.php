@@ -27,7 +27,7 @@ $this->head()?>
 <link rel="stylesheet"
 	href="<?php
 
-echo $this->theme->getUrl('css/font-awesome.css')?>">
+echo $this->theme->getUrl('css/all.css')?>">
 <link href="<?php
 
 echo $this->theme->getUrl('css/style.css')?>"
@@ -148,150 +148,62 @@ echo date('Y')?>  <a
 		</div>
 	</footer>
 	<?php }else{?>
-  <footer class="login_footer">
-    <div class="row">
-      <div class="col-md-12 text-center">
-        <p class="mb-0">&copy; 2016-<?php
+  	<footer>
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="copyright text-center">
+						<ul class="footer_bottom_ul">
+							<li><a href="<?php
+
+echo Url::toRoute([
+        '/site/terms'
+    ])?>"> Terms
+									of services</a></li>
+							<li><a href="<?php
+
+echo Url::toRoute([
+        '/site/about'
+    ])?>"> About
+									Us</a></li>
+							<li><a href="<?php
+
+echo Url::toRoute([
+        '/site/privacy'
+    ])?>">
+									Privacy Policy</a></li>
+						</ul>
+						<ul class="social">
+							<li><a href="<?=Yii::$app->params['twitter']?>" target="_blank"><i
+									class="fa fa-twitter"></i></a></li>
+							<li><a href="<?=Yii::$app->params['facebook']?>" target="_blank"><i
+									class="fa fa-facebook"></i></a></li>
+							<li><a href="<?=Yii::$app->params['youtube']?>" target="_blank"><i
+									class="fa fa-youtube"></i></a></li>
+						</ul>
+						<div class="row">
+							<div class="col-md-12 text-center">
+								<p class="mb-0">&copy; 2016-<?php
 
 echo date('Y')?>  <a
-            target="_blank" href="<?=Url::home();?>"><?=Yii::$app->name?></a>
-          | All Rights Reserved. Powered By <a target="_blank"
-            href="<?=Yii::$app->params['companyUrl'];?>"><?=Yii::$app->params['company']?></a>
-        </p>
-      </div>
-    </div>
-  </footer>
+										target="_blank" href="<?=Url::home();?>"><?=Yii::$app->name?></a>
+									| All Rights Reserved. Powered By <a target="_blank"
+										href="<?=Yii::$app->params['companyUrl'];?>"><?=Yii::$app->params['company']?></a>
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
   <?php }?>
 	<!-- Footer END -->
 	<!-- .vc_body END  -->
 	<a id="back-top" href="#" data-action="backtop"
 		class="back-top visible"> <i class="fa fa-angle-up"> </i>
 	</a>
-	<script type="text/javascript">
-         $(document).ready(function() {
-
-          var $slider = $(".slider"),
-          $slideBGs = $(".slide__bg"),
-          diff = 0,
-          curSlide = 0,
-          numOfSlides = $(".slide").length-1,
-          animating = false,
-          animTime = 500,
-          autoSlideTimeout,
-          autoSlideDelay = 6000,
-          $pagination = $(".slider-pagi");
-
-          function createBullets() {
-            for (var i = 0; i < numOfSlides+1; i++) {
-              var $li = $("<li class='slider-pagi__elem'></li>");
-              $li.addClass("slider-pagi__elem-"+i).data("page", i);
-              if (!i) $li.addClass("active");
-              $pagination.append($li);
-            }
-          };
-
-          createBullets();
-
-          function manageControls() {
-            $(".slider-control").removeClass("inactive");
-            if (!curSlide) $(".slider-control.left").addClass("inactive");
-            if (curSlide === numOfSlides) $(".slider-control.right").addClass("inactive");
-          };
-
-          function autoSlide() {
-            autoSlideTimeout = setTimeout(function() {
-              curSlide++;
-              if (curSlide > numOfSlides) curSlide = 0;
-              changeSlides();
-            }, autoSlideDelay);
-          };
-
-          autoSlide();
-
-          function changeSlides(instant) {
-            if (!instant) {
-              animating = true;
-              manageControls();
-              $slider.addClass("animating");
-              $slider.css("top");
-              $(".slide").removeClass("active");
-              $(".slide-"+curSlide).addClass("active");
-              setTimeout(function() {
-                $slider.removeClass("animating");
-                animating = false;
-              }, animTime);
-            }
-            window.clearTimeout(autoSlideTimeout);
-            $(".slider-pagi__elem").removeClass("active");
-            $(".slider-pagi__elem-"+curSlide).addClass("active");
-            $slider.css("transform", "translate3d("+ -curSlide*100 +"%,0,0)");
-            $slideBGs.css("transform", "translate3d("+ curSlide*50 +"%,0,0)");
-            diff = 0;
-            autoSlide();
-          }
-
-          function navigateLeft() {
-            if (animating) return;
-            if (curSlide > 0) curSlide--;
-            changeSlides();
-          }
-
-          function navigateRight() {
-            if (animating) return;
-            if (curSlide < numOfSlides) curSlide++;
-            changeSlides();
-          }
-
-
-          $(document).on("click", ".slider-control", function() {
-            if ($(this).hasClass("left")) {
-              navigateLeft();
-            } else {
-              navigateRight();
-            }
-          });
-
-          $(document).on("click", ".slider-pagi__elem", function() {
-            curSlide = $(this).data("page");
-            changeSlides();
-          });
-
-         });
-      </script>
-	<script type="text/javascript">
-         $(document).ready(function() {
-
-          $('a.btn-gallery').on('click', function(event) {
-           event.preventDefault();
-
-           var gallery = $(this).attr('href');
-
-           $(gallery).magnificPopup({
-             delegate: 'a',
-             type:'image',
-             gallery: {
-               enabled: true
-             }
-           }).magnificPopup('open');
-         });
-
-         });
-      </script>
-	<script type="text/javascript">
-         $(document).ready(function() {
-
-         function goToByScroll(dataslide) {
-          if (dataslide=="home"){
-           $('html,body').animate({scrollTop:0},1500, 'easeInOutQuint');
-         } else {
-           $('html,body').animate({
-            scrollTop: $('.slide-waypoint[data-waypoint="' + dataslide + '"]').offset().top
-          }, 1500, 'easeInOutQuint');
-         }
-         }
-
-         });
-      </script>
+	
       <?php
 
 echo ChatScript::widget([
