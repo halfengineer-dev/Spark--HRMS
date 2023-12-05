@@ -39,7 +39,7 @@ use app\modules\tails\widgets\SpeechWidget;
 					 <?php echo $form->field($searchModel, 'title')->widget(SpeechWidget::class,['options'=>['maxlength' => 256,'class' => 'form-control w-100']]) ?>
 							 <br> <br> <br>
 							</div>
-							<div class="text-center ml-sm-3">
+							<div class="text-centerme-sm-3">
 						<?= Html::submitButton( Yii::t('app', 'Search'), ['id'=> 'search-form-submit','class' =>  'btn btn-primary']) ?>
 					</div>
                      <?php    TActiveForm::end();?> 
@@ -139,7 +139,7 @@ use app\modules\tails\widgets\SpeechWidget;
 				</div>
 			</div>
 			<div class="col-md-12 m-3">
-				<div class="text-center ml-sm-3">
+				<div class="text-centerme-sm-3">
 					<a
 						href="<?=Url::toRoute(['/pms/task/add','id' => $id,'m' => $m,'ticket_id' => $ticket_id,'type' => $type,'bug' => $bug, 'q'=>$searchModel->title])?>">
 						<button type="submit" class='btn btn-primary'>

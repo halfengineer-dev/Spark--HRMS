@@ -143,7 +143,7 @@ echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
 		 
 	 			</div>
 
-			<div class="col-md-12 text-right">
+			<div class="col-md-12 text-end">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'task-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	
