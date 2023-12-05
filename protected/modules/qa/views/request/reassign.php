@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 					<div class="col-md-8">
 						<h5> Currently Assigned To User : <?= User::findOne($model->assign_to_id)?></h5>
 					</div>
-					<div class="col-md-4 text-right"><?php echo Html::a('<i class="glyphicon glyphicon-plus"></i> QA Team',Url::toRoute(['request/qa-reassign','id' => $model->id]),['class'=>' btn btn-warning'])?></div>
+					<div class="col-md-4 text-end"><?php echo Html::a('<i class="glyphicon glyphicon-plus"></i> QA Team',Url::toRoute(['request/qa-reassign','id' => $model->id]),['class'=>' btn btn-warning'])?></div>
 				</div>
 				
 	 <?php
