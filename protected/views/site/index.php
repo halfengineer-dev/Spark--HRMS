@@ -11,6 +11,7 @@ use app\components\gdpr\Gdpr;
 
 AppAsset::register($this);
 ?>
+
 <!----------------------- slider start--------------->
 <div class="slider-container">
   <div class="slider-control left inactive"></div>
