@@ -40,12 +40,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'id',
             'title',
             'url:url',
-              /*   'description:html', */
-            
-           /*  [
-                    'attribute' => 'type_id',
-                    'value' => $model->getType()
-                ], */
+   
                 'created_on:datetime',
             'updated_on:datetime',
             [

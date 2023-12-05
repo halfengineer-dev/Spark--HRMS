@@ -79,10 +79,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'format' => 'raw',
                     'value' => $model->getRelatedDataLink('employee_id')
                 ],
-               /*  [
-                    'attribute' => 'type_id',
-                    'value' => $model->getType()
-                ], */
             
             'created_on:datetime',
                 [
