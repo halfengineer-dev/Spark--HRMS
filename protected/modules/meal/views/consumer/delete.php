@@ -57,7 +57,7 @@ $this->params['breadcrumbs'][] = (string)$model;
          'id'	=> 'consumer-form',
          ]);?>
          echo $form->errorSummary($model);	
-         ?>         <div class="col-md-12 text-right">
+         ?>         <div class="col-md-12 text-end">
             <?= Html::submitButton('Confirm', ['id'=> 'consumer-form-submit','class' =>'btn btn-success']) ?>
          </div>
          <?php TActiveForm::end(); ?>

@@ -58,7 +58,7 @@ echo $form->errorSummary($model);
       <?php }?>      
                               <?php echo $form->field($model, 'is_verified')->checkbox() ?>
                               </div>
-                  <div class="col-md-12 text-right">
+                  <div class="col-md-12 text-end">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'consumer-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>
    <?php TActiveForm::end(); ?>
