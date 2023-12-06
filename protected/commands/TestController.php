@@ -7,7 +7,7 @@
 namespace app\commands;
 
 use app\components\TConsoleController;
-use app\models\User;
+use app\models\App;
 use app\models\Feed;
 use app\modules\comment\models\Comment;
 use Yii;
@@ -167,6 +167,20 @@ class TestController extends TConsoleController
         self::log("===================== ");
         self::log($sqlImport);
         self::log("===================== ");
+    }
+
+    /**
+     * Test the apps added
+     */
+    public function actionApps()
+    {
+        $query = App::find()->orderBy('id ASC');
+
+        self::log('Testing count :' . $query->count());
+        foreach ($query->each() as $model) {
+            $model->test();
+        }
+        return 0;
     }
 }
 
