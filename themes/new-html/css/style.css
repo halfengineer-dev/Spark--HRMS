@@ -457,10 +457,8 @@
   .cx-blog-section .meta-info>li {
 	  line-height: inherit;
   }
-  section.features-section,.contact-main
-  {
-  
-  padding: 50px 0;
+ .contact-main{
+	  padding: 50px 0;
   }
   .cx-section {
 	  padding: 0px 0 40px;
@@ -733,20 +731,25 @@
   .social {
 	  list-style: none;
   }
-  .social {
-	  display: inline-flex;
-	  color: white;
-  }
+  .content.p-bg, .features-section {
+	padding-top: 120px;
+}
   .social li a {
-	  color: white;
-	  display: inline-block;
-	  border: 1px solid white;
-	  width: 40px;
-	  height: 40px;
-	  border-radius: 50%;
-	  padding: 9px 0px;
-	  margin: 5px;
-  }
+	color: white;
+	display: flex;
+	border: 1px solid white;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	margin: 5px;
+	justify-content: center;
+	align-items: center;
+}
+  .social a svg {
+	width: 15px;
+	height: 15px;
+	fill: #fff !important;
+}
   .contact-group .card {
 	  box-shadow: 0 0 0 0 rgba(96, 98, 104, 0.1), 0 5px 20px 0
 	  rgba(56, 58, 63, 0.1);

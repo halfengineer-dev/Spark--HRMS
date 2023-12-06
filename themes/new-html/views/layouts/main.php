@@ -195,36 +195,36 @@ if ($apps->count() > 0) {
             '/calendar/index'
         ]);
         ?>"
-								title="Calender"> <span class="fa fa-calendar main-icon"></span>
+								title="Calender"> <span class="zmdi zmdi-calendar main-icon"></span>
 							</a></li>
 							<li><a href="javascript:;" class="dropdown-toggle user-drop"
-								data-bs-toggle="dropdown">
+								data-toggle="dropdown">
                            <?php echo Yii::$app->user->identity->full_name;?>
                            <span class=" fa fa-angle-down"></span>
 							</a>
 
-								<ul class="dropdown-menu dropdown-usermenu purple float-end">
+								<ul class="dropdown-menu dropdown-usermenu purple pull-right">
 									<li><a href="<?php echo $user->getUrl();?>"> <i
-											class="fa fa-user float-end"></i> Profile
+											class="fa fa-user pull-right"></i> Profile
 									</a></li>
 									<li><a href="<?php  echo $user->getUrl('change-password');?>">
-											<span class="fa fa-key float-end"></span> <span>Change
+											<span class="fa fa-key pull-right"></span> <span>Change
 												Password</span>
 									</a></li>
 									<li><a href="<?php echo $user->getUrl('update');?>"> <span
-											class="fa fa-pencil float-end"></span> Update
+											class="fa fa-pencil pull-right"></span> Update
 									</a></li>
 									<li><a
 										href="<?php
         echo Url::toRoute([
             '/user/logout'
         ]);
-        ?>"> <i class="fa fa-sign-out float-end"></i> Log Out
+        ?>"> <i class="fa fa-sign-out pull-right"></i> Log Out
 									</a></li>
                               <?php if( isset(Yii::$app->params['bug-report-link'])){?>
                               <li><a
 										href="<?= Yii::$app->params['bug-report-link'];?>"> <i
-											class="fa fa-sign-out float-end"></i> Report a Problem
+											class="fa fa-sign-out pull-right"></i> Report a Problem
 									</a></li>
                               <?php }?>									
                            </ul></li>
@@ -238,11 +238,11 @@ if ($apps->count() > 0) {
             <?=Breadcrumbs::widget(['links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
             <!--body wrapper start-->
 			<section class="main_wrapper">
-              <?= SchedulerWidget::widget ()?>
+              	  <?= SchedulerWidget::widget ()?>
                   <?= ShadowWidget::widget ()?>
                   <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>	
-     				<?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
+     			  <?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
                   <?= RemoteHelpWidget::widget();?>
              
                <!--content section start-->
@@ -267,10 +267,86 @@ if ($apps->count() > 0) {
 		</div>
 		<!-- body content end-->
 	</section>
-	
 	<!--common scripts for all pages-->
 	<script src="<?php echo $this->theme->getUrl ('js/scripts.js')?>"></script>
 	<script src="<?php echo $this->theme->getUrl ('js/custom-modal.js')?>"></script>
+	<script>
+         $(document).ready(function() {
+         	function setHeight() {
+         		windowHeight = $(window).innerHeight() -40;
+         		$('.main_wrapper').css('min-height', windowHeight);
+         	}
+         	setHeight();
+         	$(window).resize(function() {
+         		setHeight();
+         	});
+         
+         
+         	$(document).delegate('#stop-btn','click',function(){
+         		var id = $('#model-id').val();
+         		 $.ajax({
+         	         'url':  "<?php echo Url::toRoute(['/pms/timer/stop'])?>/"+id,
+         	         'success':function(response) {
+         	        	 if ( response.status == "OK" ) {
+             	        	 
+         	        		 $("#timer-run").html(response.html);
+             				 location.reload();
+         	}
+         				 
+         	             },
+         	         'error':function(data){
+         		         console.log('data'+data);
+         	            // alert(data);
+         	         }
+         	     });
+         	});
+         });
+      </script>
+	<script>
+         $(document).ready(function(){
+         
+         	changeActiveClass();
+         	$(".child-list").find('span').contents().unwrap();
+         	
+         	$(document).on('click', '.header-section .toggle-btn', function(){
+         		changeActiveClass();
+         	})
+         
+         	function changeActiveClass() {
+         		if($('body').hasClass('sidebar-collapsed')) {
+         			var menu = $('.side-navigation .menu-list.active');
+         			if(menu.length >= 1){
+         				menu.removeClass('active');
+         				menu.addClass('inactive');
+         			}
+         		}else{
+         			var menu = $('.side-navigation .menu-list.inactive');
+         			if(menu.length >= 1){
+         				menu.removeClass('inactive');
+         				menu.addClass('active');
+         			}
+         		}
+         	}
+         });
+      </script>
+	<script>
+    $(".sub-menu-list > a").click(function(e){
+        e.preventDefault();
+        $('.sub-menu-list').removeClass('active');
+        $(".sub-menu-list > ul").slideUp(300)
+        if ( $(this).next("ul").is( ":hidden" ) ) {
+            $(this).next("ul").slideDown(300)
+            $(this).closest('.sub-menu-list').addClass('active');
+        } else {
+            $(this).next("ul").slideUp(300)
+        }
+    });
+       </script>
+	<script>
+      	$(".apps-dd").click(function() {
+          $('.dropdown-apps').toggleClass('toggled');
+        }); 
+      </script>
       <?php
     $this->endBody()?>
    </body>
