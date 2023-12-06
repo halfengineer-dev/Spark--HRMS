@@ -198,7 +198,7 @@ if ($apps->count() > 0) {
 								title="Calender"> <span class="fa fa-calendar-alt main-icon"></span>
 							</a></li>
 							<li><a href="javascript:;" class="dropdown-toggle user-drop"
-								data-toggle="dropdown">
+								data-bs-toggle="dropdown">
                            <?php echo Yii::$app->user->identity->full_name;?>
                            <span class=" fa fa-angle-down"></span>
 							</a>
