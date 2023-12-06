@@ -295,6 +295,7 @@ class TicketController extends TController
 
     public function actionSelect($id = null)
     {
+        $model = null;
         if (is_numeric($id)) {
             $model = $this->findModel($id);
         }
