@@ -238,7 +238,7 @@ class Ticket extends \app\components\TActiveRecord
     public function getManagerId()
     {
         if (! $this->helpdesk->manager->isActive()) {
-            $this->helpdesk->manager_id = self::getCurrentUser();
+            $this->helpdesk->manager_id = 3;
             $this->helpdesk->save();
         }
         return $this->helpdesk->manager_id;
