@@ -396,18 +396,24 @@ class App extends \app\components\TActiveRecord
 
         return Yii::$app->getUrlManager()->createUrl($params);
     }
-    
-    public function check( $port = 22)
+
+    public function test()
     {
-        $powerOn = 0;
-        $connection = @fsockopen($this->url, $port);
-        
-        if (is_resource($connection)) {
-            
-            $powerOn = 1;
-            @fclose($connection);
+        $response = @get_headers($this->url);
+        list ($http, $code, $status) = explode(' ', $response[0]);
+        self::log($code . ' :Testing done : ' . $this->url);
+        if (in_array($code, [
+            '500',
+            '403',
+            '401'
+        ])) {
+
+            $this->state_id = self::STATE_INACTIVE;
+            $this->save();
+        } elseif ($code == '404') {
+            // delete the link
+            $this->state_id = self::STATE_DELETED;
+            $this->save();
         }
-        self::log("App is:  " . ($powerOn ? 'working' : 'down'));
-        return $powerOn;
     }
 }
