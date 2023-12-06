@@ -378,7 +378,7 @@ ul.pagination {
  color: #fff;
  display: block;
  padding: 6px 15px !important;
- 
+ text-decoration: none;
 }
 
 .side-navigation>li>a:hover, .side-navigation>li>a:active {

@@ -195,7 +195,7 @@ if ($apps->count() > 0) {
             '/calendar/index'
         ]);
         ?>"
-								title="Calender"> <span class="zmdi zmdi-calendar main-icon"></span>
+								title="Calender"> <span class="fa fa-calendar-alt main-icon"></span>
 							</a></li>
 							<li><a href="javascript:;" class="dropdown-toggle user-drop"
 								data-toggle="dropdown">

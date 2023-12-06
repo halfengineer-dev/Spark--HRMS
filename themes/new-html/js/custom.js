@@ -10,6 +10,18 @@ $(document).ready(function () {
     });
 });
 
+$(".sub-menu-list > a").click(function (e) {
+    e.preventDefault();
+    $('.sub-menu-list').removeClass('active');
+    $(".sub-menu-list > ul").slideUp(300)
+    if ($(this).next("ul").is(":hidden")) {
+        $(this).next("ul").slideDown(300)
+        $(this).closest('.sub-menu-list').addClass('active');
+    } else {
+        $(this).next("ul").slideUp(300)
+    }
+});
+// Sidebar toggle
 $(document).ready(function () {
 
     var $slider = $(".slider"),
