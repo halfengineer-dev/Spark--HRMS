@@ -293,17 +293,30 @@ class TicketController extends TController
         ]);
     }
 
-    public function actionSelect()
+    public function actionSelect($id = null)
     {
+        if (is_numeric($id)) {
+            $model = $this->findModel($id);
+        }
+
         $items = [];
         $data = [];
         $records = Type::findActive()->all();
         if (! empty($records)) {
             foreach ($records as $record) {
-                $data['url'] = Url::toRoute([
-                    'ticket/add',
-                    'id' => $record->id
-                ]);
+
+                if ($model) {
+                    $data['url'] = Url::toRoute([
+                        'ticket/transfer',
+                        'id' => $model->id,
+                        'type' => $record->id
+                    ]);
+                } else {
+                    $data['url'] = Url::toRoute([
+                        'ticket/add',
+                        'id' => $record->id
+                    ]);
+                }
                 $data['title'] = $record->title;
                 $data['description'] = $record->description;
                 $items[] = $data;
@@ -581,20 +594,15 @@ class TicketController extends TController
         ]);
     }
 
-    public function actionTransfer($id)
+    public function actionTransfer($id, $type)
     {
         $model = $this->findModel($id);
-        $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
+        $model->helpdesk_id = $type;
+        $model->assign_to_id = $model->getManagerId();
+        if ($model->save()) {
+            Yii::$app->session->setFlash('success', 'Ticket transfer successfully.');
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->goBack($model->getUrl());
-        }
-        return $this->render('transfer', [
-            'model' => $model
-        ]);
+        return $this->goBack($model->getUrl());
     }
 
     /**
@@ -757,7 +765,7 @@ class TicketController extends TController
                         $this->menu['transfer'] = [
                             'label' => '<span class="glyphicon glyphicon-user">Transfer</span>',
                             'title' => Yii::t('app', 'transfer ticket'),
-                            'url' => $model->getUrl('transfer')
+                            'url' => $model->getUrl('select')
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
