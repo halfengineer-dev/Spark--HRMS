@@ -199,7 +199,8 @@ if (YII_ENV == 'dev') {
 }
 if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = [
-        'class' => 'app\modules\ldap\components\Connection'
+        'class' => 'app\modules\ldap\components\Connection',
+        'useConfigFileOnly' => true
     ];
     $config['modules']['ldap'] = [
         'class' => 'app\modules\ldap\Module'
