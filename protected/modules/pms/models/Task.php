@@ -2068,7 +2068,7 @@ class Task extends \app\components\TActiveRecord
             $timeTaskEnd = date('j', strtotime($task->planned_end_date));
             self::log("$timeNow   :  $timeTaskEnd  ");
             if ($timeNow != $timeTaskEnd) {
-                self::log("date change detected");
+                self::log("date change detected and $timeTaken");
                 // date change
                 if ($timeTaken < 9 * 3600) {
                     self::log($timeTaken . '  time too less for the day ' . $nextdate);
@@ -2082,7 +2082,8 @@ class Task extends \app\components\TActiveRecord
                 $timeNow = $timeTaskEnd;
                 $timeTaken = 0;
             }
-            $timeTaken += $task->estimated_time > $task->actual_time ? $task->estimated_time : $task->actual_time;
+            $pendingTime = $task->estimated_time - $task->actual_time;
+            $timeTaken += $pendingTime > 0 ? $pendingTime : 0;
             $nextdate = $task->planned_end_date;
         }
         self::log('Nothing to do.');
