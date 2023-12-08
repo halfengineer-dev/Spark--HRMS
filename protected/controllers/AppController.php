@@ -69,7 +69,8 @@ class AppController extends TController
                             'index',
                             'view',
                             'app-list',
-                            'image'
+                            'image',
+                            'list'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -289,6 +290,19 @@ class AppController extends TController
             'index'
         ]);
     }
+    
+    
+    public function actionList() 
+    {
+        $searchModel = new AppSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $this->updateMenuItems();
+        return $this->render('list', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+    
 
     /**
      * Finds the App model based on its primary key value.
