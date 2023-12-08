@@ -2064,9 +2064,11 @@ class Task extends \app\components\TActiveRecord
         $nextdate = date('Y-m-d');
 
         foreach ($dataQuery->each() as $task) {
-            self::log('checking: ' . $task);
+            self::log($task->planned_end_date . ' :checking: ' . $task);
             $timeTaskEnd = date('j', strtotime($task->planned_end_date));
+            self::log("$timeNow   :  $timeTaskEnd  ");
             if ($timeNow != $timeTaskEnd) {
+                self::log("date change detected");
                 // date change
                 if ($timeTaken < 9 * 3600) {
                     self::log($timeTaken . '  time too less for the day ' . $nextdate);
