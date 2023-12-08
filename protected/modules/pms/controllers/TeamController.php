@@ -87,7 +87,8 @@ class TeamController extends TController
                             'project-status',
                             'user-status',
                             'todo',
-                            'send'
+                            'send',
+                            'optimize'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -206,7 +207,7 @@ class TeamController extends TController
             'c.type_id',
             Yii::$app->user->identity->department->getSubDepartmentsIds()
         ]);
-
+        $this->updateMenuItems($searchModel);
         return $this->render('project-status', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -223,7 +224,7 @@ class TeamController extends TController
             'u.type_id',
             Yii::$app->user->identity->department->getSubDepartmentsIds()
         ]);
-
+        $this->updateMenuItems($searchModel);
         return $this->render('user-status', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -272,6 +273,7 @@ class TeamController extends TController
 
         $total_time = $workTimeQuery->sum('estimated_time') - $workTimeQuery->sum('actual_time');
         $total_time += $requestQuery->sum('estimated_time') - $requestQuery->sum('actual_time');
+        $this->updateMenuItems($searchModel);
         return $this->render('todo', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
@@ -290,6 +292,7 @@ class TeamController extends TController
             $dataProvider->query->andWhere([
                 'u.id' => $user
             ]);
+            $searchModel->id = $user;
         } else {
 
             $dataProvider->query->andWhere([
@@ -323,6 +326,9 @@ class TeamController extends TController
 
         $total_time = $workTimeQuery->sum('estimated_time') - $workTimeQuery->sum('actual_time');
         $total_time += $requestQuery->sum('estimated_time') - $requestQuery->sum('actual_time');
+
+        $this->updateMenuItems($searchModel);
+
         return $this->render('todo', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
@@ -351,6 +357,9 @@ class TeamController extends TController
         ]);
         $total_time = $workTimeQuery->sum('estimated_time') - $workTimeQuery->sum('actual_time');
         $total_time += $requestQuery->sum('estimated_time') - $requestQuery->sum('actual_time');
+
+        $this->updateMenuItems($searchModel);
+
         return $this->render('todo', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
@@ -566,6 +575,15 @@ class TeamController extends TController
         ]);
     }
 
+    public function actionOptimize($user)
+    {
+        Task::optimiseMyTasksAll($user);
+        return $this->redirect([
+            'team/todo',
+            'user' => $user
+        ]);
+    }
+
     /**
      * Finds the Team model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -705,7 +723,17 @@ class TeamController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
+
                     if ($model != null) {
+                        $this->menu['optimize'] = [
+                            'label' => '<span class="glyphicon glyphicon-cog"></span>',
+                            'title' => Yii::t('app', 'Optimize'),
+                            'url' => [
+                                'optimize',
+                                'user' => $model->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        ];
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),

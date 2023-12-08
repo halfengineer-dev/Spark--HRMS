@@ -1034,7 +1034,6 @@ class TaskController extends TController
         $dateTimeUpdated = strtotime($day . ' days', strtotime($model->planned_end_date));
 
         $model->planned_end_date = date('Y-m-d', $dateTimeUpdated);
- 
 //         if (! $model->validate()) {
 //             $dateTimeUpdated = strtotime($day . ' days', strtotime($model->planned_start_date));
 //             $model->planned_start_date = date('Y-m-d', $dateTimeUpdated);
