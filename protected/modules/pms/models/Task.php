@@ -2052,7 +2052,7 @@ class Task extends \app\components\TActiveRecord
             self::log('no tasks');
             return false;
         }
-
+        self::log('tasksCount: ' . $tasksCount);
         $pending = $dataQuery->sum('estimated_time') - $dataQuery->sum('actual_time');
 
         if ($pending < 36000) {
@@ -2064,10 +2064,11 @@ class Task extends \app\components\TActiveRecord
         $nextdate = date('Y-m-d');
 
         foreach ($dataQuery->each() as $task) {
+            self::log('checking: ' . $task);
             $timeTaskEnd = date('j', strtotime($task->planned_end_date));
             if ($timeNow != $timeTaskEnd) {
                 // date change
-                if ($timeTaken < 8 * 3600) {
+                if ($timeTaken < 9 * 3600) {
                     self::log($timeTaken . '  time too less for the day ' . $nextdate);
                     $task->planned_end_date = $nextdate;
                     $task->updateAttributes([
@@ -2082,6 +2083,7 @@ class Task extends \app\components\TActiveRecord
             $timeTaken += $task->estimated_time > $task->actual_time ? $task->estimated_time : $task->actual_time;
             $nextdate = $task->planned_end_date;
         }
+        self::log('Nothing to do.');
         return false;
     }
 }
