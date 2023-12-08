@@ -843,7 +843,7 @@ class Task extends \app\components\TActiveRecord
             return false;
         }
 
-        if (\Yii::$app instanceof yii\console\Application || defined('MIGRATION_IN_PROGRESS')) {
+        if (\Yii::$app instanceof \yii\console\Application || defined('MIGRATION_IN_PROGRESS')) {
             return true;
         }
 
@@ -945,7 +945,7 @@ class Task extends \app\components\TActiveRecord
 
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
-        if (! \Yii::$app instanceof yii\console\Application && ! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
+        if (! \Yii::$app instanceof \yii\console\Application && ! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
             $sub = $this->getSubject();
             $content = $this->getBodyContent($old_state);
             switch ($this->state_id) {
@@ -1285,7 +1285,14 @@ class Task extends \app\components\TActiveRecord
     {
         $localQuery = clone $dataQuery;
         $targetDate = date('Y-m-d', strtotime($days . ' days'));
-        if ($days < 2) {
+
+        if ($days == 0) {
+            $localQuery->andWhere([
+                '<=',
+                'DATE(planned_end_date)',
+                $targetDate
+            ]);
+        } elseif ($days < 2) {
             $localQuery->andWhere([
                 'DATE(planned_end_date)' => $targetDate
             ]);
@@ -2016,11 +2023,13 @@ class Task extends \app\components\TActiveRecord
     public static function optimiseMyTasksAll($user_id)
     {
         self::log('optimiseMyTasksAll');
-        $max = 10;
 
-        while ($max) {
+        $max = 0;
+
+        while ($max < 20) {
             self::log('optimiseMyTasksAll attempt =' . $max);
-            $max -= 1;
+            $max += 1;
+
             $try = self::optimiseMyTasks($user_id);
             if (! $try) {
                 break;
@@ -2043,14 +2052,17 @@ class Task extends \app\components\TActiveRecord
             self::log('no tasks');
             return false;
         }
+
         $pending = $dataQuery->sum('estimated_time') - $dataQuery->sum('actual_time');
 
         if ($pending < 36000) {
             self::log('total time too less');
         }
+
         $timeTaken = 0;
         $timeNow = date('j');
         $nextdate = date('Y-m-d');
+
         foreach ($dataQuery->each() as $task) {
             $timeTaskEnd = date('j', strtotime($task->planned_end_date));
             if ($timeNow != $timeTaskEnd) {
