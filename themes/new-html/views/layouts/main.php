@@ -128,7 +128,7 @@ $this->beginPage()?>
 					<!--right notification start-->
 					<div class="right-notification d-flex">
 						<ul class="notification-menu mb-0">
-							<li class="position-relative"><a href="<?= Url::toRoute('/app/index')?>" class="apps-dd"
+							<li class="position-relative"><a href="<?= Url::toRoute('/app/list')?>" class="apps-dd"
 								title="Apps"> <i class="fa fa-th app"></i>
 							</a></li>
 
