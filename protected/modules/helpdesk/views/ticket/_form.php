@@ -35,36 +35,39 @@ echo $form->errorSummary($model);
 <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]); */ ?>
 	<?php /*echo $form->field($model, 'conclusion')->textInput(['maxlength' => 256]) */ ?>
 </div>
+
 	<div class="col-md-3">
 	
 	<?php
-
-echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
-    // 'dateFormat' => 'php:Y-m-d',
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'minDate' => date('Y-m-d'),
-        'maxDate' => date('Y-m-d', strtotime('+30 days')),
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])?>
+if (User::hasDepartment('HR') || User::hasDepartment('IT')) {
+    echo $form->field($model, 'planned_start_date')->widget(yii\jui\DatePicker::class, [
+        // 'dateFormat' => 'php:Y-m-d',
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'minDate' => date('Y-m-d'),
+            'maxDate' => date('Y-m-d', strtotime('+30 days')),
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ])?>
 	  <?php
 
-echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
-    // 'dateFormat' => 'php:Y-m-d',
-    'options' => [
-        'class' => 'form-control'
-    ],
-    'clientOptions' => [
-        'minDate' => date('Y-m-d'),
-        'maxDate' => date('Y-m-d', strtotime('+30 days')),
-        'changeMonth' => true,
-        'changeYear' => true
-    ]
-])?>
+    echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class, [
+        // 'dateFormat' => 'php:Y-m-d',
+        'options' => [
+            'class' => 'form-control'
+        ],
+        'clientOptions' => [
+            'minDate' => date('Y-m-d'),
+            'maxDate' => date('Y-m-d', strtotime('+30 days')),
+            'changeMonth' => true,
+            'changeYear' => true
+        ]
+    ]);
+}
+?>
 	 		
  <?php
 if (User::hasDepartment('HR') || User::hasDepartment('IT')) {

@@ -525,8 +525,6 @@ class Task extends \app\components\TActiveRecord
         ];
     }
 
- 
-
     /**
      *
      * @inheritdoc
@@ -845,7 +843,7 @@ class Task extends \app\components\TActiveRecord
             return false;
         }
 
-        if (\Yii::$app instanceof yii\console\Application || defined('MIGRATION_IN_PROGRESS')) {
+        if (\Yii::$app instanceof \yii\console\Application || defined('MIGRATION_IN_PROGRESS')) {
             return true;
         }
 
@@ -947,7 +945,7 @@ class Task extends \app\components\TActiveRecord
 
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
-        if (! \Yii::$app instanceof yii\console\Application && ! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
+        if (! \Yii::$app instanceof \yii\console\Application && ! defined('MIGRATION_IN_PROGRESS') && ($insert || $old_state != $this->state_id)) {
             $sub = $this->getSubject();
             $content = $this->getBodyContent($old_state);
             switch ($this->state_id) {
@@ -1224,44 +1222,27 @@ class Task extends \app\components\TActiveRecord
 
     public static function getMyTasksFormatted($user_id, $absolute = false)
     {
-        $data = self::getMy($user_id);
-        // $data->andWhere([
-        // '<=',
-        // 'DATE(planned_start_date)',
-        // date('Y-m-d')
-        // ]);
-        $data->orderBy([
+        $dataQuery = self::getMy($user_id);
+
+        $dataQuery->orderBy([
             'planned_end_date' => SORT_ASC,
             'priority_id' => SORT_DESC
         ]);
 
         // $data->limit(30);
-        $tasksCount = $data->count();
+        $tasksCount = $dataQuery->count();
         $html = '<div>';
         if ($tasksCount) {
-            $pending = $data->sum('estimated_time') - $data->sum('actual_time');
+            $pending = $dataQuery->sum('estimated_time') - $dataQuery->sum('actual_time');
 
             if ($pending < 36000) {
                 $html = '<div class="badge-warning">';
             }
-
             $html .= '<h4> Tasks [ ' . $tasksCount . ' ][ ' . \Yii::$app->formatter->asHours($pending) . ' ] </h4>';
-            $html .= '<ol>';
-            foreach ($data->each() as $task) {
-                $badge = $task->getTimerStatus();
-                $html .= '<li>';
-                if ($task->isDelayed()) {
-                    $html .= '<span class="badge badge-danger"> Delayed </span> ';
-                }
-                if ($task->priority_id == self::PRIORITY_HIGH || $task->priority_id == self::PRIORITY_CRITICAL) {
-                    $html .= '<span class="badge badge-warning"> ' . $task->priority . ' </span> ';
-                }
-                $date = date('Y-m-d', strtotime($task->planned_end_date ?? date('Y-m-d')));
-                $html .= $task->linkify(null, $absolute) . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' . $task->getStateBadge() . $badge;
-                $html .= '</li>';
-            }
-            $html .= '</ol>';
-            $html .= '</div>';
+
+            $html .= self::formatTasksByQuery($dataQuery, 0, $absolute);
+            $html .= self::formatTasksByQuery($dataQuery, 1, $absolute);
+            $html .= self::formatTasksByQuery($dataQuery, 2, $absolute);
         }
         $request = Request::getMy($user_id);
 
@@ -1286,6 +1267,67 @@ class Task extends \app\components\TActiveRecord
         }
 
         $html .= Ticket::getTodoTicket($user_id, $absolute);
+        return $html;
+    }
+
+    /**
+     *
+     * @param
+     *            dataQuery
+     * @param
+     *            tasksCount
+     * @param
+     *            date
+     * @param
+     *            pending
+     */
+    private static function formatTasksByQuery($dataQuery, $days = 0, $absolute = 0)
+    {
+        $localQuery = clone $dataQuery;
+        $targetDate = date('Y-m-d', strtotime($days . ' days'));
+
+        if ($days == 0) {
+            $localQuery->andWhere([
+                '<=',
+                'DATE(planned_end_date)',
+                $targetDate
+            ]);
+        } elseif ($days < 2) {
+            $localQuery->andWhere([
+                'DATE(planned_end_date)' => $targetDate
+            ]);
+        } else {
+            $localQuery->andWhere([
+                '>=',
+                'DATE(planned_end_date)',
+                $targetDate
+            ]);
+        }
+
+        if ($localQuery->count() == 0) {
+            return '';
+        }
+
+        $pending = $localQuery->sum('estimated_time') - $localQuery->sum('actual_time');
+        $html = '<b> Date  [ ' . $targetDate . ' ][ ' . \Yii::$app->formatter->asHours($pending) . ' ] </b>';
+
+        $html .= '<ol>';
+        foreach ($localQuery->each() as $task) {
+            $badge = $task->getTimerStatus();
+            $html .= '<li>';
+            if ($task->isDelayed()) {
+                $html .= '<span class="badge badge-danger"> Delayed </span> ';
+            }
+            if ($task->priority_id == self::PRIORITY_HIGH || $task->priority_id == self::PRIORITY_CRITICAL) {
+                $html .= '<span class="badge badge-warning"> ' . $task->priority . ' </span> ';
+            }
+            $date = date('Y-m-d', strtotime($task->planned_end_date ?? date('Y-m-d')));
+
+            $html .= $task->linkify(null, $absolute) . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' . $task->getStateBadge() . $badge;
+            $html .= '</li>';
+        }
+        $html .= '</ol>';
+        $html .= '</div>';
         return $html;
     }
 
@@ -1976,5 +2018,75 @@ class Task extends \app\components\TActiveRecord
             'subject' => $subject,
             'html' => $message
         ], true);
+    }
+
+    public static function optimiseMyTasksAll($user_id)
+    {
+        self::log('optimiseMyTasksAll');
+
+        $max = 0;
+
+        while ($max < 20) {
+            self::log('optimiseMyTasksAll attempt =' . $max);
+            $max += 1;
+
+            $try = self::optimiseMyTasks($user_id);
+            if (! $try) {
+                break;
+            }
+        }
+    }
+
+    public static function optimiseMyTasks($user_id)
+    {
+        $dataQuery = self::getMy($user_id);
+
+        $dataQuery->orderBy([
+            'planned_end_date' => SORT_ASC,
+            'priority_id' => SORT_DESC
+        ]);
+
+        $tasksCount = $dataQuery->count();
+
+        if ($tasksCount == 0) {
+            self::log('no tasks');
+            return false;
+        }
+        self::log('tasksCount: ' . $tasksCount);
+        $pending = $dataQuery->sum('estimated_time') - $dataQuery->sum('actual_time');
+
+        if ($pending < 36000) {
+            self::log('total time too less');
+        }
+
+        $timeTaken = 0;
+        $timeNow = date('j');
+        $nextdate = date('Y-m-d');
+
+        foreach ($dataQuery->each() as $task) {
+            self::log($task->planned_end_date . ' :checking: ' . $task);
+            $timeTaskEnd = date('j', strtotime($task->planned_end_date));
+            self::log("$timeNow   :  $timeTaskEnd  ");
+            if ($timeNow != $timeTaskEnd) {
+                self::log("date change detected and $timeTaken");
+                // date change
+                if ($timeTaken < 9 * 3600) {
+                    self::log($timeTaken . '  time too less for the day ' . $nextdate);
+                    $task->planned_end_date = $nextdate;
+                    $task->updateAttributes([
+                        'planned_end_date'
+                    ]);
+                    self::log($task . ': adjusted planned_end_date ' . $nextdate);
+                    return true;
+                }
+                $timeNow = $timeTaskEnd;
+                $timeTaken = 0;
+            }
+            $pendingTime = $task->estimated_time - $task->actual_time;
+            $timeTaken += $pendingTime > 0 ? $pendingTime : 0;
+            $nextdate = $task->planned_end_date;
+        }
+        self::log('Nothing to do.');
+        return false;
     }
 }

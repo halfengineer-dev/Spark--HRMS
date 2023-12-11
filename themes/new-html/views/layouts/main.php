@@ -2,6 +2,7 @@
 use app\assets\AppAsset;
 use app\components\FlashMessage;
 use app\components\TActiveForm;
+use app\components\widgets\CriticalErrorWidget;
 use app\models\App;
 use app\models\User;
 use app\modules\announcement\widgets\Announcements;
@@ -128,42 +129,11 @@ $this->beginPage()?>
 					<!--right notification start-->
 					<div class="right-notification d-flex">
 						<ul class="notification-menu mb-0">
-	<?php
-$apps = App::getApps()->limit(6);
-if ($apps->count() > 0) {
-    ?>
-
-							<li class="position-relative"><a href="#" class="apps-dd"
+							<li class="position-relative"><a href="<?= Url::toRoute('/app/list')?>" class="apps-dd"
 								title="Apps"> <i class="fa fa-th app"></i>
-							</a> <!-- -------------Apps modal start------------>
-								<div
-									class="flex-column position-absolute dropdown-apps bg-white rounded-lg shadow p-4">
+							</a></li>
 
-
-									<div class="row dropdown-apps-list">
-				<?php
-    foreach ($apps->each() as $model) {
-        ?>
-					<div class="col-4 px-0">
-											<a href="<?= $model->url?>" target="_blank">
-												<h3><?= $model->title?></h3>
-											</a>
-
-
-
-										</div>
-					<?php }?>
-				</div>
-
-									<div class="text-center mt-auto">
-										<a
-											class="text-success btn border-success d-inline-block px-4 py-2"
-											href="<?= Url::toRoute(['/app/app-list'])?>">View More</a>
-									</div>
-								</div> <!-- -------------Apps modal end --------------></li>
-								
-								<?php }?>
-						    <li><?php echo PendingTicket::widget(['visible'=>true]);?></li>
+							<li><?php echo PendingTicket::widget(['visible'=>true]);?></li>
 							<li><?php echo Approval::widget(['visible'=>true]);?></li>
 							<li class="dropdown"><span class="d-none d-xl-block"> <a href="#"
 									id="show-help" title="Help"><i
@@ -238,7 +208,7 @@ if ($apps->count() > 0) {
             <?=Breadcrumbs::widget(['links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
             <!--body wrapper start-->
 			<section class="main_wrapper">
-              	  <?= SchedulerWidget::widget ()?>
+			<?= CriticalErrorWidget::widget()?>
                   <?= ShadowWidget::widget ()?>
                   <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>	

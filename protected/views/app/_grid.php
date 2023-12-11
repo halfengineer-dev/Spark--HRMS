@@ -1,5 +1,6 @@
 <?php
 use app\components\grid\TGridView;
+use app\models\User;
 use yii\widgets\Pjax;
 /**
  *
@@ -34,7 +35,12 @@ use yii\widgets\Pjax;
             ],
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
-            'created_on:datetime',
+
+            [
+                'attribute' => 'created_on',
+                'format' => 'datetime',
+                'visible' => User::isAdmin()
+            ],
             /* 'updated_on:datetime',*/
             /* [
 			'attribute' => 'created_by_id',
@@ -43,7 +49,8 @@ use yii\widgets\Pjax;
 
             [
                 'class' => 'app\components\TActionColumn',
-                'header' => '<a>Actions</a>'
+                'header' => '<a>Actions</a>',
+                'template' => User::isAdmin() ? '{view} {update} {delete}' : ''
             ]
         ]
     ]);

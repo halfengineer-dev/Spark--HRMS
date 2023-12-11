@@ -73,7 +73,9 @@ class TaskController extends TController
                             'managed-tasks',
                             'today-inreview',
                             'today-new',
-                            'all-inreview'
+                            'all-inreview',
+                            'extend-timer',
+                            'extend-date'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -83,8 +85,7 @@ class TaskController extends TController
                     [
                         'actions' => [
                             'update',
-                            'reassign',
-                            'extend-timer'
+                            'reassign'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -476,25 +477,24 @@ class TaskController extends TController
     public function actionSearch($id, $m = null, $ticket_id = null, $type = 1, $bug = null)
     {
         if (is_numeric($id)) {
-            
+
             $project = Project::findOne($id);
         }
-        
+
         if (is_numeric($m)) {
-            
+
             $milestone = Milestone::findOne($m);
             if ($milestone == null) {
                 throw new NotFoundHttpException('The requested milestone does not exist.');
             }
-            
+
             if (! $milestone->isActive()) {
                 throw new NotFoundHttpException('The requested milestone not active');
             }
-            
-  
+
             $project = $milestone->project;
         }
-        
+
         if (! is_numeric($id) || $project == null) {
             throw new NotFoundHttpException('The requested Project does not exist.');
         }
@@ -512,11 +512,11 @@ class TaskController extends TController
         if ($project->track_budget && $project->getProjectReportsInLast15Days()->count() == 0) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
         }
-        
+
         if ($project->is_lock) {
             throw new HttpException(403, Yii::t('app', 'Project is locked'));
         }
-        
+
         $searchModel = new TaskSearch();
         $params = Yii::$app->request->queryParams;
 
@@ -1011,6 +1011,42 @@ class TaskController extends TController
         ]);
     }
 
+    public function actionExtendDate($id, $day = 0)
+    {
+        $model = $this->findModel($id);
+        $project = $model->project;
+
+        if (! $project->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        if (! $project->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
+        }
+        if (! $model->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+        if (! $model->isActive()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to update task'));
+        }
+
+        $day = $day == 1 ? 1 : - 1;
+
+        $dateTimeUpdated = strtotime($day . ' days', strtotime($model->planned_end_date));
+
+        $model->planned_end_date = date('Y-m-d', $dateTimeUpdated);
+//         if (! $model->validate()) {
+//             $dateTimeUpdated = strtotime($day . ' days', strtotime($model->planned_start_date));
+//             $model->planned_start_date = date('Y-m-d', $dateTimeUpdated);
+//         }
+        if ($model->save()) {
+            \Yii::$app->session->setFlash('info', "$day days added to planned end date");
+        } else {
+            \Yii::$app->session->setFlash('info', "$day days not added to planned end date");
+        }
+
+        $this->redirect(\Yii::$app->request->referrer);
+    }
+
     /**
      * Finds the Task model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -1126,6 +1162,26 @@ class TaskController extends TController
                                     'extend-timer',
                                     'id' => $model->id,
                                     'time' => Task::THIRTY
+                                ]
+                                // 'visible' => User::isAdmin ()
+                            ];
+                            $this->menu['extend-date'] = [
+                                'label' => '<span class="glyphicon glyphicon-time ">1+</span>',
+                                'title' => Yii::t('app', 'Add 1 day'),
+                                'url' => [
+                                    'extend-date',
+                                    'id' => $model->id,
+                                    'day' => 1
+                                ]
+                                // 'visible' => User::isAdmin ()
+                            ];
+                            $this->menu['extend-date-1'] = [
+                                'label' => '<span class="glyphicon glyphicon-time ">-1</span>',
+                                'title' => Yii::t('app', 'decrease 1 day'),
+                                'url' => [
+                                    'extend-date',
+                                    'id' => $model->id,
+                                    'day' => 0
                                 ]
                                 // 'visible' => User::isAdmin ()
                             ];
