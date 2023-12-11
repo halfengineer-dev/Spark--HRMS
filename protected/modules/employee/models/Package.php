@@ -230,7 +230,6 @@ class Package extends \app\components\TActiveRecord
                     'conveyance_allowance',
                     'medical',
                     'gross',
-                    'pf',
                     'esi',
                     'employer_pf',
                     'employer_esi',
@@ -464,7 +463,7 @@ class Package extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
             return true;
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
@@ -795,28 +794,27 @@ class Package extends \app\components\TActiveRecord
             $this->insurance = 400;
             $this->pt = 200;
             if ($this->basic <= 15000) {
-                
+
                 $this->employer_pf = floor($this->basic * 13 / 100);
                 $this->pf = floor($this->basic * 12 / 100);
-                
+
                 $this->esi = floor($this->gross * 0.75 / 100);
                 $this->employer_esi = floor($this->gross * 3.25 / 100);
-                
+
                 $this->insurance = 0;
                 $this->pt = 0;
             }
-            
+
             if ($this->basic >= 15001 && $this->basic <= 21000) {
 
                 $this->employer_esi = floor($this->gross * 3.25 / 100);
                 $this->esi = floor($this->gross * 0.75 / 100);
-                
+
                 $this->insurance = 0;
                 $this->pt = 0;
             }
-            
-            if ($pf && $this->basic > 15000)
-            {
+
+            if ($pf && $this->basic > 15000) {
                 $this->employer_pf = floor(13 / 100 * 15000);
                 $this->pf = floor(12 / 100 * 15000);
             }
