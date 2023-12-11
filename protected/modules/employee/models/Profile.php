@@ -25,6 +25,7 @@ use app\modules\review\models\Goal;
 use app\modules\ytd\models\Investment;
 use Yii;
 use yii\helpers\Url;
+use app\modules\hris\models\Claim;
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -555,6 +556,17 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Gift::className(), [
             'employee_id' => 'id'
+        ])->cache(60);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getClaims()
+    {
+        return $this->hasMany(Claim::className(), [
+            'benefit_id' => 'id'
         ])->cache(60);
     }
 

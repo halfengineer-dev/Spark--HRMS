@@ -233,6 +233,7 @@ class Claim extends \app\components\TActiveRecord
                 [
                     'title',
                     'date',
+                    'amount',
                     'created_on',
                     'benefit_id',
                     'user_id',
