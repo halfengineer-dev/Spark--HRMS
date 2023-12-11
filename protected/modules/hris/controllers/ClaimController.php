@@ -119,13 +119,17 @@ class ClaimController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/*$id*/)
+    public function actionAdd($id = null)
     {
-        $user = \Yii::$app->user->identity;
+        if ($id) {
+            $user = $id;
+        } else {
+            $user = \Yii::$app->user->identity->id;
+        }
         $model = new Claim();
         $model->loadDefaultValues();
         $model->state_id = Claim::STATE_SUBMITTED;
-        $model->user_id = $user->id;
+        $model->user_id = $user;
         // adding for_date = end date of last month
         $model->for_date = date('Y-m-t', strtotime('-1 month'));
 
@@ -358,7 +362,7 @@ class ClaimController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
+                        'visible' => (User::hasAccess(5000, 'HR')) || (User::hasAccess(5000, 'Finance'))
                     ];
                 }
                 break;
@@ -372,20 +376,20 @@ class ClaimController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
+                        'visible' => (User::hasAccess(5000, 'HR')) || (User::hasAccess(5000, 'Finance'))
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = [
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone'),
-                            'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
+                            'visible' => (User::hasAccess(5000, 'HR')) || (User::hasAccess(5000, 'Finance'))
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update'),
-                            'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
+                            'visible' => (User::hasAccess(5000, 'HR')) || (User::hasAccess(5000, 'Finance'))
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
