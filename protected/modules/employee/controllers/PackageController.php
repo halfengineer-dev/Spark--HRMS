@@ -168,7 +168,7 @@ class PackageController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id, $goal_id = null, $amount = null, $gross = null, $stipend = false, $night_shift_allowance = null)
+    public function actionAdd($id, $goal_id = null, $amount = null, $gross = null, $stipend = false, $night_shift_allowance = false, $pf = false)
     {
         if ($gross == null) {
             return $this->redirect([
@@ -217,7 +217,7 @@ class PackageController extends TController
             return TActiveForm::validate($model);
         }
         if (! $goal_id) {
-            $model->calculateSalary();
+            $model->calculateSalary($pf);
         }
         if ($model->load($post) && $model->validate()) {
 
@@ -366,6 +366,7 @@ class PackageController extends TController
                 'id' => $profile->id,
                 'gross' => $model->gross,
                 'stipend' => $model->stipend,
+                'pf' => $model->pf,
                 'night_shift_allowance' => $model->night_shift_allowance
             ]);
         }
@@ -660,7 +661,7 @@ class PackageController extends TController
      *
      * @return string[]|boolean[]|NULL[]
      */
-    public function actionApi($gross = 0, $stipend = false, $pf = false)
+    public function actionApi($gross = 0, $stipend = false, $pf = false, $night_shift_allowance = false)
     {
         \Yii::$app->response->format = 'json';
         $response = [
@@ -679,7 +680,11 @@ class PackageController extends TController
         $model->type_id = Package::TYPE_APPRAISAL;
 
         $model->gross = (int) $gross;
-
+        
+        if ($night_shift_allowance) {
+            $model->ctc = 2000;
+            $model->gross = $model->gross + 2000;
+        }
         $model->stipend = $stipend;
         
         $model->calculateSalary($pf);
