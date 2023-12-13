@@ -43,7 +43,7 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 <?php if(User::isAdmin()){?>     <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
      <?php }?>  
   </div>
-<div class="form-group text-right col-md-12">
+<div class="form-group text-end col-md-12">
     <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'client-status-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
 </div>
 

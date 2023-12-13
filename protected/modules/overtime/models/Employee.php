@@ -202,7 +202,7 @@ class Employee extends \app\components\TActiveRecord
 
         $out = "<h4> Please make your attendance for the overtime day : </h4>";
         $out .= '<p style="padding:20px">' . Html::a('Will Come', $confirmLink, [
-            'class' => 'btn btn-default mr-2'
+            'class' => 'btn btn-default me-2'
         ]);
         $out .= Html::a('Will Not Come', $rejectLink, [
             'class' => 'btn btn-default'

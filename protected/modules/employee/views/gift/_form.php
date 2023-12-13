@@ -52,7 +52,7 @@ echo $form->errorSummary($model);
                         <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
       <?php }?>        
       </div>
-	<div class="col-md-12 text-right">
+	<div class="col-md-12 text-end">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'gift-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>
 <?php TActiveForm::end(); ?>

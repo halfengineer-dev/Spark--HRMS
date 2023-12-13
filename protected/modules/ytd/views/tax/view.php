@@ -55,10 +55,7 @@ echo \app\components\TDetailView::widget([
                 'jan',
                 'feb',
                 'mar',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             'created_on:datetime',
                 [
                     'attribute' => 'created_by_id',

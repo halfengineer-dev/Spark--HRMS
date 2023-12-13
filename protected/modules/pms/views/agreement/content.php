@@ -54,7 +54,7 @@ echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::cla
     </div>
 		<div class="form-group">
 			<div
-				class="col-md-12 mt-2 text-right">
+				class="col-md-12 mt-2 text-end">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Next') : Yii::t('app', 'Save'), ['id'=> 'agreement-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 		</div>

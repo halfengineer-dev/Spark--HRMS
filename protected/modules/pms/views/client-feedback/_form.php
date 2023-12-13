@@ -30,7 +30,7 @@ use app\modules\tails\widgets\SpeechWidget;
     <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
     </div>
 
-	<div class="form-group text-right col-md-12">
+	<div class="form-group text-end col-md-12">
 		<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'client-feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
   	</div>
     <?php TActiveForm::end(); ?>

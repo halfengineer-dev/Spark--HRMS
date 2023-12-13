@@ -2,7 +2,7 @@
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
-use yii\bootstrap4\Progress;
+use yii\bootstrap5\Progress;
 use app\components\TProgress;
 use app\modules\attendance\models\Record;
 /* @var $this yii\web\View */

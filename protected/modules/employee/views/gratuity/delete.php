@@ -51,10 +51,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'value' => $model->getRelatedDataLink('employee_id')
                 ],
                 'duration',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
@@ -84,7 +81,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]);
         ?>
          echo $form->errorSummary($model);
-         ?>         <div class="col-md-12 text-right">
+         ?>         <div class="col-md-12 text-end">
             <?=Html::submitButton('Confirm', ['id' => 'gratuity-form-submit','class' => 'btn btn-success'])?>
          </div>
          <?php

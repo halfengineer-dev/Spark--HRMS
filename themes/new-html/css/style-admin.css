@@ -15,10 +15,12 @@
 @font-face {
  font-family: 'Roboto-Regular';
  src: url(../fonts/Roboto-Regular.ttf),
-  url(../fonts/roboto-regular-webfont.woff),
-  url(../fonts/roboto-regular-webfont.woff2);
+  url(../fonts/roboto-regular.woff),
+  url(../fonts/roboto-regular.woff2);
 }
-
+a{
+	text-decoration: none;
+}
 h1, h2, h3, h4, h5, h6 {
  font-family: 'Oswald-Regular' !important;
 }
@@ -147,7 +149,7 @@ td a.btn {
  margin: 0 2px !important;
 }
 
-a.btn, a span.glyphicon, a.pull-right, button.btn {
+a.btn, a span.glyphicon, a.float-end, button.btn {
  font-size: 12px;
 }
 
@@ -376,6 +378,7 @@ ul.pagination {
  color: #fff;
  display: block;
  padding: 6px 15px !important;
+ text-decoration: none;
 }
 
 .side-navigation>li>a:hover, .side-navigation>li>a:active {
@@ -2148,7 +2151,7 @@ table.table.table-bordered ul li {
  font-family: 'Roboto-Regular' !important;
 }
 
-.zmdi.zmdi-apps.mainicon {
+.fa.fa-apps.mainicon {
  line-height: normal;
 }
 
@@ -2248,7 +2251,7 @@ table.table.table-bordered ul li {
  width: 33.33%;
 }
 
-.ticket-index .text-right .fa {
+.ticket-index .text-end .fa {
  font-size: 16px;
 }
 
@@ -2416,7 +2419,7 @@ div#team-grid-view ul li a {
   width: 32% !important;
   padding: 30px 10px !important;
  }
- .addbuttons-main a.btn.btn-success.pull-right {
+ .addbuttons-main a.btn.btn-success.float-end {
   float: none !important;
  }
  .pr0 {

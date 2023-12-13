@@ -136,20 +136,7 @@ span#copyBtn {
         }
     }
     ?>
-    
-<!--     <span class="pull-right">
-						<div class=" dropdown"><a
-							class=" dropdown-toggle text-muted waves-effect text-white waves-dark"
-							href="" data-toggle="dropdown" 
-							aria-expanded="false"><i class="fa fa-ellipsis-v"></i>
-						</a>
-							<div class="dropdown-menu dropdown-menu-right animated flipInY">
-								<ul class="dropdown-user">
-									<li>Get</li>
-									<li>Post</li>
-								</ul>
-							</div></div>
-					</span> -->
+
 				</div>
                 <?=ListView::widget(['dataProvider' => $dataProvider,'itemView' => '_api','summary' => '']);?>
             </div>
@@ -179,7 +166,7 @@ span#copyBtn {
 						<div class="col-sm-10">
 							<pre id="json-display"></pre>
 						</div>
-						<div class="col-md-2 mt-4 text-right">
+						<div class="col-md-2 mt-4 text-end">
 							<span id="copyBtn" class="btn btn-sm btn-info">Copy</span> <span
 								id="translate" class="btn btn-sm btn-warning">Translate</span>
 						</div>

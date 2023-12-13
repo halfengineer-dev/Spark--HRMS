@@ -11,6 +11,7 @@ use app\components\gdpr\Gdpr;
 
 AppAsset::register($this);
 ?>
+
 <!----------------------- slider start--------------->
 <div class="slider-container">
   <div class="slider-control left inactive"></div>
@@ -68,7 +69,7 @@ AppAsset::register($this);
 			<div class="row">
 				<div class="col-lg-12 col-md-12">
 					<div class="text-white text-center">
-						<h2 class="mb-0 heading-title">
+						<h2 class="mb-0 heading-title1">
 							ProMIS.ONE is a Complete ERP Solution
 						</h2>
 						</div>

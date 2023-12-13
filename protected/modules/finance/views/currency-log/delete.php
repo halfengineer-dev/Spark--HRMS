@@ -36,10 +36,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'format'=>'raw',
 			'value' => $model->getRelatedDataLink('currency_id'),
 			],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
@@ -67,7 +64,7 @@ echo $form->errorSummary($model);
 ?></div>
 
 		<div
-			class="col-md-12 mt-2 text-right">
+			class="col-md-12 mt-2 text-end">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'currency-log-form-submit','class' =>'btn btn-success']) ?>
     </div>

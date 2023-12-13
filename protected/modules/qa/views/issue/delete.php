@@ -55,10 +55,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'value' => $model->getFrequency()
             ],
             'priority_id',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
                 'attribute' => 'test_request_id',
                 'format' => 'raw',
@@ -86,7 +83,7 @@ echo $form->errorSummary($model);
 ?>
 
 	 <div class="form-group">
-				<div class="col-md-12 mt-2 text-right">
+				<div class="col-md-12 mt-2 text-end">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'issue-form-submit','class' =>'btn btn-success']) ?>
     </div>

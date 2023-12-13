@@ -17,9 +17,8 @@
 					<strong>Demonstration</strong>
 				</h2>
 			</div>
-			<!-- col-md-12 -->
 		</div>
-		<!-- row -->
+	
 		<div class="row">
 			<div class="col-md-6">
 				<div class="card">
@@ -65,7 +64,7 @@
 											<b> User Name: </b> admin
 										</h5>
 									</div>
-									<div class="col-sm-6 text-right">
+									<div class="col-sm-6 text-end">
 										<h5>
 											<b> Password:</b> admin
 										</h5>

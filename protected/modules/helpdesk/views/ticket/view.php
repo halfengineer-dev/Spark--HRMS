@@ -101,7 +101,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                                     ?>
 
                                    <div class="text-center">
-						<img src="<?= $this->theme->getUrl('img/thank-you_2.png');?>"
+						<img src="<?= $this->theme->getUrl('img/thank-you.png');?>"
 							class="mx-auto w-25">
 						<h5 class="mt-3">for your valuable feedback</h5>
 					</div>

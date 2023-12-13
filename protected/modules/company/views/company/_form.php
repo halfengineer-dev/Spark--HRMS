@@ -37,7 +37,7 @@
       <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
       <?php echo $form->field($model, 'logo_file',['enableClientValidation'=>true])->fileInput()  ?>
    </div>
-   <div class="form-group col-md-12 text-right">
+   <div class="form-group col-md-12 text-end">
      <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'company-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
       </div>
  

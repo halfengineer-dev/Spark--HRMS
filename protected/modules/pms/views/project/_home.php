@@ -88,7 +88,7 @@ use app\modules\videocall\models\Session;
 			</div>
 			<div class="col-md-6">
 				<div class="row">
-					<div class="col-md-12 text-right"><?php
+					<div class="col-md-12 text-end"><?php
     $class_name = 'app\modules\videocall\widgets\VideoCall';
     if (class_exists($class_name) && (User::hasRankGreaterThan(9000))) {
 

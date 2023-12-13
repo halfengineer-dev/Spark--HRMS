@@ -1,7 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
-use yii\bootstrap4\Alert;
+use yii\bootstrap5\Alert;
 use app\models\User;
 use app\components\profileimage\ProfileImage;
 /* @var $this yii\web\View */

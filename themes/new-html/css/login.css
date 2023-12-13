@@ -1,0 +1,14 @@
+.main_wrapper {
+    min-height: auto !important;
+}
+.vediobox video {
+    background: #000;
+}
+.vediobox {
+    width: 585px;
+    height: 330px;
+    overflow: hidden;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    max-width: 100%;
+}

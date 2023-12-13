@@ -22,7 +22,7 @@ AppAsset::register($this);
 	<link rel="shortcut icon"
 	href="<?= $this->theme->getUrl('img/favicon.png')?>" type="image/png">
 <link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('css/font-awesome.css')?>">
+	href="<?php echo $this->theme->getUrl('css/all.css')?>">
 <link id="theme-style" rel="stylesheet"
 	href="<?php echo $this->theme->getUrl('assets/css/styles.css')?>">
 </head>
@@ -36,8 +36,8 @@ AppAsset::register($this);
 			</h1>
 			<nav id="main-nav" class="main-nav navbar-right" role="navigation">
 				<div class="navbar-header">
-					<button class="navbar-toggle" type="button" data-toggle="collapse"
-						data-target="#navbar-collapse">
+					<button class="navbar-toggle" type="button" data-bs-toggle="collapse"
+						data-bs-target="#navbar-collapse">
 						<span class="sr-only">Toggle navigation</span> <span
 							class="icon-bar"></span> <span class="icon-bar"></span> <span
 							class="icon-bar"></span>

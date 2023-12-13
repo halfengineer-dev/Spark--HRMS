@@ -62,7 +62,7 @@ $this->context->addPanel('Events', 'previousEvents', 'Event', $last_event, null,
 $this->context->endPanel(0, 1);
 ?>
 				</div>
-				<div class="col-md-4 text-right">
+				<div class="col-md-4 text-end">
 					<div class="text-center">
 				<?php
     $model = $last_event->machineEvent;

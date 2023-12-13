@@ -40,15 +40,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'id',
             'title',
             'url:url',
-              /*   'description:html', */
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
-           /*  [
-                    'attribute' => 'type_id',
-                    'value' => $model->getType()
-                ], */
+   
                 'created_on:datetime',
             'updated_on:datetime',
             [

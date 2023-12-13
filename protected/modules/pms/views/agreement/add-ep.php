@@ -5,7 +5,7 @@
 
 /* $this->title = Yii::t('app', 'Add'); */
 use app\components\TActiveForm;
-use yii\bootstrap4\Html;
+use yii\bootstrap5\Html;
 
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Agreements'),
@@ -51,7 +51,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 	 	
 		 <?php echo $form->field($model, 'is_deliverable')->checkbox(['checked' => 'true'])->label("Enable Deliverable") ?>
 </div>
-<div class="form-group col-md-12 text-right">
+<div class="form-group col-md-12 text-end">
 	<?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Next') : Yii::t('app', 'Update'), ['id'=> 'agreement-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
 </div>
 

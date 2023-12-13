@@ -7,7 +7,7 @@
 		var dataId = $(this).attr("data-id");
 		var MODALID = (typeof dataId == "undefined") ? "#modal" : "#modal_" + dataId;
 		var MODALCONTENT = (typeof dataId == "undefined") ? "#modalContent" : "#modalContent_" + dataId;
-		$(MODALID).modal('show').find(MODALCONTENT).load($(this).attr('data-target'));
+		$(MODALID).modal('show').find(MODALCONTENT).load($(this).attr('data-bs-target'));
 	});
 
 	// Grid Ajax Delete

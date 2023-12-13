@@ -1,123 +1,123 @@
 [submodule "protected/components"]
 	path = protected/components
-	url = http://192.168.10.21/yii2/components.git
+	url = http://192.168.10.21/bootstrap5/components.git
 [submodule "protected/modules/logger"]
 	path = protected/modules/logger
-	url = http://192.168.10.21/yii2/modules/logger.git	
+	url = http://192.168.10.21/bootstrap5/logger.git	
 [submodule "protected/modules/backup"]
 	path = protected/modules/backup
-	url = http://192.168.10.21/yii2/modules/backup.git
+	url = http://192.168.10.21/bootstrap5/backup.git
 [submodule "protected/modules/installer"]
 	path = protected/modules/installer
-	url = http://192.168.10.21/yii2/modules/installer.git
+	url = http://192.168.10.21/bootstrap5/installer.git
 [submodule "protected/modules/sitemap"]
 	path = protected/modules/sitemap
-	url = http://192.168.10.21/yii2/modules/sitemap.git
+	url = http://192.168.10.21/bootstrap5/sitemap.git
 [submodule "protected/modules/emailreader"]
 	path = protected/modules/emailreader
-	url = http://192.168.10.21/yii2/modules/emailreader.git
+	url = http://192.168.10.21/bootstrap5/emailreader.git
 [submodule "protected/modules/mailer"]
 	path = protected/modules/mailer
-	url = http://192.168.10.21/yii2/modules/mailer.git	
+	url = http://192.168.10.21/bootstrap5/mailer.git	
 [submodule "protected/modules/security"]
 	path = protected/modules/security
-	url = http://192.168.10.21/yii2/modules/security.git
+	url = http://192.168.10.21/bootstrap5/security.git
 [submodule "protected/modules/blog"]
 	path = protected/modules/blog
-	url = http://192.168.10.21/yii2/modules/blog.git
+	url = http://192.168.10.21/bootstrap5/blog.git
 [submodule "protected/modules/seo"]
 	path = protected/modules/seo
-	url = http://192.168.10.21/yii2/modules/seo.git
+	url = http://192.168.10.21/bootstrap5/seo.git
 [submodule "protected/modules/smtp"]
 	path = protected/modules/smtp
-	url = http://192.168.10.21/yii2/modules/smtp.git
+	url = http://192.168.10.21/bootstrap5/smtp.git
 [submodule "protected/modules/settings"]
 	path = protected/modules/settings
-	url = http://192.168.10.21/yii2/modules/settings.git
+	url = http://192.168.10.21/bootstrap5/settings.git
 [submodule "protected/modules/wiki"]
 	path = protected/modules/wiki
-	url = http://192.168.10.21/yii2/modules/wiki.git
+	url = http://192.168.10.21/bootstrap5/wiki.git
 [submodule "protected/modules/comment"]
 	path = protected/modules/comment
-	url = http://192.168.10.21/yii2/modules/comment.git
+	url = http://192.168.10.21/bootstrap5/comment.git
 [submodule "protected/modules/social"]
 	path = protected/modules/social
-	url = http://192.168.10.21/yii2/modules/social.git
+	url = http://192.168.10.21/bootstrap5/social.git
 [submodule "protected/modules/shadow"]
 	path = protected/modules/shadow
-	url = http://192.168.10.21/yii2/modules/shadow.git			
+	url = http://192.168.10.21/bootstrap5/shadow.git		
 [submodule "protected/modules/contact"]
 	path = protected/modules/contact
 	url = http://192.168.10.21/yii2/modules/contact.git
 [submodule "protected/modules/feature"]
 	path = protected/modules/feature
-	url = http://192.168.10.21/yii2/modules/feature.git
+	url = http://192.168.10.21/bootstrap5/feature.git
 [submodule "protected/modules/help"]
 	path = protected/modules/help
-	url = http://192.168.10.21/yii2/modules/help.git
+	url = http://192.168.10.21/bootstrap5/help.git
 [submodule "protected/modules/asset"]
 	path = protected/modules/asset
-	url = http://192.168.10.21/yii2/modules/asset.git
+	url = http://192.168.10.21/bootstrap5/asset.git
 [submodule "protected/modules/brand"]
 	path = protected/modules/brand
-	url = http://192.168.10.21/yii2/modules/brand.git
+	url = http://192.168.10.21/bootstrap5/brand.git
 [submodule "protected/modules/fileshare"]
 	path = protected/modules/fileshare
-	url = http://192.168.10.21/yii2/modules/fileshare.git
+	url = http://192.168.10.21/bootstrap5/fileshare.git
 [submodule "protected/modules/gitlab"]
 	path = protected/modules/gitlab
-	url = http://192.168.10.21/yii2/modules/gitlab.git
+	url = http://192.168.10.21/bootstrap5/gitlab.git
 [submodule "protected/modules/skill"]
 	path = protected/modules/skill
-	url = http://192.168.10.21/yii2/modules/skill.git
+	url = http://192.168.10.21/bootstrap5/skill.git
 [submodule "protected/modules/training"]
 	path = protected/modules/training
-	url = http://192.168.10.21/yii2/modules/training.git
+	url = http://192.168.10.21/bootstrap5/training.git
 [submodule "protected/modules/workflow"]
 	path = protected/modules/workflow
-	url = http://192.168.10.21/yii2/modules/workflow.git
+	url = http://192.168.10.21/bootstrap5/workflow.git
 [submodule "protected/modules/rbac"]
 	path = protected/modules/rbac
-	url = http://192.168.10.21/yii2/modules/rbac.git		
+	url = http://192.168.10.21/bootstrap5/rbac.git	
 [submodule "protected/modules/policy"]
 	path = protected/modules/policy
-	url = http://192.168.10.21/yii2/modules/policy.git
+	url = http://192.168.10.21/bootstrap5/policy.git
 [submodule "protected/modules/notification"]
 	path = protected/modules/notification
-	url = http://192.168.10.21/yii2/modules/notification.git
+	url = http://192.168.10.21/bootstrap5/notification.git
 [submodule "protected/modules/payroll"]
 	path = protected/modules/payroll
-	url = http://192.168.10.21/yii2/modules/payroll.git
+	url = http://192.168.10.21/bootstrap5/payroll.git
 [submodule "protected/modules/favorite"]
 	path = protected/modules/favorite
-	url = http://192.168.10.21/yii2/modules/favorite.git
+	url = http://192.168.10.21/bootstrap5/favorite.git
 [submodule "protected/modules/deployer"]
 	path = protected/modules/deployer
-	url = http://192.168.10.21/yii2/modules/deployer.git
+	url = http://192.168.10.21/bootstrap5/deployer.git
 [submodule "protected/modules/target"]
 	path = protected/modules/target
-	url = http://192.168.10.21/yii2/modules/target.git
+	url = http://192.168.10.21/bootstrap5/target.git
 [submodule "protected/modules/checklist"]
 	path = protected/modules/checklist
-	url = http://192.168.10.21/yii2/modules/checklist.git
+	url = http://192.168.10.21/bootstrap5/checklist.git
 [submodule "protected/modules/paypal"]
 	path = protected/modules/paypal
-	url = http://192.168.10.21/yii2/modules/paypal.git
+	url = http://192.168.10.21/bootstrap5/paypal.git
 [submodule "protected/modules/calling"]
 	path = protected/modules/calling
-	url = http://192.168.10.21/yii2/modules/calling.git
+	url = http://192.168.10.21/bootstrap5/calling.git
 [submodule "protected/modules/scheduler"]
 	path = protected/modules/scheduler
-	url = http://192.168.10.21/yii2/modules/scheduler.git
+	url = http://192.168.10.21/bootstrap5/scheduler.git
 [submodule "protected/modules/storage"]
 	path = protected/modules/storage
-	url = http://192.168.10.21/yii2/modules/storage.git
+	url = http://192.168.10.21/bootstrap5/storage.git
 [submodule "protected/modules/videocall"]
 	path = protected/modules/videocall
-	url = http://192.168.10.21/yii2/modules/videocall.git
+	url = http://192.168.10.21/bootstrap5/videocall.git
 [submodule "protected/modules/tails"]
 	path = protected/modules/tails
-	url = http://192.168.10.21/yii2/modules/tails.git
+	url = http://192.168.10.21/bootstrap5/tails.git
 [submodule "protected/modules/ldap"]
 	path = protected/modules/ldap
-	url = http://192.168.10.21/yii2/modules/ldap.git
+	url = http://192.168.10.21/bootstrap5/ldap.git

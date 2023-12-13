@@ -35,7 +35,7 @@
                      <tr>
                         <td style="line-height: 1.4;border-top: 3px solid #1fae66;" align="center" bgcolor="#e0efe0">
                              <a target="_blank" style="text-decoration: none;  display: block;" href="<?php echo Yii::$app->urlManager->createAbsoluteUrl ( '/' )?>">
-                           <img src="<?php  echo Yii::$app->urlManager->createAbsoluteUrl ( '/' );?>/themes/new-html/img/promis_logo.png" alt="<?php echo \yii::$app->name?>" style="border: 0px;">
+                           <img src="<?php  echo Yii::$app->urlManager->createAbsoluteUrl ( '/' );?>/themes/new-html/img/logo.png" alt="<?php echo \yii::$app->name?>" style="border: 0px;">
                            </a>
                           
                         </td>

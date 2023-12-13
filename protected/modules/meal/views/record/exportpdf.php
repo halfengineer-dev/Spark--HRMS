@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <link type="text/css" media="print" rel="stylesheet" href="css.css">
 <style type="text/css">
-.pull-right {
+.float-end {
 	text-align: right;
 }
 

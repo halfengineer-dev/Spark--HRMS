@@ -75,7 +75,7 @@ TActiveForm::begin([
                     </div>
 <?php TActiveForm::end(); ?>
          <div class="col-sm-4">
-						<div class="well extended-summary pull-right">
+						<div class="well extended-summary float-end">
 
     Total Pending Amount : <?php echo Invoice::getTotalAmount($dataProvider->query); ?> ( USD ) <br>
 

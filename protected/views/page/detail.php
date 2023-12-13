@@ -39,7 +39,7 @@ if (! Yii::$app->user->isGuest) {
         '/blog/update',
         'id' => $model->id
     ]), [
-        'class' => 'btn btn-success pull-right',
+        'class' => 'btn btn-success float-end',
         'target' => '_blank'
     ]);
 }

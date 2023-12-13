@@ -17,7 +17,7 @@ use yii\helpers\VarDumper;
         'user_id' => $invitation->user_id,
         'approval' => Employee::STATE_CONFIRMED
     ]), [
-        'class' => 'btn btn-primary mr-2'
+        'class' => 'btn btn-primary me-2'
     ]);
 }
 if ($invitation->state_id == Employee::STATE_INVITED || $invitation->state_id == Employee::STATE_CONFIRMED) {
@@ -27,7 +27,7 @@ if ($invitation->state_id == Employee::STATE_INVITED || $invitation->state_id ==
         'user_id' => $invitation->user_id,
         'approval' => Employee::STATE_REJECTED
     ]), [
-        'class' => 'btn btn-danger mr-2'
+        'class' => 'btn btn-danger me-2'
     ]);
 }
 ?>

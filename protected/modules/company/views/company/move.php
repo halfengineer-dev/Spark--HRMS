@@ -41,7 +41,7 @@ $form = TActiveForm::begin([
 
 	    <?php echo $form->field($model, 'user_id')->checkboxList(User::getActiveUsers()) ?>
 		   </div>
-<div class="col-md-12 mt-2 text-right">
+<div class="col-md-12 mt-2 text-end">
         <?= Html::submitButton(Yii::t('app', 'Save'), ['id'=> 'post-form-submit','class' =>  'btn btn-success']) ?>
     </div>
 	

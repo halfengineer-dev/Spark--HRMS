@@ -30,12 +30,12 @@
    </div>
 </div>
 <?php
-   yii\bootstrap4\Modal::begin([
+   yii\bootstrap5\Modal::begin([
        'id' => 'modal',
        'size' => 'modal-lg',
        'title' => 'Update  Attendence'
    ]);
-   yii\bootstrap4\Modal::end();
+   yii\bootstrap5\Modal::end();
    
    $this->registerJs("$(function() {
       $('.openModal').click(function(e) {

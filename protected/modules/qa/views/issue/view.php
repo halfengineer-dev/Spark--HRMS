@@ -59,10 +59,7 @@ echo \app\components\TDetailView::widget([
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
 			], */
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
             'attribute' => 'test_request_id',
             'format' => 'raw',
