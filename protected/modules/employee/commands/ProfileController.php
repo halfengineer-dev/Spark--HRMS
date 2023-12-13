@@ -302,6 +302,10 @@ class ProfileController extends TConsoleController
 
                 self::log($user->id . ':User: AttendanceRecordsUser :' . $record);
 
+                if ($record->isToday()) {
+                    self::log('isToday true');
+                    continue;
+                }
                 if ($record->isWeekend()) {
                     self::log('isWeekend true');
                     continue;
