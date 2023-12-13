@@ -1776,9 +1776,9 @@ class Project extends \app\components\TActiveRecord
         if (! empty($total)) {
             $progress = ($completed / $total) * 100;
         }
-        $this->progress_id = round($progress);
+        $this->progress_id = intval($progress);
 
-        return $this->progress_id;
+        return (int)$this->progress_id;
     }
 
     public function getPerformance()
@@ -1795,10 +1795,10 @@ class Project extends \app\components\TActiveRecord
 
                 $per = ($paid_amount / $total_hr) * 5;
             }
-            $this->_performance = round($per);
+            $this->_performance = intval($per);
         }
 
-        return $this->_performance;
+        return (int)$this->_performance;
     }
 
     public function getLastRelease()
