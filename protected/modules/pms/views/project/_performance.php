@@ -1,9 +1,9 @@
 <?php
 use app\base\TBaseDashBox;
 use app\base\TDashboard;
+use app\components\TProgress;
 use app\models\User;
 use app\modules\workflow\widgets\UserAction;
-use yii\bootstrap\Progress;
 use yii\helpers\Url;
 ?>
 <div class="card">
@@ -109,11 +109,8 @@ use yii\helpers\Url;
 				<label class="mt-20">Progress (<?php echo $model->progress_id; ?>)</label>
 					
                 	 <?php
-                echo Progress::widget([
-                    'percent' => $model->progress_id,
-                    'barOptions' => [
-                        'class' => $model->getProgressContext()
-                    ]
+                echo TProgress::widget([
+                    'percent' => $model->progress_id
                 ]);
                 ?>
                 </div>
@@ -121,11 +118,8 @@ use yii\helpers\Url;
 				<label class="mt-20">Performance (<?php echo $model->performance; ?>)</label>
 				<div class="w3-light-grey">
                     	 <?php
-                    echo Progress::widget([
-                        'percent' => $model->performance,
-                        'barOptions' => [
-                            'class' => $model->getContext()
-                        ]
+                    echo TProgress::widget([
+                        'percent' => $model->performance
                     ]);
                     ?>
     				</div>
