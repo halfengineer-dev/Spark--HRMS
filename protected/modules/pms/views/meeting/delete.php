@@ -37,10 +37,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             'date:datetime',
             'room_id',
             'priority_id',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
@@ -70,7 +67,7 @@ echo $form->errorSummary($model);
 ?>
 
 		<div
-			class="col-md-12 mt-2 text-right">
+			class="col-md-12 mt-2 text-end">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'meeting-form-submit','class' =>'btn btn-success']) ?>
     </div>

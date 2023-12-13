@@ -62,10 +62,7 @@ echo InvitationWidget::widget([
                 'in_time:datetime',
                 'out_time:datetime',
                 'is_payable:boolean',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
 //             [
 //                     'attribute' => 'type_id',
 //                     'value' => $model->getType()

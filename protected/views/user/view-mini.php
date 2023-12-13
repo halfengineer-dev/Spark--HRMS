@@ -63,9 +63,9 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'alt' => $model,
                     'width' => '100%'
                 ])?>
-                  <!--  <p>
+           
                      <?=Html::a('Download image ', $model->imageUrl, ['class' => 'btn btn-warning'])?>
-                     </p> -->
+               
                   <?php
                 echo \app\components\TDetailView::widget([
                     'model' => $model,

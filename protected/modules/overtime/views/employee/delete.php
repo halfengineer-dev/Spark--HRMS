@@ -52,10 +52,7 @@ echo \app\components\TDetailView::widget([
                 'is_payable',
                 'in_time:datetime',
                 'out_time:datetime',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
@@ -79,7 +76,7 @@ $form = TActiveForm::begin([
         ]);
         ?>
          echo $form->errorSummary($model);	
-         ?>         <div class="col-md-12 text-right">
+         ?>         <div class="col-md-12 text-end">
             <?= Html::submitButton('Confirm', ['id'=> 'employee-form-submit','class' =>'btn btn-success']) ?>
          </div>
          <?php TActiveForm::end(); ?>

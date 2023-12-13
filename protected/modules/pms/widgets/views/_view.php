@@ -16,7 +16,7 @@ if (str_contains($model->title, '"')) {
 <div class="input-group ">
 	<input type="text" placeholder="00:00:00"
 		class="timer  <?php  echo $timerClass ; ?>" id="event-title"
-		data-toggle="tooltip" title="<?php echo $title;?>"
+		data-bs-toggle="tooltip" title="<?php echo $title;?>"
 		data-placement="bottom" name="timer"
 		value="<?php echo isset($work_time) ? $work_time : null; ?>">
 	<div class="input-group-btn">

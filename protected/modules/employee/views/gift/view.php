@@ -58,10 +58,7 @@ echo Html::img($model->giftType->getImageUrl(250), [
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('type_id')
             ], 
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',

@@ -5,6 +5,7 @@ use app\modules\contact\widgets\ContactWidget;
 // $this->title = "Contact Us ";
 
 ?>
+
 <section id="contact-main" class="contact-main">
 	<div class="container-fluid text-center">
 		<h2 class="h1 bottomline-center">

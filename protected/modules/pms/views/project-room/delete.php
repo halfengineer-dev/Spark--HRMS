@@ -31,10 +31,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             			'value' => $model->getRelatedDataLink('project_id',true),
             			],
             'room_id',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
@@ -55,7 +52,7 @@ $this->params['breadcrumbs'][] = (string)$model;
          ]
          ]);?>
          echo $form->errorSummary($model);	
-         ?>         <div class="col-md-12 text-right">
+         ?>         <div class="col-md-12 text-end">
             <?= Html::submitButton('Confirm', ['id'=> 'project-room-form-submit','class' =>'btn btn-success']) ?>
          </div>
          <?php TActiveForm::end(); ?>

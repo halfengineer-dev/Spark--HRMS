@@ -52,10 +52,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'format' => 'raw',
                     'value' => ($model->document_file != null) ? File::findByKey($model->document_file)->linkify() : ""
                 ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             'created_on:datetime',
                 [
                     'attribute' => 'created_by_id',

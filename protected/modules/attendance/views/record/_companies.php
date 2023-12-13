@@ -120,11 +120,7 @@ Pjax::begin([
                 }
             ],
             'created_on:datetime',
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+    
             [
                 'class' => 'app\components\TActionColumn',
                 'header' => '<a>Actions</a>',
@@ -141,12 +137,12 @@ Pjax::begin([
     ]);
     ?>
     <?php
-    yii\bootstrap4\Modal::begin([
+    yii\bootstrap5\Modal::begin([
         'id' => 'modal',
         'size' => 'modal-lg',
         'title' => 'Update  Attendence'
     ]);
-    yii\bootstrap4\Modal::end();
+    yii\bootstrap5\Modal::end();
 
     $this->registerJs("$(function() {
    $('.openModal').click(function(e) {

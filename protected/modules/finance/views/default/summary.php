@@ -61,7 +61,7 @@ echo TDashBox::widget([
 
 		<div class="card-body">
 			<div class="card-header">
-				<span class="tools pull-right"> </span>
+				<span class="tools float-end"> </span>
 			</div>
 
 	<?php

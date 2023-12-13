@@ -27,7 +27,7 @@ $this->head()?>
 <link rel="stylesheet"
 	href="<?php
 
-echo $this->theme->getUrl('css/font-awesome.css')?>">
+echo $this->theme->getUrl('css/all.css')?>">
 <link href="<?php
 
 echo $this->theme->getUrl('css/style.css')?>"
@@ -36,6 +36,10 @@ echo $this->theme->getUrl('css/style.css')?>"
 	src="<?php
 
 echo $this->theme->getUrl('js/custom.js')?>"></script>
+<script type="text/javascript"
+	src="<?php
+
+echo $this->theme->getUrl('js/staticscript.js')?>"></script>
 </head>
 <body id="login-page" data-active="login-page "
 	data-smooth-scrolling="1">
@@ -44,22 +48,22 @@ echo $this->theme->getUrl('js/custom.js')?>"></script>
 $this->beginBody()?>
       <!----------------- Header Start--------------------- -->
 	<header>
-		<nav class="navbar navbar-expand-md bg-white">
-			<div class="container-fluid">
-				<div class="logo">
-					<a href="<?=Url::home();?>" class="navbar-brand"><img
+
+  <nav class="navbar navbar-expand-md bg-white">
+  <div class="container-fluid">
+  <div class="logo"> <a class="navbar-brand" href="<?=Url::home();?>"><img
 						src="<?php
 
 echo $this->theme->getUrl('img/logo.png')?>"
-						class="img-fluid" alt="logo"> </a>
-				</div>
-				<button class="navbar-toggler" type="button" data-toggle="collapse"
-					data-target="#collapsibleNavbar">
-					<span class="navbar-toggler-icon"></span>
-				</button>
-				<div class="collapse navbar-collapse" id="collapsibleNavbar">
+						class="img-fluid" alt="logo"> </a></div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar" aria-controls="collapsibleNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+
+
 					<ul
-						class="nav navbar-nav ml-auto text-sm-center text-xs-center align-items-center">
+						class="nav navbar-nav ms-auto text-sm-center text-xs-center align-items-center">
 						<li class=""><a href="<?=Url::home();?>" class="mega-link"> <span
 								class="menu-text">Home</span>
 						</a></li>
@@ -123,9 +127,10 @@ echo Url::toRoute([
     ])?>">
 									Privacy Policy</a></li>
 						</ul>
-						<ul class="social">
-							<li><a href="<?=Yii::$app->params['twitter']?>" target="_blank"><i
-									class="fa fa-twitter"></i></a></li>
+						<ul class="social d-flex justify-content-center align-items-center">
+							<li><a href="<?=Yii::$app->params['twitter']?>" target="_blank">
+							<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 50 50"><path d="M 6.9199219 6 L 21.136719 26.726562 L 6.2285156 44 L 9.40625 44 L 22.544922 28.777344 L 32.986328 44 L 43 44 L 28.123047 22.3125 L 42.203125 6 L 39.027344 6 L 26.716797 20.261719 L 16.933594 6 L 6.9199219 6 z"/></svg>
+						</a></li>
 							<li><a href="<?=Yii::$app->params['facebook']?>" target="_blank"><i
 									class="fa fa-facebook"></i></a></li>
 							<li><a href="<?=Yii::$app->params['youtube']?>" target="_blank"><i
@@ -148,150 +153,59 @@ echo date('Y')?>  <a
 		</div>
 	</footer>
 	<?php }else{?>
-  <footer class="login_footer">
-    <div class="row">
-      <div class="col-md-12 text-center">
-        <p class="mb-0">&copy; 2016-<?php
+  	<footer>
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="copyright text-center">
+						<ul class="footer_bottom_ul">
+							<li><a href="<?php
+
+echo Url::toRoute([
+        '/site/terms'
+    ])?>"> Terms
+									of services</a></li>
+							<li><a href="<?php
+
+echo Url::toRoute([
+        '/site/about'
+    ])?>"> About
+									Us</a></li>
+							<li><a href="<?php
+
+echo Url::toRoute([
+        '/site/privacy'
+    ])?>">
+									Privacy Policy</a></li>
+						</ul>
+						<ul class="social d-flex justify-content-center align-items-center">
+							<li><a href="<?=Yii::$app->params['twitter']?>" target="_blank">
+							<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 50 50"><path d="M 6.9199219 6 L 21.136719 26.726562 L 6.2285156 44 L 9.40625 44 L 22.544922 28.777344 L 32.986328 44 L 43 44 L 28.123047 22.3125 L 42.203125 6 L 39.027344 6 L 26.716797 20.261719 L 16.933594 6 L 6.9199219 6 z"/></svg>
+						</a></li>
+							<li><a href="<?=Yii::$app->params['facebook']?>" target="_blank"><i
+									class="fa fa-facebook"></i></a></li>
+							<li><a href="<?=Yii::$app->params['youtube']?>" target="_blank"><i
+									class="fa fa-youtube"></i></a></li>
+						</ul>
+						<div class="row">
+							<div class="col-md-12 text-center">
+								<p class="mb-0">&copy; 2016-<?php
 
 echo date('Y')?>  <a
-            target="_blank" href="<?=Url::home();?>"><?=Yii::$app->name?></a>
-          | All Rights Reserved. Powered By <a target="_blank"
-            href="<?=Yii::$app->params['companyUrl'];?>"><?=Yii::$app->params['company']?></a>
-        </p>
-      </div>
-    </div>
-  </footer>
+										target="_blank" href="<?=Url::home();?>"><?=Yii::$app->name?></a>
+									| All Rights Reserved. Powered By <a target="_blank"
+										href="<?=Yii::$app->params['companyUrl'];?>"><?=Yii::$app->params['company']?></a>
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
   <?php }?>
 	<!-- Footer END -->
-	<!-- .vc_body END  -->
-	<a id="back-top" href="#" data-action="backtop"
-		class="back-top visible"> <i class="fa fa-angle-up"> </i>
-	</a>
-	<script type="text/javascript">
-         $(document).ready(function() {
 
-          var $slider = $(".slider"),
-          $slideBGs = $(".slide__bg"),
-          diff = 0,
-          curSlide = 0,
-          numOfSlides = $(".slide").length-1,
-          animating = false,
-          animTime = 500,
-          autoSlideTimeout,
-          autoSlideDelay = 6000,
-          $pagination = $(".slider-pagi");
-
-          function createBullets() {
-            for (var i = 0; i < numOfSlides+1; i++) {
-              var $li = $("<li class='slider-pagi__elem'></li>");
-              $li.addClass("slider-pagi__elem-"+i).data("page", i);
-              if (!i) $li.addClass("active");
-              $pagination.append($li);
-            }
-          };
-
-          createBullets();
-
-          function manageControls() {
-            $(".slider-control").removeClass("inactive");
-            if (!curSlide) $(".slider-control.left").addClass("inactive");
-            if (curSlide === numOfSlides) $(".slider-control.right").addClass("inactive");
-          };
-
-          function autoSlide() {
-            autoSlideTimeout = setTimeout(function() {
-              curSlide++;
-              if (curSlide > numOfSlides) curSlide = 0;
-              changeSlides();
-            }, autoSlideDelay);
-          };
-
-          autoSlide();
-
-          function changeSlides(instant) {
-            if (!instant) {
-              animating = true;
-              manageControls();
-              $slider.addClass("animating");
-              $slider.css("top");
-              $(".slide").removeClass("active");
-              $(".slide-"+curSlide).addClass("active");
-              setTimeout(function() {
-                $slider.removeClass("animating");
-                animating = false;
-              }, animTime);
-            }
-            window.clearTimeout(autoSlideTimeout);
-            $(".slider-pagi__elem").removeClass("active");
-            $(".slider-pagi__elem-"+curSlide).addClass("active");
-            $slider.css("transform", "translate3d("+ -curSlide*100 +"%,0,0)");
-            $slideBGs.css("transform", "translate3d("+ curSlide*50 +"%,0,0)");
-            diff = 0;
-            autoSlide();
-          }
-
-          function navigateLeft() {
-            if (animating) return;
-            if (curSlide > 0) curSlide--;
-            changeSlides();
-          }
-
-          function navigateRight() {
-            if (animating) return;
-            if (curSlide < numOfSlides) curSlide++;
-            changeSlides();
-          }
-
-
-          $(document).on("click", ".slider-control", function() {
-            if ($(this).hasClass("left")) {
-              navigateLeft();
-            } else {
-              navigateRight();
-            }
-          });
-
-          $(document).on("click", ".slider-pagi__elem", function() {
-            curSlide = $(this).data("page");
-            changeSlides();
-          });
-
-         });
-      </script>
-	<script type="text/javascript">
-         $(document).ready(function() {
-
-          $('a.btn-gallery').on('click', function(event) {
-           event.preventDefault();
-
-           var gallery = $(this).attr('href');
-
-           $(gallery).magnificPopup({
-             delegate: 'a',
-             type:'image',
-             gallery: {
-               enabled: true
-             }
-           }).magnificPopup('open');
-         });
-
-         });
-      </script>
-	<script type="text/javascript">
-         $(document).ready(function() {
-
-         function goToByScroll(dataslide) {
-          if (dataslide=="home"){
-           $('html,body').animate({scrollTop:0},1500, 'easeInOutQuint');
-         } else {
-           $('html,body').animate({
-            scrollTop: $('.slide-waypoint[data-waypoint="' + dataslide + '"]').offset().top
-          }, 1500, 'easeInOutQuint');
-         }
-         }
-
-         });
-      </script>
       <?php
 
 echo ChatScript::widget([

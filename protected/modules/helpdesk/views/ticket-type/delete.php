@@ -47,10 +47,7 @@ echo \app\components\TDetailView::widget([
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('type_id')
             ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -76,7 +73,7 @@ echo $form->errorSummary($model);
 
 	
 				<div
-					class="col-md-12 mt-2 text-right">
+					class="col-md-12 mt-2 text-end">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'ticket-type-form-submit','class' =>'btn btn-success']) ?>
     </div>

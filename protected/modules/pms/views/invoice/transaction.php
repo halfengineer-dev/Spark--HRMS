@@ -55,7 +55,7 @@ $form = TActiveForm::begin([
     ])?>
 
 			<div class="form-group clearfix">
-				<div class="col-md-12 text-right">
+				<div class="col-md-12 text-end">
     <?= Html::submitButton(Yii::t('app', 'Save') , ['id'=> 'ticket-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary', 'name' => 'save-data', 'value' => 'save'] ) ?>
     </div>
 			</div>

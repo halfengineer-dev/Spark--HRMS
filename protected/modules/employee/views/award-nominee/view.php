@@ -82,10 +82,7 @@ $year = date('Y-m-d');
                     'value' => $model->overall_rating,
                     'visible' => User::hasDepartment('HR') || User::hasRankGreaterThan('9000')
                 ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
                 'created_on:datetime',
                 [
                     'attribute' => 'created_by_id',

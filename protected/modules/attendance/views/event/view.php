@@ -50,10 +50,7 @@ echo \app\components\TDetailView::widget([
                 'format' => 'raw',
                 'value' => $model->machineEvent
             ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',

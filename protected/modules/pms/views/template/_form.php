@@ -45,7 +45,7 @@ echo $form->errorSummary($model);
 
 </ul>
 		</div>
-		<div class="col-md-12 text-right">
+		<div class="col-md-12 text-end">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'template-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>
    <?php TActiveForm::end(); ?>

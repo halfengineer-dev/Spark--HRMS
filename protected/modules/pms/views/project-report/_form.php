@@ -49,7 +49,7 @@ $form = TActiveForm::begin([
                  <?php //echo $form->field($model, 'comment')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 4],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6])  ?>
                   <?php // echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
            </div>
-	<div class="col-md-12 text-right">
+	<div class="col-md-12 text-end">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'project-report-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>
    <?php TActiveForm::end(); ?>

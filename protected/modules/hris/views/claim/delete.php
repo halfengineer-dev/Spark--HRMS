@@ -37,10 +37,7 @@ $this->params['breadcrumbs'][] = (string)$model;
             'date:date',
             'user_id',
             'amount',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
@@ -71,7 +68,7 @@ echo $form->errorSummary($model);
 
 	
 		<div
-			class="col-md-12 mt-2 text-right">
+			class="col-md-12 mt-2 text-end">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'claim-form-submit','class' =>'btn btn-success']) ?>
     </div>

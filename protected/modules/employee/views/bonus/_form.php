@@ -32,10 +32,10 @@ echo $form->errorSummary($model);
 	<?php echo $form->field($model, 'paid_bonus_amount')->textInput(['maxlength' => 128]) ?>
                   <?php echo $form->field($model, 'install_amount')->textInput(['maxlength' => 128]) ?>
                         <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-      <?php }?>                        <?php // echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+      <?php }?>                        
                               
                </div>
-	<div class="col-md-12 text-right">
+	<div class="col-md-12 text-end">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'bonus-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>
    <?php TActiveForm::end(); ?>

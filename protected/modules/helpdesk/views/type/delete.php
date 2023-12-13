@@ -51,10 +51,7 @@ echo \app\components\TDetailView::widget([
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -79,7 +76,7 @@ echo $form->errorSummary($model);
 
 	
 				<div
-					class="col-md-12 mt-2 text-right">
+					class="col-md-12 mt-2 text-end">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'type-form-submit','class' =>'btn btn-success']) ?>
     </div>

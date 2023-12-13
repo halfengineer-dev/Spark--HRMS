@@ -6,9 +6,7 @@
 				<h1>Features</h1>
 				<hr />
 			</div>
-			<!-- col-md-12 -->
 		</div>
-		<!-- row -->
 		<div class="row">
 			<div class="col-md-3 col-sm-4">
 					<div class="list-wrapper feature-2 ">

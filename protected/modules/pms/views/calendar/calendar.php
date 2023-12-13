@@ -31,7 +31,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 
 	<div class="page-head">
 	<?php if (!User::isGuest())  echo \app\components\TToolButtons::widget(); ?>
-		<div class="text-right mt-2">
+		<div class="text-end mt-2">
 			<ul class="list-inline color_represent">
 				<li><span class="green_sq"></span> Start-Project</li>
 				<li><span class="blue_sq"></span> Start-Milestone</li>

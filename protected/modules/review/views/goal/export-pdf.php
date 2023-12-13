@@ -1,6 +1,6 @@
 <?php
 ?>
-<h5 class="text-right" align="right">
+<h5 class="text-end" align="right">
 	Date : <?= date('d-m-Y')  ?>
 </h5>
 <h4 class="text-center" align="center">

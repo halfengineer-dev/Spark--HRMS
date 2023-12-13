@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 <div class="col-md-12">
 	<?php echo  $form->field($model, 'conclusion')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'conclusion')->textarea(['rows' => 6]); */ ?>
  </div>
-	<div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-end">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'project-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 

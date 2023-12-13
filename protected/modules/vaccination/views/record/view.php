@@ -59,14 +59,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'format' => 'raw',
                     'value' => ($model->certificate_file != null) ? File::findByKey($model->certificate_file)->linkify() : ""
                 ],
-               /*  [
-                    'attribute' => 'type_id',
-                    'value' => $model->getType()
-                ], */
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+          
+            
             'created_on:datetime',
                 [
                     'attribute' => 'created_by_id',

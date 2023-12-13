@@ -36,10 +36,7 @@ $this->params['breadcrumbs'][] = (string)$model;
 			'attribute' => 'type_id',
 			'value' => $model->getType(),
 			],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             'created_on:datetime',
             [
 			'attribute' => 'company_id',
@@ -70,7 +67,7 @@ $form = TActiveForm::begin([
 		<div class="col-md-12">			
 		<?php echo $form->errorSummary($model);	 ?>
 	</div>
-	 <div class="col-md-12 mt-2 text-right">
+	 <div class="col-md-12 mt-2 text-end">
 			
         <?= Html::submitButton('Confirm', ['id'=> 'branch-form-submit','class' =>'btn btn-success']) ?>
   

@@ -24,7 +24,7 @@ use yii\web\JsExpression;
 
 		</div>
 		<div class="page-head">
-			<div class="text-right">
+			<div class="text-end">
 				<ul class="list-inline color_represent">
 					<li><span class="green_sq"></span> Approved</li>
 					<li><span class="blue_sq"></span> Pending</li>

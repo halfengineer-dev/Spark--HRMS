@@ -10,6 +10,7 @@ use app\modules\attendance\widgets\Summary;
 use app\modules\help\widgets\RemoteHelpWidget;
 use app\modules\helpdesk\widgets\PendingTicket;
 use app\modules\meal\widgets\MealCount;
+use app\modules\scheduler\widget\SchedulerWidget;
 use app\modules\shadow\components\ShadowWidget;
 use app\modules\workflow\widgets\Approval;
 use app\widgets\CompanySelect;
@@ -164,10 +165,10 @@ $this->beginPage()?>
             '/calendar/index'
         ]);
         ?>"
-								title="Calender"> <span class="zmdi zmdi-calendar main-icon"></span>
+								title="Calender"> <span class="fa fa-calendar-alt main-icon"></span>
 							</a></li>
 							<li><a href="javascript:;" class="dropdown-toggle user-drop"
-								data-toggle="dropdown">
+								data-bs-toggle="dropdown">
                            <?php echo Yii::$app->user->identity->full_name;?>
                            <span class=" fa fa-angle-down"></span>
 							</a>
@@ -211,7 +212,7 @@ $this->beginPage()?>
                   <?= ShadowWidget::widget ()?>
                   <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>	
-     				<?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
+     			  <?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
                   <?= RemoteHelpWidget::widget();?>
              
                <!--content section start-->

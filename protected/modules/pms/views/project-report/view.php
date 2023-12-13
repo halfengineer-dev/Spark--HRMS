@@ -1,7 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
-use yii\bootstrap4\Progress;
+use yii\bootstrap5\Progress;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ProjectReport */
 $this->params['breadcrumbs'][] = [
@@ -42,10 +42,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'attribute' => 'type_id',
                     'value' => $model->getType()
                 ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             
                 'demo_links:html',
                 'comment',

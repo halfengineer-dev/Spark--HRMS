@@ -58,7 +58,7 @@ echo $form->field($model, 'user_id')->widget(Select2::classname(), [
 	     <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => ['id' => 'user-desc', 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?> 		
 </div>
 
-	<div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-end">
 	
  <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'device-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
 </div>

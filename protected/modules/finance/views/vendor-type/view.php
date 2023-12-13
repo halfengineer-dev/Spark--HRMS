@@ -44,10 +44,7 @@ echo PageHeader::widget([
         'attributes' => [
             'id',
             'title',
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',

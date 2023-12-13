@@ -101,7 +101,7 @@ if ($start_date && $end_date) {
 				</div>
 
 
-		<div class="form-group col-lg-12  text-right">
+		<div class="form-group col-lg-12  text-end">
         <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'feedback-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 	</div>

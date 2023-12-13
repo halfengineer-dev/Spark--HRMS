@@ -67,7 +67,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
             </div>
 
 			<div class="col-sm-4">
-				<div class="well extended-summary float-right">
+				<div class="well extended-summary float-end">
                <?php
 
             $n = Milestone::getNewMilestones($dates, $company_id, 0);

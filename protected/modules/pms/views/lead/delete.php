@@ -49,10 +49,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'attribute' => 'type_id',
                     'value' => $model->getType()
                 ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             [
                     'attribute' => 'client_id',
                     'format' => 'raw',
@@ -85,7 +82,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]);
         ?>
          echo $form->errorSummary($model);
-         ?>         <div class="col-md-12 text-right">
+         ?>         <div class="col-md-12 text-end">
             <?=Html::submitButton('Confirm', ['id' => 'lead-form-submit','class' => 'btn btn-success'])?>
          </div>
          <?php

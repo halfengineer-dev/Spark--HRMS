@@ -34,30 +34,30 @@ $this->params['breadcrumbs'][] = (string) $model;
     $half_present = Record::getTotalPresentMonthDays($model->created_by_id, $model->created_on, true);
     $present = $full_present + ($half_present / 2);
     ?>
-    		<h6 class="mb-0 mr-5">
+    		<h6 class="mb-0 me-5">
 				<span class="text-danger ">Balance Leaves: </span> <small> <?= LeaveRequest::getBalanceLeaveDays($model);?></small>
 			</h6>
 
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-success "> Present days : </span> <small><?= $present?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-info "> Half day : </span> <small><?= Record::getMonthSummary($model->created_by_id,Record::STATE_HALFDAY,$model->created_on)  ?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-info ">UnApproved Half day : </span> <small><?= Record::getMonthSummary($model->created_by_id,Record::STATE_UNAPPROVED_HD,$model->created_on)  ?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-info">Leave : </span> <small><?= Record::getMonthSummary($model->created_by_id,Record::STATE_LEAVE,$model->created_on)  ?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-info">Short Leave : </span> <small><?= Record::getMonthSummary($model->created_by_id,Record::STATE_SHORTLEAVE,$model->created_on)  ?></small>
 			</h6>
 
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-danger">Absent Days :</span> <small><?= Record::getMonthSummary($model->created_by_id,Record::STATE_ABSENT,$model->created_on)  ?></small>
 			</h6>
-			<h6 class="mb-0 mr-5">
+			<h6 class="mb-0 me-5">
 				<span class="text-danger "> Sick days : </span> <small><?= Record::getMonthSickData($model->created_by_id,$model->created_on)  ?></small>
 			</h6>
 			

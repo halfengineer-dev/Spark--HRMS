@@ -8,6 +8,7 @@ use yii\helpers\HtmlPurifier;
  * $this->params ['breadcrumbs'] [] = $this->title;
  */
 ?>
+
 <section class="py-70">
 	<div class="container-fluid  pt-50">
 		<div class="row">

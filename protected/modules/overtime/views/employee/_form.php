@@ -65,7 +65,7 @@ if (User::hasRankGreaterThan(10000)) {
      			<?php }?>                       
 </div>
 
-	<div class="col-md-12 text-right">
+	<div class="col-md-12 text-end">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'employee-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
    </div>
    <?php TActiveForm::end(); ?>

@@ -66,7 +66,7 @@ foreach (Warning::getKeys() as $key => $value) {
 ?>
 </ul>
 	</div>
-	<div class="form-group col-md-12 text-right">
+	<div class="form-group col-md-12 text-end">
 <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'template-form-submit','class' => $model->isNewRecord ? 'btn btn-lg btn-success' : 'btn btn-lg btn-primary']) ?>
     </div>
 <?php TActiveForm::end(); ?>

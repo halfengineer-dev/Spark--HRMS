@@ -52,10 +52,7 @@ echo \app\components\TDetailView::widget([
                     'attribute' => 'type_id',
                     'value' => $model->getType()
                 ],
-            /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            
             'created_on:datetime',
                 [
                     'attribute' => 'created_by_id',
@@ -75,7 +72,7 @@ $form = TActiveForm::begin([
         ]);
         ?>
          echo $form->errorSummary($model);	
-         ?>         <div class="col-md-12 text-right">
+         ?>         <div class="col-md-12 text-end">
             <?= Html::submitButton('Confirm', ['id'=> 'bond-form-submit','class' =>'btn btn-success']) ?>
          </div>
          <?php TActiveForm::end(); ?>

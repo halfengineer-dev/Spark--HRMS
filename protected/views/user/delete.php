@@ -76,7 +76,7 @@ $this->params['breadcrumbs'][] = \yii\helpers\Inflector::camel2words(Yii::$app->
 
 			<div class="form-group">
 				<div
-					class="col-md-12 mt-2 text-right">
+					class="col-md-12 mt-2 text-end">
         <?= Html::submitButton(Yii::t('app', 'Save'), ['id'=> 'profile-form-submit','class' => 'btn btn-success']) ?>
     </div>
 			</div>
