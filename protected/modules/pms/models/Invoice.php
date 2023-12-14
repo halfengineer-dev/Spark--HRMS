@@ -180,8 +180,10 @@ class Invoice extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = User::getCurrentUser();
             }
-        } else {}
-        $this->client_id = $this->project->client_id;
+        }
+        if (empty($this->client_id)) {
+            $this->client_id = $this->project->client_id;
+        }
         return parent::beforeValidate();
     }
 
