@@ -68,7 +68,7 @@ use yii\helpers\Html;
 <?php if(User::isAdmin()){?>
 	 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions()) ?>
 	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
-	<?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---']) ?>
+	<?php echo $form->field($model, 'client_id')->dropDownList($model->project->getClientOptions(), ['prompt' => '---SELECT---']) ?>
 	
 	 <?php }?>		
 
