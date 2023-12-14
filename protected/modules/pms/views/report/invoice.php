@@ -3,7 +3,7 @@ use app\components\TActiveForm;
 use app\modules\company\models\Company;
 use app\modules\pms\models\Invoice;
 use miloschuman\highcharts\Highcharts;
-use yii\bootstrap\Html;
+use yii\bootstrap5\Html;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\jui\DatePicker;

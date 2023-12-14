@@ -2,7 +2,7 @@
 use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\grid\GridView;
-use yii\bootstrap\Progress;
+use app\components\TProgress;
 use yii\widgets\Pjax;
 use app\models\User;
 /**
@@ -49,7 +49,7 @@ if (! empty($menu))
                 'format' => 'raw',
                 'value' => function ($model) {
 
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => ($model->level_id) * 10,
                         'label' => $model->level_id,
                         'barOptions' => [

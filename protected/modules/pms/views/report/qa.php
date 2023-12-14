@@ -2,7 +2,7 @@
 use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use app\modules\company\models\Company;
-use yii\bootstrap\Html;
+use yii\bootstrap5\Html;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\jui\DatePicker;

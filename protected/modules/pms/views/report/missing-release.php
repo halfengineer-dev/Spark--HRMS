@@ -6,7 +6,7 @@ use app\modules\pms\models\Milestone;
 use app\modules\pms\models\Platform;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ReleaseSheetItem;
-use yii\bootstrap\Progress;
+use app\components\TProgress;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
@@ -221,7 +221,7 @@ $form = TActiveForm::begin([
                 'attribute' => 'performance',
                 'format' => 'raw',
                 'value' => function ($model) {
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => $model->performance,
                         'barOptions' => [
                             'class' => $model->getContext()
@@ -235,7 +235,7 @@ $form = TActiveForm::begin([
                 'format' => 'raw',
                 'value' => function ($model) {
 
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => $model->progress,
                         'barOptions' => [
                             'class' => $model->getProgressContext()
