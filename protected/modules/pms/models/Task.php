@@ -2037,6 +2037,8 @@ class Task extends \app\components\TActiveRecord
 
     public static function optimiseMyTasks($user_id)
     {
+        self::log('optimiseMyTasks for User:' . $user_id);
+
         $dataQuery = self::getMy($user_id);
 
         $dataQuery->orderBy([
