@@ -38,6 +38,24 @@ class TaskController extends TConsoleController
         ], true);
     }
 
+    /**
+     * Optimise Tasks everyday at 6 AM
+     */
+    public function actionOptimise()
+    {
+        self::log(__FUNCTION__ . ' Optimise Task ');
+        $query = User::findActive()->andWhere([
+            '!=',
+            'role_id',
+            User::ROLE_ADMIN
+        ]);
+        self::log('Tasks not assigned properly : ' . $query->count());
+
+        foreach ($query->each() as $user) {
+            Task::optimiseMyTasksAll($user->id);
+        }
+    }
+
     public function actionDelayReport()
     {
         self::log(__FUNCTION__ . ' Sending Delay Task Report');

@@ -2022,8 +2022,6 @@ class Task extends \app\components\TActiveRecord
 
     public static function optimiseMyTasksAll($user_id)
     {
-        self::log('optimiseMyTasksAll');
-
         $max = 0;
 
         while ($max < 20) {
