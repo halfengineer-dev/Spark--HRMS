@@ -204,6 +204,7 @@ class Invoice extends \app\components\TActiveRecord
             [
                 [
                     'project_id',
+                    'client_id',
                     'amount',
                     'invoiced_on',
                     'created_by_id',
