@@ -1049,12 +1049,14 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             'to_mobile' => $this->phone
         ])->cache(10);
     }
+
     public function getMessages()
     {
         return $this->hasMany(Message::className(), [
             'to_mobile' => 'phone'
         ]);
     }
+
     public function getRatingOptions()
     {
         return [
@@ -1111,7 +1113,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
     public function getProgress()
     {
         if ($this->total_paid > 0) {
-            return round($this->getTotalPendingAmount() / $this->total_paid * 100);
+            return intval($this->getTotalPendingAmount() / $this->total_paid * 100);
         }
         return 0;
     }
@@ -1120,7 +1122,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
     {
         if ($this->total_time > 0) {
 
-            return round($this->total_paid / $this->total_time * 100 / 20);
+            return intval($this->total_paid / $this->total_time * 100 / 20);
         }
         return 0;
     }
