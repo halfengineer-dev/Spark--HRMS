@@ -68,11 +68,12 @@ use yii\helpers\Html;
 <?php if(User::isAdmin()){?>
 	 <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions()) ?>
 	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
+	<?php echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---']) ?>
+	
 	 <?php }?>		
 
 		 <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions(), ['prompt' => '---SELECT---'])  ?>
 
-		 <?php //echo $form->field($model, 'client_id')->dropDownList($model->getClientOptions(), ['prompt' => '---SELECT---']) ?>
 
 		 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '---SELECT---']) ?>
 	 			</div>
