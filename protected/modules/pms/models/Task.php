@@ -2065,7 +2065,7 @@ class Task extends \app\components\TActiveRecord
 
         foreach ($dataQuery->each() as $task) {
             self::log($task->planned_end_date . ' :checking: ' . $task);
-            $timeTaskEnd = date('j', strtotime($task->planned_end_date));
+            $timeTaskEnd = date('j', strtotime($task->planned_end_date ?? 'today'));
             self::log("$timeNow   :  $timeTaskEnd  ");
             if ($timeNow != $timeTaskEnd) {
                 self::log("date change detected and $timeTaken");
