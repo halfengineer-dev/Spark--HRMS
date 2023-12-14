@@ -1,7 +1,7 @@
 <?php
 use app\components\grid\TGridView;
 use app\models\User;
-use yii\bootstrap\Progress;
+use app\components\TProgress;
 use yii\widgets\Pjax;
 /**
  *
@@ -91,7 +91,7 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'value' => function ($model) {
 
-                    return Progress::widget([
+                return TProgress::widget([
                         'percent' => $model->progress,
                         'barOptions' => [
                             'class' => $model->getProgressContext()
@@ -104,7 +104,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'performance',
                 'format' => 'raw',
                 'value' => function ($model) {
-                    return Progress::widget([
+                return TProgress::widget([
                         'percent' => $model->performance,
                         'barOptions' => [
                             'class' => $model->getContext()

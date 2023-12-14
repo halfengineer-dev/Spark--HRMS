@@ -1,6 +1,6 @@
 <?php
 use app\base\TPageHeader;
-use yii\bootstrap\ActiveForm;
+use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 
 // $this->title = 'Change Password';
