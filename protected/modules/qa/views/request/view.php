@@ -4,7 +4,7 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\qa\models\Request;
 use app\modules\qa\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
-use yii\bootstrap\Progress;
+use app\components\TProgress;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
 use yii\helpers\Url;
@@ -122,7 +122,7 @@ $this->params['breadcrumbs'][] = (string) $model;
     ])?>
          <label>Progress (<?php echo $model->progress_id; ?>)</label>
                 	 <?php
-                echo Progress::widget([
+                echo TProgress::widget([
                     'percent' => $model->progress_id,
                     'barOptions' => [
                         'class' => $model->getProgressContext()

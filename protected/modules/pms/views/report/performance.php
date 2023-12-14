@@ -3,7 +3,7 @@ use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use app\models\User;
 use app\modules\company\models\Company;
-use yii\bootstrap\Progress;
+use app\components\TProgress;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -143,7 +143,7 @@ $form = TActiveForm::begin([
                 'format' => 'raw',
                 'value' => function ($model) {
 
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => $model->progress,
                         'barOptions' => [
                             'class' => $model->getProgressContext()
@@ -156,7 +156,7 @@ $form = TActiveForm::begin([
                 'attribute' => 'performance',
                 'format' => 'raw',
                 'value' => function ($model) {
-                    return Progress::widget([
+                    return TProgress::widget([
                         'percent' => $model->performance,
                         'barOptions' => [
                             'class' => $model->getContext()
