@@ -224,7 +224,7 @@ $this->beginPage()?>
 			<footer>
 				<div class="row">
 					<div class="col-md-12 text-center">
-						<p>&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
+						<p class="mb-0">&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
 								href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All
 							Rights Reserved. Powered By <a target="_blank"
 								href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>

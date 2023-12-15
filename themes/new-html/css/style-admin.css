@@ -3131,3 +3131,6 @@ select.form-control{
     -o-appearance: menulist!important;
     appearance: menulist!important;
 }
+.ui-datepicker td {
+	padding: 1px !important;
+}
