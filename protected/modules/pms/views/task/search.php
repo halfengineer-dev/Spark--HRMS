@@ -35,7 +35,7 @@ use app\modules\tails\widgets\SpeechWidget;
                     ]);
                     ?> 	
                       <div class="d-md-flex align-items-start w-100">
-							<div class="flex-grow-1 ">
+							<div class="flex-grow-1 position-relative">
 					 <?php echo $form->field($searchModel, 'title')->widget(SpeechWidget::class,['options'=>['maxlength' => 256,'class' => 'form-control w-100']]) ?>
 							 <br> <br> <br>
 							</div>

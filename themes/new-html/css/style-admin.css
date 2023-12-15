@@ -2457,12 +2457,6 @@ div#team-grid-view ul li a {
  color: red;
 }
 
-.btn-warning {
- color: #fff;
- background-color: #f0ad4e;
- border-color: #f0ad4e;
-}
-
 .form-control {
  height: 34px;
 }
@@ -2786,7 +2780,7 @@ div#attendance-grid-view table td:last-child {
  margin-right: 15px;
   box-shadow: 0px 0px 5px #eee;
 }
-.container.card-body.app-list ul li a {
+.app-list ul li a {
  display: flex;
  padding: 15px;
  align-items: center;
@@ -2859,29 +2853,29 @@ div#attendance-grid-view table td:last-child {
  color: #28a745!important;
 }
 
-.container.card-body.app-list ul li:nth-child(8n+1) {
+.app-list ul li:nth-child(8n+1) {
  background: #fff3d6;
 }
 
-.container.card-body.app-list ul li:nth-child(8n+2) {
+.app-list ul li:nth-child(8n+2) {
  background: #E3EAFF;
 }
-.container.card-body.app-list ul li:nth-child(8n+3){
+.app-list ul li:nth-child(8n+3){
  background: #f8fdd1;
 }
-.container.card-body.app-list ul li:nth-child(8n+4) {
+.app-list ul li:nth-child(8n+4) {
  background: #F4E1FF;
 }
-.container.card-body.app-list ul li:nth-child(8n+5) {
+.app-list ul li:nth-child(8n+5) {
  background: #FFD6D6;
 }
-.container.card-body.app-list ul li:nth-child(8n+6) {
+.app-list ul li:nth-child(8n+6) {
  background: #e0ffdd;
 }
-.container.card-body.app-list ul li:nth-child(8n+7) {
+.app-list ul li:nth-child(8n+7) {
  background: #FFE0F2;
 }
-.container.card-body.app-list ul li:nth-child(8n+8) {
+.app-list ul li:nth-child(8n+8) {
  background: #d9f4ff;
 }
 .app-list li img {
@@ -3093,4 +3087,7 @@ div#attendance-grid-view table td:last-child {
 }
 input#task-title {
     padding-left: 40px;
+}
+a.badge {
+	text-decoration: none ;
 }

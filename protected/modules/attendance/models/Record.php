@@ -197,9 +197,9 @@ class Record extends \app\components\TActiveRecord
             self::STATE_EPSL => "success"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'badge badge-' . $list[$this->state_id]
+            'class' => 'badge bg-' . $list[$this->state_id]
         ]) . \yii\helpers\Html::tag('span', $this->is_verified ? 'Locked' : 'Unlocked', [
-            'class' => 'badge badge-' . $list[$this->is_verified]
+            'class' => 'badge bg-' . $list[$this->is_verified]
         ]) : 'Not Defined';
     }
 

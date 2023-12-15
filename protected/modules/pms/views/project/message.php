@@ -17,7 +17,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 <div class="wrapper">
 	<div class="card">
-		<div class="message-create card-body pt-0 pl-0">
+		<div class="message-create card-body pt-0 ps-0">
 			<?=  \app\components\PageHeader::widget(['model' => $model]); ?>
 		</div>
 

@@ -48,7 +48,7 @@ echo \app\components\PageHeader::widget([
 
 				</div>
 				<div class="col-md-8">
-					<h4 class="ml-5">Guidelines</h4>
+					<h4 class="ms-5">Guidelines</h4>
 					<ol>
 						<li class="py-2">Photograph must be a recent passport style colour
 							picture.</li>

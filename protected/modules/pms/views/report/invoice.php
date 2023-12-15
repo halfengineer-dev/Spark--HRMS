@@ -75,7 +75,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
                     </div>
 <?php TActiveForm::end(); ?>
          <div class="col-sm-4">
-						<div class="well extended-summary float-end">
+						<div class="well extended-summary  float-end">
 
     Total Paid Amount : <?php echo Invoice::totalPaidonDays( $dates,$company_id); ?> ( USD ) <br>
 
