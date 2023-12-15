@@ -114,7 +114,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             self::STATE_CANCELLED => "warning"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'badge badge-' . $list[$this->state_id]
+            'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -678,7 +678,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             $timer_state = $task->getTimerStatus();
 
             if ($timer_state != null) {
-                $timer = "&nbsp;<span class='badge badge-success'> Timer Running </span>";
+                $timer = "&nbsp;<span class='badge bg-success'> Timer Running </span>";
             } else {
                 $timer = null;
             }

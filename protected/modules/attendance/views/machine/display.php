@@ -28,7 +28,7 @@ use app\modules\attendance\models\Event;
 
 								<td>Status :</td>
 								<td><span
-									class="badge badge-<?= $last_event->type == 'In' ? 'success' : 'danger'?>"><?= $last_event->type?> </span>
+									class="badge bg-<?= $last_event->type == 'In' ? 'success' : 'danger'?>"><?= $last_event->type?> </span>
 							
 							</tr>
 							<?php if ( $last_out ){?>

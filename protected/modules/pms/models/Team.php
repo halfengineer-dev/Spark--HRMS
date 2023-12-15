@@ -407,12 +407,12 @@ class Team extends \app\components\TActiveRecord
         $s = $query->one();
         if ($s) {
             return $s->isActive() ? \yii\helpers\Html::tag('span', 'Working', [
-                'class' => 'badge badge-success'
+                'class' => 'badge bg-success'
             ]) : Yii::$app->formatter->asRelativeTime($s->created_on);
         }
 
         return \yii\helpers\Html::tag('span', 'never', [
-            'class' => 'badge badge-danger'
+            'class' => 'badge bg-danger'
         ]);
     }
 

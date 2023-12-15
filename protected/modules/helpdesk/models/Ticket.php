@@ -116,7 +116,7 @@ class Ticket extends \app\components\TActiveRecord
             self::STATE_REJECTED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'badge badge-' . $list[$this->state_id]
+            'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -1156,7 +1156,7 @@ class Ticket extends \app\components\TActiveRecord
         ])->one();
         if ($timer != null) {
             return Html::tag('span', 'Running', [
-                'class' => 'badge badge-warning'
+                'class' => 'badge bg-warning'
             ]);
         }
         return false;
@@ -1205,7 +1205,7 @@ class Ticket extends \app\components\TActiveRecord
                 $date = ! empty($ticket->planned_end_date) ? date('Y-m-d', strtotime($ticket->planned_end_date)) : '';
                 $html .= $ticket->linkify('Ticket -' . $ticket->id, $absolute) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [' . \Yii::$app->formatter->asHours($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . ' [' . $date . '] ' . ' ] ' . $badge . $ticket->getStateBadge();
                 if ($ticket->isDelayed()) {
-                    $html .= " <span class='badge badge-danger'> Delayed </span> &nbsp;";
+                    $html .= " <span class='badge bg-danger'> Delayed </span> &nbsp;";
                 }
 
                 $html .= '</li>';

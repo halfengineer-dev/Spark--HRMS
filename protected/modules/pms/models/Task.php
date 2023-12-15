@@ -212,7 +212,7 @@ class Task extends \app\components\TActiveRecord
             self::STATE_CLOSED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'badge badge-' . $list[$this->state_id]
+            'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -1012,7 +1012,7 @@ class Task extends \app\components\TActiveRecord
         ])->one();
         if ($timer != null) {
             return Html::tag('span', 'Running', [
-                'class' => 'badge badge-warning'
+                'class' => 'badge bg-warning'
             ]);
         }
         return false;
@@ -1258,7 +1258,7 @@ class Task extends \app\components\TActiveRecord
                 $date = date('Y-m-d', strtotime($request->planned_end_date));
                 $html .= '<li>';
                 if ($request->isDelayed()) {
-                    $html .= '<span class="badge badge-danger"> Delayed </span> ';
+                    $html .= '<span class="badge bg-danger"> Delayed </span> ';
                 }
                 $html .= $request->linkify(null, $absolute) . ' - ' . $request->project . ' [' . $date . '] ' . ' ] ' . ' [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
                 $html .= '</li>';
@@ -1316,10 +1316,10 @@ class Task extends \app\components\TActiveRecord
             $badge = $task->getTimerStatus();
             $html .= '<li>';
             if ($task->isDelayed()) {
-                $html .= '<span class="badge badge-danger"> Delayed </span> ';
+                $html .= '<span class="badge bg-danger"> Delayed </span> ';
             }
             if ($task->priority_id == self::PRIORITY_HIGH || $task->priority_id == self::PRIORITY_CRITICAL) {
-                $html .= '<span class="badge badge-warning"> ' . $task->priority . ' </span> ';
+                $html .= '<span class="badge bg-warning"> ' . $task->priority . ' </span> ';
             }
             $date = date('Y-m-d', strtotime($task->planned_end_date ?? date('Y-m-d')));
 
@@ -1338,10 +1338,10 @@ class Task extends \app\components\TActiveRecord
         $badge = $this->getTimerStatus();
         $html .= '<li class="mt-1">';
         if ($this->isDelayed()) {
-            $html .= '<span class="badge badge-danger"> Delayed </span> ';
+            $html .= '<span class="badge bg-danger"> Delayed </span> ';
         }
         if ($this->priority_id == self::PRIORITY_HIGH || $this->priority_id == self::PRIORITY_CRITICAL) {
-            $html .= '<span class="badge badge-warning"> ' . $this->priority . ' </span> ';
+            $html .= '<span class="badge bg-warning"> ' . $this->priority . ' </span> ';
         }
         $date = date('Y-m-d', strtotime($this->planned_end_date ?? date('Y-m-d')));
         $html .= $this->linkify(null, $absolute) . ' - ' . $this->project . ' [' . $date . '] ' . ' ] ' . $this->getStateBadge() . $badge;

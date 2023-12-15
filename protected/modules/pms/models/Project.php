@@ -237,7 +237,7 @@ class Project extends \app\components\TActiveRecord
             self::IS_LOCK => "warning"
         ];
         return isset($list[$this->is_lock]) ? \yii\helpers\Html::tag('span', $this->getLock(), [
-            'class' => 'badge badge-' . $list[$this->is_lock]
+            'class' => 'badge bg-' . $list[$this->is_lock]
         ]) : 'Not Defined';
     }
 
@@ -249,14 +249,14 @@ class Project extends \app\components\TActiveRecord
             self::PRIORITY_HIGH => "warning"
         ];
         return isset($list[$this->priority_id]) ? \yii\helpers\Html::tag('span', $this->getPriority(), [
-            'class' => 'badge badge-' . $list[$this->priority_id]
+            'class' => 'badge bg-' . $list[$this->priority_id]
         ]) : 'Not Defined';
     }
 
     public function getManagedByBadge()
     {
         return \yii\helpers\Html::tag('span', $this->manager, [
-            'class' => 'badge badge-success'
+            'class' => 'badge bg-success'
         ]);
     }
 
@@ -343,7 +343,7 @@ class Project extends \app\components\TActiveRecord
             self::STATE_ARCHIVED => "warning"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'badge badge-' . $list[$this->state_id]
+            'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
