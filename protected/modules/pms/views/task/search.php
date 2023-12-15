@@ -138,7 +138,7 @@ use app\modules\tails\widgets\SpeechWidget;
                </div>
 				</div>
 			</div>
-			<div class="col-md-12 m-3">
+			<div class="col-md-12 mt-3 mb-3">
 				<div class="text-center me-sm-3 ms-2">
 					<a
 						href="<?=Url::toRoute(['/pms/task/add','id' => $id,'m' => $m,'ticket_id' => $ticket_id,'type' => $type,'bug' => $bug, 'q'=>$searchModel->title])?>">
