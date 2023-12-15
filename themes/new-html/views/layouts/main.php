@@ -173,28 +173,28 @@ $this->beginPage()?>
                            <span class=" fa fa-angle-down"></span>
 							</a>
 
-								<ul class="dropdown-menu dropdown-usermenu purple pull-right">
+								<ul class="dropdown-menu dropdown-usermenu purple float-end">
 									<li><a href="<?php echo $user->getUrl();?>"> <i
-											class="fa fa-user pull-right"></i> Profile
+											class="fa fa-user float-end"></i> Profile
 									</a></li>
 									<li><a href="<?php  echo $user->getUrl('change-password');?>">
-											<span class="fa fa-key pull-right"></span> <span>Change
+											<span class="fa fa-key float-end"></span> <span>Change
 												Password</span>
 									</a></li>
 									<li><a href="<?php echo $user->getUrl('update');?>"> <span
-											class="fa fa-pencil pull-right"></span> Update
+											class="fa fa-pencil float-end"></span> Update
 									</a></li>
 									<li><a
 										href="<?php
         echo Url::toRoute([
             '/user/logout'
         ]);
-        ?>"> <i class="fa fa-sign-out pull-right"></i> Log Out
+        ?>"> <i class="fa fa-sign-out float-end"></i> Log Out
 									</a></li>
                               <?php if( isset(Yii::$app->params['bug-report-link'])){?>
                               <li><a
 										href="<?= Yii::$app->params['bug-report-link'];?>"> <i
-											class="fa fa-sign-out pull-right"></i> Report a Problem
+											class="fa fa-sign-out float-end"></i> Report a Problem
 									</a></li>
                               <?php }?>									
                            </ul></li>

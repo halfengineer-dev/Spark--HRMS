@@ -63,7 +63,7 @@ use app\modules\company\models\Company;
 TActiveForm::end();
 ?>
 					</div>
-							<div class="col-md-4 pl-0">
+							<div class="col-md-4 ps-0">
 								<a
 									href="<?php
 

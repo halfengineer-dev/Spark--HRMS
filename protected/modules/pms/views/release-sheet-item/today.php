@@ -40,7 +40,7 @@ if (User::hasRankGreaterThan('9000') || User::isAdmin()) {
 }
 ?>
 			</div>
-				<div class="col-md-6 text-md-right">
+				<div class="col-md-6 text-md-end">
 				<?php
     if (User::hasRankGreaterThan('9000') || User::isAdmin()) {
         echo Html::a('Send Report', Url::toRoute([

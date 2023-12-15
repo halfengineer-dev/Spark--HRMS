@@ -18,7 +18,7 @@ use yii\widgets\Pjax;
 		<div class="row mr0">
 			<div class="col-sm-12 ">
 				<br>
-				<ul class="float-end btn-group list-inline">
+				<ul class=" float-end btn-group list-inline">
 					<li>
 					<?php
     if (! empty($menu))

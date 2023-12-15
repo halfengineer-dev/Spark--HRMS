@@ -37,21 +37,21 @@ use yii\helpers\Html;
             <div class="content-bottom">
                <div class="content-bottom">
                   <h4>
-                     <span class="mr-2"><i class="fa fa-users"></i></span> 
+                     <span class="me-2"><i class="fa fa-users"></i></span> 
                      <span>Artificial Intelligence based Software </span>
                   </h4>
                   <p class="style"> Artificial Intelligence helps HRs to parse Projects of the candidates as per the qualifications and experience required for the vacancy. </p>
                </div>
                <div class="content-bottom">
                   <h4>
-                     <span class="mr-2"><i class="fa fa-download"></i></span><span> Automatic Attachment Download </span>
+                     <span class="me-2"><i class="fa fa-download"></i></span><span> Automatic Attachment Download </span>
                   </h4>
                   <p class="style"> Automatically downloads the attachment of the candidates along with Projects to save time and efforts of the HRs.
                   </p>
                </div>
                <div class="content-bottom">
                   <h4>
-                     <span class="mr-2"><i class="fa fa-list"></i></span>  
+                     <span class="me-2"><i class="fa fa-list"></i></span>  
                      <span>Advanced Applicant Tracking </span>
                   </h4>
                   <p class="style">System that keeps track of all the applicants and sorts them for you on the basis of educational qualification, training, interview and many more factors.</p>

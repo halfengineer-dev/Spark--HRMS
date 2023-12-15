@@ -73,7 +73,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Milestone');
             </div>
 
 			<div class="col-sm-4">
-				<div class="well extended-summary float-end">
+				<div class="well extended-summary  float-end">
                   Total Amount : <?php echo Milestone::getNewMilestones( $dates,$company_id); ?> ( USD ) <br>
                   New Amount : <?php echo Milestone::getNewMilestones( $dates,$company_id, false); ?> ( USD ) <br>
                   Extened Amount : <?php echo Milestone::getNewMilestones( $dates,$company_id, true); ?> ( USD ) <br>

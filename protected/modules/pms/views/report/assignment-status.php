@@ -88,7 +88,7 @@ $this->params['breadcrumbs'][] = [
             <?php
             echo Html::submitButton(Yii::t('app', 'OK'), [
                 'id' => 'my-submit-form-submit',
-                'class' => 'btn btn-success mt-4'
+                'class' => 'btn btn-success mt-3'
             ]);
             ?>  
          </div>

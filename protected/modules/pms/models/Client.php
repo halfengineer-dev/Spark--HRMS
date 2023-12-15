@@ -113,7 +113,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'badge badge-' . $list[$this->state_id]
+            'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -1078,7 +1078,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
             self::RATING_EXCELLENT => "success"
         ];
         return isset($list[$this->rating_id]) ? Html::tag('span', $this->getRating(), [
-            'class' => 'badge badge-' . $list[$this->rating_id]
+            'class' => 'badge bg-' . $list[$this->rating_id]
         ]) : 'Not Defined';
         return StarRating::widget([
             'name' => 'rating_19',

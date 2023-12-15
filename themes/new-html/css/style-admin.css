@@ -222,15 +222,20 @@ ul.pagination {
  border-top-left-radius: 0;
  border-top-right-radius: 0;
 }
-
+.btn-warning {
+    background-color: #f0ad4e;
+    border-color: #f0ad4e ;
+}
 .ui-tabs-panel .panel {
  margin-bottom: 0 !important;
 }
-
+.card-body {
+	padding: 1.25rem;
+}
 .card {
 	margin-bottom: 15px;
+	border: 0;
 }
-
 .badge, .label {
  display: inline !important;
  padding: 0.2em 0.6em 0.3em !important;
@@ -800,17 +805,19 @@ a.dropdown-toggle.user-drop {
 /*----------------------*/
 .bg-info, .bg-info:hover, .bg-info:focus {
  color: #fff;
- background-color: #6bd3f3 !important;
+ background-color: #17a2b8 !important;
 }
-
+.btn-info{
+	background-color: #17a2b8 !important;
+	border-color: #17a2b8 !important;
+}
 .bg-success, .bg-success:hover, .bg-success:focus {
  color: #fff;
  background-color: #53d192 !important;
 }
 
 .bg-warning, .bg-warning:hover, .bg-warning:focus {
- color: #fff;
- background-color: #ffd200 !important;
+ background-color:#f0ad4e !important;
 }
 
 .bg-primary, .bg-primary:hover, .bg-primary:focus {
@@ -966,9 +973,13 @@ a.dropdown-toggle.user-drop {
     body content
 -----------------------*/
 .body-content {
- background: #fff none repeat scroll 0 0;
- margin-left: 200px;
- position: relative;
+	background: #fff none repeat scroll 0 0;
+	margin-left: 200px;
+	position: relative;
+	min-height: 100vh;
+}
+.cardbox{
+position: relative !important;
 }
 /*------------------
     page heading
@@ -1489,16 +1500,19 @@ pre {
 span.required {
  color: #ff0000;
 }
-
+td{
+	padding:0.75rem !important;
+}
 input[type="file"], input[type="text"], input[type="password"], input[type="datetime"],
  input[type="datetime-local"], input[type="date"], input[type="month"],
  input[type="time"], input[type="week"], input[type="number"], input[type="email"],
  input[type="url"], input[type="search"], input[type="tel"], input[type="color"],
- .uneditable-input, select, textarea {
+ .uneditable-input, select, textarea,input[type="select"] {
  border: 1px solid #d5d5d5;
  padding: 6px 6px 7px;
  width: 100%;
  font-size: 12px;
+ border-radius: 0 !important;
 }
 
 .post-comment {
@@ -1632,11 +1646,13 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
  border-color: inherit;
  color: #fff !important;
 }
-
+.form-group.row{
+	margin-bottom:1rem !important
+}
 .multiple-delete.btn.btn-info {
- color: #fff;
- background-color: #dc3545;
- border-color: #dc3545;
+	color: #fff !important;
+	background-color: #dc3545 !important;
+	border-color: #dc3545 !important;
 }
 
 .multiple-delete {
@@ -1923,7 +1939,7 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 }
 
 .input-group-btn>.btn.btn-primary, .btn-primary, .btn-primary.disabled,
- .btn-primary[disabled], .btn-primary.disabled.active, .btn-primary.active[disabled]
+ .btn-primary[disabled], .btn-primary.disabled.active, .btn-primary.active[disabled], .bg-success
  {
  background-color: #1fae66 !important;
  border-color: #1fae66 !important;
@@ -2012,7 +2028,7 @@ table.table.table-bordered ul li {
 }
 
 .bg-info .symbol i {
- color: #6bd3f3;
+ color: #17a2b8;
 }
 
 .bg-primary .symbol i {
@@ -2290,23 +2306,22 @@ div#comments .menu-text a.label {
  border-color: #1fae66;
 }
 
-.badge-success {
+.bg-success {
  background-color: #1fae66 !important;
- ;
+
 }
 
-.badge-default {
+.bg-default {
  background-color: #777777 !important;
- ;
+
 }
 
-.badge-primary {
+.bg-primary {
  background-color: #337ab7 !important;
 }
 
-.badge-warning {
+.bg-warning {
  background-color: #f0ad4e !important;
- ;
 }
 
 div#team-grid-view ul li a {
@@ -2457,12 +2472,6 @@ div#team-grid-view ul li a {
  color: red;
 }
 
-.btn-warning {
- color: #fff;
- background-color: #f0ad4e;
- border-color: #f0ad4e;
-}
-
 .form-control {
  height: 34px;
 }
@@ -2510,7 +2519,7 @@ div#team-grid-view ul li a {
 }
 
 .table-striped tbody tr:nth-of-type(odd) {
- background-color: rgba(224, 239, 224, 0.29);
+ background-color: rgba(224, 239, 224, 0.29) !important;
 }
 
 .nav-tabs {
@@ -2616,11 +2625,10 @@ div#attendance-grid-view table td:last-child {
  opacity: 1;
  margin-bottom: 0;
 }
-
 #workflow-actions-form-approval .btn {
- margin-right: 5px;
+	margin-right: 5px;
+	margin-left: 0 !important;
 }
-
 #campaign-form .field-groupimportform-groups label:first-child {
  font-size: 20px;
  color: #000;
@@ -2786,7 +2794,7 @@ div#attendance-grid-view table td:last-child {
  margin-right: 15px;
   box-shadow: 0px 0px 5px #eee;
 }
-.container.card-body.app-list ul li a {
+.app-list ul li a {
  display: flex;
  padding: 15px;
  align-items: center;
@@ -2859,29 +2867,29 @@ div#attendance-grid-view table td:last-child {
  color: #28a745!important;
 }
 
-.container.card-body.app-list ul li:nth-child(8n+1) {
+.app-list ul li:nth-child(8n+1) {
  background: #fff3d6;
 }
 
-.container.card-body.app-list ul li:nth-child(8n+2) {
+.app-list ul li:nth-child(8n+2) {
  background: #E3EAFF;
 }
-.container.card-body.app-list ul li:nth-child(8n+3){
+.app-list ul li:nth-child(8n+3){
  background: #f8fdd1;
 }
-.container.card-body.app-list ul li:nth-child(8n+4) {
+.app-list ul li:nth-child(8n+4) {
  background: #F4E1FF;
 }
-.container.card-body.app-list ul li:nth-child(8n+5) {
+.app-list ul li:nth-child(8n+5) {
  background: #FFD6D6;
 }
-.container.card-body.app-list ul li:nth-child(8n+6) {
+.app-list ul li:nth-child(8n+6) {
  background: #e0ffdd;
 }
-.container.card-body.app-list ul li:nth-child(8n+7) {
+.app-list ul li:nth-child(8n+7) {
  background: #FFE0F2;
 }
-.container.card-body.app-list ul li:nth-child(8n+8) {
+.app-list ul li:nth-child(8n+8) {
  background: #d9f4ff;
 }
 .app-list li img {
@@ -3094,3 +3102,26 @@ div#attendance-grid-view table td:last-child {
 input#task-title {
     padding-left: 40px;
 }
+a.badge {
+	text-decoration: none ;
+}
+
+.activity-table .list-group-item {
+    position: relative;
+    padding: 0.75rem 1.25rem ;
+    border: 1px solid rgba(0, 0, 0, 0.125) ;
+}
+.custom-control.custom-switch{
+	margin-bottom:10px;
+}
+.fc-head-container, .fc-day {
+	padding: 0 !important;
+	border: 1px solid #dee2e6 !important;
+	box-shadow: none !important;
+	border-width:1px 1px !important ;
+}
+.fc-body > tr > td {
+	padding: 0 !important;
+	border:1px solid #dee2e6 !important;
+}
+
