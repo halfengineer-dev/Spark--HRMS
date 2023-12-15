@@ -3124,4 +3124,10 @@ a.badge {
 	padding: 0 !important;
 	border:1px solid #dee2e6 !important;
 }
-
+select.form-control{
+    -webkit-appearance: menulist!important;
+    -moz-appearance: menulist!important;
+    -ms-appearance: menulist!important;
+    -o-appearance: menulist!important;
+    appearance: menulist!important;
+}
