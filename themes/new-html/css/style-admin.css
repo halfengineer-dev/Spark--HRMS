@@ -973,9 +973,13 @@ a.dropdown-toggle.user-drop {
     body content
 -----------------------*/
 .body-content {
- background: #fff none repeat scroll 0 0;
- margin-left: 200px;
- position: relative;
+	background: #fff none repeat scroll 0 0;
+	margin-left: 200px;
+	position: relative;
+	min-height: 100vh;
+}
+.cardbox{
+position: relative !important;
 }
 /*------------------
     page heading
@@ -1644,9 +1648,9 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 }
 
 .multiple-delete.btn.btn-info {
- color: #fff;
- background-color: #dc3545;
- border-color: #dc3545;
+	color: #fff !important;
+	background-color: #dc3545 !important;
+	border-color: #dc3545 !important;
 }
 
 .multiple-delete {
@@ -2513,7 +2517,7 @@ div#team-grid-view ul li a {
 }
 
 .table-striped tbody tr:nth-of-type(odd) {
- background-color: rgba(224, 239, 224, 0.29);
+ background-color: rgba(224, 239, 224, 0.29) !important;
 }
 
 .nav-tabs {
@@ -3105,4 +3109,7 @@ a.badge {
     position: relative;
     padding: 0.75rem 1.25rem ;
     border: 1px solid rgba(0, 0, 0, 0.125) ;
+}
+.custom-control.custom-switch{
+	margin-bottom:10px;
 }
