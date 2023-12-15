@@ -1646,7 +1646,9 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
  border-color: inherit;
  color: #fff !important;
 }
-
+.form-group.row{
+	margin-bottom:1rem !important
+}
 .multiple-delete.btn.btn-info {
 	color: #fff !important;
 	background-color: #dc3545 !important;
@@ -2623,11 +2625,10 @@ div#attendance-grid-view table td:last-child {
  opacity: 1;
  margin-bottom: 0;
 }
-
 #workflow-actions-form-approval .btn {
- margin-right: 5px;
+	margin-right: 5px;
+	margin-left: 0 !important;
 }
-
 #campaign-form .field-groupimportform-groups label:first-child {
  font-size: 20px;
  color: #000;
@@ -3112,4 +3113,14 @@ a.badge {
 }
 .custom-control.custom-switch{
 	margin-bottom:10px;
+}
+.fc-head-container, .fc-day {
+	padding: 0 !important;
+	border: 1px solid #dee2e6 !important;
+	box-shadow: none !important;
+	border-width:1px 1px !important ;
+}
+.fc-body > tr > td {
+	padding: 0 !important;
+	border:1px solid #dee2e6 !important;
 }
