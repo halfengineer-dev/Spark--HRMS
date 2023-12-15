@@ -149,7 +149,9 @@ echo \app\components\TDetailView::widget([
 						</div>
 					</div>
 
-				</div>
+				</div>'options'=>[
+                           'class'=>'row'
+                        ]
 
 			</div>
 		</div>
