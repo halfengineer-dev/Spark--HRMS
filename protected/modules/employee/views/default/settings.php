@@ -22,7 +22,7 @@ $form = TActiveForm::begin([
 ]);
 ?>
 <div class="row justify-content-center">
-				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch">
+				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch mb-2">
 <?php
 echo $form->field($model, 'enable')
     ->checkbox([
@@ -37,7 +37,7 @@ echo $form->field($model, 'enable')
 </div>
 			</div>
 			<div class="row justify-content-center">
-				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch">
+				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch mb-2">
 <?php
 echo $form->field($model, 'imageUploadPermission')
     ->checkbox([
