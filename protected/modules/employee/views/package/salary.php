@@ -7,7 +7,7 @@
 <title>Visitor Detail</title>
 <link type="text/css" media="print" rel="stylesheet" href="css.css">
 <style type="text/css">
-. float-end {
+.float-end {
 	text-align: right;
 }
 

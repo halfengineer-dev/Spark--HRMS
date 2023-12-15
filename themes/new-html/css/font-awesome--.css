@@ -67,17 +67,17 @@
 .fa-pull-left {
   float: left;
 }
-.fa- float-end {
+.fa-float-end {
   float: right;
 }
 .fa.fa-pull-left {
   margin-right: .3em;
 }
-.fa.fa- float-end {
+.fa.fa-float-end {
   margin-left: .3em;
 }
 /* Deprecated as of 4.4.0 */
-. float-end {
+.float-end {
   float: right;
 }
 .pull-left {
@@ -86,7 +86,7 @@
 .fa.pull-left {
   margin-right: .3em;
 }
-.fa. float-end {
+.fa.float-end {
   margin-left: .3em;
 }
 .fa-spin {

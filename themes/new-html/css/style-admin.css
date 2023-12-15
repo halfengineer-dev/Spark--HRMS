@@ -222,15 +222,20 @@ ul.pagination {
  border-top-left-radius: 0;
  border-top-right-radius: 0;
 }
-
+.btn-warning {
+    background-color: #f0ad4e;
+    border-color: #f0ad4e ;
+}
 .ui-tabs-panel .panel {
  margin-bottom: 0 !important;
 }
-
+.card-body {
+	padding: 1.25rem;
+}
 .card {
 	margin-bottom: 15px;
+	border: 0;
 }
-
 .badge, .label {
  display: inline !important;
  padding: 0.2em 0.6em 0.3em !important;
@@ -800,17 +805,19 @@ a.dropdown-toggle.user-drop {
 /*----------------------*/
 .bg-info, .bg-info:hover, .bg-info:focus {
  color: #fff;
- background-color: #6bd3f3 !important;
+ background-color: #17a2b8 !important;
 }
-
+.btn-info{
+	background-color: #17a2b8 !important;
+	border-color: #17a2b8 !important;
+}
 .bg-success, .bg-success:hover, .bg-success:focus {
  color: #fff;
  background-color: #53d192 !important;
 }
 
 .bg-warning, .bg-warning:hover, .bg-warning:focus {
- color: #fff;
- background-color: #ffd200 !important;
+ background-color:#f0ad4e !important;
 }
 
 .bg-primary, .bg-primary:hover, .bg-primary:focus {
@@ -1489,16 +1496,19 @@ pre {
 span.required {
  color: #ff0000;
 }
-
+td{
+	padding:0.75rem !important;
+}
 input[type="file"], input[type="text"], input[type="password"], input[type="datetime"],
  input[type="datetime-local"], input[type="date"], input[type="month"],
  input[type="time"], input[type="week"], input[type="number"], input[type="email"],
  input[type="url"], input[type="search"], input[type="tel"], input[type="color"],
- .uneditable-input, select, textarea {
+ .uneditable-input, select, textarea,input[type="select"] {
  border: 1px solid #d5d5d5;
  padding: 6px 6px 7px;
  width: 100%;
  font-size: 12px;
+ border-radius: 0 !important;
 }
 
 .post-comment {
@@ -1923,7 +1933,7 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 }
 
 .input-group-btn>.btn.btn-primary, .btn-primary, .btn-primary.disabled,
- .btn-primary[disabled], .btn-primary.disabled.active, .btn-primary.active[disabled]
+ .btn-primary[disabled], .btn-primary.disabled.active, .btn-primary.active[disabled], .bg-success
  {
  background-color: #1fae66 !important;
  border-color: #1fae66 !important;
@@ -2012,7 +2022,7 @@ table.table.table-bordered ul li {
 }
 
 .bg-info .symbol i {
- color: #6bd3f3;
+ color: #17a2b8;
 }
 
 .bg-primary .symbol i {
@@ -2290,23 +2300,22 @@ div#comments .menu-text a.label {
  border-color: #1fae66;
 }
 
-.badge-success {
+.bg-success {
  background-color: #1fae66 !important;
- ;
+
 }
 
-.badge-default {
+.bg-default {
  background-color: #777777 !important;
- ;
+
 }
 
-.badge-primary {
+.bg-primary {
  background-color: #337ab7 !important;
 }
 
-.badge-warning {
+.bg-warning {
  background-color: #f0ad4e !important;
- ;
 }
 
 div#team-grid-view ul li a {
@@ -3090,4 +3099,10 @@ input#task-title {
 }
 a.badge {
 	text-decoration: none ;
+}
+
+.activity-table .list-group-item {
+    position: relative;
+    padding: 0.75rem 1.25rem ;
+    border: 1px solid rgba(0, 0, 0, 0.125) ;
 }

@@ -1236,7 +1236,7 @@ class Task extends \app\components\TActiveRecord
             $pending = $dataQuery->sum('estimated_time') - $dataQuery->sum('actual_time');
 
             if ($pending < 36000) {
-                $html = '<div class="badge-warning">';
+                $html = '<div class="bg-warning">';
             }
             $html .= '<h4> Tasks [ ' . $tasksCount . ' ][ ' . \Yii::$app->formatter->asHours($pending) . ' ] </h4>';
 

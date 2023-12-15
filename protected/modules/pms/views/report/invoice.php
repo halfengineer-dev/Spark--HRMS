@@ -69,7 +69,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Invoice');
 
                         echo Html::submitButton(Yii::t('app', 'Ok'), [
                             'id' => 'my-submit-form-submit',
-                            'class' => 'btn btn-success mt-4'
+                            'class' => 'btn btn-success mt-3'
                         ]);
                         ?>  
                     </div>
