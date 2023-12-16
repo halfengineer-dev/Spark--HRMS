@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<?php if(isset($model) && User::hasAccess(1000, 'HR')){?>
 <div class="row bg-white mx-auto mb-20 p-2 summary-row">
 		<div class="col-12 d-flex flex-wrap align-items-center">
-			<h4 class="mr-4">Summary :</h4>
+			<h4 class="me-4">Summary :</h4>
 			<?php
     $full_present = Record::getTotalPresentMonthDays($model->created_by_id, $model->created_on);
     $half_present = Record::getTotalPresentMonthDays($model->created_by_id, $model->created_on, true);

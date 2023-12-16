@@ -14,8 +14,7 @@ use yii2fullcalendar\yii2fullcalendar;
 <div class="wrapper">
 	<div class="card">
 		<div class="calendar-index">
-			<?=PageHeader::widget(); ?>
-					
+			<?=PageHeader::widget(); ?>				
 </div>
 	</div>
 	<div class="page-head">
@@ -23,7 +22,7 @@ use yii2fullcalendar\yii2fullcalendar;
 		 <?php
 echo yii2fullcalendar::widget([
     'id' => 'calendar-' . Yii::$app->controller->action->id,
-    'themeSystem' => 'bootstrap5',
+    // 'themeSystem' => 'bootstrap5',
     'events' => $events,
     'clientOptions' => [
         'defaultDate' => $y

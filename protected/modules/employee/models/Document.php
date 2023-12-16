@@ -78,7 +78,7 @@ class Document extends \app\components\TActiveRecord
             self::STATE_DELETED => "danger"
         ];
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'badge badge-' . $list[$this->state_id]
+            'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 

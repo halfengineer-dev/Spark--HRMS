@@ -43,7 +43,7 @@ $dates = array_keys($data['a']);
             ]);
             ?>
              
-			<div class="col-sm-3">
+			<div class="col-sm-3 mb-3">
 				<label>Client&nbsp;&nbsp;</label>
                <?php
             echo Html::dropDownList('client', Html::encode($client), [
@@ -55,7 +55,7 @@ $dates = array_keys($data['a']);
             ]);
             ?>
             </div>
-			<div class="col-sm-3">
+			<div class="col-sm-3 mb-3">
 				<label>Month&nbsp;&nbsp;</label> <br>
                <?php
             echo DatePicker::widget([
@@ -76,7 +76,7 @@ $dates = array_keys($data['a']);
             ]);
             ?>
             </div>
-			<div class="col-sm-2">
+			<div class="col-sm-2 mb-3">
                <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'effort-form-submit','class' =>  'btn btn-success mt-20' ]) ?>
             </div>
 

@@ -29,7 +29,7 @@ use app\base\BasePageHeader;
 			<div class="team-index"></div>
 		
 <?php if (User::hasRankGreaterThan('1000')) echo Html::a('Add User',"#",['class'=>'btn btn-info','id'=>"bulk_delete_team-grid"])?>
-<?php if (User::hasRankGreaterThan('1000')) echo Html::a('Done',($model->getUrl('view',$model->id)),['class'=>'btn btn-danger float-end'])?>
+<?php if (User::hasRankGreaterThan('1000')) echo Html::a('Done',($model->getUrl('view',$model->id)),['class'=>'btn btn-danger  float-end'])?>
 <?php Pjax::begin(['id'=>'team-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
     echo TGridView::widget([

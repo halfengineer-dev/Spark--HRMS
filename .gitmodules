@@ -48,7 +48,7 @@
 	url = http://192.168.10.21/bootstrap5/shadow.git		
 [submodule "protected/modules/contact"]
 	path = protected/modules/contact
-	url = http://192.168.10.21/yii2/modules/contact.git
+	url = http://192.168.10.21/bootstrap5/contact.git
 [submodule "protected/modules/feature"]
 	path = protected/modules/feature
 	url = http://192.168.10.21/bootstrap5/feature.git

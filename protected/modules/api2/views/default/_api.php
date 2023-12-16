@@ -28,7 +28,7 @@ foreach ($model as $class => $apis) {
         
 <tr>
 <td>
-<label class="d-block w-100 text-uppercase pl-1">
+<label class="d-block w-100 text-uppercase ps-1">
 <?php
         $api_action = preg_replace('/\?(.*)$/', '-', $api);
         echo (! empty($posts)) ? 'POST' : 'GET';

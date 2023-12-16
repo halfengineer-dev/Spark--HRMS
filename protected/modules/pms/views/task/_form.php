@@ -30,8 +30,10 @@ $form = TActiveForm::begin([
    </div>
 	<div class="col-md-9">
 	<div class="required"><label for="task-title">Title </label></div>
-      <?php echo $form->field($model, 'title',['errorOptions' => ['encode' => false]])->widget(SpeechWidget::class,['options'=>['maxlength' => 256]])->label(false) ?> 
- <div class="mt-4">
+     <div class="position-relative">
+         <?php echo $form->field($model, 'title',['errorOptions' => ['encode' => false]])->widget(SpeechWidget::class,['options'=>['maxlength' => 256]])->label(false) ?> 
+</div>
+         <div class="mt-4">
       <?php
     echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
         'options' => [

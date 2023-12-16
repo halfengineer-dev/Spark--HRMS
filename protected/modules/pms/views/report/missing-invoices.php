@@ -69,13 +69,13 @@ TActiveForm::begin([
 
                         echo Html::submitButton(Yii::t('app', 'OK'), [
                             'id' => 'my-submit-form-submit',
-                            'class' => 'btn btn-success mt-4'
+                            'class' => 'btn btn-success mt-3'
                         ]);
                         ?>  
                     </div>
 <?php TActiveForm::end(); ?>
          <div class="col-sm-4">
-						<div class="well extended-summary float-end">
+						<div class="well extended-summary  float-end">
 
     Total Pending Amount : <?php echo Invoice::getTotalAmount($dataProvider->query); ?> ( USD ) <br>
 

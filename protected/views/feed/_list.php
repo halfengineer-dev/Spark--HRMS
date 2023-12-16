@@ -17,7 +17,7 @@ use yii\helpers\Html;
     ?>
 			</div>
 		</li>
-		<li class="ml-2">
+		<li class="ms-2">
 			
 		<?php
 $object = $model->getModel();

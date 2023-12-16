@@ -24,7 +24,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Clearance Overdue');
 		<div class="card-body">
 			<div class="content-section">
 
-				<input type="button" class="btn btn-info float-end"
+				<input type="button" class="btn btn-info  float-end"
 					value="Process Full and Final Payment" id="underclearance-btn">
 <?php Pjax::begin(['id'=>'relieve-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php

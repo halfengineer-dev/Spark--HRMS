@@ -203,9 +203,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             self::STATE_BANNED => "warning",
             self::STATE_DELETED => "danger"
         ];
-        // return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => 'badge bg-' . $list[$this->state_id]]):'Not Defined';
+        // return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => ' badge bg-' . $list[$this->state_id]]):'Not Defined';
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
-            'class' => 'badge badge-' . $list[$this->state_id]
+            'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
@@ -2944,7 +2944,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
         }
 
-        return "<span class='badge badge-" . $class . "'>" . $status . "</span>";
+        return "<span class='badge bg-" . $class . "'>" . $status . "</span>";
     }
 
     public function checkPasswordDuration()

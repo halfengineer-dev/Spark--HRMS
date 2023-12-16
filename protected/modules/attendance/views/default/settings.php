@@ -22,7 +22,7 @@ $form = TActiveForm::begin([
 ]);
 ?>
 <div class="row justify-content-center">
-				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch">
+				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch mb-2">
 <?php
 echo $form->field($model, 'enable')
     ->checkbox([
@@ -37,24 +37,24 @@ echo $form->field($model, 'enable')
 </div>
 			</div>
 			<div class="row justify-content-center">
-				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch">
-<?php
-echo $form->field($model, 'useUserStatustimeForAttendace')
-    ->checkbox([
-    'id' => $model->getFormAttributeId('useUserStatustimeForAttendace'),
-    'class' => 'custom-control-input',
-    'onchange' => 'this.form.submit()'
-])
-    ->label(true, [
-    'class' => 'custom-control-label'
-]);
-?>
-</div>
+				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch mb-2">
+                    <?php
+                    echo $form->field($model, 'useUserStatustimeForAttendace')
+                        ->checkbox([
+                        'id' => $model->getFormAttributeId('useUserStatustimeForAttendace'),
+                        'class' => 'custom-control-input',
+                        'onchange' => 'this.form.submit()'
+                    ])
+                        ->label(true, [
+                        'class' => 'custom-control-label'
+                    ]);
+                    ?>
+                    </div>
 
 			</div>
 
 			<div class="row justify-content-center">
-				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch">
+				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch mb-2">
 <?php
 echo $form->field($model, 'markAbsentifProjectStatusRejected')
     ->checkbox([
@@ -70,7 +70,7 @@ echo $form->field($model, 'markAbsentifProjectStatusRejected')
 
 			</div>
 			<div class="row justify-content-center">
-				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch">
+				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch mb-2">
 <?php
 echo $form->field($model, 'markPresentFromFeeds')
     ->checkbox([

@@ -30,7 +30,7 @@ use yii2fullcalendar\yii2fullcalendar;
 	<div class="row bg-white mx-auto mb-20 p-2 summary-row">
 
 		<div class="col-12 d-flex flex-wrap align-items-center">
-			<h4 class="mr-4">Summary :</h4>
+			<h4 class="me-4">Summary :</h4>
 			<?php
     $date = (\Yii::$app->request->get('y')) ? \Yii::$app->request->get('y') : date('Y-m');
     $full_present = Record::getTotalPresentMonthDays($id, $date);
