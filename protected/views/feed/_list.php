@@ -25,9 +25,13 @@ $object = $model->getModel();
 ?>
 			<div id="<?= $model->id;?>" class="mic-info activity"><?= $model->content;?> <?= $object? $object->linkify():'';?> </div>
 			<div class="mic-info">By  <?= $model->createdBy? $model->createdBy->linkify():'' ?> 
-			
-	<?= $model->created_on;?>  ( <?= Yii::$app->formatter->asRelativeTime($model->created_on, 'now');?> )</div>
+		<?php if(!$model->isMobile()){?>
+			using mobile
+<?php }?>	
+	on <?= $model->created_on;?>  ( <?= Yii::$app->formatter->asRelativeTime($model->created_on, 'now');?> )</div>
+
 		</li>
+		
 	</ul>
 
 </li>
