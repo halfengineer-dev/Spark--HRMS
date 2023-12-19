@@ -96,7 +96,7 @@ $this->beginPage()?>
 				<a class="toggle-btn"><i class="fa fa-outdent"></i></a>
 				<!--toggle button end-->
 				<!--mega menu start-->
-				<div class='pull-left'>
+				<div class='float-start'>
 					<div class="search-form">
                      <?php
                     $form = TActiveForm::begin([
@@ -114,7 +114,7 @@ $this->beginPage()?>
                <?php echo TopNavbar::widget(['visible'=>true])?>
                 <?php echo MealCount::widget()?>
                 <?php if(User::isManager()){?>
-                <div class='pull-left p-2'
+                <div class='float-start p-2'
 					style='padding-top: 13px !important'>
 				<?php echo CompanySelect::widget()?>
 				</div>
@@ -124,7 +124,8 @@ $this->beginPage()?>
 					<!--right notification start-->
 					<div class="right-notification d-flex">
 						<ul class="notification-menu mb-0">
-							<li class="position-relative"><a href="<?= Url::toRoute('/app/list')?>" class="apps-dd"
+							<li class="position-relative"><a
+								href="<?= Url::toRoute('/app/list')?>" class="apps-dd"
 								title="Apps"> <i class="fa fa-th app"></i>
 							</a></li>
 
@@ -206,7 +207,7 @@ $this->beginPage()?>
 			<?= CriticalErrorWidget::widget()?>
                   <?= ShadowWidget::widget ()?>
                   <?= Summary::Widget() ?>
-                  <?= Announcements::widget() ?>	
+                  <?= Announcements::widget() ?>
      			  <?= FlashMessage::widget(['type'=>'default','position'=>'bottom-right'])?> 
                   <?= RemoteHelpWidget::widget();?>
              
@@ -219,9 +220,9 @@ $this->beginPage()?>
 			<footer>
 				<div class="row">
 					<div class="col-md-12 text-center">
-						<p class="mb-0">&copy; 2016-<?php echo date('Y')?>  <a target="_blank"
-								href="<?= Url::home();?>"><?= Yii::$app->name ?></a> | All
-							Rights Reserved. Powered By <a target="_blank"
+						<p class="mb-0">&copy; 2016-<?php echo date('Y')?>  <a
+								target="_blank" href="<?= Url::home();?>"><?= Yii::$app->name ?></a>
+							| All Rights Reserved. Powered By <a target="_blank"
 								href="<?= Yii::$app->params['companyUrl'];?>"><?= Yii::$app->params['company']?></a>
 						</p>
 					</div>
@@ -233,9 +234,8 @@ $this->beginPage()?>
 		<!-- body content end-->
 	</section>
 	<!--common scripts for all pages-->
-	<script src="<?php echo $this->theme->getUrl ('js/scripts.js')?>"></script>
 	<script src="<?php echo $this->theme->getUrl ('js/custom-modal.js')?>"></script>
-
+	<script src="<?php echo $this->theme->getUrl ('js/scripts.js')?>"></script>
       <?php
     $this->endBody()?>
    </body>
