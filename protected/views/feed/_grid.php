@@ -21,6 +21,13 @@ use yii\widgets\Pjax;
             'content:html',
             'user_ip',
             'user_agent',
+            [
+                'attribute' => 'isMobile',
+                'format' => 'boolean',
+                'value' => function ($data) {
+                    return $data->isMobile();
+                }
+            ],
             /*  [ 
 										'attribute' => 'state_id',
 										'format' => 'raw',

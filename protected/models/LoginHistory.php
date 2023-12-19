@@ -6,6 +6,7 @@
  */
 namespace app\models;
 
+use app\components\helpers\TDeviceHelper;
 use Yii;
 use yii\helpers\VarDumper;
 
@@ -251,5 +252,10 @@ class LoginHistory extends \app\components\TActiveRecord
         $json['created_on'] = $this->created_on;
 
         return $json;
+    }
+
+    public function isMobile()
+    {
+        return TDeviceHelper::isMobile($this->user_agent);
     }
 }
