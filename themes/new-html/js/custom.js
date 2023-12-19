@@ -144,39 +144,6 @@ $(document).ready(function () {
 
 });
 
-
-
-$(document).ready(function () {
-    function setHeight() {
-        windowHeight = $(window).innerHeight() - 40;
-        $('.main_wrapper').css('min-height', windowHeight);
-    }
-    setHeight();
-    $(window).resize(function () {
-        setHeight();
-    });
-
-
-    $(document).delegate('#stop-btn', 'click', function () {
-        var id = $('#model-id').val();
-        $.ajax({
-            'url': "/pms/timer/stop/" + id,
-            'success': function (response) {
-                if (response.status == "OK") {
-
-                    $("#timer-run").html(response.html);
-                    location.reload();
-                }
-
-            },
-            'error': function (data) {
-                console.log('data' + data);
-                // alert(data);
-            }
-        });
-    });
-});
-
 $(document).ready(function () {
 
     changeActiveClass();

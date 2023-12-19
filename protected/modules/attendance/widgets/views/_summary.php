@@ -33,17 +33,16 @@ use yii\helpers\Html;
             	<?php if($submittedProjectStatus > 0) {?>
             	{
                     'id': 'm1',
-                    'class': 'alert alert-success',
+                    'class': 'alert-success',
                     'content':'You have <?= $submittedProjectStatus ?> Project Status to be approved.'
                 },
 			<?php }?>
-            
 			<?php
 if ($workingHours >= 0 && $workingHours < 33480) {
     ?>
 			{
                 'id': 'm2',
-                'class': 'alert alert-warning',
+                'class': 'alert-warning',
                 content: 'Your Working Hour are less than 9:30 Yesterday'
             },
 			<?php }?>
@@ -51,7 +50,7 @@ if ($workingHours >= 0 && $workingHours < 33480) {
 if (($submittedStatus == 0 && $workingHours > 0) && date('l', strtotime('-1 day')) != "Sunday") {
     ?>{
                     'id': 'm3',
-                    'class': 'alert alert-danger',
+                    'class': 'alert-danger',
                     'content': 'You did not submit your daily status yesterday'
                 }
 			
@@ -61,7 +60,7 @@ if (($submittedStatus == 0 && $workingHours > 0) && date('l', strtotime('-1 day'
 			if ($pendingTeamProjectStatus > 0) {
     ?>{
                     'id': 'm4',
-                    'class': 'alert alert-danger',
+                    'class': 'alert-danger',
                     'content': '<?= $pendingTeamProjectStatus ?> Project Status of your Team <?= ($pendingTeamProjectStatus == 1) ? 'is' : 'are'?> pending to approve.'
                 }
 			
