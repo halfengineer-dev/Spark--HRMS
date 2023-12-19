@@ -64,8 +64,6 @@ class InvoiceController extends TController
                     [
                         'actions' => [
                             'preview',
-                            'export-hours-pdf',
-                            'invoice-payment'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -82,7 +80,9 @@ class InvoiceController extends TController
                             'ajax',
                             'transaction',
                             'report',
-                            'client'
+                            'client',
+                            'export-hours-pdf',
+                            'invoice-payment'
                         ],
                         'allow' => true,
                         'ranks' => [
