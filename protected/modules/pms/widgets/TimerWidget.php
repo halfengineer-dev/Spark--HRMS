@@ -8,6 +8,7 @@ namespace app\modules\pms\widgets;
 
 use app\components\TBaseWidget;
 use app\modules\pms\models\Task;
+use app\components\helpers\TDeviceHelper;
 
 /**
  * This is just an example.
@@ -32,6 +33,9 @@ class TimerWidget extends TBaseWidget
             Task::STATE_INPROGRESS
         ]) && ($this->model->assign_to_id == \Yii::$app->user->id) && ! $this->model->hasTimerOverRun()) {
             $this->readOnly = false;
+        }
+        if (TDeviceHelper::isMobile()) {
+            $this->readOnly = true;
         }
     }
 

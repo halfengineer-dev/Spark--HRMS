@@ -11,13 +11,13 @@
  */
 namespace app\models;
 
-use app\modules\attendance\models\Record;
+use app\components\TActiveRecord;
+use app\components\helpers\TDeviceHelper;
 use app\modules\pms\models\Project;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Url;
 use yii\helpers\VarDumper;
-use app\components\TActiveRecord;
 
 /**
  * This is the model class for table "tbl_feed".
@@ -490,5 +490,10 @@ class Feed extends TActiveRecord
             'model' => get_class($model),
             'id' => $model->id
         ]);
+    }
+    
+    public function isMobile()
+    {
+        return TDeviceHelper::isMobile($this->user_agent);
     }
 }

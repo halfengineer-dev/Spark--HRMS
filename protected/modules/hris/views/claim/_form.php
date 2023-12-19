@@ -56,14 +56,19 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 	 		
  <?php echo $form->field($model, 'amount')->textInput()  ?>
 
-<?php if( User::hasDepartment("Finance") || User::hasDepartment("HR")){?> 
+<?php if(User::isAdmin() || User::hasDepartment("HR")){?> 
 <?php
-    $data = User::getActiveUsers();
+    $data = User::listData(User::findActive()->andWhere([
+        '!=',
+        'role_id',
+        User::ROLE_ADMIN
+    ])
+        ->orderBy('full_name ASC')
+        ->all());
     echo $form->field($model, 'user_id')->widget(Select2::classname(), [
         'data' => $data,
         'options' => [
-            'placeholder' => 'Select User ...',
-            'disabled' => ! $model->isNewRecord
+            'placeholder' => 'Select User ...'
         ],
         'pluginOptions' => [
             'allowClear' => true
