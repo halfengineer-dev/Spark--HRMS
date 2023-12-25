@@ -927,7 +927,7 @@ class TaskController extends TController
         $model->planned_end_date = $old->planned_end_date;
 
         $model->git_commit_required = $old->git_commit_required;
-        if (strtotime($model->planned_end_date) < time()) {
+        if (empty($model->planned_end_date)  || strtotime($model->planned_end_date) < time()) {
 
             $model->planned_start_date = date('Y-m-d');
             $model->planned_end_date = date('Y-m-d', strtotime('+1 day'));
