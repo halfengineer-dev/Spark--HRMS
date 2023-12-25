@@ -170,13 +170,13 @@ if (is_null($model->profile)) {
                         ],
                         [
                             'attribute' => 'type_id',
-                            'label' => 'Current Experience',
+                            'label' => 'Current Exp.',
                             'format' => 'raw',
                             'value' => $model->getCurrentExperience()
                         ],
                         [
                             'attribute' => 'type_id',
-                            'label' => 'Total Experience',
+                            'label' => 'Total Exp.',
                             'format' => 'raw',
                             'value' => $model->getExperience()
                         ],
