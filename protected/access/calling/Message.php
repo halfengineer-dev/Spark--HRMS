@@ -42,6 +42,17 @@ class Message
                 'ranks' => [
                     '>=9000'
                 ]
+            ],
+            [
+                'actions' => [
+                    'send',
+                    'chat',
+                    'reply'
+                ],
+                'allow' => true,
+                'matchCallback' => function () {
+                    return User::hasAccess(5000);
+                }
             ]
         ];
     }
