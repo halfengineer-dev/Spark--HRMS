@@ -22,33 +22,39 @@ $form = TActiveForm::begin([
 ]);
 ?>
 <div class="row justify-content-center">
-				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch mb-2">
+				<div class="col-xl-4 col-lg-6 col-md-6 mb-2">
+                <div class="form-check form-switch">
 <?php
 echo $form->field($model, 'enable')
     ->checkbox([
     'id' => $model->getFormAttributeId('enable'),
-    'class' => 'custom-control-input',
+    'class' => 'form-check-input',
+    'role' => 'switch',
     'onchange' => 'this.form.submit()'
 ])
     ->label(true, [
-    'class' => 'custom-control-label'
+    'class' => 'form-check-label'
 ]);
 ?>
+                </div>
 </div>
 			</div>
 			<div class="row justify-content-center">
-				<div class="col-xl-4 col-lg-6 col-md-6 custom-control custom-switch mb-2">
+				<div class="col-xl-4 col-lg-6 col-md-6 mb-2">
+                <div class="form-check form-switch">
 <?php
 echo $form->field($model, 'imageUploadPermission')
     ->checkbox([
     'id' => $model->getFormAttributeId('imageUploadPermission'),
-    'class' => 'custom-control-input',
+    'class' => 'form-check-input',
+    'role' => 'switch',
     'onchange' => 'this.form.submit()'
 ])
     ->label(true, [
-    'class' => 'custom-control-label'
+    'class' => 'form-check-label'
 ]);
 ?>
+ </div>
 </div>
 
 			</div>
