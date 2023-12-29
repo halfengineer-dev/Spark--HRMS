@@ -379,7 +379,7 @@ class ProjectController extends TController
                         $milestone->code = 1;
                         $milestone->planned_start_date = date('Y-m-d');
                         $milestone->planned_end_date = date('Y-m-d', strtotime('+1 month'));
-                        $milestone->state_id = Milestone::STATE_ACTIVE;
+                        $milestone->state_id = Milestone::STATE_NSY;
                         $milestone->type_id = 0;
                         $milestone->is_extended = 1;
                         $milestone->save();
