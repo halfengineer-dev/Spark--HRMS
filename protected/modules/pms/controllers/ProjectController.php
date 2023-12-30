@@ -338,7 +338,7 @@ class ProjectController extends TController
         $model = new Project();
         $model->loadDefaultValues();
         $model->state_id = Project::STATE_PLAN;
-
+ 
         $model->title = $old->title;
 
         $model->description = $old->description;
@@ -356,7 +356,7 @@ class ProjectController extends TController
         $model->type_id = $old->type_id;
         $model->company_id = $old->company_id;
         $model->old_project_id = $old->id;
-
+        
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -374,9 +374,9 @@ class ProjectController extends TController
                         $milestone = new Milestone();
                         $milestone->setAttributes($oldMilestone->attributes);
                         $milestone->title = $oldMilestone->title;
-                        $milestone->title = $oldMilestone->title;
                         $milestone->description = $oldMilestone->description;
                         $milestone->code = 1;
+                        $milestone->project_id = $model->id;
                         $milestone->planned_start_date = date('Y-m-d');
                         $milestone->planned_end_date = date('Y-m-d', strtotime('+1 month'));
                         $milestone->state_id = Milestone::STATE_NSY;
