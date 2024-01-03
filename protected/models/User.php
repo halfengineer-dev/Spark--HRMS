@@ -157,8 +157,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public $newPassword;
 
-    public $oldPassword;
-
     public static function getGenderOptions($id = null)
     {
         $list = array(
@@ -1060,8 +1058,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'confirm_password'
         ];
         $scenarios['changepassword'] = [
+            'password',
             'newPassword',
-            // 'oldPassword',
             'confirm_password'
         ];
         $scenarios['resetpassword'] = [
@@ -1099,6 +1097,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ],
             [
                 [
+                    'password',
                     'newPassword',
                     'confirm_password'
                 ],

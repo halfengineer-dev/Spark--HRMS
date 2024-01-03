@@ -754,13 +754,14 @@ class UserController extends TController
             return TActiveForm::validate($newModel);
         }
         if ($newModel->load(Yii::$app->request->post()) && $newModel->validate()) {
+            $oldpassword = $newModel->password;
             $model->setPassword($newModel->newPassword);
             $model->last_password_change = date('Y-m-d h:i:s');
             $model->generateAuthKey();
             if ($model->save()) {
                 $msg = 'Password changed.';
                 if (defined('ENABLE_LDAP')) {
-                    $msg = $model->ldapChangePassword($newModel->oldPassword, $newModel->newPassword);
+                    $msg = $model->ldapChangePassword($oldpassword, $newModel->newPassword);
                 }
                 Yii::$app->getSession()->setFlash('success', $msg);
                 return $this->redirect([
