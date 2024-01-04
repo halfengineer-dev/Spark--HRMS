@@ -3150,3 +3150,8 @@ select.form-control{
 	background-color: #d4edda;
 	border-color: #c3e6cb;
 }
+
+#announcement a {
+	font-size: 14px;
+	font-weight: 600;
+}
