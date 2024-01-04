@@ -910,6 +910,10 @@ class Task extends \app\components\TActiveRecord
                     $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_FIXED:
+                    if (! User::hasRankGreaterThan(5000) && $this->assignTo->isSelf()) {
+                        $this->addError('assign_to_id', 'You cannot mark the task fixed.');
+                        return false;
+                    }
                     if (empty($this->end_date)) {
                         $this->end_date = date("Y-m-d H:i:s");
                     }
@@ -972,6 +976,7 @@ class Task extends \app\components\TActiveRecord
                     }
                     break;
                 case self::STATE_FIXED:
+
                     $sendEmail = false;
                     if ($this->milestone) {
                         $this->milestone->markInProgress();
