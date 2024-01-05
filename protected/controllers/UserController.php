@@ -764,6 +764,7 @@ class UserController extends TController
                     $msg = $model->ldapChangePassword($oldpassword, $newModel->newPassword);
                 }
                 Yii::$app->getSession()->setFlash('success', $msg);
+                $model->sendPasswordChangeMailtoUser();
                 return $this->redirect([
                     'dashboard/index'
                 ]);
