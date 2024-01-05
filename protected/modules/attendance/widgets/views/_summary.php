@@ -14,7 +14,7 @@ use yii\helpers\Html;
         ?>
 				    <div class="alert-wrapper mb-10">
 				<div class="alert alert-danger">You must change your password <?php
-        echo Html::a('Click', \Yii::$app->user->identity->getUrl('changepassword'))?>
+        echo Html::a('Click', \Yii::$app->user->identity->getUrl('change-password'))?>
         </div>
 			</div>
 				<?php
