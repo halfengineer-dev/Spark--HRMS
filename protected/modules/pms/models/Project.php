@@ -727,7 +727,7 @@ class Project extends \app\components\TActiveRecord
     {
         return $this->hasMany(Milestone::className(), [
             'project_id' => 'id'
-        ])->cache(10);
+        ]);
     }
 
     /**

@@ -2072,7 +2072,7 @@ class Task extends \app\components\TActiveRecord
             self::log($task->planned_end_date . ' :checking: ' . $task);
             $timeTaskEnd = date('j', strtotime($task->planned_end_date ?? 'today'));
             self::log("$timeNow   :  $timeTaskEnd  ");
-            if ($timeNow != $timeTaskEnd) {
+            if ($timeNow != $timeTaskEnd && $timeNow < $timeTaskEnd) {
                 self::log("date change detected and $timeTaken");
                 // date change
                 if ($timeTaken < 9 * 3600) {
@@ -2081,7 +2081,9 @@ class Task extends \app\components\TActiveRecord
                     $task->updateAttributes([
                         'planned_end_date'
                     ]);
+                    $task->updateFeeds('adjusted planned_end_date ' . $nextdate);
                     self::log($task . ': adjusted planned_end_date ' . $nextdate);
+
                     return true;
                 }
                 $timeNow = $timeTaskEnd;
