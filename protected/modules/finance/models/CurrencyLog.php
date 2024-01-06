@@ -333,15 +333,15 @@ class CurrencyLog extends \app\components\TActiveRecord
                 'currency_id' => $currency_id
             ]);
             $query->andWhere([
-                'YEAR(' . $dateAttribute . ')' => $year,
-                'MONTH(' . $dateAttribute . ')' => $month
+                "YEAR($dateAttribute)" => $year,
+                "MONTH($dateAttribute)" => $month
             ]);
 
             // self::logQuery($query);
             $data = $query->one();
 
             if ($data) {
-                $last = $count[$month] = floatval($data->ex_rate);
+                $last = $count["$year-$month"] = floatval($data->ex_rate);
             } elseif (isset($last)) {
                 $count[$month] = $last;
             }

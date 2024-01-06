@@ -1471,7 +1471,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         return Yii::$app->getUrlManager()->createUrl($params);
     }
-    
+
     /**
      * Sends mail to update user about password change
      */
@@ -1489,7 +1489,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'html' => $message
         ], true);
     }
-    
 
     public static function isPasswordResetTokenValid($token)
     {
@@ -2474,13 +2473,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             }
 
             if ($state !== null) {
-                $state = is_array($state) ? $state : [
-                    $state
-                ];
+
                 $query->andWhere([
-                    'in',
-                    'state_id',
-                    $state
+                    'state_id' => $state
                 ]);
             }
             $count["$year-$month"] = (int) $query->count();
