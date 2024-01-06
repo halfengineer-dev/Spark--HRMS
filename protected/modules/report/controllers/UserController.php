@@ -17,8 +17,9 @@ use app\components\filters\AccessRule;
 use app\models\User;
 use app\models\UserStatus;
 use app\models\search\UserStatus as UserStatusModel;
-use Yii;
 use app\modules\employee\models\search\Roaster;
+use Yii;
+use yii\data\ArrayDataProvider;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -76,10 +77,20 @@ class UserController extends TController
             User::STATE_BANNED
         ], null, 'last_visit_time', $year . '-01-01');
         $activeUsers = User::monthly(null, null, 'last_visit_time', $year . '-01-01');
+        $dataArray = [];
+        foreach (array_keys($activeUsers) as $key) {
+            $columns['time'] = $key;
+            $columns['activeUsers'] = $activeUsers[$key];
+            $dataArray[$key] = $columns;
+        }
+        $dataProvider = new ArrayDataProvider([
+            'allModels' => $dataArray
+        ]);
         return $this->render('report', [
             'users' => $users,
             'deletedUsers' => $deletedUsers,
-            'activeUsers'=>$activeUsers,
+            'activeUsers' => $activeUsers,
+            'dataProvider' => $dataProvider,
             'duration' => $duration,
             'year' => $year,
             'company_id' => $company_id

@@ -10,10 +10,9 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
 use app\components\TActiveForm;
+use app\components\grid\TGridView;
 use app\models\User;
-use app\modules\company\models\Company;
 use miloschuman\highcharts\Highcharts;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
@@ -128,6 +127,43 @@ echo Highcharts::widget([
     ]
 ]);
 
+?>
+</div>
+</div>
+
+	<div class="card">
+		<div class="card-body">
+			<div class="table-responsive">
+			
+			<?php
+
+echo TGridView::widget([
+    'id' => 'user-report-grid-view',
+    'dataProvider' => $dataProvider,
+    'enableRowClick' => false,
+
+    'columns' => [
+        [
+            'header' => '<a>Time</a>',
+            'value' => 'time'
+        ],
+       
+       
+        [
+            'header' => '<a> Users</a>',
+            'value' => 'activeUsers'
+        ],
+        
+    ]
+]);
+?>
+</div>
+</div>
+</div>
+<div class="card">
+		<div class="card-body">
+			<div class="table-responsive">
+<?php 
 $active = User::userReport(null, 'last_visit_time', $year, $company_id);
 $inactive = User::userReport(User::STATE_INACTIVE, 'last_visit_time', $year, $company_id);
 $banned = User::userReport(User::STATE_BANNED, 'last_visit_time', $year, $company_id);
