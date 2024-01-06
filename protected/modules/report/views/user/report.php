@@ -116,10 +116,10 @@ echo Highcharts::widget([
     ]
 ]);
 
-$active = User::userReport(User::STATE_ACTIVE, 'created_on', null, $company_id);
-$inactive = User::userReport(User::STATE_INACTIVE, 'last_visit_time', null, $company_id);
-$banned = User::userReport(User::STATE_BANNED, 'last_visit_time', null, $company_id);
-$deleted = User::userReport(User::STATE_DELETED, 'last_visit_time', null, $company_id);
+$active = User::userReport(User::STATE_ACTIVE, 'last_visit_time', $year, $company_id);
+$inactive = User::userReport(User::STATE_INACTIVE, 'last_visit_time', $year, $company_id);
+$banned = User::userReport(User::STATE_BANNED, 'last_visit_time', $year, $company_id);
+$deleted = User::userReport(User::STATE_DELETED, 'last_visit_time', $year, $company_id);
 
 // Todo:start here
 echo Tabs::widget([
