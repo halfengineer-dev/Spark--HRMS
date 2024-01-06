@@ -59,7 +59,7 @@ use yii\widgets\Pjax;
                     return $data->getStateBadge();
                 }
             ],
-            [
+            /*[
                 'attribute' => 'Current Salary',
                 'value' => function ($data) {
                     return $data->lastSalary() != null ? $data->lastSalary()->gross : null;
@@ -72,7 +72,7 @@ use yii\widgets\Pjax;
                     return $data->lastSalary() != null ? $data->lastSalary()->ctc : null;
                 },
                 'visible' => User::isAdmin()
-            ],
+            ],*/
 
             'created_on:datetime',
             [
