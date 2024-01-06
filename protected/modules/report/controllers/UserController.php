@@ -75,10 +75,11 @@ class UserController extends TController
             User::STATE_DELETED,
             User::STATE_BANNED
         ], null, 'last_visit_time', $year . '-01-01');
-
+        $activeUsers = User::monthly(null, null, 'last_visit_time', $year . '-01-01');
         return $this->render('report', [
             'users' => $users,
             'deletedUsers' => $deletedUsers,
+            'activeUsers'=>$activeUsers,
             'duration' => $duration,
             'year' => $year,
             'company_id' => $company_id

@@ -119,11 +119,16 @@ echo Highcharts::widget([
                 'name' => 'Change ',
                 'data' => $change
             ]
+            ,
+            [
+                'name' => 'Active ',
+                'data' => array_values($activeUsers)
+            ]
         ]
     ]
 ]);
 
-$active = User::userReport(User::STATE_ACTIVE, 'last_visit_time', $year, $company_id);
+$active = User::userReport(null, 'last_visit_time', $year, $company_id);
 $inactive = User::userReport(User::STATE_INACTIVE, 'last_visit_time', $year, $company_id);
 $banned = User::userReport(User::STATE_BANNED, 'last_visit_time', $year, $company_id);
 $deleted = User::userReport(User::STATE_DELETED, 'last_visit_time', $year, $company_id);
