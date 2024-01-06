@@ -324,8 +324,8 @@ class CurrencyLog extends \app\components\TActiveRecord
 
         $count = [];
         $query = self::find()->cache();
-
-        for ($i = 1; $i <= 13; $i ++) {
+        $last = null;
+        for ($i = 1; $i <= 12; $i ++) {
             $date->modify('+1 months');
             $year = $date->format('Y');
             $month = $date->format('m');
@@ -341,7 +341,9 @@ class CurrencyLog extends \app\components\TActiveRecord
             $data = $query->one();
 
             if ($data) {
-                $count[$month] = floatval($data->ex_rate);
+                $last = $count[$month] = floatval($data->ex_rate);
+            } elseif (isset($last)) {
+                $count[$month] = $last;
             }
         }
         return $count;
