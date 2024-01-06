@@ -82,8 +82,8 @@ echo DatePicker::widget([
 <?php TActiveForm::end(); ?>
 </div>
   <?php
-$change = array_map(function () {
-    return array_sum(func_get_args());
+$change = array_map(function ($plus, $minus) {
+    return $plus - $minus;
 }, array_values($users), array_values($deletedUsers));
 
 echo Highcharts::widget([
