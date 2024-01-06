@@ -117,8 +117,7 @@ echo Highcharts::widget([
             [
                 'name' => 'Change ',
                 'data' => $change
-            ]
-            ,
+            ],
             [
                 'name' => 'Active ',
                 'data' => array_values($activeUsers)
@@ -129,7 +128,7 @@ echo Highcharts::widget([
 
 ?>
 </div>
-</div>
+	</div>
 
 	<div class="card">
 		<div class="card-body">
@@ -141,29 +140,27 @@ echo TGridView::widget([
     'id' => 'user-report-grid-view',
     'dataProvider' => $dataProvider,
     'enableRowClick' => false,
-
+    'showToolbar' => false,
     'columns' => [
         [
             'header' => '<a>Time</a>',
             'value' => 'time'
         ],
-       
-       
+
         [
             'header' => '<a> Users</a>',
             'value' => 'activeUsers'
-        ],
-        
+        ]
     ]
 ]);
 ?>
 </div>
-</div>
-</div>
-<div class="card">
+		</div>
+	</div>
+	<div class="card">
 		<div class="card-body">
 			<div class="table-responsive">
-<?php 
+<?php
 $active = User::userReport(null, 'last_visit_time', $year, $company_id);
 $inactive = User::userReport(User::STATE_INACTIVE, 'last_visit_time', $year, $company_id);
 $banned = User::userReport(User::STATE_BANNED, 'last_visit_time', $year, $company_id);
@@ -205,7 +202,6 @@ echo Tabs::widget([
 
 ?>      
 </div>
+		</div>
+
 	</div>
-
-</div>
-
