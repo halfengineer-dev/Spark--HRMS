@@ -1471,6 +1471,25 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         return Yii::$app->getUrlManager()->createUrl($params);
     }
+    
+    /**
+     * Sends mail to update user about password change
+     */
+    public function sendPasswordChangeMailtoUser()
+    {
+        $sub = 'Password Changed!!';
+        $to = $this->email;
+        $message = TEmailTemplateHelper::renderFile('@app/mail/password-changed.php', [
+            'user' => $this
+        ]);
+        EmailQueue::add([
+            'to' => $to,
+            'from' => \Yii::$app->params['adminEmail'],
+            'subject' => $sub,
+            'html' => $message
+        ], true);
+    }
+    
 
     public static function isPasswordResetTokenValid($token)
     {
