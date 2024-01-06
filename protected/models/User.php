@@ -1617,7 +1617,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function isAdmin()
     {
-        if (\Yii::$app instanceof yii\console\Application)
+        if (\Yii::$app instanceof \yii\console\Application)
             return true;
         $user = Yii::$app->user->identity;
         if ($user == null)
@@ -1967,7 +1967,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public static function hasAccess($rank, $department = '*', $any = false)
     {
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
             return true;
         }
         $outRank = self::hasRankGreaterThan($rank);
@@ -3392,7 +3392,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return true;
         }
 
-        if (\Yii::$app instanceof yii\web\Application) {
+        if (\Yii::$app instanceof \yii\web\Application) {
 
             switch ($this->state_id) {
                 case self::STATE_DELETED:
