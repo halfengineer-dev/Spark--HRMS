@@ -82,6 +82,9 @@ echo DatePicker::widget([
 <?php TActiveForm::end(); ?>
 </div>
   <?php
+$change = array_map(function () {
+    return array_sum(func_get_args());
+}, array_values($users), array_values($deletedUsers));
 
 echo Highcharts::widget([
     'options' => [
@@ -111,6 +114,10 @@ echo Highcharts::widget([
             [
                 'name' => 'Deleted Users',
                 'data' => array_values($deletedUsers)
+            ],
+            [
+                'name' => 'Change ',
+                'data' => $change
             ]
         ]
     ]
