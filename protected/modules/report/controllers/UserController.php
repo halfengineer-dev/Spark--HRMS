@@ -20,6 +20,7 @@ use app\models\search\UserStatus as UserStatusModel;
 use app\modules\employee\models\search\Roaster;
 use Yii;
 use yii\data\ArrayDataProvider;
+use app\modules\payroll\models\Attendance;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -76,7 +77,7 @@ class UserController extends TController
             User::STATE_DELETED,
             User::STATE_BANNED
         ], null, 'last_visit_time', $year . '-01-01');
-        $activeUsers = User::monthly(null, null, 'last_visit_time', $year . '-01-01');
+        $activeUsers = Attendance::monthly(null, null, 'month', $year . '-01-01');
         $dataArray = [];
         foreach (array_keys($activeUsers) as $key) {
             $columns['time'] = $key;
