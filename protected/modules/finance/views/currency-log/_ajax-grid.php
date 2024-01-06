@@ -3,6 +3,7 @@ use app\components\grid\TGridView;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\widgets\Pjax;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -22,10 +23,11 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'currency-log-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'currency-log-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => User::isAdmin(),
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 

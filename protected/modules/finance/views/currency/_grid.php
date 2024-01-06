@@ -29,6 +29,7 @@ Pjax::begin([
         'id' => 'currency-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => User::isAdmin(),
         'columns' => [
             'id',
             'name',

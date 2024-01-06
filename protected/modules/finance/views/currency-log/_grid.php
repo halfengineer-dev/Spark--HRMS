@@ -29,6 +29,7 @@ Pjax::begin([
         'id' => 'currency-log-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => User::isAdmin(),
         'columns' => [
             'id',
             'ex_rate',

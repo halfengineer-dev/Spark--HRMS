@@ -46,11 +46,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'name',
             'symbol',
             'currentRate',
-            /*'ex_rate',
-            [
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+
             'created_on:datetime'
         ]
     ])?>
@@ -95,7 +91,8 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 			</div>
 		</div>
-		<div class="panel">
+	</div>
+	<div class="card">
 		<?php
 
 echo UserAction::widget([
@@ -110,9 +107,9 @@ echo UserAction::widget([
 
 
 
-		<div class="card">
-			<div class="card-body">
-				<div class="currency-panel">
+	<div class="card">
+		<div class="card-body">
+			<div class="currency-panel">
 
 <?php
 $this->context->startPanel();
@@ -126,8 +123,8 @@ $this->context->addPanel('Activities', 'feeds', 'Feed', $model, null, false);
 $this->context->endPanel();
 ?>
 				</div>
-			</div>
 		</div>
+	</div>
 
 
 <?php echo CommentsWidget::widget(['model'=>$model]); ?>
