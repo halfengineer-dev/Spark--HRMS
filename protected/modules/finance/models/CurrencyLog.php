@@ -325,16 +325,16 @@ class CurrencyLog extends \app\components\TActiveRecord
         $count = [];
         $query = self::find()->cache();
 
-        for ($i = 1; $i <= 12; $i ++) {
+        for ($i = 1; $i <= 13; $i ++) {
             $date->modify('+1 months');
-            $month = $date->format('Y-m');
+            $year = $date->format('Y');
+            $month = $date->format('m');
             $query->where([
                 'currency_id' => $currency_id
             ]);
             $query->andWhere([
-                'like',
-                $dateAttribute,
-                $month
+                'YEAR(' . $dateAttribute . ')' => $year,
+                'MONTH(' . $dateAttribute . ')' => $month
             ]);
 
             // self::logQuery($query);

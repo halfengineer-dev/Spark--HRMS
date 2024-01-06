@@ -55,6 +55,12 @@ if (! empty($menu))
                     return $data->getType();
                 }
             ],
+            [
+                'attribute' => 'created_on',
+                'value' => function ($data) {
+                    return date('Y-m', strtotime($data->created_on));
+                }
+            ],
             'created_on:datetime',
 
             [
