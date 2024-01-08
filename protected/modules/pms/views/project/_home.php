@@ -13,11 +13,7 @@ use app\modules\videocall\models\Session;
 <div class="card">
 	<div class="card-body">
 
-
 		<div class="row">
-
-
-
 
 			<div class="col-md-6 project-card">
                 	<?php
@@ -85,6 +81,30 @@ use app\modules\videocall\models\Session;
                     ]);
                     ?>
     				</div>
+
+				<div class="admin-comments">
+					<div class="activity-table">
+						<ul class="list-group">
+					<?php
+    /*
+     * Pjax::begin([
+     * 'id' => 'feed-list-view-project',
+     * 'enablePushState' => false,
+     * 'enableReplaceState' => false
+     * ]);
+     */
+    echo ListView::widget([
+        'dataProvider' => $model->getRecentFeeds(5),
+        'layout' => "{summary}\n\n{items}",
+        'itemView' => '//feed/_list'
+    ]);
+    // Pjax::end();
+    ?>	
+				</ul>
+					</div>
+					<br /> <span><?=Html::a('Show More ... ', Url::toRoute(['/feed/project','id'=>$model->id]), ['class' => 'btn btn-success']);?></span>
+
+				</div>
 			</div>
 			<div class="col-md-6">
 
@@ -166,35 +186,8 @@ echo \app\components\TDetailView::widget([
         ]
     ]
 ])?>
-		</div>
-		</div>
-		<div class="row">
-
-			<div class="col-md-6 admin-comments">
-				<div class="activity-table">
-					<ul class="list-group">
-					<?php
-    /*
-     * Pjax::begin([
-     * 'id' => 'feed-list-view-project',
-     * 'enablePushState' => false,
-     * 'enableReplaceState' => false
-     * ]);
-     */
-    echo ListView::widget([
-        'dataProvider' => $model->getRecentFeeds(5),
-        'layout' => "{summary}\n\n{items}",
-        'itemView' => '//feed/_list'
-    ]);
-    // Pjax::end();
-    ?>	
-				</ul>
-				</div>
-				<br /> <span><?=Html::a('Show More ... ', Url::toRoute(['/feed/project','id'=>$model->id]), ['class' => 'btn btn-success']);?></span>
-
-			</div>
-			<div class="col-md-6">
-				<div class="card-header">
+		
+					<div class="card-header">
 					<h4>Conclusion</h4>
 				</div>
 				<div class="card-body">
@@ -207,10 +200,12 @@ echo \app\components\TDetailView::widget([
 				</div>
 				<div class="card-body">
                     <?php echo $model->description; ?> 
-                </div>
+            
 
+				</div>
 			</div>
 		</div>
+
 	</div>
 </div>
 
