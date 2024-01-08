@@ -81,24 +81,21 @@ use app\modules\videocall\models\Session;
                     ]);
                     ?>
     				</div>
-
+				<br /> <br />
 				<div class="admin-comments">
 					<div class="activity-table">
+						<div class="card-header">
+							<h4>Activities</h4>
+						</div>
 						<ul class="list-group">
 					<?php
-    /*
-     * Pjax::begin([
-     * 'id' => 'feed-list-view-project',
-     * 'enablePushState' => false,
-     * 'enableReplaceState' => false
-     * ]);
-     */
+
     echo ListView::widget([
-        'dataProvider' => $model->getRecentFeeds(5),
+        'dataProvider' => $model->getRecentFeeds(8),
         'layout' => "{summary}\n\n{items}",
         'itemView' => '//feed/_list'
     ]);
-    // Pjax::end();
+
     ?>	
 				</ul>
 					</div>
