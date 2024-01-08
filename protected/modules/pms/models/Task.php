@@ -2090,6 +2090,15 @@ class Task extends \app\components\TActiveRecord
                 $timeNow = $timeTaskEnd;
                 $timeTaken = 0;
             }
+            //fix end date less than start
+            if ($timeTaskStart > $timeTaskEnd) {
+                $dateTimeUpdated = strtotime('+1 days', strtotime($task->planned_start_date));
+
+                $task->planned_end_date = date('Y-m-d', $dateTimeUpdated);
+                $task->updateAttributes([
+                    'planned_end_date'
+                ]);
+            }
             $pendingTime = $task->estimated_time - $task->actual_time;
             $timeTaken += $pendingTime > 0 ? $pendingTime : 0;
             $nextdate = $task->planned_end_date;
