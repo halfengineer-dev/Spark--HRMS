@@ -108,3 +108,4 @@ use app\models\User;
 		</div>
 		<br>
 	</div>
+</div>

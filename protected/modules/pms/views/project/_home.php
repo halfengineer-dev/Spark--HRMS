@@ -87,18 +87,7 @@ use app\modules\videocall\models\Session;
     				</div>
 			</div>
 			<div class="col-md-6">
-				<div class="row">
-					<div class="col-md-12 text-end"><?php
-    $class_name = 'app\modules\videocall\widgets\VideoCall';
-    if (class_exists($class_name) && (User::hasRankGreaterThan(9000))) {
 
-        echo VideoCall::widget([
-            'model' => $model,
-            'type' => Session::TYPE_PROJECT
-        ]);
-    }
-    ?></div>
-				</div>
 			 
 		 <?php
 echo \app\components\TDetailView::widget([
@@ -180,23 +169,7 @@ echo \app\components\TDetailView::widget([
 		</div>
 		</div>
 		<div class="row">
-			<div class="col-md-6">
-				<div class="card-header">
-					<h4>Conclusion</h4>
-				</div>
-				<div class="card-body">
-                    <?php echo $model->conclusion; ?>
-                </div>
 
-				<hr />
-				<div class="card-header">
-					<h4>Description</h4>
-				</div>
-				<div class="card-body">
-                    <?php echo $model->description; ?> 
-                </div>
-
-			</div>
 			<div class="col-md-6 admin-comments">
 				<div class="activity-table">
 					<ul class="list-group">
@@ -218,6 +191,23 @@ echo \app\components\TDetailView::widget([
 				</ul>
 				</div>
 				<br /> <span><?=Html::a('Show More ... ', Url::toRoute(['/feed/project','id'=>$model->id]), ['class' => 'btn btn-success']);?></span>
+
+			</div>
+			<div class="col-md-6">
+				<div class="card-header">
+					<h4>Conclusion</h4>
+				</div>
+				<div class="card-body">
+                    <?php echo $model->conclusion; ?>
+                </div>
+
+				<hr />
+				<div class="card-header">
+					<h4>Description</h4>
+				</div>
+				<div class="card-body">
+                    <?php echo $model->description; ?> 
+                </div>
 
 			</div>
 		</div>
