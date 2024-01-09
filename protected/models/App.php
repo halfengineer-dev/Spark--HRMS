@@ -400,6 +400,12 @@ class App extends \app\components\TActiveRecord
     public function test()
     {
         $response = @get_headers($this->url);
+        if (is_null($response)) {
+            $this->state_id = self::STATE_INACTIVE;
+            $this->save();
+            self::log('Unable to connect : Testing done : ' . $this->url);
+            return;
+        }
         list ($http, $code, $status) = explode(' ', $response[0]);
         self::log($code . ' :Testing done : ' . $this->url);
         if (in_array($code, [
