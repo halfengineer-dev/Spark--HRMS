@@ -260,11 +260,16 @@ class Feedback extends \app\components\TActiveRecord
     public static function getManegerialAbilityOptions()
     {
         return [
-            0 => "Unsatisfactory",
-            3 => "Needs Improvement",
-            5 => "Satisfactory",
-            7 => "Commendable",
-            10 => "Outstanding"
+            0 => "Cannot Learn New Things",
+            1 => "Doesn't want to Learn",
+            2 => "Learn Less",
+            3 => "Sometime",
+            4 => "below Average",
+            5 => "Average",
+            6 => "Above Average",
+            8 => "Good Learner",
+            9 => "Fast Learner",
+            10 => "Best Learner"
         ];
     }
 
@@ -469,7 +474,7 @@ class Feedback extends \app\components\TActiveRecord
             'attitude' => Yii::t('app', 'Attitude'),
             'communication' => Yii::t('app', 'Communication'),
             'punctuality' => Yii::t('app', 'Punctuality'),
-            'manegerial_ability' => Yii::t('app', 'Manegerial Ability'),
+            'manegerial_ability' => Yii::t('app', 'Learning Ability'),
             'others' => Yii::t('app', 'Others'),
             'training_required' => Yii::t('app', 'Training Required'),
             'data' => Yii::t('app', 'Data'),
