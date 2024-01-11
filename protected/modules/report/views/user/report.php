@@ -150,6 +150,16 @@ echo TGridView::widget([
         [
             'header' => '<a> Users</a>',
             'value' => 'activeUsers'
+        ],
+        
+        [
+            'header' => '<a> DeletedUsers</a>',
+            'value' => 'deletedUsers'
+        ],
+        
+        [
+            'header' => '<a> NewUsers</a>',
+            'value' => 'newUsers'
         ]
     ]
 ]);

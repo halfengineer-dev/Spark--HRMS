@@ -82,6 +82,8 @@ class UserController extends TController
         foreach (array_keys($activeUsers) as $key) {
             $columns['time'] = $key;
             $columns['activeUsers'] = $activeUsers[$key];
+            $columns['newUsers'] = $users[$key];
+            $columns['deletedUsers'] = $deletedUsers[$key];
             $dataArray[$key] = $columns;
         }
         $dataProvider = new ArrayDataProvider([
