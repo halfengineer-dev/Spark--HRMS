@@ -140,11 +140,11 @@ $this->beginPage()?>
 							</span></li>
 							<li><span class="d-none d-xl-block"> <a
 									href="<?php  echo Url::toRoute(['/asset/intercom/list' ]); ?>"
-									title="Intercom"> <i class="fab fa-intercom f-16"></i> Intercom
+									title="Intercom"> <i class="fa fa-intercom f-16"></i> Intercom
 								</a>
 							</span> <span class="d-block d-xl-none"> <a
 									href="<?php  echo Url::toRoute(['/asset/intercom/list' ]); ?>"
-									title="Intercom"> <i class="fab fa-intercom f-16"></i></a>
+									title="Intercom"> <i class="fa fa-intercom f-16"></i></a>
 							</span></li>
 							<li><a
 								href="<?php
