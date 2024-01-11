@@ -88,8 +88,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .side-navigation li {
- display: block !important;
- width: 100%;
+    display: block !important;
+    width: 100%;
+    font-size: 13px;
+    font-weight: 500;
 }
 
 .panel-default {
@@ -133,8 +135,7 @@ textarea.form-control {
 	background-color: #fff !important;
 	border-radius: 0px;
 	list-style: outside none none;
-	margin-bottom: 0px !important;
-	padding: 8px 15px;
+	padding: 13px 15px 0;
 }
 
 .mt15 {
@@ -728,11 +729,13 @@ a.dropdown-toggle.user-drop {
 }
 
 .notification-menu>li {
- display: inline-block;
- position: relative;
- margin: 0 !important;
+    display: inline-block;
+    position: relative;
+    margin: 0 !important;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
 }
-
 .fadeInUp {
  -webkit-animation-name: fadeInUp;
  animation-name: fadeInUp;
@@ -891,7 +894,7 @@ a.dropdown-toggle.user-drop {
  max-height: 40vh;
 }
 
-.fa-th, .main-icon, .fa-bell {
+.notification-wrap .fa-th, .main-icon, .fa-bell {
  font-size: 18px !important;
 }
 
@@ -1242,9 +1245,6 @@ footer.sticky-footer {
  width: 100%;
 }
 
-.alert-wrapper .alert {
- margin: 0;
-}
 /***************
     form layout
 --------------*/
@@ -1252,7 +1252,10 @@ footer.sticky-footer {
  border: 1px solid #dfdfdf;
  box-shadow: none;
  border-radius: 0;
-}
+ height: 34px;
+ font-size: inherit;
+   }
+   
 
 .form-control:focus {
  box-shadow: none;
@@ -1809,8 +1812,9 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
 }
 
 .main_wrapper {
- background: #daecff;
- padding-bottom: 40px;
+    background: #daecff;
+    padding-bottom: 40px;
+    padding-top: 1px;
 }
 
 .green .symbol i {
@@ -2472,10 +2476,6 @@ div#team-grid-view ul li a {
  color: red;
 }
 
-.form-control {
- height: 34px;
-}
-
 .table-bordered thead th {
  white-space: nowrap;
 }
@@ -2764,7 +2764,7 @@ div#attendance-grid-view table td:last-child {
     margin-bottom: 10px;
 }
 
-.app, .right-notification .fa-check-circle, .fa-ticket {
+.app, .right-notification .fa-check-circle, .notification-wrap .fa-ticket {
  font-size: 20px !important;
 }
 .app-list ul {
@@ -3153,5 +3153,4 @@ select.form-control{
 
 #announcement a {
 	font-size: 14px;
-	font-weight: 600;
 }
