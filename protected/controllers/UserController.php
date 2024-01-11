@@ -279,7 +279,7 @@ class UserController extends TController
             $dataArray[] = $columns;
         }
 
-        return $this->render('userPerformance', [
+        return $this->renderPartial('summary', [
             'items' => $dataArray,
             'month' => $month,
             'user' => $user

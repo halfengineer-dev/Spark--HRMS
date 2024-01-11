@@ -114,10 +114,10 @@ if (is_null($model->profile)) {
                 </a>
                 <?php if (User::hasDepartment("HR")) { ?>
                 <div class="text-center p-2">
-                  <a
-							href="<?=Url::toRoute(['employee/profile/update-image','id' => $model->id])?>"
-							class="btn btn-info"> Upload Image </a>
-                </div>
+							<a
+								href="<?=Url::toRoute(['employee/profile/update-image','id' => $model->id])?>"
+								class="btn btn-info"> Upload Image </a>
+						</div>
                <?php }?>
                   <?php
                 echo \app\components\TDetailView::widget([
