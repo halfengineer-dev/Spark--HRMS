@@ -49,7 +49,7 @@ $this->beginBody()?>
       <!----------------- Header Start--------------------- -->
 	<header>
 
-  <nav class="navbar navbar-expand-md bg-white">
+  <nav class="navbar navbar-expand-lg bg-white res-header">
   <div class="container-fluid">
   <div class="logo"> <a class="navbar-brand" href="<?=Url::home();?>"><img
 						src="<?php

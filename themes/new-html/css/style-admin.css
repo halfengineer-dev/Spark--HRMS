@@ -431,7 +431,10 @@ ul.pagination {
  width: 16px;
  text-align: center;
 }
-
+.sidebar-open .side-navigation li .fa, .side-navigation li .ico {
+	margin-right: 16px;
+	width: 20px;
+}
 .side-navigation .child-list {
  display: none;
  margin: 0;
@@ -3152,3 +3155,86 @@ select.form-control{
 #announcement a {
 	font-size: 14px;
 }
+
+
+
+/*sidebar menu hover show */
+.side-navigation li {
+	cursor: pointer;
+}
+.sub-menu-list.nav-item.nav-hover:hover > a span, .sidebar-collapsed .side-navigation li.nav-hover > a span {
+	padding: 10px 15px !important;
+}
+.sub-menu-list.nav-item > a span ,.side-navigation > li > a:hover span {
+	padding-left: 0 !important;
+}
+.side-navigation li {
+	position: relative;
+}
+.nav.nav-stacked.side-navigation li.nav-hover a:hover span {
+	padding: 6px 15px;
+	top: 0 !important;
+}
+.side-navigation .menu-list.nav-item.active.nav-hover .child-list, .side-navigation .menu-list.nav-item.nav-hover:hover .child-list, .side-navigation .menu-list.nav-item:hover .child-list, .sub-menu-list.nav-item:hover > .child-list {
+	display: block !important;
+	position: absolute !important;
+	left: 100% !important;
+	top: 0 !important;
+	width: 100% !important;
+	z-index: 2 !important;
+	min-width: 200px !important;
+	padding-top: 6px;
+}
+body.sticky-header.sidebar-collapsed .side-navigation .menu-list.nav-item.nav-hover .child-list, body.sticky-header.sidebar-collapsed .side-navigation .menu-list.nav-item.nav-hover:hover .child-list, body.sticky-header.sidebar-collapsed .side-navigation .menu-list.nav-item:hover .child-list{
+	padding-top: 40px;
+}
+body.sticky-header.sidebar-collapsed .side-navigation li.sub-menu-list.nav-item.nav-hover ul{
+	top: 36px !important;
+}
+.side-navigation .menu-list.nav-item:hover .child-list > li > a {
+	padding: 6px 5px 6px 15px !important;
+}
+.sub-menu-list.nav-item:hover > .child-list .menu-list.nav-item:hover .child-list {
+	left: 94% !important;
+	top: 0px !important;
+}
+.nav.nav-stacked.side-navigation > li:last-child:hover > .child-list, 
+.nav.nav-stacked.side-navigation > li:nth-last-child(2):hover > .child-list, 
+.nav.nav-stacked.side-navigation > li:nth-last-child(3):hover > .child-list,
+.nav.nav-stacked.side-navigation > li:nth-last-child(4):hover > .child-list, 
+.nav.nav-stacked.side-navigation > li:nth-last-child(5):hover > .child-list,
+.nav.nav-stacked.side-navigation > li:nth-last-child(6):hover > .child-list {
+	bottom: 0% !important;
+	top: auto !important;
+}
+.nav.nav-stacked.side-navigation > li:last-child:hover > .child-list, 
+.nav.nav-stacked.side-navigation > li:nth-last-child(2):hover > .child-list, 
+.nav.nav-stacked.side-navigation > li:nth-last-child(3):hover > .child-list,
+.nav.nav-stacked.side-navigation > li:nth-last-child(4):hover > .child-list, 
+.nav.nav-stacked.side-navigation > li:nth-last-child(5):hover > .child-list,
+.nav.nav-stacked.side-navigation > li:nth-last-child(6):hover > .child-list {
+	padding-top:0 !important;
+	padding-bottom:40px !important;
+}
+.nav.nav-stacked.side-navigation > li:last-child:hover > a span, 
+.nav.nav-stacked.side-navigation > li:nth-last-child(2):hover > a span, 
+.nav.nav-stacked.side-navigation > li:nth-last-child(3):hover > a span,
+.nav.nav-stacked.side-navigation > li:nth-last-child(4):hover > a span, 
+.nav.nav-stacked.side-navigation > li:nth-last-child(5):hover > a span,
+.nav.nav-stacked.side-navigation > li:nth-last-child(6):hover > a span
+.side-navigation li:hover > a span {
+	top: -10px !important;
+}
+.side-navigation > li.menu-list > a {
+	pointer-events: none;
+}
+.sub-menu-list.nav-item:hover > .child-list li a {
+	padding-left: 20px !important;
+}
+.sub-menu-list.nav-item.nav-hover ul.child-list li .child-list {
+	padding-top: 0 !important;
+}
+.sidebar-collapsed .side-navigation li a span {
+	min-width: 200px;
+}
+/*sidebar menu hover show end*/

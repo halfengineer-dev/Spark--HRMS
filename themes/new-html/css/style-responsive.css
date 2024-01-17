@@ -4,90 +4,218 @@
 		width: 50% !important;
 	}
 }
-@media screen and (min-width: 1024px) and (max-width: 1200px)
-{
+
+@media screen and (min-width: 1024px) and (max-width: 1200px) {
 	.search-form form input[type="text"] {
-    width: 100px;
-}
-#timer-run {
-   
-    max-width: 160px;
-    min-width: 150px;
-}
-}
-@media screen and (min-width: 767px) and (max-width: 1024px)
-{
+		width: 100px;
+	}
+
 	#timer-run {
-   
-    max-width: 130px;
-    min-width: 130px;
+
+		max-width: 160px;
+		min-width: 150px;
+	}
 }
+
+@media screen and (min-width: 767px) and (max-width: 1024px) {
+	#timer-run {
+
+		max-width: 130px;
+		min-width: 130px;
+	}
 }
+
 @media screen and (max-width: 1024px) {
-	.search-form form input[type="text"]
-		{
-			width: 50px;
-		}
-		.search-form form input[type="text"]:focus {
-			width: 100px;
-			
-		}
+
+
+	.search-form form input[type="text"] {
+		width: 50px;
+	}
+
+	.search-form form input[type="text"]:focus {
+		width: 100px;
+
+	}
+
 	body {
 		position: relative;
 	}
+
 	.body-content {
-    overflow-x: hidden;
-    overflow-y: scroll;
+		overflow-x: hidden;
+		overflow-y: scroll;
 	}
-   .sidebar-left {
+
+	.sidebar-left {
 		display: none;
 	}
+
 	.body-content {
 		margin-left: 0;
 		width: 100%;
 	}
+
 	.sidebar-collapsed .sidebar-left {
 		display: none;
 	}
+
 	.sidebar-collapsed .body-content {
 		margin-left: 0;
 	}
+
 	.sidebar-collapsed .header-section {
 		margin-left: 0;
 	}
+
 	.sidebar-open section {
 		overflow-x: hidden;
 	}
+
 	.sidebar-open .sidebar-left {
 		display: block;
+		width: 50px !important;
 	}
+	.side-navigation > li > a span ,.side-navigation > li > a:after{
+		display: none !important;
+	}
+	.side-navigation li:hover > a span {
+		display: block !important;
+		position: absolute;
+		left: 50px;
+		z-index: 3;
+		width: 200px;
+		padding: 10px 15px !important;
+		top: 0;
+		background: #252e44;
+	}
+	.side-navigation .sub-menu-list:hover > a > span {
+		padding-left: 15px !important;
+	}
+	.side-navigation li:hover > ul.child-list {
+		padding-top: 30px !important;
+	}
+
 	.sidebar-open .body-content {
-		margin-left: 240px;
+		margin-left: 200px;
 	}
+
 	.sticky-header .header-section {
-		left: 0;
+		left: 0 !important;
 	}
-	.sticky-header.sidebar-open .header-section {
-		left: 240px;
+
+	.sidebar-open .body-content {
+		margin-left: 52px;
 	}
+
 	.sticky-header .right-notification {
 		margin-right: 0px;
 	}
-		.sticky-sidebar {
+
+	.sticky-sidebar {
 		position: absolute;
 	}
 }
+
 @media screen and (max-width: 767px) {
-	.dropdown-apps,.row.dropdown-apps-list::before {
+	/*sidebarresponsive*/
+	.sidebar-left {
+		width: 50px;
+	}
+
+	.sidebar-open .body-content {
+		margin-left: 50px;
+	}
+
+	.sticky-header.sidebar-open .header-section {
+		left: 50px;
+	}
+
+	.side-navigation .menu-list.nav-item.active.nav-hover .child-list,
+	.side-navigation .menu-list.nav-item.nav-hover:hover .child-list,
+	.side-navigation .menu-list.nav-item:hover .child-list,
+	.sub-menu-list.nav-item:hover>.child-list {
+		min-width: 200px;
+		padding-top: 30px;
+	}
+
+	.side-navigation>li {
+		position: relative;
+	}
+
+	.side-navigation>li.menu-list>a::after,
+	.side-navigation>li.sub-menu-list>a::after {
+		display: none;
+	}
+	.side-navigation .child-list > li > a{
+		padding-left:20px !important;
+	}
+	.side-navigation>li>a>span {
+		display: none;
+	}
+	.sub-menu-list.nav-item:hover > .child-list .menu-list.nav-item:hover .child-list {
+		padding-top: 0;
+		top: 0px !important;
+	}
+	.side-navigation>li>a:hover span {
+		display: block;
+		position: absolute;
+		left: 65px;
+		top: 10px;
+		z-index: 2;
+	}
+
+	.sticky-header .header-section {
+		z-index: 1;
+	}
+	.logo.d-xl-none.d-block {
+		display: none !important;
+	}
+	.nav.nav-stacked.side-navigation li:hover > a span {
+		display: block !important;
+		position: absolute;
+		left: 50px;
+		background: #252e44;
+		z-index: 3;
+		top: 0px;
+		padding: 7px;
+		min-width: 200px;
+		padding-left: 20px;
+	}
+	/*sidebar responsive*/
+
+
+	#company-select-form .form-control {
+		padding-left: 5px;
+	}
+	#company-select-form {
+		max-width: 80px;
+	}
+	#timer-run {
+		max-width: 100px;
+		min-width: 100px;
+	}
+	.left-data a {
+		padding: 0 35px 0px 2px !important;
+	}
+	.search-form form input[type="text"] {
+		padding-left: 20px;
+		background: #fff url(../img/search-icon.png) no-repeat 0px center;
+	}
+	.search-form form input[type="text"] {
+		width: 40px;
+	}
+
+	.dropdown-apps,
+	.row.dropdown-apps-list::before {
 		left: 0;
 		right: unset;
 	}
-	.sticky-header .body-content
-	{
+
+	.sticky-header .body-content {
 		padding-top: 120px;
 	}
-	.right-notification
-	{
+
+	.right-notification {
 		float: left !important;
 		clear: both;
 	}
@@ -95,65 +223,97 @@
 	ul.btn-group.list-inline {
 		position: relative !important;
 	}
+
 	.search-content {
 		position: relative;
 	}
+
 	.search-content input {
 		background: #fff;
 	}
+
 	.sidebar-left .search-content {
 		display: block;
 	}
-	.breadcrumb-wrapper, .search-content {
+
+	.breadcrumb-wrapper,
+	.search-content {
 		display: none;
 	}
+	.sticky-header .sidebar-left {
+		top: 125px;
+	}
 }
+
 @media screen and (max-width: 480px) {
-	.user-drop 
-	{
+	.user-drop {
 		font-size: 12px !important;
 	}
 }
+
 @media only screen and (max-width: 479px) {
+	.sub-menu-list.nav-item:hover > .child-list .menu-list.nav-item:hover .child-list {
+		padding-top: 0;
+		top: 0px !important;
+		position: relative !important;
+		left: 0 !important;
+		margin: 0 !important;
+	}
+	.sidebar-divider {
+		border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+		padding-bottom: 0;
+		margin-bottom: 0;
+	}
 	.state-information {
 		display: inline-block;
 		margin-top: 20px;
 		position: static;
 		width: 100%;
 	}
+
 	.state-information .state-graph {
 		float: left;
 		margin-left: 0;
 		margin-right: 30px;
 		text-align: center;
 	}
+
 	.notification-menu li:nth-child(2) .dropdown-menu {
 		margin-right: 0px !important;
 	}
+
 	.notification-menu .dropdown-title {
 		min-width: 265px;
 		padding: 0;
 	}
+
 	.login-social-link a.facebook {
 		margin-right: 20px;
 	}
+
 	.notification-menu .info-number {
 		padding: 0px 10px;
 	}
 }
+
 @media screen and (max-width: 360px) {
 	.notification-menu li:first-child .dropdown-menu {
 		margin-right: -90px;
 	}
+
 	.notification-menu li:nth-child(2) .dropdown-menu {
 		margin-right: -45px;
 	}
+
 	.notification-menu li:nth-child(3) .dropdown-menu {
 		margin-right: 0px;
 	}
+
 	.nav-tabs.nav-justified.nav-profile>li {
 		float: none;
 		display: block;
 		width: auto;
 	}
 }
+
+

@@ -1,4 +1,4 @@
-<?php
+ <?php
 use app\assets\AppAsset;
 use app\components\FlashMessage;
 use app\components\TActiveForm;
