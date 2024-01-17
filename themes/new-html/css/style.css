@@ -573,11 +573,13 @@
 	  background-size: 28%;
 	  background-position: left top 40px;
   }
-  
+  @media screen and (max-width:991px){
+	ul.nav.navbar-nav li {
+		padding: 10px 0px;
+		}	
+  }
   @media screen and (max-width:767px) {
-	  ul.nav.navbar-nav li {
-	  padding: 10px 0px;
-	  }	
+	
 	  .login-box
 	  {
 		  padding:15px !important;
@@ -1304,7 +1306,9 @@
 	position: absolute;
 	left: 150px;
   }
-
+  .logo{
+	position: unset;
+  }
   .innerdiv {
     background: #1fae6624;
     border-radius: 10px;
@@ -1375,6 +1379,11 @@
 	border-color: #1fae66;
 	outline: 0;
 	box-shadow: rgb(31 174 102 / 10%) 0px 2px 5px 0px, rgba(0, 0, 0, 0.05) 0px -1px 1px 0px;
+  }
+  .toggle-password{
+	position: absolute;
+    top: 50px;
+    right: 25px;
   }
   footer a:hover{
 	color: #20cb75;

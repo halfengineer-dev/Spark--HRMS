@@ -12,3 +12,67 @@
     margin-bottom: 30px;
     max-width: 100%;
 }
+@media only screen and (max-width:1199px){
+    .title{
+        font-size: 26px; 
+    }
+}
+@media only screen and (max-width:991px){
+    .vediobox {
+        width: 100%;
+        height: 330px;
+        margin-top: 30px;
+    }
+    .inner-content .title{
+        display: none;
+    }
+    .icon-align{
+        width:80px;
+        height: 80px;
+        min-width:80px;
+    }
+    .content-bottom i{
+        width: 70px;
+        height: 70px;
+        line-height: 70px;
+    }
+}
+  
+@media screen and (max-width:767px) {
+    .title {
+        font-size: 25px;
+    }
+    .login_wrapper {
+        padding: 100px 0 20px;
+    }
+    .right-cont >h4 {
+        font-size: 18px;
+        margin: 0px 0;
+    }
+    .content-bottom i{
+        width: 70px;
+        height: 70px;
+        line-height: 70px;
+    }
+    .content-bottom p.style{
+        margin-bottom: 0;
+    }
+    .vediobox{
+        margin-top: 20px;
+    }
+}
+@media screen and (max-width:575px){
+    .icon-align{
+        width: 70px;
+        height: 70px;
+        min-width: 70px;
+    }
+    .content-bottom i{
+        width: 60px;
+        height: 60px;
+        line-height: 60px;
+    }
+    .forgot-password a,.field-loginform-rememberme{
+        font-size: 14px;
+    }
+}
