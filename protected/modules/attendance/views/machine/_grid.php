@@ -34,13 +34,13 @@ use app\components\MassAction;
             'ip_address',
             // 'message',
             'unique_id',
-            /*  [
+            [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ],*/
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

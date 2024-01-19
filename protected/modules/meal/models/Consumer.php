@@ -17,6 +17,7 @@ use app\models\User;
 use yii\helpers\ArrayHelper;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Record as AttendanceRecord;
+use app\modules\attendance\models\Machine;
 
 /**
  * This is the model class for table "tbl_meal_consumer".
@@ -445,7 +446,7 @@ class Consumer extends \app\components\TActiveRecord
             'record_id' => $record->id,
             'state_id' => Consumer::STATE_IN
         ])->one();
-        if ($model == null && $event->machine_event_id == 3) {
+        if ($model == null && $event->isCafeteria()) {
             $model = new Consumer();
             $model->record_id = $record->id;
             $model->user_id = $event->user_id;
