@@ -244,7 +244,7 @@ class Task extends \app\components\TActiveRecord
     {
         return $this->hasOne(Milestone::className(), [
             'id' => 'milestone_id'
-        ])->cache();
+        ]);
     }
 
     public function getDuplicateOptions()
