@@ -20,6 +20,7 @@ use app\modules\attendance\models\Record;
 use app\modules\meal\models\Record as MealRecord;
 use app\modules\meal\models\search\Consumer;
 use yii\caching\TagDependency;
+use yii\helpers\Url;
 
 /**
  * UserController implements the API actions for User model.
@@ -169,7 +170,7 @@ class EventController extends ApiTxController
             'action' => $this->action->id,
             'status' => '400'
         ];
-        $gate = Machine::findActive()->cache()
+        $gate = Machine::findActive()
             ->andWhere([
             'ip_address' => \yii::$app->request->userIP
         ])
@@ -179,11 +180,11 @@ class EventController extends ApiTxController
         ])->one();
         if ($gate) {
             $response['data'] = $gate->asJson();
-            $response['cafeteria_mode'] = ($gate->id == 3 && $record && $record->state_id != MealRecord::STATE_COMPLETED) ? true : false;
-            $response['url'] = \Yii::$app->urlManager->createAbsoluteUrl([
+            $response['cafeteria_mode'] = ($gate->type_id == Machine::TYPE_CAFETERIA && $record && $record->state_id != MealRecord::STATE_COMPLETED) ? true : false;
+            $response['url'] = Url::toRoute([
                 '/meal/default/machine',
                 'id' => ($record) ? $record->id : null
-            ]);
+            ], true);
             $response['status'] = '200';
         } else {
             $response['msg'] = 'Gate is temporarily closed.';

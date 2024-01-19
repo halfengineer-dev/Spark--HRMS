@@ -14,31 +14,32 @@ use app\models\User;
 
     <?php
     $form = TActiveForm::begin([
-      'id' => 'machine-form',
-        'options'=>[
-          'class'=>'row'
-           ]
+        'id' => 'machine-form',
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
-?>
+    ?>
 <div class="col-md-12">
     <?php
-   echo $form->errorSummary($model);
- ?>
+    echo $form->errorSummary($model);
+    ?>
 </div>
-<div class="col-md-6">
+	<div class="col-md-6">
     <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
  <?php echo $form->field($model, 'gate_no')->textInput() ?>
 <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => '']) ?>
  <?php echo $form->field($model, 'ip_address')->textInput(['maxlength' => 255]) ?>
 </div>
-<div class="col-md-6">
+	<div class="col-md-6">
   <?php echo $form->field($model, 'message')->textInput(['maxlength' => 255]) ?>
  <?php echo $form->field($model, 'unique_id')->textInput(['maxlength' => 255]); ?>
+           <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
       
 <?php if(User::isAdmin()){?>   <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
    <?php }?>    
 </div>
-<div class="form-group text-end col-md-12">
+	<div class="form-group text-end col-md-12">
  <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'machine-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
     </div>
 

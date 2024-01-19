@@ -50,13 +50,18 @@ class Machine extends \app\components\TActiveRecord
             'id' => 'company_id'
         ]);
     }
-
+    const TYPE_GATE = 0;
+    
+    const TYPE_DOOR = 1;
+    
+    const TYPE_CAFETERIA = 2;
+    
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "GATE",
+            "DOOR",
+            "CAFETERIA"
         ];
     }
 
