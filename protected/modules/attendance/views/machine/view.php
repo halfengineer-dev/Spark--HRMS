@@ -46,7 +46,10 @@ echo \app\components\TDetailView::widget([
             'ip_address',
             'message',
             'unique_id',
-            
+            [
+                'attribute' => 'type_id',
+                'value' => $model->getType(),
+            ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
