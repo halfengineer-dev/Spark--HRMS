@@ -219,6 +219,38 @@ class Profile extends \app\components\TActiveRecord
         ])->cache(10);
     }
 
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_BANNED,
+                self::STATE_DELETED
+            ],
+            self::STATE_BANNED => [
+                self::STATE_ACTIVE,
+                self::STATE_INACTIVE
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE
+            ]
+        ];
+    }
+
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
+    }
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -1245,7 +1277,7 @@ class Profile extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        if (\Yii::$app instanceof yii\web\Application && ! User::hasAccess(1000, 'HR')) {
+        if (\Yii::$app instanceof \yii\web\Application && ! User::hasAccess(1000, 'HR')) {
             return false;
         }
 

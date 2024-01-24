@@ -27,6 +27,7 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\modules\pms\models\Task;
 use app\modules\qa\models\Request;
+use app\components\helpers\TArrayHelper;
 
 /**
  * TeamController implements the CRUD actions for Team model.
@@ -88,7 +89,8 @@ class TeamController extends TController
                             'user-status',
                             'todo',
                             'send',
-                            'optimize'
+                            'optimize',
+                            'optimize-all'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -273,7 +275,7 @@ class TeamController extends TController
 
         $total_time = $workTimeQuery->sum('estimated_time') - $workTimeQuery->sum('actual_time');
         $total_time += $requestQuery->sum('estimated_time') - $requestQuery->sum('actual_time');
-        $this->updateMenuItems($searchModel);
+        $this->updateMenuItems();
         return $this->render('todo', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
@@ -584,6 +586,47 @@ class TeamController extends TController
         ]);
     }
 
+    public function actionOptimizeAll()
+    {
+        $searchModel = new UserSearchModel();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->andWhere([
+            'u.state_id' => User::STATE_ACTIVE
+        ]);
+        $dataProvider->query->joinWith('department as d');
+
+        // techincal Team Work
+        if (! User::isAdmin()) {
+            if (Yii::$app->user->identity->department->type_id == 0) {
+
+                $dataProvider->query->andWhere([
+                    'd.type_id' => 0
+                ]);
+            } else {
+                $dataProvider->query->andWhere([
+                    'd.type_id' => Yii::$app->user->identity->type_id
+                ]);
+            }
+        }
+
+        $dataProvider->query->joinWith('role as r');
+        $dataProvider->query->andWhere([
+            'not in',
+            'r.rank_id',
+            [
+                1,
+                100000
+            ]
+        ]);
+        foreach ($dataProvider->query->each() as $user) {
+
+            Task::optimiseMyTasksAll($user);
+        }
+        return $this->redirect([
+            'team/todo-all'
+        ]);
+    }
+
     /**
      * Finds the Team model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -723,17 +766,15 @@ class TeamController extends TController
                         ]
                         // 'visible' => User::isAdmin ()
                     ];
-
+                    $this->menu['optimize'] = [
+                        'label' => '<span class="glyphicon glyphicon-cog"></span>',
+                        'title' => Yii::t('app', 'Optimize All'),
+                        'url' => TArrayHelper::merge([
+                            'optimize-all'
+                        ], Yii::$app->requestedParams)
+                    ];
                     if ($model != null) {
-                        $this->menu['optimize'] = [
-                            'label' => '<span class="glyphicon glyphicon-cog"></span>',
-                            'title' => Yii::t('app', 'Optimize'),
-                            'url' => [
-                                'optimize',
-                                'user' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
-                        ];
+
                         $this->menu['clone'] = array(
                             'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
