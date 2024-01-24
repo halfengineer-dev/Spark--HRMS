@@ -1310,7 +1310,7 @@
 	position: unset;
   }
   .innerdiv {
-    background: #1fae6624;
+    background: #eff7ff;
     border-radius: 10px;
     box-shadow: 0px 0px 5px rgba(0,0,0,0.2);
 }
@@ -1361,9 +1361,10 @@
 	  line-height: 50px;
   }
   .btn-theme:hover {
-	color: #1fae66;
-	background-color: transparent;
-  }
+    color: #1fae66;
+    background-color: transparent;
+    border: 1px solid #1fae66;
+}
   
   .login-form .form-control {
 	height: 50px;
@@ -1416,8 +1417,9 @@
   .login-form label {
 	  margin-bottom: 0.2rem;
   }
-  
-  
+  .object-cover {
+	object-fit: cover;
+}
   @media screen and (max-width:767px) {
 	  .title {
 		  font-size: 25px;
