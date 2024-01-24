@@ -141,10 +141,8 @@ if (Yii::$app->session->hasFlash('success')) :
 						<h2 class="title mb-4">
 							<span class="wel-title">Welcome To</span> ProMIS.ONE</h2>
 							<div class="vediobox">
-							<video width="100%" height="100%"  controls autoplay>
-								<source src="<?php echo $this->theme->getUrl('img/loginvedio.mp4')?>" type="video/mp4">
-								<source src="<?php echo $this->theme->getUrl('img/loginvedio.mp4')?>" type="video/ogg">
-							</video>
+								<img src="<?php echo $this->theme->getUrl('img/promis_img.png')?>" alt="" class="w-100 h-100 object-cover">
+						
 						</div>
 					</div>
 					<div class="image"></div>
