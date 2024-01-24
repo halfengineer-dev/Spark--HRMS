@@ -82,13 +82,31 @@ class AccessCard extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_DELETED
+            ], 
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE
+            ]
         ];
+    }
+    
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
     }
 
     public static function getTypeOptions()

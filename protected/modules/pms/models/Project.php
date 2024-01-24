@@ -287,8 +287,7 @@ class Project extends \app\components\TActiveRecord
         return self::listData(Platform::find()->joinWith('project as p')
             ->andWhere([
             'p.project_id' => $this->id
-        ])
-            ->all());
+        ])->all());
     }
 
     public function getProjectPlatformsList()

@@ -125,17 +125,48 @@ class Relieve extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_SUBMITTED => "Submitted",
-            self::STATE_REJECTED => "Rejected",
-            self::STATE_ACCEPTED => "Accepted",
-            self::STATE_CANCELLED => "Cancelled",
-            self::STATE_EXIT => "Exit",
-            self::STATE_UNDERCLEARANCE => "UnderClearance",
-            self::STATE_NOTICE_PERIOD => "In Notice Period"
+            self::STATE_SUBMITTED => [
+                self::STATE_ACCEPTED,
+                self::STATE_REJECTED
+            ],
+            self::STATE_ACCEPTED => [
+                self::STATE_EXIT,
+                self::STATE_CANCELLED,
+                self::STATE_NOTICE_PERIOD,
+                self::STATE_UNDERCLEARANCE
+            ],
+            self::STATE_EXIT => [
+                self::STATE_CANCELLED
+            ],
+            self::STATE_CANCELLED => [
+                self::STATE_REJECTED
+            ],
+            self::STATE_REJECTED => [
+                self::STATE_CANCELLED
+            ],
+            self::STATE_UNDERCLEARANCE => [
+                self::STATE_EXIT,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_NOTICE_PERIOD => [
+                self::STATE_UNDERCLEARANCE,
+                self::STATE_EXIT,
+                self::STATE_CANCELLED
+            ]
         ];
+    }
+
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
     }
 
     public function beforeValidate()
