@@ -166,13 +166,15 @@ class TimerController extends TController
             'task_id' => $id,
             'state_id' => Timer::STATE_START
         ])->one();
-
+        self::warning('Timer : ' . $timer);
+        
         if ($timer != null) {
             $timer->calculateWorkTime();
             $timer->save();
             $timer->task->updateActualTime();
 
             if ($timer->task->hasTimerOverRun()) {
+                self::warning('Timer stopped: hasTimerOverRun');
                 $timer->stopTimer();
             } else {
                 $response['status'] = 'OK';

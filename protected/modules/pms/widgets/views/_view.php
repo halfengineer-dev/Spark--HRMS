@@ -59,7 +59,7 @@ function update()
 	 	           	 }
              }
      });
-	setTimeout(function(){update();},(5*60*1000));
+	setTimeout(function(){update();},(5*60*1000));//5 minutes
 }
 
 function start($bool)
