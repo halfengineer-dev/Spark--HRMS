@@ -175,9 +175,10 @@ class TimerController extends TConsoleController
                 $inStatus = $roaster->is_on_site;
             }
             self::log($timer->createdBy . ' :inStatus  :' . $inStatus);
-            
-            if (!$inStatus) {
+
+            if (! $inStatus) {
                 $timer->stopTimer();
+                $timer->updateHistory('stopped When Out');
                 self::log($timer->createdBy . ' :stopTimer  :' . $timer);
             }
         }
