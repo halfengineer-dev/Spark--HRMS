@@ -174,8 +174,9 @@ class TimerController extends TConsoleController
                 $roaster = $timer->createdBy->profile->getCurrentRoaster();
                 $inStatus = $roaster->is_on_site;
             }
-
-            if ($inStatus) {
+            self::log($timer->createdBy . ' :inStatus  :' . $inStatus);
+            
+            if (!$inStatus) {
                 $timer->stopTimer();
                 self::log($timer->createdBy . ' :stopTimer  :' . $timer);
             }
