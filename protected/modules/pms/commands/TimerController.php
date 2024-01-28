@@ -167,7 +167,15 @@ class TimerController extends TConsoleController
         $query->orderBy('t.id ASC');
 
         foreach ($query->each() as $timer) {
-            if (! $timer->createdBy->getCurrentlyStatus(true)) {
+
+            $inStatus = $timer->createdBy->getCurrentlyStatus(true);
+
+            if (! $inStatus) {
+                $roaster = $this->profile->getCurrentRoaster();
+                $inStatus = $roaster->is_on_site;
+            }
+
+            if ($inStatus) {
                 $timer->stopTimer();
                 self::log($timer->createdBy . ' :stopTimer  :' . $timer);
             }
