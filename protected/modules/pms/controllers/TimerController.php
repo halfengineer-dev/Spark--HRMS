@@ -178,6 +178,7 @@ class TimerController extends TController
                 $response['status'] = 'OK';
             }
         }
+        self::warning('Timer response: ' . $response['status']);
         return $response;
     }
 
