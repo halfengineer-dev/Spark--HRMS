@@ -44,7 +44,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Daily Status'), '//user-status/pending', 'list-alt', User::isUser()),
                 self::addMenu(Yii::t('app', 'TODO'), '//pms/team/my-todo', 'pencil', User::isUser()),
                 self::addMenu(Yii::t('app', 'Vehicles'), '//employee/vehicle/my', 'car', User::isUser()),
-                self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/my', 'calendar-o', User::isUser()),
+                self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/my', 'calendar', User::isUser()),
                 self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request/pending', 'calendar', User::isUser()),
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', User::isUser()),
                 self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/ticket/my', 'ticket', User::isUser()),
@@ -59,10 +59,10 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'All Pending Project Status'), '//pms/project-status/pending-team-status', 'check-square', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Team Claims'), '//hris/claim/claims', 'check', User::hasRankGreaterThan(10000)),
                 self::addMenu(Yii::t('app', 'Managed Tasks'), '//pms/task/managed-tasks', 'th', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square-o', User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Team Timers'), '//pms/report/timer', 'clock-o', User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Team User Status'), '//pms/team/user-status', 'check-square', User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Team Timers'), '//pms/report/timer', 'clock', User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Team Monthly Feedback'), '///review/feedback/team-monthly-review', 'flag', User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-o', User::isUser())
+                self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar', User::isUser())
             ]),
             'Manage' => self::addMenu(Yii::t('app', 'Manage'), '#', 'tasks', (User::hasAccess(5000, 'HR') || User::hasAccess(5000, 'Finance')), [
                 self::addMenu(Yii::t('app', 'Users'), '//user', 'user', User::hasAccess(5000, 'HR') || User::hasAccess(5000, 'Finance')),
@@ -103,13 +103,13 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Departments'), '//department', 'building', User::hasAccess(5000, 'HR')),
                 self::addMenu(Yii::t('app', 'Skills'), '//skill/type/index', 'graduation-cap', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/project-type/index', 'th', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Tasks'), '//pms/task-type/index', 'tumblr-square', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'newspaper-o', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Polls'), '//poll/type/index', 'ioxhost', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Tasks'), '//pms/task-type/index', 'tasks', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Blog'), '//blog/category/index', 'newspaper', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Polls'), '//poll/type/index', 'square-poll-vertical', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Features'), '//feature/type/index', 'briefcase', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Awards'), '//employee/award-type/index', 'user', User::hasDepartment("HR") || User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Expenses'), '//finance/expense-type', 'briefcase', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Income'), '//finance/income-type', 'money', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Income'), '//finance/income-type', 'money-bill', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Assets'), '//asset/type/index', 'bars', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'QA'), '//qa/type', 'question', User::hasRole('Employee')),
                 self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor-type', 'question', User::isAdmin()),
@@ -119,8 +119,8 @@ trait SidebarMenu
             'Communications' => self::addMenu(Yii::t('app', 'Communications'), '#', 'tasks', User::hasAccess(9000), [
                 self::addModule('calling'),
                 self::adddivider(),
-                self::addMenu(Yii::t('app', 'Videocall'), '#', 'file-text-o', User::hasAccess(9000), [
-                    self::addMenu(Yii::t('app', 'Home'), '//videocalle', 'file-text-o', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Videocall'), '#', 'file-text', User::hasAccess(9000), [
+                    self::addMenu(Yii::t('app', 'Home'), '//videocalle', 'file-text', User::hasRankGreaterThan(9000)),
                     self::addMenu(Yii::t('app', 'Server'), '/videocall/server', 'hourglass-end', User::hasRankGreaterThan(9000)),
                     self::addMenu(Yii::t('app', 'Session'), '/videocall/session', 'hourglass-end', User::hasRankGreaterThan(9000))
                 ]),
@@ -153,12 +153,12 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Project Rooms'), '//pms/project-room', 'th', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Client-Feedbacks'), '//pms/client-feedback', 'th', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Clients'), '//pms/client', 'user', User::hasRankGreaterThan(10000)),
-                self::addMenu(Yii::t('app', 'Invoices'), '//pms/invoice', 'money', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Invoices'), '//pms/invoice', 'money-bill', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Commits'), '//gitlab/commit', 'lock', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/index', 'calendar-o', (User::hasRankGreaterThan(9000))),
+                self::addMenu(Yii::t('app', 'Release Sheet'), '/pms/release-sheet-item/index', 'calendar', (User::hasRankGreaterThan(9000))),
                 self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'history', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Calendar'), '//pms/calendar', 'calendar', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money ', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money-bill', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Templates'), '//pms/template', 'list', User::hasRankGreaterThan(9000))
             ]);
         }
@@ -168,17 +168,17 @@ trait SidebarMenu
             self::addMenu(Yii::t('app', 'Hold Report'), '//pms/report/hold', 'book', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Inhouse Report'), '//pms/report/' . Client::INHOUSE, 'table', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Missing Payments Report'), '//pms/report/missing', 'server', User::hasRankGreaterThan(9000)),
-            self::addMenu(Yii::t('app', 'Performance Report'), '//pms/report/performance', 'file-text-o', User::hasRankGreaterThan(10000)),
-            self::addMenu(Yii::t('app', 'Project Status Report'), '//pms/report/effort', 'file-text-o', User::hasRankGreaterThan(10000)),
-            self::addMenu(Yii::t('app', 'Team Timers'), '//pms/report/timer', 'clock-o', User::hasRankGreaterThan(1000)),
-            self::addMenu(Yii::t('app', 'PC Team'), '//pms/report/pc', 'group', User::hasRankGreaterThan(10000)),
-            self::addMenu(Yii::t('app', 'QA Team'), '//pms/report/qa', 'group', User::hasRankGreaterThan(5000)),
+            self::addMenu(Yii::t('app', 'Performance Report'), '//pms/report/performance', 'file-text', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'Project Status Report'), '//pms/report/effort', 'file-text', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'Team Timers'), '//pms/report/timer', 'clock', User::hasRankGreaterThan(1000)),
+            self::addMenu(Yii::t('app', 'PC Team'), '//pms/report/pc', 'users', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'QA Team'), '//pms/report/qa', 'users', User::hasRankGreaterThan(5000)),
             self::addMenu(Yii::t('app', 'Work Summary'), '//pms/report/work', 'briefcase', User::hasRankGreaterThan(9000)),
             self::addMenu(Yii::t('app', 'Missing Work'), '//pms/report/missing-work', 'th-list', User::isUser()),
             self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'align-justify', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'balance-scale', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Missing Invoices'), '//pms/report/missing-invoices', 'money', User::hasRankGreaterThan(10000)),
-            self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'Missing Invoices'), '//pms/report/missing-invoices', 'money-bill', User::hasRankGreaterThan(10000)),
+            self::addMenu(Yii::t('app', 'Invoices'), '//pms/report/invoice', 'money-bill', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'history', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Test Requests'), '//qa/report', 'outdent', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Projects'), '//pms/report/project', 'file', User::isAdmin()),
@@ -212,7 +212,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Users Pending For Confirmation'), '//employee/profile/user-confirmation', 'users', User::hasDepartment("HR") || User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Gratuity'), '//employee/gratuity ', 'users', User::hasDepartment("Finance") || User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
 
-                self::addMenu(Yii::t('app', 'User Clearance'), '#', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
+                self::addMenu(Yii::t('app', 'User Clearance'), '#', 'check-square', User::hasDepartment("HR") && User::hasRankGreaterThan(1000), [
                     self::addMenu(Yii::t('app', 'User Exits'), '//employee/relieve', 'users', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                     self::addMenu(Yii::t('app', 'UnderClearance'), '//employee/relieve/underclearance', 'folder-open', User::hasDepartment("HR") && User::hasRankGreaterThan(5000))
                 ]),
@@ -222,31 +222,31 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Designations'), '//employee/designation', 'user-plus', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Vehicles'), '//employee/vehicle', 'car', User::hasDepartment("HR") || User::isAdmin()),
                 self::addMenu(Yii::t('app', 'WFH Requests'), '//hris/wfh-request', 'th-list', User::hasRankGreaterThan(5000)),
-                self::addMenu(Yii::t('app', 'Roasters'), '//employee/roaster', 'file-text-o', User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Roasters'), '//employee/roaster', 'file-text', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Warnings'), '//employee/warning', 'warning', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'User HealthCards'), '//employee/health-card', 'briefcase', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Polls'), '//poll/post/index/', 'key', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Templates'), '//employee/template', 'envelope', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Announcements'), '//announcement/post', 'bullhorn', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
-                self::addMenu(Yii::t('app', 'Calendar'), '//hris/calendar', 'calendar-plus-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Calendar'), '//hris/calendar', 'calendar-plus', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                 self::addMenu(Yii::t('app', 'Benefits'), '//hris/benefit', 'plus-square', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Benefits'), '//hris/benefit/active', 'plus-square', User::hasRankGreaterThan(100) && ! User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Claims'), '//hris/claim', 'check', ! User::isGuest()),
-                self::addMenu(Yii::t('app', 'Insurance Users'), '//employee/package/insurance-users', 'money', User::hasAccess(1000, 'HR')),
-                self::addMenu(Yii::t('app', 'Fine'), '//hris/fine', 'circle-thin', ! User::isGuest()),
+                self::addMenu(Yii::t('app', 'Insurance Users'), '//employee/package/insurance-users', 'money-bill', User::hasAccess(1000, 'HR')),
+                self::addMenu(Yii::t('app', 'Fine'), '//hris/fine', 'circle-dot', ! User::isGuest()),
                 self::addMenu(Yii::t('app', 'Categories'), '//announcement/category', 'list-ul', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Policies'), '//policy', 'trophy', ! User::isGuest()),
                 self::addMenu(Yii::t('app', 'Processes'), '//policy/process', 'trophy', ! User::isGuest()),
                 self::addMenu(Yii::t('app', 'Settings'), '//employee/default/settings', 'cog', ! User::isGuest()),
                 self::adddivider(User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Status'), '#', 'check-square-o', User::hasDepartment("HR"), [
-                    self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
-                    self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Status'), '#', 'check-square', User::hasDepartment("HR"), [
+                    self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/', 'check-square', User::hasDepartment("HR") && User::hasRankGreaterThan(5000)),
+                    self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                     self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::hasDepartment("HR") && User::hasRankGreaterThan(1000))
                 ]),
                 self::adddivider(User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Bond Users'), '#', 'file-text-o', User::hasDepartment("HR"), [
-                    self::addMenu(Yii::t('app', 'Active Bond Users'), '//employee/bond/active', 'file-text-o', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
+                self::addMenu(Yii::t('app', 'Bond Users'), '#', 'file-text', User::hasDepartment("HR"), [
+                    self::addMenu(Yii::t('app', 'Active Bond Users'), '//employee/bond/active', 'file-text', User::hasDepartment("HR") && User::hasRankGreaterThan(1000)),
                     self::addMenu(Yii::t('app', 'Expired Bond Users'), '//employee/bond/expired', 'hourglass-end', User::hasDepartment("HR") && User::hasRankGreaterThan(1000))
                 ]),
                 self::adddivider(User::hasDepartment("HR")),
@@ -263,18 +263,18 @@ trait SidebarMenu
                 self::adddivider(User::hasRankGreaterThan('1000')),
                 self::addModule('review'),
                 self::adddivider(User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Attendance'), '#', 'clock-o ', User::hasDepartment("HR"), [
+                self::addMenu(Yii::t('app', 'Attendance'), '#', 'clock', User::hasDepartment("HR"), [
                     self::addMenu(Yii::t('app', 'Home'), '//attendance/', 'home', User::hasDepartment("HR")),
                     self::addMenu(Yii::t('app', 'Access-Cards'), '//attendance/access-card', 'id-card', User::hasDepartment("HR")),
-                    self::addMenu(Yii::t('app', 'Events'), '//attendance/event', 'calendar-check-o', User::hasDepartment("HR")),
-                    self::addMenu(Yii::t('app', 'Holidays'), '//attendance/holiday', 'calendar-minus-o', User::hasDepartment("HR")),
+                    self::addMenu(Yii::t('app', 'Events'), '//attendance/event', 'calendar-check', User::hasDepartment("HR")),
+                    self::addMenu(Yii::t('app', 'Holidays'), '//attendance/holiday', 'calendar-minus', User::hasDepartment("HR")),
                     self::addMenu(Yii::t('app', 'Records'), '//attendance/record', 'file', User::hasDepartment("HR")),
                     self::addMenu(\Yii::t('app', 'Machines'), '//attendance/machine', 'industry', User::isAdmin()),
-                    self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-minus-o', User::hasDepartment("HR")),
+                    self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-minus', User::hasDepartment("HR")),
                     self::addMenu(\Yii::t('app', 'Absent Reports'), '//attendance/record/absent-report', 'bars', User::hasDepartment("HR")),
                     self::addMenu(\Yii::t('app', 'Attendance Report'), '//attendance/record/attendance-report', 'bars', User::hasDepartment("HR")),
                     self::addMenu(\Yii::t('app', 'Updation Reports'), '//attendance/record/updation-report', 'list-ul', User::hasDepartment("HR")),
-                    self::addMenu(\Yii::t('app', 'Calendar'), '//attendance/calendar', 'calendar-times-o', User::hasDepartment("HR")),
+                    self::addMenu(\Yii::t('app', 'Calendar'), '//attendance/calendar', 'calendar-times', User::hasDepartment("HR")),
                     self::addMenu(Yii::t('app', 'Settings'), '//attendance/default/settings', 'cog', ! User::isGuest())
                 ]),
                 self::adddivider(User::hasDepartment("HR")),
@@ -288,7 +288,7 @@ trait SidebarMenu
         $nav_left[] = self::adddivider(User::isUser());
         $nav_left['content-management'] = self::addMenu(Yii::t('app', 'Content Management'), '#', 'tasks', User::isUser(), [
             self::addMenu(Yii::t('app', 'Pages'), '//page/index/', 'tasks', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Blog'), '//blog/post', 'newspaper-o', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Blog'), '//blog/post', 'newspaper', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Features'), '//feature/', 'tasks', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Sitemap'), '//sitemap/', 'sitemap', User::isAdmin()),
             self::addModule('seo', User::hasAccess(5000, 'HR')),
@@ -302,39 +302,39 @@ trait SidebarMenu
         $nav_left[] = self::addModule('training');
 
         if (yii::$app->hasModule('skill')) {
-            $nav_left['skill'] = self::addMenu(\Yii::t('app', 'Skills'), '#', 'key ', User::isUser(), [
-                self::addMenu(\Yii::t('app', 'Home'), '//skill', 'lock', User::isAdmin()),
-                self::addMenu(\Yii::t('app', 'Type'), '/skill/type/index', 'lock', User::isUser()),
-                self::addMenu(\Yii::t('app', 'Skill'), '/skill/index', 'lock', User::isUser())
+            $nav_left['skill'] = self::addMenu(\Yii::t('app', 'Skills'), '#', 'graduation-cap ', User::isUser(), [
+                self::addMenu(\Yii::t('app', 'Home'), '//skill', 'home', User::isAdmin()),
+                self::addMenu(\Yii::t('app', 'Type'), '/skill/type/index', 'file', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Skill'), '/skill/index', 'graduation-cap ', User::isUser())
             ]);
         }
         $nav_left[] = self::adddivider(User::isUser());
         if (yii::$app->hasModule('target')) {
-            $nav_left['target'] = self::addMenu(\Yii::t('app', 'Targets'), '#', 'key ', User::hasRankGreaterThan(9000), [
+            $nav_left['target'] = self::addMenu(\Yii::t('app', 'Targets'), '#', 'bullseye ', User::hasRankGreaterThan(9000), [
                 self::addMenu(\Yii::t('app', 'Home'), '//target', 'tachometer', User::hasRankGreaterThan(10000)),
                 self::addMenu(\Yii::t('app', 'Users'), '//target/user', 'tasks', User::hasRankGreaterThan(9000)),
-                self::addMenu(\Yii::t('app', 'Types'), '//target/type', 'envelope-o', User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Types'), '//target/type', 'envelope', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Goals'), '//target/goal', 'tasks', User::hasRankGreaterThan(9000)),
-                self::addMenu(\Yii::t('app', 'Records'), '//target/record', 'money', User::hasRankGreaterThan(9000)),
+                self::addMenu(\Yii::t('app', 'Records'), '//target/record', 'money-bill', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Summary'), '//target/report/summary', 'tasks', User::hasRankGreaterThan(9000)),
                 self::addMenu(\Yii::t('app', 'Month-wise Summary'), '//target/report/monthly-summary', 'tasks', User::hasRankGreaterThan(9000))
             ]);
         }
         $nav_left[] = self::adddivider(User::hasRankGreaterThan(9000));
         if (yii::$app->hasModule('finance')) {
-            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money ', (User::hasDepartment("Finance")) || User::hasAccess(5000, 'HR'), [
+            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money-bill ', (User::hasDepartment("Finance")) || User::hasAccess(5000, 'HR'), [
                 self::addMenu(Yii::t('app', 'Home'), '//finance', 'home', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Bank Summary'), '//finance/bank-summary', 'bank', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'columns', User::hasDepartment("Finance")),
-                self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'money', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'money-bill', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Expenses'), '//finance/expense', 'life-ring', User::hasDepartment("Finance")),
-                self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'money', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money', User::isAdmin() || User::hasDepartment("Finance")),
-                self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building-o', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'money-bill', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money-bill', User::isAdmin() || User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Inventory'), '//inventory', 'list-alt', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Inventory Types'), '//inventory/type', 'list-alt', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Inventory Items'), '//inventory/item', 'list-alt', User::hasDepartment("Finance")),
-                self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money ', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money-bill', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Claims'), '//hris/claim', 'check', ! User::isGuest()),
                 self::addModule('payroll'),
                 self::addModule('paypal'),
