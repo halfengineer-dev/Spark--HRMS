@@ -3156,13 +3156,12 @@ select.form-control{
 	font-size: 14px;
 }
 
-
-
 /*sidebar menu hover show */
 .side-navigation li {
 	cursor: pointer;
 }
-.sub-menu-list.nav-item.nav-hover:hover > a span, .sidebar-collapsed .side-navigation li.nav-hover > a span {
+
+ .sidebar-collapsed .side-navigation li.nav-hover > a span {
 	padding: 10px 15px !important;
 }
 .sub-menu-list.nav-item > a span ,.side-navigation > li > a:hover span {

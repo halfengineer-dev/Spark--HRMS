@@ -28,10 +28,10 @@ class Module extends TModule
 
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Vaccinations'), '#', 'key ', User::hasDepartment("HR"), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//vaccination', 'lock', User::hasDepartment("HR")),
-            TController::addMenu(\Yii::t('app', 'Records'), '//vaccination/record', 'lock', User::hasDepartment("HR")),
-            TController::addMenu(\Yii::t('app', 'Pending Records'), '//vaccination/record/record-report', 'lock', User::hasDepartment("HR")),
+        return TController::addMenu(\Yii::t('app', 'Vaccinations'), '#', 'crutch ', User::hasDepartment("HR"), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//vaccination', 'home', User::hasDepartment("HR")),
+            TController::addMenu(\Yii::t('app', 'Records'), '//vaccination/record', 'notes-medical', User::hasDepartment("HR")),
+            TController::addMenu(\Yii::t('app', 'Pending Records'), '//vaccination/record/record-report', 'book-medical', User::hasDepartment("HR")),
             
         ]);
     }
