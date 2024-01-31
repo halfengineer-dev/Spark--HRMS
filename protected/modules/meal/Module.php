@@ -28,11 +28,11 @@ class Module extends TModule
 
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Meals'), '#', 'key ',true, [
+        return TController::addMenu(\Yii::t('app', 'Meals'), '#', 'bowl-food ',true, [
             TController::addMenu(\Yii::t('app', 'Home'), '//meal', 'home', User::hasDepartment("HR") || User::hasDepartment("Trainings")),
-            TController::addMenu(\Yii::t('app', 'Records'), '//meal/record', 'lock', User::hasDepartment("HR") || User::hasDepartment("Trainings")),
-            TController::addMenu(\Yii::t('app', 'Consumers'), '//meal/consumer', 'lock', User::hasDepartment("HR") || User::hasDepartment("Trainings")),
-            TController::addMenu(\Yii::t('app', 'Feedbacks'), '//meal/feedback', 'lock',true),
+            TController::addMenu(\Yii::t('app', 'Records'), '//meal/record', 'file', User::hasDepartment("HR") || User::hasDepartment("Trainings")),
+            TController::addMenu(\Yii::t('app', 'Consumers'), '//meal/consumer', 'users', User::hasDepartment("HR") || User::hasDepartment("Trainings")),
+            TController::addMenu(\Yii::t('app', 'Feedbacks'), '//meal/feedback', 'comments',true),
         ]);
     }
     

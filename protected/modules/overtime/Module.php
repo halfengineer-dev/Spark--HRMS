@@ -28,10 +28,10 @@ class Module extends TModule
     // public $defaultRoute = 'overtime';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Overtime'), '#', 'key ', User::hasRankGreaterThan(100), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//overtime', 'lock', User::hasRankGreaterThan(10000)),
-            TController::addMenu(\Yii::t('app', 'Records'), '//overtime/record', 'lock', User::hasRankGreaterThan(100)),
-            TController::addMenu(\Yii::t('app', 'Employees'), '//overtime/employee', 'lock', User::hasRankGreaterThan(10000))
+        return TController::addMenu(\Yii::t('app', 'Overtime'), '#', 'stopwatch ', User::hasRankGreaterThan(100), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//overtime', 'home', User::hasRankGreaterThan(10000)),
+            TController::addMenu(\Yii::t('app', 'Records'), '//overtime/record', 'file', User::hasRankGreaterThan(100)),
+            TController::addMenu(\Yii::t('app', 'Employees'), '//overtime/employee', 'users', User::hasRankGreaterThan(10000))
         ]);
     }
 
