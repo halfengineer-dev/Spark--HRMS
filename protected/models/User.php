@@ -2937,7 +2937,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $event = $query->one();
 
         if ($boolInOut) {
-            return User::isAdmin() || ($event && ($event->type_id == Event::TYPE_IN));
+            return $event && ($event->type_id == Event::TYPE_IN);
         }
 
         $status = "Unknown";
