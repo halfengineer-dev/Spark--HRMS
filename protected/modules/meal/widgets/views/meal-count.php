@@ -29,7 +29,7 @@ use yii\helpers\Url;
 	padding-left: 2px;
 }
 </style>
-<div class="pull-left">
+<div class="float-start">
 
 
 	<span id="timer-run" class="d-flex meal-count  text-center">

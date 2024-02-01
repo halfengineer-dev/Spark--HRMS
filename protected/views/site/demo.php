@@ -59,7 +59,7 @@
 								<a class="btn btn-theme" href="#"> View Demo</a>
 								<br><br>
 								<div claass="row">
-									<div class="col-sm-6 text-left">
+									<div class="col-sm-6 text-start">
 										<h5>
 											<b> User Name: </b> admin
 										</h5>
