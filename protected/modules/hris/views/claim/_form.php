@@ -98,7 +98,7 @@ echo $form->field($model, 'for_date')->widget(yii\jui\DatePicker::class, [
 		<div class="card task-conclusion">
 			<h3>Guidelines:</h3>
 			<div class="card-body">
-				<ul class="pl-0">
+				<ul class="ps-0">
 					<li>Mention title of the claim.</li>
 					<li>Mention description of the claim.</li>
 					<li>Select benefit.</li>

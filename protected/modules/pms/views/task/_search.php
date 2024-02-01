@@ -5,7 +5,7 @@ use yii\helpers\Url;
 <div class="row ">
 	<div class="col-12">
 
-		<div class="pl-5 mb-2 mic-info">
+		<div class="ps-5 mb-2 mic-info">
 		<div class="row">
 		<div class="col-md-12">
 		<div class="d-flex align-items-center">

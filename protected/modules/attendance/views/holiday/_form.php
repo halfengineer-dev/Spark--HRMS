@@ -54,7 +54,7 @@ echo $form->field($model, 'day')->widget(yii\jui\DatePicker::class, [
 		<div class="card task-conclusion">
 			<h3>Guidelines:</h3>
 			<div class="card-body">
-				<ul class="pl-0">
+				<ul class="ps-0">
 					<li>Mention day when the holiday occurs..</li>
 					<li>Mention title of holiday..</li>
 					<li>Mention whether the office is working or not..</li>

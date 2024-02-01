@@ -27,7 +27,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	<div class="card">
 		<div class="card-body">
 			<div class="page-head">
-				<h1 class="pull-left"><?php echo Yii::t('app','Helpdesk');?> </h1>
+				<h1 class="float-start"><?php echo Yii::t('app','Helpdesk');?> </h1>
 			</div>
 			<div class="text-end">
         		<?php if(User::isAdmin()){?> <?php echo Html::a('',Url::toRoute(['type/add']),['class'=>'fa fa-plus btn-warning btn mb-20','id'=>"bulk_delete_session-grid"])?>

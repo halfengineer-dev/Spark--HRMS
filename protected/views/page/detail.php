@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = $model->title;
 			<div class="alert-wrapper">
 	<?php if(Yii::$app->session->hasFlash('success')) {?>
 	<div style="margin-top: 18px;" class="alert alert-success fade in">
-					<a title="close" aria-label="close" data-dismiss="alert"
+					<a title="close" aria-label="close" data-bs-dismiss="alert"
 						class="close" href="#"></a> <strong>Success!</strong> <?php echo Yii::$app->session->getFlash('success');?>
 	</div>
 	<?php }?>
