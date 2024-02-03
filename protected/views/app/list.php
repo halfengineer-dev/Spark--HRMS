@@ -1,6 +1,7 @@
 <?php
 use app\components\grid\TGridView;
 use yii\widgets\Pjax;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\App */
@@ -36,12 +37,18 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             [
                 'attribute' => 'title',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
-                    return $data->linkify();
+                    return Html::a($data->title, $data->url);
                 }
             ],
-
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
             'description:html'
         ]
     ]);
