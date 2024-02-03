@@ -34,13 +34,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
-            [
-                'attribute' => 'title',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return Html::a($data->title, $data->url);
-                }
-            ],
+            'title',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -49,6 +43,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                     return $data->getStateBadge();
                 }
             ],
+            'url:url',
             'description:html'
         ]
     ]);
