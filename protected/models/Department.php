@@ -114,7 +114,7 @@ class Department extends \app\components\TActiveRecord
         return [
             self::TYPE_TECHNICAL => "Technical",
             self::TYPE_PARTNERS => "Partner",
-            self::TYPE_MARKETTING => "Marketting",
+            self::TYPE_MARKETTING => "Marketing",
             self::TYPE_HR_AND_ADMIN => "Hr & Admin"
         ];
     }
