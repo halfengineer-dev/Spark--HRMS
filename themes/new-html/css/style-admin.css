@@ -70,10 +70,6 @@ h1, h2, h3, h4, h5, h6 {
  border: 0 !important
 }
 
-.fade:not(.show) {
- opacity: 1;
-}
-
 .mb-10 {
  margin-bottom: 10px;
 }
@@ -811,10 +807,6 @@ a.dropdown-toggle.user-drop {
  color: #fff;
  background-color: #17a2b8 !important;
 }
-.btn-info{
-	background-color: #17a2b8 !important;
-	border-color: #17a2b8 !important;
-}
 .bg-success, .bg-success:hover, .bg-success:focus {
  color: #fff;
  background-color: #53d192 !important;
@@ -1398,7 +1390,7 @@ pre {
  margin-left: 3px;
 }
 
-.input-group-btn>.btn.btn-primary, .btn-primary, .btn-primary.disabled,
+.input-group-btn>.btn.btn-primary, .btn-primary.disabled,
  .btn-primary[disabled], .btn-primary.disabled.active, .btn-primary.active[disabled]
  {
  background-color: #24ACE2;
@@ -1445,7 +1437,7 @@ pre {
  padding: 0px 0px 0px 0px;
 }
 
-.input-group-btn>.btn.btn-primary, .btn-primary, .btn-primary.disabled,
+.input-group-btn>.btn.btn-primary, .btn-primary.disabled,
  .btn-primary[disabled], .btn-primary.disabled.active, .btn-primary.active[disabled]
  {
  background-color: rgb(33, 203, 117);
@@ -1942,14 +1934,6 @@ input[type="file"], input[type="text"], input[type="password"], input[type="date
  padding: 10px 15px;
  line-height: 24px;
 }
-
-.input-group-btn>.btn.btn-primary, .btn-primary, .btn-primary.disabled,
- .btn-primary[disabled], .btn-primary.disabled.active, .btn-primary.active[disabled], .bg-success
- {
- background-color: #1fae66 !important;
- border-color: #1fae66 !important;
-}
-
 .ui-widget-header {
  border: none;
  background: #f1f1f1;
@@ -3055,23 +3039,10 @@ div#attendance-grid-view table td:last-child {
 	margin-top: 10px;
 		display: block;
 }
-
-.card.card-profile-img .justify-content-center {
-	justify-content: left !important;
-}
-
 .card.card-profile-img {
 	position: relative;
 }
-.card.card-profile-img #image-capture {
-	position: absolute;
-	left: 216px;
-	bottom: -29px;
-}
 
-.image_area label {
-	width: 300px;
-}
 .selectable {
     user-select: none;
 }
@@ -3237,3 +3208,7 @@ body.sticky-header.sidebar-collapsed .side-navigation li.sub-menu-list.nav-item.
 	min-width: 200px;
 }
 /*sidebar menu hover show end*/
+
+#image-capture {
+    font-size: 16px;
+}
