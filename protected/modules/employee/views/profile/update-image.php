@@ -40,15 +40,15 @@ echo \app\components\PageHeader::widget([
 			<div class="row">
 				<div class="col-md-4">
 					<div class="card card-profile-img">
-						<div class="col-md-12">
+					
             	<?= ProfileImage::widget(['model' =>$model,'uploadUrl' => ['/employee/profile/image-upload']]) ?>
             	<?= ProfileImage::widget(['model' =>$model,'uploadUrl' => ['/employee/profile/image-upload'],'isWebCam' => true]) ?>
          	    </div>
-					</div>
+					
 
 				</div>
 				<div class="col-md-8">
-					<h4 class="ms-5">Guidelines</h4>
+					<h4 class="ms-4">Guidelines</h4>
 					<ol>
 						<li class="py-2">Photograph must be a recent passport style colour
 							picture.</li>
