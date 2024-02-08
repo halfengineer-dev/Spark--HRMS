@@ -48,7 +48,7 @@ class TimerWidget extends TBaseWidget
         }
 
         $work_time = \Yii::$app->formatter->asHours($this->model->actual_time, '%02d:%02d');
-        $class = ($this->model->actual_time > $this->model->estimated_time) ? 'btn btn-danger' : 'btn btn-primary';
+        $class = ($this->model->actual_time > $this->model->estimated_time) ? 'btn btn-danger' : 'btn btn-success';
 
         return $this->render('_view', [
             'model' => $this->model,
