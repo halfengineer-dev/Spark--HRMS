@@ -24,7 +24,7 @@ if (User::hasDepartment('HR') || User::isAdmin()) {
         'user-status/verify-status',
         'id' => Yii::$app->request->get('id')
     ]), [
-        'class' => 'btn btn-primary'
+        'class' => 'btn btn-success'
     ]);
 }
 ?>
