@@ -106,7 +106,9 @@ class ProjectController extends TConsoleController
             'state_id',
             [
                 Project::STATE_DEV,
-                Project::STATE_MAINTANCE
+                Project::STATE_MAINTANCE,
+                Project::STATE_HOLD,
+                Project::STATE_PLAN
             ]
         ])->orderBy('id DESC');
 
@@ -117,8 +119,13 @@ class ProjectController extends TConsoleController
                 $project->manager_id = Project::getCurrentUser();
                 $project->save();
             }
-            $deleted = $project->deleteZeroHoursMembers();
-            self::log($project . '  ==> team deleted : ' . $deleted);
+            if ($project->state_id == Project::STATE_HOLD) {
+
+                $project->holdProgressTasks();
+            } else {
+                $deleted = $project->deleteZeroHoursMembers();
+                self::log($project . '  ==> team deleted : ' . $deleted);
+            }
         }
     }
 
