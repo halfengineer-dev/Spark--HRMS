@@ -3441,3 +3441,9 @@
  #image-capture {
  	font-size: 16px;
  }
+#search-form .field-task-title {
+	position: relative;
+}
+.fa-search{
+	position: inherit;
+}

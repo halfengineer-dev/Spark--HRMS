@@ -182,7 +182,7 @@ trait SidebarMenu
             self::addMenu(Yii::t('app', 'Milestones'), '//pms/report/milestone', 'history', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Test Requests'), '//qa/report', 'outdent', User::hasRankGreaterThan(10000)),
             self::addMenu(Yii::t('app', 'Projects'), '//pms/report/project', 'file', User::isAdmin()),
-            self::addMenu(Yii::t('app', 'Expenses'), '//finance/report', 'money', User::isAdmin()),
+            self::addMenu(Yii::t('app', 'Expenses'), '//finance/report', 'money-bill', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Employees'), '//report/user/report', 'users', User::isAdmin()),
             self::addMenu(Yii::t('app', 'WFH Report'), '//report/user/wfh', 'users', User::isAdmin()),
             self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::isAdmin()),
@@ -345,7 +345,7 @@ trait SidebarMenu
 
         $nav_left[] = self::addModule('fileshare');
 
-        $nav_left[] = self::addModule('asset');
+        $nav_left[] = self::addModule('asset',User::hasDepartment("IT"));
 
         $nav_left[] = self::addMenu(Yii::t('app', 'Apps'), '//app', 'list', User::hasAccess(1000, 'IT'));
 
