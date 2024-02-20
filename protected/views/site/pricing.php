@@ -32,7 +32,7 @@
                         </div>
                         <div class="sh-pricing-content">
                            <div class="sh-pricing-icon">
-                              <i class="fa fa-money"></i>
+                              <i class="fa fa-money-bill"></i>
                            </div>
                            <div class="sh-pricing-content-item">
                               <i class=""></i> <span class="sh-pricing-amount">10 </span>
@@ -81,7 +81,7 @@
                         </div>
                         <div class="sh-pricing-content">
                            <div class="sh-pricing-icon">
-                              <i class="fa fa-money"></i>
+                              <i class="fa fa-money-bill"></i>
                            </div>
                            <div class="sh-pricing-content-item">
                               <i class=""></i> <span class="sh-pricing-amount">100 </span>
@@ -130,7 +130,7 @@
                         </div>
                         <div class="sh-pricing-content">
                            <div class="sh-pricing-icon">
-                              <i class="fa fa-money "></i>
+                              <i class="fa fa-money-bill "></i>
                            </div>
                            <div class="sh-pricing-content-item">
                               <i class=""></i> <span class="sh-pricing-amount">1000 </span>
@@ -178,7 +178,7 @@
                         </div>
                         <div class="sh-pricing-content">
                            <div class="sh-pricing-icon">
-                              <i class="fa fa-money"></i>
+                              <i class="fa fa-money-bill"></i>
                            </div>
                            <div class="sh-pricing-content-item">
                               <i class=""></i> <span class="sh-pricing-amount">Unlimited </span>
