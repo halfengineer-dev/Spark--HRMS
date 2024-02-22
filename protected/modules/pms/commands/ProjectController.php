@@ -92,6 +92,10 @@ class ProjectController extends TConsoleController
             $projectStatus->save();
         }
     }
+    /**
+     * Auto update team of project.
+     * @return number
+     */
 
     public function actionTeam()
     {

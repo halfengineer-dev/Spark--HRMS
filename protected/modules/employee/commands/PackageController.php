@@ -44,7 +44,7 @@ class PackageController extends TConsoleController
         if ($m === null) {
             $m = \Yii::$app->settings->insurance_cost_per_card;
             if ($m == 0) {
-                $m = 400; // default
+                $m = 500; // default
                 \Yii::$app->settings->insurance_cost_per_card = $m;
             }
         }

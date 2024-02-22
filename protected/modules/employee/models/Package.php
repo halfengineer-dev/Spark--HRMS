@@ -829,7 +829,7 @@ class Package extends \app\components\TActiveRecord
     {
         parent::loadDefaultValues($skipIfSet);
         $this->meal_benefits = 2000;
-        $this->insurance = 400;
+        $this->insurance = 500;
         $this->pt = 200;
         $this->state_id = Package::STATE_INACTIVE;
         return $this;
