@@ -734,12 +734,12 @@ class InvoiceController extends TController
                             ]
                         );
                         $this->menu['transaction'] = array(
-                            'label' => '<span class="fa fa-money"></span> Transaction',
+                            'label' => '<span class="fa fa-money-bill"></span> Transaction',
                             'title' => Yii::t('app', 'Transaction'),
                             'url' => $model->getUrl('transaction')
                         );
                         $this->menu['pay'] = array(
-                            'label' => '<span class="fa fa-money"></span> Pay',
+                            'label' => '<span class="fa fa-money-bill"></span> Pay',
                             'title' => Yii::t('app', 'Pay'),
                             'url' => $model->getUrl('pay')
                         );
