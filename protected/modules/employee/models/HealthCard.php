@@ -13,6 +13,7 @@ namespace app\modules\employee\models;
 
 use app\models\User;
 use Yii;
+use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_employee_health_card".
@@ -440,14 +441,15 @@ class HealthCard extends \app\components\TActiveRecord
         $gender = 0;
         $address = 0;
         $sum = 0;
-        foreach ($rows as $key => $value) {
-            if ($value[0] === '') {
-                continue;
-            }
 
+        $value = $rows[0];
+        array_shift($rows);
+        if ($value) {
+            self::log('HEADER : ' . VarDumper::dumpAsString($value));
             if (empty($user_id)) {
                 $user_id = array_search('MEMBERID_EMPID', $value);
             }
+
             if (empty($uhid)) {
                 $uhid = array_search('UHID', $value);
             }
@@ -484,9 +486,13 @@ class HealthCard extends \app\components\TActiveRecord
             if (empty($sum)) {
                 $sum = array_search('SUM_INSURED', $value);
             }
-            if ($key == 0) {
+        }
+        foreach ($rows as $value) {
+            self::log('DATA : ' . VarDumper::dumpAsString($value));
+            if ($value[0] === '') {
                 continue;
             }
+
             $existing = self::find()->where([
                 'card' => $value[$uhid]
             ])->one();
@@ -496,7 +502,7 @@ class HealthCard extends \app\components\TActiveRecord
             $health_card = new self();
             $health_card->card = $value[$uhid];
             $health_card->company = 'ICICI Lombard Health Care';
-            $health_card->expiring_on = date('Y-m-d H:i:s', strtotime($value[$expiring_on]));
+            $health_card->expiring_on = date('Y-m-d', strtotime($value[$expiring_on]));
             $health_card->employee_id = $value[$user_id];
             $health_card->relation = $value[$relation];
             $health_card->type_id = 0;
@@ -505,9 +511,11 @@ class HealthCard extends \app\components\TActiveRecord
             $health_card->description = 'Grade: ' . $value[$grade] . '<br>' . 'DOJ: ' . date('Y-m-d H:i:s', strtotime($value[$doj])) . '<br>' . 'Age: ' . $value[$age] . '<br>';
             $health_card->description .= 'DOB: ' . date('Y-m-d H:i:s', strtotime($value[$dob])) . '<br>' . 'Gender: ' . $value[$gender] . '<br>' . 'Address: ' . $value[$address] . '<br>' . 'Sum Insured: ' . $value[$sum] . '<br>';
             if (! $health_card->save()) {
+                self::log('error : ' . VarDumper::dumpAsString($health_card));
                 return false;
             }
         }
+
         return true;
     }
 }
