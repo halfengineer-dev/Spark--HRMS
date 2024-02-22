@@ -252,7 +252,7 @@ class HealthCardController extends TController
                     $csvFilePath = $filename;
                 }
                 $rows = [];
-                if (! $import->hasErrors && ($handle = fopen($csvFilePath, "r")) !== FALSE) {
+                if (! $import->hasErrors() && ($handle = fopen($csvFilePath, "r")) !== FALSE) {
                     $rows = HealthCard::csvToArray($handle);
                     fclose($handle);
                     @unlink($filename);
