@@ -20,7 +20,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Import');
 <div class="wrapper">
 	<div class="card">
 		<div class="resume-import page-head">
-			<h1>Upload file</h1>
+			<h1>Insurance File Import</h1>
 		</div>
 	</div>
 	<div class="content-section clearfix card">
@@ -33,12 +33,20 @@ $form = TActiveForm::begin([
     ]
 ]);
 ?>
-        <div class="col-md-6 offset-md-3">
+        <div class="col-md-6 offset-md-2">
             <?php // echo $form->errorSummary($import)?>
             <?=$form->field($import, 'file')->fileInput()->label('File')?>
             <?=Html::submitButton ( 'Import', [ 'class' => 'btn  btn-success','name' =>'Import button'] )?>
         </div>
-			
+			 <div class="col-md-4 mt-4">
+			<h5>Instuctions</h5>
+			<ul>
+			<li>Upload the csv file format.
+			</li>
+			<li>Make sure employee IDs must be correct.
+			</li>
+			</ul>
+			 </div>
 
 		<?php TActiveForm::end ()?>
 </div>
