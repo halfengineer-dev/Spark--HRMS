@@ -829,10 +829,20 @@ class Package extends \app\components\TActiveRecord
     {
         parent::loadDefaultValues($skipIfSet);
         $this->meal_benefits = 2000;
-        $this->insurance = 500;
+        $this->insurance = self::syncInsuranceAmount();
         $this->pt = 200;
         $this->state_id = Package::STATE_INACTIVE;
         return $this;
+    }
+
+    public static function syncInsuranceAmount()
+    {
+        $m = \Yii::$app->settings->insurance_cost_per_card;
+        if ($m == 0) {
+            $m = 500; // default
+            \Yii::$app->settings->insurance_cost_per_card = $m;
+        }
+        return $m;
     }
 
     /**
