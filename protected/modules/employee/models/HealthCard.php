@@ -426,7 +426,7 @@ class HealthCard extends \app\components\TActiveRecord
         return $rows;
     }
 
-    public function import($rows)
+    public static function import($rows, $import)
     {
         $user_id = 0;
         $uhid = 0;
@@ -445,7 +445,7 @@ class HealthCard extends \app\components\TActiveRecord
         $value = $rows[0];
         array_shift($rows);
         if ($value) {
-            self::log('HEADER : ' . VarDumper::dumpAsString($value));
+            self::log('HEADER : ' . VarDumper::dumpAsString($value, 2));
             if (empty($user_id)) {
                 $user_id = array_search('MEMBERID_EMPID', $value);
             }
@@ -488,7 +488,7 @@ class HealthCard extends \app\components\TActiveRecord
             }
         }
         foreach ($rows as $value) {
-            self::log('DATA : ' . VarDumper::dumpAsString($value));
+            self::log('DATA : ' . VarDumper::dumpAsString($value, 2));
             if ($value[0] === '') {
                 continue;
             }
@@ -512,6 +512,7 @@ class HealthCard extends \app\components\TActiveRecord
             $health_card->description .= 'DOB: ' . date('Y-m-d H:i:s', strtotime($value[$dob])) . '<br>' . 'Gender: ' . $value[$gender] . '<br>' . 'Address: ' . $value[$address] . '<br>' . 'Sum Insured: ' . $value[$sum] . '<br>';
             if (! $health_card->save()) {
                 self::log('error : ' . VarDumper::dumpAsString($health_card));
+                $import->addError('file', $health_card->getErrorsString());
                 return false;
             }
         }

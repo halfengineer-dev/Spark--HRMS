@@ -27,6 +27,7 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\UploadedFile;
+use app\components\helpers\TFileHelper;
 
 /**
  * HealthCardController implements the CRUD actions for HealthCard model.
@@ -229,10 +230,7 @@ class HealthCardController extends TController
 
     public function actionImport()
     {
-        // set_time_limit(3000);
-        // ini_set('memory_limit', '-1');
         $import = new ImportForm();
-        $model = new HealthCard();
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $import->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -243,59 +241,37 @@ class HealthCardController extends TController
             $uploaded_file = UploadedFile::getInstance($import, "file");
 
             if ($uploaded_file != null) {
-                $filename = UPLOAD_PATH . basename($uploaded_file->name);
+                $filename = TFileHelper::getTempDirectory() . '/' . basename($uploaded_file->name) . '.pdf';
 
-                $dir = dirname($filename);
-                if (! is_dir($dir)) {
-                    @mkdir($dir, FILE_MODE, true);
-                }
                 $uploaded_file->saveAs($filename);
 
                 // read
-                if ($uploaded_file->extension == 'xlsx') {
-                    $reader = new Xlsx();
-                } else if ($uploaded_file->extension == 'xls') {
-                    $reader = new Xls();
+                if ($uploaded_file->extension != 'csv') {
+                    $import->addError('file', 'Invalid file format.Only CSV supported');
                 } else {
                     $csvFilePath = $filename;
                 }
-
-                if (! empty($reader)) {
-                    $spreadsheet = $reader->load($filename);
-
-                    $loadedSheetNames = $spreadsheet->getSheetNames();
-
-                    $writer = new Csv($spreadsheet);
-
-                    if (! empty($loadedSheetNames))
-                        foreach ($loadedSheetNames as $sheetIndex => $loadedSheetName) {
-                            $writer->setSheetIndex($sheetIndex);
-                            $csvFilePath = $filename . '.csv';
-                            $writer->save($csvFilePath);
-                        }
-                }
-                if (($handle = fopen($csvFilePath, "r")) !== FALSE) {
+                $rows = [];
+                if (! $import->hasErrors && ($handle = fopen($csvFilePath, "r")) !== FALSE) {
                     $rows = HealthCard::csvToArray($handle);
+                    fclose($handle);
+                    @unlink($filename);
                 }
-                if (count($rows) == 1) {
-                    $import->addError('file', 'Invalid file format.');
-                    return $this->render('import', [
-                        'model' => $model,
-                        'import' => $import
-                    ]);
+                if (count($rows) > 1) {
+
+                    if (HealthCard::import($rows ,$import)) {
+                        \Yii::$app->session->setFlash('success', 'File imported !!!');
+                        return $this->redirect([
+                            'index'
+                        ]);
+                    }
                 }
-                if ($model->import($rows)) {
-                    \Yii::$app->session->setFlash('success', 'File imported !!!');
-                    return $this->redirect([
-                        'index'
-                    ]);
-                }
+
                 $import->addError('file', 'File import not completed');
             }
             $import->addError('file', 'Upload failed');
         }
         return $this->render('import', [
-            'model' => $model,
             'import' => $import
         ]);
     }
