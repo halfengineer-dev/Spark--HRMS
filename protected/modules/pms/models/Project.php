@@ -287,7 +287,8 @@ class Project extends \app\components\TActiveRecord
         return self::listData(Platform::find()->joinWith('project as p')
             ->andWhere([
             'p.project_id' => $this->id
-        ])->all());
+        ])
+            ->all());
     }
 
     public function getProjectPlatformsList()
@@ -296,6 +297,7 @@ class Project extends \app\components\TActiveRecord
         $query = $this->getProjectPlatforms()->active();
         foreach ($query->each() as $pl) {
             $html .= $pl->type->getTitleBadge();
+            $html .= '<br>' . PHP_EOL;
         }
         return $html;
     }
@@ -666,7 +668,7 @@ class Project extends \app\components\TActiveRecord
             'project_id' => 'id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -1777,7 +1779,7 @@ class Project extends \app\components\TActiveRecord
         }
         $this->progress_id = intval($progress);
 
-        return (int)$this->progress_id;
+        return (int) $this->progress_id;
     }
 
     public function getPerformance()
@@ -1797,7 +1799,7 @@ class Project extends \app\components\TActiveRecord
             $this->_performance = intval($per);
         }
 
-        return (int)$this->_performance;
+        return (int) $this->_performance;
     }
 
     public function getLastRelease()
