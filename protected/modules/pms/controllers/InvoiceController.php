@@ -184,20 +184,23 @@ class InvoiceController extends TController
 
     public function actionMethod($id, $showhtml = false)
     {
-        $payment = new Payment();
+
         $model = $this->findModel($id);
         if( $model->isPaid())
         {
-            $this->generatePdf($id, $payment, $showhtml);
+            $this->generatePdf($id, null, $showhtml);
         }
+        $payment = new Payment();
+        $payment->transaction_type_id = $model->transaction_type_id;
+        $payment->terms = 'Invoice for IT services already provided hense refund is not allowed.';
+        
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $payment->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($payment);
         }
-        $payment->transaction_type_id = $model->transaction_type_id;
-        $payment->terms = 'Invoice for IT services already provided so refund is not allowed.';
-        if ($payment->load($post)) {
+   
+       if ($payment->load($post)) {
 
             $this->generatePdf($id, $payment, $showhtml);
         }
