@@ -371,7 +371,7 @@ $client = $model->client;
 	</div>
 	<!-- second pdf -->
 
-<?php if ( isset($payment)) { ?>
+<?php if ( isset($payment) && $payment) { ?>
 	<pagebreak>
 	<div style="background-color: #fff; overflow-x: auto;">
 
@@ -572,6 +572,8 @@ $client = $model->client;
 		</table>
 	</div>
 	<?php }?>
+
+
 
 
 
