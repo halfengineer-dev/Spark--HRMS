@@ -26,14 +26,13 @@ $client = $model->client;
                </b></td>
 			<td
 				style='font-size: 15px; padding-bottom: 50px; padding-right: 50px;'
-				align='right' width="50%"><b>TERMS AND CONDITIONS</b> <br> <small>
-                  <?php
-
-                if (isset($payment)) {
-                    echo $payment->terms;
-                }
-                ?>
-               </small></td>
+				align='right' width="50%">
+				<?php if (isset($payment)) { ?>
+				<b>TERMS AND CONDITIONS</b> <br> <small>
+                  <?php        echo $payment->terms;        ?>
+               </small><?php }?>
+               
+               </td>
 		</tr>
 	</table>
 	</htmlpagefooter>
@@ -279,7 +278,7 @@ $client = $model->client;
 
 											<h5
 												style="font-size: 20px; margin: 0; color: #000; padding: 5px 0; font-weight: 500;">
-												<b> Thanks for your business</b>
+												<b> Thank you for your business</b>
 											</h5>
 
 										</td>
@@ -572,6 +571,8 @@ $client = $model->client;
 		</table>
 	</div>
 	<?php }?>
+
+
 
 
 
