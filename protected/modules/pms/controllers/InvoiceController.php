@@ -82,7 +82,7 @@ class InvoiceController extends TController
                             'report',
                             'client',
                             'export-hours-pdf',
-                            'invoice-payment'
+                            'method'
                         ],
                         'allow' => true,
                         'ranks' => [
