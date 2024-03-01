@@ -63,7 +63,7 @@ class InvoiceController extends TController
                     ],
                     [
                         'actions' => [
-                            'preview',
+                            'preview'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -181,11 +181,15 @@ class InvoiceController extends TController
             'dataProvider' => $dataProvider
         ]);
     }
-    
-    public function actionInvoicePayment($id)
+
+    public function actionMethod($id, $showhtml = false)
     {
         $payment = new Payment();
         $model = $this->findModel($id);
+        if( $model->isPaid())
+        {
+            $this->generatePdf($id, $payment, $showhtml);
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $payment->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -194,30 +198,11 @@ class InvoiceController extends TController
         $payment->transaction_type_id = $model->transaction_type_id;
         $payment->terms = 'Invoice for IT services already provided so refund is not allowed.';
         if ($payment->load($post)) {
-            $html = $this->renderPartial('invoice-pdf', [
-                'model' => $model,
-                'payment' => $payment,
-                'pdf' => true
-            ]);
-//             echo $html;
-//             exit();
-            $mpdf = new TPdfWriter([
-                'margin_left' => 0,
-                'margin_right' => 0,
-                'margin_top' => 0,
-                'margin_bottom' => 0,
-                'margin_header' => 0,
-                'margin_footer' => 0,
-                'default_font_size' => 9,
-                'default_font' => 'dejavusans'
-            ]);
-            $mpdf->WriteHTML($html);
-            
-            $mpdf->Output($model . '.pdf', 'D');
-            exit();
+
+            $this->generatePdf($id, $payment, $showhtml);
         }
         $this->updateMenuItems($model);
-        return $this->render('payment-form', [
+        return $this->render('method', [
             'model' => $model,
             'payment' => $payment
         ]);
@@ -422,6 +407,34 @@ class InvoiceController extends TController
         return $this->render('delete', [
             'model' => $model
         ]);
+    }
+
+    public function generatePdf($id, $payment, $showhtml = false)
+    {
+        $model = $this->findModel($id);
+        $html = $this->renderPartial('invoice-pdf', [
+            'model' => $model,
+            'payment' => $payment,
+            'pdf' => true
+        ]);
+        if ($showhtml) {
+            echo $html;
+            exit();
+        }
+        $mpdf = new TPdfWriter([
+            'margin_left' => 0,
+            'margin_right' => 0,
+            'margin_top' => 0,
+            'margin_bottom' => 0,
+            'margin_header' => 0,
+            'margin_footer' => 0,
+            'default_font_size' => 9,
+            'default_font' => 'dejavusans'
+        ]);
+        $mpdf->WriteHTML($html);
+
+        $mpdf->Output($model . '.pdf', 'D');
+        exit();
     }
 
     public function actionPreview($id)
@@ -761,7 +774,7 @@ class InvoiceController extends TController
                         $this->menu['export-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span>',
                             'title' => Yii::t('app', 'Print'),
-                            'url' => $model->getUrl('invoice-payment')
+                            'url' => $model->getUrl('method')
                         ];
                         $this->menu['export-hours-pdf'] = [
                             'label' => '<span class="glyphicon glyphicon-print"></span> PDF',
