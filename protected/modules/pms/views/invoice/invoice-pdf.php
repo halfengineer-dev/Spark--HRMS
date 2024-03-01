@@ -98,7 +98,7 @@ $client = $model->client;
 										<td colspan="2"
 											style="width: 60%; text-align: left; padding: 3px 0;">
 											<p style="margin: 0; font-size: 18px; color: #000;">
-                                    <?= $client->company_name; ?>
+                                   <b> <?= $client->company_name; ?></b>
                                  </p>
 										</td>
 										<td colspan="3" style="text-align: right; padding: 3px 0;"
@@ -571,11 +571,6 @@ $client = $model->client;
 		</table>
 	</div>
 	<?php }?>
-
-
-
-
-
 
 
 
