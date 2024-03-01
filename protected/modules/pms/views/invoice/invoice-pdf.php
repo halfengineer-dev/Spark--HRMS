@@ -153,7 +153,7 @@ $client = $model->client;
                                  </td>
 									</tr>
 									<tr>
-										<td colspan="3" style="text-align: left; padding: 3px 0;"></td>
+										<td colspan="2" style="text-align: left; padding: 3px 0;"></td>
 										<td colspan="3"
 											style="text-align: right; margin: 0; font-size: 18px; color: #000; padding: 15px 0 0px;">
 											<p style="margin: 0; font-size: 19px; color: #000;">
