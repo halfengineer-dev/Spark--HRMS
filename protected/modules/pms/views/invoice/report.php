@@ -100,18 +100,18 @@ foreach ($project->invoices as $model) {
 <?php }?>
 
 
-					<tr>
+					<tr><td></td>
 						<td style="text-align: right;">Total Paid</td>
 
 						<td style="text-align: center;"><b><?= $currency->symbol ?> <?= $total?></b></td>
-						<td></td>
+						<td></td><td></td>
 					</tr>
 
-					<tr>
+					<tr><td></td>
 						<td style="text-align: right;">Total Due</td>
 						<td style="text-align: center;">
 						<?php      echo $project->getPendingInvoices(); ?></td>
-						<td></td>
+						<td></td><td></td>
 					</tr>
 
 				</table>
