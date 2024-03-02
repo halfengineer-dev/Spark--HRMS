@@ -184,23 +184,21 @@ class InvoiceController extends TController
 
     public function actionMethod($id, $showhtml = false)
     {
-
         $model = $this->findModel($id);
-        if( $model->isPaid())
-        {
+        if ($model->isPaid()) {
             $this->generatePdf($id, null, $showhtml);
         }
         $payment = new Payment();
         $payment->transaction_type_id = $model->transaction_type_id;
         $payment->terms = 'Invoice for IT services already provided hense refund is not allowed.';
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $payment->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($payment);
         }
-   
-       if ($payment->load($post)) {
+
+        if ($payment->load($post)) {
 
             $this->generatePdf($id, $payment, $showhtml);
         }
@@ -452,7 +450,7 @@ class InvoiceController extends TController
         exit();
     }
 
-    public function actionReport($id, $pdf = true)
+    public function actionReport($id, $showhtml = false)
     {
         if (! is_numeric($id)) {
             throw new NotFoundHttpException('The requested project does not exist.');
@@ -467,9 +465,9 @@ class InvoiceController extends TController
 
         $html = $this->renderPartial('report', [
             'project' => $project,
-            'pdf' => $pdf
+            'pdf' => !$showhtml
         ]);
-        if (! $pdf) {
+        if ($showhtml) {
             return $html;
         }
         $mpdf = new TPdfWriter();
