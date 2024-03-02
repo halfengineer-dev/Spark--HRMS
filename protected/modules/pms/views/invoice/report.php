@@ -77,6 +77,7 @@ body {
 						<th style="text-align: center;" width="400px">Description</th>
 						<th style="text-align: center;" width="120px">Amount</th>
 						<th style="text-align: center;" width="120px">Invoice On</th>
+						<th style="text-align: center;" width="120px">Paid On</th>
 					</tr>
 					<!-- description -->
 <?php
@@ -92,8 +93,9 @@ foreach ($project->invoices as $model) {
 						<td style="text-align: center; vertical-align: center;"><br><?php echo $model->id?></td>
 						<td style="text-align: left; vertical-align: center;"><br><?php echo $model->description?></td>
 
-						<td style="text-align: center; vertical-align: center; height:"> <?= $model->currency->symbol ?> <?= $model->amount ?></td>
+						<td style="text-align: center; vertical-align: center; height:"> <?= $model->getAmountCurrency() ?></td>
 						<td style="text-align: center; vertical-align: center; height:"> <?= Yii::$app->formatter->asDate($model->invoiced_on)?></td>
+						<td style="text-align: center; vertical-align: center; height:"> <?= Yii::$app->formatter->asDate($model->paid_on)?></td>
 					</tr>
 <?php }?>
 
@@ -101,8 +103,7 @@ foreach ($project->invoices as $model) {
 					<tr>
 						<td style="text-align: right;">Total Paid</td>
 
-						<td style="text-align: center;">
-							<b><?= $currency->symbol ?> <?= $total?></b></td>
+						<td style="text-align: center;"><b><?= $currency->symbol ?> <?= $total?></b></td>
 						<td></td>
 					</tr>
 
