@@ -220,7 +220,6 @@ class Company extends \app\components\TActiveRecord
             [
                 [
                     'title',
-                    'legal_name'
                 ],
                 'unique'
             ],
