@@ -927,7 +927,7 @@ class TaskController extends TController
         $model->planned_end_date = $old->planned_end_date;
 
         $model->git_commit_required = $old->git_commit_required;
-        if (empty($model->planned_end_date)  || strtotime($model->planned_end_date) < time()) {
+        if (empty($model->planned_end_date) || strtotime($model->planned_end_date) < time()) {
 
             $model->planned_start_date = date('Y-m-d');
             $model->planned_end_date = date('Y-m-d', strtotime('+1 day'));
@@ -1034,10 +1034,10 @@ class TaskController extends TController
         $dateTimeUpdated = strtotime($day . ' days', strtotime($model->planned_end_date));
 
         $model->planned_end_date = date('Y-m-d', $dateTimeUpdated);
-//         if (! $model->validate()) {
-//             $dateTimeUpdated = strtotime($day . ' days', strtotime($model->planned_start_date));
-//             $model->planned_start_date = date('Y-m-d', $dateTimeUpdated);
-//         }
+        // if (! $model->validate()) {
+        // $dateTimeUpdated = strtotime($day . ' days', strtotime($model->planned_start_date));
+        // $model->planned_start_date = date('Y-m-d', $dateTimeUpdated);
+        // }
         if ($model->save()) {
             \Yii::$app->session->setFlash('info', "$day days added to planned end date");
         } else {
@@ -1101,7 +1101,7 @@ class TaskController extends TController
                             'label' => '<span class="glyphicon glyphicon-plus"></span>',
                             'title' => Yii::t('app', 'Add'),
                             'url' => [
-                                'search',
+                                'add',
                                 'id' => $model->project_id
                             ]
                             // 'visible' => User::isAdmin ()
