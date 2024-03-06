@@ -152,7 +152,12 @@ class Identity extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'registration_date',
+                    'registration_date'
+                ],
+                'date'
+            ],
+            [
+                [
                     'created_on'
                 ],
                 'safe'
