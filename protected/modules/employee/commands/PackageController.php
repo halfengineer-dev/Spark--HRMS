@@ -62,6 +62,11 @@ class PackageController extends TConsoleController
                 self::log('Package  NOT Found: ' . $employee);
                 continue;
             }
+            if ( $count == 0 )
+            {
+                // soon will be issued cards
+                $count = 1;
+            }
             $package->insurance = $m * $count;
             $package->calculateInHand();
             $package->updateHistory('Updated Insurance amount');
