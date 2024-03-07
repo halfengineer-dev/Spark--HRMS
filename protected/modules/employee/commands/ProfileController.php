@@ -393,14 +393,14 @@ class ProfileController extends TConsoleController
         }
     }
 
-    public function actionHealthCardUpdate()
+    public function actionHealthCardActivate()
     {
         $queryCards = HealthCard::find()->andWhere([
             '>',
             'expiring_on',
             date('Y-m-d')
         ])->andWhere([
-            'state_id' => HealthCard::STATE_ACTIVE
+            'state_id' => HealthCard::STATE_INACTIVE
         ]);
 
         self::log('Package  getHealthCards : ' . $queryCards->count());
