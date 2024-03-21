@@ -15,7 +15,7 @@ use yii\widgets\Pjax;
  */
 ?>
 <div class="tab-content">
-	<div id="leavetab" class=" tab-pane fade active in">
+	<div id="leavetab" class=" tab-pane active in">
 		<div class="card">
 			<div class="card-body">
 
