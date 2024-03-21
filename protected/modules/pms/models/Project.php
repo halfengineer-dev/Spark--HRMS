@@ -2623,8 +2623,7 @@ class Project extends \app\components\TActiveRecord
         return in_array($this->state_id, [
             self::STATE_PLAN,
             self::STATE_DEV,
-            self::STATE_MAINTANCE,
-            self::STATE_HOLD
+            self::STATE_MAINTANCE
         ]);
     }
 
