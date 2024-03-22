@@ -66,6 +66,13 @@ if (! empty($menu))
                 }
             ],
             [
+                'attribute' => 'is_sick',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('is_sick');
+                }
+            ],
+            [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
