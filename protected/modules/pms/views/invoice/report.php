@@ -81,14 +81,14 @@ body {
 					</tr>
 					<!-- description -->
 <?php
-$total = 0;
-foreach ($project->invoices as $model) {
+    $total = 0;
+    foreach ($project->invoices as $model) {
 
-    $currency = $model->currency;
-    if ($model->state_id == Invoice::STATE_PAID) {
-        $total += $model->amount;
-    }
-    ?>
+            $currency = $model->currency;
+            if ($model->state_id == Invoice::STATE_PAID) {
+                $total += $model->amount;
+            }
+            ?>
 					<tr style="text-align: left;backgroud-color:<?php echo $model->state_id == Invoice::STATE_PAID ?'grey': 'white'?>">
 						<td style="text-align: center; vertical-align: center;"><br><?php echo $model->id?></td>
 						<td style="text-align: left; vertical-align: center;"><br><?php echo $model->description?></td>
@@ -100,18 +100,22 @@ foreach ($project->invoices as $model) {
 <?php }?>
 
 
-					<tr><td></td>
+					<tr>
+						<td></td>
 						<td style="text-align: right;">Total Paid</td>
 
 						<td style="text-align: center;"><b><?= $currency->symbol ?> <?= $total?></b></td>
-						<td></td><td></td>
+						<td></td>
+						<td></td>
 					</tr>
 
-					<tr><td></td>
+					<tr>
+						<td></td>
 						<td style="text-align: right;">Total Due</td>
 						<td style="text-align: center;">
-						<?php      echo $project->getPendingInvoices(); ?></td>
-						<td></td><td></td>
+						<?= $currency->symbol ?> <?php      echo $project->getPendingInvoices(); ?></td>
+						<td></td>
+						<td></td>
 					</tr>
 
 				</table>
