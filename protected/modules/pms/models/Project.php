@@ -2626,7 +2626,15 @@ class Project extends \app\components\TActiveRecord
             self::STATE_MAINTANCE
         ]);
     }
-
+    public function isNotClosed()
+    {
+        return in_array($this->state_id, [
+            self::STATE_PLAN,
+            self::STATE_DEV,
+            self::STATE_MAINTANCE,
+            self::STATE_HOLD,
+        ]);
+    }
     public function getEstimatedHours()
     {
         $query = $this->getTasks();
