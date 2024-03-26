@@ -384,7 +384,7 @@ class Withdrawal extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
 
             return true;
         }
@@ -561,6 +561,9 @@ class Withdrawal extends \app\components\TActiveRecord
     public function invoiceUpdate()
     {
         self::log('invoice update');
+        if ($this->state_id != self::STATE_RECIEVED) {
+            return false;
+        }
         $invoice = $this->invoice;
         if ($invoice && $invoice->amount == $this->amount) {
             self::log(' updateing ' . $invoice);
@@ -599,7 +602,7 @@ class Withdrawal extends \app\components\TActiveRecord
 
     public function checkAndUpdate()
     {
-        if (empty($this->state_id == self::STATE_RECIEVED)) {
+        if ($this->state_id == self::STATE_RECIEVED) {
             $this->invoiceUpdate();
             return true;
         }
