@@ -450,7 +450,9 @@ class ProjectRoom extends \app\components\TActiveRecord
     public function getInboxEmails()
     {
         return Email::find()->where([
-            'from' => $this->upworkEmail
+            'like',
+            'from',
+            $this->upworkEmail
         ])->cache();
     }
 }
