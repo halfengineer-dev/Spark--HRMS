@@ -150,6 +150,7 @@ echo \app\components\TDetailView::widget([
             /* 'description:html', */
             
         
+        'old_project_id',
         [
             'attribute' => 'platforms',
             'format' => 'raw',
@@ -176,7 +177,6 @@ echo \app\components\TDetailView::widget([
         // 'avg_rate',
         // 'total_time:datetime',
         // 'lead_id',
-        'old_project_id',
 
         'created_on:datetime',
         [
