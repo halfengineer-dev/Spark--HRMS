@@ -14,6 +14,7 @@ namespace app\modules\pms\models;
 use Yii;
 use app\models\Feed;
 use app\models\User;
+use app\modules\emailreader\models\Email;
 use yii\helpers\ArrayHelper;
 
 /**
@@ -430,5 +431,26 @@ class ProjectRoom extends \app\components\TActiveRecord
         $rooms = explode('@', $this->room_id);
         $room = $rooms[0];
         return "https://www.upwork.com/messages/rooms/" . $room;
+    }
+
+    public function getUpworkEmail()
+    {
+        if (! strstr($this->room_id, '@')) {
+            $email = $this->room_id . '@' . 'upwork.com';
+        } else {
+            $email = $this->room_id;
+        }
+        return $email;
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getInboxEmails()
+    {
+        return Email::find()->where([
+            'from' => $this->upworkEmail
+        ])->cache();
     }
 }

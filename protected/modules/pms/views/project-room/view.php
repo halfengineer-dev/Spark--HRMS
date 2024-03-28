@@ -74,6 +74,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="project-room-panel">
             <?php
             $this->context->startPanel();
+            $this->context->addPanel('Upwork Emails', 'inboxEmails', 'Email', $model /* ,null,true */);
             $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
