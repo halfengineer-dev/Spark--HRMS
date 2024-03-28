@@ -149,7 +149,7 @@ echo \app\components\TDetailView::widget([
             
             /* 'description:html', */
             
-        'is_public:boolean',
+        
         [
             'attribute' => 'platforms',
             'format' => 'raw',
@@ -161,19 +161,22 @@ echo \app\components\TDetailView::widget([
             'format' => 'raw',
             'value' => $model->getPriorityBadge()
         ],
-        'git_enabled:boolean',
-        'time_tracker_required:boolean',
-        'is_archived:boolean',
+
         [
             'attribute' => 'skills',
             'format' => 'raw',
             'value' => $model->getskills()
         ],
+        'is_public:boolean',
+        'git_enabled:boolean',
+        'time_tracker_required:boolean',
+        'is_archived:boolean',
+        'track_budget:boolean',
         // 'progress_id',
         // 'avg_rate',
         // 'total_time:datetime',
         // 'lead_id',
-        // 'old_project_id',
+        'old_project_id',
 
         'created_on:datetime',
         [
