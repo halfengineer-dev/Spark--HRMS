@@ -21,6 +21,8 @@ class SettingsForm extends SettingsFormCommon
 {
 
     public $enable = 1;
+    
+    public $insurance_cost_per_card = 500;
 
     public $imageUploadPermission = 0;
 
@@ -35,23 +37,25 @@ class SettingsForm extends SettingsFormCommon
         return TArrayHelper::merge(parent::rules(), [
             [
                 [
-                    'imageUploadPermission'
+                    'imageUploadPermission',
+                    'updatePermission',
+                    'insurance_cost_per_card',
                 ],
                 'required'
             ],
             [
                 [
                     'enable',
-                    'imageUploadPermission'
+                    'imageUploadPermission',
+                    'updatePermission'
                 ],
                 'boolean'
             ],
             [
                 [
-                    'enable',
-                    'updatePermission'
+                    'insurance_cost_per_card',
                 ],
-                'boolean'
+                'integer'
             ]
         ]);
     }

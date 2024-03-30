@@ -23,7 +23,7 @@ $form = TActiveForm::begin([
 ?>
 <div class="row justify-content-center">
 				<div class="col-xl-4 col-lg-6 col-md-6 mb-2">
-                <div class="form-check form-switch">
+					<div class="form-check form-switch">
 <?php
 echo $form->field($model, 'enable')
     ->checkbox([
@@ -37,11 +37,11 @@ echo $form->field($model, 'enable')
 ]);
 ?>
                 </div>
-</div>
+				</div>
 			</div>
 			<div class="row justify-content-center">
 				<div class="col-xl-4 col-lg-6 col-md-6 mb-2">
-                <div class="form-check form-switch">
+					<div class="form-check form-switch">
 <?php
 echo $form->field($model, 'imageUploadPermission')
     ->checkbox([
@@ -55,12 +55,39 @@ echo $form->field($model, 'imageUploadPermission')
 ]);
 ?>
  </div>
-</div>
+				</div>
 
 			</div>
+			<div class="row justify-content-center">
+				<div class="col-xl-4 col-lg-6 col-md-6 mb-2">
+					<div class="form-check form-switch">
+<?php
+echo $form->field($model, 'updatePermission')
+    ->checkbox([
+    'id' => $model->getFormAttributeId('updatePermission'),
+    'class' => 'form-check-input',
+    'role' => 'switch',
+    'onchange' => 'this.form.submit()'
+])
+    ->label(true, [
+    'class' => 'form-check-label'
+]);
+?>
+ </div>
+				</div>
 
-			
-
+			</div>
+			<div class="row justify-content-center">
+				<div class="col-xl-4 col-lg-6 col-md-6 ">
+<?php
+echo $form->field($model, 'insurance_cost_per_card')->textInput();
+?>
+</div>
+			</div>
+			<div class="text-center">
+    	<?= Html::submitButton('Submit', ['id'=> 'setting-form-submit','class' => 'btn btn-primary']) ?>
+  
+</div>
  <?php TActiveForm::end(); ?>
 		
 		<!-- settings -->
