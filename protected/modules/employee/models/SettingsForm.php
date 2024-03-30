@@ -24,6 +24,7 @@ class SettingsForm extends SettingsFormCommon
 
     public $imageUploadPermission = 0;
 
+    public $updatePermission = 0;
 
     /**
      *
@@ -43,7 +44,14 @@ class SettingsForm extends SettingsFormCommon
                     'enable',
                     'imageUploadPermission'
                 ],
-                'integer'
+                'boolean'
+            ],
+            [
+                [
+                    'enable',
+                    'updatePermission'
+                ],
+                'boolean'
             ]
         ]);
     }
@@ -56,6 +64,7 @@ class SettingsForm extends SettingsFormCommon
     {
         return TArrayHelper::merge(parent::attributeLabels(), [
             'imageUploadPermission' => \yii::t('app', 'Image Upload Permission to all users'),
+            'updatePermission' => \yii::t('app', 'Profile Update Permission to all users')
         ]);
     }
 }

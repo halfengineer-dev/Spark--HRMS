@@ -42,12 +42,7 @@ class PackageController extends TConsoleController
     public function actionInsurance($m = null)
     {
         if ($m === null) {
-            $m = \Yii::$app->settings->insurance_cost_per_card;
-            self::log($m);
-            if ($m == 0) {
-                $m = 500; // default
-                \Yii::$app->settings->insurance_cost_per_card = $m;
-            }
+            $m = Package::syncInsuranceAmount();
         }
         $query = Profile::find()->alias('p')->where([
             'p.state_id' => Package::STATE_ACTIVE
@@ -56,14 +51,13 @@ class PackageController extends TConsoleController
         foreach ($query->each() as $employee) {
             self::log('Package  checking : ' . $employee);
             $count = $employee->getActiveHealthCards()->count();
-            self::log(' count :  '.$count);
+            self::log(' count :  ' . $count);
             $package = $employee->getCurrentPackage();
             if ($package == null) {
                 self::log('Package  NOT Found: ' . $employee);
                 continue;
             }
-            if ( $count == 0 )
-            {
+            if ($count == 0) {
                 // soon will be issued cards
                 $count = 1;
             }

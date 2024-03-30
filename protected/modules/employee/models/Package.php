@@ -837,10 +837,13 @@ class Package extends \app\components\TActiveRecord
 
     public static function syncInsuranceAmount()
     {
-        $m = \Yii::$app->settings->insurance_cost_per_card;
+        $moduleSettings = new SettingsForm();
+
+        $m = $moduleSettings->insurance_cost_per_card;
         if ($m == 0) {
             $m = 500; // default
-            \Yii::$app->settings->insurance_cost_per_card = $m;
+            $moduleSettings->insurance_cost_per_card = $m;
+            $moduleSettings->save();
         }
         return $m;
     }

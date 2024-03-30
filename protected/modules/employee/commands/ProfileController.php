@@ -8,13 +8,14 @@ use app\models\EmailQueue;
 use app\models\User;
 use app\modules\announcement\models\Post as AnnouncementPost;
 use app\modules\attendance\models\Record;
+use app\modules\employee\models\Award;
+use app\modules\employee\models\HealthCard;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\modules\employee\models\Roaster;
-use yii\helpers\VarDumper;
-use app\modules\employee\models\HealthCard;
-use app\modules\employee\models\Award;
+use app\modules\employee\models\SettingsForm;
+use yii\console\ExitCode;
 
 class ProfileController extends TConsoleController
 {
@@ -259,6 +260,13 @@ class ProfileController extends TConsoleController
      */
     public function actionAutoBan($days = 7)
     {
+        $moduleSettings = new SettingsForm();
+        
+        if (! $moduleSettings->enable) {
+            self::log("Module not enabled");
+            return ExitCode::OK;
+        }
+        
         $users = User::find()->andWhere([
             'in',
             'state_id',
