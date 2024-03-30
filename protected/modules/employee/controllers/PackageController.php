@@ -155,7 +155,7 @@ class PackageController extends TController
             $user_id,
             $ip
         ], $content);
-        
+
         $model->updateFeeds($msg);
         return $this->render('view', [
             'model' => $model
@@ -354,6 +354,9 @@ class PackageController extends TController
     {
         $model = new Package();
         $profile = Profile::findOne($id);
+        if (is_null($profile)) {
+            throw new NotFoundHttpException('The requested employee does not exist. =' . $id);
+        }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -680,13 +683,13 @@ class PackageController extends TController
         $model->type_id = Package::TYPE_APPRAISAL;
 
         $model->gross = (int) $gross;
-        
+
         if ($night_shift_allowance) {
             $model->ctc = 2000;
             $model->gross = $model->gross + 2000;
         }
         $model->stipend = $stipend;
-        
+
         $model->calculateSalary($pf);
         $response['data'] = $model->asJson();
 
