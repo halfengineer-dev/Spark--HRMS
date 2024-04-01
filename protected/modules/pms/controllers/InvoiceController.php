@@ -483,7 +483,7 @@ class InvoiceController extends TController
      *
      * @param integer $id
      */
-    public function actionExportHoursPdf($id)
+    public function actionExportHoursPdf($id, $showhtml=0)
     {
         $form = new InvoiceForm();
         $model = $this->findModel($id);
@@ -517,6 +517,11 @@ class InvoiceController extends TController
                 'pdf' => true,
                 'team' => $team
             ]);
+            if ( $showhtml )
+            {
+                echo $html;
+                exit();
+            }
             $mpdf = new TPdfWriter();
 
             $mpdf->WriteHTML($html);

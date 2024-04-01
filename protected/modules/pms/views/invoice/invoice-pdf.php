@@ -31,15 +31,15 @@ $client = $model->client;
 							<td style="padding: 20px 30px 0px;" colspan="5">
 								<table style="width: 100%; border-bottom: 1px solid #ebebeb;">
 									<tr>
-		<td colspan="5"
+										<td colspan="5"
 											style="padding: 0 0 10px; width: 100%; text-align: left; margin: 0; font-size: 35px; font-weight: 800; color: #0083eb; text-transform: uppercase;">
 											<b>Invoice</b>
 										</td>
-										<td style="padding: 0 0 10px; width: 50%; text-align: right "
+										<td style="padding: 0 0 10px; width: 50%; text-align: right"
 											colspan="5"><img width="150px"
 											src="<?= $model->company->getImageUrl()?>" alt="logo"></td>
 
-								
+
 									</tr>
 								</table>
 							</td>
@@ -58,7 +58,9 @@ $client = $model->client;
 											style="text-align: left; text-transform: uppercase; color: #0083eb; padding: 5px 0;">
 											<h6 style="margin: 0; font-size: 22px;">Bill To :</h6>
 										</td>
-										<td colspan="3"
+										<td style="width: 10%;">
+										
+										<td colspan="2"
 											style="text-align: right; text-transform: uppercase; color: #0083eb; padding: 5px 0;">
 											<h6 style="margin: 0; font-size: 22px;">Bill From :</h6>
 										</td>
@@ -69,7 +71,9 @@ $client = $model->client;
                                     <?= $client->name; ?>
                                  </h5>
 										</td>
-										<td colspan="3" style="text-align: right; padding: 3px 0;">
+										<td style="width: 10%;">
+										
+										<td colspan="2" style="text-align: right; padding: 3px 0;">
 											<p
 												style="color: #000; margin: 0; font-weight: 600; font-size: 18px;">
                                     <?php echo  ($model->company && $model->company->legal_name) ? $model->company->legal_name : ''?>
@@ -83,7 +87,9 @@ $client = $model->client;
 												<b> <?= $client->company_name; ?></b>
 											</p>
 										</td>
-										<td colspan="3" style="text-align: right; padding: 3px 0;"
+										<td style="width: 10%;">
+										
+										<td colspan="2" style="text-align: right; padding: 3px 0;"
 											rowspan="2">
 											<p
 												style="color: #000; margin: 0; font-weight: 400; font-size: 18px;">
@@ -99,7 +105,9 @@ $client = $model->client;
                                     <?= $client->address; ?>
                                  </p>
 										</td>
-										<td colspan="3" style="text-align: right; padding: 3px 0;"></td>
+										<td style="width: 10%;">
+										
+										<td colspan="2" style="text-align: right; padding: 3px 0;"></td>
 									</tr>
 									<tr>
 										<td colspan="2"
@@ -109,7 +117,9 @@ $client = $model->client;
                                     <?= $client->registration_no ?><br>
                                  <?php } ?>
                               </td>
-										<td colspan="3"
+										<td style="width: 10%;">
+										
+										<td colspan="2"
 											style="text-align: right; margin: 0; font-size: 18px; color: #000; padding: 3px 0; white-space: nowrap;">
                                  <?php if (!empty($entity && $entity->registration_no)) { ?>
                                     <b>Registration No./CIN : </b>
@@ -125,7 +135,9 @@ $client = $model->client;
                                     <?= $client->tax_no ?>
                                  <?php } ?>
                               </td>
-										<td colspan="3"
+										<td style="width: 10%;">
+										
+										<td colspan="2"
 											style="text-align: right; margin: 0; font-size: 18px; color: #000; padding: 8px 0;">
                                  <?php if (!empty($entity && $entity->gst)) { ?>
                                     <b>Tax No./GST : </b>
@@ -135,11 +147,13 @@ $client = $model->client;
 									</tr>
 									<tr>
 										<td colspan="2" style="text-align: left; padding: 3px 0;"></td>
-										<td colspan="3"
+										<td style="width: 10%;">
+										
+										<td colspan="2"
 											style="text-align: right; margin: 0; font-size: 18px; color: #000; padding: 15px 0 0px;">
 											<p style="margin: 0; font-size: 19px; color: #000;">
-                                 
-                                 </td>
+										
+										</td>
 									</tr>
 								</table>
 							</td>
@@ -359,7 +373,7 @@ $client = $model->client;
                </b></td>
 			<td
 				style='font-size: 15px; padding-bottom: 50px; padding-right: 50px; text-align: right'
-				 width="50%">
+				width="50%">
 				<?php if (isset($payment)) { ?>
 				<b>TERMS AND CONDITIONS</b> <br> <small>
                   <?php        echo $payment->terms;        ?>
@@ -384,12 +398,12 @@ $client = $model->client;
 
 						<!--- header start-->
 						<tr>
-							<td style="padding: 20px ;" colspan="5">
+							<td style="padding: 20px;" colspan="5">
 								<table style="width: 100%; border-bottom: 1px solid #ebebeb;">
 									<tr>
 										<td style="padding: 0 0 10px; width: 50%; text-align: right"
-											colspan="5"><img width="150px" src="<?= $model->company->getImageUrl()?>"
-											alt="logo"></td>
+											colspan="5"><img width="150px"
+											src="<?= $model->company->getImageUrl()?>" alt="logo"></td>
 									</tr>
 								</table>
 							</td>
@@ -573,6 +587,8 @@ $client = $model->client;
 		</table>
 	</div>
 	<?php }?>
+
+
 
 
 

@@ -37,14 +37,10 @@ body {
 										colspan="5"><h1
 											style="font-size: 30px; margin: 0; color: #0079fe; font-weight: 500;">
 											<b>INVOICE</b>
-										</h1>
-										</td>
-									<td style="padding: 0px 0 20px; text-align: right;">
-										<img width="150px"
-										src="<?= $model->company->getImageUrl()?>" alt="logo">
-										
-
-									</td>
+										</h1></td>
+									<td style="padding: 0px 0 20px; text-align: right;"><img
+										width="150px" src="<?= $model->company->getImageUrl()?>"
+										alt="logo"></td>
 								</tr>
 
 							</table>
@@ -62,11 +58,12 @@ body {
 							<table
 								style="width: 100%; border-spacing: 0; border-bottom: 1px solid #ebebeb; padding: 0 0 20px;">
 								<tr>
-									<td colspan="3" style="text-align: left;">
+									<td colspan="2" style="text-align: left;">
 										<h6
 											style="margin: 0; font-size: 22px; text-transform: uppercase; color: #0079fe;">Bill
 											To :</h6>
 									</td>
+									<td style="width: 10%;"></td>
 									<td colspan="2" style="text-align: right;">
 										<h6
 											style="margin: 0; font-size: 22px; text-transform: uppercase; color: #0079fe;">Bill
@@ -74,21 +71,25 @@ body {
 									</td>
 								</tr>
 								<tr>
-									<td colspan="3" style="text-align: left; padding: 3px 0;">
+									<td colspan="2" style="text-align: left; padding: 3px 0;">
 										<h5 style="font-size: 25px; margin: 0; color: #000;"><?= $client->name;?></h5>
 									</td>
+									<td style="width: 10%;">
+									
 									<td colspan="2" style="text-align: right; padding: 3px 0;">
 										<p
 											style="color: #000; margin: 0; font-weight: 600; font-size: 18px;"><?php echo ($model->company && $model->company->legal_name) ? $model->company->legal_name : ''?></p>
 									</td>
 								</tr>
 								<tr>
-									<td colspan="3"
+									<td colspan="2"
 										style="width: 60%; text-align: left; padding: 3px 0;">
 										<p style="margin: 0; font-size: 18px; color: #000;">
 											<b><?= $client->company_name;?></b>
 										</p>
 									</td>
+									<td style="width: 10%;">
+									
 									<td colspan="2" style="text-align: right; padding: 3px 0;"
 										rowspan="3">
 										<p
@@ -97,20 +98,26 @@ body {
 									</td>
 								</tr>
 								<tr>
-									<td colspan="3" style="text-align: left; padding: 3px 0;">
+									<td colspan="2" style="text-align: left; padding: 3px 0;">
 										<p style="margin: 0; font-size: 18px; color: #000;"><?= $client->address;?></p>
 									</td>
+									<td style="width: 10%;">
+									
 									<td colspan="2" style="text-align: right;"></td>
 								</tr>
 								<tr>
-									<td colspan="3" style="text-align: left; padding: 3px 0;">
+									<td colspan="2" style="text-align: left; padding: 3px 0;">
 										<p style="margin: 0; font-size: 18px; color: #000;">
 											<b>Phone: </b><?=$client->phone?></p>
 									</td>
+									<td style="width: 10%;">
+									
 									<td colspan="2" style="text-align: right;"></td>
 								</tr>
 								<tr>
-									<td colspan="3" style="text-align: left; padding: 3px 0;"></td>
+									<td colspan="2" style="text-align: left; padding: 3px 0;"></td>
+									<td style="width: 10%;">
+									
 									<td colspan="2" style="text-align: right;">
 										<p style="margin: 0; font-size: 22px; color: #000;">
                            <?php if (!empty($model->paid_on)) { ?>
@@ -120,6 +127,8 @@ body {
                                      <b>Pending</b>
                                 <?php } ?>
                            
+									
+									
 									
 									</td>
 								</tr>
@@ -224,6 +233,8 @@ body {
 													style="font-size: 18px; font-weight: 400; padding: 15px; text-align: left; border: 1px solid #ebebeb;">
 													<p style="margin: 0;"> <?php echo $model->project; ?>
                            
+												
+												
 												
 												</td>
 
