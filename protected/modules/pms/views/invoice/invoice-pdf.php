@@ -33,7 +33,7 @@ $client = $model->client;
 									<tr>
 
 										<td style="padding: 0 0 10px; width: 50%; text-align: left"
-											colspan="5"><img width="200px"
+											colspan="5"><img width="150px"
 											src="<?= $model->company->getImageUrl()?>" alt="logo"></td>
 
 										<td colspan="5"
@@ -388,7 +388,7 @@ $client = $model->client;
 								<table style="width: 100%; border-bottom: 1px solid #ebebeb;">
 									<tr>
 										<td style="padding: 0 0 10px; width: 50%; text-align: left"
-											colspan="5"><img width="200px" src="<?= $model->company->getImageUrl()?>"
+											colspan="5"><img width="150px" src="<?= $model->company->getImageUrl()?>"
 											alt="logo"></td>
 									</tr>
 								</table>
