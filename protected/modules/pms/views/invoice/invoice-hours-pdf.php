@@ -34,7 +34,7 @@ body {
 								style="width: 100%; border-spacing: 0; border-bottom: 1px solid #ebebeb;">
 								<tr>
 									<td style="padding: 0 0 10px; width: 50%; text-align: left"
-										colspan="5"><img width="300px"
+										colspan="5"><img width="200px"
 										src="<?= $model->company->getImageUrl()?>" alt="logo"></td>
 									<td style="padding: 0px 0 20px; text-align: right;">
 										<h1
