@@ -17,25 +17,7 @@ $contact = ($model->company && $model->company->contacts) ? $model->company->con
 $entity = ($model->company && $model->company->entities) ? $model->company->entities[0] : '';
 $client = $model->client;
 ?>
-   <htmlpagefooter name="ToxslSignature">
-	<table width="1000" name='footer'>
-		<tr>
-			<td
-				style='font-size: 15px; padding-bottom: 50px; padding-left: 50px;'><b>
-                  <?php echo $model->company->legal_name ?>
-               </b></td>
-			<td
-				style='font-size: 15px; padding-bottom: 50px; padding-right: 50px;'
-				align='right' width="50%">
-				<?php if (isset($payment)) { ?>
-				<b>TERMS AND CONDITIONS</b> <br> <small>
-                  <?php        echo $payment->terms;        ?>
-               </small><?php }?>
-               
-               </td>
-		</tr>
-	</table>
-	</htmlpagefooter>
+
 	<!-- first pdf -->
 	<div style="background-color: #fff; overflow-x: auto;">
 
@@ -51,8 +33,8 @@ $client = $model->client;
 									<tr>
 
 										<td style="padding: 0 0 10px; width: 50%; text-align: left"
-											colspan="5"><img src="<?= $model->company->getImageUrl()?>"
-											alt="logo"></td>
+											colspan="5"><img width="300px"
+											src="<?= $model->company->getImageUrl()?>" alt="logo"></td>
 
 										<td colspan="5"
 											style="padding: 0 0 10px; width: 100%; text-align: right; margin: 0; font-size: 35px; font-weight: 800; color: #0083eb; text-transform: uppercase;">
@@ -98,8 +80,8 @@ $client = $model->client;
 										<td colspan="2"
 											style="width: 60%; text-align: left; padding: 3px 0;">
 											<p style="margin: 0; font-size: 18px; color: #000;">
-                                   <b> <?= $client->company_name; ?></b>
-                                 </p>
+												<b> <?= $client->company_name; ?></b>
+											</p>
 										</td>
 										<td colspan="3" style="text-align: right; padding: 3px 0;"
 											rowspan="2">
@@ -368,6 +350,26 @@ $client = $model->client;
 			</tr>
 		</table>
 	</div>
+	<htmlpagefooter name="ToxslSignature">
+	<table width="1000" name='footer'>
+		<tr>
+			<td
+				style='font-size: 15px; padding-bottom: 50px; padding-left: 50px;'><b>
+                  <?php echo $model->company->legal_name ?>
+               </b></td>
+			<td
+				style='font-size: 15px; padding-bottom: 50px; padding-right: 50px;'
+				align='right' width="50%">
+				<?php if (isset($payment)) { ?>
+				<b>TERMS AND CONDITIONS</b> <br> <small>
+                  <?php        echo $payment->terms;        ?>
+               </small><?php }?>
+               
+               </td>
+		</tr>
+	</table>
+	</htmlpagefooter>
+
 	<!-- second pdf -->
 
 <?php if ( isset($payment) && $payment) { ?>
@@ -386,7 +388,7 @@ $client = $model->client;
 								<table style="width: 100%; border-bottom: 1px solid #ebebeb;">
 									<tr>
 										<td style="padding: 0 0 10px; width: 50%; text-align: left"
-											colspan="5"><img src="<?= $model->company->getImageUrl()?>"
+											colspan="5"><img width="300px" src="<?= $model->company->getImageUrl()?>"
 											alt="logo"></td>
 									</tr>
 								</table>
@@ -571,6 +573,8 @@ $client = $model->client;
 		</table>
 	</div>
 	<?php }?>
+
+
 
 
 

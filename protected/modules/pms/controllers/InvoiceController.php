@@ -190,7 +190,7 @@ class InvoiceController extends TController
         }
         $payment = new Payment();
         $payment->transaction_type_id = $model->transaction_type_id;
-        $payment->terms = 'Invoice for IT services already provided hense refund is not allowed.';
+        $payment->terms = 'Invoice for IT services already provided hence refund is not possible.';
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $payment->load($post)) {
