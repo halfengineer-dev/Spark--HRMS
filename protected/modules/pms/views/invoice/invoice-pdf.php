@@ -31,15 +31,15 @@ $client = $model->client;
 							<td style="padding: 20px 30px 0px;" colspan="5">
 								<table style="width: 100%; border-bottom: 1px solid #ebebeb;">
 									<tr>
-
-										<td style="padding: 0 0 10px; width: 50%; text-align: left"
+		<td colspan="5"
+											style="padding: 0 0 10px; width: 100%; text-align: left; margin: 0; font-size: 35px; font-weight: 800; color: #0083eb; text-transform: uppercase;">
+											<b>Invoice</b>
+										</td>
+										<td style="padding: 0 0 10px; width: 50%; text-align: right "
 											colspan="5"><img width="150px"
 											src="<?= $model->company->getImageUrl()?>" alt="logo"></td>
 
-										<td colspan="5"
-											style="padding: 0 0 10px; width: 100%; text-align: right; margin: 0; font-size: 35px; font-weight: 800; color: #0083eb; text-transform: uppercase;">
-											<b>Invoice</b>
-										</td>
+								
 									</tr>
 								</table>
 							</td>
@@ -138,13 +138,7 @@ $client = $model->client;
 										<td colspan="3"
 											style="text-align: right; margin: 0; font-size: 18px; color: #000; padding: 15px 0 0px;">
 											<p style="margin: 0; font-size: 19px; color: #000;">
-                                 <?php if (!empty($model->paid_on)) { ?>
-                                 <b>Paid On: 	
-                                   <?= \Yii::$app->formatter->asDate($model->paid_on, 'medium');  ?></b>
-											</p>
-                                 <?php } else { ?>
-                                     <b>Pending</b>
-                                <?php } ?>
+                                 
                                  </td>
 									</tr>
 								</table>
@@ -178,7 +172,7 @@ $client = $model->client;
 										</td>
 										<td
 											style="text-transform: uppercase; font-size: 18px; font-weight: 600; padding: 22px; text-align: left; border: 1px solid #ebebeb; white-space: nowrap;">
-											<b>Payment Method</b>
+											<b>Payment Status</b>
 										</td>
 									</tr>
 									<tr>
@@ -202,7 +196,13 @@ $client = $model->client;
                               </td>
 										<td
 											style="font-size: 18px; font-weight: 400; padding: 15px; text-align: left; border: 1px solid #ebebeb;">
-                                  <?= $model->getTransactionType() ?>
+                                  <?php if (!empty($model->paid_on)) { ?>
+                                 <b>Paid On: 	
+                                   <?= \Yii::$app->formatter->asDate($model->paid_on, 'medium');  ?></b>
+											</p>
+                                 <?php } else { ?>
+                                     <b>Pending</b>
+                                <?php } ?>
                               </td>
 									</tr>
 
@@ -351,15 +351,15 @@ $client = $model->client;
 		</table>
 	</div>
 	<htmlpagefooter name="ToxslSignature">
-	<table width="1000" name='footer'>
+	<table width="100%" name='footer'>
 		<tr>
 			<td
-				style='font-size: 15px; padding-bottom: 50px; padding-left: 50px;'><b>
+				style='font-size: 15px; padding-bottom: 50px; padding-left: 50px; text-align: left'><b>
                   <?php echo $model->company->legal_name ?>
                </b></td>
 			<td
-				style='font-size: 15px; padding-bottom: 50px; padding-right: 50px;'
-				align='right' width="50%">
+				style='font-size: 15px; padding-bottom: 50px; padding-right: 50px; text-align: right'
+				 width="50%">
 				<?php if (isset($payment)) { ?>
 				<b>TERMS AND CONDITIONS</b> <br> <small>
                   <?php        echo $payment->terms;        ?>
@@ -384,10 +384,10 @@ $client = $model->client;
 
 						<!--- header start-->
 						<tr>
-							<td style="padding: 20px 10px 10px;" colspan="5">
+							<td style="padding: 20px ;" colspan="5">
 								<table style="width: 100%; border-bottom: 1px solid #ebebeb;">
 									<tr>
-										<td style="padding: 0 0 10px; width: 50%; text-align: left"
+										<td style="padding: 0 0 10px; width: 50%; text-align: right"
 											colspan="5"><img width="150px" src="<?= $model->company->getImageUrl()?>"
 											alt="logo"></td>
 									</tr>

@@ -34,13 +34,15 @@ body {
 								style="width: 100%; border-spacing: 0; border-bottom: 1px solid #ebebeb;">
 								<tr>
 									<td style="padding: 0 0 10px; width: 50%; text-align: left"
-										colspan="5"><img width="150px"
-										src="<?= $model->company->getImageUrl()?>" alt="logo"></td>
-									<td style="padding: 0px 0 20px; text-align: right;">
-										<h1
+										colspan="5"><h1
 											style="font-size: 30px; margin: 0; color: #0079fe; font-weight: 500;">
 											<b>INVOICE</b>
 										</h1>
+										</td>
+									<td style="padding: 0px 0 20px; text-align: right;">
+										<img width="150px"
+										src="<?= $model->company->getImageUrl()?>" alt="logo">
+										
 
 									</td>
 								</tr>
