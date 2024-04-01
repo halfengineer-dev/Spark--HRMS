@@ -76,7 +76,7 @@ $client = $model->client;
 										<td colspan="2" style="text-align: right; padding: 3px 0;">
 											<p
 												style="color: #000; margin: 0; font-weight: 600; font-size: 18px;">
-                                    <?php echo  ($model->company && $model->company->legal_name) ? $model->company->legal_name : ''?>
+                                    <b><?php echo  ($model->company && $model->company->legal_name) ? $model->company->legal_name : ''?></b>
                                  </p>
 										</td>
 									</tr>

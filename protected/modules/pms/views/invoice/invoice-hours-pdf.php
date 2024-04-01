@@ -72,13 +72,15 @@ body {
 								</tr>
 								<tr>
 									<td colspan="2" style="text-align: left; padding: 3px 0;">
-										<h5 style="font-size: 25px; margin: 0; color: #000;"><?= $client->name;?></h5>
+										<h5 style="font-size: 20px; margin: 0; color: #000;"><?= $client->name;?></h5>
 									</td>
 									<td style="width: 10%;">
 									
 									<td colspan="2" style="text-align: right; padding: 3px 0;">
 										<p
-											style="color: #000; margin: 0; font-weight: 600; font-size: 18px;"><?php echo ($model->company && $model->company->legal_name) ? $model->company->legal_name : ''?></p>
+											style="color: #000; margin: 0; font-weight: 600; font-size: 18px;">
+											<b><?php echo ($model->company && $model->company->legal_name) ? $model->company->legal_name : ''?></b>
+										</p>
 									</td>
 								</tr>
 								<tr>
@@ -114,24 +116,7 @@ body {
 									
 									<td colspan="2" style="text-align: right;"></td>
 								</tr>
-								<tr>
-									<td colspan="2" style="text-align: left; padding: 3px 0;"></td>
-									<td style="width: 10%;">
-									
-									<td colspan="2" style="text-align: right;">
-										<p style="margin: 0; font-size: 22px; color: #000;">
-                           <?php if (!empty($model->paid_on)) { ?>
-                                 <b>Paid On: 	
-                                   <?= \Yii::$app->formatter->asDate($model->paid_on, 'medium');  ?></b>
-                                 <?php }  else { ?>
-                                     <b>Pending</b>
-                                <?php } ?>
-                           
-									
-									
-									
-									</td>
-								</tr>
+
 							</table>
 						</td>
 					</tr>
@@ -159,15 +144,10 @@ body {
 <?php if(isset( $model->type)){?>
                            <th
 										style="text-transform: uppercase; color: #000; font-size: 18px; font-weight: 500; padding: 13px 15px; text-align: left; border: 1px solid #ebebeb;">
-										<b>Type</b>
+										<b>Status</b>
 									</th>
                            <?php }?>
-                           <?php if(isset( $model->transaction)){?>
-                           <th
-										style="text-transform: uppercase; color: #000; font-size: 18px; font-weight: 500; padding: 13px 15px; text-align: left; border: 1px solid #ebebeb;">
-										<b> Transaction No</b>
-									</th>
-                           <?php }?>
+                  
                         </tr>
 								<tr>
 									<td
@@ -184,19 +164,19 @@ body {
                               <?= $model->gst?>
                            </td>
 <?php }?>
-<?php if(isset( $model->type)){?>
+
                            <td
 										style="font-size: 18px; font-weight: 400; padding: 13px 15px; text-align: left; border: 1px solid #ebebeb;">
-                             <?= $model->type?>
+                             <?php if (!empty($model->paid_on)) { ?>
+                                 <b>Paid On: 	
+                                   <?= \Yii::$app->formatter->asDate($model->paid_on, 'medium');  ?></b>
+                                 <?php }  else { ?>
+                                     <b>Pending</b>
+                                <?php } ?>
                            </td>
-                           <?php }?>
-                           <?php if(isset( $model->transaction)){?>
-                           <td
-										style="font-size: 18px; font-weight: 400; padding: 13px 15px; text-align: left; border: 1px solid #ebebeb;">
-                              <?= $model->transaction?>
-                           </td>
-                           <?php }?>
-                        </tr>
+
+
+								</tr>
 
 							</table>
 						</td>
@@ -233,6 +213,8 @@ body {
 													style="font-size: 18px; font-weight: 400; padding: 15px; text-align: left; border: 1px solid #ebebeb;">
 													<p style="margin: 0;"> <?php echo $model->project; ?>
                            
+												
+												
 												
 												
 												
