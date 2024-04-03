@@ -22,9 +22,9 @@ class TimerController extends TConsoleController
     }
 
     /**
-     * clear old tickets automcatilly after 30 days
+     * clear old tickets automcatilly after 7 days
      */
-    public function actionExpireTickets()
+    public function actionExpireComplete()
     {
         $query = Ticket::find()->where([
             'in',
@@ -37,12 +37,12 @@ class TimerController extends TConsoleController
         $query->andWhere([
             '<=',
             'DATE(`created_on`)',
-            date('Y-m-d', strtotime('-30 days'))
+            date('Y-m-d', strtotime('-7 days'))
         ]);
 
         foreach ($query->each() as $ticket) {
             $ticket->state_id = Ticket::STATE_FIXED;
-            $ticket->save(false);
+            $ticket->save();
         }
     }
 
