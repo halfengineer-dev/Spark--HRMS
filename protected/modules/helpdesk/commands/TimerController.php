@@ -36,7 +36,7 @@ class TimerController extends TConsoleController
 
         $query->andWhere([
             '<=',
-            'DATE(`created_on`)',
+            'DATE(`end_date`)',
             date('Y-m-d', strtotime('-7 days'))
         ]);
 
