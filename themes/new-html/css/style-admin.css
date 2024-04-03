@@ -20,7 +20,7 @@
  }
 
  a {
- 	text-decoration: none;
+ 	text-decoration: none !important;
  }
 
  h1,
@@ -139,9 +139,9 @@
 
  .breadcrumb {
  	background-color: #fff !important;
- 	border-radius: 0px;
+ 	border-radius: 0px !important;
  	list-style: outside none none;
- 	padding: 13px 15px 0;
+ 	padding: 13px 15px 0 !important;
  }
 
  .mt15 {
@@ -248,13 +248,10 @@
  	margin-bottom: 0 !important;
  }
 
- .card-body {
- 	padding: 1.25rem;
- }
 
  .card {
  	margin-bottom: 15px;
- 	border: 0;
+ 	border: 0 !important;
  }
 
  .badge,
@@ -925,7 +922,7 @@
  }
 
  .dropdown-toggle::after {
- 	display: none;
+ 	display: none !important;
  }
 
  .right-notification .notification-menu li a {
@@ -2043,11 +2040,11 @@
  }
 
  .card-header {
- 	background: #f79b2c;
- 	color: #fff;
+ 	background: #f79b2c !important;
+ 	color: #fff !important;
  	font-size: 16px;
- 	border: 0;
- 	padding: 10px 15px;
+ 	border: 0 !important;
+ 	padding: 10px 15px !important;
  	line-height: 24px;
  }
 

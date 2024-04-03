@@ -1,6 +1,7 @@
 <?php
 use yii\helpers\Html;
 ?>
+<div class="wrapper pb-0">
 <div class="card widget notice-view">
 	<div class="card-header ">
 		<h3 class="card-title">Summary</h3>
@@ -73,3 +74,4 @@ if (($submittedStatus == 0 && $workingHours > 0) && date('l', strtotime('-1 day'
 	</div>
 </div>
 
+</div>
