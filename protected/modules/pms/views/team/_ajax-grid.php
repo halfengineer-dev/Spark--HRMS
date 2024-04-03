@@ -138,7 +138,7 @@ echo TGridView::widget([
             'buttons' => [
                 'delete' => function ($url, $model, $key) {
 
-                    return Html::a("<span class='fa fa-trash-o' title='Delete'></span> ", [
+                    return Html::a("<span class='fa fa-trash' title='Delete'></span> ", [
                         'team/project',
                         'id' => $model->project_id,
                         'action' => 'remove',
