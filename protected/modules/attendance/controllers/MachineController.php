@@ -68,8 +68,7 @@ class MachineController extends TController
                     [
                         'actions' => [
                             'display',
-                            'last-event',
-                            'welcome'
+                            'last-event'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -290,39 +289,6 @@ class MachineController extends TController
         ]);
     }
     
-    public function actionWelcome($uid, $id = null)
-    {
-        $this->layout = 'guest-meal';
-        
-        if ($id == null) {
-            
-            if ($uid == null) {
-                throw new NotFoundHttpException('Device not found');
-            }
-            
-            $gate = Machine::findActive()->cache()
-            ->andWhere([
-                'unique_id' => $uid
-            ])
-            ->one();
-            
-            if (empty($gate)) {
-                if (YII_ENV == 'dev') {
-                    // testing perpose only
-                    $gate = Machine::findActive()->one();
-                } else {
-                    throw new NotFoundHttpException('Gate doesnt exists');
-                }
-            }
-            $id = $gate->id;
-        }
-        
-        $model = $this->findModel($id, false);
-        
-        return $this->render('welcome', [
-            'model' => $model
-        ]);
-    }
 
     public function actionLastEvent($id, $event_id = null)
     {
