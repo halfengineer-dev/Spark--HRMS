@@ -1,0 +1,147 @@
+
+@font-face {
+    font-family: 'dm sans';
+    src: url('../../fonts/dmsans-medium.woff2') format('woff2'),
+        url('../../dmsans-medium.woff') format('woff');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+}
+
+
+@font-face {
+    font-family: 'dm sans';
+    src: url('../../dmsans-regular.woff2') format('woff2'),
+        url('../../dmsans-regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    line-height: 1.2;
+    font-size: 16px;
+    background: #fff;
+    font-weight: 500;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'dm sans';
+}
+
+.logo {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+}
+.copyright-text{
+    font-size: 16px;
+}
+.top_box {
+    height: 55vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+.attendance-wrap {
+    text-align: center;
+    height: 100vh;
+    overflow: hidden;
+    background: #f29421;
+}
+
+.sub-title {
+	text-align: center;
+	font-size: 40px;
+	color: #000;
+}
+
+
+.time-wrap {
+    font-size: 300px;
+    font-weight:500;
+}
+
+.day-wrap {
+    height: 45vh;
+    padding: 20px 0 0px;
+}
+
+.date {
+    font-size: 55px;
+}
+
+.gate-no {
+    font-size: 70px;
+}
+
+.font-600 {
+    font-weight: 600;
+}
+
+.text-blue {
+    color: #000dcc;
+}
+
+@media screen and (max-width: 1600px) {
+    .gate-no {
+        font-size: 50px;
+    }
+    .time-wrap {
+        font-size: 245px;
+    }
+}
+
+@media screen and (max-width: 1500px) {
+    .time-wrap {
+        font-size: 180px;
+    }
+    .date {
+        font-size: 30px;
+    }
+
+    .sub-title {
+        font-size: 30px;
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .time-wrap {
+        font-size: 150px;
+    }
+    .date {
+        font-size: 25px;
+    }
+    .copyright-text {
+        font-size: 14px;
+    }
+    .gate-no {
+        font-size: 40px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .time-wrap {
+        font-size: 80px;
+    }
+    .date {
+        font-size: 20px;
+    }
+    .logo {
+        top: 20px;
+        left: 20px;
+    }
+    .gate-no {
+        font-size: 30px;
+    }
+    .copyright-text {
+        font-size: 12px;
+    }
+    .day-wrap {
+        padding: 10px 0 0px;
+    }
+}
