@@ -49,7 +49,7 @@ class EventController extends ApiTxController
         return $verbs;
     }
 
-    public function actionEvent($cid, $tid = null)
+    public function actionEvent($cid, $uid, $tid = null)
     {
         \Yii::$app->response->format = 'json';
         $response = [
@@ -81,7 +81,7 @@ class EventController extends ApiTxController
         }
         $gate = Machine::findActive()->cache()
             ->andWhere([
-            'ip_address' => \yii::$app->request->userIP
+            'unique_id' => $uid
         ])
             ->one();
 
@@ -96,8 +96,9 @@ class EventController extends ApiTxController
                 $gate = Machine::findActive()->one();
             }
         }
-        $model->machine_event_id = $gate->id;
+        $response['link'] = $gate->getAbsoluteUrl('display');
 
+        $model->machine_event_id = $gate->id;
         if (! $card->user->isActive()) {
             $model->state_id = Event::STATE_NOT_ALLOWED;
             $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
@@ -162,7 +163,7 @@ class EventController extends ApiTxController
      *
      * @return string[]|boolean[]|NULL[]
      */
-    public function actionGateData()
+    public function actionGateData($uid)
     {
         \Yii::$app->response->format = 'json';
         $response = [
@@ -170,11 +171,9 @@ class EventController extends ApiTxController
             'action' => $this->action->id,
             'status' => '400'
         ];
-        $gate = Machine::findActive()
-            ->andWhere([
-            'ip_address' => \yii::$app->request->userIP
-        ])
-            ->one();
+        $gate = Machine::findActive()->andWhere([
+            'unique_id' => $uid
+        ])->one();
         $record = MealRecord::find()->where([
             'day' => date('Y-m-d')
         ])->one();
@@ -187,7 +186,7 @@ class EventController extends ApiTxController
             ], true);
             $response['status'] = '200';
         } else {
-            $response['msg'] = 'Gate is temporarily closed.';
+            $response['msg'] = 'Gate not found.';
             $response['status'] = '400';
         }
         return $response;
