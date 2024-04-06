@@ -49,7 +49,7 @@ class EventController extends ApiTxController
         return $verbs;
     }
 
-    public function actionEvent($cid, $uid, $tid = null)
+    public function actionEvent($cid, $tid = null)
     {
         \Yii::$app->response->format = 'json';
         $response = [
@@ -81,7 +81,7 @@ class EventController extends ApiTxController
         }
         $gate = Machine::findActive()->cache()
             ->andWhere([
-            'unique_id' => $uid
+            'ip_address' => \yii::$app->request->userIP
         ])
             ->one();
 
@@ -96,8 +96,6 @@ class EventController extends ApiTxController
                 $gate = Machine::findActive()->one();
             }
         }
-        $response['link'] = $gate->getAbsoluteUrl('display');
-
         $model->machine_event_id = $gate->id;
         if (! $card->user->isActive()) {
             $model->state_id = Event::STATE_NOT_ALLOWED;
@@ -163,7 +161,7 @@ class EventController extends ApiTxController
      *
      * @return string[]|boolean[]|NULL[]
      */
-    public function actionGateData($uid)
+    public function actionGateData()
     {
         \Yii::$app->response->format = 'json';
         $response = [
@@ -172,8 +170,9 @@ class EventController extends ApiTxController
             'status' => '400'
         ];
         $gate = Machine::findActive()->andWhere([
-            'unique_id' => $uid
+            'ip_address' => \yii::$app->request->userIP
         ])->one();
+
         $record = MealRecord::find()->where([
             'day' => date('Y-m-d')
         ])->one();
@@ -186,7 +185,7 @@ class EventController extends ApiTxController
             ], true);
             $response['status'] = '200';
         } else {
-            $response['msg'] = 'Gate not found.';
+            $response['msg'] = 'Gate is temporarily closed.';
             $response['status'] = '400';
         }
         return $response;
