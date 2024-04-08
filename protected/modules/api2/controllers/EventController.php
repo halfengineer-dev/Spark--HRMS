@@ -97,7 +97,6 @@ class EventController extends ApiTxController
             }
         }
         $model->machine_event_id = $gate->id;
-
         if (! $card->user->isActive()) {
             $model->state_id = Event::STATE_NOT_ALLOWED;
             $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
@@ -170,11 +169,10 @@ class EventController extends ApiTxController
             'action' => $this->action->id,
             'status' => '400'
         ];
-        $gate = Machine::findActive()
-            ->andWhere([
+        $gate = Machine::findActive()->andWhere([
             'ip_address' => \yii::$app->request->userIP
-        ])
-            ->one();
+        ])->one();
+
         $record = MealRecord::find()->where([
             'day' => date('Y-m-d')
         ])->one();

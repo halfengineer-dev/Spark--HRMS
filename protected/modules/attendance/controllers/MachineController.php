@@ -288,6 +288,7 @@ class MachineController extends TController
             'last_out' => $last_out
         ]);
     }
+    
 
     public function actionLastEvent($id, $event_id = null)
     {
