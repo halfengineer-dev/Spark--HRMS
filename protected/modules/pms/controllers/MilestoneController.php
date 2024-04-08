@@ -296,6 +296,11 @@ class MilestoneController extends TController
         $model->currency_type_id = $old->currency_type_id;
 
         $model->amount = $old->amount;
+        $last_code = $model->project->getMilestones()
+            ->select('code')
+            ->orderBy('code DESC')
+            ->scalar();
+        $model->code = $last_code + 1;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
