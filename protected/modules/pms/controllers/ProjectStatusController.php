@@ -535,7 +535,7 @@ class ProjectStatusController extends TController
         ])->andWhere([
             'in',
             't.created_by_id',
-            $queryManagedUsers->select('id')
+            $queryManagedUsers->select('u.id')
         ]);
         $this->updateMenuItems();
         return $this->render('rejected', [
