@@ -128,7 +128,7 @@ echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
     ]
 ]);
 ?> 
-    <?php echo $form->field($model,'responsible_user_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '---Select---','value' => ($issue && !empty($issue->created_by_id)) ? $issue->created_by_id : ''] ) ?>
+    <?php echo $form->field($model,'responsible_user_id')->dropDownList($model->getAssignToOptions(), ['prompt' => '---Select---','value' => ($issue && !empty($issue->testRequest->created_by_id)) ? $issue->testRequest->created_by_id : ''] ) ?>
     
 	<?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '--SELECT--']) ?>
 	     <?php echo $form->field($model,'assign_to_id')->dropDownList($model->getAssignToOptions($model->project_id)) ?>
