@@ -791,7 +791,6 @@ class Package extends \app\components\TActiveRecord
             $this->esi = 0;
             $this->employer_esi = 0;
         } else {
-            $this->insurance = 400;
             $this->pt = 200;
             if ($this->basic <= 15000) {
 

@@ -3047,7 +3047,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $d = $this->managedDepartment;
         if ($d == null) {
             return self::findActive()->alias('u')->andWhere([
-                'id' => $this->id
+                'u.id' => $this->id
             ]);
         }
         return $d->getUsers();
