@@ -586,8 +586,11 @@ class TeamController extends TController
         ]);
     }
 
-    public function actionOptimizeAll()
+    public function actionOptimizeAll($user = null)
     {
+        if ($user) {
+            return $this->actionOptimize($user);
+        }
         $searchModel = new UserSearchModel();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
