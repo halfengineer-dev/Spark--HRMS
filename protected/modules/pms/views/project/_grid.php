@@ -93,10 +93,7 @@ use yii\widgets\Pjax;
 
                 return TProgress::widget([
                         'percent' => $model->progress,
-                        'barOptions' => [
-                            'class' => $model->getProgressContext()
-                        ],
-                        'label' => $model->progress
+                        
                     ]);
                 }
             ],
