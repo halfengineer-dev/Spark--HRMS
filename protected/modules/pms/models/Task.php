@@ -2076,7 +2076,7 @@ class Task extends \app\components\TActiveRecord
             if ($timeNow != $timeTaskEnd && $timeNow < $timeTaskEnd && $timeTaskStart <= $timeNow) {
                 self::log("date change detected and $timeTaken");
                 // date change
-                if ($timeTaken < 9 * 3600) {
+                if ($timeTaken < 10 * 3600) { //10 hours
                     self::log($timeTaken . '  time too less for the day ' . $nextdate);
                     $task->planned_end_date = $nextdate;
                     $task->updateAttributes([
