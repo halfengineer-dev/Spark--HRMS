@@ -2060,8 +2060,8 @@ class Task extends \app\components\TActiveRecord
         self::log('tasksCount: ' . $tasksCount);
         $pending = $dataQuery->sum('estimated_time') - $dataQuery->sum('actual_time');
 
-        if ($pending < 36000) {
-            self::log('total time too less');
+        if ($pending < 3600 * 10) { // 10 hours
+            self::log('total time too less < 10 hours  > ' . $pending);
         }
 
         $timeTaken = 0;
@@ -2072,8 +2072,8 @@ class Task extends \app\components\TActiveRecord
             self::log($task->planned_end_date . ' :checking: ' . $task);
             $timeTaskEnd = date('z', strtotime($task->planned_end_date ?? 'today'));
             $timeTaskStart = date('z', strtotime($task->planned_start_date ?? 'today'));
-            self::log("$timeNow   :  $timeTaskEnd  ");
-            if ($timeNow != $timeTaskEnd && $timeNow < $timeTaskEnd && $timeTaskStart >= $timeNow) {
+            self::log("timeNow: $timeNow  <==>  timeTaskEnd:  $timeTaskEnd  <==> timeTaskStart:$timeTaskStart");
+            if ($timeNow != $timeTaskEnd && $timeNow < $timeTaskEnd && $timeTaskStart <= $timeNow) {
                 self::log("date change detected and $timeTaken");
                 // date change
                 if ($timeTaken < 9 * 3600) {
