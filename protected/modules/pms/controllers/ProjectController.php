@@ -75,9 +75,7 @@ class ProjectController extends TController
                             'high-priority',
                             'priority',
                             'unlock',
-                            'client',
-                            'assign',
-                            'delete-user'
+                            'client'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -87,6 +85,8 @@ class ProjectController extends TController
                     [
                         'actions' => [
 
+                            'assign',
+                            'delete-user',
                             'message',
                             'git-sync'
                         ],
@@ -338,7 +338,7 @@ class ProjectController extends TController
         $model = new Project();
         $model->loadDefaultValues();
         $model->state_id = Project::STATE_PLAN;
- 
+
         $model->title = $old->title;
 
         $model->description = $old->description;
@@ -356,7 +356,7 @@ class ProjectController extends TController
         $model->type_id = $old->type_id;
         $model->company_id = $old->company_id;
         $model->old_project_id = $old->id;
-        
+
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

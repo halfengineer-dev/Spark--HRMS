@@ -520,6 +520,7 @@ class Milestone extends \app\components\TActiveRecord
         if (! User::isAdmin() && ! $this->project->isActive()) {
             return false;
         }
+
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
@@ -557,7 +558,9 @@ class Milestone extends \app\components\TActiveRecord
         if (empty($this->state_id) && $this->isNewRecord) {
             $this->state_id = self::STATE_NSY;
         }
-
+        if (! User::hasRankGreaterThan(9000) && $this->project->state_id != Project::STATE_PLAN) {
+            return false;
+        }
         return true;
     }
 

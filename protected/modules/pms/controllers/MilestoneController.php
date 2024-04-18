@@ -54,7 +54,6 @@ class MilestoneController extends TController
                     [
                         'actions' => [
                             'add',
-                            'update',
                             'clone',
                             'toggle',
                             'funded'
@@ -69,7 +68,8 @@ class MilestoneController extends TController
                         'actions' => [
                             'view',
                             'index',
-                            'tasks'
+                            'tasks',
+                            'update'
                         ],
                         'allow' => true,
                         'roles' => [
