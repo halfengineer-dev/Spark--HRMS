@@ -53,13 +53,13 @@ Pjax::begin([
                     return $data->getRelatedDataLink('assign_to_id');
                 }
             ],
-            [
-                'attribute' => 'responsible_user_id',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('responsible_user_id');
-                }
-            ],
+//             [
+//                 'attribute' => 'responsible_user_id',
+//                 'format' => 'raw',
+//                 'value' => function ($data) {
+//                     return $data->getRelatedDataLink('responsible_user_id');
+//                 }
+//             ],
             [
                 'attribute' => 'type_id',
                 'format' => 'raw',
