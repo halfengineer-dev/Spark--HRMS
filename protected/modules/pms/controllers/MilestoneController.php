@@ -242,7 +242,7 @@ class MilestoneController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        if (! User::hasRankGreaterThan(10000) && $model->state_id >= Milestone::STATE_COMPLETED) {
+        if (! User::hasRankGreaterThan(10000)  &&  $model->state_id >= Milestone::STATE_COMPLETED && $model->project->state_id != Project::STATE_PLAN ) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
         if (! User::hasRankGreaterThan(9000) && $model->project->state_id != Project::STATE_PLAN) {
