@@ -1100,8 +1100,8 @@ class Project extends \app\components\TActiveRecord
      */
     public function getFiles()
     {
-        $query = parent::getFiles();
-        $query->orWhere([
+        $query = File::find();
+        $query->andWhere([
             'project_id' => $this->id
         ]);
         return $query;
@@ -2626,15 +2626,17 @@ class Project extends \app\components\TActiveRecord
             self::STATE_MAINTANCE
         ]);
     }
+
     public function isNotClosed()
     {
         return in_array($this->state_id, [
             self::STATE_PLAN,
             self::STATE_DEV,
             self::STATE_MAINTANCE,
-            self::STATE_HOLD,
+            self::STATE_HOLD
         ]);
     }
+
     public function getEstimatedHours()
     {
         $query = $this->getTasks();
