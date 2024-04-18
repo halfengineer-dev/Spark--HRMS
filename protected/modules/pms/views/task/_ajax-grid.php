@@ -69,6 +69,13 @@ Pjax::begin([
                 }
             ],
             [
+                'attribute' => 'files',
+                'filter' => isset($searchModel) ? $searchModel->getCommits() : null,
+                'value' => function ($data) {
+                    return $data->getFiles()->count();
+                }
+            ],
+            [
                 'attribute' => 'commits',
                 'filter' => isset($searchModel) ? $searchModel->getCommits() : null,
                 'value' => function ($data) {
