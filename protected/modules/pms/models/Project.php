@@ -1736,6 +1736,7 @@ class Project extends \app\components\TActiveRecord
         ]);
         foreach ($query->each() as $model) {
             $model->assign_to_id = $this->manager_id;
+            $model->planned_start_date = date('Y-m-d H:i:s');
             $model->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
             $model->state_id = Task::STATE_ASSIGNED;
             $model->save();
