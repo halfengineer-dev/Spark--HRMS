@@ -110,8 +110,7 @@ echo Execution::widget([
                         $this->context->addPanelUrl('Files [' . $model->getFiles()
                             ->count() . ']', Url::toRoute([
                             '/file/project',
-                            'id' => $model->id,
-                            'model' => get_class($model)
+                            'id' => $model->id
                         ]));
 
                         $this->context->addPanelUrl('Milestones [' . $model->getMilestones()
