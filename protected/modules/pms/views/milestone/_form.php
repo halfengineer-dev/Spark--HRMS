@@ -88,15 +88,16 @@ echo $form->field($model, 'estimated_time')
 // ]
 // ]);
 ?> 
+	<?php if(User::hasRankGreaterThan(9000)){?>
     <?php if ( $model->project->track_budget ) echo $form->field($model, 'amount')->textInput() ?>
     	 
 	 <?php if ( $model->project->track_budget ) echo $form->field($model, 'currency_type_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
-    
+
  	   <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '---SELECT---'])  ?>
 	 		 
 	 		<?php echo $form->field($model, 'is_extended')->checkbox()  ?>
 	 		<?php echo $form->field($model, 'is_funded')->checkbox()  ?>
-	 		
+	     <?php }	 ?>	
 	 </div>
 
 	<div class="form-group col-md-12 text-end">
