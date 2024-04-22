@@ -143,8 +143,8 @@ img {
 <body>
 
 <?php
-$contact = $model->company->contacts[0];
-$entity = $model->company->entities[0];
+$contact = ($model->company && $model->company->activeContact) ? $model->company->activeContact : '';
+$entity = ($model->company && $model->company->activeEntity) ? $model->company->activeEntity : '';
 $client = $model->client;
 ?>
 	<center class="wrapper">

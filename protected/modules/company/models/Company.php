@@ -219,7 +219,7 @@ class Company extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'title',
+                    'title'
                 ],
                 'unique'
             ],
@@ -322,7 +322,16 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
-
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getActiveContact()
+    {
+        return $this->getEntities()
+        ->active()
+        ->one();
+    }
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -332,6 +341,17 @@ class Company extends \app\components\TActiveRecord
         return $this->hasMany(Identity::className(), [
             'company_id' => 'id'
         ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getActiveEntity()
+    {
+        return $this->getEntities()
+            ->active()
+            ->one();
     }
 
     /**
