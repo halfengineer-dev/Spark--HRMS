@@ -895,8 +895,10 @@ class Invoice extends \app\components\TActiveRecord
 
     public function getAmountCurrency()
     {
-        return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
-        // return $this->amount . ' [' . $this->currency->name . ']';
+        return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name, [
+            \NumberFormatter::MAX_SIGNIFICANT_DIGITS => 100
+        ]);
+        // return $this->currency->name . ' ' . $this->amount;
     }
 
     public function isAllowed()
@@ -915,7 +917,9 @@ class Invoice extends \app\components\TActiveRecord
     {
         $amount = $this->amount * $this->gst / 100;
         if ($currency) {
-            $amount = Yii::$app->formatter->asCurrency($amount, $this->currency->name);
+            $amount = Yii::$app->formatter->asCurrency($amount, $this->currency->name, [
+                \NumberFormatter::MAX_SIGNIFICANT_DIGITS => 100
+            ]);
         }
         return $amount;
     }
@@ -924,7 +928,9 @@ class Invoice extends \app\components\TActiveRecord
     {
         $amount = $this->amount + $this->getTaxAmount(false);
         if ($currency) {
-            $amount = Yii::$app->formatter->asCurrency($amount, $this->currency->name);
+            $amount = Yii::$app->formatter->asCurrency($amount, $this->currency->name, [
+                \NumberFormatter::MAX_SIGNIFICANT_DIGITS => 100
+            ]);
         }
         return $amount;
     }
