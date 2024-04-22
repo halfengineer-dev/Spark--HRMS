@@ -13,8 +13,8 @@ use yii\helpers\Html;
 
 <body style="background-color: #fff; color: #202020;">
    <?php
-$contact = ($model->company && $model->company->contacts) ? $model->company->contacts[0] : '';
-$entity = ($model->company && $model->company->entities) ? $model->company->entities[0] : '';
+$contact = ($model->company && $model->company->activeContact) ? $model->company->activeContact : '';
+$entity = ($model->company && $model->company->activeEntity) ? $model->company->activeEntity : '';
 $client = $model->client;
 ?>
 
@@ -76,8 +76,8 @@ $client = $model->client;
 										<td colspan="2" style="text-align: right; padding: 3px 0;">
 											<p
 												style="color: #000; margin: 0; font-weight: 600; font-size: 18px;">
-                                    <b><?php echo  ($model->company && $model->company->legal_name) ? $model->company->legal_name : ''?></b>
-                                 </p>
+												<b><?php echo  ($model->company && $model->company->legal_name) ? $model->company->legal_name : ''?></b>
+											</p>
 										</td>
 									</tr>
 									<tr>
@@ -587,6 +587,8 @@ $client = $model->client;
 		</table>
 	</div>
 	<?php }?>
+
+
 
 
 
