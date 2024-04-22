@@ -56,13 +56,13 @@ $client = $model->client;
 									<tr>
 										<td colspan="2"
 											style="text-align: left; text-transform: uppercase; color: #0083eb; padding: 5px 0;">
-											<h6 style="margin: 0; font-size: 20px;">Bill To :</h6>
+											<h6 style="margin: 0; font-size: 20px;">To :</h6>
 										</td>
 										<td style="width: 10%;">
 										
 										<td colspan="2"
 											style="text-align: right; text-transform: uppercase; color: #0083eb; padding: 5px 0;">
-											<h6 style="margin: 0; font-size: 20px;">Bill From :</h6>
+											<h6 style="margin: 0; font-size: 20px;">From :</h6>
 										</td>
 									</tr>
 									<tr>
