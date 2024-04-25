@@ -1735,6 +1735,9 @@ class Project extends \app\components\TActiveRecord
             ]
         ]);
         foreach ($query->each() as $model) {
+            $model->milestone->end_date =  date('Y-m-d H:i:s', strtotime("+7 day"));
+            $model->milestone->save();
+            
             $model->assign_to_id = $this->manager_id;
             $model->planned_start_date = date('Y-m-d H:i:s');
             $model->planned_end_date = date('Y-m-d H:i:s', strtotime("+1 day"));
