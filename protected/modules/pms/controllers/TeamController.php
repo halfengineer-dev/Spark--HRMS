@@ -76,7 +76,7 @@ class TeamController extends TController
                         ],
                         'allow' => true,
                         'ranks' => [
-                            '>=9000'
+                            '>=5000'
                         ]
                     ],
                     [
