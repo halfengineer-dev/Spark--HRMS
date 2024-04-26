@@ -243,7 +243,7 @@ class TeamController extends TController
         $dataProvider->query->joinWith('department as d');
 
         // techincal Team Work
-        if (! User::isAdmin()) {
+        if (! User::isAdmin() && ! User::hasAccess(5000, 'HR')) {
             if (Yii::$app->user->identity->department->type_id == 0) {
 
                 $dataProvider->query->andWhere([

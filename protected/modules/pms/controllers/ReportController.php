@@ -98,6 +98,16 @@ class ReportController extends TController
                         'ranks' => [
                             '>10000'
                         ]
+                    ],
+
+                    [
+                        'actions' => [
+                            'assignment'
+                        ],
+                        'allow' => true,
+                        'ranks' => [
+                            '>=5000'
+                        ]
                     ]
                 ]
             ]
