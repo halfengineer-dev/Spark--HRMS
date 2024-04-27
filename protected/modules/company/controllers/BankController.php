@@ -191,18 +191,17 @@ class BankController extends TController
 
         $model->bank_name = $old->bank_name;
 
+        $model->iban = $old->iban;
+
         $model->address = $old->address;
-        
+
         $model->country = $old->country;
 
         $model->type_id = $old->type_id;
-        // $model->state_id = $old->state_id
         $model->state_id = $old->state_id;
-        // $model->created_on = $old->created_on
         $model->created_on = $old->created_on;
 
         $model->company_id = $old->company_id;
-        // $model->created_by_id = $old->created_by_id
         $model->created_by_id = $old->created_by_id;
 
         $post = \yii::$app->request->post();
