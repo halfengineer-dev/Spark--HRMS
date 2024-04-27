@@ -68,7 +68,7 @@ class Bank extends \app\components\TActiveRecord
 
     public function getType()
     {
-        return $this->getCurrency();
+        return $this->currency;
     }
 
     /**
