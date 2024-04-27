@@ -58,17 +58,28 @@ class Bank extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return [
-            "WireTransfer/NEFT",
-            "Payoneer ACH ( USA)",
-            "Others"
-        ];
+        return self::getCurrencyOptions();
     }
-    
+
+    public static function getCurrencyOptions()
+    {
+        return self::listData(Currency::findActive()->distinct()->all());
+    }
+
     public function getType()
     {
-        $list = self::getTypeOptions();
-        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+        return $this->getCurrency();
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCurrency()
+    {
+        return $this->hasOne(Currency::className(), [
+            'id' => 'type_id'
+        ])->cache();
     }
 
     const STATE_INACTIVE = 0;
@@ -117,7 +128,7 @@ class Bank extends \app\components\TActiveRecord
     {
         return self::listData(Company::findActive()->all());
     }
-    
+
     public function getCountry()
     {
         if (! is_numeric($this->country)) {
@@ -126,7 +137,7 @@ class Bank extends \app\components\TActiveRecord
         $countries = array_values(World::countries());
         return $countries[$this->country];
     }
-    
+
     public static function getCountryOptions()
     {
         $countries = World::countries();
@@ -531,7 +542,7 @@ class Bank extends \app\components\TActiveRecord
             $model->address = isset($item['address']) ? $item['address'] : $faker->text(10);
 
             $model->country = isset($item['country']) ? $item['country'] : $faker->country;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
 
@@ -544,37 +555,31 @@ class Bank extends \app\components\TActiveRecord
     {
         return 'URN' . substr($this->bank_key, 0, 5);
     }
-    
-    public function getPaymentMethodData($bank, $value) 
-    {
-        if ($value == Payment::TYPE_WIRETRANSFER) 
-        {
-            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->bank_name.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr>';
-            
-            if($bank->iban) 
-            {
-                $html .= '<tr><th style="text-align:left">IBAN Code :</th><td>'.$bank->iban.'</td></tr>';
-            }
-            
-            if($bank->ifsc_code)
-            {
-                $html .= '<tr><th style="text-align:left">IFSC Code :</th><td>'.$bank->ifsc_code.'</td></tr>';
-            }
-            
-            $html .= '<tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr><tr><th style="text-align:left">Country :</th><td>'.$bank->country.'</td></tr></table><br>';
 
-        }  else if ($value == Payment::TYPE_PAYPAL_PAYONEER) 
-        {
-            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>'.$bank->bank_name.'</td></tr><tr><th style="text-align:left">Account No. :</th><td>'.$bank->debit_account_no.'</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>'.$bank->swift_code.'</td></tr>';
-            
-            if($bank->iban)
-            {
-                $html .= '<tr><th style="text-align:left">IBAN Code :</th><td>'.$bank->iban.'</td></tr>';
+    public function getPaymentMethodData($bank, $value)
+    {
+        if ($value == Payment::TYPE_WIRETRANSFER) {
+            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>' . $bank->bank_name . '</td></tr><tr><th style="text-align:left">Account No. :</th><td>' . $bank->debit_account_no . '</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>' . $bank->swift_code . '</td></tr>';
+
+            if ($bank->iban) {
+                $html .= '<tr><th style="text-align:left">IBAN Code :</th><td>' . $bank->iban . '</td></tr>';
             }
-            
-            $html .= '<tr><th style="text-align:left">Address :</th><td>'.$bank->address.'</td></tr><tr><th style="text-align:left">Country :</th><td>'.$bank->country.'</td></tr></table>';
+
+            if ($bank->ifsc_code) {
+                $html .= '<tr><th style="text-align:left">IFSC Code :</th><td>' . $bank->ifsc_code . '</td></tr>';
+            }
+
+            $html .= '<tr><th style="text-align:left">Address :</th><td>' . $bank->address . '</td></tr><tr><th style="text-align:left">Country :</th><td>' . $bank->country . '</td></tr></table><br>';
+        } else if ($value == Payment::TYPE_PAYPAL_PAYONEER) {
+            $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>' . $bank->bank_name . '</td></tr><tr><th style="text-align:left">Account No. :</th><td>' . $bank->debit_account_no . '</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>' . $bank->swift_code . '</td></tr>';
+
+            if ($bank->iban) {
+                $html .= '<tr><th style="text-align:left">IBAN Code :</th><td>' . $bank->iban . '</td></tr>';
+            }
+
+            $html .= '<tr><th style="text-align:left">Address :</th><td>' . $bank->address . '</td></tr><tr><th style="text-align:left">Country :</th><td>' . $bank->country . '</td></tr></table>';
         }
-        
+
         return $html;
     }
 
@@ -586,7 +591,7 @@ class Bank extends \app\components\TActiveRecord
         if (User::hasDepartment('HR') && User::hasRankGreaterThan(5000)) {
             return true;
         }
-        
+
         if (User::hasDepartment('Finance') && User::hasRankGreaterThan(5000)) {
             return true;
         }
