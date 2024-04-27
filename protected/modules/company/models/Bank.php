@@ -305,7 +305,7 @@ class Bank extends \app\components\TActiveRecord
             'iban' => Yii::t('app', 'IBAN'),
             'address' => Yii::t('app', 'Address'),
             'country' => Yii::t('app', 'Country'),
-            'type_id' => Yii::t('app', 'Type'),
+            'type_id' => Yii::t('app', 'Currency'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
             'company_id' => Yii::t('app', 'Company'),
