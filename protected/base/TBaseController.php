@@ -66,23 +66,6 @@ abstract class TBaseController extends Controller
             $this->layout = 'guest-main';
         }
 
-        if (YII_ENV == 'prod' && defined('ENABLE_LDAP') && ! Yii::$app->user->isGuest) {
-
-            $user = Yii::$app->user->identity;
-            if (! empty($user) && ! empty($user->profile)) {
-                $roaster = $user->profile->getCurrentRoaster();
-                if (! $user->hasRank(100000) && ! empty($roaster)) {
-                    // check if user not local and onsite not set
-                    $ip = Yii::$app->getRequest()->getUserIP();
-                    if (! StringHelper::startsWith($ip, '192.168.') && ! $roaster->is_on_site) {
-                        // Stopp access;
-                        Yii::$app->user->logout();
-                        throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page outside office.'));
-                    }
-                }
-            }
-        }
-
         if (defined('ENABLE_IP_LOCK') && Yii::$app->hasModule('security')) {
             if (! Yii::$app->getModule('security')->ipAccessAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page outside office.'));
