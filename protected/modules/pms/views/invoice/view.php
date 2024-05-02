@@ -108,47 +108,51 @@ echo UserAction::widget([
 </div>
 	<div class="card">
 		<div class="card-body">
-<?php if($model->company && $model->company->entities) {?>
+<?php if($model->company && $model->company->activeEntity) {?>
 			<b>1. Online/Paypal:</b>
 			<p
 				style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0; padding: 10px 20px; text-align: left;">
 											<?php
-        echo '<hr>';
-        $entity = $model->company->entities[0];
-        // $link = $model->getAbsoluteUrl('pay');
-        $link = $entity->website . Url::to([
-            '/payment',
-            'a' => $model->amount,
-            'c' => $model->currency . '',
-            'd' => preg_replace('/[^A-Za-z0-9\-]/', '', $model)
-        ]);
-        echo Html::a($link, $link);
+    echo '<hr>';
+    $entity = $model->company->activeEntity;
+    $link = $entity->website . Url::to([
+        '/payment',
+        'a' => $model->amount,
+        'c' => $model->currency . '',
+        'd' => preg_replace('/[^A-Za-z0-9\-]/', '', $model)
+    ]);
+    echo Html::a($link, $link);
 
-        echo '<hr>';
-        ?></p>
-			<b>2. Paypal/Payoneer</b>
-        <?php
-        $banksQuery = $model->company->getBanks()->andWhere([
-            'state_id' => Bank::STATE_ACTIVE,
-            'type_id' => Bank::TYPE_ACH
-        ]);
+    echo '<hr>';
+    ?></p>
         
+	
+        <?php
+    $banksQuery = $model->company->getBanks()->andWhere([
+        'state_id' => Bank::STATE_ACTIVE,
+        'type_id' => Bank::TYPE_ACH
+    ]);
+    if ($banksQuery->count()) {
+        echo '<b>2. Paypal/Payoneer</b>';
         foreach ($banksQuery->each() as $bank) {
             echo $bank->getPaymentMethodData($bank, Payment::TYPE_PAYPAL_PAYONEER);
         }
-        ?>
+    }
+    ?>
         <hr>
-        <b>3. WireTransfer/ACH/NEFT</b>
-        <?php
-        $banksQuery = $model->company->getBanks()->andWhere([
-            'state_id' => Bank::STATE_ACTIVE,
-            'type_id' => Bank::TYPE_WIRE
-        ]);
         
+        <?php
+    $banksQuery = $model->company->getBanks()->andWhere([
+        'state_id' => Bank::STATE_ACTIVE,
+        'type_id' => Bank::TYPE_WIRE
+    ]);
+    if ($banksQuery->count()) {
+        echo '<b>3. WireTransfer/ACH/NEFT</b>';
         foreach ($banksQuery->each() as $bank) {
             echo $bank->getPaymentMethodData($bank, Payment::TYPE_WIRETRANSFER);
         }
-        ?>
+    }
+    ?>
          <hr>
          <?php } ?>
 		</div>

@@ -21,7 +21,7 @@ $client = $model->client;
 	<!-- first pdf -->
 	<div style="background-color: #fff; overflow-x: auto;">
 
-		<table width="100%" cellpadding="0" cellspacing="0"
+		<table  cellpadding="0" cellspacing="0"
 			style="margin: 30px auto; max-width: 100%; background: #fff; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 30px">
 			<tr>
 				<td align="center">
@@ -398,7 +398,7 @@ $client = $model->client;
 
 						<!--- header start-->
 						<tr>
-							<td style="padding: 20px;" colspan="5">
+							<td style="padding: 20px 30px 0px;" colspan="5">
 								<table style="width: 100%; border-bottom: 1px solid #ebebeb;">
 									<tr>
 										<td style="padding: 0 0 10px; width: 50%; text-align: right"
@@ -411,11 +411,12 @@ $client = $model->client;
 						<!--- header end-->
 
 						<!--- body start-->
+						        <?php  if($model->withdrawals) { ?>
 						<tr>
 							<td style="padding: 10px 30px;" colspan="5" width="100%">
 								<table
 									style="border: 1px solid #ebebeb; width: 100%; border-spacing: 0;">
-                       <?php  if($model->withdrawals) { ?>
+                       
                               <tr style="background: #edf1ff">
 
 										<td
@@ -426,7 +427,7 @@ $client = $model->client;
 									<tr>
 										<td style="padding: 30px 15px; text-align: left;">
                                     <?php
-        foreach ($model->withdrawals as $withdrawls) {
+        foreach ($model->pendingWithdrawals as $withdrawls) {
             ?>
                                        <p
 												style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0;">
@@ -435,15 +436,18 @@ $client = $model->client;
 
                                        <?php
         }
-    }
-    ?>
-                                 </td>
-									</tr>
+        ?>
+        				</td>
+					</tr>
+ 
+                                 
 
 								</table>
 							</td>
 						</tr>
-
+       <?php
+    }
+    ?>
 						<tr>
 							<td style="padding: 0px 30px;" colspan="5" width="100%">
 								<table style="width: 100%; border-spacing: 0;">
@@ -587,12 +591,6 @@ $client = $model->client;
 		</table>
 	</div>
 	<?php }?>
-
-
-
-
-
-
 
 
 

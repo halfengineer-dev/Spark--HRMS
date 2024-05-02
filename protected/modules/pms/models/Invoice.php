@@ -449,6 +449,13 @@ class Invoice extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getPendingWithdrawals()
+    {
+        return $this->getWithdrawals()->andWhere([
+            'state_id' => Withdrawal::STATE_PENDING
+        ]);
+    }
+
     public static function getHasManyRelations()
     {
         $relations = [];
