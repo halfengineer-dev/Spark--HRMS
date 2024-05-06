@@ -114,14 +114,14 @@ class PackageController extends TConsoleController
         ])->andWhere([
             '<',
             'created_on',
-            date('Y-m-d', strtotime('-7 days'))
+            date('Y-m-d', strtotime('-2 days'))
         ]);
 
         self::log('Packages Found: ' . $query->count());
 
         foreach ($query->each() as $package) {
             $package->state_id = Package::STATE_ACTIVE;
-            $package->updateHistory('AI Accepted after 7 days.');
+            $package->updateHistory('AI Accepted after 2 days.');
             $package->save();
         }
     }
