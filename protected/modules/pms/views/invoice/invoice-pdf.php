@@ -21,7 +21,7 @@ $client = $model->client;
 	<!-- first pdf -->
 	<div style="background-color: #fff; overflow-x: auto;">
 
-		<table  cellpadding="0" cellspacing="0"
+		<table width="100%" cellpadding="0" cellspacing="0"
 			style="margin: 30px auto; max-width: 100%; background: #fff; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 30px">
 			<tr>
 				<td align="center">
@@ -391,18 +391,19 @@ $client = $model->client;
 	<div style="background-color: #fff; overflow-x: auto;">
 
 		<table width="100%" cellpadding="0" cellspacing="0"
-			style="margin: 30px auto; max-width: 100%; background: #fff; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 30px">
+			style="margin: 10px auto; max-width: 100%; background: #fff; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 10px 30px;">
 			<tr>
 				<td align="center">
 					<table cellspacing="0" cellpadding="0" style="width: 100%;">
 
 						<!--- header start-->
 						<tr>
-							<td style="padding: 20px 30px 0px;" colspan="5">
+							<td style="padding: 20px;" colspan="5">
 								<table style="width: 100%; border-bottom: 1px solid #ebebeb;">
 									<tr>
+										
 										<td style="padding: 0 0 10px; width: 50%; text-align: right"
-											colspan="5"><img width="150px"
+											colspan="5"><img width="100px"
 											src="<?= $model->company->getImageUrl()?>" alt="logo"></td>
 									</tr>
 								</table>
@@ -454,7 +455,7 @@ $client = $model->client;
 									<tr style="background: #edf1ff">
 
 										<th
-											style="color: #000; text-transform: uppercase; font-size: 20px; font-weight: 450; padding: 10px 10px; text-align: left;">
+											style="color: #000; text-transform: uppercase; font-size: 16px; font-weight: 400; padding: 10px 10px; text-align: left;">
 											<b>Payment Options</b>
 										</th>
 
@@ -470,7 +471,7 @@ $client = $model->client;
 											<table style="width: 100%; border-spacing: 0;">
 												<tr>
 													<td
-														style="font-size: 19px; font-weight: 390; padding: 5px 10px; text-align: left; border-bottom: 1px solid #ebebeb;">
+														style="font-size: 14px; font-weight: 300; padding: 5px 10px; text-align: left; border-bottom: 1px solid #ebebeb;">
 														<b> <?= $key +1?>. Online/Paypal</b>
 													</td>
 												</tr>
@@ -503,7 +504,7 @@ $client = $model->client;
 											<table style="width: 100%; border-spacing: 0;">
 												<tr>
 													<td
-														style="font-size: 19px; font-weight: 390; padding: 8px 0; text-align: left; border-bottom: 1px solid #ebebeb;">
+														style="font-size: 14px; font-weight: 300; padding: 8px 0; text-align: left; border-bottom: 1px solid #ebebeb;">
 														<b> <?= $key +1  .'. '.$payment->getTransactionType($value)?></b>
 													</td>
 												</tr>
@@ -535,7 +536,7 @@ $client = $model->client;
 											<table style="width: 100%; border-spacing: 0;">
 												<tr>
 													<td
-														style="font-size: 19px; font-weight: 390; padding: 10px 5px; text-align: left; border-bottom: 1px solid #ebebeb;">
+														style="font-size: 14px; font-weight: 300; padding: 10px 5px; text-align: left; border-bottom: 1px solid #ebebeb;">
 														<b> <?= $key +1  .'. '.$payment->getTransactionType($value)?></b>
 													</td>
 												</tr>
