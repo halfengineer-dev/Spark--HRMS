@@ -832,11 +832,11 @@ class Task extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
-        $settings = new SettingsForm();
-
-        if (! $settings->enable) {
-            self::log("Not enabled");
-            return 0;
+        if (! $this->project->isActive()) {
+            return false;
+        }
+        if (! $this->project->isAllowed()) {
+            return false;
         }
 
         if (! parent::beforeSave($insert)) {
@@ -847,14 +847,6 @@ class Task extends \app\components\TActiveRecord
             return true;
         }
 
-        if (! $this->project->isAllowed()) {
-            return false;
-        }
-
-        if (! $this->project->isActive()) {
-            return false;
-        }
-
         $this->updateActualTime();
 
         if ($this->milestone) {
@@ -863,15 +855,22 @@ class Task extends \app\components\TActiveRecord
                 self::log('  Form Error :milestone overrun');
                 $this->addError('title', 'milestone overrun');
             }
-        }
-
-        // if (! User::hasRankGreaterThan(9000) && $this->planned_end_date != $this->oldAttributes['planned_end_date']) {
-        // if ($settings->allowExtendTaskEndDate) {
-        // return true;
-        // }
-        // $this->addError('planned_end_date', 'You are not allowed to extend end date');
-        // return false;
-        // }
+        } /*
+           * $settings = new SettingsForm();
+           *
+           * if (! $settings->enable) {
+           * self::log("Not enabled");
+           * return 0;
+           * }
+           * // if (! User::hasRankGreaterThan(9000) && $this->planned_end_date != $this->oldAttributes['planned_end_date']) {
+           * // if ($settings->allowExtendTaskEndDate) {
+           * // return true;
+           * // }
+           * // $this->addError('planned_end_date', 'You are not allowed to extend end date');
+           * // return false;
+           * // }
+           *
+           */
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
@@ -928,7 +927,7 @@ class Task extends \app\components\TActiveRecord
                     if (empty($this->end_date)) {
                         $this->end_date = date("Y-m-d H:i:s");
                     }
-                    if (empty($this->conclusion)) {
+                    if ($old_state >= self::STATE_INPROGRESS && empty($this->conclusion)) {
                         Yii::$app->response->redirect($this->getUrl('conclusion'))
                             ->send();
                         return false;
@@ -2076,7 +2075,7 @@ class Task extends \app\components\TActiveRecord
             if ($timeNow != $timeTaskEnd && $timeNow < $timeTaskEnd && $timeTaskStart <= $timeNow) {
                 self::log("date change detected and $timeTaken");
                 // date change
-                if ($timeTaken < 10 * 3600) { //10 hours
+                if ($timeTaken < 10 * 3600) { // 10 hours
                     self::log($timeTaken . '  time too less for the day ' . $nextdate);
                     $task->planned_end_date = $nextdate;
                     $task->updateAttributes([
@@ -2090,7 +2089,7 @@ class Task extends \app\components\TActiveRecord
                 $timeNow = $timeTaskEnd;
                 $timeTaken = 0;
             }
-            //fix end date less than start
+            // fix end date less than start
             if ($timeTaskStart > $timeTaskEnd) {
                 $dateTimeUpdated = strtotime('+1 days', strtotime($task->planned_start_date));
 
