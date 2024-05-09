@@ -525,8 +525,7 @@ class ProjectController extends TController
             'not in',
             'r.rank_id',
             [
-                1,
-                100000
+                1
             ]
         ]);
         $dataProvider->query->andWhere([
