@@ -2763,7 +2763,7 @@ class Project extends \app\components\TActiveRecord
         $hideCost = \Yii::$app->session->set('hide-cost', 0);
         if (User::hasRankGreaterThan(9000) && ! $hideCost) {
 
-            return $this->project->track_budget;
+            return $this->track_budget;
         }
         return false;
     }
