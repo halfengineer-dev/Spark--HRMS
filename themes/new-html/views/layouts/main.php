@@ -19,6 +19,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
+use app\widgets\CostHide;
 
 $user = Yii::$app->user->identity;
 
@@ -117,6 +118,7 @@ $this->beginPage()?>
                 <div class='float-start p-2'
 					style='padding-top: 13px !important'>
 				<?php echo CompanySelect::widget()?>
+				<?php echo CostHide::widget()?>
 				</div>
 				<?php }?>
 				<!--mega menu end-->
