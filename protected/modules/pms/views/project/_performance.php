@@ -58,7 +58,7 @@ use yii\helpers\Url;
                             'data' => $model->getLastPaymentDate() ? $model->getLastPaymentDate()->amount : '',
 
                             'header' => 'Last Payment',
-                            'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
+                            'visible' => $model->showAmount()
                         ],
                         [
                             'url' => Url::toRoute([
@@ -67,7 +67,7 @@ use yii\helpers\Url;
 
                             'data' => $total . ' USD',
                             'header' => 'Total',
-                            'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
+                            'visible' => $model->showAmount()
                         ],
                         [
                             'url' => Url::toRoute([
@@ -76,7 +76,7 @@ use yii\helpers\Url;
 
                             'data' => $pending . ' USD',
                             'header' => 'Pending',
-                            'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
+                            'visible' => $model->showAmount()
                         ],
                         [
                             'url' => Url::toRoute([
@@ -85,7 +85,7 @@ use yii\helpers\Url;
 
                             'data' => $model->getPendingInvoices() . ' USD',
                             'header' => 'Expected',
-                            'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
+                            'visible' => $model->showAmount()
                         ],
                         [
                             'url' => Url::toRoute([
@@ -94,7 +94,7 @@ use yii\helpers\Url;
 
                             'data' => $paid . ' USD',
                             'header' => 'Paid',
-                            'visible' => $model->track_budget && User::hasRankGreaterThan(9000)
+                            'visible' => $model->showAmount()
                         ]
                     ]
                 ]);

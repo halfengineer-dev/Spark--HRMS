@@ -86,6 +86,10 @@ abstract class TBaseController extends Controller
             );
         }
 
+        if (Yii::$app->request->isGet) {
+
+            \Yii::$app->session->set('hide-cost', Yii::$app->request->get('hide-cost', 0));
+        }
         // checks if local access control file exists
         $access = $this->checkLocalAccess();
         if ($access) {

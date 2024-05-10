@@ -90,8 +90,7 @@ class Milestone extends MilestoneModel
      */
     public function search($params)
     {
-        $query = MilestoneModel::find()
-            ->alias('m')
+        $query = MilestoneModel::find()->alias('m')
             ->joinWith('project as p')
             ->joinWith('currency as c')
             ->joinWith('createdBy as cb');
@@ -184,7 +183,8 @@ class Milestone extends MilestoneModel
 
     public function showAmount()
     {
-        if (User::hasRankGreaterThan(9000)) {
+        $hideCost = \Yii::$app->session->set('hide-cost', 0);
+        if (User::hasRankGreaterThan(9000) && ! $hideCost) {
             if (isset($this->project)) {
                 return $this->project->track_budget;
             }
