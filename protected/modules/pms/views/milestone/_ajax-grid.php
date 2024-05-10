@@ -80,16 +80,7 @@ use yii\widgets\Pjax;
                                 return $data->getTotalPendingTime();
                             }
                         ],
-                        'planned_end_date:date',
-                        'actual_start_date:datetime',
-                        'actual_end_date:datetime',
 
-                        [
-                            'attribute' => 'amountCurrency',
-                            'format' => 'raw',
-                            'visible' => isset($searchModel) ? $searchModel->showAmount() : false,
-                            'footer' => Milestone::getTotalAmount($dataProvider->query)
-                        ],
                         [
                             'attribute' => 'state_id',
                             'format' => 'raw',
@@ -98,6 +89,9 @@ use yii\widgets\Pjax;
                                 return $data->getStateBadge();
                             }
                         ],
+                        'planned_end_date:date',
+                        'actual_start_date:datetime',
+                        'actual_end_date:datetime',
                         [
                             'attribute' => 'type_id',
                             'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -105,7 +99,12 @@ use yii\widgets\Pjax;
                                 return $data->getType();
                             }
                         ],
-
+                        [
+                            'attribute' => 'amountCurrency',
+                            'format' => 'raw',
+                            'visible' => isset($searchModel) ? $searchModel->showAmount() : false,
+                            'footer' => Milestone::getTotalAmount($dataProvider->query)
+                        ],
                         'created_on:datetime',
                         [
                             'attribute' => 'created_by_id',
