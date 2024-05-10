@@ -2760,7 +2760,7 @@ class Project extends \app\components\TActiveRecord
 
     public function showAmount()
     {
-        $hideCost = \Yii::$app->session->set('hide-cost', 0);
+        $hideCost = \Yii::$app->session->get('hide-cost', 0);
         if (User::hasRankGreaterThan(9000) && ! $hideCost) {
 
             return $this->track_budget;

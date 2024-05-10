@@ -183,7 +183,7 @@ class Milestone extends MilestoneModel
 
     public function showAmount()
     {
-        $hideCost = \Yii::$app->session->set('hide-cost', 0);
+        $hideCost = \Yii::$app->session->get('hide-cost', 0);
         if (User::hasRankGreaterThan(9000) && ! $hideCost) {
             if (isset($this->project)) {
                 return $this->project->track_budget;
