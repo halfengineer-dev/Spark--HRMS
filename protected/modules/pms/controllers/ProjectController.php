@@ -967,11 +967,14 @@ class ProjectController extends TController
                             'url' => $model->getUrl('archive'),
                             'visible' => User::isAdmin()
                         ];
-                        $this->menu['unarchive'] = [
+                        $this->menu['view'] = [
                             'label' => '<span class="glyphicon glyphicon-triangle-top"></span>',
                             'title' => Yii::t('app', 'UnArchive'),
-                            'url' => $model->getUrl('unarchive'),
-                            'visible' => User::isAdmin()
+                            'url' => [
+                                'view',
+                                'id' => $model->id,
+                                'hide-cost' => 1
+                            ],
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

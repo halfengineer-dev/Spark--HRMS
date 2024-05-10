@@ -24,6 +24,7 @@ use app\modules\pms\models\search\Task;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use yii\helpers\Url;
 
 /**
  * MilestoneController implements the CRUD actions for Milestone model.
@@ -242,7 +243,7 @@ class MilestoneController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        if (! User::hasRankGreaterThan(10000)  &&  $model->state_id >= Milestone::STATE_COMPLETED && $model->project->state_id != Project::STATE_PLAN ) {
+        if (! User::hasRankGreaterThan(10000) && $model->state_id >= Milestone::STATE_COMPLETED && $model->project->state_id != Project::STATE_PLAN) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
         if (! User::hasRankGreaterThan(9000) && $model->project->state_id != Project::STATE_PLAN) {
@@ -442,7 +443,17 @@ class MilestoneController extends TController
                             ]
                             // 'visible' => User::isAdmin ()
                         ];
+                        $this->menu['index'] = [
+                            'label' => '<span class="glyphicon glyphicon-bin"></span>',
+                            'title' => Yii::t('app', 'Hide Cost'),
+                            'url' => [
+                                'index',
+                                'id' => $model->project_id,
+                                'hide-cost' => 1
+                            ]
+                        ];
                     }
+
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
