@@ -566,9 +566,10 @@ class Bank extends \app\components\TActiveRecord
             }
 
             if ($bank->ifsc_code) {
-                $html .= '<tr><th style="text-align:left">IFSC Code :</th><td>' . $bank->ifsc_code . '</td></tr>';
+                $html .= '<tr><th style="text-align:left">IFSC Code/Routing Code :</th><td>' . $bank->ifsc_code . '</td></tr>';
             }
-
+            $html .= '<tr><th style="text-align:left">Currency :</th><td>' . $bank->currency . '</td></tr>';
+            
             $html .= '<tr><th style="text-align:left">Address :</th><td>' . $bank->address . '</td></tr><tr><th style="text-align:left">Country :</th><td>' . $bank->country . '</td></tr></table><br>';
         } else if ($value == Payment::TYPE_PAYPAL_PAYONEER) {
             $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>' . $bank->bank_name . '</td></tr><tr><th style="text-align:left">Account No. :</th><td>' . $bank->debit_account_no . '</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>' . $bank->swift_code . '</td></tr>';
@@ -576,7 +577,8 @@ class Bank extends \app\components\TActiveRecord
             if ($bank->iban) {
                 $html .= '<tr><th style="text-align:left">IBAN Code :</th><td>' . $bank->iban . '</td></tr>';
             }
-
+            $html .= '<tr><th style="text-align:left">Currency :</th><td>' . $bank->currency . '</td></tr>';
+            
             $html .= '<tr><th style="text-align:left">Address :</th><td>' . $bank->address . '</td></tr><tr><th style="text-align:left">Country :</th><td>' . $bank->country . '</td></tr></table>';
         }
 
