@@ -916,7 +916,9 @@ class Invoice extends \app\components\TActiveRecord
         if (User::hasRankGreaterThan(9000)) {
             return true;
         }
-
+        if (User::hasAccess(5000, 'Finance')) {
+            return true;
+        }
         return false;
     }
 
