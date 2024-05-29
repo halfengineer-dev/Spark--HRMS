@@ -85,9 +85,9 @@ class InvoiceController extends TController
                             'method'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=9000'
-                        ]
+                        'matchCallback' => function () {
+                            return User::hasDepartment('PC') || User::hasAccess(5000, 'Finance');
+                        }
                     ],
                     [
                         'actions' => [
@@ -465,7 +465,7 @@ class InvoiceController extends TController
 
         $html = $this->renderPartial('report', [
             'project' => $project,
-            'pdf' => !$showhtml
+            'pdf' => ! $showhtml
         ]);
         if ($showhtml) {
             return $html;
@@ -483,7 +483,7 @@ class InvoiceController extends TController
      *
      * @param integer $id
      */
-    public function actionExportHoursPdf($id, $showhtml=0)
+    public function actionExportHoursPdf($id, $showhtml = 0)
     {
         $form = new InvoiceForm();
         $model = $this->findModel($id);
@@ -517,8 +517,7 @@ class InvoiceController extends TController
                 'pdf' => true,
                 'team' => $team
             ]);
-            if ( $showhtml )
-            {
+            if ($showhtml) {
                 echo $html;
                 exit();
             }
