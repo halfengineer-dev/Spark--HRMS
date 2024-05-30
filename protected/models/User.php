@@ -2042,10 +2042,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getTimer()
     {
-        $timer = Timer::findOne([
-            'created_by_id' => $this->id,
-            'state_id' => Timer::STATE_START
-        ]);
+        $timer = $this->getTodayTimersQyery()->one();
         if ($timer != null) {
             return $timer->linkify();
         } else {
@@ -2053,7 +2050,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
     }
 
-    public function getTodayTimer()
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTodayTimersQyery()
     {
         return $this->hasOne(Timer::className(), [
             'created_by_id' => 'id'
@@ -2061,6 +2062,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'state_id' => Timer::STATE_START,
             'DATE(`created_on`)' => date('Y-m-d')
         ]);
+    }
+
+    public function stopAllTimers()
+    {
+        foreach ($this->getTodayTimersQyery()->each() as $timer) {
+            $timer->stopTimer();
+        }
     }
 
     public function getPrevEvents($date)

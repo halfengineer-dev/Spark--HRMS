@@ -22,6 +22,7 @@ use app\modules\pms\models\ProjectStatus;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use yii\web\Application;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -503,7 +504,7 @@ class Record extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof Application) {
             if ($insert) {
                 $this->type_id = self::TYPE_AUTO;
             }
@@ -1313,6 +1314,10 @@ class Record extends \app\components\TActiveRecord
                 ]);
             }
         }
+
+        // stop all user timers if he open or close gate
+        $event->user->stopAllTimers();
+
         $record = Record::find()->where([
             'user_id' => $event->user_id,
             'day' => $event->date
