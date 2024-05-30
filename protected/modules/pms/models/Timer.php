@@ -465,7 +465,6 @@ class Timer extends \app\components\TActiveRecord
             't.state_id' => self::STATE_START
         ]);
         $query->andFilterWhere([
-
             'u.state_id' => User::STATE_ACTIVE
         ]);
 
@@ -510,7 +509,7 @@ class Timer extends \app\components\TActiveRecord
         $not_running_timers = [];
 
         foreach ($usersQuery->each() as $user) {
-            if ($user->todayTimer == null) {
+            if ($user->getTodayTimersQuery()->count() == 0) {
 
                 $not_running_timers[] = $user;
             }
