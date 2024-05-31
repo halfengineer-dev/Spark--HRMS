@@ -2042,7 +2042,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getTimer()
     {
-        $timer = $this->getTodayTimersQyery()->one();
+        $timer = $this->getTodayTimersQuery()->one();
         if ($timer != null) {
             return $timer->linkify();
         } else {
@@ -2054,7 +2054,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getTodayTimersQyery()
+    public function getTodayTimersQuery()
     {
         return $this->hasOne(Timer::className(), [
             'created_by_id' => 'id'
@@ -2066,7 +2066,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function stopAllTimers()
     {
-        foreach ($this->getTodayTimersQyery()->each() as $timer) {
+        foreach ($this->getTodayTimersQuery()->each() as $timer) {
             $timer->stopTimer();
         }
     }
