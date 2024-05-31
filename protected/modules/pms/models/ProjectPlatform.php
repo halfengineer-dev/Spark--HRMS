@@ -14,6 +14,7 @@ namespace app\modules\pms\models;
 use app\models\User;
 use Yii;
 use app\modules\gitlab\models\Node;
+use yii\web\Application;
 
 /**
  * This is the model class for table "tbl_pms_project_platform".
@@ -299,6 +300,23 @@ class ProjectPlatform extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getConsumedTaskTime()
+    {
+        $query = $this->getTasks()->andWhere([
+            'in',
+            'state_id',
+            [
+                Task::STATE_UNDERREVIEW,
+                Task::STATE_FIXED,
+                Task::STATE_FIXED
+            ]
+        ]);
+        ;
+        $time = $query->sum('actual_time');
+
+        return \Yii::$app->formatter->asHours($time);
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -381,7 +399,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof Application) {
             // $comment = "Updating Platform";
             // $this->updateHistory($comment);
             return true;

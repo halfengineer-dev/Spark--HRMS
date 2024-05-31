@@ -33,17 +33,25 @@ use yii\widgets\Pjax;
                 }
             ],
             [
-                'attribute' => 'tasks',
+                'attribute' => 'Time Consumed',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getPendingTasks()->count();
+                    return $data->getConsumedTaskTime();
                 }
             ],
+
             [
                 'attribute' => 'Tasks Time',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getPendingTaskTime();
+                }
+            ],
+            [
+                'attribute' => 'tasks',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingTasks()->count();
                 }
             ],
             'repo_url:url',
