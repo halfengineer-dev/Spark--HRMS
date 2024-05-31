@@ -1982,16 +1982,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function sendTimerReminder()
     {
-        $view = "timer";
         $sub = "Timer not running reminder";
         EmailQueue::add([
             'to' => $this->email,
             'subject' => $sub,
-            'view' => $view,
-            'viewArgs' => [
-                'model' => $this
-            ]
-        ], true);
+            'html' => $sub
+        ], false);
     }
 
     public function getMyTests()

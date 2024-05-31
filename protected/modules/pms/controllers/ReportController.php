@@ -1377,7 +1377,7 @@ class ReportController extends TController
             if ($presentQuery->count() > 0) {
                 foreach ($presentQuery->each() as $present) {
                     if ($present->user != null && $present->user->state_id == User::STATE_ACTIVE) {
-                        if ($present->user->profile != null && $present->user->todayTimer == null) {
+                        if ($present->user->profile != null && $present->user->getTodayTimersQuery()->count() == 0) {
 
                             $present->user->sendTimerReminder();
                         }
