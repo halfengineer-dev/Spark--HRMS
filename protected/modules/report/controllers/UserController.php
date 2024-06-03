@@ -71,13 +71,13 @@ class UserController extends TController
 
     public function actionReport($duration = null, $company_id = null, $year = null)
     {
-        $year = isset($year) ? $year : date('Y');
-        $users = User::monthly(null, null, 'created_on', $year . '-01-01');
+        $year = isset($year) ? $year. '-01-01' : date('Y-m-01');
+        $users = User::monthly(null, null, 'created_on', $year );
         $deletedUsers = User::monthly([
             User::STATE_DELETED,
             User::STATE_BANNED
-        ], null, 'last_visit_time', $year . '-01-01');
-        $activeUsers = Attendance::monthly(null, null, 'month', $year . '-01-01');
+        ], null, 'last_visit_time', $year );
+        $activeUsers = Attendance::monthly(null, null, 'month', $year );
         $dataArray = [];
         foreach (array_keys($activeUsers) as $key) {
             $columns['time'] = $key;
