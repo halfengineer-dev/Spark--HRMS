@@ -509,7 +509,7 @@ class Timer extends \app\components\TActiveRecord
         $not_running_timers = [];
 
         foreach ($usersQuery->each() as $user) {
-            if ($user->getTodayTimersQuery()->count() == 0) {
+            if ($user->getTodayTimersCount() == 0) {
 
                 $not_running_timers[] = $user;
             }

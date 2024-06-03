@@ -50,17 +50,14 @@ use app\modules\pms\models\ProjectStatus as PmsProjectStatus;
 use app\modules\pms\models\ProjectType as PmsProjectType;
 use app\modules\pms\models\ReleaseSheetItem;
 use app\modules\pms\models\ReleaseSheetItem as PmsReleaseSheetItem;
-use app\modules\pms\models\Task;
 use app\modules\pms\models\Task as PmsTask;
 use app\modules\pms\models\TaskType as PmsTaskType;
-use app\modules\pms\models\Team;
 use app\modules\pms\models\Team as PmsTeam;
-use app\modules\pms\models\Timer;
+use app\modules\qa\models\Timer as QaTimer;
 use app\modules\pms\models\Timer as PmsTimer;
-use app\modules\qa\models\Request;
+use app\modules\qa\models\Request as QaRequest;
 use app\modules\review\models\Feedback;
 use app\modules\review\models\Feedback as ReviewFeedback;
-use app\modules\review\models\Goal;
 use app\modules\review\models\Goal as ReviewGoal;
 use app\modules\review\models\My as ReviewMy;
 use app\modules\target\models\Goal as TargetGoal;
@@ -431,14 +428,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getTasks()
     {
-        return $this->hasMany(Task::className(), [
+        return $this->hasMany(PmsTask::className(), [
             'assign_to_id' => 'id'
         ])->cache(100);
     }
 
     public function getBugs()
     {
-        return $this->hasMany(Task::className(), [
+        return $this->hasMany(PmsTask::className(), [
             'responsible_user_id' => 'id'
         ])->cache(100);
     }
@@ -450,9 +447,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'in',
             'state_id',
             [
-                Task::STATE_ASSIGNED,
-                Task::STATE_INPROGRESS,
-                Task::STATE_NEW
+                PmsTask::STATE_ASSIGNED,
+                PmsTask::STATE_INPROGRESS,
+                PmsTask::STATE_NEW
             ]
         ])
             ->orderBy([
@@ -467,7 +464,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'in',
             'state_id',
             [
-                Task::STATE_UNDERREVIEW
+                PmsTask::STATE_UNDERREVIEW
             ]
         ])
             ->orderBy([
@@ -477,7 +474,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getRequests()
     {
-        return $this->hasMany(Request::className(), [
+        return $this->hasMany(QaRequest::className(), [
             'assign_to_id' => 'id'
         ]);
     }
@@ -489,9 +486,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'in',
             'state_id',
             [
-                Request::STATE_INPROGRESS,
-                Request::STATE_HOLD,
-                Request::STATE_ASSIGNED
+                QaRequest::STATE_INPROGRESS,
+                QaRequest::STATE_HOLD,
+                QaRequest::STATE_ASSIGNED
             ]
         ])
             ->orderBy([
@@ -616,7 +613,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ];
         $relations['assigned_to_id'] = [
             'tasks',
-            'Task',
+            'PmsTask',
             'id'
         ];
         $relations['AnnouncementPosts'] = [
@@ -1907,7 +1904,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getTeam()
     {
-        return $this->hasMany(Team::className(), [
+        return $this->hasMany(PmsTeam::className(), [
             'user_id' => 'id'
         ]);
     }
@@ -1992,12 +1989,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getMyTests()
     {
-        return $this->hasMany(Request::className(), [
+        return $this->hasMany(QaRequest::className(), [
             'assign_to_id' => 'id'
         ])->andOnCondition([
             '>',
             'state_id',
-            Request::STATE_CLOSED
+            QaRequest::STATE_CLOSED
         ]);
     }
 
@@ -2046,16 +2043,35 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
     }
 
+    public function getTodayTimersCount()
+    {
+        return $this->getTodayTimersQuery()->count() + $this->getTodayQaTimersQuery()->count();
+    }
+
     /**
      *
      * @return \yii\db\ActiveQuery
      */
     public function getTodayTimersQuery()
     {
-        return $this->hasOne(Timer::className(), [
+        return $this->hasOne(PmsTimer::className(), [
             'created_by_id' => 'id'
         ])->andOnCondition([
-            'state_id' => Timer::STATE_START,
+            'state_id' => PmsTimer::STATE_START,
+            'DATE(`created_on`)' => date('Y-m-d')
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTodayQaTimersQuery()
+    {
+        return $this->hasOne(QaTimer::className(), [
+            'created_by_id' => 'id'
+        ])->andOnCondition([
+            'state_id' => QaTimer::STATE_START,
             'DATE(`created_on`)' => date('Y-m-d')
         ]);
     }
@@ -2063,6 +2079,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function stopAllTimers()
     {
         foreach ($this->getTodayTimersQuery()->each() as $timer) {
+            $timer->stopTimer();
+        }
+        foreach ($this->getTodayQaTimersQuery()->each() as $timer) {
             $timer->stopTimer();
         }
     }
@@ -2576,13 +2595,13 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getTask($start_date = null, $end_date = null)
     {
-        $taskQuery = Task::find()->where([
+        $taskQuery = PmsTask::find()->where([
             'assign_to_id' => $this->id
         ])->andWhere([
             'in',
             'state_id',
             [
-                Task::STATE_UNDERREVIEW
+                PmsTask::STATE_UNDERREVIEW
             ]
         ]);
 
@@ -2601,7 +2620,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getTaskTimeByDate($end_date)
     {
-        $taskQuery = Task::find()->cache()->where([
+        $taskQuery = PmsTask::find()->cache()->where([
             'assign_to_id' => $this->id
         ]);
 
@@ -2614,7 +2633,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getRequestTimeByDate($end_date)
     {
-        $taskQuery = Request::find()->cache()->where([
+        $taskQuery = QaRequest::find()->cache()->where([
             'assign_to_id' => $this->id
         ]);
 
@@ -2627,7 +2646,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getTaskEstimatedTimeByDate($end_date)
     {
-        $taskQuery = Task::find()->cache()->where([
+        $taskQuery = PmsTask::find()->cache()->where([
             'assign_to_id' => $this->id
         ]);
 
@@ -2640,7 +2659,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getRequestEstimatedTimeByDate($end_date)
     {
-        $taskQuery = Request::find()->cache()->where([
+        $taskQuery = QaRequest::find()->cache()->where([
             'assign_to_id' => $this->id
         ]);
 
@@ -2803,7 +2822,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $query = Project::find()->where([
             'in',
             'id',
-            Team::myProjects()
+            PmsTeam::myProjects()
         ])->orderBy("id desc");
         return $query;
     }
@@ -2990,7 +3009,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getFeedbacks()
     {
-        $goal = Goal::find()->where([
+        $goal = ReviewGoal::find()->where([
             'user_id' => $this->id
         ])
             ->andWhere([
@@ -3497,7 +3516,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getLatestRating()
     {
-        $goal = Goal::find()->cache()
+        $goal = ReviewGoal::find()->cache()
             ->where([
             'user_id' => $this->id
         ])
