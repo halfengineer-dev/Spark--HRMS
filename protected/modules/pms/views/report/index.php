@@ -188,7 +188,7 @@ $form = TActiveForm::begin([
 
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'header' => 'Working Users',
+                'header' => 'Working',
                 'value' => function ($data) {
                     return $data->getWorkingUsersCount();
                 }
@@ -205,7 +205,7 @@ $form = TActiveForm::begin([
                 'header' => 'Estimated (Hrs)',
                 'value' => function ($data) {
                     $query = $data->getOpenTasks();
-                    $pending_task_time = (int) $query->sum('estimated_time');
+                    $pending_task_time = (int) $query->sum('estimated_time') - (int) $query->sum('actual_time');
                     return round($pending_task_time / 3600, 2);
                 }
             ],
@@ -272,7 +272,7 @@ $form = TActiveForm::begin([
                 'format' => 'raw',
                 'value' => function ($model) {
 
-                return TProgress::widget([
+                    return TProgress::widget([
                         'percent' => $model->progress,
                         'barOptions' => [
                             'class' => $model->getProgressContext()
@@ -285,7 +285,7 @@ $form = TActiveForm::begin([
                 'attribute' => 'performance',
                 'format' => 'raw',
                 'value' => function ($model) {
-                return TProgress::widget([
+                    return TProgress::widget([
                         'percent' => $model->performance,
                         'barOptions' => [
                             'class' => $model->getContext()
