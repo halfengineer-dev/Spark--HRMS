@@ -43,7 +43,7 @@ class CostHide extends TBaseWidget
         }
 
         $lebel = $hideCost ? 'Show Cost' : 'Hide Cost';
-        echo '<div class="form-group">';
+        echo '<div class=" hide-cost">';
         echo Html::a($lebel, $url);
         echo '</div>';
     }

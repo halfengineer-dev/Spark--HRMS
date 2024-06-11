@@ -23,7 +23,6 @@ use yii\widgets\Pjax;
 		<div class="card-body position-relative">
 			<div class="col-md-12">
 <?php Pjax::begin(['id'=>'project-team-pjax-grid']); ?>
-
  <?php
 echo TGridView::widget([
     'id' => 'project-team-grid-view',
@@ -36,7 +35,7 @@ echo TGridView::widget([
     'columns' => [
         'id',
         [
-            'attribute' => 'user_id',
+            'attribute' => 'profile_file',
             'format' => 'raw',
             'value' => function ($data) {
                 return Html::img($data->user->getImageUrl(250), [
