@@ -1093,6 +1093,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'unique'
             ],
             [
+                'email',
+                'filter',
+                'filter' => 'strtolower'
+            ],
+            [
                 [
                     'password',
                     'newPassword',
