@@ -115,8 +115,7 @@ $this->beginPage()?>
                <?php echo TopNavbar::widget(['visible'=>true])?>
                 <?php echo MealCount::widget()?>
                 <?php if(User::isManager()){?>
-                <div class='float-start p-2'
-					style='padding-top: 13px !important'>
+                <div class='float-start p-2 comp_search position-relative'>
 				<?php echo CompanySelect::widget()?>
 				<?php echo CostHide::widget()?>
 				</div>

@@ -22,7 +22,7 @@ $client = $model->client;
 	<div style="background-color: #fff; overflow-x: auto;">
 
 		<table width="100%" cellpadding="0" cellspacing="0"
-			style="margin: 30px auto; max-width: 100%; background: #fff; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 40px 64px 20px;">
+			style="margin: 30px auto; max-width: 100%; background: #fff; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 40px 64px 20px; table-layout: fixed;">
 			<tr>
 				<td align="center">
 					<table cellspacing="0" cellpadding="0" style="width: 100%;">
@@ -37,7 +37,7 @@ $client = $model->client;
 										</td>
 										<td style="padding: 0 0 10px; width: 50%; text-align: right"
 											colspan="2"><img
-											src="<?= $model->company->getImageUrl()?>" alt="logo"></td>
+											src="<?= $model->company->getImageUrl()?>" alt="logo" style="width: 120px;"></td>
 
 
 									</tr>
@@ -115,14 +115,14 @@ $client = $model->client;
 										<td style="text-align: right;" colspan="2" style="width:40%; margin-left:auto; ">
 											<table border-collapse="collapse" style="width: 100%; border-spacing: 0; margin-left:auto">
 												<tr>
-													<td colspan="2"></td>
-													<td colspan="2"
+												
+													<td colspan="4"
 														style="text-align:left; background: #d0e3f2; padding:8px 10px; font-size: 14px;width: 280px; ">
 														<table style="width:100%; ">
 															<tr>
 																<td align="left" style="width:140px;font-size:14px;"> <p style="margin-bottom:0;">Invoice no  </p>
 						                                            </td>
-																	<td align="left" style="width:140px;font-size:14px;">
+																	<td align="left" style="font-size:14px;">
 																	: <?= $model->code ?>
 																	</td>
 															</tr>
@@ -131,7 +131,7 @@ $client = $model->client;
 															<tr>
 																<td align="left" style="width:140px;font-size:14px;"> <p style="margin-bottom:0;">Transaction No  </p>
 						                                            </td>
-																	<td align="left" style="width:140px;font-size:14px;">
+																	<td align="left" style="font-size:14px;">
 																	: <?= $model->transaction ?>
 																	</td>
 															</tr>
@@ -141,7 +141,7 @@ $client = $model->client;
 															<tr>
 																<td align="left" style="width:140px;font-size:14px;"> <p style="margin-bottom:0;">GST  </p>
 						                                            </td>
-																	<td align="left" style="width:140px;font-size:14px;">
+																	<td align="left" style="font-size:14px;">
 																	: <?= $model->gst ?>
 																	</td>
 															</tr>
@@ -151,7 +151,7 @@ $client = $model->client;
 															<tr>
 																<td align="left" style="width:140px;font-size:14px;"> <p style="margin-bottom:0;">Date </p>
 						                                            </td>
-																	<td align="left" style="width:140px;font-size:14px;">
+																	<td align="left" style="font-size:14px;">
 																	: <?= \Yii::$app->formatter->asDate($model->invoiced_on, 'medium'); ?>
 																	</td>
 															</tr>
@@ -160,7 +160,7 @@ $client = $model->client;
 															<tr>
 																<td align="left" style="width:140px;font-size:14px;"> <p style="margin-bottom:0;">Payment Status  </p>
 						                                            </td>
-																	<td align="left" style="width:140px;font-size:14px;">
+																	<td align="left" style="font-size:14px;">
 																	: <?php if (!empty($model->paid_on)) { ?>
 																<?= \Yii::$app->formatter->asDate($model->paid_on, 'medium'); ?>
 															<?php } else { ?>
@@ -183,7 +183,7 @@ $client = $model->client;
 						</tr>
 						
 						<tr>
-							<td style="padding: 20px 0;" colspan="4" width="100%">
+							<td style="padding: 20px 0;" colspan="4">
 								<table style="width: 100%; border-spacing: 0; border-collapse: collapse;">
 									<tr style="background: #0170c8">
 						
@@ -219,14 +219,13 @@ $client = $model->client;
 						
 						
 						<tr>
-							<td style="padding: 20px 0;" colspan="4" width="100%">
+							<td style="padding: 20px 0;" colspan="4">
 								<table style="width: 100%; border-spacing: 0;">
 									<tr>
-										<td style="padding: 10px 0; width: 65%; text-align: center; " colspan="2">
+										<td style="padding: 10px 0; width: 65%; text-align: center; " colspan="3">
 						
-							
 										</td>
-										<td style="text-align: right; padding: 10px 15px; width: 40%; background: #d0e3f2;" colspan="1">
+										<td style="text-align: right; padding: 10px 15px; width: 35%; background: #d0e3f2;" colspan="1">
 											<table style="width: 100%; border-spacing: 0;">
 												<tr>
 													<td style="text-align: left; padding: 4px;">
@@ -334,7 +333,7 @@ $client = $model->client;
 	</div>
 
 	<htmlpagefooter name="ToxslSignature">
-	<table width="100%" name='footer' style="padding: 25px 50px 50px">
+	<table width="100%" name='footer' style="padding: 25px 40px 50px">
 		<tr>
 	
 				<td style='font-size: 13px; color: #000; text-align: left ;padding: 0;'>
@@ -381,10 +380,10 @@ $client = $model->client;
 	<pagebreak>
 <?php if ( isset($payment) && $payment) { ?>
 	
-	<div style="background-color: #fff; overflow-x: auto;">
+	<div style="background-color: #fff; overflow-x: auto; table-layout:fixed;">
 
 		<table width="100%" cellpadding="0" cellspacing="0"
-			style="margin: 10px auto; max-width: 100%; background: #fff; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding:40px 50px 64px">
+			style="margin: 10px auto; max-width: 100%; background: #fff; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding:40px 50px 64px; table-layout: fixed;">
 			<tr>
 				<td align="center">
 					<table cellspacing="0" cellpadding="0" style="width: 100%;">
@@ -398,7 +397,7 @@ $client = $model->client;
 										</td>
 										<td style="padding: 0 0 10px; width: 50%; text-align: right"
 											colspan="3"><img
-											src="<?= $model->company->getImageUrl()?>" alt="logo"></td>
+											src="<?= $model->company->getImageUrl()?>" alt="logo" style="width: 120px;"></td>
 									</tr>
 								</table>
 							</td>
@@ -408,7 +407,7 @@ $client = $model->client;
 						<!--- body start-->
 						        <?php  if($model->withdrawals) { ?>
 						<tr>
-							<td style="padding: 0 0 10px;" colspan="4" width="100%">
+							<td style="padding: 0 0 10px;" colspan="4">
 								<table style=" width: 100%; border-spacing: 0; border: 1px solid #000;" cellspacing="0" cellpadding="0">
                        
                               <tr>
@@ -443,7 +442,7 @@ $client = $model->client;
     }
     ?>
 						<tr>
-							<td style="padding: 0px 0;" colspan="4" width="100%">
+							<td style="padding: 0px 0;" colspan="4">
 								<table style="width: 100%; border-spacing: 0; border:1px solid #000;" cellspacing="0" cellpadding="0">
 									<tr>
 
