@@ -43,8 +43,7 @@ class BankController extends TController
                             'clear',
                             'delete',
                             'mass',
-                            'add',
-                            'update',
+
                             'clone'
                         ],
                         'allow' => true,
@@ -56,10 +55,13 @@ class BankController extends TController
                         'actions' => [
                             'index',
                             'view',
-                            'ajax'
+                            'ajax',
+                            'add',
+                            'update'
                         ],
                         'allow' => true,
                         'groups' => [
+
                             'HR',
                             'Finance',
                             'Directors'
