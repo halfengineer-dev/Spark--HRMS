@@ -198,7 +198,7 @@ $form = TActiveForm::begin([
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>All($)</a>',
                 'filter' => false,
-                'visible' => (! $client_id),
+                'visible' => (! $client_id && ! $hideCost),
                 'value' => function ($data) {
 
                     return $data->getMilestonesTotal();
@@ -208,7 +208,7 @@ $form = TActiveForm::begin([
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>UnPaid($)</a>',
                 'filter' => false,
-                'visible' => (! $client_id),
+                'visible' => (! $client_id && ! $hideCost),
                 'value' => function ($data) {
 
                     return $data->getMilestonesTotal() - $data->getPaidInvoices();
@@ -218,7 +218,7 @@ $form = TActiveForm::begin([
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Exp.($)</a>',
                 'filter' => false,
-                'visible' => (! $client_id),
+                'visible' => (! $client_id && ! $hideCost),
                 'value' => function ($data) {
 
                     return $data->getPendingInvoices();

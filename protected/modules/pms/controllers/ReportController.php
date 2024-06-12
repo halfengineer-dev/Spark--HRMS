@@ -199,13 +199,13 @@ class ReportController extends TController
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-
             'client_id' => $id,
             'platform_id' => $platform_id,
             'priority_id' => $priority_id,
             'manager_id' => $manager_id,
             'milestone_type' => $milestone_type,
-            'is_lock' => $is_lock
+            'is_lock' => $is_lock,
+            'hideCost' => \Yii::$app->session->get('hide-cost', 0)
         ]);
     }
 
@@ -282,7 +282,8 @@ class ReportController extends TController
             'priority_id' => $priority_id,
             'manager_id' => $manager_id,
             'milestone_type' => $milestone_type,
-            'is_lock' => $is_lock
+            'is_lock' => $is_lock,
+            'hideCost' => \Yii::$app->session->get('hide-cost', 0)
         ]);
     }
 
