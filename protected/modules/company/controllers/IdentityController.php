@@ -43,8 +43,6 @@ class IdentityController extends TController
                             'clear',
                             'delete',
                             'mass',
-                            'add',
-                            'update',
                             'clone'
                         ],
                         'allow' => true,
@@ -56,7 +54,9 @@ class IdentityController extends TController
                         'actions' => [
                             'index',
                             'view',
-                            'ajax'
+                            'ajax',
+                            'add',
+                            'update'
                         ],
                         'allow' => true,
                         'groups' => [
