@@ -1149,9 +1149,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 ],
                 'app\components\validators\TNameValidator'
             ],
-
             [
-
                 'email',
                 'email'
             ],
@@ -1162,7 +1160,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'filter',
                 'filter' => 'ucwords'
             ],
-
             [
                 [
                     'search',
