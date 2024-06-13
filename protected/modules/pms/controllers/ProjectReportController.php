@@ -130,9 +130,9 @@ class ProjectReportController extends TController
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
 
-/*             if (! $project->isActive()) {
+            if (!$project->isNotClosed()) {
                 throw new NotFoundHttpException('The requested Project is not in a valid state.');
-            } */
+            }
 
             if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
