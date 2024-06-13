@@ -1,8 +1,7 @@
 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 -- -------------------------------------------
-SET AUTOCOMMIT=0;
-START TRANSACTION;
+
 SET SQL_QUOTE_SHOW_CREATE = 1;
 -- -------------------------------------------
 
@@ -836,7 +835,6 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_gift` (
   CONSTRAINT `fk_employee_gift_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_employee_gift_type` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-COMMIT;
 -- -------------------------------------------
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
