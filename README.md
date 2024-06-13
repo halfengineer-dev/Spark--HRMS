@@ -1,62 +1,35 @@
-[![pipeline status](http://192.168.10.21/yii2/promis-one-1066/badges/master/pipeline.svg)](http://192.168.10.21/yii2/promis-one-1066/commits/master)
+##About
+This project is   ProMIS .
 
-#### About 
-This project is   ProMIS .  
+##Installation
 
-Installation
-------------
+The minimum required PHP version of Yii is PHP 5.4.
+It works best with PHP 7.
 
-- The minimum required PHP version of Yii is PHP 5.4.
-- It works best with PHP 7.
-- [Follow the Installation Guide](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/installation.md)
-in order to get step by step instructions.
 
-Documentation
--------------
+## INSTALLATION
 
-- A [Definitive Guide](https://www.yiiframework.com/doc/guide/2.0) cover specifically detail
-of the framework.
+* Open your terminal with in project.
+* Now  run **bash ../scripts/clone-submodules.sh** for clone submodules in your project.
+* Go to **protected->modules** and check all common  modules are cloned.
+* Run **composer install** for install composer in your project.
+* Than **php console.php module/migrate** to install your database.
+* Run this command **php console.php clear/data** to default data. ( Optional )
+* If the credential mentioned in the above statement do not work then you can get the credentials from **protected/base/TDefaultData.php**
 
-### Reporting Security issues
+## Development Notes
+1.It is neccessary to create a empty file **.dev** in your project.
+2.Make sure you give READ/WRITE permission to your **assets and runtime** folder.
 
-Please refer to a [special page at the website](http://192.168.10.33/document/view/id/202)
-describing proper workflow for security issue reports.
-
-### Directory Structure
-
-```
-config/              all modules paths and application configuration 
-docs/                documentation
-protected/           core framework code
-tests/               tests of the core framework code
-```
-
-**In projects**
-
-If you are using Yii 2 base as part of your project there are some important points that you need to takecare throught out of your whole development phase .    
+#### # RUN PROJECT
+1. Goto url http://localhost/
+2. Create an admin account. I recommend you to use email as **admin@toxsl.in** and password as **admin@123**
 
 ### CheckList
 
-> NOTE: Refer the [CheckList](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/checklist.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
+> NOTE: Refer the [CheckList](docs/checklist.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
 
 ### Coding Guidelines
 
-> NOTE: Refer the [Coding Guidelines](http://192.168.10.21/yii2/promis-one-1066/blob/master/docs/coding-guidelines.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
-
-### To Run TestCase
-
-> 1st - copy .gitlab-ci.yml and paste in root
-
-> 2nd - upadte composer.json with
-	
-	"require-dev" : {
-	...
-	"phpunit/phpunit": "6.*"
-	
-	}
-	
-> 3rd - Run this command     ./vendor/bin/codecept run -g guest -v
-
-
-
+> NOTE: Refer the [Coding Guidelines](docs/coding-guidelines.md) for details on all the security concerns and other important parameters of the project before its actual releasing.
 
