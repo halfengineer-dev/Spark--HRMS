@@ -15,15 +15,24 @@ It works best with PHP 7.
 * Run **composer install** for install composer in your project.
 * Than **php console.php module/migrate** to install your database.
 * Run this command **php console.php clear/data** to default data. ( Optional )
-* If the credential mentioned in the above statement do not work then you can get the credentials from **protected/base/TDefaultData.php**
+
+
+## Manual Installation
+
+* For manual installation you can refer to **docs/installation.md**
+
 
 ## Development Notes
 1.It is neccessary to create a empty file **.dev** in your project.
 2.Make sure you give READ/WRITE permission to your **assets and runtime** folder.
 
+
 #### # RUN PROJECT
 1. Goto url http://localhost/
 2. Create an admin account. I recommend you to use email as **admin@toxsl.in** and password as **admin@123**
+3.If the credential mentioned in the above statement do not work then you can get the credentials from **protected/base/TDefaultData.php**
+
+
 
 ### CheckList
 

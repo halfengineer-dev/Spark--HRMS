@@ -345,47 +345,47 @@ class TDefaultData
             [
                 'title' => 'PC Hardware',
                 'description' => 'Some PC Hardware include Computer would not Start. Slow Internet.Computer is Slow.',
-                'type_id' => 6
+                'type_id' => 1
             ],
             [
                 'title' => 'Software Problems',
                 'description' => 'Some common software computer problems include, Peripheral commands interpreted incorrectly. Computer freezes.Computer is slow',
-                'type_id' => 6
+                'type_id' => 1
             ],
             [
                 'title' => 'Internet Related Problems',
                 'description' => 'Some common internet related problem like internet not working.',
-                'type_id' => 6
+                'type_id' => 1
             ],
             [
                 'title' => 'Server Maintenance',
                 'description' => 'Server maintenance is process of keeping a server software updated and running so that a computer network can operate smoothly and avoid downtime or loss of data.',
-                'type_id' => 6
+                'type_id' => 1
             ],
             [
                 'title' => 'Webhosting',
                 'description' => "Some common Webhosting problems include Web server is slow. Contact data is hard to find in hosting companys website.Everything is down, you are unable to log in to hosting panel.",
-                'type_id' => 6
+                'type_id' => 1
             ],
             [
                 'title' => 'App Store Management',
                 'description' => 'App Store Management',
-                'type_id' => 6
+                'type_id' => 1
             ],
             [
                 'title' => 'HR / Admin',
                 'description' => 'Select to raise a ticket for any query regarding GIT Workflow, Web Hosting, Network or Internet,Leaves, Salary, Attendance, Work environment or Management',
-                'type_id' => 5
+                'type_id' => 1
             ],
             [
                 'title' => 'Email Problems',
                 'description' => 'Email problems can arise with your account itself or with the configuration of your email.',
-                'type_id' => 6
+                'type_id' => 1
             ],
             [
                 'title' => 'GIT WorkFlow',
                 'description' => 'Select If you faced any problems related to Git.',
-                'type_id' => 6
+                'type_id' => 1
             ]
         ]);
 

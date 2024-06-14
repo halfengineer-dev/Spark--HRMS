@@ -14,20 +14,20 @@ use yii\db\Migration;
 /**
  * php console.php module/migrate
  */
-class m230612_170637_alter_table_tbl_attendance_record_add_new_column_warning extends Migration
+class m220308_101259_install_vaccination extends Migration
 {
 
     public function safeUp()
     {
-        $table = Yii::$app->db->schema->getTableSchema('{{%attendance_record}}');
-
-        if (! isset($table->columns['warning'])) {
-            $this->execute("ALTER TABLE `tbl_attendance_record` ADD `warning` int(11) DEFAULT NULL AFTER `roaster_id`");
+        $table = Yii::$app->db->getTableSchema('{{%vaccination_record}}');
+        if (! $table) {
+            $sql = file_get_contents(__DIR__ . '/../db/install.sql');
+            $this->execute($sql);
         }
     }
 
     public function safeDown()
     {
-        echo "m230612_170637_alter_table_tbl_attendance_record_add_new_column_warning migrating down by doing nothing....\n";
+        // cannot remove tables for now.
     }
 }
