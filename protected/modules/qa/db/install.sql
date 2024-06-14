@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS `tbl_qa_type` (
   `created_on` datetime DEFAULT NULL,  
   PRIMARY KEY (`id`),
   INDEX(`title`),
-  INDEX(`state_id`),
+  INDEX(`state_id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
