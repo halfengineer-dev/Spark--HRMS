@@ -780,7 +780,11 @@ class Milestone extends \app\components\TActiveRecord
                 $dates
             ]);
         }
-
+        $query->andWhere([
+            'not in',
+            '`m`.`state_id`',
+            self::STATE_CANCELLED
+        ]);
         if (isset($is_extended)) {
             $query->andWhere([
                 'is_extended' => $is_extended
