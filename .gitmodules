@@ -121,3 +121,6 @@
 [submodule "protected/modules/ldap"]
 	path = protected/modules/ldap
 	url = http://192.168.10.21/bootstrap5/ldap.git
+[submodule "protected/modules/esign"]
+	path = protected/modules/esign
+	url = http://192.168.10.21/yii2/modules/esign.git

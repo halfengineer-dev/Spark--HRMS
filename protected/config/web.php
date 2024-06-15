@@ -394,4 +394,7 @@ $config['modules']['videocall'] = [
 $config['modules']['tails'] = [
     'class' => 'app\modules\tails\Module'
 ];
+$config['modules']['esign'] = [
+    'class' => 'app\modules\esign\Module'
+];
 return $config;
