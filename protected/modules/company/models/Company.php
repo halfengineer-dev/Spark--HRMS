@@ -322,16 +322,18 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
      */
     public function getActiveContact()
     {
-        return $this->getEntities()
-        ->active()
-        ->one();
+        return $this->getContacts()
+            ->active()
+            ->one();
     }
+
     /**
      *
      * @return \yii\db\ActiveQuery
