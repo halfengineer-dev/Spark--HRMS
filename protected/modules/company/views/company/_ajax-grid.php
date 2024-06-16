@@ -22,7 +22,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'company-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'company-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -30,12 +30,23 @@ echo TGridView::widget([
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
+            [
+                'attribute' => 'logo_file',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Html::img($data->getImageUrl(true), [
+                        'class' => 'img-responsive',
+                        'alt' => $data,
+                        'width' => '100',
+                        'height' => '100'
+                    ]);
+                }
+            ],
             'title',
             'legal_name',
-            /* ['attribute' => 'logo_file','filter'=>$searchModel->getFileOptions(),
-			'value' => function ($data) { return $data->getFileOptions($data->logo_file);  },],*/
+           
             /* 'address',*/
-            /* 'country',*/
+             'country',
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

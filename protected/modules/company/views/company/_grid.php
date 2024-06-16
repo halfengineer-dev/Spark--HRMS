@@ -41,7 +41,7 @@ use yii\widgets\Pjax;
             'title',
             'legal_name',
             /* 'address',*/
-            /* 'country',*/
+             'country',
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'projectsCount',

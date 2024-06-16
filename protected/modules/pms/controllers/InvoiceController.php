@@ -440,7 +440,7 @@ class InvoiceController extends TController
         $mpdf->Output($pathsrc, 'F');
 
         $pathout = TFileHelper::getTempDirectory() . '/' . $name . '.signed.pdf';
-        PdfSignHelper::sign($pathsrc, $pathout, $name, $model->company->country, 'Invoice by ' . $model->company, $model->company->getActiveContact()->email);
+        PdfSignHelper::sign($pathsrc, $pathout, $model->company, $model->company->country, 'Invoice by ' . $model->company, $model->company->getActiveContact()->email);
         @ob_clean();
         return Yii::$app->response->sendFile($pathout);
         // $mpdf->Output($model . '.pdf', 'D');
@@ -541,7 +541,7 @@ class InvoiceController extends TController
             $mpdf->Output($pathsrc, 'F');
 
             $pathout = TFileHelper::getTempDirectory() . '/' . $name . '.signed.pdf';
-            PdfSignHelper::sign($pathsrc, $pathout, \Yii::$app->user->userName, $model->company->country, 'Invoice by ' . $model->company, $model->company->getActiveContact()->email);
+            PdfSignHelper::sign($pathsrc, $pathout, $model->company, $model->company->country, 'Invoice by ' . $model->company, $model->company->getActiveContact()->email);
             @ob_clean();
             return Yii::$app->response->sendFile($pathout);
         }
