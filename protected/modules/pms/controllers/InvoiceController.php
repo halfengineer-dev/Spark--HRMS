@@ -434,6 +434,7 @@ class InvoiceController extends TController
             'default_font' => 'dejavusans',
             'no-protection' => true
         ]);
+        $mpdf->enableImageWaterMark($model->company->getImagePath());
         $mpdf->WriteHTML($html);
         $name = $model->id . '-' . $model->project;
         $name = TFileHelper::cleanFilePath($name);
@@ -441,7 +442,7 @@ class InvoiceController extends TController
         $mpdf->Output($pathsrc, 'F');
 
         $pathout = TFileHelper::getTempDirectory() . '/' . $name . '.signed.pdf';
-        PdfSignHelper::sign($pathsrc, $pathout, $model->company, $model->company->country, 'Invoice by ' . $model->company, $model->company->getActiveContact()->email);
+        PdfSignHelper::sign($pathsrc, $pathout, $model->company, $model->company->country, 'Invoice for ' . $model->project, $model->company->getActiveContact()->email);
         @ob_clean();
         return Yii::$app->response->sendFile($pathout);
         // $mpdf->Output($model . '.pdf', 'D');
@@ -536,7 +537,7 @@ class InvoiceController extends TController
             $mpdf = new TPdfWriter([
                 'no-protection' => true
             ]);
-
+            $mpdf->enableImageWaterMark($model->company->getImagePath());
             $mpdf->WriteHTML($html);
             $name = $model->id . '-' . $model->project;
             $name = TFileHelper::cleanFilePath($name);
@@ -544,7 +545,7 @@ class InvoiceController extends TController
             $mpdf->Output($pathsrc, 'F');
 
             $pathout = TFileHelper::getTempDirectory() . '/' . $name . '.signed.pdf';
-            PdfSignHelper::sign($pathsrc, $pathout, $model->company, $model->company->country, 'Invoice by ' . $model->company, $model->company->getActiveContact()->email);
+            PdfSignHelper::sign($pathsrc, $pathout, $model->company, $model->company->country, 'Invoice for ' . $model->project, $model->company->getActiveContact()->email);
             @ob_clean();
             return Yii::$app->response->sendFile($pathout);
         }
