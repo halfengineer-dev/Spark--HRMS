@@ -435,7 +435,7 @@ class InvoiceController extends TController
         ]);
         $mpdf->WriteHTML($html);
         $name = $model->id . '-' . $model->project;
-        $name = str_replace(' ', '', $name);
+        $name = TFileHelper::cleanFilePath($name);
         $pathsrc = TFileHelper::getTempDirectory() . '/' . $name . '.pdf';
         $mpdf->Output($pathsrc, 'F');
 
@@ -534,7 +534,7 @@ class InvoiceController extends TController
 
             $mpdf->WriteHTML($html);
             $name = $model->id . '-' . $model->project;
-            $name = str_replace(' ', '', $name);
+            $name = TFileHelper::cleanFilePath($name);
             $pathsrc = TFileHelper::getTempDirectory() . '/' . $name . '.pdf';
             $mpdf->Output($pathsrc, 'F');
 
