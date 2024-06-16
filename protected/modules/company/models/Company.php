@@ -21,6 +21,7 @@ use app\modules\pms\models\Client as PmsClient;
 use app\modules\pms\models\Project as PmsProject;
 use Yii;
 use app\models\File;
+use app\components\World;
 
 /**
  * This is the model class for table "tbl_company".
@@ -832,5 +833,20 @@ class Company extends \app\components\TActiveRecord
         }
 
         return false;
+    }
+
+    public static function getCountryOptions()
+    {
+        $countries = World::countries();
+        return array_combine($countries, $countries);
+    }
+
+    public function getCountry()
+    {
+        if (! is_numeric($this->country)) {
+            return $this->country;
+        }
+        $countries = array_values(World::countries());
+        return $countries[$this->country];
     }
 }

@@ -30,7 +30,10 @@
       <?php echo $form->field($model, 'legal_name')->textInput(['maxlength' => 256]) ?>
       <?php echo $form->field($model, 'address')->textInput(['maxlength' => 255])  ?>
    </div>
-   <?php /*echo $form->field($model, 'country')->textInput(['maxlength' => 255]) */ ?>
+
+   <?php  echo $form->field($model, 'country')->dropDownList($model->getCountryOptions(), [
+                'prompt' => ''
+            ])?>
    <div class="col-md-6">
       <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
       <?php }?>		
