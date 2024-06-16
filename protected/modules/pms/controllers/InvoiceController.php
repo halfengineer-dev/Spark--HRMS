@@ -34,6 +34,8 @@ use app\modules\smtp\models\Account;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\helpers\TFileHelper;
+use app\modules\esign\helpers\PdfSignHelper;
 
 /**
  * InvoiceController implements the CRUD actions for Invoice model.
@@ -186,7 +188,7 @@ class InvoiceController extends TController
     {
         $model = $this->findModel($id);
         if ($model->isPaid()) {
-            $this->generatePdf($id, null, $showhtml);
+            $this->generatePdf($model, null, $showhtml);
         }
         $payment = new Payment();
         $payment->transaction_type_id = $model->transaction_type_id;
@@ -200,7 +202,7 @@ class InvoiceController extends TController
 
         if ($payment->load($post)) {
 
-            $this->generatePdf($id, $payment, $showhtml);
+            return $this->generatePdf($model, $payment, $showhtml);
         }
         $this->updateMenuItems($model);
         return $this->render('method', [
@@ -410,9 +412,8 @@ class InvoiceController extends TController
         ]);
     }
 
-    public function generatePdf($id, $payment, $showhtml = false)
+    public function generatePdf($model, $payment, $showhtml = false)
     {
-        $model = $this->findModel($id);
         $html = $this->renderPartial('invoice-pdf', [
             'model' => $model,
             'payment' => $payment,
@@ -433,9 +434,17 @@ class InvoiceController extends TController
             'default_font' => 'dejavusans'
         ]);
         $mpdf->WriteHTML($html);
+        $name = $model->id . '-' . $model->project->name;
+        $name = str_replace(' ', '', $name);
+        $pathsrc = TFileHelper::getTempDirectory() . '/' . $name . '.pdf';
+        $mpdf->Output($pathsrc, 'F');
 
-        $mpdf->Output($model . '.pdf', 'D');
-        exit();
+        $pathout = TFileHelper::getTempDirectory() . '/' . $name . '.signed.pdf';
+        PdfSignHelper::sign($pathsrc, $pathout, $name, $this->company->country, 'Invoice by ' . $this->company, $this->company->getActiveContact()->email);
+        @ob_clean();
+        return Yii::$app->response->sendFile($pathout);
+        // $mpdf->Output($model . '.pdf', 'D');
+        // exit();
     }
 
     public function actionPreview($id)
@@ -524,9 +533,15 @@ class InvoiceController extends TController
             $mpdf = new TPdfWriter();
 
             $mpdf->WriteHTML($html);
+            $name = $model->id . '-' . $model->project->name;
+            $name = str_replace(' ', '', $name);
+            $pathsrc = TFileHelper::getTempDirectory() . '/' . $name . '.pdf';
+            $mpdf->Output($pathsrc, 'F');
 
-            $mpdf->Output($model . '.pdf', 'D');
-            exit();
+            $pathout = TFileHelper::getTempDirectory() . '/' . $name . '.signed.pdf';
+            PdfSignHelper::sign($pathsrc, $pathout, $name, $this->company->country, 'Invoice by ' . $this->company, $this->company->getActiveContact()->email);
+            @ob_clean();
+            return Yii::$app->response->sendFile($pathout);
         }
         return $this->render('invoice-update', [
             'model' => $form
