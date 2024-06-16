@@ -434,7 +434,7 @@ class InvoiceController extends TController
             'default_font' => 'dejavusans'
         ]);
         $mpdf->WriteHTML($html);
-        $name = $model->id . '-' . $model->project->name;
+        $name = $model->id . '-' . $model->project;
         $name = str_replace(' ', '', $name);
         $pathsrc = TFileHelper::getTempDirectory() . '/' . $name . '.pdf';
         $mpdf->Output($pathsrc, 'F');
@@ -533,7 +533,7 @@ class InvoiceController extends TController
             $mpdf = new TPdfWriter();
 
             $mpdf->WriteHTML($html);
-            $name = $model->id . '-' . $model->project->name;
+            $name = $model->id . '-' . $model->project;
             $name = str_replace(' ', '', $name);
             $pathsrc = TFileHelper::getTempDirectory() . '/' . $name . '.pdf';
             $mpdf->Output($pathsrc, 'F');
