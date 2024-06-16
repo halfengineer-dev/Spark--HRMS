@@ -431,7 +431,8 @@ class InvoiceController extends TController
             'margin_header' => 0,
             'margin_footer' => 0,
             'default_font_size' => 9,
-            'default_font' => 'dejavusans'
+            'default_font' => 'dejavusans',
+            'no-protection' => true
         ]);
         $mpdf->WriteHTML($html);
         $name = $model->id . '-' . $model->project;
@@ -479,7 +480,9 @@ class InvoiceController extends TController
         if ($showhtml) {
             return $html;
         }
-        $mpdf = new TPdfWriter();
+        $mpdf = new TPdfWriter([
+            'no-protection' => true
+        ]);
 
         $mpdf->WriteHTML($html);
 
