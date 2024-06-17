@@ -373,7 +373,8 @@ class Document extends \app\components\TActiveRecord
             'himself' => 'herself/himself',
             'ReferenceNumber' => 'Reference Code',
             'AdhaarCard' => 'Adhaar Card Number',
-            'cheque_no' => 'Cheque No.'
+            'cheque_no' => 'Cheque No.',
+            'company' => 'Company Name'
         ];
     }
 
@@ -592,6 +593,11 @@ class Document extends \app\components\TActiveRecord
         } else {
             return "{Address}";
         }
+    }
+
+    public function getCompany()
+    {
+        return $this->employee->company->legal_name;
     }
 
     public function getCurrentAddress()
