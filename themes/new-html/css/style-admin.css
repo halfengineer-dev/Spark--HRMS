@@ -1939,8 +1939,8 @@
  }
 
  .lesshour {
- 	background-color: #f2dede;
- 	color: #a94442;
+ 	background-color: #f2dede !important;
+ 	color: #a94442 !important;
  }
 
  #launch-apps {
