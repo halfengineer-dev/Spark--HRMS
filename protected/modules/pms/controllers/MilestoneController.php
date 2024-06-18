@@ -444,7 +444,7 @@ class MilestoneController extends TController
                             // 'visible' => User::isAdmin ()
                         ];
                         $this->menu['index'] = [
-                            'label' => '<span class="glyphicon glyphicon-bin"></span>',
+                            'label' => '<span class="fa fa-solid fa-trash-can-arrow-up"></span>',
                             'title' => Yii::t('app', 'Hide Cost'),
                             'url' => [
                                 'index',
