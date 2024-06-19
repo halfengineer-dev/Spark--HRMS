@@ -1941,6 +1941,8 @@
  .lesshour {
  	background-color: #f2dede !important;
  	color: #a94442 !important;
+  	--bs-table-color: initial;
+  	--bs-table-bg: initial;
  }
 
  #launch-apps {
