@@ -406,15 +406,18 @@ class ProjectPlatform extends \app\components\TActiveRecord
         }
 
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
-        if ($old_state != $this->state_id) {
-            switch ($this->state_id) {
-                case self::STATE_ACTIVE:
-                    $this->gitCreateProject();
-                    break;
-            }
-        }
 
         return true;
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        parent::afterSave($insert, $changedAttributes);
+        switch ($this->state_id) {
+            case self::STATE_ACTIVE:
+                $this->gitCreateProject();
+                break;
+        }
     }
 
     public function asJson($with_relations = false)
