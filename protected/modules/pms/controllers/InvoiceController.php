@@ -248,7 +248,7 @@ class InvoiceController extends TController
             if (! $project->isAllowed()) {
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
             }
-            if (! $project->isActive()) {
+            if (! $project->isNotClosed()) {
                 throw new HttpException(403, Yii::t('app', 'The requested Project is not active.'));
             }
 
