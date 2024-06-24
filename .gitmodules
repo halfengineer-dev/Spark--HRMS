@@ -7,9 +7,6 @@
 [submodule "protected/modules/backup"]
 	path = protected/modules/backup
 	url = http://192.168.10.21/bootstrap5/backup.git
-[submodule "protected/modules/installer"]
-	path = protected/modules/installer
-	url = http://192.168.10.21/bootstrap5/installer.git
 [submodule "protected/modules/sitemap"]
 	path = protected/modules/sitemap
 	url = http://192.168.10.21/bootstrap5/sitemap.git
