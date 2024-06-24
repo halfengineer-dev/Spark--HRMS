@@ -154,17 +154,7 @@ $config = [
     ]
 ];
 
-if (file_exists(DB_CONFIG_FILE_PATH)) {
-
-    $config['components']['db'] = require (DB_CONFIG_FILE_PATH);
-} else {
-    $config['modules']['installer'] = [
-        'class' => 'app\modules\installer\Module',
-        'sqlfile' => [
-            DB_BACKUP_FILE_PATH . '/install.sql'
-        ]
-    ];
-}
+$config['components']['db'] = require (DB_CONFIG_FILE_PATH);
 
 $config['modules']['logger'] = [
     'class' => 'app\modules\logger\Module',

@@ -15,7 +15,6 @@ This setup already has bunch of inbuild modules that are going to help you with 
 * promis-one
 * [PMS Module](http://192.168.10.21/yii2/promis-one-1066/blob/master/protected/modules/pms/docs/documentation.md)
 * Comments Module
-* Installer Module
 * Sitemap Module
 * [Training Module](http://192.168.10.21/yii2/modules/training/docs/documentation.md)
 * Quote Module
@@ -54,21 +53,16 @@ To install promis-one-1066
 bash script/setup.sh http://192.168.10.21/yii2/promis-one-1066.git
 ```
 
-If in case database not uploaded completely run this command
+Create an empty Database and run this command in the terminal, in the project directory.
 
 ```
-php console.php installer/install/database
+php console.php module/migrate
 ```
 
-Remember if you run above command, your previous data will format completely. I recommend you to never run this command on live server.
-
-If you face database credentials permission error, then run command php console.php installer/install/database -du admin -dp admin@123 in my case admin is my database username and admin@123 is my database password.
-
-
-Install default data using : 
+Run this command to add default data
 
 ``` 
-php console.php clear/default
+php console.php clear/data
 ```
 
 if you have composer.json
@@ -88,9 +82,6 @@ composer update --prefer-dist --prefer-stable
 systemctl enable promis.service
 systemctl start promis.service
 
-
-## Usage
-Once setup is done you need to follow the final setup with the installer .
 
 ```
 make sure you give READ/WRITE permission to your folder.
