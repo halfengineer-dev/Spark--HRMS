@@ -1,11 +1,6 @@
 <?php
 use app\components\grid\TGridView;
-use yii\helpers\Html;
-use yii\helpers\Url;
-
 use app\models\User;
-
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -35,14 +30,8 @@ Pjax::begin([
             'bank_key',
             'bank_name',
             'iban',
-            // 'address',
-            [
-                'attribute' => 'country',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('country');
-                }
-            ],
+            'country',
+
             'balance',
             [
                 'attribute' => 'type_id',
