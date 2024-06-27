@@ -106,12 +106,6 @@ if (defined('ENABLE_LDAP')) {
         'class' => 'app\modules\ldap\Module'
     ];
 }
-$config['modules']['installer'] = [
-    'class' => 'app\modules\installer\Module',
-    'sqlfile' => [
-        DB_BACKUP_FILE_PATH . '/install.sql'
-    ]
-];
 $config['modules']['mailer'] = [
     'class' => 'app\modules\mailer\Module',
     'models' => [
