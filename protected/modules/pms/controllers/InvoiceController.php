@@ -88,7 +88,7 @@ class InvoiceController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::hasDepartment('PC') || User::hasAccess(5000, 'Finance');
+                            return User::hasAccess(9000) || User::hasAccess(5000, 'Finance');
                         }
                     ],
                     [
