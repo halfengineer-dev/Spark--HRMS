@@ -511,7 +511,7 @@ class Feed extends TActiveRecord
             return;
         }
         self::log('purging data as: ' . $n . ' > ' . $keep);
-        foreach ($n->each() as $feed) {
+        foreach ($query->each() as $feed) {
             if ($n > $keep) {
                 $feed->delete();
                 $n --;
