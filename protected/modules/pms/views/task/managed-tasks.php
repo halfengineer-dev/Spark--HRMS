@@ -37,7 +37,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
                 return [
                     'data-id' => $model->id,
                     'style' => "cursor:pointer;",
-                    'class' => 'lesshour',
+                    'class' => 'table-danger',
                     'data-url' => $model->getUrl()
                 ];
             else

@@ -38,7 +38,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Clearance Overdue');
             return [
                 'data-id' => $model->id,
                 'style' => "cursor:pointer;",
-                'class' => $model->isOverdue() ? 'lesshour' : 'normal'
+                'class' => $model->isOverdue() ? 'table-danger' : 'normal'
             ];
         },
         'columns' => [

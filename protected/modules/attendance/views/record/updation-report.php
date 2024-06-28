@@ -40,7 +40,7 @@ echo TGridView::widget([
     'rowOptions' => function ($model) {
         if ($model->isDelayed()) {
             return [
-                'class' => 'lesshour'
+                'class' => 'table-danger'
             ];
         }
     },

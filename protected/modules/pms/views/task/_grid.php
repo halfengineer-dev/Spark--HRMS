@@ -25,7 +25,7 @@ use yii\widgets\Pjax;
             return [
                 'data-id' => $model->id,
                 'style' => "cursor:pointer;",
-                'class' => $model->isDelayed() ? 'lesshour' : 'normal',
+                'class' => $model->isDelayed() ? 'table-danger' : 'normal',
                 'data-url' => $model->getUrl()
             ];
         },

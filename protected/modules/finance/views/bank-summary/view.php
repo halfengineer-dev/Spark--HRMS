@@ -79,7 +79,7 @@ if ($data) {
             return [
                 // 'data-id' => $model->id,
                 'style' => "cursor:pointer;",
-                'class' => $model['TYPE'] == 'CR' ? 'normal' : 'lesshour'
+                'class' => $model['TYPE'] == 'CR' ? 'normal' : 'table-danger'
                 // 'data-url' => $model->getUrl()
             ];
         },
