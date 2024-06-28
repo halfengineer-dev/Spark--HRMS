@@ -403,6 +403,8 @@ class Feed extends TActiveRecord
 
     public static function add($obj, $content)
     {
+        Feed::purgeOld($obj, 100);
+
         // Dont add feed for console updates.
         if (\Yii::$app instanceof yii\console\Application) {
             return null;
