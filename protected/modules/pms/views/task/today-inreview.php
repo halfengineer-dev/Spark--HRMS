@@ -36,7 +36,7 @@ use yii\widgets\Pjax;
             return [
                 'data-id' => $model->id,
                 'style' => "cursor:pointer;",
-                'class' => $model->hasTimerOverRun() ? 'lesshour' : 'normal',
+                'class' => $model->hasTimerOverRun() ? 'table-danger' : 'normal',
                 'data-url' => $model->getUrl()
             ];
         },

@@ -38,9 +38,9 @@ CREATE TABLE IF NOT EXISTS `tbl_feed` (
 DROP TABLE IF EXISTS `tbl_file`;
 CREATE TABLE IF NOT EXISTS `tbl_file` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(1024) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `size` int(11) NOT NULL,
-  `key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `key` varchar(1024) COLLATE utf8mb4_unicode_ci NOT NULL,
   `model_type` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
   `model_id` int(11) NOT NULL,
   `project_id` int(11) DEFAULT NULL,

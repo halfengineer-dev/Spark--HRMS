@@ -30,7 +30,7 @@ Pjax::begin([
         'rowOptions' => function ($model) {
             if ($model->isDelayed()) {
                 return [
-                    'class' => 'lesshour'
+                    'class' => 'table-danger'
                 ];
             }
         },
