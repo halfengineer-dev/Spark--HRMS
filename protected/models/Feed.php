@@ -505,7 +505,7 @@ class Feed extends TActiveRecord
     public static function purgeOld($model, $keep = 100)
     {
         $query = $model->getFeeds();
-        $query->orderBy('is ASC');
+        $query->orderBy('id ASC');
         $n = $query->count();
         if ($n < $keep) {
             return;
