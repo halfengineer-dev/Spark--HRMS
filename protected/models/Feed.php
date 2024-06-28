@@ -160,6 +160,9 @@ class Feed extends TActiveRecord
         $cmd = \Yii::$app->db->createCommand("CREATE TABLE {{%feed_$table_name_year}} LIKE {{%feed}}");
         $cmd->execute();
 
+        $cmd = \Yii::$app->db->createCommand("ALTER TABLE {{%feed_$table_name_year}} add primary key (id)");
+        $cmd->execute();
+
         $cmd = \Yii::$app->db->createCommand("INSERT INTO {{%feed_$table_name_year}} SELECT * FROM {{%feed}} WHERE YEAR(created_on)>=$table_name_year");
         $cmd->execute();
 
@@ -491,9 +494,26 @@ class Feed extends TActiveRecord
             'id' => $model->id
         ]);
     }
-    
+
     public function isMobile()
     {
         return TDeviceHelper::isMobile($this->user_agent);
+    }
+
+    public static function purgeOld($model, $keep = 100)
+    {
+        $query = $model->getFeeds();
+        $query->orderBy('is ASC');
+        $n = $query->count();
+        if ($n < $keep) {
+            return;
+        }
+        self::log('purging data as: ' . $n . ' > ' . $keep);
+        foreach ($n->each() as $feed) {
+            if ($n > $keep) {
+                $feed->delete();
+                $n --;
+            }
+        }
     }
 }
