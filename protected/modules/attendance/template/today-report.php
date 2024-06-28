@@ -45,11 +45,11 @@ use app\modules\attendance\models\Record;
                     $leave_request = LeaveRequest::isOnLeave($user->user->id, $date);
                     if ($leave_request != null) {
                         if ($leave_request->is_halfday == 0 && $leave_request->is_shortleave == 0) {
-                            $leave = '<small class="lesshour">On Leave</span>';
+                            $leave = '<small class="table-danger">On Leave</span>';
                         } elseif ($leave_request->is_halfday == 1) {
-                            $leave = '<small class="lesshour">On HalfDay</span>';
+                            $leave = '<small class="table-danger">On HalfDay</span>';
                         } elseif ($leave_request->is_shortleave == 1) {
-                            $leave = '<small class="lesshour">On ShortLeave</span>';
+                            $leave = '<small class="table-danger">On ShortLeave</span>';
                         }
                     } else {
                         $leave = null;
