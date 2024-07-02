@@ -18,6 +18,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Url;
 use yii\helpers\VarDumper;
+use yii\caching\TagDependency;
 
 /**
  * This is the model class for table "tbl_feed".
@@ -406,14 +407,14 @@ class Feed extends TActiveRecord
         Feed::purgeOld($obj, 100);
 
         // Dont add feed for console updates.
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
             return null;
         }
         $model = new self();
         $class = get_class($obj);
         $model->model_type = $class;
         $model->model_id = $obj->id;
-        if (\Yii::$app instanceof yii\web\Application) {
+        if (\Yii::$app instanceof \yii\web\Application) {
             $model->user_ip = \Yii::$app->request->getUserIP();
             $model->user_agent = \Yii::$app->request->getUserAgent();
         }
@@ -517,5 +518,16 @@ class Feed extends TActiveRecord
                 $n --;
             }
         }
+    }
+
+    /**
+     *
+     * {@inheritdoc}
+     * @see \app\base\TBaseActiveRecord::afterDelete()
+     */
+    function afterDelete()
+    {
+        TagDependency::invalidate(Yii::$app->cache, $this->getCacheTag('feeds'));
+        return parent::afterDelete();
     }
 }
