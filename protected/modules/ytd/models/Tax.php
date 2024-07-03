@@ -906,7 +906,7 @@ class Tax extends \app\components\TActiveRecord
                     $investment = Investment::findActive()->andWhere([
                         'employee_id' => $data->employee_id
                     ])->one();
-                    $total_salary = self::getTotalIncome($package, $investment);
+                    $total_salary = $data->getTotalIncome($package, $investment);
 
                     if ($investment) {
                         $total_salary += $investment->getOtherIncomes();
@@ -919,7 +919,7 @@ class Tax extends \app\components\TActiveRecord
                 'format' => 'raw',
                 'value' => function ($data) {
                     $package = $data->employee->currentPackage;
-                    return self::getHraDeduction($package->id);
+                    return $data->getHraDeduction($package->id);
                 }
             ],
             [
@@ -935,7 +935,7 @@ class Tax extends \app\components\TActiveRecord
                     } else {
                         $other_deductions = $investment->getOtherDeductionsSum();
                     }
-                    $other_deductions += self::getFixedDeductionsFromPackage($package->id);
+                    $other_deductions += $data->getFixedDeductionsFromPackage($package->id);
                     return $other_deductions;
                 }
             ],
