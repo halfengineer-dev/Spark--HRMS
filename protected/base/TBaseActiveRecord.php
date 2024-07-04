@@ -107,10 +107,10 @@ class TBaseActiveRecord extends ActiveRecord
             }
         }
 
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
             return true;
         }
-        
+
         return WorkflowType::beforeModelSave($this, $insert);
     }
 
@@ -119,6 +119,11 @@ class TBaseActiveRecord extends ActiveRecord
         self::log("beforeStateChange from :$old_state_id  to :$state_id");
     }
 
+    /**
+     *
+     * {@inheritdoc}
+     * @see ActiveRecord::afterSave()
+     */
     public function afterSave($insert, $changedAttributes)
     {
         if ($this->hasAttribute('state_id')) {
@@ -137,6 +142,11 @@ class TBaseActiveRecord extends ActiveRecord
         self::log("afterStateChange from :$old_state_id  to :$state_id");
     }
 
+    /**
+     *
+     * {@inheritdoc}
+     * @see ActiveRecord::afterDelete()
+     */
     public function afterDelete()
     {
         WorkflowType::afterModelDelete($this);

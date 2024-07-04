@@ -110,13 +110,13 @@ class TestController extends TConsoleController
     {
         $query = Feed::find()->orderBy('id asc');
 
-        // Event::logQuery($query);
-        Feed::log("Cleaning up Feeds : " . $query->count());
+        // self::logQuery($query);
+        self::log("Cleaning up Feeds : " . $query->count());
         foreach ($query->batch(100) as $feeds) {
             foreach ($feeds as $feed) {
 
                 if (is_null($feed->getModel())) {
-                    Feed::log("Deleting  Event :" . $feed->id . ' - ' . $feed);
+                    self::log("Deleting  Event :" . $feed->id . ' - ' . $feed);
                     try {
                         $feed->delete();
                     } catch (\Exception $e) {
@@ -132,12 +132,12 @@ class TestController extends TConsoleController
     {
         $query = Comment::find()->orderBy('id asc');
 
-        // Event::logQuery($query);
-        // Feed::log("Cleaning up Feeds : " . $query->count());
+        // self::logQuery($query);
+        // self::log("Cleaning up Feeds : " . $query->count());
         foreach ($query->batch(100) as $feeds) {
             foreach ($feeds as $feed) {
                 if (is_null($feed->getModel())) {
-                    Feed::log("Deleting  feed :" . $feed->id . ' - ' . $feed);
+                    self::log("Deleting  feed :" . $feed->id . ' - ' . $feed);
                     try {
                         $feed->delete();
                     } catch (\Exception $e) {

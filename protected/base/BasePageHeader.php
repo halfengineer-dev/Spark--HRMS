@@ -57,7 +57,7 @@ class BasePageHeader extends TBaseWidget
 
 
 <div class="page-head">
-	<h1 class="selectable"><?php echo \yii\helpers\Html::encode($this->title);?></h1>
+	<h1 ><?php echo \yii\helpers\Html::encode($this->title);?></h1>
 	<div class="head-content">
            <?php if ($this->model != null) echo $this->model->getStateBadge();?>
             <?php
