@@ -437,9 +437,11 @@ class UserStatus extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-
+        
+        $this->final_time = $this->work_time + $this->extra_time;
+        
         // TODO : start here
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
             return true;
         }
 

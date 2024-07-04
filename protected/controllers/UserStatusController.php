@@ -250,7 +250,7 @@ class UserStatusController extends TController
                 ]);
             }
 
-            $query = LeaveRequest::find()->andWhere([
+            $leave = LeaveRequest::find()->andWhere([
                 'created_by_id' => Yii::$app->user->id,
                 'state_id' => LeaveRequest::STATE_APPROVED,
                 'start_date' => date('Y-m-d')
@@ -264,23 +264,19 @@ class UserStatusController extends TController
             // / TODO
             $leave_id = null;
             $max_time = UserStatus::getSeconds("08:30:00");
-            if (! empty($query)) {
+            if (! empty($leave)) {
                 $max_time = UserStatus::getSeconds("05:30:00");
-                $leave_id = $query->id;
+                $leave_id = $leave->id;
             }
             $model->work_time = UserStatus::getSeconds($worktime_minutes);
-            $extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
+            $model->extra_time = UserStatus::getSeconds($post['UserStatus']['extra_time']);
 
             // Allow only 1 hour(3600 seconds) in extra time
-            if ($extra_time > 3600) {
-                $model->addError('extra_time', 'Extra time cannot be greater than 1 hour');
-                return $this->render('add', [
-                    'model' => $model
-                ]);
+            if ($model->extra_time > 3600) {
+                $model->extra_time = 3600;
             }
-            $model->extra_time = $extra_time;
 
-            $model->final_time = $model->work_time + $extra_time;
+            $model->final_time = $model->work_time + $model->extra_time;
 
             if ($model->work_time < (5 * 60 * 60)) {
                 $model->addError('work_time', 'Work time cannot be less than 5 hours');
@@ -332,18 +328,16 @@ class UserStatusController extends TController
 
             // Allow only 1 hour(3600 seconds) in extra time
             if ($model->extra_time > 3600) {
-                $model->addError('extra_time', 'Extra time cannot be greater than 1 hour');
-                return $this->render('update', [
-                    'model' => $model
-                ]);
+                $model->extra_time = 3600;
             }
             $model->final_time = $model->work_time + $model->extra_time;
 
-            if (! $model->save()) {
+            if ($model->save()) {
                 $model->work_time = $model->getWorkTime();
                 $model->extra_time = $model->getExtraTime();
+
+                return $this->redirect($model->getUrl());
             }
-            return $this->redirect($model->getUrl());
         }
         $model->final_time = $model->work_time + $model->extra_time;
         $model->work_time = gmdate('H:i', $model->work_time);
