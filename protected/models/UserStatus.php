@@ -225,7 +225,8 @@ class UserStatus extends \app\components\TActiveRecord
                     'work_done',
                     'created_by_id',
                     'work_time',
-                    'work_pending'
+                    'work_pending',
+                    'final_time'
                 ],
                 'required'
             ],
@@ -233,7 +234,8 @@ class UserStatus extends \app\components\TActiveRecord
                 [
                     'date',
                     'created_on',
-                    'totalTime'
+                    'totalTime',
+                    'final_time'
                 ],
                 'safe'
             ],
@@ -437,9 +439,9 @@ class UserStatus extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        
+
         $this->final_time = $this->work_time + $this->extra_time;
-        
+
         // TODO : start here
         if (\Yii::$app instanceof \yii\console\Application) {
             return true;
