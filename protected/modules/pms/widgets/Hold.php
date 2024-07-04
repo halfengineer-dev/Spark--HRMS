@@ -34,7 +34,7 @@ class Hold extends TBaseWidget
         ?>
 
 <div class="alert alert-danger" style="text-align: center; color: red;">
-	<h3>Project is HOLD. Don't work on it.</h3>
+	<h3>Project on HOLD. Don't work on it.</h3>
 	<p>Please contact project manager for more details.</p>
 </div>
 
