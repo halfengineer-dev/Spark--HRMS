@@ -298,14 +298,18 @@ class UserController extends TController
         if ($thumbnail) {
             $h = is_numeric($thumbnail) ? $thumbnail : 100;
             $thumb_path = Yii::$app->runtimePath . '/thumbnail_' . basename($file);
-            try {
-                $img = @Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
-            } catch (\RuntimeException $e) {
-                throw new \yii\web\HttpException(404, Yii::t('app', 'Missing user profile page'));
-            }
-            if ($img) {
-                $img->save($thumb_path);
+            if (is_file($thumb_path)) {
                 $file = $thumb_path;
+            } else {
+                try {
+                    $img = @Image::thumbnail($file, $h, null, ManipulatorInterface::THUMBNAIL_INSET);
+                } catch (\RuntimeException $e) {
+                    throw new \yii\web\HttpException(404, Yii::t('app', 'Missing user profile page'));
+                }
+                if ($img) {
+                    $img->save($thumb_path);
+                    $file = $thumb_path;
+                }
             }
         }
         @ob_clean();
