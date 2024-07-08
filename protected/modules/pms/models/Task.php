@@ -832,13 +832,6 @@ class Task extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
-        if (! $this->project->isActive()) {
-            return false;
-        }
-        if (! $this->project->isAllowed()) {
-            return false;
-        }
-
         if (! parent::beforeSave($insert)) {
             return false;
         }
@@ -847,6 +840,9 @@ class Task extends \app\components\TActiveRecord
             return true;
         }
 
+        if (! $this->project->isAllowed()) {
+            return false;
+        }
         $this->updateActualTime();
 
         if ($this->milestone) {
@@ -855,23 +851,7 @@ class Task extends \app\components\TActiveRecord
                 self::log('  Form Error :milestone overrun');
                 $this->addError('title', 'milestone overrun');
             }
-        } /*
-           * $settings = new SettingsForm();
-           *
-           * if (! $settings->enable) {
-           * self::log("Not enabled");
-           * return 0;
-           * }
-           * // if (! User::hasRankGreaterThan(9000) && $this->planned_end_date != $this->oldAttributes['planned_end_date']) {
-           * // if ($settings->allowExtendTaskEndDate) {
-           * // return true;
-           * // }
-           * // $this->addError('planned_end_date', 'You are not allowed to extend end date');
-           * // return false;
-           * // }
-           *
-           */
-
+        }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             if ($this->state_id != self::STATE_INPROGRESS) {
@@ -927,7 +907,7 @@ class Task extends \app\components\TActiveRecord
                     if (empty($this->end_date)) {
                         $this->end_date = date("Y-m-d H:i:s");
                     }
-                    if ($old_state >= self::STATE_INPROGRESS && empty($this->conclusion)) {
+                    if ($this->project->isActive() && $old_state >= self::STATE_INPROGRESS && empty($this->conclusion)) {
                         Yii::$app->response->redirect($this->getUrl('conclusion'))
                             ->send();
                         return false;
