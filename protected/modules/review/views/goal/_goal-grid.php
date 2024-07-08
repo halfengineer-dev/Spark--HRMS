@@ -78,7 +78,7 @@ use yii\widgets\Pjax;
 			'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },],*/
 
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>',
                 'template' => "{add}",
                 'buttons' => [

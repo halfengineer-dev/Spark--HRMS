@@ -73,7 +73,7 @@ use app\modules\ytd\models\Tax;
 				],*/
 
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
         ]

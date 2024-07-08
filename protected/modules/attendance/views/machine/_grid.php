@@ -4,7 +4,6 @@ use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
-use app\components\MassAction;
 /**
  *
  * @var yii\web\View $this
@@ -57,7 +56,7 @@ use app\components\MassAction;
 				],*/
 
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
         ]

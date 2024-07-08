@@ -121,7 +121,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             'end_date:datetime',
             'created_on:datetime',
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'template' => User::isAdmin() ? "{view} {update} {delete}" : ((User::hasRole("Manager") ? "{view} {update}" : "{view}")),
                 'header' => '<a>Actions</a>'
             ]

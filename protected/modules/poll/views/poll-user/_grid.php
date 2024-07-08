@@ -1,5 +1,5 @@
 <?php
-use app\components\MassAction;
+
 use app\components\grid\TGridView;
 use app\models\User;
 use yii\helpers\Url;
@@ -53,7 +53,7 @@ echo TGridView::widget([
             ],
 
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'template' => "{view}&nbsp{delete}",
                 'header' => '<a>Actions</a>'
             ]

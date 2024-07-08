@@ -80,10 +80,10 @@ use yii\widgets\Pjax;
             'created_on:datetime',
 
             User::isAdmin() ? [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ] : [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'template' => '{view}',
                 'header' => '<a>Actions</a>'
             ]

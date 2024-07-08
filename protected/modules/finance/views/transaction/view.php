@@ -1,5 +1,5 @@
 <?php
-use app\components\Json2Table;
+use app\components\helpers\Json2Table;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */

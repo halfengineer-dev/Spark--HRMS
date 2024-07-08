@@ -1,5 +1,5 @@
 <?php
-use app\components\MassAction;
+
 use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use app\models\User;
@@ -169,7 +169,7 @@ Pjax::begin([
 				],*/
 
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
         ]

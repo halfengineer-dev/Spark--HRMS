@@ -1,5 +1,5 @@
 <?php
-   use app\components\Json2Table;
+   use app\components\helpers\Json2Table;
    use app\components\PageHeader;
    use app\components\TActiveForm;
    use app\models\User;

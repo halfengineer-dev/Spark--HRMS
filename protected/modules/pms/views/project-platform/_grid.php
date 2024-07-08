@@ -1,5 +1,5 @@
 <?php
-use app\components\MassAction;
+
 use app\components\grid\TGridView;
 use app\models\User;
 use yii\helpers\Url;
@@ -68,7 +68,7 @@ use yii\widgets\Pjax;
             'created_on:datetime',
 
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
         ]

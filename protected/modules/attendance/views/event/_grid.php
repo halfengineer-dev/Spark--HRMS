@@ -1,5 +1,4 @@
 <?php
-use app\components\MassAction;
 use app\components\grid\TGridView;
 use app\models\User;
 use yii\helpers\Url;
@@ -62,7 +61,7 @@ use yii\widgets\Pjax;
                 }
             ],
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
         ]

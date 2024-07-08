@@ -1,5 +1,5 @@
 <?php
-use app\components\MassAction;
+
 use app\components\grid\TGridView;
 use app\models\User;
 use yii\helpers\Url;
@@ -85,7 +85,7 @@ Pjax::begin([
                 'value' => 'createdBy.department'
             ],
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'template' => User::isAdmin() ? "{view} {update}{delete}" : "{view} {update}",
                 'header' => '<a>Actions</a>'
             ]

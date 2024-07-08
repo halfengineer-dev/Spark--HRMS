@@ -72,7 +72,7 @@ use yii\widgets\Pjax;
                         'created_on:datetime',
 
                         [
-                            'class' => 'app\components\TActionColumn',
+                            'class' => 'app\components\grid\TActionColumn',
                             'template' => User::isAdmin() ? "{view} {update}{delete}" : "{view} {update}",
                             'header' => '<a>Actions</a>'
                         ]

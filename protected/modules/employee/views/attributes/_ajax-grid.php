@@ -52,7 +52,7 @@ if (! empty($menu))
 				'value' => function ($data) { return $data->getRelatedDataLink('employee_id');  },
 				],*/
 
-            ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
+            ['class' => 'app\components\grid\TActionColumn','header'=>'<a>Actions</a>'],
         ],
     ]); ?>
 <?php Pjax::end(); ?>

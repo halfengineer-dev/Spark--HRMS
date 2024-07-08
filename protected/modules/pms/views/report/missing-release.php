@@ -245,7 +245,7 @@ $form = TActiveForm::begin([
                 }
             ],
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'template' => '{view}',
                 'header' => '<a>Actions</a>'
             ]

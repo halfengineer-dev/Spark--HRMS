@@ -88,7 +88,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Clearance Overdue');
                 }
             ],*/
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
         ]
