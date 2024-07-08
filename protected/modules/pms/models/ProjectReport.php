@@ -377,7 +377,7 @@ class ProjectReport extends \app\components\TActiveRecord
         if (! $this->project->isAllowed()) {
             return false;
         }
-        if (! $this->project->isActive()) {
+        if (! $this->project->isNotClosed()) {
             return false;
         }
         return true;

@@ -130,7 +130,7 @@ class ProjectReportController extends TController
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
 
-            if (!$project->isNotClosed()) {
+            if (! $project->isNotClosed()) {
                 throw new NotFoundHttpException('The requested Project is not in a valid state.');
             }
 
@@ -141,14 +141,6 @@ class ProjectReportController extends TController
             $model->current_status_id = $project->performance;
         }
 
-        $model->performance = $model->getPerformanceData();
-        if ($model->current_status_id >= 75) {
-            $model->state_id = ProjectReport::STATE_GOOD_RATING;
-        } elseif ($model->current_status_id >= 50) {
-            $model->state_id = ProjectReport::STATE_NORMAL;
-        } else {
-            $model->state_id = ProjectReport::STATE_WARNING;
-        }
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'project_id' => Project::class
@@ -158,8 +150,18 @@ class ProjectReportController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
-            return $this->redirect($model->project->getUrl());
+        if ($model->load($post)) {
+            if ($model->save()) {
+                return $this->redirect($model->project->getUrl());
+            }
+        }
+        $model->performance = $model->getPerformanceData();
+        if ($model->current_status_id >= 75) {
+            $model->state_id = ProjectReport::STATE_GOOD_RATING;
+        } elseif ($model->current_status_id >= 50) {
+            $model->state_id = ProjectReport::STATE_NORMAL;
+        } else {
+            $model->state_id = ProjectReport::STATE_WARNING;
         }
         $this->updateMenuItems();
         return $this->render('add', [
