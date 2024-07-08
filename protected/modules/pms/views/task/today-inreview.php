@@ -1,5 +1,5 @@
 <?php
-use app\components\MassAction;
+
 use app\components\grid\TGridView;
 use app\models\User;
 use yii\helpers\Url;
@@ -118,7 +118,7 @@ use yii\widgets\Pjax;
             'end_date:datetime',
             'created_on:datetime',
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'template' => User::isAdmin() ? "{view} {update} {delete}" : "{view}",
                 'header' => '<a>Actions</a>'
             ]

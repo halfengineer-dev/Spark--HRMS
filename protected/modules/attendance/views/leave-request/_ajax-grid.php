@@ -71,7 +71,7 @@ if (! empty($menu))
             'is_shortleave:boolean',
             'created_on:datetime',
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
         ]

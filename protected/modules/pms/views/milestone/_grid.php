@@ -1,5 +1,5 @@
 <?php
-use app\components\MassAction;
+
 use app\components\grid\TGridView;
 use app\models\User;
 use app\modules\pms\models\Milestone;
@@ -119,7 +119,7 @@ use yii\widgets\Pjax;
                 'offTitle' => $searchModel->getIsFundedOptions()[0]
             ],
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
         ]

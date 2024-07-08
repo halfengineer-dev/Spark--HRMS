@@ -1,5 +1,5 @@
 <?php
-use app\components\MassAction;
+
 use app\components\grid\TGridView;
 use app\models\User;
 use yii\helpers\Url;
@@ -73,7 +73,7 @@ if (User::isAdmin()) {
             ],
 
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
         ]

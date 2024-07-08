@@ -65,7 +65,7 @@ if (! empty($menu))
 				],*/
 
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'template' => '{view}',
                 'header' => '<a>Actions</a>'
             ]

@@ -46,7 +46,7 @@ use app\models\User;
                         ],
                          'created_on:datetime',
                     
-                    ['class' => 'app\components\TActionColumn','header'=>'<a>Actions</a>'],
+                    ['class' => 'app\components\grid\TActionColumn','header'=>'<a>Actions</a>'],
                 ]
     ]);
     ?>

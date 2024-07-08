@@ -57,7 +57,7 @@ Pjax::begin([
 			   /* ['attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
 				    'value' => function ($data) { return $data->getStateBadge();  },],*/
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
         ]

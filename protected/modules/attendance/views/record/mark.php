@@ -130,7 +130,7 @@ echo TGridView::widget([
         'out_time:time',
         // 'is_verified:boolean',
         [
-            'class' => 'app\components\TActionColumn',
+            'class' => 'app\components\grid\TActionColumn',
             'header' => '<a>Verify</a>',
             'template' => '{verify}',
             // 'visible' => User::hasRankGreaterThan('1000'),
@@ -155,7 +155,7 @@ echo TGridView::widget([
         // 'format' => 'boolean',
         // ],
         [
-            'class' => 'app\components\TActionColumn',
+            'class' => 'app\components\grid\TActionColumn',
             'header' => '<a>Actions</a>',
             'template' => '{delete}'
         ]

@@ -90,7 +90,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Goals');
             ],
 
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>',
                 'template' => "{profile}{add}",
                 'buttons' => [

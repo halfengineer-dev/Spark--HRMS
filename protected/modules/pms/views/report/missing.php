@@ -255,10 +255,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Report');
                         }
                     ],
                     User::hasRankGreaterThan(9000) ? [
-                        'class' => 'app\components\TActionColumn',
+                        'class' => 'app\components\grid\TActionColumn',
                         'header' => '<a>Actions</a>'
                     ] : [
-                        'class' => 'app\components\TActionColumn',
+                        'class' => 'app\components\grid\TActionColumn',
                         'template' => '{view}',
                         'header' => '<a>Actions</a>'
                     ]

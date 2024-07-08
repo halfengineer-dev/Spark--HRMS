@@ -73,7 +73,7 @@ if (! empty($menu))
             'in_time:datetime',
             'out_time:datetime',
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>'
             ]
         ]

@@ -57,10 +57,10 @@ use yii\widgets\Pjax;
             'planned_end_date:date',
             User::hasRankGreaterThan('1000') ? [
                 'header' => '<a>Action</a>',
-                'class' => 'app\components\TActionColumn'
+                'class' => 'app\components\grid\TActionColumn'
             ] : [
                 'header' => '<a>Action</a>',
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'template' => '{view}'
             ]
         ]

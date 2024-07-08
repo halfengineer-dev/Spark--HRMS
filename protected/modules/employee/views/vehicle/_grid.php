@@ -77,7 +77,7 @@ use app\modules\employee\models\Vehicle;
             'created_on:datetime',
 
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>',
                 'visible' => User::hasDepartment('HR')
             ]

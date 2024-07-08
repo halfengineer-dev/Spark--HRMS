@@ -30,7 +30,7 @@ use yii\widgets\Pjax;
             ],
             [
                 'header' => '<a>Action</a>',
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'template' => '{send_reminder}',
                 'buttons' => [
 

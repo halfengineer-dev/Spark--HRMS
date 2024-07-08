@@ -74,7 +74,7 @@ td .level-list a.btn {
                 }
             ],
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'header' => '<a>Actions</a>',
                 'template' => '{skill_level}{skill_delete}',
                 'buttons' => [

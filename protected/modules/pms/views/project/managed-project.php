@@ -88,7 +88,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             'planned_end_date:date',
 
             [
-                'class' => 'app\components\TActionColumn',
+                'class' => 'app\components\grid\TActionColumn',
                 'template' => '{view}',
                 'header' => '<a>Actions</a>'
             ]
