@@ -432,7 +432,7 @@ class AwardEventController extends TController
                             'visible' => User::hasDepartment('HR') || User::hasRankGreaterThan('9000')
                         ];
                         $this->menu['clone'] = [
-                            'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
+                            'label' => '<i class="fa fa-clone"></i> Clone',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone'),
                             'visible' => User::hasDepartment('HR') || User::hasRankGreaterThan('9000')

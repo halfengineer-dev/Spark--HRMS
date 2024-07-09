@@ -12,7 +12,7 @@
 namespace app\modules\company\models;
 
 use Yii;
-use app\components\World;
+use app\components\helpers\World;
 use app\models\User;
 use app\modules\finance\models\BankSummary as FinanceBankSummary;
 use app\modules\finance\models\Transaction as FinanceTransaction;

@@ -11,7 +11,7 @@
  */
 namespace app\modules\pms\models;
 
-use app\components\World;
+use app\components\helpers\World;
 use app\components\helpers\TRegExHelper;
 use app\models\User;
 use app\modules\calling\models\Log;

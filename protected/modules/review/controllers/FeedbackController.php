@@ -582,7 +582,7 @@ class FeedbackController extends TController
                         ->one();
                     if ($last) {
                         $this->menu['update'] = [
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
+                            'label' => '<i class="fa fa-clone"></i>',
                             'title' => Yii::t('app', 'Update from previous'),
                             'url' => [
                                 'update',
@@ -655,7 +655,7 @@ class FeedbackController extends TController
                             ->one();
                         if ($last) {
                             $this->menu['update-previous'] = [
-                                'label' => '<span class="glyphicon glyphicon-copy"></span>',
+                                'label' => '<i class="fa fa-clone"></i>',
                                 'title' => Yii::t('app', 'Update from previous'),
                                 'url' => [
                                     'update',

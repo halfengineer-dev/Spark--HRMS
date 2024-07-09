@@ -471,7 +471,7 @@ class DocumentController extends TController
                             'visible' => User::hasAccess(1000, 'HR')
                         ];
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
+                            'label' => '<i class="fa fa-clone"></i>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',
