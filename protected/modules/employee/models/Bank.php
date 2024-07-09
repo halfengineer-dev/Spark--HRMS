@@ -11,7 +11,7 @@
  */
 namespace app\modules\employee\models;
 
-use app\components\World;
+use app\components\helpers\World;
 use app\models\User;
 use Yii;
 use yii\helpers\ArrayHelper;

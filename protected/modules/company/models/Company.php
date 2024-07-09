@@ -21,7 +21,7 @@ use app\modules\pms\models\Client as PmsClient;
 use app\modules\pms\models\Project as PmsProject;
 use Yii;
 use app\models\File;
-use app\components\World;
+use app\components\helpers\World;
 
 /**
  * This is the model class for table "tbl_company".

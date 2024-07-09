@@ -327,7 +327,7 @@ class IncomeTypeController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = array(
-                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
+                            'label' => '<i class="fa fa-clone"></i>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => [
                                 'clone',

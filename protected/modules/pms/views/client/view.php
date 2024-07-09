@@ -1,7 +1,7 @@
 <?php
 use app\base\BasePageHeader;
 use app\components\TProgress;
-use app\components\WorldClock;
+use app\components\widgets\WorldClock;
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\mailer\widgets\CampaignSelect;

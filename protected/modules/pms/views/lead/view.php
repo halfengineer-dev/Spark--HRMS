@@ -1,5 +1,5 @@
 <?php
-use app\components\WorldClock;
+use app\components\widgets\WorldClock;
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */

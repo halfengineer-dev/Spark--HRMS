@@ -412,7 +412,7 @@ class GratuityController extends TController
                             'visible' => User::hasAccess(1000, 'Finance') && $model->state_id == Gratuity::STATE_APPROVED
                         ];
                         $this->menu['clone'] = [
-                            'label' => '<span class="glyphicon glyphicon-copy">Clone</span>',
+                            'label' => '<i class="fa fa-clone"></i> Clone',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone'),
                             'visible' => User::hasAccess(1000, 'HR') || User::hasAccess(1000, 'Finance')
