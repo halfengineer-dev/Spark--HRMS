@@ -215,6 +215,7 @@ CREATE TABLE IF NOT EXISTS `tbl_department` (
   `type_id` int(11) NOT NULL DEFAULT '1',  
   `state_id` int(11) NOT NULL DEFAULT '1',  
   `manager_id` int(11) NOT NULL,
+  `parent_id` int(11) DEFAULT NULL,
   `created_on` datetime NOT NULL,
   PRIMARY KEY (`id`),
   INDEX(`title`),
