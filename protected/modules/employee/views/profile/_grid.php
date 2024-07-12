@@ -20,7 +20,7 @@ use app\modules\employee\models\Profile;
         'id' => 'profile-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'exportable' => true,
+        'exportable' => User::hasDepartment('HR'),
         'exportColumns' => Profile::getExportColumn(),
         'columns' => [
             'id',
@@ -36,7 +36,7 @@ use app\modules\employee\models\Profile;
             /* 'job_description:html',*/
             'joining_date:date',
             'exit_date:date',
-           // 'emp_code',
+            // 'emp_code',
             [
                 'label' => 'Account Number',
                 'format' => 'raw',

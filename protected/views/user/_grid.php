@@ -2,6 +2,7 @@
 use app\components\grid\TGridView;
 use yii\widgets\Pjax;
 use yii\helpers\Html;
+use app\models\User;
 /**
  *
  * @var yii\web\View $this
@@ -19,6 +20,7 @@ use yii\helpers\Html;
         'id' => 'user-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => User::isAdmin(),
         'columns' => [
             'id',
             [
