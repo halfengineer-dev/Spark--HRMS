@@ -297,7 +297,7 @@ class UserController extends TController
         $file = $model->getProfileImagePath();
         if ($thumbnail) {
             $h = is_numeric($thumbnail) ? $thumbnail : 100;
-            $thumb_path = Yii::$app->runtimePath . '/thumbnail_' . basename($file);
+            $thumb_path = Yii::$app->runtimePath . '/thumbnail_' . $h . '_' . basename($file);
             if (is_file($thumb_path)) {
                 $file = $thumb_path;
             } else {
