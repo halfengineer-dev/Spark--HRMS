@@ -538,14 +538,14 @@ class Invoice extends \app\components\TActiveRecord
             $this->addError('amount', 'Cannot be upodated in paid state.');
             return false;
         }
-        $pending = $this->project->getMilestonesTotal() - $this->project->getInvoicesTotal();
-        $exchangedAmount = $this->currency->getExchanged($this->amount) - 5;
+        $pending = $this->project->getMilestonesTotal() - $this->project->getInvoicesTotal() + 10;
+        $exchangedAmount = $this->currency->getExchanged($this->amount);
         if ($insert && $pending < $exchangedAmount) {
-            $this->addError('amount', 'Milestones is negative. No new invoice allowed');
+            $this->addError('amount', $exchangedAmount . ' ==> Milestones is negative. No new invoice allowed. ' . $pending);
             return false;
         }
         if ($pending < 0) {
-            $this->addError('amount', 'Milestones is negative.');
+            $this->addError('amount', 'Milestones is negative.' . $pending);
             return false;
         }
         if ($old_state != $this->state_id) {
