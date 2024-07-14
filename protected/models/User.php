@@ -1539,7 +1539,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function hashPassword($password)
     {
-        $password = base64_encode(Yii::$app->security->generatePasswordHash(yii::$app->name . $password));
+        $password = Yii::$app->security->generatePasswordHash(yii::$app->name . $password);
         return $password;
     }
 
@@ -1552,8 +1552,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function validatePassword($password)
     {
-        $password_string = base64_decode($this->password);
-        return Yii::$app->security->validatePassword(yii::$app->name . $password, $password_string ?? $this->password);
+        return Yii::$app->security->validatePassword(yii::$app->name . $password, $this->password);
     }
 
     /**
