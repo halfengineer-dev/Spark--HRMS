@@ -99,12 +99,12 @@ table {
 						<td width="20%"></td>
 					</tr>
 					<tr>
-						<td style="font-size: 14px;" width="30%">Health Insurance Card</td>
+						<td style="font-size: 14px;" width="30%">Finance / Health Insurance Card</td>
 						<td style="font-size: 14px;" width="50%"><?php echo isset($model->employee->healthCards->card) ? $model->employee->healthCards->card : 'NA';?></td>
 						<td width="20%"></td>
 					</tr>
 					<tr>
-						<td style="font-size: 14px;" width="30%">Office Assets
+						<td style="font-size: 14px;" width="30%">Office Assets / IT Clearance
 							<ul>
 								<li>&nbsp;Access/Identity Card</li>
 								<li>&nbsp;Laptop</li>
@@ -113,7 +113,7 @@ table {
 							</ul>
 						</td>
 						<td style="font-size: 14px;" width="50%">&nbsp;
-						
+							<?= $dept_it->manager ?> <br>
 							<?php
     $assets = AccessCard::find()->where([
         'user_id' => $model->employee_id
@@ -176,22 +176,12 @@ table {
 						<td style="font-size: 14px;" width="20%"></td>
 					</tr>
 					<tr>
-						<td style="font-size: 14px;" width="30%">IT Clearance</td>
-						<td style="font-size: 14px;" width="50%"><?= $dept_it->manager ?></td>
-						<td style="font-size: 14px;" width="20%"></td>
-					</tr>
-					<tr>
 						<td style="font-size: 14px;" width="30%">HR Clearance</td>
 						<td style="font-size: 14px;" width="50%"><?= $dept_hr->manager; ?></td>
 						<td style="font-size: 14px;" width="20%"></td>
 					</tr>
 					<tr>
 						<td style="font-size: 14px;" width="30%">Manager Clearance</td>
-						<td style="font-size: 14px;" width="50%"></td>
-						<td style="font-size: 14px;" width="20%"></td>
-					</tr>
-					<tr>
-						<td style="font-size: 14px;" width="30%">Management</td>
 						<td style="font-size: 14px;" width="50%"></td>
 						<td style="font-size: 14px;" width="20%"></td>
 					</tr>
