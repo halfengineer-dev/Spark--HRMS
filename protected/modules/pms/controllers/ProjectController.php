@@ -914,7 +914,7 @@ class ProjectController extends TController
                     ];
                     if ($model != null) {
                         $this->menu['priority'] = [
-                            'label' => ($model->priority_id == Project::PRIORITY_MEDIUM) ? Yii::t('app', 'High') : Yii::t('app', 'Medium'),
+                            'label' => ($model->priority_id == Project::PRIORITY_MEDIUM) ? '<i class="fa-solid fa-arrow-up-right-dots"></i>' : '<i class="fa-solid fa-arrows-left-right-to-line"></i>',
                             'title' => ($model->priority_id == Project::PRIORITY_MEDIUM) ? Yii::t('app', 'High') : Yii::t('app', 'Medium'),
                             'url' => [
                                 'priority',
@@ -923,7 +923,7 @@ class ProjectController extends TController
                             'visible' => User::hasRankGreaterThan(9000)
                         ];
                         $this->menu['unlock'] = [
-                            'label' => ($model->is_lock) ? Yii::t('app', 'Unlock') : Yii::t('app', 'Lock'),
+                            'label' => ($model->is_lock) ? '<i class="fa fa-unlock"></i>' :'<i class="fa fa-lock"></i>',
                             'title' => ($model->is_lock) ? Yii::t('app', 'Unlock') : Yii::t('app', 'Lock'),
                             'url' => [
                                 'unlock',
@@ -932,7 +932,7 @@ class ProjectController extends TController
                             'visible' => User::hasRankGreaterThan(9000)
                         ];
                         $this->menu['calendar'] = [
-                            'label' => '<span class="glyphicon glyphicon-calendar"></span>',
+                            'label' => '<i class="fa fa-calendar"></i>',
                             'title' => Yii::t('app', 'Calendar'),
                             'url' => Url::toRoute([
                                 'calendar/index',
