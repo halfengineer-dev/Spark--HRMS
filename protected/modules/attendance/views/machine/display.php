@@ -2,8 +2,10 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 use app\modules\attendance\models\Event;
+use yii\widgets\Pjax;
 
 ?>
+<?php Pjax::begin(['id' => 'display']) ?>
 <section
 	class="info-section d-flex flex-column h-100 justify-content-center bg-white">
 	<div class="container-fluid">
@@ -76,27 +78,49 @@ $this->context->endPanel(0, 1);
 		</div>
 	</div>
 </section>
+ <?php Pjax::end() ?>
+
+
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <script>
+  // An mqtt variable will be initialized globally
 
-function updateEventStatus() {
+  //const mqtt = require('mqtt')
+  const url = 'ws://localhost:9001'
 
-        		$.ajax({
-                   url  : "<?=Url::toRoute(['machine/last-event','id' => $model->id,'event_id' => $last_event->id])?>",
-                	type : "GET",
-                   success : function( response ) {
-        					if ( response.status == "NOK" ) {
-        						window.location.reload();
-        					}
-        					else
-        					{
-        						window.setTimeout(updateEventStatus,2000);
-        					}
-        				}
-      				});
-      				
-
+// Create an MQTT client instance
+const options = {
+  // Clean session
+  clean: true,
+  connectTimeout: 4000,
+  // Authentication
+  clientId: 'display',
+//  username: 'emqx_test',
+//  password: 'emqx_test',
 }
-
-window.setTimeout(updateEventStatus,5000);
-
+const client  = mqtt.connect(url, options)
+client.on('connect', function () {
+  console.log('Connected')
+  // Subscribe to a topic
+  client.subscribe('promis/attendance/event', function (err) {
+    if (!err) {
+      // Publish a message to a topic
+      //client.publish('promis/attendance/event', 'Hello mqtt')
+    }
+  })
+})
+client.on('error', function (error) {
+  console.log(error)
+})
+client.on('disconnect', function () {
+  console.log('disconnect')
+})
+// Receive messages
+client.on('message', function (topic, message) {
+  // message is Buffer
+  console.log(message.toString())
+  //client.end()
+  $.pjax.reload({container: '#display', async: false});
+  //window.location.reload();
+})
 </script>
