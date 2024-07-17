@@ -229,4 +229,8 @@ $config['modules']['tails'] = [
 $config['modules']['esign'] = [
     'class' => 'app\modules\esign\Module'
 ];
+$config['modules']['contact'] = [
+    'class' => 'app\modules\contact\Module',
+    'leadManagerUrl' => 'https://lead.toxsl.com/lead/push'
+];
 return $config;

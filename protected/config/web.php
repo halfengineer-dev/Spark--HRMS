@@ -320,7 +320,8 @@ $config['modules']['payroll'] = [
     'employeeModel' => 'app\modules\employee\models\profile'
 ];
 $config['modules']['contact'] = [
-    'class' => 'app\modules\contact\Module'
+    'class' => 'app\modules\contact\Module',
+    'leadManagerUrl' => 'https://lead.toxsl.com/lead/push'
 ];
 $config['modules']['helpdesk'] = [
     'class' => 'app\modules\helpdesk\Module'
