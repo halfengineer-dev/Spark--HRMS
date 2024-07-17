@@ -101,17 +101,16 @@ class TBaseActiveRecord extends ActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+        if (\Yii::$app instanceof \yii\console\Application) {
+            return true;
+        }
         if ($this->hasAttribute('state_id')) {
             if (! $insert && ($this->oldAttributes['state_id'] != $this->state_id)) {
                 $this->beforeStateChange($this->oldAttributes['state_id'], $this->state_id);
             }
         }
 
-        if (\Yii::$app instanceof \yii\console\Application) {
-            return true;
-        }
-
-        return WorkflowType::beforeModelSave($this, $insert);
+        return true;
     }
 
     public function beforeStateChange($old_state_id, $state_id)
