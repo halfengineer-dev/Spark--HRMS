@@ -86,7 +86,7 @@ $this->context->endPanel(0, 1);
   // An mqtt variable will be initialized globally
 
   //const mqtt = require('mqtt')
-  const url = 'ws://localhost:9001'
+  const url = 'ws://192.168.10.33:9001'
 
 // Create an MQTT client instance
 const options = {
