@@ -540,7 +540,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             return false;
         }
 
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
             return true;
         }
         $start_date = explode(',', $this->start_date);

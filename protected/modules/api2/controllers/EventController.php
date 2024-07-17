@@ -28,27 +28,6 @@ use yii\helpers\Url;
 class EventController extends ApiTxController
 {
 
-    /**
-     *
-     * {@inheritdoc}
-     */
-    public function afterAction($action, $result)
-    {
-        $server = 'mosquitto';
-        $port = 1883;
-        $clientId = 'test-publisher2';
-
-        $mqtt = new \PhpMqtt\Client\MqttClient($server, $port, $clientId);
-
-        try {
-            $mqtt->connect();
-            $mqtt->publish('promis/attendance/event', 'Update', 0);
-            $mqtt->disconnect();
-        } catch (\Exception $e) {}
-
-        return parent::afterAction($action, $result);
-    }
-
     public function behaviors()
     {
         $behaviors = parent::behaviors();
@@ -90,6 +69,7 @@ class EventController extends ApiTxController
             AccessCard::log($cid . ' :  Not found in records');
             $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
             $response['status'] = 403;
+            Machine::notifyGate($response['msg']);
             return $response;
         }
         $model = new Event();
@@ -111,6 +91,7 @@ class EventController extends ApiTxController
             if (YII_ENV == 'prod') {
                 $response['msg'] = 'Not Allowed, Gate is not active or Invalid.';
                 $response['status'] = 403;
+                Machine::notifyGate($response['msg']);
                 return $response;
             } else {
                 // testing perpose only
@@ -159,6 +140,7 @@ class EventController extends ApiTxController
             $response['status'] = 400;
         }
         if ($model->state_id == Event::STATE_NOT_ALLOWED) {
+            Machine::notifyGate($response['msg']);
             return $response;
         }
         $response['msg'] = 'Welcome !!!';
@@ -173,7 +155,7 @@ class EventController extends ApiTxController
         }
 
         $response['event'] = $model;
-
+        Machine::notifyGate($response['msg']);
         return $response;
     }
 

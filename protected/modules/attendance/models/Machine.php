@@ -50,12 +50,13 @@ class Machine extends \app\components\TActiveRecord
             'id' => 'company_id'
         ]);
     }
+
     const TYPE_GATE = 0;
-    
+
     const TYPE_DOOR = 1;
-    
+
     const TYPE_CAFETERIA = 2;
-    
+
     public static function getTypeOptions()
     {
         return [
@@ -401,5 +402,22 @@ class Machine extends \app\components\TActiveRecord
             return true;
         }
         return parent::isAllowed();
+    }
+
+    public static function notifyGate($msg = 'update')
+    {
+        $server = 'mosquitto';
+        $port = 1883;
+        $clientId = 'test-publisher2';
+
+        $mqtt = new \PhpMqtt\Client\MqttClient($server, $port, $clientId);
+
+        try {
+            $mqtt->connect();
+            $mqtt->publish('promis/attendance/event', $msg, 0);
+            $mqtt->disconnect();
+        } catch (\Exception $e) {
+            self::error($e->getMessage());
+        }
     }
 }
