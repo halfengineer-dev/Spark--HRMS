@@ -28,6 +28,27 @@ use yii\helpers\Url;
 class EventController extends ApiTxController
 {
 
+    /**
+     *
+     * {@inheritdoc}
+     */
+    public function afterAction($action, $result)
+    {
+        $server = 'mosquitto';
+        $port = 1883;
+        $clientId = 'test-publisher2';
+
+        $mqtt = new \PhpMqtt\Client\MqttClient($server, $port, $clientId);
+
+        try {
+            $mqtt->connect();
+            $mqtt->publish('promis/attendance/event', 'Update', 0);
+            $mqtt->disconnect();
+        } catch (\Exception $e) {}
+
+        return parent::afterAction($action, $result);
+    }
+
     public function behaviors()
     {
         $behaviors = parent::behaviors();
