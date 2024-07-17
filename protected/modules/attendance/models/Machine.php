@@ -408,7 +408,7 @@ class Machine extends \app\components\TActiveRecord
     {
         $server = 'mosquitto';
         $port = 1883;
-        $clientId = 'test-publisher2';
+        $clientId = 'gate-publisher2';
 
         $mqtt = new \PhpMqtt\Client\MqttClient($server, $port, $clientId);
 
