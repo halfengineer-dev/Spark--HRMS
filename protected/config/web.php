@@ -153,8 +153,13 @@ $config = [
         '@npm' => '@vendor/npm-asset'
     ]
 ];
+if (file_exists(DB_CONFIG_FILE_PATH)) {
 
-$config['components']['db'] = require (DB_CONFIG_FILE_PATH);
+    $config['components']['db'] = require (DB_CONFIG_FILE_PATH);
+}
+if (getenv('USEING_DOCKER')) {
+    $config['components']['mqtt'] = require (DB_CONFIG_PATH . 'mqtt.php');
+}
 
 $config['modules']['logger'] = [
     'class' => 'app\modules\logger\Module',

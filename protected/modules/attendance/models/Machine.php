@@ -406,16 +406,9 @@ class Machine extends \app\components\TActiveRecord
 
     public function notifyGate($msg = 'update')
     {
-        $server = 'mosquitto';
-        $port = 1883;
-        $clientId = 'gate-publisher-' . $this->id;
-
-        $mqtt = new \PhpMqtt\Client\MqttClient($server, $port, $clientId);
-
         try {
-            $mqtt->connect();
-            $mqtt->publish('promis/attendance/machine' . $this->id, $msg, 0);
-            $mqtt->disconnect();
+            $mqtt = Yii::$app->mqtt;
+            $mqtt->send('promis/attendance/machine' . $this->id, $msg);
         } catch (\Exception $e) {
             self::error($e->getMessage());
         }
