@@ -102,7 +102,7 @@ const client  = mqtt.connect(url, options)
 client.on('connect', function () {
   console.log('Connected')
   // Subscribe to a topic
-  client.subscribe('promis/attendance/event', function (err) {
+  client.subscribe('promis/attendance/machine<?php echo $machine->id?>', function (err) {
     if (!err) {
       // Publish a message to a topic
       //client.publish('promis/attendance/event', 'Hello mqtt')

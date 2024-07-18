@@ -58,28 +58,6 @@ class EventController extends ApiTxController
             'status' => '403',
             'count' => 0
         ];
-        $card = AccessCard::find()->cacheTagged('AccessCard')
-            ->where([
-            'card_id' => $cid,
-            'state_id' => AccessCard::STATE_ACTIVE
-        ])
-            ->one();
-
-        if (empty($card)) {
-            AccessCard::log($cid . ' :  Not found in records');
-            $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
-            $response['status'] = 403;
-            Machine::notifyGate($response['msg']);
-            return $response;
-        }
-        $model = new Event();
-        $model->user_id = $card->user_id;
-        $model->created_by_id = $card->user_id;
-        if ($tid == Event::TYPE_IN) {
-            $model->type_id = Event::TYPE_IN;
-        } else {
-            $model->type_id = Event::TYPE_OUT;
-        }
         $gate = Machine::findActive()->cache()
             ->andWhere([
             'ip_address' => \yii::$app->request->userIP
@@ -91,13 +69,36 @@ class EventController extends ApiTxController
             if (YII_ENV == 'prod') {
                 $response['msg'] = 'Not Allowed, Gate is not active or Invalid.';
                 $response['status'] = 403;
-                Machine::notifyGate($response['msg']);
                 return $response;
             } else {
                 // testing perpose only
                 $gate = Machine::findActive()->one();
             }
         }
+
+        $card = AccessCard::find()->cacheTagged('AccessCard')
+            ->where([
+            'card_id' => $cid,
+            'state_id' => AccessCard::STATE_ACTIVE
+        ])
+            ->one();
+
+        if (empty($card)) {
+            AccessCard::log($cid . ' :  Not found in records');
+            $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
+            $response['status'] = 403;
+            $gate->notifyGate($response['msg']);
+            return $response;
+        }
+        $model = new Event();
+        $model->user_id = $card->user_id;
+        $model->created_by_id = $card->user_id;
+        if ($tid == Event::TYPE_IN) {
+            $model->type_id = Event::TYPE_IN;
+        } else {
+            $model->type_id = Event::TYPE_OUT;
+        }
+
         $model->machine_event_id = $gate->id;
         if (! $card->user->isActive()) {
             $model->state_id = Event::STATE_NOT_ALLOWED;
@@ -140,7 +141,7 @@ class EventController extends ApiTxController
             $response['status'] = 400;
         }
         if ($model->state_id == Event::STATE_NOT_ALLOWED) {
-            Machine::notifyGate($response['msg']);
+            $gate->notifyGate($response['msg']);
             return $response;
         }
         $response['msg'] = 'Welcome !!!';
@@ -155,7 +156,7 @@ class EventController extends ApiTxController
         }
 
         $response['event'] = $model;
-        Machine::notifyGate($response['msg']);
+        $gate->notifyGate($response['msg']);
         return $response;
     }
 

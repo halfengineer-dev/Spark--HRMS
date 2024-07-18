@@ -404,17 +404,17 @@ class Machine extends \app\components\TActiveRecord
         return parent::isAllowed();
     }
 
-    public static function notifyGate($msg = 'update')
+    public function notifyGate($msg = 'update')
     {
         $server = 'mosquitto';
         $port = 1883;
-        $clientId = 'gate-publisher2';
+        $clientId = 'gate-publisher-' . $this->id;
 
         $mqtt = new \PhpMqtt\Client\MqttClient($server, $port, $clientId);
 
         try {
             $mqtt->connect();
-            $mqtt->publish('promis/attendance/event', $msg, 0);
+            $mqtt->publish('promis/attendance/event' . $this->id, $msg, 0);
             $mqtt->disconnect();
         } catch (\Exception $e) {
             self::error($e->getMessage());
