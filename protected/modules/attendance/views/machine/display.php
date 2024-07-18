@@ -110,7 +110,7 @@ client.on('connect', function () {
     if (!err) {
       console.log('subscribed :' + event);
       // Publish a message to a topic
-      client.publish(event, 'Hello from' +  id);
+      //client.publish(event, 'Hello from' +  id);
     }
   })
 })
