@@ -283,13 +283,18 @@ class MachineController extends TController
             throw new NotFoundHttpException('The requested page does not exist.');
         }
         $last_out = $last_event->getEventTypeOff();
+
+        Yii::$app->getView()->registerMetaTag([
+            'content' => "300",
+            'name' => 'refresh'
+        ]);
+
         return $this->render('display', [
             'last_event' => $last_event,
             'last_out' => $last_out,
-            'machine' =>$machine
+            'machine' => $machine
         ]);
     }
-    
 
     public function actionLastEvent($id, $event_id = null)
     {
