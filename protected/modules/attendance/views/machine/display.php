@@ -87,7 +87,7 @@ $this->context->endPanel(0, 1);
 
   //const mqtt = require('mqtt')
 const url = 'ws://192.168.10.33:9001'
-const id = 'display-<?php echo $machine->id?>';
+const id = 'display<?php echo $machine->id?>';
 // Create an MQTT client instance
 const options = {
   // Clean session
@@ -108,9 +108,9 @@ client.on('connect', function () {
   	
   client.subscribe(event, function (err) {
     if (!err) {
-      console.log('subscribed :' . event);
+      console.log('subscribed :' + event);
       // Publish a message to a topic
-      client.publish(event, 'Hello from' . id);
+      client.publish(event, 'Hello from' +  id);
     }
   })
 })
