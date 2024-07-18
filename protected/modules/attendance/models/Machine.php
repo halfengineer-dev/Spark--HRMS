@@ -414,7 +414,7 @@ class Machine extends \app\components\TActiveRecord
 
         try {
             $mqtt->connect();
-            $mqtt->publish('promis/attendance/event' . $this->id, $msg, 0);
+            $mqtt->publish('promis/attendance/machine' . $this->id, $msg, 0);
             $mqtt->disconnect();
         } catch (\Exception $e) {
             self::error($e->getMessage());
