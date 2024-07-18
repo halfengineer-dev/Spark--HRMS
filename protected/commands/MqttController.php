@@ -19,7 +19,7 @@ class MqttController extends TConsoleController
 
         $mqtt = new \PhpMqtt\Client\MqttClient($server, $port, $clientId);
         $mqtt->connect();
-        $mqtt->subscribe('promis/attendance/event'. $id, function ($topic, $message, $retained, $matchedWildcards) {
+        $mqtt->subscribe('promis/attendance/machine'. $id, function ($topic, $message, $retained, $matchedWildcards) {
             echo sprintf("Received message on topic [%s]: %s\n", $topic, $message);
         }, 0);
         $mqtt->loop(true);
@@ -34,7 +34,7 @@ class MqttController extends TConsoleController
 
         $mqtt = new \PhpMqtt\Client\MqttClient($server, $port, $clientId);
         $mqtt->connect();
-        $mqtt->publish('promis/attendance/event' . $id, $msg, 0);
+        $mqtt->publish('promis/attendance/machine' . $id, $msg, 0);
         $mqtt->disconnect();
     }
 }
