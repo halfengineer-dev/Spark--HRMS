@@ -268,12 +268,12 @@ class MachineController extends TController
 
     public function actionDisplay($id)
     {
-        $model = $this->findModel($id, false);
+        $machine = $this->findModel($id, false);
 
         $this->layout = 'guest-meal';
 
         $last_event = Event::find()->where([
-            'machine_event_id' => $model->id
+            'machine_event_id' => $machine->id
         ])
             ->orderBy('id DESC')
             ->limit(1)
@@ -285,7 +285,8 @@ class MachineController extends TController
         $last_out = $last_event->getEventTypeOff();
         return $this->render('display', [
             'last_event' => $last_event,
-            'last_out' => $last_out
+            'last_out' => $last_out,
+            'machine' =>$machine
         ]);
     }
     

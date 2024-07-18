@@ -78,7 +78,7 @@ $this->context->endPanel(0, 1);
 		</div>
 	</div>
 </section>
- <?php Pjax::end() ?>
+<?php Pjax::end() ?>
 
 
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
@@ -94,7 +94,7 @@ const options = {
   clean: true,
   connectTimeout: 4000,
   // Authentication
-  clientId: 'display',
+  clientId: 'display-<?php echo $machine->id?>',
 //  username: 'emqx_test',
 //  password: 'emqx_test',
 }
