@@ -86,26 +86,31 @@ $this->context->endPanel(0, 1);
   // An mqtt variable will be initialized globally
 
   //const mqtt = require('mqtt')
-  const url = 'ws://192.168.10.33:9001'
-
+const url = 'ws://192.168.10.33:9001'
+const id = 'display-<?php echo $machine->id?>';
 // Create an MQTT client instance
 const options = {
   // Clean session
   clean: true,
   connectTimeout: 4000,
   // Authentication
-  clientId: 'display-<?php echo $machine->id?>',
+  clientId: id,
 //  username: 'emqx_test',
 //  password: 'emqx_test',
 }
 const client  = mqtt.connect(url, options)
 client.on('connect', function () {
+
   console.log('Connected')
+  
   // Subscribe to a topic
-  client.subscribe('promis/attendance/machine<?php echo $machine->id?>', function (err) {
+  event = 'promis/attendance/machine<?php echo $machine->id?>';
+  	
+  client.subscribe(event, function (err) {
     if (!err) {
+      console.log('subscribed :' . event);
       // Publish a message to a topic
-      //client.publish('promis/attendance/event', 'Hello mqtt')
+      client.publish(event, 'Hello from' . id);
     }
   })
 })
