@@ -406,11 +406,7 @@ class Machine extends \app\components\TActiveRecord
 
     public function notifyGate($msg = 'update')
     {
-        try {
-            $mqtt = Yii::$app->mqtt;
-            $mqtt->send('promis/attendance/machine' . $this->id, $msg);
-        } catch (\Exception $e) {
-            self::error($e->getMessage());
-        }
+        $mqtt = Yii::$app->mqtt;
+        $mqtt->send('promis/attendance/machine' . $this->id, $msg);
     }
 }

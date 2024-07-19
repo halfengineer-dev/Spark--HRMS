@@ -156,7 +156,12 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function getActionOptions()
     {
-        $states = self::getStateOptions();
+        $states = [
+            self::STATE_DRAFT => "Draft",
+            self::STATE_SUBMITTED => "Submit",
+            self::STATE_APPROVED => "Approve",
+            self::STATE_REJECTED => "Reject"
+        ];
         $allowed_states = [];
         foreach (self::getStateWorkflow()[$this->state_id] as $id) {
             $allowed_states[$id] = $states[$id];
@@ -489,7 +494,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         }
         $this->updateCost();
 
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
             return true;
         }
         if (! $this->project->isAllowed()) {

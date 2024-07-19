@@ -96,8 +96,8 @@ class Milestone extends \app\components\TActiveRecord
         return [
             self::STATE_NSY => "NotStartedYet",
             self::STATE_ONGOING => "Start",
-            self::STATE_COMPLETED => "Complete",
-            self::STATE_INCOMPLETE => "Fail",
+            self::STATE_COMPLETED => "Mark Complete",
+            self::STATE_INCOMPLETE => "Mark Failed",
             self::STATE_CANCELLED => "Cancel"
         ];
     }

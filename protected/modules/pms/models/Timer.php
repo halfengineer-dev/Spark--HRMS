@@ -54,8 +54,8 @@ class Timer extends \app\components\TActiveRecord
     public static function getStateOptions()
     {
         return [
-            self::STATE_START => "Start",
-            self::STATE_STOP => "Stop"
+            self::STATE_START => "Running",
+            self::STATE_STOP => "Stopped"
             // self::STATE_DELETED => "Deleted"
         ];
     }
@@ -81,8 +81,8 @@ class Timer extends \app\components\TActiveRecord
     public static function getActionOptions()
     {
         return [
-            self::STATE_START => "start",
-            self::STATE_STOP => "stop"
+            self::STATE_START => "Start",
+            self::STATE_STOP => "Stop"
             // self::STATE_DELETED => "Delete"
         ];
     }
