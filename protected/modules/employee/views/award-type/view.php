@@ -42,6 +42,7 @@ echo \app\components\PageHeader::widget([
         'attributes' => [
             'id',
             'title',
+            'description',
             [
                 'attribute' => 'type_id',
                 'value' => $model->getType()
@@ -57,7 +58,6 @@ echo \app\components\PageHeader::widget([
 
 		</div>
 	</div>
-	<?=$model->description;?>
  <?php
 
 echo UserAction::widget([
