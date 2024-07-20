@@ -37,12 +37,9 @@ echo $form->field($model, 'title')->textInput([
     'maxlength' => 255
 ])?>
   <?php
-echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
-    'options' => [
-        'rows' => 6
-    ],
-    'preset' => 'basic'
-]); //
+echo $form->field($model, 'description')->textarea([
+    'rows' => 6
+]);
 ?>
  <?php
 

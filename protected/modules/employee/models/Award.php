@@ -555,6 +555,7 @@ class Award extends \app\components\TActiveRecord
                 $msg['title'] = 'Best Performance Award';
                 $msg['msg'] = 'in recognition of the excellent performance demonstrated for the period of';
                 break;
+                
             default:
                 $msg['title'] = 'Certificate of Appreciation';
                 $msg['msg'] = 'in recognition of outstanding contribution to achieve the milestone as a team for the period of';

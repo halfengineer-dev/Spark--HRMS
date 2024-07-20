@@ -138,7 +138,7 @@ class AwardController extends TController
             $user_id,
             $ip
         ], $content);
-        
+
         $model->updateFeeds($msg);
         return $this->render('view', [
             'model' => $model
@@ -192,12 +192,12 @@ class AwardController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        
+
         $awardCount = Award::find()->where([
             'employee_id' => $model->employee_id,
             'event_id' => $model->event_id
         ])->count();
-        
+
         if ($awardCount > 0) {
             Yii::$app->session->setFlash('warning', "This employee already selected for another award !");
         }
@@ -319,7 +319,7 @@ class AwardController extends TController
             'fontDir' => array_merge($fontDirs, [
                 PROTECTED_PATH . '/modules/employee/views/fonts'
             ]),
-            'fontdata' => $fontData + [
+            'fontdata' => array_merge($fontData, [
                 'notoserifitalic' => [
                     'R' => 'NotoSerif-Italic.ttf',
                     'I' => 'NotoSerif-Italic.ttf'
@@ -328,11 +328,11 @@ class AwardController extends TController
                     'R' => 'Z003-MediumItalic.ttf',
                     'I' => 'Z003-MediumItalic.ttf'
                 ]
-            ],
+            ]),
             'default_font' => 'notoserifitalic'
         ]);
         $mpdf->AddPage('L');
-        $mpdf->enableWaterMark($company->title);
+        $mpdf->enableImageWaterMark($company->getImagePath());
         $mpdf->watermarkTextAlpha = 0.02;
         $mpdf->WriteHTML($html);
         $mpdf->Output($title . '.pdf', 'D');
