@@ -99,7 +99,7 @@ class RecordController extends TController
                             '>=5000'
                         ],
                         'groups' => [
-                            'HR'
+                            'Directors'
                         ]
                     ],
                     [
@@ -1219,7 +1219,7 @@ class RecordController extends TController
         $dataProvider->query->andWhere([
             'state_id' => Profile::STATE_ACTIVE,
             'exit_date' => null
-        ]);        
+        ]);
 
         return $this->render('attendance-report', [
             'searchModel' => $searchModel,
