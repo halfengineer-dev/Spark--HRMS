@@ -12,17 +12,6 @@ use yii\widgets\Pjax;
  */
 
 ?>
-    <?php
-    if (User::isAdmin()) {
-        echo MassAction::widget([
-            'url' => Url::toRoute([
-                'team/mass'
-            ]),
-            'grid_id' => 'team-grid-view',
-            'pjax_grid_id' => 'team-pjax-grid'
-        ]);
-    }
-    ?>
 <?php Pjax::begin(['id'=>'team-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
