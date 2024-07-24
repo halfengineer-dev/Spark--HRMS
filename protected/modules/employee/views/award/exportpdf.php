@@ -97,7 +97,7 @@ use yii\helpers\Html;
 																				</td>
 																				<td
 																					style="width: 200px; border-bottom: 2px solid #7f7d7e; font-size: 25px; color: #1a1a1a"
-																					align="center"><span style="color: #022a5e"><b><?=Yii::$app->formatter->asDate($model->event->date, 'php:F j, Y')?></b></span>
+																					align="center"><span style="color: #022a5e"><b><?=Yii::$app->formatter->asDate($model->event? $model->event->date: 'today', 'php:F j, Y')?></b></span>
 																				</td>
 																			</tr>
 																		</tbody>

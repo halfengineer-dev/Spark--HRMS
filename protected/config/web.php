@@ -40,7 +40,7 @@ $config = [
             'class' => 'app\modules\settings\components\Keys'
         ],
         'session' => [
-            'class' => 'app\base\TCachedSession'
+            'class' => 'app\components\TSession'
         ],
         'user' => [
             'class' => 'app\components\WebUser'
