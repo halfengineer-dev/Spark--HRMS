@@ -50,7 +50,7 @@ use yii\helpers\Html;
 																				<td><img
 																					src="<?php
 
-                    echo $this->theme->getUrl('img/pdf-img/10_years.svg')?>"
+                    echo $this->theme->getUrl('img/pdf-img/12_years.svg')?>"
 																					width="90" alt="year logo"></td>
 																				<td align="right"><img
 																					src="<?php
