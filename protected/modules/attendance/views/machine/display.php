@@ -92,7 +92,7 @@ $this->context->endPanel(0, 1);
 
   //const mqtt = require('mqtt')
 const url = 'mqtt://192.168.10.33:9001'
-const id = 'display<?php echo $machine->id?>';
+const id = 'display<?php echo $machine->id . rand()?>';
 // Create an MQTT client instance
 const options = {
   // Clean session
@@ -125,6 +125,7 @@ client.on('error', function (error) {
 })
 client.on('disconnect', function () {
   console.log('disconnect')
+  client.reconnect();
 })
 // Receive messages
 client.on('message', function (topic, message) {
