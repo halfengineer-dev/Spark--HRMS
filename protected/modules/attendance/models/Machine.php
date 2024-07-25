@@ -404,6 +404,13 @@ class Machine extends \app\components\TActiveRecord
         return parent::isAllowed();
     }
 
+    public function getClientID($device = 'gate')
+    {
+        $user_ip = \Yii::$app->request->getUserIP();
+
+        return $device . $this->id . $user_ip . rand();
+    }
+
     public function notifyGate($msg = 'update')
     {
         $mqtt = Yii::$app->mqtt;
