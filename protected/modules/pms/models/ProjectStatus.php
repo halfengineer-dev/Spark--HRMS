@@ -74,7 +74,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (User::isAdmin()) {
             return true;
         }
-        if (User::hasRankGreaterThan(5000)) {
+        if (User::hasRankGreaterThan(9000)) {
             return true;
         }
         if (User::hasRankGreaterThan(5000) && User::hasDepartment('HR')) {
