@@ -17,6 +17,11 @@ use yii\widgets\Pjax;
 						width="80%">
 						<tbody>
 							<tr>
+								<td colspan='4'>
+								<?php echo $machine;?></td>
+
+							</tr>
+							<tr>
 								<td>User Name :</td>
 								<td><?php echo $last_event->user;?></td>
 
@@ -86,7 +91,7 @@ $this->context->endPanel(0, 1);
   // An mqtt variable will be initialized globally
 
   //const mqtt = require('mqtt')
-const url = 'ws://192.168.10.33:9001'
+const url = 'mqtt://192.168.10.33:9001'
 const id = 'display<?php echo $machine->id?>';
 // Create an MQTT client instance
 const options = {
@@ -99,6 +104,7 @@ const options = {
 //  password: 'emqx_test',
 }
 const client  = mqtt.connect(url, options)
+
 client.on('connect', function () {
 
   console.log('Connected')
@@ -123,9 +129,9 @@ client.on('disconnect', function () {
 // Receive messages
 client.on('message', function (topic, message) {
   // message is Buffer
-  console.log(message.toString())
+  console.log('Received: ' + message.toString())
   //client.end()
-  $.pjax.reload({container: '#display', async: false});
+//   $.pjax.reload({container: '#display', async: false});
   //window.location.reload();
 })
 </script>

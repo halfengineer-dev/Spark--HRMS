@@ -68,6 +68,7 @@ class MachineController extends TController
                     [
                         'actions' => [
                             'display',
+                            'display-all',
                             'last-event'
                         ],
                         'allow' => true,
@@ -284,15 +285,47 @@ class MachineController extends TController
         }
         $last_out = $last_event->getEventTypeOff();
 
-        Yii::$app->getView()->registerMetaTag([
-            'content' => "300",
-            'name' => 'refresh'
-        ]);
+//         Yii::$app->getView()->registerMetaTag([
+//             'content' => "300",
+//             'name' => 'refresh'
+//         ]);
 
         return $this->render('display', [
             'last_event' => $last_event,
             'last_out' => $last_out,
             'machine' => $machine
+        ]);
+    }
+
+    public function actionDisplayAll()
+    {
+        $this->layout = 'guest-meal';
+
+        $query = Machine::findActive();
+
+        $events = [];
+        foreach ($query->each() as $machine) {
+            $events[] = 'promis/attendance/machine' . $machine->id;
+        }
+
+        $last_event = Event::find()->orderBy('id DESC')
+            ->limit(1)
+            ->one();
+
+        if ($last_event == null) {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
+        $last_out = $last_event->getEventTypeOff();
+
+        Yii::$app->getView()->registerMetaTag([
+            'content' => "300",
+            'name' => 'refresh'
+        ]);
+
+        return $this->render('display-all', [
+            'last_event' => $last_event,
+            'last_out' => $last_out,
+            'events' => $events
         ]);
     }
 
