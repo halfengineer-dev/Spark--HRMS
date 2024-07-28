@@ -898,7 +898,7 @@ class Task extends \app\components\TActiveRecord
                     }
                     break;
                 case self::STATE_HOLD:
-                    if (! User::hasRankGreaterThan(9000)) {
+                    if (! User::hasRankGreaterThan(5000)) {
                         return false;
                     }
 
