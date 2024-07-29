@@ -132,7 +132,7 @@ client.on('message', function (topic, message) {
   // message is Buffer
   console.log('Received: ' + message.toString())
   //client.end()
-//   $.pjax.reload({container: '#display', async: false});
+   $.pjax.reload({container: '#display', async: false});
   //window.location.reload();
 })
 </script>

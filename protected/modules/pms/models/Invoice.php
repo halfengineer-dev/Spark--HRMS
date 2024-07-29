@@ -872,14 +872,13 @@ class Invoice extends \app\components\TActiveRecord
                 'p.company_id' => $company_id
             ]);
         } else {
-            if (! User::isUser()) {
-                $query->joinWith('project as p');
-                $query->andFilterWhere([
-                    'like',
-                    'p.company_id',
-                    \Yii::$app->user->company
-                ]);
-            }
+
+            $query->joinWith('project as p');
+            $query->andFilterWhere([
+                'like',
+                'p.company_id',
+                \Yii::$app->user->company
+            ]);
         }
 
         return self::getTotalAmount($query);
