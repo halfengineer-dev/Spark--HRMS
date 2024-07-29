@@ -81,16 +81,6 @@ class RequestController extends TController
                     ],
                     [
                         'actions' => [
-                            'update-result',
-                            'reassign'
-                        ],
-                        'allow' => true,
-                        'groups' => [
-                            'QA'
-                        ]
-                    ],
-                    [
-                        'actions' => [
                             'project',
                             'my',
                             'pending',
