@@ -91,7 +91,7 @@ $this->context->endPanel(0, 1);
 <script>
   // An mqtt variable will be initialized globally
 const events = <?php echo Json::encode($events)?>;
-const url = '<?php echo Yii::$app->mqtt->getServerUrlWS()?>'
+const url = '<?php echo Yii::$app->mqtt->getServerUrlWSS()?>'
 const id = 'display-all-<?php echo rand()?>';
 // Create an MQTT client instance
 const options = {

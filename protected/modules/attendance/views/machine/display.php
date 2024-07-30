@@ -91,7 +91,7 @@ $this->context->endPanel(0, 1);
   // An mqtt variable will be initialized globally
   //const mqtt = require('mqtt')
   
-const url = '<?php echo Yii::$app->mqtt->getServerUrlWS()?>'
+const url = '<?php echo Yii::$app->mqtt->getServerUrlWSS()?>'
 const id = 'display<?php echo $machine->getClientID()?>';
 // Create an MQTT client instance
 const options = {
@@ -110,7 +110,7 @@ client.on('connect', function () {
   console.log('Connected')
   
   // Subscribe to a topic
-  event = 'promis/attendance/machine<?php echo $machine->id?>';
+   event = '<?php echo $model->getEventId()?>';
   	
   client.subscribe(event, function (err) {
     if (!err) {
