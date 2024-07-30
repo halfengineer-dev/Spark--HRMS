@@ -411,9 +411,14 @@ class Machine extends \app\components\TActiveRecord
         return $device . $this->id . $user_ip . rand();
     }
 
+    public function getEventId()
+    {
+        return \Yii::$app->id . '/attendance/machine' . $this->id;
+    }
+
     public function notifyGate($msg = 'update')
     {
         $mqtt = Yii::$app->mqtt;
-        $mqtt->send('promis/attendance/machine' . $this->id, $msg);
+        $mqtt->send($this->getEventId(), $msg);
     }
 }
