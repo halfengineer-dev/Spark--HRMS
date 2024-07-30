@@ -318,7 +318,7 @@ class MachineController extends TController
         ]);
     }
 
-    public function actionWelcome($uid, $id = null)
+    public function actionWelcome($uid =  null, $id = null)
     {
         $this->layout = 'guest-meal';
 
