@@ -2,18 +2,7 @@
 use yii\widgets\Pjax;
 
 ?>
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XS-App</title>
-<link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('assets/css/welcome-page.css')?>">
-</head>
-
-<body>
 <?php Pjax::begin(['id' => 'display']) ?>
 	<div class="attendance-wrap">
 		<div class="bg-white top_box">
@@ -120,6 +109,3 @@ client.on('message', function (topic, message) {
   //window.location.reload();
 })
 </script>
-</body>
-
-</html>
