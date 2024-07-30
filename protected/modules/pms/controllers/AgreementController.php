@@ -163,36 +163,31 @@ class AgreementController extends TController
             'project_id' => Project::class
         ]);
         $post = \yii::$app->request->post();
-        if (\yii::$app->request->isAjax && $model->load($post)) {
-            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
+
         if ($model->load($post)) {
-
-            if ($model->type_id == Agreement::TYPE_SLA) {
+            $t = Template::findActive()->andWhere([
+                'type_id' => $model->type_id
+            ])->one();
+            if ($t == null) {
                 return $this->redirect([
-                    'add-sla',
-                    'id' => $project->id
-                ]);
-            } elseif ($model->type_id == Agreement::TYPE_HAND_OVER) {
-                return $this->redirect([
-                    'add-cr',
-                    'id' => $project->id
-                ]);
-            } else {
-
-                return $this->redirect([
-                    'add-ep',
-                    'id' => $project->id
+                    'template/add',
+                    'type' => $model->type_id
                 ]);
             }
-
+            $model->type_id = $t->id;
             if ($model->content == null) {
-                $model->content = $this->preview($id, true, $post['Agreement']);
+                $model->content = $model->updateContent($model->type);
             }
-            $model->save();
-            return $this->redirect($model->getUrl('update', $model->id));
+            if ($model->save()) {
+
+                return $this->redirect([
+                    'select',
+                    'id' => $model->id,
+                    'type' => $t->type_id
+                ]);
+            }
         }
+
         $this->updateMenuItems();
         return $this->render('type-select', [
             'model' => $model
@@ -343,10 +338,10 @@ class AgreementController extends TController
             $model->title = Html::encode($project->title) . '_' . date('Y-m-d');
 
             if ($model->content == null) {
-               
-                  if ($template) {
-                    $model->content  = $model->updateContent($template);
-                }  
+
+                if ($template) {
+                    $model->content = $model->updateContent($template);
+                }
             }
             if ($model->save()) {
                 return $this->redirect($model->getUrl('update'));
@@ -424,6 +419,35 @@ class AgreementController extends TController
         $this->updateMenuItems($model);
         return $this->render('content', [
             'model' => $model
+        ]);
+    }
+
+    /**
+     * Updates an existing Agreement model.
+     * If update is successful, the browser will be redirected to the 'view' page.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionSelect($id, $type, $t = null)
+    {
+        $model = $this->findModel($id);
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post) && $model->save()) {
+            return $this->redirect($model->getUrl());
+        }
+        if ($t) {
+            $template = Template::findOne($t);
+            $model->content = $model->updateContent($template);
+        }
+        $this->updateMenuItems($model);
+        return $this->render('select', [
+            'model' => $model,
+            'type' => $type
         ]);
     }
 

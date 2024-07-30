@@ -34,15 +34,24 @@ class Template extends \app\components\TActiveRecord
         return (string) $this->title;
     }
 
+    const TYPE_SLA = 0;
+    
+    const TYPE_EXECUTION_PLAN = 1;
+    
+    const TYPE_REPORT = 2;
+    
+    const TYPE_HAND_OVER = 3;
+    
     public static function getTypeOptions()
     {
         return [
-            "TYPE1",
-            "TYPE2",
-            "TYPE3"
+            "TYPE_SLA",
+            "TYPE_EXECUTION_PLAN",
+            "TYPE_REPORT",
+            "TYPE_HAND_OVER"
         ];
     }
-
+    
     public function getType()
     {
         $list = self::getTypeOptions();

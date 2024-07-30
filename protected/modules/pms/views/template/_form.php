@@ -26,7 +26,8 @@ $form = TActiveForm::begin([
 echo $form->errorSummary($model);
 ?>
 </div>
-	<div class="col-md-8">
+	<div class="row">
+		<div class="col-md-7">
      <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
      <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); */ ?>
      <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
@@ -35,15 +36,16 @@ echo $form->errorSummary($model);
       <?php }?>    
       
       <div class="col-md-4">
-			<p class="help-block" align="left">Allowed templete keys are:</p>
-			<ul>
+				<p class="help-block" align="left">Allowed templete keys are:</p>
+				<ul>
 		<?php
- foreach (Agreement::getKeys() as $key => $value) {
-     echo "<li> {{$key}} => $value ";
- }
+foreach (Agreement::getKeys() as $key => $value) {
+    echo "<li> {{$key}} => $value ";
+}
 ?>
 
 </ul>
+			</div>
 		</div>
 		<div class="col-md-12 text-end">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'template-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>

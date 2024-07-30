@@ -104,23 +104,14 @@ class TemplateController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($type = null)
     {
         $model = new Template();
         $model->loadDefaultValues();
         $model->state_id = Template::STATE_ACTIVE;
-
-        /*
-         * if (is_numeric($id)) {
-         * $post = Post::findOne($id);
-         * if ($post == null)
-         * {
-         * throw new NotFoundHttpException('The requested post does not exist.');
-         * }
-         * $model->id = $id;
-         *
-         * }
-         */
+        if ($type) {
+            $model->type_id = $type;
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class

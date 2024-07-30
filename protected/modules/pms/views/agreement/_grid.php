@@ -1,5 +1,4 @@
 <?php
-
 use app\components\grid\TGridView;
 use app\models\User;
 use yii\helpers\Url;
@@ -44,11 +43,11 @@ use yii\widgets\Pjax;
             
             [
                 'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getType();
+                    return $data->getRelatedDataLink('type_id');
                 }
-                ],
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -64,11 +63,13 @@ use yii\widgets\Pjax;
 				],*/
             /* 'client_id',*/
             [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],
-             'created_on:datetime',
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
+            'created_on:datetime',
 
             [
                 'class' => 'app\components\grid\TActionColumn',

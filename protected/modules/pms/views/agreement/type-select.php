@@ -2,24 +2,26 @@
 <?php
 use app\components\TActiveForm;
 use yii\helpers\Html;
+use app\modules\pms\models\Template;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Agreement */
 /* @var $form yii\widgets\ActiveForm */
 ?>
 <div class="wrapper">
-<div class="card">
-<header class="card-header">
+	<div class="card">
+		<header class="card-header">
   <?php echo strtoupper(Yii::$app->controller->action->id); ?>
  </header>
-<div class="card-body">
+		<div class="card-body">
 
     <?php
     $form = TActiveForm::begin([
         'id' => 'agreement-form',
         'options' => [
             'class' => 'row'
-        ]
+        ],
+        'enableAjaxValidation' => false
     ]);
     ?>
 <div class="col-lg-12">
@@ -29,9 +31,9 @@ echo $form->errorSummary($model);
 ?>
 </div>
 
-<div class="col-lg-6 offset-lg-3">
+			<div class="col-lg-6 offset-lg-3">
 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
-<?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+<?php echo $form->field($model, 'type_id')->dropDownList(Template::getTypeOptions()) ?>
 </div>
 
 	<?php //echo $form->field($model, 'is_scope')->checkbox(['checked' => 'true'])->label("Enable Scope")?>
@@ -61,5 +63,5 @@ echo $form->errorSummary($model);
     <?php TActiveForm::end(); ?>
 
 </div>
-</div>
+	</div>
 </div>
