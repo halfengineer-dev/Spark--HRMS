@@ -493,6 +493,9 @@ class ProjectController extends TController
         if (! $model->isActive()) {
             throw new HttpException(403, Yii::t('app', 'project state not valid.'));
         }
+        if ($model->is_lock) {
+            throw new HttpException(403, Yii::t('app', 'Project is locked'));
+        }
         if (isset($action) && $action == 'add') {
             $user = User::findOne($user);
             if ($user && $user->isActive()) {
@@ -923,7 +926,7 @@ class ProjectController extends TController
                             'visible' => User::hasRankGreaterThan(9000)
                         ];
                         $this->menu['unlock'] = [
-                            'label' => ($model->is_lock) ? '<i class="fa fa-unlock"></i>' :'<i class="fa fa-lock"></i>',
+                            'label' => ($model->is_lock) ? '<i class="fa fa-unlock"></i>' : '<i class="fa fa-lock"></i>',
                             'title' => ($model->is_lock) ? Yii::t('app', 'Unlock') : Yii::t('app', 'Lock'),
                             'url' => [
                                 'unlock',
@@ -974,7 +977,7 @@ class ProjectController extends TController
                                 'view',
                                 'id' => $model->id,
                                 'hide-cost' => 1
-                            ],
+                            ]
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
