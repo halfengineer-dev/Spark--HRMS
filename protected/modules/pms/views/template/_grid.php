@@ -23,13 +23,13 @@ use yii\widgets\Pjax;
             'id',
             'title',
             /* 'content:html',*/
-          /*   [
+             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ], */
+            ],
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

@@ -22,6 +22,8 @@ common.php
 
 # Common Modules
 
+protected/modules/brand
+protected/modules/target
 protected/modules/logger
 protected/modules/emailreader
 protected/modules/support
@@ -55,7 +57,7 @@ protected/modules/calling
 protected/modules/paypal
 protected/modules/storage
 protected/modules/checklist
-protected/modules/favourite
+protected/modules/favorite
 protected/modules/payroll
 protected/modules/rbac
 protected/modules/notification
