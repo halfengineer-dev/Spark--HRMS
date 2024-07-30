@@ -85,14 +85,13 @@ $this->context->endPanel(0, 1);
 </section>
 <?php Pjax::end() ?>
 
-
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <script>
   // An mqtt variable will be initialized globally
   //const mqtt = require('mqtt')
   
 const url = '<?php echo Yii::$app->mqtt->getServerUrlWSS()?>'
-const id = 'display<?php echo $machine->getClientID()?>';
+const id = 'display<?php echo $model->getClientID()?>';
 // Create an MQTT client instance
 const options = {
   // Clean session

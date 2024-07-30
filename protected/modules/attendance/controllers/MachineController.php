@@ -69,7 +69,8 @@ class MachineController extends TController
                         'actions' => [
                             'display',
                             'display-all',
-                            'last-event'
+                            'last-event',
+                            'welcome'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -284,16 +285,9 @@ class MachineController extends TController
             throw new NotFoundHttpException('The requested page does not exist.');
         }
         $last_out = $last_event->getEventTypeOff();
-
-//         Yii::$app->getView()->registerMetaTag([
-//             'content' => "300",
-//             'name' => 'refresh'
-//         ]);
-
         return $this->render('display', [
             'last_event' => $last_event,
-            'last_out' => $last_out,
-            'machine' => $machine
+            'last_out' => $last_out
         ]);
     }
 
@@ -305,7 +299,7 @@ class MachineController extends TController
 
         $events = [];
         foreach ($query->each() as $machine) {
-            $events[] = 'promis/attendance/machine' . $machine->id;
+            $events[] = $machine->getEventId();
         }
 
         $last_event = Event::find()->orderBy('id DESC')
@@ -317,15 +311,92 @@ class MachineController extends TController
         }
         $last_out = $last_event->getEventTypeOff();
 
-        Yii::$app->getView()->registerMetaTag([
-            'content' => "300",
-            'name' => 'refresh'
-        ]);
-
         return $this->render('display-all', [
             'last_event' => $last_event,
             'last_out' => $last_out,
             'events' => $events
+        ]);
+    }
+
+    public function actionWelcome($uid, $id = null)
+    {
+        $this->layout = 'guest-meal';
+
+        if ($id == null) {
+
+            if ($uid == null) {
+                throw new NotFoundHttpException('Device not found');
+            }
+
+            $gate = Machine::findActive()->cache()
+                ->andWhere([
+                'unique_id' => $uid
+            ])
+                ->one();
+
+            if (empty($gate)) {
+                if (YII_ENV == 'dev') {
+                    // testing perpose only
+                    $gate = Machine::findActive()->one();
+                } else {
+                    throw new NotFoundHttpException('Gate doesnt exists');
+                }
+            }
+        } else {
+
+            $gate = $this->findModel($id, false);
+        }
+
+        return $this->render('welcome', [
+            'model' => $gate
+        ]);
+    }
+
+    /**
+     * Displays a Update Type of single Machine model.
+     *
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionToggle($id)
+    {
+        $model = $this->findModel($id);
+
+        $model->type_id = ($model->type_id) ? Machine::TYPE_OFF : Machine::TYPE_ON;
+
+        $model->updateAttributes([
+            'type_id'
+        ]);
+
+        $this->redirect($model->getUrl());
+    }
+
+    /**
+     * This action for Lock and unlock the door of all machines
+     *
+     * @return \yii\web\Response
+     */
+    public function actionMachineToggle()
+    {
+        $this->layout = 'guest-meal';
+        $machine = Machine::find()->one();
+
+        if ($machine->type_id == Machine::TYPE_OFF) {
+            $machine = Machine::updateAll([
+                'type_id' => Machine::TYPE_ON
+            ]);
+
+            \Yii::$app->session->setFlash('success', 'All machines are on !');
+        } elseif ($machine->type_id == Machine::TYPE_ON) {
+            $machine = Machine::updateAll([
+                'type_id' => Machine::TYPE_OFF
+            ]);
+
+            \Yii::$app->session->setFlash('success', 'All machines are off !');
+        }
+
+        return $this->redirect([
+            'index'
         ]);
     }
 
