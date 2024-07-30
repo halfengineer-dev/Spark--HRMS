@@ -90,28 +90,20 @@ class Agreement extends \app\components\TActiveRecord
         ];
     }
 
-    const TYPE_SLA = 0;
-
-    const TYPE_EXECUTION_PLAN = 1;
-
-    const TYPE_REPORT = 2;
-
-    const TYPE_HAND_OVER = 3;
-
     public static function getTypeOptions()
     {
-        return [
-            "TYPE_SLA",
-            "TYPE_EXECUTION_PLAN",
-            "TYPE_REPORT",
-            "TYPE_HAND_OVER"
-        ];
+        return self::listData(Template::findActive()->all());
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getType()
     {
-        $list = self::getTypeOptions();
-        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+        return $this->hasOne(Template::className(), [
+            'id' => 'type_id'
+        ]);
     }
 
     public static function getProjectOptions()
@@ -345,6 +337,11 @@ class Agreement extends \app\components\TActiveRecord
             'Project',
             'id'
         ];
+        $relations['type_id'] = [
+            'type',
+            'Template',
+            'id'
+        ];
         return $relations;
     }
 
@@ -506,6 +503,11 @@ class Agreement extends \app\components\TActiveRecord
         return $this->project->client;
     }
 
+    public function getDescription()
+    {
+        return $this->project->description;
+    }
+
     public function getStart_date()
     {
         return $this->project->planned_start_date;
@@ -562,6 +564,7 @@ class Agreement extends \app\components\TActiveRecord
         return [
 
             'project' => 'Project',
+            'description' => 'description',
             'client' => 'Client',
             'milestones' => 'Milestones',
             'start_date' => 'Start date',

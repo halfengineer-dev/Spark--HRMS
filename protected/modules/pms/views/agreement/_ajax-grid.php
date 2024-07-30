@@ -38,14 +38,15 @@ use yii\widgets\Pjax;
             /* 'is_payment:boolean',*/
             /* 'is_task:boolean',*/
             /* 'is_deliverable:boolean',*/
-            [
+
+                [
                 'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getType();
+                    return $data->getRelatedDataLink('type_id');
                 }
-                ],
-             [
+            ],
+            [
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
@@ -60,11 +61,13 @@ use yii\widgets\Pjax;
 				],*/
             /* 'client_id',*/
             [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],
-             'created_on:datetime',
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
+            'created_on:datetime',
 
             [
                 'class' => 'app\components\grid\TActionColumn',

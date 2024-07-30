@@ -17,16 +17,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <div class="wrapper">
 	<div class="card">
-        <div class="agreement-view">
+		<div class="agreement-view">
 			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
        </div>
 	</div>
 
 	<div class="card">
 		<div class="card-body">
-		
-		<?php  echo HtmlPurifier::process($model->content);?>
-		
+
 		
     <?php
 
@@ -36,31 +34,30 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             // 'title',
-            /* 'content:html', */
-            'is_scope:boolean',
-            'is_terms:boolean',
-            'is_confidential:boolean',
-            'is_warranty:boolean',
-            'is_liability:boolean',
-            'is_parties:boolean',
-            'is_mediation:boolean',
-            'is_miscellaneous:boolean',
-            'is_payment:boolean',
-            'is_task:boolean',
-            'is_deliverable:boolean',
-            /* [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'value' => $model->getStateBadge()
-            ], */
+            /*
+             * 'content:html',
+             * 'is_scope:boolean',
+             * 'is_terms:boolean',
+             * 'is_confidential:boolean',
+             * 'is_warranty:boolean',
+             * 'is_liability:boolean',
+             * 'is_parties:boolean',
+             * 'is_mediation:boolean',
+             * 'is_miscellaneous:boolean',
+             * 'is_payment:boolean',
+             * 'is_task:boolean',
+             * 'is_deliverable:boolean',
+             */
+
             [
                 'attribute' => 'type_id',
-                'value' => $model->getType()
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('type_id', true)
             ],
             [
                 'attribute' => 'project_id',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('project_id',true)
+                'value' => $model->getRelatedDataLink('project_id', true)
             ],
             [
                 'attribute' => 'client_id',
@@ -88,6 +85,16 @@ echo UserAction::widget([
 
 		</div>
 	</div>
+	<div class="card">
+		<div class="card-body">
+			<div class="agreement-panel">
+
+		<?php  echo HtmlPurifier::process($model->content);?>
+				</div>
+		</div>
+	</div>
+
+
 
 	<div class="card">
 		<div class="card-body">
