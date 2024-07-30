@@ -16,11 +16,7 @@ use yii\widgets\Pjax;
 						class="table_identity table table-striped table-bordered detail-view"
 						width="80%">
 						<tbody>
-							<tr>
-								<td colspan='4'>
-								<?php echo $machine;?></td>
-
-							</tr>
+							
 							<tr>
 								<td>User Name :</td>
 								<td><?php echo $last_event->user;?></td>
