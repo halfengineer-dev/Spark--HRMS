@@ -1043,7 +1043,7 @@ class Invoice extends \app\components\TActiveRecord
                     $record = Record::find()->where([
                         'user_id' => $target_user->id,
                         'record_date' => $date,
-                        'goal_id' => $goal->id
+                        //'goal_id' => $goal->id
                     ])->one();
 
                     if ($record) {
