@@ -159,7 +159,8 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Milestones'), '//pms/milestone', 'history', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Calendar'), '//pms/calendar', 'calendar', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money-bill', User::hasRankGreaterThan(9000)),
-                self::addMenu(Yii::t('app', 'Templates'), '//pms/template', 'list', User::hasRankGreaterThan(9000))
+                self::addMenu(Yii::t('app', 'Templates'), '//pms/template', 'list', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Settings'), '//pms/default/settings', 'cog', User::isAdmin())
             ]);
         }
 
