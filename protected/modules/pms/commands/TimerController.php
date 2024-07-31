@@ -108,7 +108,7 @@ class TimerController extends TConsoleController
             $targetDate = $dateMonth->format('Y-m-d');
             self::log('addTargetRecords : ' . $targetDate);
 
-            Invoice::addTargetRecords($targetDate);
+            Invoice::addTargetRecords($targetDate, true);
         }
     }
 

@@ -523,6 +523,72 @@ class Agreement extends \app\components\TActiveRecord
         return $this->project->company;
     }
 
+    public function getEstimatedHours()
+    {
+        return $this->project->getEstimatedHours();
+    }
+
+    public function getActualHours()
+    {
+        return $this->project->getActualHours();
+    }
+
+    public function getTeam()
+    {
+        $team = $this->project->getTeam();
+        $data = "<div>
+            
+        <table class='table-plan' border='1' width='100%'
+            style='border-collapse: collapse' cellpadding='8'>
+        <caption style='text-align: left;  margin: 20px 0;'> <b>Milestone Terms:</b> </caption>
+		<tr>
+			<td>S.No</td>
+			<td>Platform</td>
+            <td>Repository</td>
+		</tr>";
+        foreach ($team->each() as $key => $user) {
+
+            $key = $key + 1;
+            $data .= "<tr>
+			<td> $key </td>
+			<td> $user->title  </td>
+			<td> $user->description  </td>
+		</tr>";
+        }
+
+        $data .= "</table></div>";
+
+        return $data;
+    }
+
+    public function getPlatforms()
+    {
+        $platforms = $this->project->getPlatforms();
+        $data = "<div>
+            
+        <table class='table-plan' border='1' width='100%'
+            style='border-collapse: collapse' cellpadding='8'>
+        <caption style='text-align: left;  margin: 20px 0;'> <b>Milestone Terms:</b> </caption>
+		<tr>
+			<td>S.No</td>
+			<td>Platform</td>
+            <td>Repository</td>
+		</tr>";
+        foreach ($platforms->each() as $key => $platform) {
+
+            $key = $key + 1;
+            $data .= "<tr>
+			<td> $key </td>
+			<td> $platform->title  </td>
+			<td> $platform->description  </td>
+		</tr>";
+        }
+
+        $data .= "</table></div>";
+
+        return $data;
+    }
+
     public function getMilestones()
     {
         $record = $this->project->getMilestones();
@@ -554,7 +620,7 @@ class Agreement extends \app\components\TActiveRecord
 
         $data .= "<tr><th colspan ='4' style='text-align:left'>Total Amount</th><th>" . $total . "</th></tr>";
 
-        "</table></div>";
+        $data .= "</table></div>";
 
         return $data;
     }
@@ -569,7 +635,11 @@ class Agreement extends \app\components\TActiveRecord
             'milestones' => 'Milestones',
             'start_date' => 'Start date',
             'end_date' => 'End date',
-            'company' => 'Company'
+            'company' => 'Company',
+            'actualHours' => 'Actual Hours',
+            'estimatedHours' => 'Estimated Hours',
+            'team' => 'Team',
+            'platforms' => 'Platforms'
         ];
     }
 }

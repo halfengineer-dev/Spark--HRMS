@@ -1001,12 +1001,15 @@ class Invoice extends \app\components\TActiveRecord
     /**
      * Add target records of users based on invoices paid in a week
      */
-    public static function addTargetRecords($date = null)
+    public static function addTargetRecords($date = null, $overwrite = false)
     {
         if ($date == null) {
             $date = date('Y-m-d', strtotime('-1 day'));
         }
+        $dateMonth = date('Y-m', strtotime($date));
+
         self::log('Finding paid invoices from : ' . $date);
+
         $query = self::find()->alias('t')
             ->andState(self::STATE_PAID)
             ->andWhere([
@@ -1016,27 +1019,41 @@ class Invoice extends \app\components\TActiveRecord
         self::log('Invoices found: ' . $query->count());
 
         foreach ($query->each() as $invoice) {
+            self::log('Invoices found: ' . $invoice);
             $user_id = $invoice->project->manager_id;
             $target_user = TargetUser::findActive()->andWhere([
                 'user_id' => $user_id
             ])->one();
             if ($target_user) {
-                self::log('Target User ID : ' . $user_id);
-                $goal = Goal::find()->where([
+                self::log('Target User  : ' . $invoice->project->manager);
+                $goalQuery = Goal::find()->where([
                     'user_id' => $target_user->id,
                     'state_id' => Goal::STATE_DEFINED
-                ])->one();
+                ]);
+                $goalQuery->andWhere([
+                    'like',
+                    'end_date',
+                    $dateMonth
+                ]);
+                $goal = $goalQuery->one();
                 if ($goal) {
 
-                    self::log('Goal found : ' . $goal->id);
+                    self::log('Goal found : ' . $goal);
                     // checks if already target record created for this date
                     $record = Record::find()->where([
                         'user_id' => $target_user->id,
                         'record_date' => $date,
                         'goal_id' => $goal->id
                     ])->one();
+
                     if ($record) {
-                        $record->result += $invoice->getExchangedAmount();
+                        $re = $invoice->getExchangedAmount();
+
+                        if ($overwrite) {
+                            $record->result = $re;
+                        } else {
+                            $record->result += $re;
+                        }
                     } else {
                         self::log('Creating new Record');
                         $record = new Record();
@@ -1053,10 +1070,10 @@ class Invoice extends \app\components\TActiveRecord
                     }
                     self::log('Record created: ' . $record);
                 } else {
-                    self::log('No Goal found');
+                    self::log('No Goal found ' . $dateMonth);
                 }
             } else {
-                self::log('No Target User found');
+                self::log('No Target User found:' . $invoice->project->manager);
             }
         }
     }
