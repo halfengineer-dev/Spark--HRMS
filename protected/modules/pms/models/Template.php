@@ -35,23 +35,26 @@ class Template extends \app\components\TActiveRecord
     }
 
     const TYPE_SLA = 0;
-    
+
     const TYPE_EXECUTION_PLAN = 1;
-    
+
     const TYPE_REPORT = 2;
-    
+
     const TYPE_HAND_OVER = 3;
-    
+
+    const TYPE_CHANGE_REQUEST = 4;
+
     public static function getTypeOptions()
     {
         return [
-            "TYPE_SLA",
-            "TYPE_EXECUTION_PLAN",
-            "TYPE_REPORT",
-            "TYPE_HAND_OVER"
+            "SLA",
+            "EXECUTION_PLAN",
+            "REPORT",
+            "HANDOVER",
+            "CHANGE REQUEST"
         ];
     }
-    
+
     public function getType()
     {
         $list = self::getTypeOptions();
@@ -132,7 +135,7 @@ class Template extends \app\components\TActiveRecord
             [
                 [
                     'title',
-                   // 'type_id',
+                    // 'type_id',
                     'state_id',
                     'created_on',
                     'created_by_id'

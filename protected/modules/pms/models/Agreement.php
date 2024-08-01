@@ -540,7 +540,7 @@ class Agreement extends \app\components\TActiveRecord
             
         <table class='table-plan' border='1' width='100%'
             style='border-collapse: collapse' cellpadding='8'>
-        <caption style='text-align: left;  margin: 20px 0;'> <b>Milestone Terms:</b> </caption>
+        <caption style='text-align: left;  margin: 20px 0;'> <b>Team Members:</b> </caption>
 		<tr>
 			<td>S.No</td>
 			<td>Developer</td>
@@ -571,7 +571,7 @@ class Agreement extends \app\components\TActiveRecord
             
         <table class='table-plan' border='1' width='100%'
             style='border-collapse: collapse' cellpadding='8'>
-        <caption style='text-align: left;  margin: 20px 0;'> <b>Milestone Terms:</b> </caption>
+        <caption style='text-align: left;  margin: 20px 0;'> <b>Technology Platforms :</b> </caption>
 		<tr>
 			<td>S.No</td>
 			<td>Platform</td>
@@ -600,7 +600,7 @@ class Agreement extends \app\components\TActiveRecord
         
         <table class='table-plan' border='1' width='100%'
             style='border-collapse: collapse' cellpadding='8'>
-        <caption style='text-align: left;  margin: 20px 0;'> <b>Milestone Terms:</b> </caption>
+        <caption style='text-align: left;  margin: 20px 0;'> <b>Milestones:</b> </caption>
 		<tr>
 			<td>S.No</td>
 			<td>Deliverable</td>
