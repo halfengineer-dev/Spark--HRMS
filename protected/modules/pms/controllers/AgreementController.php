@@ -63,7 +63,8 @@ class AgreementController extends TController
                             'update',
                             'pdf',
                             'ajax',
-                            'refresh'
+                            'refresh',
+                            'select'
                         ],
                         'allow' => true,
                         'ranks' => [
