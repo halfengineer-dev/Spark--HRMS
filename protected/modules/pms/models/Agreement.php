@@ -530,7 +530,7 @@ class Agreement extends \app\components\TActiveRecord
 
     public function getActualHours()
     {
-        return $this->project->getActualHours();
+        return $this->project->getTotalProjectTime();
     }
 
     public function getTeam()

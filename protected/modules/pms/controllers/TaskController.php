@@ -433,12 +433,17 @@ class TaskController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id);
-        $this->updateMenuItems($model);
+
+        if (! $model->project->isActive() || $model->project->is_lock) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
+        }
+
         $message = "";
         if ($model->git_commit_required && $model->commits == null) {
             if ($model->actual_time != null)
                 $message = '** Work Has Done But No Commit Is There';
         }
+        $this->updateMenuItems($model);
         return $this->render('view', [
             'model' => $model,
             'message' => $message
@@ -603,12 +608,12 @@ class TaskController extends TController
         if (! User::isAdmin() && $model->state_id >= Task::STATE_INPROGRESS) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
-        $model->estimated_time = gmdate('H:i', $model->estimated_time);
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        $model->estimated_time = gmdate('H:i', $model->estimated_time);
 
         if ($model->load($post)) {
             if (isset($post['Task']['estimated_time'])) {
@@ -656,7 +661,7 @@ class TaskController extends TController
         if (! $project->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
-        if (! $project->isActive()) {
+        if (! $project->isActive() || $project->is_lock) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
         }
         if (! $model->isAllowed()) {
@@ -931,7 +936,7 @@ class TaskController extends TController
         if (! $project->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
-        if (! $project->isActive()) {
+        if (! $project->isActive() || $project->is_lock) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
         }
         if (! $model->isAllowed()) {
