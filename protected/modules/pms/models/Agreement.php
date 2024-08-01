@@ -543,16 +543,18 @@ class Agreement extends \app\components\TActiveRecord
         <caption style='text-align: left;  margin: 20px 0;'> <b>Milestone Terms:</b> </caption>
 		<tr>
 			<td>S.No</td>
-			<td>Platform</td>
-            <td>Repository</td>
+			<td>Developer</td>
+            <td>Designation</td>
+            <td>Pending tasks</td>
 		</tr>";
         foreach ($team->each() as $key => $user) {
-
+            $tasks = $user->user->getPendingTasks()->count();
             $key = $key + 1;
             $data .= "<tr>
 			<td> $key </td>
-			<td> $user->user  </td>
-			<td> $user->user->getUserSkills()  </td>
+			<td> {$user->user}  </td>
+            <td> {$user->designation}  </td>
+			<td> $tasks </td>
 		</tr>";
         }
 
@@ -591,7 +593,7 @@ class Agreement extends \app\components\TActiveRecord
 
     public function getMilestones()
     {
-        $record = $this->project->getMilestones();
+        $record = $this->project->getActiveMilestones();
 
         $data = "<div>
         
@@ -602,6 +604,8 @@ class Agreement extends \app\components\TActiveRecord
 			<td>S.No</td>
 			<td>Deliverable</td>
 			<td>Description</td>
+			<td>Start Date</td>
+			<td>End Date</td>
 			<td>State</td>
 	        <td>Cost</td>
 		</tr>";
@@ -613,7 +617,9 @@ class Agreement extends \app\components\TActiveRecord
 			<td> $key </td>
 			<td> $milestone->title  </td>
 			<td> $milestone->description  </td>
-			<td>" . $milestone->getStateBadge() . "</td>
+            <td> $milestone->planned_start_date  </td>
+            <td> $milestone->planned_end_date  </td>
+			<td> $milestone->stateBadge</td>
 	        <td> $milestone->amount </td>
 		</tr>";
         }
