@@ -535,7 +535,7 @@ class Agreement extends \app\components\TActiveRecord
 
     public function getTeam()
     {
-        $team = $this->project->getTeam();
+        $team = $this->project->getTeams();
         $data = "<div>
             
         <table class='table-plan' border='1' width='100%'
@@ -551,8 +551,8 @@ class Agreement extends \app\components\TActiveRecord
             $key = $key + 1;
             $data .= "<tr>
 			<td> $key </td>
-			<td> $user->title  </td>
-			<td> $user->description  </td>
+			<td> $user->user  </td>
+			<td> $user->user->getUserSkills()  </td>
 		</tr>";
         }
 
