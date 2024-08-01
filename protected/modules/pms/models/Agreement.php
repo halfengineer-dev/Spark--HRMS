@@ -579,8 +579,8 @@ class Agreement extends \app\components\TActiveRecord
             $key = $key + 1;
             $data .= "<tr>
 			<td> $key </td>
-			<td> $platform->title  </td>
-			<td> $platform->description  </td>
+			<td> $platform->type  </td>
+			<td> $platform->repo_url  </td>
 		</tr>";
         }
 
