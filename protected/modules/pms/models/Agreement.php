@@ -563,7 +563,7 @@ class Agreement extends \app\components\TActiveRecord
 
     public function getPlatforms()
     {
-        $platforms = $this->project->getPlatforms();
+        $platforms = $this->project->getProjectPlatforms();
         $data = "<div>
             
         <table class='table-plan' border='1' width='100%'
