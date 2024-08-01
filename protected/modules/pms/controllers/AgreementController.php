@@ -19,12 +19,12 @@ use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\pms\models\Agreement;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\Template;
 use app\modules\pms\models\search\Agreement as AgreementSearch;
 use Yii;
 use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\modules\pms\models\Template;
 
 /**
  * AgreementController implements the CRUD actions for Agreement model.
@@ -62,6 +62,7 @@ class AgreementController extends TController
                             'view',
                             'update',
                             'pdf',
+                            'pdf-watermark',
                             'ajax',
                             'refresh',
                             'select'
@@ -398,6 +399,18 @@ class AgreementController extends TController
         $mpdf->Output($model . '.pdf', 'D');
         exit();
     }
+    
+    public function actionPdfWatermark($id)
+    {
+        $model = $this->findModel($id);
+        $mpdf = new TPdfWriter();
+        $company = $model->project->company;
+        $mpdf->enableImageWaterMark($company->getImageUrl());
+        $mpdf->WriteHTML($model->content);
+        $mpdf->Output($model . '.pdf', 'D');
+        exit();
+    }
+    
 
     /**
      * Updates an existing Agreement model.
@@ -591,6 +604,15 @@ class AgreementController extends TController
                             'title' => Yii::t('app', 'Pdf'),
                             'url' => [
                                 'pdf',
+                                'id' => $model->id
+                            ]
+                            // 'visible' => User::isAdmin ()
+                        );
+                        $this->menu['pdf-watermark'] = array(
+                            'label' => '<span class="glyphicon glyphicon-download">Pdf (Watermark)</span>',
+                            'title' => Yii::t('app', 'Pdf With Watermark'),
+                            'url' => [
+                                'pdf-watermark',
                                 'id' => $model->id
                             ]
                             // 'visible' => User::isAdmin ()

@@ -25,7 +25,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'Attendance',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getPresent();
+                    return $data->getPresent() . ' : ' . $data->getCurrentlyStatus();
                 }
             ],
             [
