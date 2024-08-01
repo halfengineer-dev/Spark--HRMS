@@ -434,10 +434,6 @@ class TaskController extends TController
     {
         $model = $this->findModel($id);
 
-        if (! $model->project->isActive() || $model->project->is_lock) {
-            throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
-        }
-
         $message = "";
         if ($model->git_commit_required && $model->commits == null) {
             if ($model->actual_time != null)
@@ -608,6 +604,10 @@ class TaskController extends TController
         if (! User::isAdmin() && $model->state_id >= Task::STATE_INPROGRESS) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
+        if (! $model->project->isActive() || $model->project->is_lock) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to update task as project is not active'));
+        }
+
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
