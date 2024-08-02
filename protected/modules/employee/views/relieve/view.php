@@ -3,6 +3,7 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use app\modules\employee\widgets\UserExit;
 use app\models\User;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Relieve */
 
@@ -48,6 +49,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ],
                 'submit_date:date',
                 'reason:html',
+                [
+                    'attribute' => 'joining_date',
+                    'value' => $model->employee->joining_date
+                ],
                 'last_working_date:date',
                 'settlement_date:date',
                 'settlement_amount',
@@ -88,6 +93,7 @@ echo UserAction::widget([
             <?php
     $this->context->startPanel();
     $this->context->addPanel('Salary', 'salary', 'SalarySheet', $model /* ,null,true */);
+    $this->context->addPanel('Documents', 'documents', 'Document', $model->employee /* ,null,true */);
     $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
     $this->context->addPanel('Emails In', 'EmailsIn', 'EmailQueue', $model->employee, 'smtp' /* ,null,true */);
     $this->context->addPanel('Emails Out', 'EmailsOut', 'EmailQueue', $model->employee, 'smtp' /* ,null,true */);
