@@ -617,18 +617,18 @@ class Document extends \app\components\TActiveRecord
 
     public function getRelievingDate()
     {
-        $user_exit = Relieve::find()->where([
+        $userExitQuery = Relieve::find()->where([
             'employee_id' => $this->employee_id
-        ])
-            ->andWhere([
-            'in',
+        ])->andWhere([
+            'not in',
             'state_id',
             [
-                Relieve::STATE_ACCEPTED,
-                Relieve::STATE_UNDERCLEARANCE
+                Relieve::STATE_CANCELLED,
+                Relieve::STATE_REJECTED
             ]
-        ])
-            ->one();
+        ]);
+        $userExitQuery->orderBy('id DESC');
+        $user_exit = $userExitQuery->one();
 
         if ($user_exit != null) {
             return date('j<\s\up>S</\s\up>  F Y', strtotime($user_exit->last_working_date));
