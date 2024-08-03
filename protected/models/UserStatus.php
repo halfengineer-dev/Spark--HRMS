@@ -1043,5 +1043,11 @@ class UserStatus extends \app\components\TActiveRecord
             Record::statusAttendance($this);
         }
     }
+
+    public function loadDefaultValues($skipIfSet = true)
+    {
+        parent::loadDefaultValues($skipIfSet);
+        $this->extra_time = 60;
+    }
 }
 

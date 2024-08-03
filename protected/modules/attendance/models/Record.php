@@ -912,7 +912,7 @@ class Record extends \app\components\TActiveRecord
         }
         $rating = $this->user->getLatestRating();
 
-        if ($rating > 0 && $rating <= 3) {
+        if ($rating >= 0 && $rating <= 3) {
             $roaster->no_saturday_working = 4;
             $roaster->is_payable = false;
             self::log(':roster changed due to ratings:' . $roaster->is_payable);
