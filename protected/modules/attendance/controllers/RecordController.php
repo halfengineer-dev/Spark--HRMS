@@ -99,6 +99,7 @@ class RecordController extends TController
                             '>=5000'
                         ],
                         'groups' => [
+                            'HR',
                             'Directors'
                         ]
                     ],
