@@ -388,8 +388,8 @@ class ProjectStatusController extends TController
             throw new HttpException(403, Yii::t('app', 'You are not allowed to Update Approved Project Status.'));
 
         $model->work_time = $model->getWorkTime();
-        $work_time = $model->todayProjectWorkTime();
-        $work_time += $model->todayRequestWorkTime();
+        // $work_time = $model->todayProjectWorkTime();
+        // $work_time += $model->todayRequestWorkTime();
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -397,11 +397,11 @@ class ProjectStatusController extends TController
         }
 
         if ($model->load($post)) {
-            $worktime = $post['ProjectStatus']['work_time'];
-            $minute = ProjectStatus::getSeconds($worktime);
+            $work_time = $post['ProjectStatus']['work_time'];
+            $minute = ProjectStatus::getSeconds($work_time);
             // Check only if time_tracker_required is true
             if ($model->project->time_tracker_required) {
-                if (($minute - $work_time) > 15 * 60) {
+                if (($minute - $model->work_time) > 15 * 60) {
                     // allow only 15 minutes extention
                     if (! User::hasRankGreaterThan(5000)) {
                         $model->addError('work_time', 'Work Time cannot be greater than task time');
