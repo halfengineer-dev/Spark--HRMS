@@ -87,7 +87,7 @@ $this->context->endPanel(0, 1);
 <?php Pjax::end() ?>
 
 
-<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<script src="https://www.unpkg.com/browse/mqtt@5.9.1/dist/mqtt.js"></script>
 <script>
   // An mqtt variable will be initialized globally
 const events = <?php echo Json::encode($events)?>;
