@@ -1,7 +1,7 @@
 <?php
-use yii\helpers\Html;
-use yii\helpers\Url;
+use app\modules\attendance\assets\MqttAsset;
 use app\modules\attendance\models\Event;
+use yii\helpers\Html;
 use yii\widgets\Pjax;
 
 ?>
@@ -81,8 +81,12 @@ $this->context->endPanel(0, 1);
 </section>
 <?php Pjax::end() ?>
 
-<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
-<script>
+<?php
+
+MqttAsset::register($this);
+?>
+
+<script type="text/javascript">
   // An mqtt variable will be initialized globally
   //const mqtt = require('mqtt')
   
