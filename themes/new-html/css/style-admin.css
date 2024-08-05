@@ -288,7 +288,6 @@
 ---------------*/
  .logo {
  	height: 60px;
- 	line-height: 52px;
  	position: fixed;
  	top: 0;
  	left: 0;
@@ -302,7 +301,7 @@
  .logo a {
  	font-size: 28px;
  	color: #1fae66;
- 	margin: 0;
+ 	margin: 10px 10px;
  	text-decoration: none;
  	display: inline-block;
  	float: none;
