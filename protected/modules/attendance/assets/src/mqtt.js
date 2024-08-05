@@ -12889,7 +12889,7 @@ var mqtt = (() => {
             for (const fn of this.signal._onabort) {
               fn(reason);
             }
-            this.signal.onabort?.(reason);
+            this.signal.onabort(reason);
           }
         };
         let printACPolyfillWarning = PROCESS.env?.LRU_CACHE_IGNORE_AC_WARNING !== "1";
