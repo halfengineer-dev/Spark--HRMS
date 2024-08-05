@@ -4,6 +4,7 @@ use yii\helpers\Url;
 use app\modules\attendance\models\Event;
 use yii\widgets\Pjax;
 use yii\helpers\Json;
+use app\modules\attendance\assets\MqttAsset;
 
 $machine = $last_event->machineEvent;
 ?>
@@ -86,10 +87,12 @@ $this->context->endPanel(0, 1);
 </section>
 <?php Pjax::end() ?>
 
+<?php
 
-<script src="https://www.unpkg.com/browse/mqtt@5.9.1/dist/mqtt.js"
-	type="text/javascript"></script>
-<script>
+MqttAsset::register($this);
+?>
+
+<script type="text/javascript">
   // An mqtt variable will be initialized globally
 const events = <?php echo Json::encode($events)?>;
 const url = '<?php echo Yii::$app->mqtt->getServerUrlWSS()?>'
