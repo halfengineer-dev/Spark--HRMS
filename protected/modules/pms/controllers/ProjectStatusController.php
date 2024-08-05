@@ -417,8 +417,8 @@ class ProjectStatusController extends TController
                 }
             }
         }
-        if ($work_time != null && $work_time != "00:00:00") {
-            $model->work_time = gmdate('H:i', $work_time);
+        if ($model->work_time != null && $model->work_time != "00:00:00") {
+            $model->work_time = gmdate('H:i', $model->work_time);
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
