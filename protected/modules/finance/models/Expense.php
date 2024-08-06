@@ -31,7 +31,7 @@ use app\models\File;
  * @property string $bill_file
  * @property string $check_file
  * @property string $check_no
- * @property integer vendor_id
+ * @property integer $vendor_id
  * @property integer $recurring_type_id
  * @property string $invoice_no
  * @property string $billing_date
