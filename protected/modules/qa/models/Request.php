@@ -644,10 +644,10 @@ class Request extends \app\components\TActiveRecord
             return false;
         }
 
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
             return true;
         }
-        if (! $this->project->isActive()) {
+        if (! $this->project->isNotClosed()) {
             return false;
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
@@ -702,8 +702,8 @@ class Request extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        if (! \Yii::$app instanceof yii\console\Application) {
-           // only if not update from command line
+        if (! \Yii::$app instanceof \yii\console\Application) {
+            // only if not update from command line
 
             $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
 
@@ -1279,8 +1279,10 @@ class Request extends \app\components\TActiveRecord
         if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
             return true;
         }
-
-        return parent::isAllowed();
+        if ($this->project->isAllowed()) {
+            return true;
+        }
+        return false;
     }
 
     public function getTimerStatus()
