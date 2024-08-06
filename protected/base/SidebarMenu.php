@@ -94,8 +94,11 @@ trait SidebarMenu
                 self::addModule('storage'),
                 self::adddivider(User::isAdmin()),
                 self::addModule('tails'),
-                self::adddivider(),
-                self::addModule('ldap')
+                self::adddivider(User::isAdmin()),
+                self::addModule('ldap'),
+                self::adddivider(User::isAdmin()),
+                self::addModule("MQTT"),
+                self::adddivider(User::isAdmin())
             ], true),
             self::adddivider(User::hasAccess(5000, 'HR')),
             'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::hasAccess(5000, 'Finance') || User::hasAccess(5000, 'HR'), [
