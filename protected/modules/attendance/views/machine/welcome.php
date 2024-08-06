@@ -1,4 +1,5 @@
 <?php
+use app\modules\mqtt\widgets\MqttClientWidget;
 use yii\widgets\Pjax;
 
 ?>
@@ -57,55 +58,11 @@ startTime();
 	</div>
 	<?php Pjax::end() ?>
 
-	<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
-	<script>
-  // An mqtt variable will be initialized globally
-  //const mqtt = require('mqtt')
-const pageUrl = '<?php echo $model->getUrl('display')?>';  
-const url = '<?php echo Yii::$app->mqtt->getServerUrlWSS()?>'
-const id = 'display<?php echo $model->getClientID()?>';
-// Create an MQTT client instance
-const options = {
-  // Clean session
-  clean: true,
-  connectTimeout: 4000,
-  // Authentication
-  clientId: id,
-//  username: 'emqx_test',
-//  password: 'emqx_test',
-}
-const client  = mqtt.connect(url, options)
+<?php
 
-client.on('connect', function () {
-
-  console.log('Connected')
-  
-  // Subscribe to a topic
-  event = '<?php echo $model->getEventId()?>';
-  	
-  client.subscribe(event, function (err) {
-    if (!err) {
-      console.log('subscribed :' + event);
-      // Publish a message to a topic
-      //client.publish(event, 'Hello from' +  id);
-    }
-  })
-})
-client.on('error', function (error) {
-  console.log(error)
-})
-client.on('disconnect', function () {
-  console.log('disconnect')
-  client.reconnect();
-})
-// Receive messages
-client.on('message', function (topic, message) {
-  // message is Buffer
-  console.log('Received: ' + message.toString())
-  
-   $.pjax({url: pageUrl+ '?event=' + message, container: '#display'})
-   
-   //$.pjax.reload({container: '#display', async: false});
-  //window.location.reload();
-})
-</script>
+echo MqttClientWidget::widget([
+    'events' => [
+        $model->getEventId()
+    ],
+    'pjax' => '#display'
+])?>
