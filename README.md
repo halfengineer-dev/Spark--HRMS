@@ -17,6 +17,18 @@ It works best with PHP 7.
 * Run this command **php console.php clear/data** to default data. ( Optional )
 
 
+## Installation using docker
+
+* Open your terminal with in project.
+* Now  run **bash ../scripts/clone-submodules.sh** for clone submodules in your project.
+* Go to **protected->modules** and check all common  modules are cloned.
+* Make sure you have docker and docker-compose installed
+* Copy .env.sample file to .env file and make required changes
+* Run command  docker-compose -f docker-compose-dev.yml up                         ## Check http://localhost:2021 (phpmyadmin)
+* Run command docker exec promis-web-worker-1 php console.php module/migrate
+* Run command docker exec promis-web-worker-1 php console.php clear/data                  ##It create user table
+
+
 ## Manual Installation
 
 * For manual installation you can refer to **docs/installation.md**
