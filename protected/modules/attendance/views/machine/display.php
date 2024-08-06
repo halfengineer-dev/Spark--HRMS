@@ -1,6 +1,6 @@
 <?php
-use app\modules\attendance\assets\MqttAsset;
 use app\modules\attendance\models\Event;
+use app\modules\mqtt\widgets\MqttClientWidget;
 use yii\helpers\Html;
 use yii\widgets\Pjax;
 
@@ -16,7 +16,7 @@ use yii\widgets\Pjax;
 						class="table_identity table table-striped table-bordered detail-view"
 						width="80%">
 						<tbody>
-							
+
 							<tr>
 								<td>User Name :</td>
 								<td><?php echo $last_event->user;?></td>
@@ -83,55 +83,10 @@ $this->context->endPanel(0, 1);
 
 <?php
 
-MqttAsset::register($this);
-?>
-
-<script type="text/javascript">
-  // An mqtt variable will be initialized globally
-  //const mqtt = require('mqtt')
-  
-const url = '<?php echo Yii::$app->mqtt->getServerUrlWSS()?>'
-const id = 'display<?php echo $model->getClientID()?>';
-// Create an MQTT client instance
-const options = {
-  // Clean session
-  clean: true,
-  connectTimeout: 4000,
-  // Authentication
-  clientId: id,
-//  username: 'emqx_test',
-//  password: 'emqx_test',
-}
-const client  = mqtt.connect(url, options)
-
-client.on('connect', function () {
-
-  console.log('Connected')
-  
-  // Subscribe to a topic
-   event = '<?php echo $model->getEventId()?>';
+echo MqttClientWidget::widget([
+    'events' => [
+        $model->getEventId()
+    ],
+    'pjax' => '#display'
+])?>
   	
-  client.subscribe(event, function (err) {
-    if (!err) {
-      console.log('subscribed :' + event);
-      // Publish a message to a topic
-      //client.publish(event, 'Hello from' +  id);
-    }
-  })
-})
-client.on('error', function (error) {
-  console.log(error)
-})
-client.on('disconnect', function () {
-  console.log('disconnect')
-  client.reconnect();
-})
-// Receive messages
-client.on('message', function (topic, message) {
-  // message is Buffer
-  console.log('Received: ' + message.toString())
-  //client.end()
-   $.pjax.reload({container: '#display', async: false});
-  //window.location.reload();
-})
-</script>

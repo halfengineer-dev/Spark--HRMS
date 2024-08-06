@@ -426,9 +426,9 @@ class Machine extends \app\components\TActiveRecord
      *
      * @param string $msg
      */
-    public function notifyGate($msg = 'update')
+    public function notifyGate($msg = null)
     {
         $mqtt = Yii::$app->mqtt;
-        $mqtt->send($this->getEventId(), $msg);
+        $mqtt->send($this->getEventId(), $msg?? $this->getAbsoluteUrl('display'));
     }
 }

@@ -40,7 +40,7 @@ $config = [
             'class' => 'app\modules\settings\components\Keys'
         ],
         'session' => [
-            'class' => 'app\components\TSession'
+            'class' => 'app\base\TCachedSession'
         ],
         'user' => [
             'class' => 'app\components\WebUser'
@@ -77,29 +77,6 @@ $config = [
             'groupModel' => 'app\models\Department',
             'roleModel' => 'app\models\UserRole',
             'userModel' => 'app\models\User'
-        ],
-        'urlManager' => [
-            'class' => 'app\components\TUrlManager',
-
-            'rules' => [
-                [
-                    'pattern' => '/',
-                    'route' => 'site/index'
-                ],
-                [
-                    'pattern' => 'contact-us',
-                    'route' => '/site/contact'
-                ],
-                '<controller:file>/<action:files>/<file>' => '<controller>/<action>',
-                '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/<action>',
-                '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>/<title>' => '<module>/<controller>/<action>',
-                '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<module><controller>/view',
-                '<module:[A-Za-z-]+>/<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<module>/<controller>/<action>',
-                '<controller:[A-Za-z-]+>/<id:\d+>/<title>' => '<controller>/view',
-                '<controller:[A-Za-z-]+>/<id:\d+>' => '<controller>/view',
-                '<controller:[A-Za-z-]+>/<action:[A-Za-z-]+>/<id:\d+>' => '<controller>/<action>',
-                '<action:about|contact|privacy|guidelines|copyright|notice|faq|terms|pricing>' => 'site/<action>'
-            ]
         ],
 
         'view' => [
@@ -153,6 +130,7 @@ $config = [
         '@npm' => '@vendor/npm-asset'
     ]
 ];
+$config['components']['urlManager'] = require 'url-manager.php';
 if (file_exists(DB_CONFIG_FILE_PATH)) {
 
     $config['components']['db'] = require (DB_CONFIG_FILE_PATH);

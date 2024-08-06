@@ -535,7 +535,7 @@ class MachineController extends TController
                             // 'visible' => User::isAdmin ()
                         );
                         $this->menu['clone'] = array(
-                            'label' => '<i class="fa fa-clone"></i>',
+                            'label' => '<span class="glyphicon glyphicon-copy"></span>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone')
                             // 'visible' => User::isAdmin ()
