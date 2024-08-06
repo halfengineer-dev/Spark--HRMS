@@ -1309,7 +1309,8 @@ class Request extends \app\components\TActiveRecord
             'state_id',
             [
                 self::STATE_CLOSED,
-                self::STATE_COMPLETED
+                self::STATE_COMPLETED,
+                self::STATE_HOLD
             ]
         ]);
 
