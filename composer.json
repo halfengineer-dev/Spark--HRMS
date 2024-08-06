@@ -49,8 +49,7 @@
 		"powerkernel/yii2-flag-icon-css" : "*",
 		"yiisoft/yii2-httpclient" : "*",
 		"kartik-v/yii2-widget-rating" : "dev-master",
-		"wikimedia/composer-merge-plugin" : "*",
-		"php-mqtt/client" : "*"
+		"wikimedia/composer-merge-plugin" : "*"
 	},
 	"require-dev" : {
 		"yiisoft/yii2-debug" : "*",
