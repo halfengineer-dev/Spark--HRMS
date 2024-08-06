@@ -362,7 +362,7 @@ class ExpenseController extends TController
 
         $model->company_id = $old->company_id;
 
-        $this->vendor_id = $old->vendor_id;
+        $model->vendor_id = $old->vendor_id;
 
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

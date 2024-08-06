@@ -235,4 +235,7 @@ $config['modules']['contact'] = [
     'class' => 'app\modules\contact\Module',
     'leadManagerUrl' => 'https://lead.toxsl.com/lead/push'
 ];
+$config['modules']['mqtt'] = [
+    'class' => 'app\modules\mqtt\Module'
+];
 return $config;

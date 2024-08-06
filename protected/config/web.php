@@ -392,4 +392,7 @@ $config['modules']['tails'] = [
 $config['modules']['esign'] = [
     'class' => 'app\modules\esign\Module'
 ];
+$config['modules']['mqtt'] = [
+    'class' => 'app\modules\mqtt\Module'
+];
 return $config;
