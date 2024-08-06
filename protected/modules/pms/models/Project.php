@@ -1572,6 +1572,7 @@ class Project extends \app\components\TActiveRecord
                     }
                     $this->holdProgressTasks();
                     $this->closeReleaseSheetItems();
+                    $this->closeTestRequests();
                     break;
                 case self::STATE_MAINTANCE:
                 case self::STATE_PLAN:
@@ -1679,10 +1680,12 @@ class Project extends \app\components\TActiveRecord
     public function closeTestRequests()
     {
         $query = $this->getTestRequests()->andWhere([
-            'not in',
+            'in',
             'state_id',
             [
-                TestRequest::STATE_COMPLETED
+                TestRequest::STATE_INPROGRESS,
+                TestRequest::STATE_ASSIGNED,
+                TestRequest::STATE_REJECTED
             ]
         ]);
         foreach ($query->each() as $model) {
