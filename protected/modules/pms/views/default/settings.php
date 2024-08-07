@@ -21,43 +21,14 @@ $form = TActiveForm::begin([
     'enableClientValidation' => false
 ]);
 ?>
-<div class="row justify-content-center">
-				<div class="col-xl-4 col-lg-6 col-md-6 mb-2">
-                <div class="form-check form-switch">
-<?php
-echo $form->field($model, 'enable')
-    ->checkbox([
-    'id' => $model->getFormAttributeId('enable'),
-    'class' => 'form-check-input',
-    'role' => 'switch',
-    'onchange' => 'this.form.submit()'
-])
-    ->label(true, [
-    'class' => 'form-check-label'
-]);
-?>
-</div>
-                </div>
-			</div>
-			<div class="row justify-content-center">
-				<div class="col-xl-4 col-lg-6 col-md-6 mb-2">
-                <div class="form-check form-switch">
-<?php
-echo $form->field($model, 'allowExtendTaskEndDate')
-    ->checkbox([
-    'id' => $model->getFormAttributeId('allowExtendTaskEndDate'),
-    'class' => 'form-check-input',
-    'role' => 'switch',
-    'onchange' => 'this.form.submit()'
-])
-    ->label(true, [
-    'class' => 'form-check-label'
-]);
-?>
-</div>
-                </div>
 
-			</div>
+
+<?php
+echo $model->getFormField('enable');
+echo $model->getFormField('allowExtendTaskEndDate');
+echo $model->getFormField('autoApproveSTatusIfMerged');
+?>
+
 
 		
  <?php TActiveForm::end(); ?>

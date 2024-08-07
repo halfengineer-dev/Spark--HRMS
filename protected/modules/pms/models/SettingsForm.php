@@ -25,6 +25,13 @@ class SettingsForm extends SettingsFormCommon
     public $allowExtendTaskEndDate = 0;
 
     /**
+     * Auto approve status if code is merged
+     *
+     * @var integer
+     */
+    public $autoApproveSTatusIfMerged = 1;
+
+    /**
      *
      * @return array the validation rules.
      */
@@ -33,16 +40,18 @@ class SettingsForm extends SettingsFormCommon
         return TArrayHelper::merge(parent::rules(), [
             [
                 [
-                    'allowExtendTaskEndDate'
+                    'allowExtendTaskEndDate',
+                    'autoApproveSTatusIfMerged'
                 ],
                 'required'
             ],
             [
                 [
                     'allowExtendTaskEndDate',
-                    'enable'
+                    ,
+                    'autoApproveSTatusIfMerged'
                 ],
-                'integer'
+                'boolean'
             ]
         ]);
     }
