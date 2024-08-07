@@ -14,6 +14,7 @@ namespace app\modules\attendance\models;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
+use yii\helpers\IpHelper;
 
 /**
  * This is the model class for table "tbl_attendance_machine".
@@ -429,6 +430,22 @@ class Machine extends \app\components\TActiveRecord
     public function notifyGate($msg = null)
     {
         $mqtt = Yii::$app->mqtt;
-        $mqtt->send($this->getEventId(), $msg?? $this->getAbsoluteUrl('display'));
+        $mqtt->send($this->getEventId(), $msg ?? $this->getAbsoluteUrl('display'));
+    }
+
+    public static function checkIP()
+    {
+        $ip = \Yii::$app->getRequest()->getUserIP();
+
+        if (IpHelper::inRange($ip, '127.0.0.0/8')) {
+            return true;
+        }
+
+        foreach (\Yii::$app->getRequest()->trustedHosts as $iprange) {
+            if (IpHelper::inRange($ip, $iprange)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
