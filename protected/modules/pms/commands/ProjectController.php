@@ -6,6 +6,7 @@ use app\models\User;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectPlatform;
 use app\modules\pms\models\ProjectStatus;
+use app\modules\pms\models\SettingsForm;
 
 class ProjectController extends TConsoleController
 {
@@ -68,6 +69,15 @@ class ProjectController extends TConsoleController
     public function actionApproveStatus($days = 3)
     {
         self::log(__FUNCTION__ . ' Approve Project Status');
+
+        $settings = new SettingsForm();
+
+        self::log(__FUNCTION__ . ' autoApproveStatusIfMerged ==> ' . $settings->autoApproveStatusIfMerged);
+        if (! $settings->autoApproveStatusIfMerged) {
+
+            return 0;
+        }
+
         $query = ProjectStatus::find()->where([
             'state_id' => ProjectStatus::STATE_SUBMITTED
         ])->andWhere([
@@ -92,11 +102,12 @@ class ProjectController extends TConsoleController
             $projectStatus->save();
         }
     }
+
     /**
      * Auto update team of project.
+     *
      * @return number
      */
-
     public function actionTeam()
     {
         if (! $this->force && date('d') != '01') {

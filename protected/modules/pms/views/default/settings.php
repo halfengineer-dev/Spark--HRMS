@@ -20,18 +20,12 @@ $form = TActiveForm::begin([
     'enableAjaxValidation' => false,
     'enableClientValidation' => false
 ]);
+
+echo $model->getFormField($form, 'enable');
+echo $model->getFormField($form, 'allowExtendTaskEndDate');
+echo $model->getFormField($form, 'autoApproveStatusIfMerged');
+TActiveForm::end();
 ?>
-
-
-<?php
-echo $model->getFormField('enable');
-echo $model->getFormField('allowExtendTaskEndDate');
-echo $model->getFormField('autoApproveSTatusIfMerged');
-?>
-
-
-		
- <?php TActiveForm::end(); ?>
 		
 		<!-- settings -->
 

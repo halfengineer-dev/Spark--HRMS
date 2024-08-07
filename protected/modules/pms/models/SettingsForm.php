@@ -29,7 +29,7 @@ class SettingsForm extends SettingsFormCommon
      *
      * @var integer
      */
-    public $autoApproveSTatusIfMerged = 1;
+    public $autoApproveStatusIfMerged = 1;
 
     /**
      *
@@ -41,15 +41,14 @@ class SettingsForm extends SettingsFormCommon
             [
                 [
                     'allowExtendTaskEndDate',
-                    'autoApproveSTatusIfMerged'
+                    'autoApproveStatusIfMerged'
                 ],
                 'required'
             ],
             [
                 [
                     'allowExtendTaskEndDate',
-                    ,
-                    'autoApproveSTatusIfMerged'
+                    'autoApproveStatusIfMerged'
                 ],
                 'boolean'
             ]
@@ -63,7 +62,8 @@ class SettingsForm extends SettingsFormCommon
     public function attributeLabels()
     {
         return TArrayHelper::merge(parent::attributeLabels(), [
-            'allowExtendTaskEndDate' => \yii::t('app', 'Allow extend task end date')
+            'allowExtendTaskEndDate' => \yii::t('app', 'Allow extend task end date'),
+            'autoApproveStatusIfMerged' => \yii::t('app', 'Auto approve status if code is merged')
         ]);
     }
 }
