@@ -73,11 +73,9 @@ class MachineController extends TController
                             'welcome'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '*',
-                            '?',
-                            '@'
-                        ]
+                        'matchCallback' => function () {
+                            return Machine::checkIP();
+                        }
                     ]
                 ]
             ]
@@ -318,7 +316,7 @@ class MachineController extends TController
         ]);
     }
 
-    public function actionWelcome($uid =  null, $id = null)
+    public function actionWelcome($uid = null, $id = null)
     {
         $this->layout = 'guest-meal';
 

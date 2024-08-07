@@ -685,7 +685,7 @@ class Request extends \app\components\TActiveRecord
                     if (! User::hasRankGreaterThan(5000)) {
                         return false;
                     }
-                    if ($this->getIssues()
+                    if ($this->project->isActive() && $this->getIssues()
                         ->active()
                         ->count() > 0) {
                         $this->addError('title', 'Reported Issues not cleared');
