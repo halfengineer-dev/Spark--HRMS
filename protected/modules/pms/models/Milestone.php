@@ -987,6 +987,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public function markInProgress()
     {
+        $this->updateActualTime();
         if ($this->state_id == Milestone::STATE_NSY) {
             $this->state_id = Milestone::STATE_ONGOING;
             $this->save();
