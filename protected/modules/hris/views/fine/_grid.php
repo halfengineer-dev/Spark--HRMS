@@ -23,7 +23,7 @@ use yii\widgets\Pjax;
             'id',
             'title',
             /* 'description:html',*/
-            'end_time:datetime',
+            'end_time:date',
             'amount',
             [
                 'attribute' => 'user_id',

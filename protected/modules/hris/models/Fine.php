@@ -202,7 +202,6 @@ class Fine extends \app\components\TActiveRecord
                     'title',
                     'created_on',
                     'user_id',
-                    'end_time',
                     'amount',
                     'created_by_id'
                 ],
@@ -210,6 +209,7 @@ class Fine extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'end_time',
                     'description'
                 ],
                 'string'
@@ -219,13 +219,6 @@ class Fine extends \app\components\TActiveRecord
                     'created_on'
                 ],
                 'safe'
-            ],
-
-            [
-                [
-                    'end_time'
-                ],
-                'datetime'
             ],
 
             [

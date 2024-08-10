@@ -31,7 +31,7 @@ echo TGridView::widget([
             'id',
             'title',
             'description:html',
-            /* 'end_time:datetime',*/
+             'end_time:date',
              'amount',
             [
                 'attribute' => 'state_id',

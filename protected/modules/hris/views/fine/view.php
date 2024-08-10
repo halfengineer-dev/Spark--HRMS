@@ -40,18 +40,18 @@ $this->params['breadcrumbs'][] = (string) $model;
             'id',
             /*'title',*/
             /*'description:html',*/
-            'end_time:datetime',
+            'end_time:date',
             [
                 'attribute' => 'user_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('user_id')
             ],
             'amount',
-            
-//             [
-// 			'attribute' => 'type_id',
-// 			'value' => $model->getType(),
-// 			],
+
+            // [
+            // 'attribute' => 'type_id',
+            // 'value' => $model->getType(),
+            // ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
