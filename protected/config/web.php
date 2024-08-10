@@ -90,9 +90,7 @@ $config = [
     'params' => $params,
 
     'modules' => [
-        'api' => [
-            'class' => 'app\modules\api\Api'
-        ],
+
         'sitemap' => [
             'class' => 'app\modules\sitemap\Module',
             'models' => [
@@ -318,7 +316,7 @@ $config['modules']['todo'] = [
     'class' => 'app\modules\todo\Module'
 ];
 $config['modules']['api'] = [
-    'class' => 'app\modules\api2\Module'
+    'class' => 'app\modules\api\Module'
 ];
 $config['modules']['target'] = [
     'class' => 'app\modules\target\Module'
