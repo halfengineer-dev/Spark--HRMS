@@ -109,7 +109,7 @@ class Claim extends \app\components\TActiveRecord
         if (User::isAdmin())
             return true;
 
-            if (User::hasDepartment("HR") || User::hasDepartment("Finance")) {
+        if (User::hasDepartment("HR") || User::hasDepartment("Finance")) {
             return true;
         }
 

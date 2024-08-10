@@ -22,6 +22,7 @@ use app\modules\hris\models\search\Claim as ClaimSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\employee\models\Profile;
 
 /**
  * ClaimController implements the CRUD actions for Claim model.
@@ -119,13 +120,27 @@ class ClaimController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/*$id*/)
+    public function actionAdd($id = null)
     {
-        $user = \Yii::$app->user->identity;
+        if ($id == null) {
+            $id = \Yii::$app->user->id;
+        }
         $model = new Claim();
         $model->loadDefaultValues();
         $model->state_id = Claim::STATE_SUBMITTED;
-        $model->user_id = $user->id;
+
+        if (is_numeric($id)) {
+            $employee = Profile::findOne($id);
+        }
+        if (! isset($employee)) {
+            throw new NotFoundHttpException('The requested employee does not exist.');
+        }
+        if (! $employee->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+
+        $model->id = $employee->id;
+
         // adding for_date = end date of last month
         $model->for_date = date('Y-m-t', strtotime('-1 month'));
 
@@ -358,7 +373,7 @@ class ClaimController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
+                        'visible' => (User::hasAccess(5000, 'HR')) || (User::hasAccess(5000, 'Finance'))
                     ];
                 }
                 break;
@@ -372,20 +387,20 @@ class ClaimController extends TController
                         'url' => [
                             'index'
                         ],
-                        'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
+                        'visible' => (User::hasAccess(5000, 'HR')) || (User::hasAccess(5000, 'Finance'))
                     ];
                     if ($model != null) {
                         $this->menu['clone'] = [
                             'label' => '<i class="fa fa-clone"></i>',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone'),
-                            'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
+                            'visible' => (User::hasAccess(5000, 'HR')) || (User::hasAccess(5000, 'Finance'))
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
                             'url' => $model->getUrl('update'),
-                            'visible' => (User::hasAccess(5000, 'HR')) ||  (User::hasAccess(5000, 'Finance'))
+                            'visible' => (User::hasAccess(5000, 'HR')) || (User::hasAccess(5000, 'Finance'))
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',

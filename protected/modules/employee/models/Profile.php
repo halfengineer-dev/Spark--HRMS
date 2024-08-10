@@ -26,6 +26,7 @@ use app\modules\ytd\models\Investment;
 use Yii;
 use yii\helpers\Url;
 use app\modules\hris\models\Claim;
+use app\modules\hris\models\Fine;
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -598,8 +599,19 @@ class Profile extends \app\components\TActiveRecord
     public function getClaims()
     {
         return $this->hasMany(Claim::className(), [
-            'benefit_id' => 'id'
-        ])->cache(60);
+            'user_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getFines()
+    {
+        return $this->hasMany(Fine::className(), [
+            'user_id' => 'id'
+        ]);
     }
 
     /**
@@ -626,7 +638,7 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Bank::className(), [
             'employee_id' => 'id'
-        ])->cache(60);
+        ]);
     }
 
     public function getActiveBank()

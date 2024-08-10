@@ -21,6 +21,7 @@ use app\modules\hris\models\search\Fine as FineSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\employee\models\Profile;
 
 /**
  * FineController implements the CRUD actions for Fine model.
@@ -117,12 +118,27 @@ class FineController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id = null)
     {
+        if ($id == null) {
+            $id = \Yii::$app->user->id;
+        }
+
         $model = new Fine();
         $model->loadDefaultValues();
         $model->state_id = Fine::STATE_SUBMITTED;
 
+        if (is_numeric($id)) {
+            $employee = Profile::findOne($id);
+        }
+        if (! isset($employee)) {
+            throw new NotFoundHttpException('The requested employee does not exist.');
+        }
+        if (! $employee->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+
+        $model->id = $employee->id;
         $model->checkRelatedData([
             'created_by_id' => User::class
         ]);
@@ -153,7 +169,7 @@ class FineController extends TController
 
         if (! ($model->isEditAllowed()))
             throw new HttpException(403, Yii::t('app', 'Fine is in approved state, You Cannot update your fine.'));
-        
+
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
