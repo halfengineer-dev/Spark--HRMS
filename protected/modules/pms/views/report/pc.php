@@ -93,7 +93,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
         'dataProvider' => $series,
         'showFooter' => true,
         'footerRowOptions' => [
-            'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
+            'style' => 'font-weight:bold;color:#ff44ff;font-size:150%;text-align:center'
         ],
         'enableRowClick' => false,
         'columns' => [
@@ -108,17 +108,26 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Projects</a>',
-                'value' => 'projects'
+                'value' => 'projects',
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Release</a>',
-                'value' => 'releases'
+                'value' => 'releases',
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>TR</a>',
-                'value' => 'TR'
+                'value' => 'TR',
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
@@ -148,7 +157,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Completed (Hours)</a>',
-                'value' => 'Completed (Hours)'
+                'value' => 'Completed (Hours)',
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             /*[
                 'class' => 'app\components\grid\TSumColumn',
@@ -158,16 +170,25 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Status (Hours)</a>',
-                'value' => 'Status (Hours)'
+                'value' => 'Status (Hours)',
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             [
                 'header' => '<a>Hourly</a>',
-                'value' => 'hourly'
+                'value' => 'hourly',
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Pending (Hours)</a>',
-                'value' => 'Pending (Hours)'
+                'value' => 'Pending (Hours)',
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ]
         ]
     ]);

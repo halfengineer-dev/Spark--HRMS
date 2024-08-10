@@ -580,15 +580,7 @@ class ProfileController extends TController
                         'visible' => User::hasDepartment('HR')
                     ];
                     if ($model != null) {
-                        $this->menu['gratuity/add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus"></span> Add Gratuity',
-                            'title' => Yii::t('app', 'Add Gratuity'),
-                            'url' => Url::toRoute([
-                                'gratuity/add',
-                                'id' => $model->id
-                            ]),
-                            'visible' => User::hasDepartment('HR')
-                        ];
+                       
                         $this->menu['select-account'] = [
                             'label' => '<span class="glyphicon glyphicon-send"></span> Email',
                             'title' => Yii::t('app', 'Send Confirmation Email'),
@@ -598,16 +590,7 @@ class ProfileController extends TController
                             ]),
                             'visible' => User::hasDepartment('HR')
                         ];
-                        $this->menu['identity/add'] = [
-                            'label' => '<span class="glyphicon glyphicon-plus"></span> Add Entities',
-                            'title' => Yii::t('app', 'add'),
-
-                            'url' => [
-                                'identity/add',
-                                'id' => $model->id
-                            ],
-                            'visible' => User::hasDepartment('HR')
-                        ];
+                       
                         $this->menu['profile/update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),

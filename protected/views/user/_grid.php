@@ -32,7 +32,10 @@ use app\models\User;
                         'alt' => $data,
                         'width' => '50px'
                     ]);
-                }
+                },
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             'full_name',
             'email:email',
@@ -82,14 +85,20 @@ use app\models\User;
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getPendingTasks()->count();
-                }
+                },
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             [
                 'header' => 'User Status',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getPendingUserStatuses()->count();
-                }
+                },
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             [
                 'attribute' => 'Project Status',
@@ -97,7 +106,10 @@ use app\models\User;
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
                 'value' => function ($data) {
                     return $data->getPendingProjectStatuses()->count();
-                }
+                },
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             /* 'last_visit_time:datetime',*/
             /* 'last_action_time:datetime',*/
