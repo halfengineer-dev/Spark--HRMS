@@ -9,46 +9,68 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-namespace app\modules\api2\controllers;
+namespace app\modules\api\controllers;
 
 use app\models\User;
-use app\modules\api2\components\ApiTxController;
+use app\modules\api\components\ApiBaseController;
 use app\modules\attendance\models\AccessCard;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Machine;
 use app\modules\attendance\models\Record;
 use app\modules\meal\models\Record as MealRecord;
 use app\modules\meal\models\search\Consumer;
-use yii\caching\TagDependency;
 use yii\helpers\Url;
 
 /**
  * UserController implements the API actions for User model.
  */
-class EventController extends ApiTxController
+
+/**
+ *
+ * @OA\Info(
+ *   version="1.0",
+ *   title="Application API",
+ *   description="Userimplements the API actions for User model.",
+ *   @OA\Contact(
+ *     name="Shiv Charan Panjeta",
+ *     email="shiv@toxsl.com",
+ *   ),
+ * ),
+ * @OA\SecurityScheme(
+ * securityScheme="bearerAuth",
+ * in="header",
+ * name="bearerAuth",
+ * type="http",
+ * scheme="bearer",
+ * )
+ * @OA\Server(
+ *   url="http://localhost/promis-one-1066/",
+ *   description="main server",
+ * )
+ *
+ */
+class EventController extends ApiBaseController
 {
 
-    public function behaviors()
-    {
-        $behaviors = parent::behaviors();
-        $behaviors['authenticator']['except'] = [
-            'event',
-            'gate-data'
-        ];
-        $behaviors['authenticator']['optional'] = [];
+    public $modelClass = "app\modules\attendance\models\Event";
 
-        return $behaviors;
+    public function actions()
+    {
+        $actions = parent::actions();
+        unset($actions['index']);
+        // unset($actions['create']);
+        // unset($actions['update']);
+        // unset($actions['delete']);
+        return $actions;
     }
 
-    protected function verbs()
-    {
-        $verbs = parent::verbs();
-        $verbs['get'] = [
-            'GET'
-        ];
-        return $verbs;
-    }
-
+    /**
+     *
+     * @OA\Get(
+     *     path="/api/event/event",
+     *     @OA\Response(response="200", description="An example endpoint")
+     * )
+     */
     public function actionEvent($cid, $tid = null)
     {
         \Yii::$app->response->format = 'json';
@@ -164,6 +186,13 @@ class EventController extends ApiTxController
      * Provide gate machine status along with cafeteria mode
      *
      * @return string[]|boolean[]|NULL[]
+     */
+    /**
+     *
+     * @OA\Get(
+     *     path="/api/event/gate-data",
+     *     @OA\Response(response="200", description="An example endpoint")
+     * )
      */
     public function actionGateData()
     {
