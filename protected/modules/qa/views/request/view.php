@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 <div class="wrapper">
 	<div class="card">
 
-		<div class="request-view card-body">
+		<div class="request-view">
 			<?php echo  BasePageHeader::widget(['model'=>$model]); ?>
       </div>
 	</div>
