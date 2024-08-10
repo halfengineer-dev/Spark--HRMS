@@ -139,8 +139,8 @@ class Request extends \app\components\TActiveRecord
     public function getStateBadge()
     {
         $list = [
-            self::STATE_REJECTED => "secondary",
-            self::STATE_ASSIGNED => "info",
+            self::STATE_REJECTED => "danger",
+            self::STATE_ASSIGNED => "success",
             self::STATE_INPROGRESS => "primary",
             self::STATE_INREVIEW => "secondary",
             self::STATE_CLOSED => "danger",
