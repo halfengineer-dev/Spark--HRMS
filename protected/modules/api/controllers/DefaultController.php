@@ -65,10 +65,11 @@ class DefaultController extends TController
             ],
             'json' => [
                 'class' => 'light\swagger\SwaggerApiAction',
+                //'enableCache' => true,
                 'scanDir' => [
-                    Yii::getAlias('@app/modules/api/controllers'),
-                    Yii::getAlias('@app/modules/api/models'),
-                    Yii::getAlias('@app/models')
+                    Yii::getAlias('@app/modules/api'),
+                    Yii::getAlias('@app/modules/logger'),
+                    Yii::getAlias('@app/modules/attendance')
                 ]
             ]
         ];
@@ -85,46 +86,5 @@ class DefaultController extends TController
         \Yii::$app->response->format = Response::FORMAT_HTML;
 
         return true;
-    }
-
-    public function actionMove($file, $token = null)
-    {
-        $path = __DIR__ . '/../test/' . $file . '.php';
-
-        $models = require ($path);
-
-        return $this->render('move', [
-            'models' => $models
-        ]);
-    }
-
-    public function actionIndex()
-    {
-        $filelist = $this->getTestFiles();
-
-        $data = [];
-
-        foreach ($filelist as $key => $file) {
-            $name = pathinfo($file, PATHINFO_FILENAME);
-            $data[] = [
-                'id' => $key,
-                'file' => $name
-            ];
-        }
-
-        $dataProvider = new \yii\data\ArrayDataProvider([
-            'models' => $data
-        ]);
-
-        return $this->render('index', [
-            'dataProvider' => $dataProvider
-        ]);
-    }
-
-    public function getTestFiles()
-    {
-        $path = __DIR__ . '/../test/*';
-        $filelist = glob($path . "*");
-        return $filelist;
     }
 }

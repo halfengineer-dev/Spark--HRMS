@@ -13,8 +13,6 @@ namespace app\modules\attendance\controllers\api;
 
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-#use app\modules\attendance\models\Machine;
-use yii\data\ActiveDataProvider;
 use app\modules\api\components\ApiBaseController;
 
 /**

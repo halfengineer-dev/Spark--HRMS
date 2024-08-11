@@ -30,18 +30,18 @@ use yii\helpers\Url;
  * @OA\Info(
  *   version="1.0",
  *   title="Application API",
- *   description="Userimplements the API actions for User model.",
+ *   description="implements the API actions for Event model.",
  *   @OA\Contact(
  *     name="Shiv Charan Panjeta",
  *     email="shiv@toxsl.com",
  *   ),
  * ),
  * @OA\SecurityScheme(
- * securityScheme="bearerAuth",
- * in="header",
- * name="bearerAuth",
- * type="http",
- * scheme="bearer",
+ *      securityScheme="bearerAuth",
+ *      in="header",
+ *      name="bearerAuth",
+ *      type="http",
+ *      scheme="bearer",
  * )
  * @OA\Server(
  *   url="http://localhost/promis-one-1066/",
@@ -68,15 +68,33 @@ class EventController extends ApiBaseController
      *
      * @OA\Get(
      *     path="/api/event/event",
-     *     @OA\Response(response="200", description="An example endpoint")
+     *     @OA\Parameter(
+     *          name="cid",
+     *          in="query",
+     *          required=true,
+     *          description="The card ID specific to this event",
+     *          example="3432423",
+     *          @OA\Schema(
+     *              type="string"
+     *          ),
+     *     ),
+     *     @OA\Parameter(
+     *          name="tid",
+     *          in="query",
+     *          required=false,
+     *          description="The type ID specific to this event IN/OUT",
+     *          example=true,
+     *          @OA\Schema(
+     *              type="boolean"
+     *          ),
+     *     ),
+     *     @OA\Response(response="200", description="event saved")
      * )
      */
     public function actionEvent($cid, $tid = null)
     {
         \Yii::$app->response->format = 'json';
         $response = [
-            'controller' => $this->id,
-            'action' => $this->action->id,
             'status' => '403',
             'count' => 0
         ];
@@ -191,15 +209,13 @@ class EventController extends ApiBaseController
      *
      * @OA\Get(
      *     path="/api/event/gate-data",
-     *     @OA\Response(response="200", description="An example endpoint")
+     *     @OA\Response(response="200", description="get gate information")
      * )
      */
     public function actionGateData()
     {
         \Yii::$app->response->format = 'json';
         $response = [
-            'controller' => $this->id,
-            'action' => $this->action->id,
             'status' => '400'
         ];
         $gate = Machine::findActive()->andWhere([

@@ -99,9 +99,9 @@ abstract class ApiBaseController extends ActiveController
         return true;
     }
 
-    public function setStatus($status_code, $status_message = null)
+    public function setStatus($status_code, $status_message = " ")
     {
-        \Yii::$app->response->setStatusCode($status_code, $status_message);
+        \Yii::$app->response->setStatusCode($status_code, trim(preg_replace('/\s\s+/', ' ', $status_message)));
     }
 
     public function txDelete($id)
@@ -175,7 +175,7 @@ abstract class ApiBaseController extends ActiveController
         if (defined('DATECHECK')) {
             $alldata['datecheck'] = DATECHECK;
         }
-        $alldata['copyrighths'] = 'ToXSL';
+        $alldata['copyrighths'] = Yii::$app->params['company'];
         return $alldata;
     }
 }

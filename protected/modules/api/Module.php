@@ -24,17 +24,18 @@ class Module extends TModule
      *
      * @inheritdoc
      */
-    public $controllerMap = [
-        'machine' => 'app\modules\attendance\controllers\api\MachineController'
-    ];
-
-    /**
-     *
-     * @inheritdoc
-     */
     public function init()
     {
         parent::init();
+        $this->controllerMap = [
+
+            'log' => [
+                'class' => 'app\modules\logger\controllers\api\LogController'
+            ],
+            'machine' => [
+                'class' => 'app\modules\attendance\controllers\api\MachineController'
+            ]
+        ];
     }
 
     public static function getRules()
@@ -45,16 +46,13 @@ class Module extends TModule
                 'pluralize' => false,
                 'controller' => [
                     'api/event',
-                    'api/machine'
+                    'api/machine',
+                    'api/log'
                 ]
             ]
         ];
     }
 
-    public static function dbFile()
-    {
-        return __DIR__ . '/db/install.sql';
-    }
 
     public static function beforeDelete($user_id)
     {
