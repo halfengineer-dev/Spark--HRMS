@@ -132,12 +132,18 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>New (USD)</a>',
-                'value' => 'new'
+                'value' => 'new',
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>Paid (USD)</a>',
-                'value' => 'paid'
+                'value' => 'paid',
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
            /*  [
                 'class' => 'app\components\grid\TSumColumn',
@@ -147,7 +153,10 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'PC');
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'header' => '<a>New (Hours)</a>',
-                'value' => 'New (Hours)'
+                'value' => 'New (Hours)',
+                'contentOptions' => [
+                    'class' => 'text-center'
+                ]
             ],
             /* [
                 'class' => 'app\components\grid\TSumColumn',
