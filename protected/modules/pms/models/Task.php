@@ -107,7 +107,7 @@ class Task extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        $duration = \Yii::$app->formatter->asHours($this->estimated_time, '%02d:%02d') . '=>' . \Yii::$app->formatter->asHours($this->actual_time, '%02d:%02d');
+        $duration = $this->getEstimatedTime() . '=>' . $this->getActualTime();
         $milestone = empty($this->milestone) ? $this->getPriority() : 'M-' . $this->milestone->code . '][' . $this->getPriority();
         return 'Task-' . $this->id . ': ' . $this->title . '  [' . $milestone . '] ' . '  [' . $this->platform . '] ' . '  [' . $duration . '] ';
     }
@@ -1244,7 +1244,8 @@ class Task extends \app\components\TActiveRecord
                 if ($request->isDelayed()) {
                     $html .= '<span class="badge bg-danger"> Delayed </span> ';
                 }
-                $html .= $request->linkify(null, $absolute) . ' - ' . $request->project . ' [' . $date . '] ' . ' ] ' . ' [' . $request->getPriority() . '] ' . $badge . $request->getStateBadge();
+                $html .= $badge . $request->getStateBadge();
+                $html .= $request->linkify(null, $absolute) . ' - ' . $request->project . ' [' . $date . '] ' . ' ] ' . ' [' . $request->getPriority() . '] ';
                 $html .= '</li>';
             }
             $html .= '</ol>';
@@ -1306,8 +1307,8 @@ class Task extends \app\components\TActiveRecord
                 $html .= '<span class="badge bg-warning"> ' . $task->priority . ' </span> ';
             }
             $date = date('Y-m-d', strtotime($task->planned_end_date ?? date('Y-m-d')));
-
-            $html .= $task->linkify(null, $absolute) . ' - ' . $task->project . ' [' . $date . '] ' . ' ] ' . $task->getStateBadge() . $badge;
+            $html .= ' [' . $date . '] ' . ' ] ' . $task->getStateBadge() . $badge;
+            $html .= $task->linkify(null, $absolute) . ' - ' . $task->project;
             $html .= '</li>';
         }
         $html .= '</ol>';

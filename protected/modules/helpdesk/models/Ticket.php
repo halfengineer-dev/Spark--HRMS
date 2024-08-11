@@ -500,14 +500,14 @@ class Ticket extends \app\components\TActiveRecord
         if ($this->assign_to_id == Yii::$app->user->id) {
             return true;
         }
-        if (!empty($this->helpdesk->manager_id) &&  $this->helpdesk->manager_id== Yii::$app->user->id) {
+        if (! empty($this->helpdesk->manager_id) && $this->helpdesk->manager_id == Yii::$app->user->id) {
             return true;
         }
-     
-        if (!empty($this->helpdesk->manager->type_id) &&  $this->helpdesk->manager->type_id== Yii::$app->user->id) {
+
+        if (! empty($this->helpdesk->manager->type_id) && $this->helpdesk->manager->type_id == Yii::$app->user->id) {
             return true;
         }
-        
+
         if (User::hasRankGreaterThan(5000) && Yii::$app->user->identity->isManagedUser($this->created_by_id)) {
             return true;
         }
@@ -657,7 +657,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
 
             return true;
         }
@@ -721,7 +721,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
             return true;
         }
         $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
@@ -1204,11 +1204,14 @@ class Ticket extends \app\components\TActiveRecord
             foreach ($data->each() as $ticket) {
                 $badge = $ticket->getTimerStatus();
                 $html .= '<li title="' . $ticket->title . '">';
-                $date = ! empty($ticket->planned_end_date) ? date('Y-m-d', strtotime($ticket->planned_end_date)) : '';
-                $html .= $ticket->linkify('Ticket -' . $ticket->id, $absolute) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [' . \Yii::$app->formatter->asHours($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ' . ' [' . $date . '] ' . ' ] ' . $badge . $ticket->getStateBadge();
                 if ($ticket->isDelayed()) {
                     $html .= " <span class='badge bg-danger'> Delayed </span> &nbsp;";
                 }
+                $date = ! empty($ticket->planned_end_date) ? date('Y-m-d', strtotime($ticket->planned_end_date)) : '';
+
+                $html .= ' [' . $date . '] ' . ' ] ';
+                $html .= $badge . $ticket->getStateBadge();
+                $html .= $ticket->linkify('Ticket -' . $ticket->id, $absolute) . ' [' . $ticket->type . '] ' . ' - ' . $ticket->title . ' [' . \Yii::$app->formatter->asHours($ticket->estimated_time) . '] ' . $ticket->getPriority() . '] ';
 
                 $html .= '</li>';
             }

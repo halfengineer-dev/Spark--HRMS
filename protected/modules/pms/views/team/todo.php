@@ -52,7 +52,7 @@ use yii\helpers\Url;
                 'header' => '<a>User</a>',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return Html::a($data . $data->getPresent(), [
+                return Html::a($data . $data->getCurrentlyStatus(), [
                         'team/todo',
                         'user' => $data->id
                     ]);
