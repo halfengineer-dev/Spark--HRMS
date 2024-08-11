@@ -8,6 +8,8 @@ define('ENABLE_ERP', true);
 define('ENABLE_LDAP', 'toxsltech.com');
 define('ENABLE_MEM_CACHE', 'cache');
 define('ENABLE_IP_SECURITY', true);
+define('ENABLE_MQTT', true);
+
 
 if (is_file('.dev')) {
     defined('YII_ENV') or define('YII_ENV', 'dev');
