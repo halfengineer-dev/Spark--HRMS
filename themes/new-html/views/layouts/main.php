@@ -1,25 +1,33 @@
  <?php
+/**
+ *
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ */
 use app\assets\AppAsset;
 use app\components\FlashMessage;
 use app\components\TActiveForm;
+use app\components\widgets\CompanySelect;
 use app\components\widgets\CriticalErrorWidget;
-use app\models\App;
 use app\models\User;
 use app\modules\announcement\widgets\Announcements;
 use app\modules\attendance\widgets\Summary;
 use app\modules\help\widgets\RemoteHelpWidget;
 use app\modules\helpdesk\widgets\PendingTicket;
 use app\modules\meal\widgets\MealCount;
-use app\modules\scheduler\widget\SchedulerWidget;
+use app\modules\notification\widgets\NotificationWidget;
 use app\modules\shadow\components\ShadowWidget;
 use app\modules\workflow\widgets\Approval;
-use app\widgets\CompanySelect;
+use app\widgets\CostHide;
 use app\widgets\TopNavbar;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
-use app\widgets\CostHide;
 
 $user = Yii::$app->user->identity;
 
@@ -115,7 +123,8 @@ $this->beginPage()?>
                <?php echo TopNavbar::widget(['visible'=>true])?>
                 <?php echo MealCount::widget()?>
                 <?php if(User::isManager()){?>
-                <div class='float-start p-2 comp_search position-relative'>
+                <div
+					class='float-start p-2 comp_search position-relative'>
 				<?php echo CompanySelect::widget()?>
 				<?php echo CostHide::widget()?>
 				</div>
@@ -132,13 +141,7 @@ $this->beginPage()?>
 
 							<li><?php echo PendingTicket::widget(['visible'=>true]);?></li>
 							<li><?php echo Approval::widget(['visible'=>true]);?></li>
-							<li class="dropdown"><span class="d-none d-xl-block"> <a href="#"
-									id="show-help" title="Help"><i
-										class="fa fa-question-circle f-16"></i> Help</a>
-							</span> <span class="d-block d-xl-none"> <a href="#"
-									id="show-help" title="Help"><i
-										class="fa fa-question-circle f-16"></i></a>
-							</span></li>
+
 							<li><span class="d-none d-xl-block"> <a
 									href="<?php  echo Url::toRoute(['/asset/intercom/list' ]); ?>"
 									title="Intercom"> <i class="fab fa-intercom f-16"></i> Intercom
@@ -155,7 +158,7 @@ $this->beginPage()?>
         ?>"
 								title="Favorite"> <span class="fa fa-star f-16"></span>
 							</a></li>
-							<li><?php //echo NotificationWidget::widget();?></li>
+							<li><?php echo NotificationWidget::widget();?></li>
 							<li><a
 								href="<?php
         echo Url::toRoute([
