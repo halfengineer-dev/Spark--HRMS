@@ -138,18 +138,6 @@ $this->beginPage()?>
 								href="<?= Url::toRoute('/app/list')?>" class="apps-dd"
 								title="Apps"> <i class="fa fa-th app"></i>
 							</a></li>
-
-							<li><?php echo PendingTicket::widget(['visible'=>true]);?></li>
-							<li><?php echo Approval::widget(['visible'=>true]);?></li>
-
-							<li><span class="d-none d-xl-block"> <a
-									href="<?php  echo Url::toRoute(['/asset/intercom/list' ]); ?>"
-									title="Intercom"> <i class="fab fa-intercom f-16"></i> Intercom
-								</a>
-							</span> <span class="d-block d-xl-none"> <a
-									href="<?php  echo Url::toRoute(['/asset/intercom/list' ]); ?>"
-									title="Intercom"> <i class="fab fa-intercom f-16"></i></a>
-							</span></li>
 							<li><a
 								href="<?php
         echo Url::toRoute([
@@ -158,7 +146,20 @@ $this->beginPage()?>
         ?>"
 								title="Favorite"> <span class="fa fa-star f-16"></span>
 							</a></li>
-							<li><?php echo NotificationWidget::widget();?></li>
+							<li><span class="d-none d-xl-block"> <a
+									href="<?php  echo Url::toRoute(['/asset/intercom/list' ]); ?>"
+									title="Intercom"> <i class="fa fa-phone  f-16"></i>
+								</a>
+							</span> <span class="d-block d-xl-none"> <a
+									href="<?php  echo Url::toRoute(['/asset/intercom/list' ]); ?>"
+									title="Intercom"> <i class="fa fa-phone  f-16"></i></a>
+							</span></li>
+							<li><?php echo PendingTicket::widget(['visible'=>true]);?></li>
+							<li><?php echo Approval::widget(['visible'=>true]);?></li>
+
+
+
+							<li><?php echo NotificationWidget::widget(['browserMode' => true]);?></li>
 							<li><a
 								href="<?php
         echo Url::toRoute([

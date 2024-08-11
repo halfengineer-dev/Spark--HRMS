@@ -6,9 +6,10 @@
  */
 namespace app\models;
 
+use app\modules\employee\models\Profile;
+use app\modules\notification\models\Notification;
 use app\modules\pms\models\Client;
 use app\modules\smtp\models\EmailQueue as SmtpEmailQueue;
-use app\modules\employee\models\Profile;
 
 /**
  *
@@ -20,6 +21,27 @@ class EmailQueue extends SmtpEmailQueue
 
     public static function add($args = [], $trySendNow = true)
     {
+        self::log('emailqueue add ');
+        $model = isset($args['model']) ? $args['model'] : null;
+        $title = (isset($args['subject'])) ? $args['subject'] : "EmailQueue";
+
+        if ($model && $model->hasAttribute('assign_to_id')) {
+            $isNotify = Notification::isNotify([
+                'model' => $model,
+                'to_user_id' => $model->assign_to_id,
+                'title' => $title,
+                'created_by_id' => $model->created_by_id
+            ]);
+            if (! $isNotify) {
+                Notification::create([
+                    'model' => $model,
+                    'to_user_id' => $model->assign_to_id,
+                    'title' => $title,
+                    'created_by_id' => $model->created_by_id
+                ]);
+            }
+        }
+
         // dont send emails
         return parent::add($args, false);
     }
