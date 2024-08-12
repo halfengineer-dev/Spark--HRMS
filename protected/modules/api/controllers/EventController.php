@@ -95,6 +95,8 @@ class EventController extends ApiBaseController
     {
         \Yii::$app->response->format = 'json';
         $response = [
+            'controller' => $this->id,
+            'action' => $this->action->id,
             'status' => '403',
             'count' => 0
         ];
@@ -216,6 +218,8 @@ class EventController extends ApiBaseController
     {
         \Yii::$app->response->format = 'json';
         $response = [
+            'controller' => $this->id,
+            'action' => $this->action->id,
             'status' => '400'
         ];
         $gate = Machine::findActive()->andWhere([
