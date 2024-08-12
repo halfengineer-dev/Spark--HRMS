@@ -213,6 +213,11 @@ $config['modules']['contact'] = [
     'class' => 'app\modules\contact\Module',
     'leadManagerUrl' => 'https://lead.toxsl.com/lead/push'
 ];
+$config['modules']['notification'] = [
+    'class' => 'app\modules\notification\Module',
+    'isNotify' => false,
+    'isnotificationOnApp' => false
+];
 $config['modules']['mqtt'] = [
     'class' => 'app\modules\mqtt\Module'
 ];
