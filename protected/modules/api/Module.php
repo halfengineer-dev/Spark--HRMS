@@ -31,9 +31,6 @@ class Module extends TModule
 
             'log' => [
                 'class' => 'app\modules\logger\controllers\api\LogController'
-            ],
-            'machine' => [
-                'class' => 'app\modules\attendance\controllers\api\MachineController'
             ]
         ];
     }
@@ -52,7 +49,6 @@ class Module extends TModule
             ]
         ];
     }
-
 
     public static function beforeDelete($user_id)
     {
