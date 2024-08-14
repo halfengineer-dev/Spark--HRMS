@@ -293,8 +293,8 @@ class ProjectReport extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'title' => Yii::t('app', 'Title'),
-            'content' => Yii::t('app', 'Status'),
-            'learnings' => Yii::t('app', 'Action Items'),
+            'content' => Yii::t('app', 'Why Its in Loss?'),
+            'learnings' => Yii::t('app', 'What should we do it make it profitable?'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'show_in_portfolio' => Yii::t('app', 'Show In Portfolio'),

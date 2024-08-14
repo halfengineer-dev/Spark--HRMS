@@ -10,6 +10,8 @@ use app\models\User;
    <?php echo strtoupper(Yii::$app->controller->action->id); ?>
 </header>
 <div class="card-body">
+
+	<h3>Please explain how project is performancing</h3>
    <?php
 
 $form = TActiveForm::begin([
@@ -37,14 +39,14 @@ $form = TActiveForm::begin([
                     ]);
                 }
                 ?>
-  
+                <?php echo  $form->field($model, 'performance')->textarea(['rows' => 6]);  ?>
+ 
           </div>
 	<div class="col-md-8">
 	                 <?php echo  $form->field($model, 'content')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6]); ?>
  
 	                 <?php echo  $form->field($model, 'learnings')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'learnings')->textarea(['rows' => 6]); ?>
 	
-               <?php /*echo  $form->field($model, 'performance')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'performance')->textarea(['rows' => 6]); */ ?>
                  <?php echo $form->field($model, 'show_in_portfolio')->checkbox()//$form->field($model, 'show_in_portfolio')->widget(kartik\widgets\SwitchInput::class,[]) ?>
                  <?php //echo $form->field($model, 'comment')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 4],'preset' => 'basic' ] ); //$form->field($model, 'content')->textarea(['rows' => 6])  ?>
                   <?php // echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '']) ?>
