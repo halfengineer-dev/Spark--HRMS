@@ -377,7 +377,7 @@ class IssueController extends TController
                                 'bug' => $model->id,
                                 'type' => $model->type_id
                             ]),
-                            'visible' => User::hasRankGreaterThan(1000)
+                            'visible' => User::hasRankGreaterThan(100)
                         ];
                     }
                 }
