@@ -433,19 +433,5 @@ class Machine extends \app\components\TActiveRecord
         $mqtt->send($this->getEventId(), $msg ?? $this->getAbsoluteUrl('display'));
     }
 
-    public static function checkIP()
-    {
-        $ip = \Yii::$app->getRequest()->getUserIP();
 
-        if (IpHelper::inRange($ip, '127.0.0.0/8')) {
-            return true;
-        }
-
-        foreach (\Yii::$app->getRequest()->trustedHosts as $iprange) {
-            if (IpHelper::inRange($ip, $iprange)) {
-                return true;
-            }
-        }
-        return false;
-    }
 }

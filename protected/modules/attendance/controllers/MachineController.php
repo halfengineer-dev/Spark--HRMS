@@ -15,6 +15,7 @@ use app\components\TActiveForm;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
+use app\components\helpers\TipHelper;
 use app\models\User;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\Machine;
@@ -74,7 +75,7 @@ class MachineController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return Machine::checkIP();
+                            return TipHelper::checkIfClientIpIsTrusted();
                         }
                     ]
                 ]
