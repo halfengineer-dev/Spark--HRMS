@@ -432,6 +432,9 @@ class Machine extends \app\components\TActiveRecord
         $mqtt = Yii::$app->mqtt;
         $mqtt->send($this->getEventId(), $msg ?? $this->getAbsoluteUrl('display'));
     }
-
+    public function isCafeteria()
+    {
+        return $this->type_id == Machine::TYPE_CAFETERIA;
+    }
 
 }

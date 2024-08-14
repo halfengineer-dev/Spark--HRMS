@@ -495,6 +495,6 @@ class Event extends \app\components\TActiveRecord
 
     public function isCafeteria()
     {
-        return $this->machineEvent->type_id == Machine::TYPE_CAFETERIA;
+        return $this->machineEvent->isCafeteria();
     }
 }
