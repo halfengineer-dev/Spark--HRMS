@@ -33,7 +33,7 @@ echo $form->errorSummary($model);
 <div class="col-md-6">
 
 	<?php
- echo $form->field($model, 'skill')->widget(RangeInput::classname(), [
+ echo $form->field($model, 'skill')->widget(RangeInput::class, [
      'options' => ['placeholder' => '(0 - 10)'],
      'html5Container' => ['style' => '90%'],
      'html5Options' => ['min' => 0, 'max' => 10],
@@ -41,7 +41,7 @@ echo $form->errorSummary($model);
  ]);
 	 ?>
 		 	<?php
- echo $form->field($model, 'hardwork')->widget(RangeInput::classname(), [
+ echo $form->field($model, 'hardwork')->widget(RangeInput::class, [
      'options' => ['placeholder' => '(0 - 10)'],
      'html5Container' => ['style' => '90%'],
      'html5Options' => ['min' => 0, 'max' => 10],
@@ -50,7 +50,7 @@ echo $form->errorSummary($model);
 	 ?>
 
 	<?php
- echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
+ echo $form->field($model, 'performance')->widget(RangeInput::class, [
      'options' => ['placeholder' => '(0 - 10)'],
      'html5Container' => ['style' => '90%'],
      'html5Options' => ['min' => 0, 'max' => 10],
@@ -59,7 +59,7 @@ echo $form->errorSummary($model);
 	 ?>
 
 	<?php
- echo $form->field($model, 'overall_rating')->widget(RangeInput::classname(), [
+ echo $form->field($model, 'overall_rating')->widget(RangeInput::class, [
      'options' => ['placeholder' => '(0 - 10)'],
      'html5Container' => ['style' => '90%'],
      'html5Options' => ['min' => 0, 'max' => 10],

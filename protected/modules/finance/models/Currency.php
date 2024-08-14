@@ -208,7 +208,7 @@ class Currency extends \app\components\TActiveRecord
      */
     public function getBankSummaries()
     {
-        return $this->hasMany(BankSummary::className(), [
+        return $this->hasMany(BankSummary::class, [
             'currency_id' => 'id'
         ]);
     }
@@ -219,7 +219,7 @@ class Currency extends \app\components\TActiveRecord
      */
     public function getCurrencyLogs()
     {
-        return $this->hasMany(CurrencyLog::className(), [
+        return $this->hasMany(CurrencyLog::class, [
             'currency_id' => 'id'
         ]);
     }
@@ -230,7 +230,7 @@ class Currency extends \app\components\TActiveRecord
      */
     public function getExpenses()
     {
-        return $this->hasMany(Expense::className(), [
+        return $this->hasMany(Expense::class, [
             'currency_id' => 'id'
         ]);
     }
@@ -241,7 +241,7 @@ class Currency extends \app\components\TActiveRecord
      */
     public function getIncomes()
     {
-        return $this->hasMany(Income::className(), [
+        return $this->hasMany(Income::class, [
             'currency_id' => 'id'
         ]);
     }
@@ -252,7 +252,7 @@ class Currency extends \app\components\TActiveRecord
      */
     public function getProjections()
     {
-        return $this->hasMany(Projection::className(), [
+        return $this->hasMany(Projection::class, [
             'currency_id' => 'id'
         ]);
     }

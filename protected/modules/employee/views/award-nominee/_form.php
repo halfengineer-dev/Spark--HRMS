@@ -31,7 +31,7 @@ echo $form->errorSummary($model);
 	<div class="col-md-6">
         <?=$form->field($model, 'award_type_id')->dropDownList($model->getAwardTypeEventOptions(), ['prompt' => ''])?>
         <?php
-        echo $form->field($model, 'employee_id')->widget(Select2::classname(), [
+        echo $form->field($model, 'employee_id')->widget(Select2::class, [
             'data' => $model->getEmployeesOptions(),
             'options' => [
                 'placeholder' => '---SELECT---'
@@ -54,7 +54,7 @@ echo $form->errorSummary($model);
 	<div class="col-md-6">
         
         <?php
-        echo $form->field($model, 'remark')->widget(app\components\TRichTextEditor::className(), [
+        echo $form->field($model, 'remark')->widget(app\components\TRichTextEditor::class, [
             'options' => [
                 'rows' => 6
             ],

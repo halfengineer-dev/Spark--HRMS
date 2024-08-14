@@ -35,9 +35,9 @@ class EmployeeController extends TController
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
+                'class' => AccessControl::class,
                 'ruleConfig' => [
-                    'class' => AccessRule::className()
+                    'class' => AccessRule::class
                 ],
                 'rules' => [
                     [

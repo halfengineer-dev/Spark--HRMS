@@ -77,7 +77,7 @@ class Bank extends \app\components\TActiveRecord
      */
     public function getCurrency()
     {
-        return $this->hasOne(Currency::className(), [
+        return $this->hasOne(Currency::class, [
             'id' => 'type_id'
         ])->cache();
     }
@@ -236,7 +236,7 @@ class Bank extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Company::className(),
+                'targetClass' => Company::class,
                 'targetAttribute' => [
                     'company_id' => 'id'
                 ]
@@ -247,7 +247,7 @@ class Bank extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -319,7 +319,7 @@ class Bank extends \app\components\TActiveRecord
      */
     public function getCompany()
     {
-        return $this->hasOne(Company::className(), [
+        return $this->hasOne(Company::class, [
             'id' => 'company_id'
         ]);
     }
@@ -330,7 +330,7 @@ class Bank extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -341,7 +341,7 @@ class Bank extends \app\components\TActiveRecord
      */
     public function getBalance()
     {
-        $summary = $this->hasMany(FinanceBankSummary::className(), [
+        $summary = $this->hasMany(FinanceBankSummary::class, [
             'bank_account_id' => 'id'
         ])
             ->orderBy('created_on DESC')
@@ -358,7 +358,7 @@ class Bank extends \app\components\TActiveRecord
      */
     public function getFinanceBankSummaries()
     {
-        return $this->hasMany(FinanceBankSummary::className(), [
+        return $this->hasMany(FinanceBankSummary::class, [
             'bank_account_id' => 'id'
         ]);
     }
@@ -369,7 +369,7 @@ class Bank extends \app\components\TActiveRecord
      */
     public function getFinanceTransactions()
     {
-        return $this->hasMany(FinanceTransaction::className(), [
+        return $this->hasMany(FinanceTransaction::class, [
             'bank_id' => 'id'
         ]);
     }

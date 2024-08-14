@@ -42,7 +42,7 @@ $form = TActiveForm::begin([
             'maxlength' => 255
         ])?>
           <?php
-        echo $form->field($model, 'phone')->widget(PhoneInput::className(), [
+        echo $form->field($model, 'phone')->widget(PhoneInput::class, [
             'jsOptions' => [
                 'separateDialCode' => true,
                 'autoPlaceholder' => 'off',

@@ -178,7 +178,7 @@ class HealthCard extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -189,7 +189,7 @@ class HealthCard extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Profile::className(),
+                'targetClass' => Profile::class,
                 'targetAttribute' => [
                     'employee_id' => 'id'
                 ]
@@ -246,7 +246,7 @@ class HealthCard extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -257,14 +257,14 @@ class HealthCard extends \app\components\TActiveRecord
      */
     public function getEmployee()
     {
-        return $this->hasOne(Profile::className(), [
+        return $this->hasOne(Profile::class, [
             'id' => 'employee_id'
         ]);
     }
 
     public function getPackage()
     {
-        return $this->hasOne(Package::className(), [
+        return $this->hasOne(Package::class, [
             'employee_id' => 'employee_id'
         ])->andWhere([
             'state_id' => Package::STATE_ACTIVE

@@ -30,7 +30,7 @@ use yii\helpers\Url;
 			<div class="col-md-12">
 <?php
 $data = User::listData(User::findActive()->orderBy('full_name ASC')->all());
-echo $form->field($model, 'user_id')->widget(Select2::classname(), [
+echo $form->field($model, 'user_id')->widget(Select2::class, [
     'data' => $data,
     'options' => [
         'placeholder' => 'Select User ...',

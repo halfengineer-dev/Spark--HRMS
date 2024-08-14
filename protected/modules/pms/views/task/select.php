@@ -49,7 +49,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Add');
 
 		 <?php
 
-echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
+echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::class, [
     'options' => [
         'rows' => 6
     ],
@@ -116,7 +116,7 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
 
   <?php
 
-echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+echo $form->field($model, 'estimated_time')->widget(TimePicker::class, [
     'options' => [
         'placeholder' => 'Enter estimated time...'
     ],

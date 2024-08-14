@@ -315,7 +315,7 @@ class ProjectReport extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
@@ -326,7 +326,7 @@ class ProjectReport extends \app\components\TActiveRecord
      */
     public function getProject()
     {
-        return $this->hasOne(Project::className(), [
+        return $this->hasOne(Project::class, [
             'id' => 'project_id'
         ])->cache();
     }

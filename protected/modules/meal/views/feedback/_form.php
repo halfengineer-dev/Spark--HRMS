@@ -24,7 +24,7 @@ $form = TActiveForm::begin([
 
 <?php echo $form->field($model, 'record_id')->dropDownList($model->getRecordOptions(), ['disabled' => true]);?>
                                 	 <?php
-                                echo $form->field($model, 'main_course')->widget(RangeInput::classname(), [
+                                echo $form->field($model, 'main_course')->widget(RangeInput::class, [
                                     'options' => [
                                         'placeholder' => '(0 - 10)'
                                     ],
@@ -39,7 +39,7 @@ $form = TActiveForm::begin([
                                 ]);
                                 ?>
                                 	 <?php
-                                echo $form->field($model, 'breads')->widget(RangeInput::classname(), [
+                                echo $form->field($model, 'breads')->widget(RangeInput::class, [
                                     'options' => [
                                         'placeholder' => '(0 - 10)'
                                     ],
@@ -54,7 +54,7 @@ $form = TActiveForm::begin([
                                 ]);
                                 ?>
                                 	 <?php
-                                echo $form->field($model, 'dessert')->widget(RangeInput::classname(), [
+                                echo $form->field($model, 'dessert')->widget(RangeInput::class, [
                                     'options' => [
                                         'placeholder' => '(0 - 10)'
                                     ],
@@ -69,7 +69,7 @@ $form = TActiveForm::begin([
                                 ]);
                                 ?>
                                 	 <?php
-                                echo $form->field($model, 'availability')->widget(RangeInput::classname(), [
+                                echo $form->field($model, 'availability')->widget(RangeInput::class, [
                                     'options' => [
                                         'placeholder' => '(0 - 10)'
                                     ],

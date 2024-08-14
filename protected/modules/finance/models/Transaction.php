@@ -63,7 +63,7 @@ class Transaction extends \app\components\TActiveRecord
      */
     public function getCurrency()
     {
-        return $this->hasOne(Currency::className(), [
+        return $this->hasOne(Currency::class, [
             'id' => 'currency_id'
         ]);
     }
@@ -268,7 +268,7 @@ class Transaction extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -336,7 +336,7 @@ class Transaction extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -347,7 +347,7 @@ class Transaction extends \app\components\TActiveRecord
      */
     public function getBank()
     {
-        return $this->hasOne(Bank::className(), [
+        return $this->hasOne(Bank::class, [
             'id' => 'bank_id'
         ])->cache();
     }

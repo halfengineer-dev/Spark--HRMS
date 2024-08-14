@@ -190,7 +190,7 @@ class Record extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -243,7 +243,7 @@ class Record extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -254,14 +254,14 @@ class Record extends \app\components\TActiveRecord
      */
     public function getEmployees()
     {
-        return $this->hasMany(Employee::className(), [
+        return $this->hasMany(Employee::class, [
             'record_id' => 'id'
         ]);
     }
 
     public function getRequestedEmployees()
     {
-        return $this->hasMany(Employee::className(), [
+        return $this->hasMany(Employee::class, [
             'record_id' => 'id'
         ])->andHaving([
             'type_id' => Employee::TYPE_REQUESTED
@@ -270,7 +270,7 @@ class Record extends \app\components\TActiveRecord
 
     public function getAddedEmployees()
     {
-        return $this->hasMany(Employee::className(), [
+        return $this->hasMany(Employee::class, [
             'record_id' => 'id'
         ])->andHaving([
             'type_id' => Employee::TYPE_ADDED

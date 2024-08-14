@@ -154,7 +154,7 @@ class Designation extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -210,7 +210,7 @@ class Designation extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -221,7 +221,7 @@ class Designation extends \app\components\TActiveRecord
      */
     public function getProfiles()
     {
-        return $this->hasMany(Profile::className(), [
+        return $this->hasMany(Profile::class, [
             'designation_id' => 'id'
         ]);
     }

@@ -50,7 +50,7 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
 	<div class="col-md-6">
 	<?php echo $form->field($model, 'machine_event_id')->dropDownList($model->getMachineEventOptions()) ?>
 	 <?php
-echo $form->field($model, 'time')->widget(TimePicker::classname(), [
+echo $form->field($model, 'time')->widget(TimePicker::class, [
     'options' => [
         'placeholder' => 'Enter time'
     ],

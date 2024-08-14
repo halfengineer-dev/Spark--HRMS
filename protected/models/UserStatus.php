@@ -177,7 +177,7 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function getUser()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -292,7 +292,7 @@ class UserStatus extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -342,14 +342,14 @@ class UserStatus extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
 
     public function getProjectStatus()
     {
-        return $this->hasMany(ProjectStatus::className(), [
+        return $this->hasMany(ProjectStatus::class, [
             'created_by_id' => 'created_by_id'
         ]);
     }
@@ -377,7 +377,7 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function getGitCommits()
     {
-        return $this->hasMany(Commit::className(), [
+        return $this->hasMany(Commit::class, [
             'created_by_id' => 'created_by_id'
         ])->onCondition([
             'DATE(created_on)' => $this->date
@@ -386,7 +386,7 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function getGitEvents()
     {
-        return $this->hasMany(Event::className(), [
+        return $this->hasMany(Event::class, [
             'created_by_id' => 'created_by_id'
         ])->onCondition([
             'DATE(created_on)' => $this->date
@@ -395,7 +395,7 @@ class UserStatus extends \app\components\TActiveRecord
 
     public function getGitMerges()
     {
-        return $this->hasMany(Merge::className(), [
+        return $this->hasMany(Merge::class, [
             'created_by_id' => 'created_by_id'
         ])->onCondition([
             'DATE(created_on)' => $this->date

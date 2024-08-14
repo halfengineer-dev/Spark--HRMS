@@ -180,7 +180,7 @@ class Task extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Category::className(),
+                'targetClass' => Category::class,
                 'targetAttribute' => [
                     'category_id' => 'id'
                 ]
@@ -191,7 +191,7 @@ class Task extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -243,7 +243,7 @@ class Task extends \app\components\TActiveRecord
      */
     public function getCategory()
     {
-        return $this->hasOne(Category::className(), [
+        return $this->hasOne(Category::class, [
             'id' => 'category_id'
         ])->cache();
     }
@@ -254,7 +254,7 @@ class Task extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }

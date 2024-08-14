@@ -22,7 +22,7 @@ use yii\helpers\Html;
 	<div class="row">
 		<div class="col-md-6">
 			  <?php
-    echo $form->field($model, 'in_time')->widget(TimePicker::classname(), [
+    echo $form->field($model, 'in_time')->widget(TimePicker::class, [
         'options' => [
             'placeholder' => 'Enter time'
         ],
@@ -36,7 +36,7 @@ use yii\helpers\Html;
 		</div>
 		<div class="col-md-6">
 			 <?php
-    echo $form->field($model, 'out_time')->widget(TimePicker::classname(), [
+    echo $form->field($model, 'out_time')->widget(TimePicker::class, [
         'options' => [
             'placeholder' => 'Enter time'
         ],

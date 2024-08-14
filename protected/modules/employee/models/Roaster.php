@@ -254,7 +254,7 @@ class Roaster extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -265,7 +265,7 @@ class Roaster extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'manager_id' => 'id'
                 ]
@@ -276,7 +276,7 @@ class Roaster extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'user_id' => 'id'
                 ]
@@ -345,7 +345,7 @@ class Roaster extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -356,7 +356,7 @@ class Roaster extends \app\components\TActiveRecord
      */
     public function getManager()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'manager_id'
         ]);
     }
@@ -367,7 +367,7 @@ class Roaster extends \app\components\TActiveRecord
      */
     public function getUser()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'user_id'
         ])->cache();
     }

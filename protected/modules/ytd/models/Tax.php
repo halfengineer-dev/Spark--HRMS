@@ -219,7 +219,7 @@ class Tax extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -230,7 +230,7 @@ class Tax extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Profile::className(),
+                'targetClass' => Profile::class,
                 'targetAttribute' => [
                     'employee_id' => 'id'
                 ]
@@ -295,7 +295,7 @@ class Tax extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -306,7 +306,7 @@ class Tax extends \app\components\TActiveRecord
      */
     public function getEmployee()
     {
-        return $this->hasOne(Profile::className(), [
+        return $this->hasOne(Profile::class, [
             'id' => 'employee_id'
         ]);
     }
@@ -514,7 +514,7 @@ class Tax extends \app\components\TActiveRecord
 
     public function getInvestment()
     {
-        return $this->hasOne(Investment::className(), [
+        return $this->hasOne(Investment::class, [
             'year' => 'year',
             'employee_id' => 'employee_id'
         ]);

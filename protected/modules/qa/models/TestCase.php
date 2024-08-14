@@ -198,7 +198,7 @@ class TestCase extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -209,7 +209,7 @@ class TestCase extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => TestCaseType::className(),
+                'targetClass' => TestCaseType::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -263,7 +263,7 @@ class TestCase extends \app\components\TActiveRecord
      */
     public function getResults()
     {
-        return $this->hasMany(Result::className(), [
+        return $this->hasMany(Result::class, [
             'test_case_id' => 'id'
         ]);
     }
@@ -274,7 +274,7 @@ class TestCase extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -285,7 +285,7 @@ class TestCase extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(TestCaseType::className(), [
+        return $this->hasOne(TestCaseType::class, [
             'id' => 'type_id'
         ]);
     }

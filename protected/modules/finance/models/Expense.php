@@ -258,7 +258,7 @@ class Expense extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -269,7 +269,7 @@ class Expense extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => ExpenseType::className(),
+                'targetClass' => ExpenseType::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -280,7 +280,7 @@ class Expense extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Company::className(),
+                'targetClass' => Company::class,
                 'targetAttribute' => [
                     'company_id' => 'id'
                 ]
@@ -291,7 +291,7 @@ class Expense extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Currency::className(),
+                'targetClass' => Currency::class,
                 'targetAttribute' => [
                     'currency_id' => 'id'
                 ]
@@ -372,14 +372,14 @@ class Expense extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
 
     public function getVendor()
     {
-        return $this->hasOne(Vendor::className(), [
+        return $this->hasOne(Vendor::class, [
             'id' => 'vendor_id'
         ]);
     }
@@ -390,7 +390,7 @@ class Expense extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(ExpenseType::className(), [
+        return $this->hasOne(ExpenseType::class, [
             'id' => 'type_id'
         ])->cache();
     }
@@ -401,7 +401,7 @@ class Expense extends \app\components\TActiveRecord
      */
     public function getCompany()
     {
-        return $this->hasOne(Company::className(), [
+        return $this->hasOne(Company::class, [
             'id' => 'company_id'
         ])->cache();
     }
@@ -412,7 +412,7 @@ class Expense extends \app\components\TActiveRecord
      */
     public function getCurrency()
     {
-        return $this->hasOne(Currency::className(), [
+        return $this->hasOne(Currency::class, [
             'id' => 'currency_id'
         ])->cache();
     }
@@ -423,7 +423,7 @@ class Expense extends \app\components\TActiveRecord
      */
     public function getBillFile()
     {
-        return $this->hasOne(File::className(), [
+        return $this->hasOne(File::class, [
             'id' => 'bill_file'
         ]);
     }
@@ -434,7 +434,7 @@ class Expense extends \app\components\TActiveRecord
      */
     public function getCheckFile()
     {
-        return $this->hasOne(File::className(), [
+        return $this->hasOne(File::class, [
             'id' => 'check_file'
         ]);
     }

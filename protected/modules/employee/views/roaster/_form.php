@@ -27,7 +27,7 @@ $form = TActiveForm::begin([
    </div>
 		<div class="col-md-4">
    <?php
-echo $form->field($model, 'start_time')->widget(TimePicker::classname(), [
+echo $form->field($model, 'start_time')->widget(TimePicker::class, [
     'options' => [
         'placeholder' => 'Enter time'
     ],
@@ -41,7 +41,7 @@ echo $form->field($model, 'start_time')->widget(TimePicker::classname(), [
    </div>
 		<div class="col-md-4">
     <?php
-    echo $form->field($model, 'end_time')->widget(TimePicker::classname(), [
+    echo $form->field($model, 'end_time')->widget(TimePicker::class, [
         'options' => [
             'placeholder' => 'Enter time'
         ],
@@ -56,7 +56,7 @@ echo $form->field($model, 'start_time')->widget(TimePicker::classname(), [
  </div>
 		<div class="col-md-4">
  <?php
-echo $form->field($model, 'lunch_start_time')->widget(TimePicker::classname(), [
+echo $form->field($model, 'lunch_start_time')->widget(TimePicker::class, [
     'options' => [
         'placeholder' => 'Enter time'
     ],
@@ -71,7 +71,7 @@ echo $form->field($model, 'lunch_start_time')->widget(TimePicker::classname(), [
 
 		<div class="col-md-4">
    <?php
-echo $form->field($model, 'lunch_end_time')->widget(TimePicker::classname(), [
+echo $form->field($model, 'lunch_end_time')->widget(TimePicker::class, [
     'options' => [
         'placeholder' => 'Enter time'
     ],
@@ -125,7 +125,7 @@ echo $form->field($model, 'lunch_end_time')->widget(TimePicker::classname(), [
 
 		<div class="col-md-4">
 	 <?php
-echo $form->field($model, 'working_hours')->widget(TimePicker::classname(), [
+echo $form->field($model, 'working_hours')->widget(TimePicker::class, [
     'options' => [
         'placeholder' => 'Enter time'
     ],

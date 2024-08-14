@@ -183,7 +183,7 @@ class Income extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Company::className(),
+                'targetClass' => Company::class,
                 'targetAttribute' => [
                     'company_id' => 'id'
                 ]
@@ -194,7 +194,7 @@ class Income extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -205,7 +205,7 @@ class Income extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Currency::className(),
+                'targetClass' => Currency::class,
                 'targetAttribute' => [
                     'currency_id' => 'id'
                 ]
@@ -216,7 +216,7 @@ class Income extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => IncomeType::className(),
+                'targetClass' => IncomeType::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -271,7 +271,7 @@ class Income extends \app\components\TActiveRecord
      */
     public function getCompany()
     {
-        return $this->hasOne(Company::className(), [
+        return $this->hasOne(Company::class, [
             'id' => 'company_id'
         ]);
     }
@@ -282,7 +282,7 @@ class Income extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -293,7 +293,7 @@ class Income extends \app\components\TActiveRecord
      */
     public function getCurrency()
     {
-        return $this->hasOne(Currency::className(), [
+        return $this->hasOne(Currency::class, [
             'id' => 'currency_id'
         ]);
     }
@@ -304,7 +304,7 @@ class Income extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(IncomeType::className(), [
+        return $this->hasOne(IncomeType::class, [
             'id' => 'type_id'
         ]);
     }

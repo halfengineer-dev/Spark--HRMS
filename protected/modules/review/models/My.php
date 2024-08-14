@@ -416,7 +416,7 @@ class My extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -427,7 +427,7 @@ class My extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Goal::className(),
+                'targetClass' => Goal::class,
                 'targetAttribute' => [
                     'goal_id' => 'id'
                 ]
@@ -485,7 +485,7 @@ class My extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -496,7 +496,7 @@ class My extends \app\components\TActiveRecord
      */
     public function getGoal()
     {
-        return $this->hasOne(Goal::className(), [
+        return $this->hasOne(Goal::class, [
             'id' => 'goal_id'
         ]);
     }

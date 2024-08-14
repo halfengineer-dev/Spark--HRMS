@@ -42,19 +42,19 @@ abstract class ApiBaseController extends ActiveController
     public function behaviorsUpdate($behaviors = [])
     {
         $behaviors['contentNegotiator'] = [
-            'class' => ContentNegotiator::className(),
+            'class' => ContentNegotiator::class,
             'formats' => [
                 'application/json' => Response::FORMAT_JSON
             ]
         ];
 
         $behaviors['verbFilter'] = [
-            'class' => VerbFilter::className(),
+            'class' => VerbFilter::class,
             'actions' => $this->verbs()
         ];
 
         $behaviors['authenticator'] = [
-            'class' => TRestAuth::className()
+            'class' => TRestAuth::class
         ];
 
         return $behaviors;

@@ -197,7 +197,7 @@ class Company extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -275,7 +275,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getAssetDevices()
     {
-        return $this->hasMany(AssetDevice::className(), [
+        return $this->hasMany(AssetDevice::class, [
             'company_id' => 'id'
         ]);
     }
@@ -286,7 +286,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -297,7 +297,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getBanks()
     {
-        return $this->hasMany(Bank::className(), [
+        return $this->hasMany(Bank::class, [
             'company_id' => 'id'
         ])->active();
     }
@@ -308,7 +308,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getBranches()
     {
-        return $this->hasMany(Branch::className(), [
+        return $this->hasMany(Branch::class, [
             'company_id' => 'id'
         ]);
     }
@@ -319,7 +319,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getContacts()
     {
-        return $this->hasMany(Contact::className(), [
+        return $this->hasMany(Contact::class, [
             'company_id' => 'id'
         ]);
     }
@@ -341,7 +341,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getEntities()
     {
-        return $this->hasMany(Identity::className(), [
+        return $this->hasMany(Identity::class, [
             'company_id' => 'id'
         ]);
     }
@@ -363,7 +363,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getEmployeeProfiles()
     {
-        return $this->hasMany(EmployeeProfile::className(), [
+        return $this->hasMany(EmployeeProfile::class, [
             'company_id' => 'id'
         ]);
     }
@@ -374,7 +374,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getFinanceExpenses()
     {
-        return $this->hasMany(FinanceExpense::className(), [
+        return $this->hasMany(FinanceExpense::class, [
             'company_id' => 'id'
         ]);
     }
@@ -385,7 +385,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getFinanceIncomes()
     {
-        return $this->hasMany(FinanceIncome::className(), [
+        return $this->hasMany(FinanceIncome::class, [
             'company_id' => 'id'
         ]);
     }
@@ -396,7 +396,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getFinanceProjections()
     {
-        return $this->hasMany(FinanceProjection::className(), [
+        return $this->hasMany(FinanceProjection::class, [
             'company_id' => 'id'
         ]);
     }
@@ -416,7 +416,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getPmsClients()
     {
-        return $this->hasMany(PmsClient::className(), [
+        return $this->hasMany(PmsClient::class, [
             'company_id' => 'id'
         ]);
     }
@@ -432,7 +432,7 @@ class Company extends \app\components\TActiveRecord
      */
     public function getPmsProjects()
     {
-        return $this->hasMany(PmsProject::className(), [
+        return $this->hasMany(PmsProject::class, [
             'company_id' => 'id'
         ]);
     }

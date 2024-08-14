@@ -285,7 +285,7 @@ class Goal extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -296,7 +296,7 @@ class Goal extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'manager_id' => 'id'
                 ]
@@ -307,7 +307,7 @@ class Goal extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'user_id' => 'id'
                 ]
@@ -414,7 +414,7 @@ class Goal extends \app\components\TActiveRecord
      */
     public function getFeedbacks()
     {
-        return $this->hasMany(Feedback::className(), [
+        return $this->hasMany(Feedback::class, [
             'goal_id' => 'id'
         ]);
     }
@@ -425,7 +425,7 @@ class Goal extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -436,7 +436,7 @@ class Goal extends \app\components\TActiveRecord
      */
     public function getManager()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'manager_id'
         ]);
     }
@@ -447,7 +447,7 @@ class Goal extends \app\components\TActiveRecord
      */
     public function getUser()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'user_id'
         ]);
     }
@@ -458,7 +458,7 @@ class Goal extends \app\components\TActiveRecord
      */
     public function getMies()
     {
-        return $this->hasMany(My::className(), [
+        return $this->hasMany(My::class, [
             'goal_id' => 'id'
         ]);
     }
@@ -469,7 +469,7 @@ class Goal extends \app\components\TActiveRecord
      */
     public function getActiveMy()
     {
-        return $this->hasOne(My::className(), [
+        return $this->hasOne(My::class, [
             'goal_id' => 'id'
         ]);
     }

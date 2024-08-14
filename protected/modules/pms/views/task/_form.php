@@ -35,7 +35,7 @@ $form = TActiveForm::begin([
 </div>
          <div class="mt-4">
       <?php
-    echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
+    echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::class, [
         'options' => [
             'rows' => 6
         ],
@@ -93,7 +93,7 @@ $form = TActiveForm::begin([
         ])?>
             <?php }?>
                   <?php
-                echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+                echo $form->field($model, 'estimated_time')->widget(TimePicker::class, [
                     'options' => [
                         'placeholder' => 'Enter estimated time...'
                     ],

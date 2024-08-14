@@ -314,7 +314,7 @@ class Feed extends TActiveRecord
      */
     public function getProject()
     {
-        return $this->hasOne(Project::className(), [
+        return $this->hasOne(Project::class, [
             'id' => 'project_id'
         ])->cache();
     }

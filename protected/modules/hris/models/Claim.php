@@ -68,7 +68,7 @@ class Claim extends \app\components\TActiveRecord
      */
     public function getUser()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'user_id'
         ])->cache();
     }
@@ -303,7 +303,7 @@ class Claim extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Benefit::className(),
+                'targetClass' => Benefit::class,
                 'targetAttribute' => [
                     'benefit_id' => 'id'
                 ]
@@ -314,7 +314,7 @@ class Claim extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -370,7 +370,7 @@ class Claim extends \app\components\TActiveRecord
      */
     public function getBenefit()
     {
-        return $this->hasOne(Benefit::className(), [
+        return $this->hasOne(Benefit::class, [
             'id' => 'benefit_id'
         ]);
     }
@@ -381,14 +381,14 @@ class Claim extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
 
     public function getUserDetail()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'user_id'
         ]);
     }

@@ -178,7 +178,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -189,7 +189,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Project::className(),
+                'targetClass' => Project::class,
                 'targetAttribute' => [
                     'project_id' => 'id'
                 ]
@@ -200,7 +200,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Platform::className(),
+                'targetClass' => Platform::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -263,7 +263,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
@@ -283,7 +283,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
      */
     public function getProject()
     {
-        return $this->hasOne(Project::className(), [
+        return $this->hasOne(Project::class, [
             'id' => 'project_id'
         ])->cache();
     }
@@ -347,7 +347,7 @@ class ProjectPlatform extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(Platform::className(), [
+        return $this->hasOne(Platform::class, [
             'id' => 'type_id'
         ])->cache();
     }

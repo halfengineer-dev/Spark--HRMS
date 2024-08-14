@@ -28,7 +28,7 @@ use yii\helpers\Html;
          <?php echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '',"disabled" => "disabled"]) ?>
    <?php
 
-echo $form->field($model, 'skill_id')->widget(Select2::classname(), [
+echo $form->field($model, 'skill_id')->widget(Select2::class, [
     'data' => \app\modules\pms\models\SkillProject::getSkillOptions($_GET['id']),
     'options' => [
         'placeholder' => 'Select skill ...'

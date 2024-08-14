@@ -258,7 +258,7 @@ class Issue extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Request::className(),
+                'targetClass' => Request::class,
                 'targetAttribute' => [
                     'test_request_id' => 'id'
                 ]
@@ -269,7 +269,7 @@ class Issue extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -333,7 +333,7 @@ class Issue extends \app\components\TActiveRecord
      */
     public function getTestRequest()
     {
-        return $this->hasOne(Request::className(), [
+        return $this->hasOne(Request::class, [
             'id' => 'test_request_id'
         ]);
     }
@@ -356,7 +356,7 @@ class Issue extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }

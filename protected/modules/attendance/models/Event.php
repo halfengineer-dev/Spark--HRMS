@@ -70,7 +70,7 @@ class Event extends \app\components\TActiveRecord
 
     public function getMachineEvent()
     {
-        return $this->hasOne(Machine::className(), [
+        return $this->hasOne(Machine::class, [
             'id' => 'machine_event_id'
         ])->cache();
     }
@@ -180,7 +180,7 @@ class Event extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'user_id' => 'id'
                 ]
@@ -227,7 +227,7 @@ class Event extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
@@ -247,7 +247,7 @@ class Event extends \app\components\TActiveRecord
      */
     public function getUser()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'user_id'
         ])->cache();
     }

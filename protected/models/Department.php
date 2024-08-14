@@ -211,7 +211,7 @@ class Department extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'manager_id' => 'id'
                 ]
@@ -270,7 +270,7 @@ class Department extends \app\components\TActiveRecord
      */
     public function getManager()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'manager_id'
         ])->cache();
     }
@@ -292,7 +292,7 @@ class Department extends \app\components\TActiveRecord
      */
     public function getTrainingSessions()
     {
-        return $this->hasMany(TrainingSession::className(), [
+        return $this->hasMany(TrainingSession::class, [
             'department_id' => 'id'
         ]);
     }

@@ -162,7 +162,7 @@ class AwardType extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -213,7 +213,7 @@ class AwardType extends \app\components\TActiveRecord
      */
     public function getAwards()
     {
-        return $this->hasMany(Award::className(), [
+        return $this->hasMany(Award::class, [
             'type_id' => 'id'
         ]);
     }
@@ -224,7 +224,7 @@ class AwardType extends \app\components\TActiveRecord
      */
     public function getAwardNominees()
     {
-        return $this->hasMany(AwardNominee::className(), [
+        return $this->hasMany(AwardNominee::class, [
             'award_type_id' => 'id'
         ]);
     }
@@ -235,7 +235,7 @@ class AwardType extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }

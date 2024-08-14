@@ -42,7 +42,7 @@ class LoginHistory extends \app\components\TActiveRecord
      */
     public function getUser()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'user_id'
         ])->cache();
     }

@@ -42,7 +42,7 @@ echo $form->errorSummary($model);
 
 			<div class="col-md-6">
             <?php
-            echo $form->field($model, 'start_time')->widget(\kartik\datetime\DateTimePicker::classname(), [
+            echo $form->field($model, 'start_time')->widget(\kartik\datetime\DateTimePicker::class, [
                 'options' => [
                     'placeholder' => 'Enter Start time ...',
                     'readOnly' => true
@@ -59,7 +59,7 @@ echo $form->errorSummary($model);
             ?>
                 <?php
 
-                            echo $form->field($model, 'end_time')->widget(\kartik\datetime\DateTimePicker::classname(), [
+                            echo $form->field($model, 'end_time')->widget(\kartik\datetime\DateTimePicker::class, [
                                 'options' => [
                                     'placeholder' => 'Enter End time ...',
                                     'readOnly' => true

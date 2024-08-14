@@ -111,7 +111,7 @@ class SkillProject extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Project::className(),
+                'targetClass' => Project::class,
                 'targetAttribute' => [
                     'project_id' => 'id'
                 ]
@@ -123,7 +123,7 @@ class SkillProject extends \app\components\TActiveRecord
          * ],
          * 'exist',
          * 'skipOnError' => true,
-         * 'targetClass' => SkillProject::className(),
+         * 'targetClass' => SkillProject::class,
          * 'targetAttribute' => [
          * 'skill_id' => 'id'
          * ]
@@ -153,14 +153,14 @@ class SkillProject extends \app\components\TActiveRecord
      */
     public function getProject()
     {
-        return $this->hasOne(Project::className(), [
+        return $this->hasOne(Project::class, [
             'id' => 'project_id'
         ]);
     }
 
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -171,7 +171,7 @@ class SkillProject extends \app\components\TActiveRecord
      */
     public function getSkill()
     {
-        return $this->hasOne(Skill::className(), [
+        return $this->hasOne(Skill::class, [
             'id' => 'skill_id'
         ]);
     }

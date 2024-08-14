@@ -48,7 +48,7 @@ $form = TActiveForm::begin([
          <?php echo $form->field($model, 'check_file')->fileInput()  ?>
           <?php
 
-echo $form->field($model, 'vendor_id')->widget(Select2::classname(), [
+echo $form->field($model, 'vendor_id')->widget(Select2::class, [
             'data' => $model->getVendorOptions(),
             'options' => [
                 'placeholder' => '---SELECT---'

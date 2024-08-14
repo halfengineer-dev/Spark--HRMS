@@ -33,7 +33,7 @@ echo $form->errorSummary($model);
 		 <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 	 <?php
 
-echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::className(), [
+echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::class, [
     'options' => [
         'rows' => 6
     ],

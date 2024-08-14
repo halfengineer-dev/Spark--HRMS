@@ -175,7 +175,7 @@ class PollUser extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -186,7 +186,7 @@ class PollUser extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Post::className(),
+                'targetClass' => Post::class,
                 'targetAttribute' => [
                     'poll_id' => 'id'
                 ]
@@ -197,7 +197,7 @@ class PollUser extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'user_id' => 'id'
                 ]
@@ -242,7 +242,7 @@ class PollUser extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -253,7 +253,7 @@ class PollUser extends \app\components\TActiveRecord
      */
     public function getPoll()
     {
-        return $this->hasOne(Post::className(), [
+        return $this->hasOne(Post::class, [
             'id' => 'poll_id'
         ]);
     }
@@ -264,7 +264,7 @@ class PollUser extends \app\components\TActiveRecord
      */
     public function getUser()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'user_id'
         ]);
     }

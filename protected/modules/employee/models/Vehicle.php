@@ -129,7 +129,7 @@ class Vehicle extends \app\components\TActiveRecord
 
     public function getCompanies()
     {
-        return $this->hasOne(Company::className(), [
+        return $this->hasOne(Company::class, [
             'id' => 'company_id'
         ]);
     }
@@ -210,7 +210,7 @@ class Vehicle extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Company::className(),
+                'targetClass' => Company::class,
                 'targetAttribute' => [
                     'company_id' => 'id'
                 ]
@@ -235,7 +235,7 @@ class Vehicle extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -246,7 +246,7 @@ class Vehicle extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'user_id' => 'id'
                 ]
@@ -302,7 +302,7 @@ class Vehicle extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -313,14 +313,14 @@ class Vehicle extends \app\components\TActiveRecord
      */
     public function getUser()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'user_id'
         ])->cache();
     }
 
     public function getUserDetail()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'user_id'
         ]);
     }

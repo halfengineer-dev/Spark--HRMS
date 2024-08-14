@@ -133,7 +133,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
 
     public function getCompany()
     {
-        return $this->hasOne(Company::className(), [
+        return $this->hasOne(Company::class, [
             'id' => 'company_id'
         ]);
     }
@@ -202,7 +202,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
                 [
                     'phone'
                 ],
-                PhoneInputValidator::className()
+                PhoneInputValidator::class
             ],
             [
                 [
@@ -241,7 +241,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -320,7 +320,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
      */
     public function getAgreements()
     {
-        return $this->hasMany(Agreement::className(), [
+        return $this->hasMany(Agreement::class, [
             'client_id' => 'id'
         ]);
     }
@@ -331,7 +331,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
@@ -342,7 +342,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
      */
     public function getInvoices()
     {
-        return $this->hasMany(Invoice::className(), [
+        return $this->hasMany(Invoice::class, [
             'client_id' => 'id'
         ])->cache();
     }
@@ -932,7 +932,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
      */
     public function getInboxEmails()
     {
-        return $this->hasMany(Email::className(), [
+        return $this->hasMany(Email::class, [
             'from' => 'email'
         ])->onCondition([
             'from' => 'alternate_email'
@@ -1052,7 +1052,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
 
     public function getMessages()
     {
-        return $this->hasMany(Message::className(), [
+        return $this->hasMany(Message::class, [
             'to_mobile' => 'phone'
         ]);
     }

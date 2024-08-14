@@ -156,7 +156,7 @@ class Skill extends \app\components\TActiveRecord
             // ],
             // 'exist',
             // 'skipOnError' => true,
-            // 'targetClass' => Profile::className(),
+            // 'targetClass' => Profile::class,
             // 'targetAttribute' => [
             // 'employee_id' => 'id'
             // ]
@@ -168,7 +168,7 @@ class Skill extends \app\components\TActiveRecord
          * ],
          * 'exist',
          * 'skipOnError' => true,
-         * 'targetClass' => Skill::className(),
+         * 'targetClass' => Skill::class,
          * 'targetAttribute' => [
          * 'skill_id' => 'id'
          * ]
@@ -199,7 +199,7 @@ class Skill extends \app\components\TActiveRecord
      */
     public function getEmployee()
     {
-        return $this->hasOne(Profile::className(), [
+        return $this->hasOne(Profile::class, [
             'id' => 'employee_id'
         ]);
     }
@@ -210,7 +210,7 @@ class Skill extends \app\components\TActiveRecord
      */
     public function getSkill()
     {
-        return $this->hasOne(SkillModel::className(), [
+        return $this->hasOne(SkillModel::class, [
             'id' => 'skill_id'
         ])->cache();
     }
@@ -257,7 +257,7 @@ class Skill extends \app\components\TActiveRecord
 
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }

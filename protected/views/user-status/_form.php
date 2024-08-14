@@ -32,7 +32,7 @@ use yii\helpers\Html;
 
 	<div class="col-md-4">
 		  <?php
-    echo $form->field($model, 'work_time')->widget(TimePicker::className(), [
+    echo $form->field($model, 'work_time')->widget(TimePicker::class, [
         'disabled' => true,
         'pluginOptions' => [
             'format' => 'yyyy-mm-dd',
@@ -47,7 +47,7 @@ use yii\helpers\Html;
 </div>
 	<div class="col-md-4">
 		<?php
-echo $form->field($model, 'extra_time')->widget(TimePicker::className(), [
+echo $form->field($model, 'extra_time')->widget(TimePicker::class, [
     'pluginOptions' => [
         'format' => 'yyyy-mm-dd',
         'todayHighlight' => true,

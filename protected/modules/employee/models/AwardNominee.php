@@ -293,7 +293,7 @@ class AwardNominee extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => AwardType::className(),
+                'targetClass' => AwardType::class,
                 'targetAttribute' => [
                     'award_type_id' => 'id'
                 ]
@@ -304,7 +304,7 @@ class AwardNominee extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -315,7 +315,7 @@ class AwardNominee extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Profile::className(),
+                'targetClass' => Profile::class,
                 'targetAttribute' => [
                     'employee_id' => 'id'
                 ]
@@ -326,7 +326,7 @@ class AwardNominee extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => AwardEvent::className(),
+                'targetClass' => AwardEvent::class,
                 'targetAttribute' => [
                     'event_id' => 'id'
                 ]
@@ -337,7 +337,7 @@ class AwardNominee extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Profile::className(),
+                'targetClass' => Profile::class,
                 'targetAttribute' => [
                     'recommended_by_id' => 'id'
                 ]
@@ -411,7 +411,7 @@ class AwardNominee extends \app\components\TActiveRecord
      */
     public function getAwardType()
     {
-        return $this->hasOne(AwardType::className(), [
+        return $this->hasOne(AwardType::class, [
             'id' => 'award_type_id'
         ]);
     }
@@ -422,7 +422,7 @@ class AwardNominee extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -433,7 +433,7 @@ class AwardNominee extends \app\components\TActiveRecord
      */
     public function getEmployee()
     {
-        return $this->hasOne(Profile::className(), [
+        return $this->hasOne(Profile::class, [
             'id' => 'employee_id'
         ]);
     }
@@ -444,7 +444,7 @@ class AwardNominee extends \app\components\TActiveRecord
      */
     public function getEvent()
     {
-        return $this->hasOne(AwardEvent::className(), [
+        return $this->hasOne(AwardEvent::class, [
             'id' => 'event_id'
         ]);
     }
@@ -455,7 +455,7 @@ class AwardNominee extends \app\components\TActiveRecord
      */
     public function getRecommendedBy()
     {
-        return $this->hasOne(Profile::className(), [
+        return $this->hasOne(Profile::class, [
             'id' => 'recommended_by_id'
         ]);
     }

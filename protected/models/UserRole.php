@@ -184,7 +184,7 @@ class UserRole extends \app\components\TActiveRecord
 
     public function getUsers()
     {
-        return $this->hasMany(User::className(), [
+        return $this->hasMany(User::class, [
             'role_id' => 'id'
         ]);
     }

@@ -233,7 +233,7 @@ class Gift extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
@@ -244,7 +244,7 @@ class Gift extends \app\components\TActiveRecord
      */
     public function getGiftType()
     {
-        return $this->hasOne(GiftType::className(), [
+        return $this->hasOne(GiftType::class, [
             'id' => 'type_id'
         ])->cache();
     }
@@ -255,7 +255,7 @@ class Gift extends \app\components\TActiveRecord
      */
     public function getEmployee()
     {
-        return $this->hasOne(Profile::className(), [
+        return $this->hasOne(Profile::class, [
             'id' => 'employee_id'
         ])->cache();
     }

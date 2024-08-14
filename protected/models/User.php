@@ -211,7 +211,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getRole()
     {
-        return $this->hasOne(UserRole::className(), [
+        return $this->hasOne(UserRole::class, [
             'id' => 'role_id'
         ])->cache();
     }
@@ -225,7 +225,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getDepartment()
     {
-        return $this->hasOne(Department::className(), [
+        return $this->hasOne(Department::class, [
             'id' => 'type_id'
         ])->cache();
     }
@@ -428,14 +428,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getTasks()
     {
-        return $this->hasMany(PmsTask::className(), [
+        return $this->hasMany(PmsTask::class, [
             'assign_to_id' => 'id'
         ])->cache(100);
     }
 
     public function getBugs()
     {
-        return $this->hasMany(PmsTask::className(), [
+        return $this->hasMany(PmsTask::class, [
             'responsible_user_id' => 'id'
         ])->cache(100);
     }
@@ -474,7 +474,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getRequests()
     {
-        return $this->hasMany(QaRequest::className(), [
+        return $this->hasMany(QaRequest::class, [
             'assign_to_id' => 'id'
         ]);
     }
@@ -502,7 +502,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getTicket()
     {
-        return $this->hasMany(Ticket::className(), [
+        return $this->hasMany(Ticket::class, [
             'assign_to_id' => 'id'
         ]);
     }
@@ -544,7 +544,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getProjectsManaged()
     {
-        return $this->hasMany(Project::className(), [
+        return $this->hasMany(Project::class, [
             'manager_id' => 'id'
         ])->andWhere([
             'not in',
@@ -558,7 +558,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getProjectsManagedActive()
     {
-        return $this->hasMany(Project::className(), [
+        return $this->hasMany(Project::class, [
             'manager_id' => 'id'
         ])->andWhere([
             'in',
@@ -1650,7 +1650,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getSkills()
     {
-        return $this->hasMany(Skill::className(), [
+        return $this->hasMany(Skill::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -1669,7 +1669,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getMyFeeds()
     {
-        return $this->hasMany(Feed::className(), [
+        return $this->hasMany(Feed::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -1680,7 +1680,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getAssignedDevices()
     {
-        return $this->hasMany(Log::className(), [
+        return $this->hasMany(Log::class, [
             'user_id' => 'id'
         ]);
     }
@@ -1877,35 +1877,35 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getProfile()
     {
-        return $this->hasOne(Profile::className(), [
+        return $this->hasOne(Profile::class, [
             'id' => 'id'
         ]);
     }
 
     public function getEmployeePackages()
     {
-        return $this->hasOne(Package::className(), [
+        return $this->hasOne(Package::class, [
             'employee_id' => 'id'
         ]);
     }
 
     public function getEmployee()
     {
-        return $this->hasOne(Profile::className(), [
+        return $this->hasOne(Profile::class, [
             'id' => 'id'
         ]);
     }
 
     public function getAccessCards()
     {
-        return $this->hasOne(AccessCard::className(), [
+        return $this->hasOne(AccessCard::class, [
             'user_id' => 'id'
         ]);
     }
 
     public function getTeam()
     {
-        return $this->hasMany(PmsTeam::className(), [
+        return $this->hasMany(PmsTeam::class, [
             'user_id' => 'id'
         ]);
     }
@@ -1990,7 +1990,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getMyTests()
     {
-        return $this->hasMany(QaRequest::className(), [
+        return $this->hasMany(QaRequest::class, [
             'assign_to_id' => 'id'
         ])->andOnCondition([
             '>',
@@ -2055,7 +2055,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getTodayTimersQuery()
     {
-        return $this->hasOne(PmsTimer::className(), [
+        return $this->hasOne(PmsTimer::class, [
             'created_by_id' => 'id'
         ])->andOnCondition([
             'state_id' => PmsTimer::STATE_START,
@@ -2069,7 +2069,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getTodayQaTimersQuery()
     {
-        return $this->hasOne(QaTimer::className(), [
+        return $this->hasOne(QaTimer::class, [
             'created_by_id' => 'id'
         ])->andOnCondition([
             'state_id' => QaTimer::STATE_START,
@@ -2830,7 +2830,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getUserStatuses()
     {
-        return $this->hasMany(UserStatus::className(), [
+        return $this->hasMany(UserStatus::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -2844,14 +2844,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getAttendanceRecords()
     {
-        return $this->hasMany(AttendanceRecord::className(), [
+        return $this->hasMany(AttendanceRecord::class, [
             'created_by_id' => 'id'
         ]);
     }
 
     public function getAttendanceRecordsUser()
     {
-        return $this->hasMany(AttendanceRecord::className(), [
+        return $this->hasMany(AttendanceRecord::class, [
             'user_id' => 'id'
         ])
             ->onCondition([
@@ -2864,28 +2864,28 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getAttendanceLeaveRequests()
     {
-        return $this->hasMany(AttendanceLeaveRequest::className(), [
+        return $this->hasMany(AttendanceLeaveRequest::class, [
             'created_by_id' => 'id'
         ]);
     }
 
     public function getHelpdeskTickets()
     {
-        return $this->hasMany(HelpdeskTicket::className(), [
+        return $this->hasMany(HelpdeskTicket::class, [
             'created_by_id' => 'id'
         ]);
     }
 
     public function getWikiDocuments()
     {
-        return $this->hasMany(WikiDocument::className(), [
+        return $this->hasMany(WikiDocument::class, [
             'created_by_id' => 'id'
         ]);
     }
 
     public function getUserFiles()
     {
-        return $this->hasMany(UserFiles::className(), [
+        return $this->hasMany(UserFiles::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3003,7 +3003,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getReviewFeedbacks()
     {
-        return $this->hasMany(ReviewFeedback::className(), [
+        return $this->hasMany(ReviewFeedback::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3035,7 +3035,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getReviewGoals()
     {
-        return $this->hasMany(ReviewGoal::className(), [
+        return $this->hasMany(ReviewGoal::class, [
             'user_id' => 'id'
         ]);
     }
@@ -3046,7 +3046,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getManagedReviewGoals()
     {
-        return $this->hasMany(ReviewGoal::className(), [
+        return $this->hasMany(ReviewGoal::class, [
             'manager_id' => 'id'
         ]);
     }
@@ -3057,7 +3057,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getManagedDepartment()
     {
-        return $this->hasOne(Department::className(), [
+        return $this->hasOne(Department::class, [
             'manager_id' => 'id'
         ])->cache();
     }
@@ -3097,7 +3097,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getMyReviewGoals()
     {
-        return $this->hasMany(ReviewGoal::className(), [
+        return $this->hasMany(ReviewGoal::class, [
             'user_id' => 'id'
         ]);
     }
@@ -3108,7 +3108,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getReviewMies()
     {
-        return $this->hasMany(ReviewMy::className(), [
+        return $this->hasMany(ReviewMy::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3119,7 +3119,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsAgreements()
     {
-        return $this->hasMany(PmsAgreement::className(), [
+        return $this->hasMany(PmsAgreement::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3130,7 +3130,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsClients()
     {
-        return $this->hasMany(PmsClient::className(), [
+        return $this->hasMany(PmsClient::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3141,7 +3141,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsClientFeedbacks()
     {
-        return $this->hasMany(PmsClientFeedback::className(), [
+        return $this->hasMany(PmsClientFeedback::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3152,7 +3152,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsClientStatuses()
     {
-        return $this->hasMany(PmsClientStatus::className(), [
+        return $this->hasMany(PmsClientStatus::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3163,7 +3163,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsInvoices()
     {
-        return $this->hasMany(PmsInvoice::className(), [
+        return $this->hasMany(PmsInvoice::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3174,7 +3174,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsMilestones()
     {
-        return $this->hasMany(PmsMilestone::className(), [
+        return $this->hasMany(PmsMilestone::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3185,7 +3185,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsPlatforms()
     {
-        return $this->hasMany(PmsPlatform::className(), [
+        return $this->hasMany(PmsPlatform::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3205,7 +3205,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getUserGoals()
     {
-        return $this->hasOne(TargetGoal::className(), [
+        return $this->hasOne(TargetGoal::class, [
             'user_id' => 'id'
         ]);
     }
@@ -3216,7 +3216,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsProjectPlatforms()
     {
-        return $this->hasMany(PmsProjectPlatform::className(), [
+        return $this->hasMany(PmsProjectPlatform::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3227,7 +3227,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsProjectStatuses()
     {
-        return $this->hasMany(PmsProjectStatus::className(), [
+        return $this->hasMany(PmsProjectStatus::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3273,7 +3273,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsProjectTypes()
     {
-        return $this->hasMany(PmsProjectType::className(), [
+        return $this->hasMany(PmsProjectType::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3284,7 +3284,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsReleaseSheetItems()
     {
-        return $this->hasMany(PmsReleaseSheetItem::className(), [
+        return $this->hasMany(PmsReleaseSheetItem::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3295,7 +3295,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsTasksCreated()
     {
-        return $this->hasMany(PmsTask::className(), [
+        return $this->hasMany(PmsTask::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3306,7 +3306,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsTaskTypes()
     {
-        return $this->hasMany(PmsTaskType::className(), [
+        return $this->hasMany(PmsTaskType::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3317,7 +3317,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsTeams()
     {
-        return $this->hasMany(PmsTeam::className(), [
+        return $this->hasMany(PmsTeam::class, [
             'user_id' => 'id'
         ]);
     }
@@ -3328,7 +3328,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getPmsTimers()
     {
-        return $this->hasMany(PmsTimer::className(), [
+        return $this->hasMany(PmsTimer::class, [
             'created_by_id' => 'id'
         ]);
     }
@@ -3339,7 +3339,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getHrisWfhRequests()
     {
-        return $this->hasMany(HrisWfhRequest::className(), [
+        return $this->hasMany(HrisWfhRequest::class, [
             'user_id' => 'id'
         ]);
     }
@@ -3350,7 +3350,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public function getVaccinations()
     {
-        return $this->hasMany(VaccinationRecord::className(), [
+        return $this->hasMany(VaccinationRecord::class, [
             'user_id' => 'id'
         ]);
     }
@@ -3503,14 +3503,14 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getGitCommits()
     {
-        return $this->hasMany(GitCommit::className(), [
+        return $this->hasMany(GitCommit::class, [
             'created_by_id' => 'id'
         ]);
     }
 
     public function getGitMerges()
     {
-        return $this->hasMany(GitMerge::className(), [
+        return $this->hasMany(GitMerge::class, [
             'created_by_id' => 'id'
         ]);
     }

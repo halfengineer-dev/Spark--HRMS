@@ -110,7 +110,7 @@ class TaskLink extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Task::className(),
+                'targetClass' => Task::class,
                 'targetAttribute' => [
                     'link_task_id' => 'id'
                 ]
@@ -121,7 +121,7 @@ class TaskLink extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Task::className(),
+                'targetClass' => Task::class,
                 'targetAttribute' => [
                     'task_id' => 'id'
                 ]
@@ -157,7 +157,7 @@ class TaskLink extends \app\components\TActiveRecord
      */
     public function getLinkTask()
     {
-        return $this->hasOne(Task::className(), [
+        return $this->hasOne(Task::class, [
             'id' => 'link_task_id'
         ]);
     }
@@ -168,7 +168,7 @@ class TaskLink extends \app\components\TActiveRecord
      */
     public function getTask()
     {
-        return $this->hasOne(Task::className(), [
+        return $this->hasOne(Task::class, [
             'id' => 'task_id'
         ]);
     }

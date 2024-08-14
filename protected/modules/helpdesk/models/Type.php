@@ -52,7 +52,7 @@ class Type extends \app\components\TActiveRecord
 
     public function getType()
     {
-        return $this->hasOne(Department::className(), [
+        return $this->hasOne(Department::class, [
             'id' => 'type_id'
         ]);
     }
@@ -170,7 +170,7 @@ class Type extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -181,7 +181,7 @@ class Type extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'manager_id' => 'id'
                 ]
@@ -233,7 +233,7 @@ class Type extends \app\components\TActiveRecord
      */
     public function getTickets()
     {
-        return $this->hasMany(Ticket::className(), [
+        return $this->hasMany(Ticket::class, [
             'helpdesk_id' => 'id'
         ]);
     }
@@ -244,7 +244,7 @@ class Type extends \app\components\TActiveRecord
      */
     public function getTicketTypes()
     {
-        return $this->hasMany(TicketType::className(), [
+        return $this->hasMany(TicketType::class, [
             'type_id' => 'id'
         ]);
     }
@@ -255,7 +255,7 @@ class Type extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -266,7 +266,7 @@ class Type extends \app\components\TActiveRecord
      */
     public function getManager()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'manager_id'
         ]);
     }

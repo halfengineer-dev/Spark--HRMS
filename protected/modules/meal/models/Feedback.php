@@ -176,7 +176,7 @@ class Feedback extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -187,7 +187,7 @@ class Feedback extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Record::className(),
+                'targetClass' => Record::class,
                 'targetAttribute' => [
                     'record_id' => 'id'
                 ]
@@ -237,7 +237,7 @@ class Feedback extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
@@ -248,7 +248,7 @@ class Feedback extends \app\components\TActiveRecord
      */
     public function getRecord()
     {
-        return $this->hasOne(Record::className(), [
+        return $this->hasOne(Record::class, [
             'id' => 'record_id'
         ])->cache();
     }

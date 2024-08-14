@@ -38,7 +38,7 @@ use yii\helpers\Html;
                 <?php
 
 if (! $model->isNewRecord)
-    echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::className(), [
+    echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::class, [
         'options' => [
             'rows' => 6
         ],

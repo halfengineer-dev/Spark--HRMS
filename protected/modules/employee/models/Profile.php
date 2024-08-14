@@ -196,14 +196,14 @@ class Profile extends \app\components\TActiveRecord
 
     public function getRoasters()
     {
-        return $this->hasMany(Roaster::className(), [
+        return $this->hasMany(Roaster::class, [
             'user_id' => 'id'
         ]);
     }
 
     public function getAccessCard()
     {
-        return $this->hasMany(AccessCard::className(), [
+        return $this->hasMany(AccessCard::class, [
             'user_id' => 'id'
         ])->cache(10);
     }
@@ -415,7 +415,7 @@ class Profile extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Company::className(),
+                'targetClass' => Company::class,
                 'targetAttribute' => [
                     'company_id' => 'id'
                 ]
@@ -426,7 +426,7 @@ class Profile extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -437,7 +437,7 @@ class Profile extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Designation::className(),
+                'targetClass' => Designation::class,
                 'targetAttribute' => [
                     'designation_id' => 'id'
                 ]
@@ -532,7 +532,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getAddresses()
     {
-        return $this->hasMany(Address::className(), [
+        return $this->hasMany(Address::class, [
             'employee_id' => 'id'
         ])->cache(300);
     }
@@ -543,7 +543,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getAttributes0()
     {
-        return $this->hasMany(Attributes::className(), [
+        return $this->hasMany(Attributes::class, [
             'employee_id' => 'id'
         ])->cache(60);
     }
@@ -554,7 +554,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getAwardNominees()
     {
-        return $this->hasMany(AwardNominee::className(), [
+        return $this->hasMany(AwardNominee::class, [
             'employee_id' => 'id'
         ])->cache(60);
     }
@@ -565,7 +565,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getAwardNominees0()
     {
-        return $this->hasMany(AwardNominee::className(), [
+        return $this->hasMany(AwardNominee::class, [
             'recommended_by_id' => 'id'
         ])->cache(60);
     }
@@ -576,7 +576,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getAwards()
     {
-        return $this->hasMany(Award::className(), [
+        return $this->hasMany(Award::class, [
             'employee_id' => 'id'
         ])->cache(60);
     }
@@ -587,7 +587,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getGifts()
     {
-        return $this->hasMany(Gift::className(), [
+        return $this->hasMany(Gift::class, [
             'employee_id' => 'id'
         ])->cache(60);
     }
@@ -598,7 +598,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getClaims()
     {
-        return $this->hasMany(Claim::className(), [
+        return $this->hasMany(Claim::class, [
             'user_id' => 'id'
         ]);
     }
@@ -609,7 +609,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getFines()
     {
-        return $this->hasMany(Fine::className(), [
+        return $this->hasMany(Fine::class, [
             'user_id' => 'id'
         ]);
     }
@@ -636,7 +636,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getBanks()
     {
-        return $this->hasMany(Bank::className(), [
+        return $this->hasMany(Bank::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -652,7 +652,7 @@ class Profile extends \app\components\TActiveRecord
 
     public function getActiveBond()
     {
-        return $this->hasMany(Bond::className(), [
+        return $this->hasMany(Bond::class, [
             'employee_id' => 'id'
         ])
             ->cache()
@@ -668,7 +668,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getBonds()
     {
-        return $this->hasMany(Bond::className(), [
+        return $this->hasMany(Bond::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -679,7 +679,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getCompany()
     {
-        return $this->hasOne(Company::className(), [
+        return $this->hasOne(Company::class, [
             'id' => 'company_id'
         ])->cache();
     }
@@ -690,7 +690,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
@@ -701,7 +701,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getDesignation()
     {
-        return $this->hasOne(Designation::className(), [
+        return $this->hasOne(Designation::class, [
             'id' => 'designation_id'
         ])->cache();
     }
@@ -712,7 +712,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getDocuments()
     {
-        return $this->hasMany(Document::className(), [
+        return $this->hasMany(Document::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -723,7 +723,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getEducations()
     {
-        return $this->hasMany(Education::className(), [
+        return $this->hasMany(Education::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -734,7 +734,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getFamilies()
     {
-        return $this->hasMany(Family::className(), [
+        return $this->hasMany(Family::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -745,7 +745,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getFitnesses()
     {
-        return $this->hasMany(Fitness::className(), [
+        return $this->hasMany(Fitness::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -756,7 +756,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getBonus()
     {
-        return $this->hasMany(Bonus::className(), [
+        return $this->hasMany(Bonus::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -767,7 +767,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getHealthCards()
     {
-        return $this->hasMany(HealthCard::className(), [
+        return $this->hasMany(HealthCard::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -793,7 +793,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getIdentity()
     {
-        return $this->hasOne(Identity::className(), [
+        return $this->hasOne(Identity::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -804,7 +804,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getInvestments()
     {
-        return $this->hasMany(Investment::className(), [
+        return $this->hasMany(Investment::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -824,7 +824,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getPackages()
     {
-        return $this->hasMany(Package::className(), [
+        return $this->hasMany(Package::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -847,7 +847,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getReferences()
     {
-        return $this->hasMany(Reference::className(), [
+        return $this->hasMany(Reference::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -858,7 +858,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getRelieves()
     {
-        return $this->hasMany(Relieve::className(), [
+        return $this->hasMany(Relieve::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -901,7 +901,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getSkills()
     {
-        return $this->hasMany(Skill::className(), [
+        return $this->hasMany(Skill::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -951,7 +951,7 @@ class Profile extends \app\components\TActiveRecord
 
     public function getUser()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'id'
         ]);
     }
@@ -962,7 +962,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getWarnings()
     {
-        return $this->hasMany(Warning::className(), [
+        return $this->hasMany(Warning::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -973,7 +973,7 @@ class Profile extends \app\components\TActiveRecord
      */
     public function getWorkHistories()
     {
-        return $this->hasMany(WorkHistory::className(), [
+        return $this->hasMany(WorkHistory::class, [
             'employee_id' => 'id'
         ]);
     }
@@ -1026,7 +1026,7 @@ class Profile extends \app\components\TActiveRecord
 
     public function getProfileImage()
     {
-        return $this->hasOne(File::className(), [
+        return $this->hasOne(File::class, [
             'id' => 'profile_image'
         ]);
     }
@@ -1050,7 +1050,7 @@ class Profile extends \app\components\TActiveRecord
 
     public function getGratuity()
     {
-        return $this->hasMany(Gratuity::className(), [
+        return $this->hasMany(Gratuity::class, [
             'employee_id' => 'id'
         ]);
     }

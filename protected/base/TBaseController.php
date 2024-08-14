@@ -87,9 +87,9 @@ abstract class TBaseController extends Controller
         if ($access) {
             $this->detachBehavior('access');
             $this->attachBehavior('access', [
-                'class' => AccessControl::className(),
+                'class' => AccessControl::class,
                 'ruleConfig' => [
-                    'class' => AccessRule::className()
+                    'class' => AccessRule::class
                 ],
                 'rules' => $access
             ]);

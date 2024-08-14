@@ -71,7 +71,7 @@ if (User::hasDepartment('HR') || User::hasDepartment('IT')) {
 	 		
  <?php
 if (User::hasDepartment('HR') || User::hasDepartment('IT')) {
-    echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+    echo $form->field($model, 'estimated_time')->widget(TimePicker::class, [
         'options' => [
             'placeholder' => 'Enter estimated time...'
         ],

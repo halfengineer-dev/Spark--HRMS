@@ -223,7 +223,7 @@ class Milestone extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -234,7 +234,7 @@ class Milestone extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Currency::className(),
+                'targetClass' => Currency::class,
                 'targetAttribute' => [
                     'currency_type_id' => 'id'
                 ]
@@ -245,7 +245,7 @@ class Milestone extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Project::className(),
+                'targetClass' => Project::class,
                 'targetAttribute' => [
                     'project_id' => 'id'
                 ]
@@ -308,7 +308,7 @@ class Milestone extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
@@ -324,7 +324,7 @@ class Milestone extends \app\components\TActiveRecord
      */
     public function getCurrency()
     {
-        return $this->hasOne(Currency::className(), [
+        return $this->hasOne(Currency::class, [
             'id' => 'currency_type_id'
         ])->cache();
     }
@@ -335,7 +335,7 @@ class Milestone extends \app\components\TActiveRecord
      */
     public function getTasks()
     {
-        return $this->hasMany(Task::className(), [
+        return $this->hasMany(Task::class, [
             'milestone_id' => 'id'
         ]);
     }
@@ -346,7 +346,7 @@ class Milestone extends \app\components\TActiveRecord
      */
     public function getInvoices()
     {
-        return $this->hasMany(Invoice::className(), [
+        return $this->hasMany(Invoice::class, [
             'milestone_id' => 'id'
         ]);
     }
@@ -357,7 +357,7 @@ class Milestone extends \app\components\TActiveRecord
      */
     public function getProject()
     {
-        return $this->hasOne(Project::className(), [
+        return $this->hasOne(Project::class, [
             'id' => 'project_id'
         ])->cache(60);
     }
@@ -875,7 +875,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public function getMilestones()
     {
-        return $this->hasMany(self::className(), [
+        return $this->hasMany(self::class, [
             'project_id' => 'project_id'
         ]);
     }

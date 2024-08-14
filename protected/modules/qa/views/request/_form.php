@@ -32,7 +32,7 @@ use yii\helpers\Html;
 
  <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
 	 		<?php
-    echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
+    echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::class, [
         'options' => [
             'rows' => 6
         ],
@@ -86,7 +86,7 @@ use yii\helpers\Html;
 	  <?php //echo $form->field($model, 'project_id')->dropDownList($model->getProjectOptions(), ['prompt' => '', 'disabled' => true]) ?>
 	 
          <?php
-        echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+        echo $form->field($model, 'estimated_time')->widget(TimePicker::class, [
             'options' => [
                 'placeholder' => 'Enter estimated time...'
             ],

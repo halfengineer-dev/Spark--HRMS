@@ -175,7 +175,7 @@ class PostUser extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Post::className(),
+                'targetClass' => Post::class,
                 'targetAttribute' => [
                     'announcement_id' => 'id'
                 ]
@@ -186,7 +186,7 @@ class PostUser extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -197,7 +197,7 @@ class PostUser extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Department::className(),
+                'targetClass' => Department::class,
                 'targetAttribute' => [
                     'department_id' => 'id'
                 ]
@@ -208,7 +208,7 @@ class PostUser extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'user_id' => 'id'
                 ]
@@ -254,7 +254,7 @@ class PostUser extends \app\components\TActiveRecord
      */
     public function getAnnouncement()
     {
-        return $this->hasOne(Post::className(), [
+        return $this->hasOne(Post::class, [
             'id' => 'announcement_id'
         ]);
     }
@@ -265,7 +265,7 @@ class PostUser extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -276,7 +276,7 @@ class PostUser extends \app\components\TActiveRecord
      */
     public function getDepartment()
     {
-        return $this->hasOne(Department::className(), [
+        return $this->hasOne(Department::class, [
             'id' => 'department_id'
         ]);
     }
@@ -287,7 +287,7 @@ class PostUser extends \app\components\TActiveRecord
      */
     public function getUser()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'user_id'
         ]);
     }

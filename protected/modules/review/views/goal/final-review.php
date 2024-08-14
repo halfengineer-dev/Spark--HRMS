@@ -47,7 +47,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Final Review');
     ?>
     <div class="col-md-6">
       <?php
-    echo $form->field($model,'final_rating')->widget(RangeInput::classname(), [
+    echo $form->field($model,'final_rating')->widget(RangeInput::class, [
         'options' => [
             'placeholder' => '(0 - 10)'
         ],

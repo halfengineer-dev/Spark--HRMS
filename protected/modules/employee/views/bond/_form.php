@@ -61,7 +61,7 @@ echo $form->errorSummary($model);
     if (! $model->isNewRecord){ ?> 
      <div class="col-md-10">
      <?php 
-    echo $form->field($model, 'terms')->widget(app\components\TRichTextEditor::className(), [
+    echo $form->field($model, 'terms')->widget(app\components\TRichTextEditor::class, [
         'options' => [
             'rows' => 6
         ],

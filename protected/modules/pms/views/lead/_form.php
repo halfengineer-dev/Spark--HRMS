@@ -28,7 +28,7 @@ echo $form->field($model, 'title')->textInput([
     'maxlength' => 128
 ])?>
                               <?php
-                            echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
+                            echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::class, [
                                 'options' => [
                                     'rows' => 6
                                 ],

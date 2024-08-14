@@ -31,9 +31,9 @@ class MeetingController extends TController
     {
         return [
             'access' => [
-                'class' => \app\components\filters\AccessControl::className(),
+                'class' => \app\components\filters\AccessControl::class,
                 'ruleConfig' => [
-                    'class' => \app\components\filters\AccessRule::className()
+                    'class' => \app\components\filters\AccessRule::class
                 ],
                 'rules' => [
                     [

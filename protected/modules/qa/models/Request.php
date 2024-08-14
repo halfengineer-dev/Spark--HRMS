@@ -75,7 +75,7 @@ class Request extends \app\components\TActiveRecord
 
     public function getPlatform()
     {
-        return $this->hasOne(Platform::className(), [
+        return $this->hasOne(Platform::class, [
             'id' => 'platform_id'
         ]);
     }
@@ -87,7 +87,7 @@ class Request extends \app\components\TActiveRecord
 
     public function getProject()
     {
-        return $this->hasOne(Project::className(), [
+        return $this->hasOne(Project::class, [
             'id' => 'project_id'
         ]);
     }
@@ -276,7 +276,7 @@ class Request extends \app\components\TActiveRecord
 
     public function getAssignTo()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'assign_to_id'
         ]);
     }
@@ -441,7 +441,7 @@ class Request extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -452,7 +452,7 @@ class Request extends \app\components\TActiveRecord
             // ],
             // 'exist',
             // 'skipOnError' => true,
-            // 'targetClass' => TestPlan::className(),
+            // 'targetClass' => TestPlan::class,
             // 'targetAttribute' => [
             // 'test_plan_id' => 'id'
             // ]
@@ -463,7 +463,7 @@ class Request extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Type::className(),
+                'targetClass' => Type::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -532,7 +532,7 @@ class Request extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -543,14 +543,14 @@ class Request extends \app\components\TActiveRecord
      */
     public function getTestPlan()
     {
-        return $this->hasOne(TestPlan::className(), [
+        return $this->hasOne(TestPlan::class, [
             'id' => 'test_plan_id'
         ]);
     }
 
     public function getTasks()
     {
-        return $this->hasMany(Task::className(), [
+        return $this->hasMany(Task::class, [
             'project_id' => 'id'
         ]);
     }
@@ -575,7 +575,7 @@ class Request extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(Type::className(), [
+        return $this->hasOne(Type::class, [
             'id' => 'type_id'
         ]);
     }
@@ -1004,21 +1004,21 @@ class Request extends \app\components\TActiveRecord
 
     public function getTimers()
     {
-        return $this->hasMany(Timer::className(), [
+        return $this->hasMany(Timer::class, [
             'request_id' => 'id'
         ]);
     }
 
     public function getIssues()
     {
-        return $this->hasMany(Issue::className(), [
+        return $this->hasMany(Issue::class, [
             'test_request_id' => 'id'
         ]);
     }
 
     public function getRequestTasks()
     {
-        return $this->hasMany(Task::className(), [
+        return $this->hasMany(Task::class, [
             'test_request_id' => 'id'
         ]);
     }

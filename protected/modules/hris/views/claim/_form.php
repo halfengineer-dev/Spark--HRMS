@@ -65,7 +65,7 @@ echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
     ])
         ->orderBy('full_name ASC')
         ->all());
-    echo $form->field($model, 'user_id')->widget(Select2::classname(), [
+    echo $form->field($model, 'user_id')->widget(Select2::class, [
         'data' => $data,
         'options' => [
             'placeholder' => 'Select User ...'

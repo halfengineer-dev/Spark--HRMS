@@ -142,7 +142,7 @@ class TicketType extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -153,7 +153,7 @@ class TicketType extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Type::className(),
+                'targetClass' => Type::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -203,7 +203,7 @@ class TicketType extends \app\components\TActiveRecord
      */
     public function getTickets()
     {
-        return $this->hasMany(Ticket::className(), [
+        return $this->hasMany(Ticket::class, [
             'type_id' => 'id'
         ]);
     }
@@ -214,7 +214,7 @@ class TicketType extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -225,7 +225,7 @@ class TicketType extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(Type::className(), [
+        return $this->hasOne(Type::class, [
             'id' => 'type_id'
         ]);
     }

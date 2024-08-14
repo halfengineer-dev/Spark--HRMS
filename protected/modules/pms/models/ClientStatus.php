@@ -177,7 +177,7 @@ class ClientStatus extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -188,7 +188,7 @@ class ClientStatus extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Project::className(),
+                'targetClass' => Project::class,
                 'targetAttribute' => [
                     'project_id' => 'id'
                 ]
@@ -234,7 +234,7 @@ class ClientStatus extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -245,7 +245,7 @@ class ClientStatus extends \app\components\TActiveRecord
      */
     public function getProject()
     {
-        return $this->hasOne(Project::className(), [
+        return $this->hasOne(Project::class, [
             'id' => 'project_id'
         ]);
     }

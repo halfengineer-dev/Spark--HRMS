@@ -182,7 +182,7 @@ class BankSummary extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => CompanyBank::className(),
+                'targetClass' => CompanyBank::class,
                 'targetAttribute' => [
                     'bank_account_id' => 'id'
                 ]
@@ -193,7 +193,7 @@ class BankSummary extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -204,7 +204,7 @@ class BankSummary extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Currency::className(),
+                'targetClass' => Currency::class,
                 'targetAttribute' => [
                     'currency_id' => 'id'
                 ]
@@ -259,7 +259,7 @@ class BankSummary extends \app\components\TActiveRecord
      */
     public function getBankAccount()
     {
-        return $this->hasOne(CompanyBank::className(), [
+        return $this->hasOne(CompanyBank::class, [
             'id' => 'bank_account_id'
         ]);
     }
@@ -270,7 +270,7 @@ class BankSummary extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -281,7 +281,7 @@ class BankSummary extends \app\components\TActiveRecord
      */
     public function getCurrency()
     {
-        return $this->hasOne(Currency::className(), [
+        return $this->hasOne(Currency::class, [
             'id' => 'currency_id'
         ]);
     }

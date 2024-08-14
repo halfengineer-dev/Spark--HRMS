@@ -152,7 +152,7 @@ class Timer extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -163,7 +163,7 @@ class Timer extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Task::className(),
+                'targetClass' => Task::class,
                 'targetAttribute' => [
                     'task_id' => 'id'
                 ]
@@ -201,7 +201,7 @@ class Timer extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
@@ -212,7 +212,7 @@ class Timer extends \app\components\TActiveRecord
      */
     public function getTask()
     {
-        return $this->hasOne(Task::className(), [
+        return $this->hasOne(Task::class, [
             'id' => 'task_id'
         ])->cache();
     }

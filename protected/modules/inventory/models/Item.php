@@ -103,7 +103,7 @@ class Item extends \app\components\TActiveRecord
 
     public function getCompany()
     {
-        return $this->hasOne(Company::className(), [
+        return $this->hasOne(Company::class, [
             'id' => 'company_id'
         ]);
     }
@@ -180,7 +180,7 @@ class Item extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -191,7 +191,7 @@ class Item extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Type::className(),
+                'targetClass' => Type::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -202,7 +202,7 @@ class Item extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Company::className(),
+                'targetClass' => Company::class,
                 'targetAttribute' => [
                     'company_id' => 'id'
                 ]
@@ -256,7 +256,7 @@ class Item extends \app\components\TActiveRecord
      */
     public function getConsumes()
     {
-        return $this->hasMany(Consume::className(), [
+        return $this->hasMany(Consume::class, [
             'inventory_item_id' => 'id'
         ]);
     }
@@ -267,7 +267,7 @@ class Item extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -278,7 +278,7 @@ class Item extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(Type::className(), [
+        return $this->hasOne(Type::class, [
             'id' => 'type_id'
         ]);
     }
@@ -289,7 +289,7 @@ class Item extends \app\components\TActiveRecord
      */
     public function getOrders()
     {
-        return $this->hasMany(Order::className(), [
+        return $this->hasMany(Order::class, [
             'inventory_item_id' => 'id'
         ]);
     }

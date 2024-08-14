@@ -29,7 +29,7 @@ use yii\helpers\Html;
 
 <?php
 echo $form->field($payment, 'terms')
-    ->widget(app\components\TRichTextEditor::className(), [
+    ->widget(app\components\TRichTextEditor::class, [
     'options' => [
         'rows' => 6
     ],

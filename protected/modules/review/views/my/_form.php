@@ -72,7 +72,7 @@ echo $form->errorSummary($model);
 			<div class="row">
 				<div class="col-lg-6">
                     	<?php
-                    echo $form->field($model, 'performance')->widget(RangeInput::classname(), [
+                    echo $form->field($model, 'performance')->widget(RangeInput::class, [
                         'options' => [
                             'placeholder' => '(0 - 10)'
                         ],
@@ -86,7 +86,7 @@ echo $form->errorSummary($model);
                     ]);
                     ?>
                     	 <?php
-                    echo $form->field($model, 'workload')->widget(RangeInput::classname(), [
+                    echo $form->field($model, 'workload')->widget(RangeInput::class, [
                         'options' => [
                             'placeholder' => '(0 - 10)'
                         ],
@@ -105,7 +105,7 @@ echo $form->errorSummary($model);
 			</div>
 				<div class="col-lg-6">
 				<?php
-    echo $form->field($model, 'training_ability')->widget(RangeInput::classname(), [
+    echo $form->field($model, 'training_ability')->widget(RangeInput::class, [
         'options' => [
             'placeholder' => '(0 - 10)'
         ],
@@ -119,7 +119,7 @@ echo $form->errorSummary($model);
     ]);
     ?>
                     <?php
-                    echo $form->field($model, 'attitude')->widget(RangeInput::classname(), [
+                    echo $form->field($model, 'attitude')->widget(RangeInput::class, [
                         'options' => [
                             'placeholder' => '(0 - 10)'
                         ],
@@ -141,7 +141,7 @@ echo $form->errorSummary($model);
 
 				<div class="col-lg-6">
 				<?php
-    echo $form->field($model, 'communication')->widget(RangeInput::classname(), [
+    echo $form->field($model, 'communication')->widget(RangeInput::class, [
         'options' => [
             'placeholder' => '(0 - 10)'
         ],
@@ -155,7 +155,7 @@ echo $form->errorSummary($model);
     ]);
     ?>
                         	 <?php
-                        echo $form->field($model, 'punctuality')->widget(RangeInput::classname(), [
+                        echo $form->field($model, 'punctuality')->widget(RangeInput::class, [
                             'options' => [
                                 'placeholder' => '(0 - 10)'
                             ],

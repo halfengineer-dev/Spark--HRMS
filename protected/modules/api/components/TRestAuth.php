@@ -33,7 +33,7 @@ use yii\web\UnauthorizedHttpException;
  * {
  * return [
  * 'compositeAuth' => [
- * 'class' => TRestAuth::className(),
+ * 'class' => TRestAuth::class,
  *
  * ],
  * ];

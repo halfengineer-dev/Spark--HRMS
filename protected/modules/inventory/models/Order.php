@@ -188,7 +188,7 @@ class Order extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -199,7 +199,7 @@ class Order extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Item::className(),
+                'targetClass' => Item::class,
                 'targetAttribute' => [
                     'inventory_item_id' => 'id'
                 ]
@@ -253,7 +253,7 @@ class Order extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -264,7 +264,7 @@ class Order extends \app\components\TActiveRecord
      */
     public function getInventoryItem()
     {
-        return $this->hasOne(Item::className(), [
+        return $this->hasOne(Item::class, [
             'id' => 'inventory_item_id'
         ]);
     }

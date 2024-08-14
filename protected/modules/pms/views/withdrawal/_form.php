@@ -57,7 +57,7 @@ echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), [
 		</div>
 			 <?php
 
-    echo $form->field($model, 'detail')->widget(app\components\TRichTextEditor::className(), [
+    echo $form->field($model, 'detail')->widget(app\components\TRichTextEditor::class, [
         'options' => [
             'rows' => 6
         ],

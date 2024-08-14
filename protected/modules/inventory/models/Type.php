@@ -140,7 +140,7 @@ class Type extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -182,7 +182,7 @@ class Type extends \app\components\TActiveRecord
      */
     public function getItems()
     {
-        return $this->hasMany(Item::className(), [
+        return $this->hasMany(Item::class, [
             'type_id' => 'id'
         ]);
     }
@@ -193,7 +193,7 @@ class Type extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }

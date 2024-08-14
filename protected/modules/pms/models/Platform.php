@@ -108,7 +108,7 @@ class Platform extends \app\components\TActiveRecord
 
     public function getProject()
     {
-        return $this->hasOne(ProjectPlatform::className(), [
+        return $this->hasOne(ProjectPlatform::class, [
             'type_id' => 'id'
         ]);
     }
@@ -122,7 +122,7 @@ class Platform extends \app\components\TActiveRecord
 
     public function getTasks()
     {
-        return $this->hasMany(Task::className(), [
+        return $this->hasMany(Task::class, [
             'platform_id' => 'id'
         ]);
     }
@@ -197,7 +197,7 @@ class Platform extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -249,7 +249,7 @@ class Platform extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }

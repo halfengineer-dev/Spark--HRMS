@@ -65,7 +65,7 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
     ]
 ])?>
 			 <?php 
-			 echo $form->field($model, 'client_id')->widget(Select2::classname(), [
+			 echo $form->field($model, 'client_id')->widget(Select2::class, [
 			     'data' => $model->getClientOptions(),
 			     'options' => [
 			         'placeholder' => '---SELECT---'

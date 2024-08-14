@@ -149,7 +149,7 @@ class Category extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -192,7 +192,7 @@ class Category extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -203,7 +203,7 @@ class Category extends \app\components\TActiveRecord
      */
     public function getPosts()
     {
-        return $this->hasMany(Post::className(), [
+        return $this->hasMany(Post::class, [
             'type_id' => 'id'
         ]);
     }

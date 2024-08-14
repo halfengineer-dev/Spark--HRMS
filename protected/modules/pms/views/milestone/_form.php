@@ -76,7 +76,7 @@ echo $form->field($model, 'planned_end_date')->widget(yii\jui\DatePicker::class,
 echo $form->field($model, 'estimated_time')
     ->textInput([])
     ->label('Estimated Time In Hours');
-// echo $form->field($model, 'estimated_time')->widget(TimePicker::classname(), [
+// echo $form->field($model, 'estimated_time')->widget(TimePicker::class, [
 // 'options' => [
 // 'placeholder' => 'Enter estimated time...'
 // ],

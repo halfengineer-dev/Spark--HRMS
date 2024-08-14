@@ -32,7 +32,7 @@ echo $form->errorSummary($model);
 	 <?php echo $form->field($model, 'designation_id')->dropDownList($model->getDesignationOptions(), ['prompt' => '']) ?>
 	
 	 <?php
-echo $form->field($model, 'job_description')->widget(app\components\TRichTextEditor::className(), [
+echo $form->field($model, 'job_description')->widget(app\components\TRichTextEditor::class, [
     'options' => [
         'rows' => 6
     ],

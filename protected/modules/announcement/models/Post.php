@@ -181,7 +181,7 @@ class Post extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -192,7 +192,7 @@ class Post extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Category::className(),
+                'targetClass' => Category::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -247,14 +247,14 @@ class Post extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
 
     public function getCompanies()
     {
-        return $this->hasOne(Company::className(), [
+        return $this->hasOne(Company::class, [
             'id' => 'company_id'
         ]);
     }
@@ -265,7 +265,7 @@ class Post extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(Category::className(), [
+        return $this->hasOne(Category::class, [
             'id' => 'type_id'
         ]);
     }
@@ -276,7 +276,7 @@ class Post extends \app\components\TActiveRecord
      */
     public function getPostUsers()
     {
-        return $this->hasMany(PostUser::className(), [
+        return $this->hasMany(PostUser::class, [
             'announcement_id' => 'id'
         ]);
     }

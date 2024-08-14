@@ -176,7 +176,7 @@ class Record extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -225,7 +225,7 @@ class Record extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
@@ -236,14 +236,14 @@ class Record extends \app\components\TActiveRecord
      */
     public function getConsumers()
     {
-        return $this->hasMany(Consumer::className(), [
+        return $this->hasMany(Consumer::class, [
             'record_id' => 'id'
         ])->cache(100);
     }
 
     public function getFeedback()
     {
-        return $this->hasMany(Feedback::className(), [
+        return $this->hasMany(Feedback::class, [
             'record_id' => 'id'
         ]);
     }

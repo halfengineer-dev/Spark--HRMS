@@ -45,7 +45,7 @@ echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOption
 
               <?php
 
-            echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::className(), [
+            echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::class, [
                 'options' => [
                     'rows' => 6
                 ],

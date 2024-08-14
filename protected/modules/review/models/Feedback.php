@@ -336,7 +336,7 @@ class Feedback extends \app\components\TActiveRecord
 
     public function getDepartment()
     {
-        return $this->hasOne(Department::className(), [
+        return $this->hasOne(Department::class, [
             'id' => 'department_id'
         ]);
     }
@@ -434,7 +434,7 @@ class Feedback extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -495,14 +495,14 @@ class Feedback extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
 
     public function getManager()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'manager_id'
         ]);
     }
@@ -513,7 +513,7 @@ class Feedback extends \app\components\TActiveRecord
      */
     public function getGoal()
     {
-        return $this->hasOne(Goal::className(), [
+        return $this->hasOne(Goal::class, [
             'id' => 'goal_id'
         ]);
     }

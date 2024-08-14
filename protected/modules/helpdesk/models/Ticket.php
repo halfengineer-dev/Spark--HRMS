@@ -345,7 +345,7 @@ class Ticket extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'assign_to_id' => 'id'
                 ]
@@ -356,7 +356,7 @@ class Ticket extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -367,7 +367,7 @@ class Ticket extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Type::className(),
+                'targetClass' => Type::class,
                 'targetAttribute' => [
                     'helpdesk_id' => 'id'
                 ]
@@ -378,7 +378,7 @@ class Ticket extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => TicketType::className(),
+                'targetClass' => TicketType::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -448,7 +448,7 @@ class Ticket extends \app\components\TActiveRecord
      */
     public function getAssignTo()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'assign_to_id'
         ]);
     }
@@ -459,7 +459,7 @@ class Ticket extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -470,7 +470,7 @@ class Ticket extends \app\components\TActiveRecord
      */
     public function getHelpdesk()
     {
-        return $this->hasOne(Type::className(), [
+        return $this->hasOne(Type::class, [
             'id' => 'helpdesk_id'
         ]);
     }
@@ -481,7 +481,7 @@ class Ticket extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(TicketType::className(), [
+        return $this->hasOne(TicketType::class, [
             'id' => 'type_id'
         ]);
     }
@@ -1074,7 +1074,7 @@ class Ticket extends \app\components\TActiveRecord
 
     public function getTimers()
     {
-        return $this->hasMany(Timer::className(), [
+        return $this->hasMany(Timer::class, [
             'helpdesk_id' => 'id'
         ]);
     }

@@ -43,7 +43,7 @@ $form = TActiveForm::begin([
 
 <div class="col-md-6">	    
  <?php
-    echo $form->field($model, 'actual_time')->widget(TimePicker::classname(), [
+    echo $form->field($model, 'actual_time')->widget(TimePicker::class, [
         'options' => [
             'placeholder' => 'Enter actual time...'
         ],

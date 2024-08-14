@@ -164,7 +164,7 @@ class Type extends \app\components\TActiveRecord
      */
     public function getRequests()
     {
-        return $this->hasMany(Request::className(), [
+        return $this->hasMany(Request::class, [
             'type_id' => 'id'
         ]);
     }

@@ -153,7 +153,7 @@ class CurrencyLog extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Currency::className(),
+                'targetClass' => Currency::class,
                 'targetAttribute' => [
                     'currency_id' => 'id'
                 ]
@@ -197,7 +197,7 @@ class CurrencyLog extends \app\components\TActiveRecord
      */
     public function getCurrency()
     {
-        return $this->hasOne(Currency::className(), [
+        return $this->hasOne(Currency::class, [
             'id' => 'currency_id'
         ]);
     }

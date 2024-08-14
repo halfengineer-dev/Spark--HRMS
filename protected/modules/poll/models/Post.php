@@ -164,7 +164,7 @@ class Post extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -175,7 +175,7 @@ class Post extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Type::className(),
+                'targetClass' => Type::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -235,7 +235,7 @@ class Post extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -246,7 +246,7 @@ class Post extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(Type::className(), [
+        return $this->hasOne(Type::class, [
             'id' => 'type_id'
         ]);
     }
@@ -257,14 +257,14 @@ class Post extends \app\components\TActiveRecord
      */
     public function getResponses()
     {
-        return $this->hasMany(Response::className(), [
+        return $this->hasMany(Response::class, [
             'question_id' => 'id'
         ]);
     }
 
     public function getUsers()
     {
-        return $this->hasMany(PollUser::className(), [
+        return $this->hasMany(PollUser::class, [
             'poll_id' => 'id'
         ]);
     }
@@ -444,7 +444,7 @@ class Post extends \app\components\TActiveRecord
 
     public function getResponse()
     {
-        return $this->hasMany(Response::className(), [
+        return $this->hasMany(Response::class, [
             'question_id' => 'id'
         ]);
     }

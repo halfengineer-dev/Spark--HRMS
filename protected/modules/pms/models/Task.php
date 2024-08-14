@@ -228,21 +228,21 @@ class Task extends \app\components\TActiveRecord
 
     public function getPlatform()
     {
-        return $this->hasOne(Platform::className(), [
+        return $this->hasOne(Platform::class, [
             'id' => 'platform_id'
         ])->cache();
     }
 
     public function getTestRequest()
     {
-        return $this->hasOne(Request::className(), [
+        return $this->hasOne(Request::class, [
             'id' => 'test_request_id'
         ])->cache();
     }
 
     public function getMilestone()
     {
-        return $this->hasOne(Milestone::className(), [
+        return $this->hasOne(Milestone::class, [
             'id' => 'milestone_id'
         ]);
     }
@@ -254,7 +254,7 @@ class Task extends \app\components\TActiveRecord
 
     public function getDuplicate()
     {
-        return $this->hasOne(Task::className(), [
+        return $this->hasOne(Task::class, [
             'id' => 'duplicate_id'
         ]);
     }
@@ -463,7 +463,7 @@ class Task extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'assign_to_id' => 'id'
                 ]
@@ -474,7 +474,7 @@ class Task extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -485,7 +485,7 @@ class Task extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Project::className(),
+                'targetClass' => Project::class,
                 'targetAttribute' => [
                     'project_id' => 'id'
                 ]
@@ -496,7 +496,7 @@ class Task extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => TaskType::className(),
+                'targetClass' => TaskType::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -583,7 +583,7 @@ class Task extends \app\components\TActiveRecord
      */
     public function getAssignTo()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'assign_to_id'
         ])->cache();
     }
@@ -594,7 +594,7 @@ class Task extends \app\components\TActiveRecord
      */
     public function getResponsibleUser()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'responsible_user_id'
         ])->cache();
     }
@@ -605,7 +605,7 @@ class Task extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ])->cache();
     }
@@ -616,7 +616,7 @@ class Task extends \app\components\TActiveRecord
      */
     public function getProject()
     {
-        return $this->hasOne(Project::className(), [
+        return $this->hasOne(Project::class, [
             'id' => 'project_id'
         ]);
     }
@@ -627,7 +627,7 @@ class Task extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(TaskType::className(), [
+        return $this->hasOne(TaskType::class, [
             'id' => 'type_id'
         ])->cache();
     }
@@ -638,7 +638,7 @@ class Task extends \app\components\TActiveRecord
      */
     public function getTaskLinks()
     {
-        return $this->hasMany(TaskLink::className(), [
+        return $this->hasMany(TaskLink::class, [
             'link_task_id' => 'id'
         ]);
     }
@@ -670,7 +670,7 @@ class Task extends \app\components\TActiveRecord
      */
     public function getLinkTasks()
     {
-        return $this->hasMany(TaskLink::className(), [
+        return $this->hasMany(TaskLink::class, [
             'task_id' => 'id'
         ]);
     }
@@ -681,7 +681,7 @@ class Task extends \app\components\TActiveRecord
      */
     public function getTimers()
     {
-        return $this->hasMany(Timer::className(), [
+        return $this->hasMany(Timer::class, [
             'task_id' => 'id'
         ]);
     }
@@ -699,7 +699,7 @@ class Task extends \app\components\TActiveRecord
 
     public function getCommits()
     {
-        return $this->hasMany(Commit::className(), [
+        return $this->hasMany(Commit::class, [
             'task_id' => 'id'
         ]);
     }

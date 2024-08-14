@@ -28,7 +28,7 @@ echo $form->errorSummary($model);
 	<div class="col-md-12">
     <?php
 
-    echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::className(), [
+    echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::class, [
         'options' => [
             'rows' => 12
         ],

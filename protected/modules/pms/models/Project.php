@@ -304,7 +304,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getBugs()
     {
-        return $this->hasMany(Task::className(), [
+        return $this->hasMany(Task::class, [
             'project_id' => 'id'
         ])->andOnCondition([
             'type_id' => Task::TYPE_ISSUE
@@ -543,7 +543,7 @@ class Project extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Client::className(),
+                'targetClass' => Client::class,
                 'targetAttribute' => [
                     'client_id' => 'id'
                 ]
@@ -554,7 +554,7 @@ class Project extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => Company::className(),
+                'targetClass' => Company::class,
                 'targetAttribute' => [
                     'company_id' => 'id'
                 ]
@@ -565,7 +565,7 @@ class Project extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
@@ -576,7 +576,7 @@ class Project extends \app\components\TActiveRecord
                 ],
                 'exist',
                 'skipOnError' => true,
-                'targetClass' => ProjectType::className(),
+                'targetClass' => ProjectType::class,
                 'targetAttribute' => [
                     'type_id' => 'id'
                 ]
@@ -646,14 +646,14 @@ class Project extends \app\components\TActiveRecord
 
     public function getFeeds()
     {
-        return $this->hasMany(Feed::className(), [
+        return $this->hasMany(Feed::class, [
             'project_id' => 'id'
         ])->cache(10);
     }
 
     public function getManager()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'manager_id'
         ])->cache();
     }
@@ -664,7 +664,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getAgreements()
     {
-        return $this->hasMany(Agreement::className(), [
+        return $this->hasMany(Agreement::class, [
             'project_id' => 'id'
         ]);
     }
@@ -675,14 +675,14 @@ class Project extends \app\components\TActiveRecord
      */
     public function getSessions()
     {
-        return $this->hasMany(Session::className(), [
+        return $this->hasMany(Session::class, [
             'model_id' => 'id'
         ]);
     }
 
     public function getTestRequests()
     {
-        return $this->hasMany(TestRequest::className(), [
+        return $this->hasMany(TestRequest::class, [
             'project_id' => 'id'
         ]);
     }
@@ -693,7 +693,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getClientFeedbacks()
     {
-        return $this->hasMany(ClientFeedback::className(), [
+        return $this->hasMany(ClientFeedback::class, [
             'project_id' => 'id'
         ]);
     }
@@ -704,7 +704,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getClientStatuses()
     {
-        return $this->hasMany(ClientStatus::className(), [
+        return $this->hasMany(ClientStatus::class, [
             'project_id' => 'id'
         ]);
     }
@@ -715,7 +715,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getInvoices()
     {
-        return $this->hasMany(Invoice::className(), [
+        return $this->hasMany(Invoice::class, [
             'project_id' => 'id'
         ])->cache(10);
     }
@@ -726,7 +726,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getMilestones()
     {
-        return $this->hasMany(Milestone::className(), [
+        return $this->hasMany(Milestone::class, [
             'project_id' => 'id'
         ]);
     }
@@ -783,7 +783,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getClient()
     {
-        return $this->hasOne(Client::className(), [
+        return $this->hasOne(Client::class, [
             'id' => 'client_id'
         ]);
     }
@@ -794,7 +794,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getCompany()
     {
-        return $this->hasOne(Company::className(), [
+        return $this->hasOne(Company::class, [
             'id' => 'company_id'
         ])->cache();
     }
@@ -805,7 +805,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), [
+        return $this->hasOne(User::class, [
             'id' => 'created_by_id'
         ]);
     }
@@ -816,7 +816,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getType()
     {
-        return $this->hasOne(ProjectType::className(), [
+        return $this->hasOne(ProjectType::class, [
             'id' => 'type_id'
         ]);
     }
@@ -827,7 +827,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getProjectPlatforms()
     {
-        return $this->hasMany(ProjectPlatform::className(), [
+        return $this->hasMany(ProjectPlatform::class, [
             'project_id' => 'id'
         ]);
     }
@@ -838,7 +838,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getProjectStatusesSince($date)
     {
-        $query = $this->hasMany(ProjectStatus::className(), [
+        $query = $this->hasMany(ProjectStatus::class, [
             'project_id' => 'id'
         ]);
 
@@ -858,7 +858,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getProjectStatuses($days = null)
     {
-        $query = $this->hasMany(ProjectStatus::className(), [
+        $query = $this->hasMany(ProjectStatus::class, [
             'project_id' => 'id'
         ]);
 
@@ -887,7 +887,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getPendingStatuses()
     {
-        return $this->hasMany(ProjectStatus::className(), [
+        return $this->hasMany(ProjectStatus::class, [
             'manager_id' => 'id'
         ])->cache();
     }
@@ -898,7 +898,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getReleaseSheetItems()
     {
-        return $this->hasMany(ReleaseSheetItem::className(), [
+        return $this->hasMany(ReleaseSheetItem::class, [
             'project_id' => 'id'
         ])
             ->cache(60)
@@ -974,7 +974,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getSkillProjects()
     {
-        return $this->hasMany(SkillProject::className(), [
+        return $this->hasMany(SkillProject::class, [
             'project_id' => 'id'
         ]);
     }
@@ -985,7 +985,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getTasks()
     {
-        return $this->hasMany(Task::className(), [
+        return $this->hasMany(Task::class, [
             'project_id' => 'id'
         ]);
     }
@@ -997,7 +997,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getMeetings()
     {
-        return $this->hasMany(Meeting::className(), [
+        return $this->hasMany(Meeting::class, [
             'project_id' => 'id'
         ]);
     }
@@ -1009,7 +1009,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getRooms()
     {
-        return $this->hasMany(ProjectRoom::className(), [
+        return $this->hasMany(ProjectRoom::class, [
             'project_id' => 'id'
         ]);
     }
@@ -1032,7 +1032,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getTeams()
     {
-        return $this->hasMany(Team::className(), [
+        return $this->hasMany(Team::class, [
             'project_id' => 'id'
         ]);
     }
@@ -1043,7 +1043,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getProjectReports()
     {
-        return $this->hasMany(ProjectReport::className(), [
+        return $this->hasMany(ProjectReport::class, [
             'project_id' => 'id'
         ]);
     }
@@ -1065,7 +1065,7 @@ class Project extends \app\components\TActiveRecord
 
     public function getEvents()
     {
-        return $this->hasMany(Event::className(), [
+        return $this->hasMany(Event::class, [
             'project_id' => 'id'
         ]);
     }
@@ -1076,7 +1076,7 @@ class Project extends \app\components\TActiveRecord
      */
     public function getGitMerges()
     {
-        return $this->hasMany(Merge::className(), [
+        return $this->hasMany(Merge::class, [
             'git_project_id' => 'id'
         ]);
     }

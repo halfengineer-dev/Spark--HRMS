@@ -37,7 +37,7 @@ echo $form->field($model, 'title')->textInput([
 ])?>
 <?php
 
-echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
+echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::class, [
     'options' => [
         'rows' => 6
     ],
@@ -54,7 +54,7 @@ echo $form->field($model, 'client_id')->dropDownList($model->getMeetingOptions()
 
 	 <?php
 
-echo $form->field($model, 'date')->widget(\kartik\datetime\DateTimePicker::classname(), [
+echo $form->field($model, 'date')->widget(\kartik\datetime\DateTimePicker::class, [
     'options' => [
         'readOnly' => true
     ],
