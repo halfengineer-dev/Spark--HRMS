@@ -132,7 +132,9 @@ trait SidebarMenu
                 self::adddivider(),
                 self::addModule('emailreader'),
                 self::adddivider(),
-                self::addModule('smtp')
+                self::addModule('smtp'),
+                self::adddivider(),
+                self::addModule('notification')
             ], true),
             self::adddivider(User::isAdmin())
         ];
