@@ -408,13 +408,14 @@ class ProjectStatusController extends TController
                 if ($diff > 15 * 60) {
                     // allow only 15 minutes extention
                     if (! User::hasRankGreaterThan(5000)) {
+                        self::log('Work Time cannot be greater than task time');
                         $model->addError('work_time', 'Work Time cannot be greater than task time');
                     }
                 }
             }
             $model->work_time = $minute;
 
-            if ($model->save()) {
+            if (! $model->hasErrors() && $model->save()) {
                 return $this->redirect($model->getUrl());
             }
         }
