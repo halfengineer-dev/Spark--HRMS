@@ -735,6 +735,7 @@ class UserController extends TController
 
     public function actionLogout()
     {
+        Yii::$app->user->identity->stopAllTimers();
         Yii::$app->user->logout();
 
         return $this->goHome();
