@@ -402,9 +402,12 @@ class ProjectStatusController extends TController
             // Check only if time_tracker_required is true
             self::log('old_work_time: ' . $old_work_time);
             self::log('new time: ' . $minute);
-            $diff = $minute - $old_work_time;
-            self::log('$diff: ' . $diff);
+
             if ($model->project->time_tracker_required) {
+
+                $diff = $minute - $old_work_time;
+                self::log('$diff: ' . $diff);
+
                 if ($diff > 15 * 60) {
                     // allow only 15 minutes extention
                     if (! User::hasRankGreaterThan(5000)) {
