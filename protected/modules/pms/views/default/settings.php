@@ -22,9 +22,8 @@ $form = TActiveForm::begin([
 ]);
 
 echo $model->getFormField($form, 'enable');
-echo $model->getFormField($form, 'clearSentAfterHours');
-echo $model->getFormField($form, 'alertCheckDelay');
-echo $model->getFormField($form, 'MQTTServer', 'text');
+echo $model->getFormField($form, 'allowExtendTaskEndDate');
+echo $model->getFormField($form, 'autoApproveStatusIfMerged');
 TActiveForm::end();
 ?>
 		
