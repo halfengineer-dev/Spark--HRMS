@@ -413,7 +413,7 @@ class ProjectStatusController extends TController
             $model->work_time = $minute;
 
             if ($model->save()) {
-                return $this->goBack();
+                return $this->redirect($model->getUrl());
             }
         }
         if ($model->work_time != null && $model->work_time != "00:00:00") {
