@@ -42,13 +42,21 @@ class EmailQueue extends SmtpEmailQueue
         if (is_object($args['to'])) {
             $to_user_id = $args['to']->id;
         }
-
-        Notification::createIfNotDone([
-            'model' => $model,
-            'to_user_id' => $to_user_id,
-            'title' => $title,
-            'created_by_id' => $created_by_id
+        $found1 = User::findOne([
+            'email' => $args['to']
         ]);
+        if ($found1) {
+            $to_user_id = $found1->id;
+        }
+
+        if ($to_user_id) {
+            Notification::createIfNotDone([
+                'model' => $model,
+                'to_user_id' => $to_user_id,
+                'title' => $title,
+                'created_by_id' => $created_by_id
+            ]);
+        }
 
         // dont send emails
         return parent::add($args, false);
