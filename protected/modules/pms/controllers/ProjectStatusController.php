@@ -400,8 +400,10 @@ class ProjectStatusController extends TController
             $work_time = $post['ProjectStatus']['work_time'];
             $minute = ProjectStatus::getSeconds($work_time);
             // Check only if time_tracker_required is true
+            self::log('old_work_time: ' . $old_work_time);
+            self::log('new time: ' . $minute);
             if ($model->project->time_tracker_required) {
-                if (($minute - $old_work_time) > 15) {
+                if ($minute > ($old_work_time + 15)) {
                     // allow only 15 minutes extention
                     if (! User::hasRankGreaterThan(5000)) {
                         $model->addError('work_time', 'Work Time cannot be greater than task time');
@@ -410,11 +412,8 @@ class ProjectStatusController extends TController
             }
             $model->work_time = $minute;
 
-            if (! $model->hasErrors()) {
-
-                if ($model->save()) {
-                    return $this->goBack($model->getUrl());
-                }
+            if ($model->save()) {
+                return $this->goBack();
             }
         }
         if ($model->work_time != null && $model->work_time != "00:00:00") {
