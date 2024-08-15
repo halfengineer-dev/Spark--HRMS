@@ -6,10 +6,10 @@
  */
 namespace app\models;
 
-use app\modules\notification\models\Notification;
-use app\modules\smtp\models\EmailQueue as SmtpEmailQueue;
-use app\modules\pms\models\Client;
 use app\modules\employee\models\Profile;
+use app\modules\notification\models\Notification;
+use app\modules\pms\models\Client;
+use app\modules\smtp\models\EmailQueue as SmtpEmailQueue;
 
 /**
  *
@@ -33,29 +33,28 @@ class EmailQueue extends SmtpEmailQueue
 
             if ($model->hasAttribute('assign_to_id')) {
                 $to_user_id = $model->assign_to_id;
-            }
-            if ($model->hasAttribute('manager_id')) {
+            } elseif ($model->hasAttribute('manager_id')) {
                 $to_user_id = $model->manager_id;
+            } 
+            elseif (is_object($args['to'])) {
+                $to_user_id = $args['to']->id;
+            } else {
+                $found1 = User::findOne([
+                    'email' => $args['to']
+                ]);
+                if ($found1) {
+                    $to_user_id = $found1->id;
+                }
             }
-        }
 
-        if (is_object($args['to'])) {
-            $to_user_id = $args['to']->id;
-        }
-        $found1 = User::findOne([
-            'email' => $args['to']
-        ]);
-        if ($found1) {
-            $to_user_id = $found1->id;
-        }
-
-        if ($to_user_id) {
-            Notification::createIfNotDone([
-                'model' => $model,
-                'to_user_id' => $to_user_id,
-                'title' => $title,
-                'created_by_id' => $created_by_id
-            ]);
+            if ($to_user_id) {
+                Notification::createIfNotDone([
+                    'model' => $model,
+                    'to_user_id' => $to_user_id,
+                    'title' => $title,
+                    'created_by_id' => $created_by_id
+                ]);
+            }
         }
 
         // dont send emails
