@@ -36,6 +36,7 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\components\helpers\TFileHelper;
 use app\modules\esign\helpers\PdfSignHelper;
+use yii\helpers\Url;
 
 /**
  * InvoiceController implements the CRUD actions for Invoice model.
@@ -220,6 +221,14 @@ class InvoiceController extends TController
     public function actionView($id)
     {
         $model = $this->findModel($id);
+
+        if ($model->transaction_type_id != 1) {
+            \Yii::$app->session->setFlash('warning', 'withdrawal missing');
+            return $this->redirect(Url::to([
+                '/pms/withdrawal/add',
+                'id' => $model->id
+            ]));
+        }
         $this->updateMenuItems($model);
 
         return $this->render('view', [
@@ -300,7 +309,7 @@ class InvoiceController extends TController
         }
 
         if ($model->load($post) && $model->save()) {
-
+            \Yii::$app->session->setFlash('success', 'Added');
             return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems();
