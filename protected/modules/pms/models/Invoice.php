@@ -984,6 +984,11 @@ class Invoice extends \app\components\TActiveRecord
         return ($this->state_id == $this::STATE_PAID);
     }
 
+    public function isPending()
+    {
+        return ($this->state_id == $this::STATE_SUBMITTED);
+    }
+
     protected function processFeed($insert, $changedAttributes)
     {
         if ($insert)
@@ -1042,8 +1047,8 @@ class Invoice extends \app\components\TActiveRecord
                     // checks if already target record created for this date
                     $record = Record::find()->where([
                         'user_id' => $target_user->id,
-                        'record_date' => $date,
-                        //'goal_id' => $goal->id
+                        'record_date' => $date
+                        // 'goal_id' => $goal->id
                     ])->one();
 
                     if ($record) {
