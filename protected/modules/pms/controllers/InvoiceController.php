@@ -222,7 +222,7 @@ class InvoiceController extends TController
     {
         $model = $this->findModel($id);
 
-        if ($model->isPending() && $model->transaction_type_id != 1) {
+        if ($model->isPending() && $model->getWithdrawals()->count() == 0 && $model->transaction_type_id != 1) {
             \Yii::$app->session->setFlash('warning', 'withdrawal missing');
             return $this->redirect(Url::to([
                 '/pms/withdrawal/add',
