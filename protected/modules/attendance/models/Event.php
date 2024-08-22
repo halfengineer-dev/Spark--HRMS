@@ -56,7 +56,7 @@ class Event extends \app\components\TActiveRecord
         return [
             "In",
             "Out",
-            "Extra"
+            "Lunch"
         ];
     }
 
