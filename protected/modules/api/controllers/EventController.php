@@ -135,13 +135,17 @@ class EventController extends ApiBaseController
         $model = new Event();
         $model->user_id = $card->user_id;
         $model->created_by_id = $card->user_id;
+        $model->machine_event_id = $gate->id;
+
         if ($tid == Event::TYPE_IN) {
             $model->type_id = Event::TYPE_IN;
         } else {
             $model->type_id = Event::TYPE_OUT;
         }
+        if ($gate->isCafeteria()) {
+            $model->type_id = Event::TYPE_EXTRA;
+        }
 
-        $model->machine_event_id = $gate->id;
         if (! $card->user->isActive()) {
             $model->state_id = Event::STATE_NOT_ALLOWED;
             $response['msg'] = 'Your Access Card is Not Active. Please contact HR department';
@@ -187,13 +191,16 @@ class EventController extends ApiBaseController
             return $response;
         }
         $response['msg'] = 'Welcome !!!';
+        if ($model->type_id == Event::TYPE_OUT) {
+            $response['msg'] = 'Thank You';
+        }
         $response['record'] = Record::updateAttendance($model);
-        if (\Yii::$app->hasModule('meal')) {
+        if ($gate->isCafeteria() && \Yii::$app->hasModule('meal')) {
             $out = Consumer::handleEvent($model);
             if (! empty($out)) {
                 $response['msg'] = '';
-            } else if ($model->type_id == Event::TYPE_OUT) {
-                $response['msg'] = 'Thank You';
+            } else if ($model->type_id == Event::TYPE_EXTRA) {
+                $response['msg'] = 'Lunch Allowed';
             }
         }
 

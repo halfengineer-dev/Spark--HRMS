@@ -41,6 +41,8 @@ class Event extends \app\components\TActiveRecord
 
     const TYPE_OUT = 1;
 
+    const TYPE_EXTRA = 2;
+
     public function __toString()
     {
         if ($this->date && $this->time) {
@@ -53,7 +55,8 @@ class Event extends \app\components\TActiveRecord
     {
         return [
             "In",
-            "Out"
+            "Out",
+            "Extra"
         ];
     }
 
