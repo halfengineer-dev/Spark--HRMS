@@ -48,13 +48,6 @@ use yii\widgets\Pjax;
                         'title',
                         'code',
 
-                      /*   [
-                            'attribute' => 'project_id',
-                            'format' => 'raw',
-                            'value' => function ($data) {
-                                return $data->getRelatedDataLink('project_id');
-                            }
-                        ], */
                         'is_extended:boolean',
                         'is_funded:boolean',
                         /* 'description:html',*/
@@ -77,7 +70,7 @@ use yii\widgets\Pjax;
                             'attribute' => 'Pending Time',
                             'format' => 'raw',
                             'value' => function ($data) {
-                                return $data->getTotalPendingTime();
+                                return $data->getActualPendingTime();
                             }
                         ],
 
