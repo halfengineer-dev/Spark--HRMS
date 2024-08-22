@@ -54,10 +54,22 @@ class Event extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return [
-            "In",
-            "Out",
-            "Lunch"
+            self::TYPE_IN => "In",
+            self::TYPE_OUT => "Out",
+            self::TYPE_EXTRA => "Lunch"
         ];
+    }
+
+    public function getTypeBadge()
+    {
+        $list = [
+            self::TYPE_IN => "success",
+            self::TYPE_OUT => "danger",
+            self::TYPE_EXTRA => "warning"
+        ];
+        return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getType(), [
+            'class' => 'badge bg-' . $list[$this->type_id]
+        ]) : 'Not Defined';
     }
 
     public function getType()
