@@ -500,7 +500,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (! $this->project->isAllowed()) {
             return false;
         }
-        if (! $this->project->isActive()) {
+        if (! $this->project->isNotClosed()) {
             return false;
         }
         if (! User::isAdmin() && strtotime('+7 days', strtotime($this->created_on)) < time()) {
