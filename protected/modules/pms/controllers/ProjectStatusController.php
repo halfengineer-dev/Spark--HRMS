@@ -284,7 +284,7 @@ class ProjectStatusController extends TController
             if ($project == null) {
                 throw new NotFoundHttpException('The requested Project does not exist.');
             }
-            if (! $project->isNotClosed()) {
+            if (! $project->isActive()) {
                 throw new NotFoundHttpException('The requested Project is not in a valid state.');
             }
             if (! $project->isAllowed()) {
