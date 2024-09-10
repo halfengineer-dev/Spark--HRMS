@@ -130,7 +130,7 @@ echo UserAction::widget([
         <?php
     $banksQuery = $model->company->getBanks()->andWhere([
         'state_id' => Bank::STATE_ACTIVE,
-        'type_id' => Bank::TYPE_ACH
+        'type_id' => $model->currency_type_id
     ]);
     if ($banksQuery->count()) {
         echo '<b>2. Paypal/Payoneer</b>';
@@ -144,7 +144,7 @@ echo UserAction::widget([
         <?php
     $banksQuery = $model->company->getBanks()->andWhere([
         'state_id' => Bank::STATE_ACTIVE,
-        'type_id' => Bank::TYPE_WIRE
+        'type_id' => $model->currency_type_id
     ]);
     if ($banksQuery->count()) {
         echo '<b>3. WireTransfer/ACH/NEFT</b>';

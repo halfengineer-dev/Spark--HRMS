@@ -50,11 +50,6 @@ class Bank extends \app\components\TActiveRecord
         return (string) $this->title . '[' . $this->company . ']';
     }
 
-    const TYPE_WIRE = 0;
-
-    const TYPE_ACH = 1;
-
-    const TYPE_OTHERS = 2;
 
     public static function getTypeOptions()
     {

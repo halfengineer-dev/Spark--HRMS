@@ -494,7 +494,7 @@ $client = $model->client;
         } else if ($value == Payment::TYPE_WIRETRANSFER) {
             $banksQuery = $model->company->getBanks()->andWhere([
                 'state_id' => Bank::STATE_ACTIVE,
-                'type_id' => Bank::TYPE_WIRE
+                'type_id' => $model->currency_type_id
             ]);
             ?>
                                  <tr>
@@ -526,7 +526,7 @@ $client = $model->client;
         } else if ($value == Payment::TYPE_PAYPAL_PAYONEER) {
             $banksQuery = $model->company->getBanks()->andWhere([
                 'state_id' => Bank::STATE_ACTIVE,
-                'type_id' => Bank::TYPE_ACH
+                'type_id' => $model->currency_type_id
             ]);
             ?>
 			
