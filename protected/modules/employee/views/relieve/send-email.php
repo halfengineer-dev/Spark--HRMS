@@ -74,7 +74,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Send');
     ]);
 
     $uId = $model->id;
-    $eid = $reply->email;
+    $eid = $reply->emailAccount;
     echo TGridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
