@@ -394,7 +394,7 @@ class ProfileController extends TController
         }
         $reply->body = $model->updateContent($template);
         $reply->subject = $template->title;
-        $reply->emailAccount = Account::getEmailAccount($eid);
+        $reply->emailAccount = $eid;
         $reply->email = $model->private_email;
 
         $post = \yii::$app->request->post();
