@@ -387,6 +387,7 @@ class RelieveController extends TController
     {
         $model = $this->findModel($id);
         $reply = new ReplyForm();
+        $reply->emailAccount = 2;//Account::findByEmail('hr@toxsl.com');
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $reply->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

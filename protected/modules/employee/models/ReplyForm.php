@@ -49,7 +49,8 @@ class ReplyForm extends Model
             ],
             [
                 [
-                    'template_id'
+                    'template_id',
+                    'emailAccount'
                 ],
                 'integer'
             ],
@@ -74,7 +75,6 @@ class ReplyForm extends Model
         $list = ArrayHelper::map(Account::findActive()->all(), 'id', 'email');
 
         return $list;
-        
     }
 
     /**
