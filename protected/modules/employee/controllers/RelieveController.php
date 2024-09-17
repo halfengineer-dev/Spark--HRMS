@@ -387,7 +387,7 @@ class RelieveController extends TController
     {
         $model = $this->findModel($id);
         $reply = new ReplyForm();
-        $reply->emailAccount = 2;//Account::findByEmail('hr@toxsl.com');
+        $reply->emailAccount = 2; // Account::findByEmail('hr@toxsl.com');
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $reply->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -422,6 +422,8 @@ class RelieveController extends TController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         $reply = new ReplyForm();
+        $reply->emailAccount = $eid;
+
         if ($template_id != null) {
             $template = Template::findOne($template_id);
         } else if ($t != null) {
@@ -443,7 +445,7 @@ class RelieveController extends TController
         }
         $reply->body = $model->updateContent($template);
         $reply->subject = $template->title;
-        $reply->emailAccount = $eid;
+
         $reply->email = $model->employee->private_email;
 
         $post = \yii::$app->request->post();
@@ -462,8 +464,9 @@ class RelieveController extends TController
             ]);
             Yii::$app->session->setFlash('success', 'Confirmation Email sent successfully.');
             $model->state_id = Relieve::STATE_NOTICE_PERIOD;
-            $model->save();
-            return $this->redirect($model->getUrl());
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
         }
 
         $this->updateMenuItems($model);
