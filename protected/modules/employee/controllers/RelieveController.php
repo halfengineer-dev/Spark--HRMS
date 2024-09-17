@@ -442,7 +442,7 @@ class RelieveController extends TController
         }
         $reply->body = $model->updateContent($template);
         $reply->subject = $template->title;
-        $reply->emailAccount = Account::getEmailAccount($eid);
+        $reply->emailAccount = $eid;
         $reply->email = $model->employee->private_email;
 
         $post = \yii::$app->request->post();
