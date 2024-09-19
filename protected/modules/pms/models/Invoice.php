@@ -449,6 +449,13 @@ class Invoice extends \app\components\TActiveRecord
         ]);
     }
 
+    public function getRecivedWithdrawals()
+    {
+        return $this->getWithdrawals()->andWhere([
+            'state_id' => Withdrawal::STATE_RECIEVED
+        ]);
+    }
+
     public function getPendingWithdrawals()
     {
         return $this->getWithdrawals()->andWhere([
@@ -554,10 +561,16 @@ class Invoice extends \app\components\TActiveRecord
                     if (! User::hasRankGreaterThan(8000)) {
                         return false;
                     }
+
                     if (empty($this->transaction)) {
-                        Yii::$app->response->redirect($this->getUrl('transaction'))
-                            ->send();
-                        return false;
+                        $withdrawal = $this->getRecivedWithdrawals()->one();
+                        if (! $withdrawal) {
+
+                            Yii::$app->response->redirect($this->getUrl('transaction'))
+                                ->send();
+                            return false;
+                        }
+                        $this->transaction = $withdrawal->transaction;
                     }
                     $this->paid_on = date('Y-m-d H:i:s');
                     return true;
