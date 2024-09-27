@@ -252,7 +252,7 @@ class Record extends \app\components\TActiveRecord
     {
         $roaster = $this->userRoaster;
         if ($roaster) {
-            return date("h:i A", strtotime($roaster->start_time)) . ' - ' . date("h:i A", strtotime($roaster->end_time));
+            return $roaster->linkify();
         }
         return false;
     }
