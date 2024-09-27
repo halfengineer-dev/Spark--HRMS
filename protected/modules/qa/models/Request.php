@@ -1293,7 +1293,7 @@ class Request extends \app\components\TActiveRecord
         ])->one();
         if ($timer != null) {
             return Html::tag('span', 'Running', [
-                'class' => 'badge bg-success'
+                'class' => 'badge bg-warning'
             ]);
         }
         return false;
