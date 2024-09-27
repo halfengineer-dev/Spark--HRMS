@@ -52,7 +52,10 @@ class Roaster extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->user . ':' . date("h:i A", strtotime($this->start_time)) . ' - ' . date("h:i A", strtotime($this->end_time));
+        if (! empty($this->start_time) && ! empty($this->end_time)) {
+            return (string) $this->user . ':' . date("h:i A", strtotime($this->start_time)) . ' - ' . date("h:i A", strtotime($this->end_time));
+        }
+        return (string) $this->user;
     }
 
     const TYPE_WFO = 0;
