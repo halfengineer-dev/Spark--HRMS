@@ -15,19 +15,46 @@ use app\modules\finance\models\Income as IncomeModel;
  */
 class Income extends IncomeModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'amount', 'state_id', 'company_id'], 'integer'],
-            [['currency_id', 'type_id', 'created_by_id'], 'string'],
-            [['title', 'day', 'description', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'amount',
+                    'state_id',
+                    'company_id',
+                    'currency_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+
+                    'type_id',
+                    'created_by_id'
+                ],
+                'string'
+            ],
+            [
+                [
+                    'title',
+                    'day',
+                    'description',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -35,9 +62,12 @@ class Income extends IncomeModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -48,20 +78,19 @@ class Income extends IncomeModel
     public function search($params)
     {
         $query = IncomeModel::find()->alias('i')
-        ->joinWith('currency as c')
-        ->joinWith('type as t')
-        ->joinWith('createdBy as cb');
+            ->joinWith('type as t')
+            ->joinWith('createdBy as cb');
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
@@ -69,16 +98,44 @@ class Income extends IncomeModel
             'i.amount' => $this->amount,
             'i.state_id' => $this->state_id,
             'i.company_id' => $this->company_id,
+            'i.currency_id' => $this->currency_id
         ]);
 
-        $query->andFilterWhere(['like', 'i.id', $this->id])
-            ->andFilterWhere(['like', 'i.title', $this->title])
-            ->andFilterWhere(['like', 'i.day', $this->day])
-            ->andFilterWhere(['like', 'i.description', $this->description])
-            ->andFilterWhere(['like', 'i.created_on', $this->created_on])
-            ->andFilterWhere(['like', 'c.name', $this->currency_id])
-            ->andFilterWhere(['like', 't.title', $this->type_id])
-            ->andFilterWhere(['like', 'cb.full_name', $this->created_by_id]);
+        $query->andFilterWhere([
+            'like',
+            'i.id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.day',
+            $this->day
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.description',
+            $this->description
+        ])
+            ->andFilterWhere([
+            'like',
+            'i.created_on',
+            $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            't.title',
+            $this->type_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'cb.full_name',
+            $this->created_by_id
+        ]);
 
         return $dataProvider;
     }

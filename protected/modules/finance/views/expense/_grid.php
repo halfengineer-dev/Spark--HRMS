@@ -34,17 +34,16 @@ use app\models\File;
                 'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'amount',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel : null,
                 'value' => function ($data) {
                     return $data->amount;
                 }
             ],
             [
-                'attribute' => 'currency',
+                'attribute' => 'currency_id',
                 'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel : null,
+                'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,
                 'value' => function ($data) {
-                    return $data->currency;
+                    return $data->getRelatedDataLink('currency_id');
                 }
             ],
             'day:date',

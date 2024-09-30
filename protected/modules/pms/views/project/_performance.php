@@ -55,7 +55,7 @@ use yii\helpers\Url;
                         [
                             'url' => '#',
 
-                            'data' => $model->getLastPaymentDate() ? $model->getLastPaymentDate()->amount : '',
+                            'data' => $model->getLastPaymentDate() ? $model->getLastPaymentDate()->getExchangedAmount() : '',
 
                             'header' => 'Last Payment',
                             'visible' => $model->showAmount()

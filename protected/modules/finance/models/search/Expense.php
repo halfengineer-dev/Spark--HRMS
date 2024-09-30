@@ -24,6 +24,7 @@ class Expense extends ExpenseModel
         return [
             [
                 [
+                    'currency_id',
                     'id',
                     'amount',
                     'check_id',
@@ -35,7 +36,6 @@ class Expense extends ExpenseModel
             ],
             [
                 [
-                    'currency_id',
                     'type_id',
                     'created_by_id',
                     'invoice_no',
@@ -84,8 +84,9 @@ class Expense extends ExpenseModel
     public function search($params)
     {
         $query = ExpenseModel::find()->alias('e')
-            ->joinWith('currency as c')
-            ->joinWith('type as t')
+            ->
+        // ->joinWith('currency as c')
+        joinWith('type as t')
             ->joinWith('createdBy as cb')
             ->joinWith('company as cm');
 
@@ -112,7 +113,8 @@ class Expense extends ExpenseModel
             'e.state_id' => $this->state_id,
             'e.type_id' => $this->type_id,
             'e.recurring_type_id' => $this->recurring_type_id,
-            'e.vendor_id' => $this->vendor_id
+            'e.vendor_id' => $this->vendor_id,
+            'e.currency_id' => $this->currency_id
         ]);
 
         $query->andFilterWhere([
@@ -160,12 +162,8 @@ class Expense extends ExpenseModel
             'e.created_on',
             $this->created_on
         ])
-            ->andFilterWhere([
-            'like',
-            'c.name',
-            $this->currency_id
-        ])
-            ->andFilterWhere([
+            ->
+        andFilterWhere([
             'like',
             'cm.title',
             $this->company_id

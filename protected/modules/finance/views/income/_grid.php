@@ -25,6 +25,7 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'currency_id',
                 'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('currency_id');
                 }
