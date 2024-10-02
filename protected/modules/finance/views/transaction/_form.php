@@ -26,8 +26,7 @@ echo $form->errorSummary($model);
                               <?php echo $form->field($model, 'account')->textInput(['maxlength' => 32])  ?>
                               <?php echo $form->field($model, 'ifsc')->textInput(['maxlength' => 32])  ?>
                               <?php echo $form->field($model, 'mobile')->textInput(['maxlength' => 32])  ?>
-                              <?php //echo $form->field($model, 'model_id')->dropDownList($model->getModelOptions(), ['prompt' => '']) ?>
-                              <?php //echo $form->field($model, 'model_type')->textInput(['maxlength' => 255]) ?>
+
                               <?php echo $form->field($model, 'amount')->textInput(['maxlength' => 255]) ?>
                               <?php echo $form->field($model, 'remarks')->textInput(['maxlength' => 255]) ?>
                      </div>
@@ -38,6 +37,8 @@ echo $form->errorSummary($model);
                               <?php /*echo $form->field($model, 'transaction')->textInput(['maxlength' => 255]) */ ?>
                               <?php echo $form->field($model, 'bank_id')->dropDownList($model->getBankOptions(), ['prompt' => '']) ?>
                         <?php if(User::isAdmin()){?> 
+                              <?php echo $form->field($model, 'model_id')->textInput(['maxlength' => 32])  ?>
+                              <?php echo $form->field($model, 'model_type')->textInput(['maxlength' => 255]) ?>
                              <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
       <?php }?>                        
      
