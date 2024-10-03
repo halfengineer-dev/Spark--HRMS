@@ -53,9 +53,7 @@ if (is_null($model->profile)) {
                 }
                 $this->context->addPanelPage('Detail', $model, 'userProfile');
                 if (User::isAdmin()) {
-                    $this->context->addPanel('Appraisals', 'employeePackages', 'Package', $model);
                     $this->context->addPanel('Assets', 'logs', 'Log', $model, null, false);
-                    $this->context->addPanel('Access Cards', 'accessCards', 'AccessCard', $model);
                     $this->context->addPanel('LoginHistories', 'loginHistories', 'LoginHistory', $model);
                 }
                 if (User::isAdmin() || User::hasDepartment("HR")) {
@@ -70,7 +68,6 @@ if (is_null($model->profile)) {
                 $this->context->addPanel('Projects', 'pmsProjects', 'Project', $model);
                 $this->context->addPanel('Tasks', 'tasks', 'Task', $model, null, false);
                 $this->context->addPanel('Bugs', 'bugs', 'Task', $model, null, false);
-                $this->context->addPanel('Vehicles', 'vehicles', 'Vehicle', $model);
                 $this->context->addPanel('Project Status', 'pmsProjectStatuses', 'ProjectStatus', $model, null, false);
                 $this->context->addPanel('User Status', 'userStatuses', 'UserStatus', $model);
                 $this->context->addPanel('Project Feedback', 'pmsClientFeedbacks', 'ClientFeedback', $model, null, false);
@@ -90,8 +87,7 @@ if (is_null($model->profile)) {
                         'id' => $model->id
                     ]));
                 }
-                $this->context->addPanel('WFH', 'hrisWfhRequests', 'WfhRequest', $model);
-                $this->context->addPanel('Vaccinations', 'vaccinations', 'Record', $model);
+
                 $this->context->addPanel('Activities', 'myFeeds', 'Feed', $model);
                 $this->context->endPanel();
                 ?>

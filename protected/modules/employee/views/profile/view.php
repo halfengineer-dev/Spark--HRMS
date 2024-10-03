@@ -212,7 +212,11 @@ if (User::hasAccess(5000, 'HR')) {
 }
 $this->context->addPanel('WorkHistories', 'workHistories', 'WorkHistory', $model /* ,null,true */);
 $this->context->addPanel('Access Card', 'accessCard', 'AccessCard', $model /* ,null,true */);
+$this->context->addPanel('Vehicles', 'vehicles', 'Vehicle', $model);
+$this->context->addPanel('WFH', 'hrisWfhRequests', 'WfhRequest', $model);
+$this->context->addPanel('Vaccinations', 'vaccinations', 'Record', $model);
 $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
+
 $this->context->addPanel('Emails In', 'EmailsIn', 'EmailQueue', $model, 'smtp' /* ,null,true */);
 $this->context->addPanel('Emails Out', 'EmailsOut', 'EmailQueue', $model, 'smtp' /* ,null,true */);
 $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
