@@ -1936,4 +1936,12 @@ class Profile extends \app\components\TActiveRecord
         }
         return 0;
     }
+    
+    public function getVehicles()
+    {
+        $vehicle = Vehicle::find()->where([
+            'user_id' => $this->id
+        ]);
+        return $vehicle;
+    }
 }

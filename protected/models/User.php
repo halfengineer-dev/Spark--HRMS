@@ -3259,13 +3259,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return (int) $query->sum('work_time');
     }
 
-    public function getVehicles()
-    {
-        $vehicle = Vehicle::find()->where([
-            'user_id' => $this->id
-        ]);
-        return $vehicle;
-    }
 
     /**
      *
