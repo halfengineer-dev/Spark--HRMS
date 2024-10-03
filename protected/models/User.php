@@ -13,6 +13,7 @@ namespace app\models;
 
 use app\components\helpers\TArrayHelper;
 use app\components\helpers\TEmailTemplateHelper;
+use app\components\helpers\TStringHelper;
 use app\models\File as UserFiles;
 use app\modules\asset\models\Log;
 use app\modules\attendance\models\AccessCard;
@@ -26,7 +27,6 @@ use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\modules\employee\models\Skill;
-use app\modules\employee\models\Vehicle;
 use app\modules\employee\models\WorkHistory;
 use app\modules\gitlab\models\Commit as GitCommit;
 use app\modules\gitlab\models\Merge as GitMerge;
@@ -35,7 +35,7 @@ use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Ticket as HelpdeskTicket;
 use app\modules\hris\models\Benefit;
 use app\modules\hris\models\Claim;
-use app\modules\hris\models\WfhRequest as HrisWfhRequest;
+use app\modules\ldap\components\LdapUserTrait;
 use app\modules\pms\models\Agreement as PmsAgreement;
 use app\modules\pms\models\Client as PmsClient;
 use app\modules\pms\models\ClientFeedback as PmsClientFeedback;
@@ -53,15 +53,14 @@ use app\modules\pms\models\ReleaseSheetItem as PmsReleaseSheetItem;
 use app\modules\pms\models\Task as PmsTask;
 use app\modules\pms\models\TaskType as PmsTaskType;
 use app\modules\pms\models\Team as PmsTeam;
-use app\modules\qa\models\Timer as QaTimer;
 use app\modules\pms\models\Timer as PmsTimer;
 use app\modules\qa\models\Request as QaRequest;
+use app\modules\qa\models\Timer as QaTimer;
 use app\modules\review\models\Feedback;
 use app\modules\review\models\Feedback as ReviewFeedback;
 use app\modules\review\models\Goal as ReviewGoal;
 use app\modules\review\models\My as ReviewMy;
 use app\modules\target\models\Goal as TargetGoal;
-use app\modules\vaccination\models\Record as VaccinationRecord;
 use app\modules\wiki\models\Document as WikiDocument;
 use Yii;
 use yii\data\ActiveDataProvider;
@@ -69,8 +68,6 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\VarDumper;
 use yii\httpclient\Client;
 use yii\web\NotFoundHttpException;
-use app\components\helpers\TStringHelper;
-use app\modules\ldap\components\LdapUserTrait;
 
 /**
  * This is the model class for table "tbl_user".
@@ -3326,27 +3323,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ]);
     }
 
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getHrisWfhRequests()
-    {
-        return $this->hasMany(HrisWfhRequest::class, [
-            'user_id' => 'id'
-        ]);
-    }
 
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getVaccinations()
-    {
-        return $this->hasMany(VaccinationRecord::class, [
-            'user_id' => 'id'
-        ]);
-    }
 
     public function isAllowed($manager = false)
     {

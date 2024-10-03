@@ -20,13 +20,15 @@ use app\models\User;
 use app\modules\attendance\models\AccessCard;
 use app\modules\calling\models\Log;
 use app\modules\company\models\Company;
+use app\modules\hris\models\Claim;
+use app\modules\hris\models\Fine;
+use app\modules\hris\models\WfhRequest as HrisWfhRequest;
 use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
+use app\modules\vaccination\models\Record as VaccinationRecord;
 use app\modules\ytd\models\Investment;
 use Yii;
 use yii\helpers\Url;
-use app\modules\hris\models\Claim;
-use app\modules\hris\models\Fine;
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -1936,12 +1938,34 @@ class Profile extends \app\components\TActiveRecord
         }
         return 0;
     }
-    
+
     public function getVehicles()
     {
         $vehicle = Vehicle::find()->where([
             'user_id' => $this->id
         ]);
         return $vehicle;
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getHrisWfhRequests()
+    {
+        return $this->hasMany(HrisWfhRequest::class, [
+            'user_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getVaccinations()
+    {
+        return $this->hasMany(VaccinationRecord::class, [
+            'user_id' => 'id'
+        ]);
     }
 }
