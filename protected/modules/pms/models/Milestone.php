@@ -114,9 +114,9 @@ class Milestone extends \app\components\TActiveRecord
             }
         } else {}
 
-        //special case where milestone is created before project
+        // special case where milestone is created before project
         if (strtotime($this->created_on) < strtotime($this->project->created_on)) {
-            $this->created_on = date('Y-m-d H:i:s');
+            $this->created_on = $this->project->created_on;
         }
         return parent::beforeValidate();
     }
