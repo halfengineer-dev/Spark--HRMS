@@ -382,6 +382,7 @@ class ProjectController extends TController
                         $milestone->state_id = Milestone::STATE_NSY;
                         $milestone->type_id = 0;
                         $milestone->is_extended = 1;
+                        $milestone->created_on = date('Y-m-d H:i:s');
                         $milestone->save();
                     }
                     $transfered = 0;
