@@ -3256,7 +3256,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return (int) $query->sum('work_time');
     }
 
-
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -3322,8 +3321,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'created_by_id' => 'id'
         ]);
     }
-
-
 
     public function isAllowed($manager = false)
     {
@@ -3496,7 +3493,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($goal) {
             $feedback = Feedback::find()->cache()
                 ->Where([
-                'goal_id' => $goal->id
+                'goal_id' => $goal->id,
+                'state_id' => Feedback::STATE_COMPLETED
             ])
                 ->orderBy('id DESC')
                 ->one();
