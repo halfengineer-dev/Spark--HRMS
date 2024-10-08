@@ -228,7 +228,7 @@ class UserStatusController extends TController
         $model->work_done = "";
         $model->work_pending = "";
         $model->work_time = "00:00:00";
-        $model->extra_time = "00:00";
+        $model->extra_time = "01:00";
         $time = 0;
         $time += $model->todayTaskTime();
         $time += $model->todayTicketTime();
