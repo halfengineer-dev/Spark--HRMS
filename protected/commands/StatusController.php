@@ -187,7 +187,7 @@ class StatusController extends TConsoleController
                 $model->date = $date;
                 $model->created_by_id = $user->id;
 
-                $model->extra_time = 0;
+                $model->extra_time = 3600;
                 $model->state_id = UserStatus::STATE_SUBMITTED;
 
                 $model->work_done = $date . " NONE";
