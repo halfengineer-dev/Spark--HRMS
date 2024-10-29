@@ -64,7 +64,7 @@ class Package extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->employee . ' =>Package - CTC:' . $this->ctc * 12;
+        return (string) $this->employee . ' =>Package - CTC:' . $this->ctc * 12 . ': Valid Till ' . $this->next_review_date;
     }
 
     public function getYearlyCTC()
