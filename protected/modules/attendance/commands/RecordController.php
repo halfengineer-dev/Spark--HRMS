@@ -32,7 +32,8 @@ class RecordController extends TConsoleController
     {
         return [
             'date',
-            'force'
+            'force',
+            'extra'
         ];
     }
 
@@ -40,7 +41,8 @@ class RecordController extends TConsoleController
     {
         return [
             'd' => 'date',
-            'f' => 'force'
+            'f' => 'force',
+            'e' => 'extra'
         ];
     }
 

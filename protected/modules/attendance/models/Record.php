@@ -1905,7 +1905,7 @@ class Record extends \app\components\TActiveRecord
             self::log($record . '  Attendance original:' . $record->total_time);
             $last = $record->getPrevious();
             if ($last && $last->state_id != self::STATE_PRESENT) {
-                $last = $record->getNext();
+                $last = $last->getPrevious();
             }
 
             if ($last) {
