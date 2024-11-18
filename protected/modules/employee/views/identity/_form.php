@@ -8,8 +8,8 @@ use app\models\User;
 /* @var $form yii\widgets\ActiveForm */
 ?>
 <header class="card-header">
-                            <?php echo strtoupper(Yii::$app->controller->action->id); ?>
-                        </header>
+     <?php echo strtoupper(Yii::$app->controller->action->id); ?>
+</header>
 <div class="card-body">
 
     <?php
@@ -28,7 +28,6 @@ use app\models\User;
 </div>
 
 	<div class="col-md-6">
-             <?= $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
              <?= $form->field($model, 'adhaar_number')->textInput(['maxlength' => 255]) ?>
              <?= $form->field($model, 'contact_no')->textInput(['maxlength' => 20]) ?>
             <?= $form->field($model, 'pan_number')->textInput(['maxlength' => 256])  ?>

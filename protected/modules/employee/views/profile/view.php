@@ -4,6 +4,7 @@ use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap5\Alert;
 use app\models\User;
 use app\components\profileimage\ProfileImage;
+use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Profile */
 
@@ -122,6 +123,9 @@ echo $model->job_description;
 			<div class="card-body">
     <?php
     if (isset($model->identity)) {
+        echo Html::a('Update', $model->identity->getUrl('update'), [
+            'class' => 'btn btn-warning float-right'
+        ]);
         echo \app\components\TDetailView::widget([
             'id' => 'identity-detail-view',
             'model' => $model->identity,
