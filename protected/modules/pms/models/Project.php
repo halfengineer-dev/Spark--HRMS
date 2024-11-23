@@ -1252,6 +1252,12 @@ class Project extends \app\components\TActiveRecord
         ProjectStatus::deleteRelatedAll([
             'project_id' => $this->id
         ]);
+        ProjectReport::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
+        ProjectRoom::deleteRelatedAll([
+            'project_id' => $this->id
+        ]);
         ReleaseSheetItem::deleteRelatedAll([
             'project_id' => $this->id
         ]);
