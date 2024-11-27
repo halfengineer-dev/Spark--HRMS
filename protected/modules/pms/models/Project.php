@@ -1580,6 +1580,7 @@ class Project extends \app\components\TActiveRecord
                     $this->holdProgressTasks();
                     $this->closeReleaseSheetItems();
                     $this->closeTestRequests();
+                    $this->autoSubmitProjectStatus();
                     break;
                 case self::STATE_MAINTANCE:
                 case self::STATE_PLAN:
@@ -2749,6 +2750,10 @@ class Project extends \app\components\TActiveRecord
         ]);
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getTimers()
     {
         $timersQuery = Timer::find()->alias('t');
@@ -2759,13 +2764,20 @@ class Project extends \app\components\TActiveRecord
         return $timersQuery;
     }
 
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getWorkingUsers()
+    {
+        return $this->getTimers()->andWhere([
+            't.state_id' => Timer::STATE_START
+        ]);
+    }
+
     public function getWorkingUsersCount()
     {
-        return $this->getTimers()
-            ->andWhere([
-            't.state_id' => Timer::STATE_START
-        ])
-            ->count();
+        return $this->getWorkingUsers()->count();
     }
 
     public function showAmount()
@@ -2776,5 +2788,32 @@ class Project extends \app\components\TActiveRecord
             return $this->track_budget;
         }
         return false;
+    }
+
+    public function autoSubmitProjectStatus()
+    {
+        foreach ($this->getWorkingUsers()->each() as $timer) {
+            $timer->stopTimer();
+            $today_status = ProjectStatus::find()->where([
+                'date' => date('Y-m-d', strtotime('-8 hours')),
+                'project_id' => $this->id,
+                'created_by_id' => $timer->created_by_id
+            ])->one();
+
+            if ($today_status == null) {
+
+                $model = new ProjectStatus();
+                $model->loadDefaultValues();
+                $model->state_id = ProjectStatus::STATE_SUBMITTED;
+                $model->date = date('Y-m-d', strtotime('-8 hours'));
+                $model->created_by_id = $timer->created_by_id;
+                $model->project_id = $this->id;
+                $model->type_id = $this->state_id;
+                $work_time = $model->todayProjectWorkTime();
+                $work_time += $model->todayRequestWorkTime();
+                $model->work_time = gmdate('H:i', $work_time);
+                $model->save();
+            }
+        }
     }
 }
