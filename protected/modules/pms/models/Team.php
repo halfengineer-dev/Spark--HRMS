@@ -707,7 +707,7 @@ class Team extends \app\components\TActiveRecord
             $sub .= $department;
         }
         EmailQueue::add([
-            'to' => $department && $department->type_id == Department::TYPE_TECHNICAL ? 'pc@toxsltech.com' : 'hr@toxsltech.com',
+            'to' =>  'hr@toxsltech.com',
             'cc' => ($department) ? $department->email : null,
             'subject' => $sub,
             'html' => $html
