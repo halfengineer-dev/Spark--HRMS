@@ -47,7 +47,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'bill_file',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('bill_file', true)
+                    'value' => $model->getBillFileLink()
                 ],
                 [
                     'attribute' => 'check_file',

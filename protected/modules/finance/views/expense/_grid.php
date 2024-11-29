@@ -61,7 +61,7 @@ use app\models\File;
                 'attribute' => 'bill_file',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('bill_file');
+                    return $data->getBillFileLink();
                 }
             ],
             'check_no',
