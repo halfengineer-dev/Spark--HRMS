@@ -1015,4 +1015,19 @@ class Expense extends \app\components\TActiveRecord
             ]
         ];
     }
+
+    public function getBillFileLink()
+    {
+        if (! empty($this->bill_file)) {
+            return $this->billFile->linkify();
+        }
+        $query = $this->getFiles();
+        if ($query->count() > 0) {
+            $file = $query->orderBy('id DESC')->one();
+            if ($file) {
+                return $file->linkify();
+            }
+        }
+        return null;
+    }
 }
