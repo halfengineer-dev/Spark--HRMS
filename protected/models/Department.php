@@ -347,6 +347,13 @@ class Department extends \app\components\TActiveRecord
             'r.rank_id',
             1
         ]);
+        $listQuery->andWhere([
+            'in',
+            'u.id',
+            [
+                3
+            ]
+        ]);
 
         return $listQuery;
     }
