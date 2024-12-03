@@ -486,6 +486,7 @@ class Event extends \app\components\TActiveRecord
 
     public function getEventTypeOff()
     {
+        $typeOff = $this->type_id == self::TYPE_OUT ? self::TYPE_IN : self::TYPE_OUT;
         $event = $this->getPreviousEvents()
             ->andWhere([
             '<',
@@ -493,9 +494,7 @@ class Event extends \app\components\TActiveRecord
             $this->id
         ])
             ->andWhere([
-            '!=',
-            'type_id',
-            $this->type_id
+            'type_id' => $typeOff
         ])
             ->orderBy('id DESC')
             ->one();
