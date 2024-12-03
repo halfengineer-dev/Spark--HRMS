@@ -2961,7 +2961,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             return $event && ($event->type_id == Event::TYPE_IN);
         }
 
-        $status = "Unknown";
+        $status = "Absent";
         $class = "default";
 
         if (! empty($event)) {
@@ -2974,6 +2974,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
             if ($type == Event::TYPE_OUT) {
                 $status = "Out";
+                $class = "danger";
+            }
+            if ($type == Event::TYPE_EXTRA) {
+                $status = "Lunch Out";
                 $class = "danger";
             }
         }
