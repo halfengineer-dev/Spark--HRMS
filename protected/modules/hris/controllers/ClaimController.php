@@ -139,7 +139,7 @@ class ClaimController extends TController
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
 
-        $model->id = $employee->id;
+        $model->user_id = $employee->id;
 
         // adding for_date = end date of last month
         $model->for_date = date('Y-m-t', strtotime('-1 month'));
