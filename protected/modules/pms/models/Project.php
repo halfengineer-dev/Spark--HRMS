@@ -87,6 +87,8 @@ class Project extends \app\components\TActiveRecord
 
     public $currency_type_id;
 
+    public $transfer_task;
+
     const STATE_NSY = 0;
 
     const STATE_PLAN = 1;
