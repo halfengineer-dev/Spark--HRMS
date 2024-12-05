@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS `tbl_pms_project` (
   `manager_id` int(11) NOT NULL ,
   `git_enabled` tinyint(1) DEFAULT '1',
   `time_tracker_required` tinyint(1) DEFAULT '1',
+  `track_budget` tinyint(1) DEFAULT '1',
   `created_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
