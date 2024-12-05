@@ -516,7 +516,9 @@ class Expense extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PAID:
-                    $this->day = date("Y-m-d");
+                    if (empty($this->day)) {
+                        $this->day = date("Y-m-d");
+                    }
                     break;
             }
         }
