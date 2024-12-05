@@ -1577,10 +1577,10 @@ class Project extends \app\components\TActiveRecord
                             'priority_id' => self::PRIORITY_MEDIUM
                         ]);
                     }
+                    $this->autoSubmitProjectStatus();
                     $this->holdProgressTasks();
                     $this->closeReleaseSheetItems();
                     $this->closeTestRequests();
-                    $this->autoSubmitProjectStatus();
                     break;
                 case self::STATE_MAINTANCE:
                 case self::STATE_PLAN:
@@ -2792,7 +2792,9 @@ class Project extends \app\components\TActiveRecord
 
     public function autoSubmitProjectStatus()
     {
+        self::log($this . ' :project   working  users: ' . $this->getWorkingUsers()->count());
         foreach ($this->getWorkingUsers()->each() as $timer) {
+            self::log($this . ' :project   working  user timer: ' . $timer);
             $timer->stopTimer();
             $today_status = ProjectStatus::find()->where([
                 'date' => date('Y-m-d', strtotime('-8 hours')),
@@ -2808,10 +2810,11 @@ class Project extends \app\components\TActiveRecord
                 $model->date = date('Y-m-d', strtotime('-8 hours'));
                 $model->created_by_id = $timer->created_by_id;
                 $model->project_id = $this->id;
-                $model->type_id = $this->state_id;
+                $model->type_id = $this->type_id;
                 $work_time = $model->todayProjectWorkTime();
                 $work_time += $model->todayRequestWorkTime();
-                $model->work_time = gmdate('H:i', $work_time);
+                $model->work_time = $work_time;
+                $model->release_info = '';
                 $model->save();
             }
         }
