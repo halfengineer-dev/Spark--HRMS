@@ -63,6 +63,7 @@ use app\modules\review\models\My as ReviewMy;
 use app\modules\target\models\Goal as TargetGoal;
 use app\modules\wiki\models\Document as WikiDocument;
 use Yii;
+use yii\caching\TagDependency;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\helpers\VarDumper;
@@ -3661,5 +3662,18 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             User::hasRankGreaterThan(10)
         ])
             ->one();
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getFeeds()
+    {
+        return $this->hasMany(Feed::class, [
+            'created_by_id' => 'id'
+        ])->cache(3600, new TagDependency([
+            'tags' => $this->getCacheTag('feeds')
+        ]));
     }
 }
