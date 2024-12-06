@@ -436,7 +436,7 @@ class InvoiceController extends TController
             'margin_left' => 0,
             'margin_right' => 0,
             'margin_top' => 0,
-            'margin_bottom' => 0,
+            'margin_bottom' => 17,
             'margin_header' => 0,
             'margin_footer' => 0,
             'default_font_size' => 9,
@@ -451,7 +451,7 @@ class InvoiceController extends TController
         $mpdf->Output($pathsrc, 'F');
 
         $pathout = TFileHelper::getTempDirectory() . '/' . $name . '.signed.pdf';
-        PdfSignHelper::sign($pathsrc, $pathout, $model->company->legal_name, $model->company->country, 'Invoice for ' . $model->project, $model->company->getActiveContact()->email);
+        PdfSignHelper::sign($pathsrc, $pathout, $model->company->legal_name, $model->company->country, 'Invoice for ' . $model->project, $model->company->getActiveContact()->email ?? '');
         @ob_clean();
         return Yii::$app->response->sendFile($pathout);
         // $mpdf->Output($model . '.pdf', 'D');
