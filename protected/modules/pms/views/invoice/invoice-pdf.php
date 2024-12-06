@@ -19,10 +19,10 @@ $client = $model->client;
 ?>
 
 	<!-- first pdf -->
-	<div style="background-color: #fff; overflow-x: auto;">
+	<div style="background-color: transparent; overflow-x: auto;">
 
 		<table width="100%" cellpadding="0" cellspacing="0"
-			style="margin: 30px auto; max-width: 100%; background: #fff; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 40px 64px 20px; table-layout: fixed;">
+			style="margin: 30px auto; max-width: 100%; background: transparent; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 40px 64px 20px; table-layout: fixed;">
 			<tr>
 				<td align="center">
 					<table cellspacing="0" cellpadding="0" style="width: 100%;">
@@ -350,7 +350,10 @@ $client = $model->client;
 	</div>
 
 	<htmlpagefooter name="ToxslSignature">
-	<table width="100%" name='footer' style="padding: 20px 35px 45px">
+	<table width="100%" name='footer'
+		style="padding: 20px 35px 45px; margin-top: 40px;">
+
+
 		<tr>
 
 			<td
@@ -372,6 +375,9 @@ $client = $model->client;
 					
 				</td>
 		</tr>
+
+
+
 		<tr>
 			<td
 				style='font-size: 12px; color: #000; text-align: left; padding: 0;'>
@@ -624,6 +630,16 @@ $client = $model->client;
 		</table>
 	</div>
 	<?php }?>
+
+
+
+
+
+
+
+
+
+
 
 
 
