@@ -411,6 +411,7 @@ class Profile extends \app\components\TActiveRecord
                 'string',
                 'max' => 20
             ],
+
             [
                 [
                     'company_id'
