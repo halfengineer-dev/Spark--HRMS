@@ -29,6 +29,7 @@ use app\modules\vaccination\models\Record as VaccinationRecord;
 use app\modules\ytd\models\Investment;
 use Yii;
 use yii\helpers\Url;
+use borales\extensions\phoneInput\PhoneInputValidator;
 
 /**
  * This is the model class for table "tbl_employee_profile".
@@ -409,8 +410,17 @@ class Profile extends \app\components\TActiveRecord
                     'alternate_contact'
                 ],
                 'string',
+                'min' => 7,
                 'max' => 20
             ],
+            [
+                [
+                    'contact_no',
+                    'alternate_contact'
+                ],
+                PhoneInputValidator::class
+            ],
+
             [
                 [
                     'company_id'
