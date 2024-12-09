@@ -14,7 +14,6 @@ namespace app\modules\employee\models;
 use app\models\User;
 use Yii;
 use app\modules\calling\models\Log;
-use borales\extensions\phoneInput\PhoneInputValidator;
 
 /**
  * This is the model class for table "tbl_employee_identity".
@@ -179,14 +178,7 @@ class Identity extends \app\components\TActiveRecord
                     'contact_no'
                 ],
                 'string',
-                'min' => 7,
                 'max' => 20
-            ],
-            [
-                [
-                    'contact_no'
-                ],
-                PhoneInputValidator::class
             ],
             [
                 [

@@ -2,6 +2,7 @@
 use app\components\TActiveForm;
 use app\models\User;
 use yii\helpers\Html;
+use borales\extensions\phoneInput\PhoneInput;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Profile */
@@ -55,7 +56,24 @@ echo $form->field($model, 'joining_date')->widget(yii\jui\DatePicker::class, [
 ])?>
 	 <?php echo $form->field($model, 'emp_code')->textInput(['maxlength' => 32])  ?>
 	 <?php echo $form->field($model, 'profile_image',['enableClientValidation'=>true])->fileInput()  ?>
-	 <?php echo $form->field($model, 'contact_no')->textInput(['maxlength' => 20]) ?>
+	 <div class="col-md-6">
+	<?php
+
+echo $form->field($model, 'contact_no')
+    ->label(false)
+    ->input('contact_no', [
+    'placeholder' => 'Enter Phone Number',
+    'maxlength' => 10
+])
+    ->widget(PhoneInput::className(), [
+    'jsOptions' => [
+        'separateDialCode' => true,
+        'autoPlaceholder' => 'off',
+        'initialCountry' => 'IN'
+    ]
+]);
+?>
+</div>
 	 <?php echo $form->field($model, 'private_email')->textInput(['maxlength' => 255])  ?>
 	 <?php
 
@@ -86,13 +104,29 @@ echo $form->field($model, 'exit_date')->widget(yii\jui\DatePicker::class, [
         'class' => 'form-control'
     ],
     'clientOptions' => [
-     //   'minDate' => date('Y-m-d'),
+        // 'minDate' => date('Y-m-d'),
         'maxDate' => date('Y-m-d'),
         'changeMonth' => true,
         'changeYear' => true
     ]
 ])?>
- <?php echo $form->field($model, 'alternate_contact')->textInput(['maxlength' => 20])  ?>
+  <?php
+
+echo $form->field($model, 'alternate_contact')
+    ->label(false)
+    ->input('alternate_contact', [
+    'placeholder' => 'Enter Phone Number',
+    'maxlength' => 10
+])
+    ->widget(PhoneInput::className(), [
+    'jsOptions' => [
+        'separateDialCode' => true,
+        'autoPlaceholder' => 'off',
+        'initialCountry' => 'IN'
+    ]
+]);
+?>
+
 	 		
 
 <div class="row">
