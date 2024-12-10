@@ -2,6 +2,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use borales\extensions\phoneInput\PhoneInput;
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Vendor */
 /* @var $form yii\widgets\ActiveForm */
@@ -27,7 +28,23 @@ echo $form->errorSummary($model);
 	<div class="col-md-4">
                       <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
                       <?php echo $form->field($model, 'full_name')->textInput(['maxlength' => 255]) ?>
-                      <?php echo $form->field($model, 'contact_no')->textInput(['maxlength' => 20]) ?>
+                      	<?php
+
+                    echo $form->field($model, 'contact_no')
+                        ->label(false)
+                        ->input('contact_no', [
+                        'placeholder' => 'Enter Phone Number',
+                        'maxlength' => 10
+                    ])
+                        ->widget(PhoneInput::className(), [
+                        'jsOptions' => [
+                            'separateDialCode' => true,
+                            'autoPlaceholder' => 'off',
+                            'initialCountry' => 'IN'
+                        ]
+                    ]);
+                    ?>
+      
                      </div>
 	<div class="col-md-4">
                       <?php echo $form->field($model, 'bank_account')->textInput(['maxlength' => 32])  ?>
