@@ -2,6 +2,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use borales\extensions\phoneInput\PhoneInput;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Identity */
@@ -29,7 +30,22 @@ use app\models\User;
 
 	<div class="col-md-6">
              <?= $form->field($model, 'adhaar_number')->textInput(['maxlength' => 255]) ?>
-             <?= $form->field($model, 'contact_no')->textInput(['maxlength' => 20]) ?>
+             	<?php
+
+            echo $form->field($model, 'contact_no')
+                ->label(false)
+                ->input('contact_no', [
+                'placeholder' => 'Enter Phone Number',
+                'maxlength' => 10
+            ])
+                ->widget(PhoneInput::className(), [
+                'jsOptions' => [
+                    'separateDialCode' => true,
+                    'autoPlaceholder' => 'off',
+                    'initialCountry' => 'IN'
+                ]
+            ]);
+            ?>
             <?= $form->field($model, 'pan_number')->textInput(['maxlength' => 256])  ?>
 </div>
 	<div class="col-md-6">
