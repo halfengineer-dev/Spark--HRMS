@@ -847,7 +847,7 @@ class Task extends \app\components\TActiveRecord
 
         if ($this->milestone) {
             self::log('  overrun :' . $this->milestone->isDelayed());
-            if (! User::hasRankGreaterThan(9000) && $this->milestone->isDelayed()) {
+            if (! User::isAdmin() && $this->milestone->isDelayed()) {
                 self::log('  Form Error :milestone overrun');
                 $this->addError('title', 'milestone overrun');
             }
