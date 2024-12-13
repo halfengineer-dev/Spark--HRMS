@@ -494,7 +494,7 @@ class ProjectController extends TController
         if (! $model->isActive()) {
             throw new HttpException(403, Yii::t('app', 'project state not valid.'));
         }
-        if ($model->is_lock) {
+        if ($model->is_lock && ! User::hasRankGreaterThan(9000)) {
             throw new HttpException(403, Yii::t('app', 'Project is locked'));
         }
         if (isset($action) && $action == 'add') {
