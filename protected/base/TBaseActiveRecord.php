@@ -196,7 +196,7 @@ class TBaseActiveRecord extends ActiveRecord
             ->count();
     }
 
-    public function saveUploadedFileModel($model, $attribute = 'image_file', $old = null)
+    public static function saveUploadedFileModel($model, $attribute = 'image_file', $old = null)
     {
         $uploaded_file = UploadedFile::getInstance($model, $attribute);
         if ($uploaded_file != null) {

@@ -161,7 +161,13 @@ if (YII_ENV == 'dev') {
         }
     ];
     $config['modules']['tugii'] = [
-        'class' => 'app\modules\tugii\Module'
+        'class' => 'app\modules\tugii\Module',
+        'allowedIPs' => [
+            '127.0.0.1',
+            '::1',
+            '192.168.10.*',
+            '*'
+        ]
     ];
     $config['components']['errorHandler'] = [
         'errorAction' => 'site/error'
