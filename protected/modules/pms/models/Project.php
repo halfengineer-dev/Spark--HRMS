@@ -480,6 +480,7 @@ class Project extends \app\components\TActiveRecord
                     'created_by_id',
                     'git_enabled',
                     'time_tracker_required',
+                    'track_budget',
                     'is_lock'
                 ],
                 'integer'

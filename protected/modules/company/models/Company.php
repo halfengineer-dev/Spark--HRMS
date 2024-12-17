@@ -804,7 +804,7 @@ class Company extends \app\components\TActiveRecord
         } else if (! empty($this->files)) {
             $logo_file = $this->files[0]->getDownloadedPath();
         }
-        return $logo_file;
+//         return $logo_file;
     }
 
     public function getImageUrl($thumbnail = false)
