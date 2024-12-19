@@ -608,11 +608,11 @@ class Agreement extends \app\components\TActiveRecord
 			<td>Start Date</td>
 			<td>End Date</td>
 			<td>State</td>
-	        <td>Cost</td>
+	        <td>Estimated Time</td>
 		</tr>";
         $total = 0;
         foreach ($record->each() as $key => $milestone) {
-            $total = $total + $milestone->amount;
+            $total = $total + $milestone->estimated_time;
             $key = $key + 1;
             $data .= "<tr>
 			<td> $key </td>
@@ -621,11 +621,11 @@ class Agreement extends \app\components\TActiveRecord
             <td> $milestone->planned_start_date  </td>
             <td> $milestone->planned_end_date  </td>
 			<td> $milestone->stateBadge</td>
-	        <td> $milestone->amount </td>
+	        <td> $milestone->estimated_time </td>
 		</tr>";
         }
 
-        $data .= "<tr><th colspan ='4' style='text-align:left'>Total Amount</th><th>" . $total . "</th></tr>";
+        $data .= "<tr><th colspan ='4' style='text-align:left'>Total Time</th><th>" . $total . "</th></tr>";
 
         $data .= "</table></div>";
 
