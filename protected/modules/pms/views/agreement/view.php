@@ -2,6 +2,7 @@
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\HtmlPurifier;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Agreement */
 
@@ -89,7 +90,7 @@ echo UserAction::widget([
 		<div class="card-body">
 			<div class="agreement-panel">
 
-		<?php  echo HtmlPurifier::process($model->content);?>
+		<?php  echo TRichTextEditor::process($model->content);?>
 				</div>
 		</div>
 	</div>
