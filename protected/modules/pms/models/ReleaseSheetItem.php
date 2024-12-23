@@ -467,7 +467,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
 
             return true;
         }

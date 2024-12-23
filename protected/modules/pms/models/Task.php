@@ -850,6 +850,7 @@ class Task extends \app\components\TActiveRecord
             if (! User::isAdmin() && $this->milestone->isDelayed()) {
                 self::log('  Form Error :milestone overrun');
                 $this->addError('title', 'milestone overrun');
+                return false;
             }
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;

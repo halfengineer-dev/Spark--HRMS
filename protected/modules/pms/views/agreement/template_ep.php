@@ -8,7 +8,7 @@
 	padding: 15px;
 }
 </style>
-<font face="arial">
+<div>
 	<h2 align="center">Execution Plan</h2>
 	<p align="center">
 		<b><?php
@@ -29,7 +29,8 @@ echo $project->title;
 	<p>
 		<b>Reusability:</b>
 	</p>
-	</ul> <span><b>Technology to be used :</b></span>
+	</ul>
+	<span><b>Technology to be used :</b></span>
 	<table class="table-plan" border="1" width="100%"
 		style="border-collapse: collapse" cellpadding="8">
 		<tr>
@@ -48,7 +49,8 @@ echo $project->title;
       <?php
     }
     ?>
-   </table> <b>Milestone Terms:</b>
+   </table>
+	<b>Milestone Terms:</b>
 
 	<table class="table-plan" border="1" width="100%"
 		style="border-collapse: collapse" cellpadding="8">
@@ -118,6 +120,7 @@ echo $project->title;
       <?php
     }
     ?>
-   </table> <br />
+   </table>
+	<br />
 
-</font>
+</div>

@@ -9,6 +9,7 @@ use yii\helpers\Url;
 use yii\widgets\ListView;
 use app\modules\videocall\widgets\VideoCall;
 use app\modules\videocall\models\Session;
+use app\components\TRichTextEditor;
 ?>
 <div class="card">
 	<div class="card-body">
@@ -199,7 +200,7 @@ echo \app\components\TDetailView::widget([
 					<h4>Description</h4>
 				</div>
 				<div class="card-body">
-                    <?php echo $model->description; ?> 
+                    <?php echo TRichTextEditor::process($model->description); ?> 
             
 
 				</div>
