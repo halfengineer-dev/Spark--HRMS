@@ -538,7 +538,7 @@ class Agreement extends \app\components\TActiveRecord
         $team = $this->project->getTeams();
         $data = "<div>
             
-        <table class='table-plan' border='1' width='100%'
+        <table class='table table-bordered' border='1' width='100%'
             style='border-collapse: collapse' cellpadding='8'>
         <caption style='text-align: left;  margin: 20px 0;'> <b>Team Members:</b> </caption>
 		<tr>
@@ -569,7 +569,7 @@ class Agreement extends \app\components\TActiveRecord
         $platforms = $this->project->getProjectPlatforms();
         $data = "<div>
             
-        <table class='table-plan' border='1' width='100%'
+        <table class='table table-bordered' border='1' width='100%'
             style='border-collapse: collapse' cellpadding='8'>
         <caption style='text-align: left;  margin: 20px 0;'> <b>Technology Platforms :</b> </caption>
 		<tr>
@@ -598,7 +598,7 @@ class Agreement extends \app\components\TActiveRecord
 
         $data = "<div>
         
-        <table class='table-plan' border='1' width='100%'
+        <table class='table table-bordered' border='1' width='100%'
             style='border-collapse: collapse' cellpadding='8'>
         <caption style='text-align: left;  margin: 20px 0;'> <b>Milestones:</b> </caption>
 		<tr>
