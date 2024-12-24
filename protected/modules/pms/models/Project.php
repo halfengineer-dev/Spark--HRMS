@@ -1592,6 +1592,7 @@ class Project extends \app\components\TActiveRecord
             }
 
             $this->sendMailToTeam($sub, $content);
+            Yii::$app->cache->flush();
         }
         return parent::afterSave($insert, $changedAttributes);
     }
