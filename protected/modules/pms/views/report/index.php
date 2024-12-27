@@ -205,6 +205,9 @@ $form = TActiveForm::begin([
                 'value' => function ($data) {
                     $query = $data->getOpenTasks();
                     $pending_task_time = (int) $query->sum('estimated_time') - (int) $query->sum('actual_time');
+                    if ($pending_task_time < 0) {
+                        $pending_task_time = 0;
+                    }
                     return round($pending_task_time / 3600, 2);
                 }
             ],
