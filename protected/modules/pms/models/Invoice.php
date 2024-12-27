@@ -521,6 +521,9 @@ class Invoice extends \app\components\TActiveRecord
         if (! parent::beforeDelete()) {
             return false;
         }
+        Withdrawal::deleteRelatedAll([
+            'invoice_id' => $this->id
+        ]);
         // TODO : start here
         return true;
     }
@@ -964,8 +967,8 @@ class Invoice extends \app\components\TActiveRecord
         if ($insert || $old_state != $this->state_id) {
 
             switch ($this->state_id) {
-                case self::STATE_PAID:
-
+                case self::STATE_CANCELLED:
+                    $this->closeWithdrawals();
                     break;
 
                 default:
@@ -977,6 +980,25 @@ class Invoice extends \app\components\TActiveRecord
             'html' => $content . '<br/>' . $this->linkify(null, true)
         ]);
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    /**
+     * close Withdrawals
+     */
+    protected function closeWithdrawals()
+    {
+        $withdrawalQuery = $this->getWithdrawals()->andWhere([
+            'in',
+            'state_id',
+            [
+                Withdrawal::STATE_PENDING
+            ]
+        ]);
+        foreach ($withdrawalQuery->each() as $withdrawal) {
+
+            $withdrawal->state_id = Withdrawal::STATE_CANCELLED;
+            $withdrawal->save();
+        }
     }
 
     public function scenarios()
