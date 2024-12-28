@@ -25,6 +25,7 @@ use Yii;
 use yii\helpers\Html;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\components\TRichTextEditor;
 
 /**
  * AgreementController implements the CRUD actions for Agreement model.
@@ -395,22 +396,21 @@ class AgreementController extends TController
     {
         $model = $this->findModel($id);
         $mpdf = new TPdfWriter();
-        $mpdf->WriteHTML($model->content);
+        $mpdf->WriteHTML(TRichTextEditor::process($model->content));
         $mpdf->Output($model . '.pdf', 'D');
         exit();
     }
-    
+
     public function actionPdfWatermark($id)
     {
         $model = $this->findModel($id);
         $mpdf = new TPdfWriter();
         $company = $model->project->company;
         $mpdf->enableImageWaterMark($company->getImageUrl());
-        $mpdf->WriteHTML($model->content);
+        $mpdf->WriteHTML(TRichTextEditor::process($model->content));
         $mpdf->Output($model . '.pdf', 'D');
         exit();
     }
-    
 
     /**
      * Updates an existing Agreement model.
