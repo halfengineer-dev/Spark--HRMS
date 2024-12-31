@@ -220,11 +220,11 @@ class DocumentController extends TController
         $mpdf = new TPdfWriter([
             'mode' => 'c',
             'format' => 'A4',
-            'fontsize' => '11',
-            'margin_left' => 15,
-            'margin_right' => 15,
-            'margin_top' => 10,
-            'margin_bottom' => 10
+            'fontsize' => '9',
+            'margin_left' => 20,
+            'margin_right' => 20,
+            'margin_top' => 30,
+            'margin_bottom' => 30
         ]);
 
         $mpdf->WriteHTML($content);
