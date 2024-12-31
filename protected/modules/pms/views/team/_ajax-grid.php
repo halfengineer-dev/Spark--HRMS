@@ -93,7 +93,7 @@ echo TGridView::widget([
             'format' => 'raw',
             'value' => function ($data) {
 
-                return $data->getPendingTaskHours();
+            return round($data->getPendingTaskHours(), 2);
             }
         ],
 
