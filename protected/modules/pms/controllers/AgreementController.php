@@ -396,7 +396,7 @@ class AgreementController extends TController
     {
         $model = $this->findModel($id);
         $mpdf = new TPdfWriter();
-        $mpdf->WriteHTML(TRichTextEditor::print($model->content));
+        $mpdf->WriteHTML(TRichTextEditor::print($model->getContentForPDF()));
         $mpdf->Output($model . '.pdf', 'D');
         exit();
     }
@@ -407,7 +407,7 @@ class AgreementController extends TController
         $mpdf = new TPdfWriter();
         $company = $model->project->company;
         $mpdf->enableImageWaterMark($company->getImageUrl());
-        $mpdf->WriteHTML(TRichTextEditor::print($model->content));
+        $mpdf->WriteHTML(TRichTextEditor::print($model->getContentForPDF()));
         $mpdf->Output($model . '.pdf', 'D');
         exit();
     }
