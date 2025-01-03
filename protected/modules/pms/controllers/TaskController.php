@@ -602,13 +602,16 @@ class TaskController extends TController
     {
         $model = $this->findModel($id);
         $model->scenario = 'update';
-        if (! User::isAdmin() && $model->state_id >= Task::STATE_INPROGRESS) {
+        if (! User::hasRankGreaterThan(9000) && $model->state_id >= Task::STATE_INPROGRESS) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
-        if (! $model->project->isActive() || $model->project->is_lock) {
+        if (! $model->project->isActive()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to update task as project is not active'));
         }
-
+        if ($model->project->is_lock && ! User::hasRankGreaterThan(9000)) {
+            // not PC
+            throw new HttpException(403, Yii::t('app', 'Project is locked'));
+        }
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -662,7 +665,7 @@ class TaskController extends TController
         if (! $project->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
-        if (! $project->isActive() || $project->is_lock) {
+        if (! $project->isActive()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
         }
         if (! $model->isAllowed()) {
@@ -671,7 +674,10 @@ class TaskController extends TController
         if (! $model->isActive()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to update task'));
         }
-
+        if ($project->is_lock && ! User::hasRankGreaterThan(9000)) {
+            // not PC
+            throw new HttpException(403, Yii::t('app', 'Project is locked'));
+        }
         $model->estimated_time += $time * 60;
         if ($model->save()) {
             \Yii::$app->session->setFlash('info', "$time minutes added to estimated time");
@@ -709,7 +715,9 @@ class TaskController extends TController
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to create task without project report'));
             }
         }
-        if ($project->is_lock) {
+
+        if ($project->is_lock && ! User::hasRankGreaterThan(9000)) {
+            // not PC
             throw new HttpException(403, Yii::t('app', 'Project is locked'));
         }
         $model = new Task();
@@ -798,10 +806,10 @@ class TaskController extends TController
             }
         }
 
-        if ($project->is_lock) {
+        if ($project->is_lock && ! User::hasRankGreaterThan(9000)) {
+            // not PC
             throw new HttpException(403, Yii::t('app', 'Project is locked'));
         }
-
         $model = new Task();
         $model->loadDefaultValues();
 
@@ -937,7 +945,7 @@ class TaskController extends TController
         if (! $project->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
-        if (! $project->isActive() || $project->is_lock) {
+        if (! $project->isActive()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to create task as project is not active'));
         }
         if (! $model->isAllowed()) {
@@ -946,7 +954,10 @@ class TaskController extends TController
         if (! $model->isActive()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to update task'));
         }
-
+        if ($project->is_lock && ! User::hasRankGreaterThan(9000)) {
+            // not PC
+            throw new HttpException(403, Yii::t('app', 'Project is locked'));
+        }
         $day = $day == 1 ? 1 : - 1;
 
         $dateTimeUpdated = strtotime($day . ' days', strtotime($model->planned_end_date));
