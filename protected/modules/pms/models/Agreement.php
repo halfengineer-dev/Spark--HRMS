@@ -548,17 +548,19 @@ class Agreement extends \app\components\TActiveRecord
 			<td>Developer</td>
             <td>Designation</td>
             <td>Pending tasks</td>
+            <td>Signature</td>
 		</tr>";
         foreach ($team->each() as $key => $user) {
             $tasks = $user->user->getPendingTasks()->count();
             $designation = $user->user->profile->designation;
             $key = $key + 1;
             $data .= "<tr>
-			<td> $key </td>
-			<td> {$user->user}  </td>
-            <td> {$designation}  </td>
-			<td> $tasks </td>
-		</tr>";
+            			<td> $key </td>
+            			<td> {$user->user}  </td>
+                        <td> {$designation}  </td>
+            			<td> $tasks </td>
+                        <td>Signature</td>
+            		   </tr>";
         }
 
         $data .= "</table></div>";
