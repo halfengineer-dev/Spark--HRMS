@@ -42,18 +42,18 @@ use Yii;
  */
 class Agreement extends \app\components\TActiveRecord
 {
-
+    
     public function __toString()
     {
         return (string) $this->title;
     }
-
+    
     const STATE_INACTIVE = 0;
-
+    
     const STATE_ACTIVE = 1;
-
+    
     const STATE_DELETED = 2;
-
+    
     public static function getStateOptions()
     {
         return [
@@ -62,13 +62,13 @@ class Agreement extends \app\components\TActiveRecord
             self::STATE_DELETED => "Deleted"
         ];
     }
-
+    
     public function getState()
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-
+    
     public function getStateBadge()
     {
         $list = [
@@ -80,7 +80,7 @@ class Agreement extends \app\components\TActiveRecord
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
+    
     public static function getActionOptions()
     {
         return [
@@ -89,12 +89,12 @@ class Agreement extends \app\components\TActiveRecord
             self::STATE_DELETED => "Delete"
         ];
     }
-
+    
     public static function getTypeOptions()
     {
         return self::listData(Template::findActive()->all());
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -105,17 +105,17 @@ class Agreement extends \app\components\TActiveRecord
             'id' => 'type_id'
         ]);
     }
-
+    
     public static function getProjectOptions()
     {
         return self::listData(Project::findActive()->all());
     }
-
+    
     public static function getClientOptions()
     {
         return self::listData(Client::findActive()->all());
     }
-
+    
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -128,7 +128,7 @@ class Agreement extends \app\components\TActiveRecord
         } else {}
         return parent::beforeValidate();
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -137,7 +137,7 @@ class Agreement extends \app\components\TActiveRecord
     {
         return '{{%pms_agreement}}';
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -260,7 +260,7 @@ class Agreement extends \app\components\TActiveRecord
             ]
         ];
     }
-
+    
     /**
      *
      * @inheritdoc
@@ -289,7 +289,7 @@ class Agreement extends \app\components\TActiveRecord
             'created_on' => Yii::t('app', 'Created On')
         ];
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -300,7 +300,7 @@ class Agreement extends \app\components\TActiveRecord
             'id' => 'created_by_id'
         ]);
     }
-
+    
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -311,11 +311,11 @@ class Agreement extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
-
+    
     public static function getHasManyRelations()
     {
         $relations = [];
-
+        
         $relations['id'] = [
             'feeds',
             'Feed',
@@ -323,7 +323,7 @@ class Agreement extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public static function getHasOneRelations()
     {
         $relations = [];
@@ -344,19 +344,19 @@ class Agreement extends \app\components\TActiveRecord
         ];
         return $relations;
     }
-
+    
     public function isAllowed()
     {
         if (User::isAdmin())
             return true;
-
-        if (User::hasRankGreaterThan(9000)) {
-            return true;
-        }
-
-        return false;
+            
+            if (User::hasRankGreaterThan(9000)) {
+                return true;
+            }
+            
+            return false;
     }
-
+    
     public function updateContent($template)
     {
         return preg_replace_callback('/{(\w+)}/', function ($matches) {
@@ -367,7 +367,7 @@ class Agreement extends \app\components\TActiveRecord
             return $name;
         }, $template->content);
     }
-
+    
     public function getFeeds()
     {
         return $this->hasMany(Feed::class, [
@@ -376,7 +376,7 @@ class Agreement extends \app\components\TActiveRecord
             'model_type' => self::class
         ]);
     }
-
+    
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -385,17 +385,17 @@ class Agreement extends \app\components\TActiveRecord
         // TODO : start here
         return true;
     }
-
+    
     public function beforeSave($insert)
     {
         if (! parent::beforeSave($insert)) {
             return false;
         }
         // TODO : start here
-
+        
         return true;
     }
-
+    
     public function asJson($with_relations = false)
     {
         $json = [];
@@ -421,7 +421,7 @@ class Agreement extends \app\components\TActiveRecord
         if ($with_relations) {
             // createdBy
             $list = $this->createdBy;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -433,7 +433,7 @@ class Agreement extends \app\components\TActiveRecord
             }
             // project
             $list = $this->project;
-
+            
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -446,19 +446,19 @@ class Agreement extends \app\components\TActiveRecord
         }
         return $json;
     }
-
+    
     public function getControllerID()
     {
         return '/pms/' . parent::getControllerID();
     }
-
+    
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
-
+            
             $model->title = \Helper::faker()->text(10);
             $model->content = \Helper::faker()->text;
             $model->is_scope = \Helper::faker()->boolean;
@@ -478,7 +478,7 @@ class Agreement extends \app\components\TActiveRecord
             $model->save();
         }
     }
-
+    
     public function loadDefaultValues($skipIfSet = true)
     {
         parent::loadDefaultValues();
@@ -497,42 +497,42 @@ class Agreement extends \app\components\TActiveRecord
         $this->type_id = 1;
         $this->client_id = 1;
     }
-
+    
     public function getClient()
     {
         return $this->project->client;
     }
-
+    
     public function getDescription()
     {
         return $this->project->description;
     }
-
+    
     public function getStart_date()
     {
         return $this->project->planned_start_date;
     }
-
+    
     public function getEnd_date()
     {
         return $this->project->planned_end_date;
     }
-
+    
     public function getCompany()
     {
         return $this->project->company;
     }
-
+    
     public function getEstimatedHours()
     {
         return $this->project->getEstimatedHours();
     }
-
+    
     public function getActualHours()
     {
         return $this->project->getTotalProjectTime();
     }
-
+    
     public function getTeam()
     {
         $team = $this->project->getTeams();
@@ -558,12 +558,12 @@ class Agreement extends \app\components\TActiveRecord
 			<td> $tasks </td>
 		</tr>";
         }
-
+        
         $data .= "</table></div>";
-
+        
         return $data;
     }
-
+    
     public function getPlatforms()
     {
         $platforms = $this->project->getProjectPlatforms();
@@ -578,7 +578,7 @@ class Agreement extends \app\components\TActiveRecord
             <td>Repository</td>
 		</tr>";
         foreach ($platforms->each() as $key => $platform) {
-
+            
             $key = $key + 1;
             $data .= "<tr>
 			<td> $key </td>
@@ -586,18 +586,18 @@ class Agreement extends \app\components\TActiveRecord
 			<td> $platform->repo_url  </td>
 		</tr>";
         }
-
+        
         $data .= "</table></div>";
-
+        
         return $data;
     }
-
+    
     public function getMilestones()
     {
         $record = $this->project->getActiveMilestones();
-
-        $data = "<div>
         
+        $data = "<div>
+            
         <table class='table table-bordered' border='1' width='100%'
             style='border-collapse: collapse' cellpadding='8'>
         <caption style='text-align: left;  margin: 20px 0;'> <b>Milestones:</b> </caption>
@@ -624,18 +624,18 @@ class Agreement extends \app\components\TActiveRecord
 	        <td> $milestone->estimated_time </td>
 		</tr>";
         }
-
+        
         $data .= "<tr><th colspan ='4' style='text-align:left'>Total Time</th><th>" . $total . "</th></tr>";
-
+        
         $data .= "</table></div>";
-
+        
         return $data;
     }
-
+    
     public static function getKeys()
     {
         return [
-
+            
             'project' => 'Project',
             'description' => 'description',
             'client' => 'Client',
