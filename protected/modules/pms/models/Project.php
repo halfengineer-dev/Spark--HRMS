@@ -1682,9 +1682,12 @@ class Project extends \app\components\TActiveRecord
     public function closeReleaseSheetItems()
     {
         $query = $this->getReleaseSheetItems()->andWhere([
-            '!=',
+            'in',
             'state_id',
-            ReleaseSheetItem::STATE_RELEASED
+            [
+                ReleaseSheetItem::STATE_DRAFT,
+                ReleaseSheetItem::STATE_PENDING
+            ]
         ]);
         self::log('ReleaseSheetItem count   :' . $query->count());
         foreach ($query->each() as $model) {
