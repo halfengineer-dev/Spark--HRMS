@@ -1682,7 +1682,7 @@ class Project extends \app\components\TActiveRecord
             ReleaseSheetItem::STATE_RELEASED
         ]);
         foreach ($query->each() as $model) {
-            $model->state_id = ReleaseSheetItem::STATE_NOT_RELEASED;
+            $model->state_id = ReleaseSheetItem::STATE_CANCELLED;
             $model->save();
         }
     }
