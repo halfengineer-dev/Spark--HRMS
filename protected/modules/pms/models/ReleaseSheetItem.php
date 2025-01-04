@@ -325,7 +325,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'id' => 'project_id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -474,7 +474,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         if (! $this->project->isAllowed()) {
             return false;
         }
-        if (! $this->project->isActive()) {
+        if (! $this->project->isNotClosed()) {
             return false;
         }
 
