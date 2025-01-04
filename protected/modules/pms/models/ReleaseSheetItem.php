@@ -482,12 +482,12 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_NOT_RELEASED:
-                    if (! User::hasRankGreaterThan(10000)) {
+                    if (! User::hasRankGreaterThan(9000)) {
                         return false;
                     }
                     break;
                 case self::STATE_RELEASED:
-                    if (! User::hasRankGreaterThan(10000)) {
+                    if (! User::hasRankGreaterThan(9000)) {
                         return false;
                     }
                     break;
