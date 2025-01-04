@@ -1640,7 +1640,9 @@ class Project extends \app\components\TActiveRecord
             'state_id',
             Task::STATE_CLOSED
         ]);
+        self::log('Task count   :' . $query->count());
         foreach ($query->each() as $model) {
+            self::log('closing Task :' . $model);
             $model->state_id = Task::STATE_CLOSED;
             $model->conclusion = "Project  is Closed";
             $model->save(false);
@@ -1654,8 +1656,9 @@ class Project extends \app\components\TActiveRecord
             'state_id',
             Milestone::STATE_COMPLETED
         ]);
-
+        self::log('Milestone count   :' . $query->count());
         foreach ($query->each() as $model) {
+            self::log('closing Milestone :' . $model);
             $model->state_id = Milestone::STATE_CANCELLED;
             $model->save();
         }
@@ -1668,7 +1671,9 @@ class Project extends \app\components\TActiveRecord
             'state_id',
             Invoice::STATE_PAID
         ]);
+        self::log('Invoice count   :' . $query->count());
         foreach ($query->each() as $model) {
+            self::log('closing Invoice :' . $model);
             $model->state_id = Invoice::STATE_CANCELLED;
             $model->save();
         }
@@ -1681,7 +1686,9 @@ class Project extends \app\components\TActiveRecord
             'state_id',
             ReleaseSheetItem::STATE_RELEASED
         ]);
+        self::log('ReleaseSheetItem count   :' . $query->count());
         foreach ($query->each() as $model) {
+            self::log('closing ReleaseSheetItem :' . $model);
             $model->state_id = ReleaseSheetItem::STATE_CANCELLED;
             $model->save();
         }
@@ -1698,6 +1705,7 @@ class Project extends \app\components\TActiveRecord
                 TestRequest::STATE_REJECTED
             ]
         ]);
+        self::log('TestRequest count   :' . $query->count());
         foreach ($query->each() as $model) {
             self::log('closing :' . $model);
             $model->state_id = TestRequest::STATE_CLOSED;
@@ -1712,7 +1720,9 @@ class Project extends \app\components\TActiveRecord
             'state_id',
             Meeting::STATE_COMPLETED
         ]);
+        self::log('Meeting count   :' . $query->count());
         foreach ($query->each() as $model) {
+            self::log('closing Meeting :' . $model);
             $model->state_id = Meeting::STATE_CANCELLED;
             $model->save();
         }
@@ -1721,7 +1731,9 @@ class Project extends \app\components\TActiveRecord
     public function updateStatus()
     {
         $query = $this->getPendingProjectStatuses();
+        self::log('ProjectStatus count   :' . $query->count());
         foreach ($query->each() as $model) {
+            self::log('updateStatus  :' . $model);
             $model->state_id = ProjectStatus::STATE_REJECTED;
             $model->save(false);
         }
@@ -1730,7 +1742,9 @@ class Project extends \app\components\TActiveRecord
     public function holdProgressTasks()
     {
         $query = $this->getOpenTasks();
+        self::log('Task count   :' . $query->count());
         foreach ($query->each() as $model) {
+            self::log('hold Task  :' . $model);
             $model->state_id = Task::STATE_HOLD;
             $model->updateAttributes([
                 'state_id'
@@ -1747,7 +1761,9 @@ class Project extends \app\components\TActiveRecord
                 Task::STATE_HOLD
             ]
         ]);
+        self::log('Task count   :' . $query->count());
         foreach ($query->each() as $model) {
+            self::log('unhold Task  :' . $model);
             $model->milestone->planned_end_date = date('Y-m-d H:i:s', strtotime("+7 day"));
             $model->milestone->save();
 
