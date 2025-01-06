@@ -500,7 +500,7 @@ $client = $model->client;
     echo '<hr>';
     $banksQuery = $model->company->getBanks()->andWhere([
         'state_id' => Bank::STATE_ACTIVE,
-        'type_id' => Bank::TYPE_ACH
+        'type_id' => $model->currency_type_id
     ]);
 
     foreach ($banksQuery->each() as $bank) {
@@ -529,7 +529,7 @@ $client = $model->client;
         echo '<hr>';
         $banksQuery = $model->company->getBanks()->andWhere([
             'state_id' => Bank::STATE_ACTIVE,
-            'type_id' => Bank::TYPE_WIRE
+            'type_id' => $model->currency_type_id
         ]);
 
         foreach ($banksQuery->each() as $bank) {
