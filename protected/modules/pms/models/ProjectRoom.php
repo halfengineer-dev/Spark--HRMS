@@ -433,7 +433,7 @@ class ProjectRoom extends \app\components\TActiveRecord
     {
         $rooms = explode('@', $this->room_id);
         $room = $rooms[0];
-        return "https://www.upwork.com/messages/rooms/" . $room;
+        return $room;
     }
 
     public function getUpworkEmail()
