@@ -69,6 +69,8 @@ class ProjectRoom extends \app\components\TActiveRecord
     const TYPE_UPWORK = 1;
 
     const TYPE_PAYPAL = 2;
+    
+    const TYPE_MATTERMOST = 3;
 
     public static function getStateOptions()
     {
@@ -110,7 +112,8 @@ class ProjectRoom extends \app\components\TActiveRecord
     {
         return [
             self::TYPE_UPWORK => "Upwork",
-            self::TYPE_PAYPAL => "Paypal"
+            self::TYPE_PAYPAL => "Paypal",
+            self::TYPE_MATTERMOST => "Mattermost"
         ];
     }
 
