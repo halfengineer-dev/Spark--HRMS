@@ -327,6 +327,7 @@ class ReleaseSheetItemController extends TController
         $model->loadDefaultValues();
         $model->state_id = ReleaseSheetItem::STATE_DRAFT;
         $model->release_date = date('Y-m-d');
+        $model->release_time = date('H:i:s');
 
         if (is_numeric($id)) {
             $project = Project::findOne($id);
