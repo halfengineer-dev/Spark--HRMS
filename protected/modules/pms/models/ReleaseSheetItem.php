@@ -47,9 +47,11 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     public function __toString()
     {
         if (! empty($this->release_time)) {
-            $this->release_date = $this->release_date . ' ' . $this->release_time;
+            $release_date = $this->release_date . ' ' . $this->release_time;
+        }else{
+            $release_date = $this->release_date ;
         }
-        return (string) $this->release_date . ' : ' . $this->platform;
+        return (string) $release_date . ' : ' . $this->platform;
     }
 
     public static function getPlatformOptions()
