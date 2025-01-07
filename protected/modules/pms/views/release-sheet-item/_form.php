@@ -2,6 +2,7 @@
 use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use kartik\time\TimePicker;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ReleaseSheetItem */
 /* @var $form yii\widgets\ActiveForm */
@@ -39,21 +40,35 @@ echo $form->errorSummary($model);
                                     'changeYear' => true
                                 ]
                             ])?>
-                              <?php
-                              if(User::hasRankGreaterThan(9000)){
-                            echo $form->field($model, 'client_date')->widget(yii\jui\DatePicker::class, [
-                                // 'dateFormat' => 'php:Y-m-d',
+                            <?php
+                            echo $form->field($model, 'release_time')->widget(TimePicker::class, [
                                 'options' => [
                                     'class' => 'form-control'
                                 ],
-                                'clientOptions' => [
-                                    'minDate' => date('Y-m-d'),
-                                    'maxDate' => date('Y-m-d', strtotime('+30 days')),
-                                    'changeMonth' => true,
-                                    'changeYear' => true
+                                'pluginOptions' => [
+                                    'format' => 'HH:ii',
+                                    'autoclose' => true,
+                                    'showMeridian' => false,
+                                    'defaultTime' => '00:00'
                                 ]
                             ]);
-                              }?>
+                            ?> 
+                              <?php
+                            if (User::hasRankGreaterThan(9000)) {
+                                echo $form->field($model, 'client_date')->widget(yii\jui\DatePicker::class, [
+                                    // 'dateFormat' => 'php:Y-m-d',
+                                    'options' => [
+                                        'class' => 'form-control'
+                                    ],
+                                    'clientOptions' => [
+                                        'minDate' => date('Y-m-d'),
+                                        'maxDate' => date('Y-m-d', strtotime('+30 days')),
+                                        'changeMonth' => true,
+                                        'changeYear' => true
+                                    ]
+                                ]);
+                            }
+                            ?>
                                                           
                               <?php echo $form->field($model, 'milestone_id')->dropDownList($model->getMilestoneOptions(), ['prompt' => '']) ?>
                               <?php echo $form->field($model, 'platform_id')->dropDownList($model->getPlatformOptions(), ['prompt' => ''])  ?>

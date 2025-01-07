@@ -2,6 +2,7 @@
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ReleaseSheetItem */
 $this->params['breadcrumbs'][] = [
@@ -59,7 +60,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'label' => 'Last Release',
                     'value' => $model->getReleases()->one() ?? ''
                 ],
-                'release_date:date',
+                
+                [
+                    'label' => 'Release Date',
+                    'value' => $model->getReleasesDateTime()->one() ?? ''
+                ],
                 [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
@@ -95,7 +100,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ]
             ]
         ])?>
-         <?php  echo $model->description;?>
+         <?= TRichTextEditor::process($model->description);?>
          <?php
 
         echo UserAction::widget([

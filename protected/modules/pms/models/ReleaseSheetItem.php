@@ -29,6 +29,7 @@ use app\modules\gitlab\models\Merge;
  * @property integer $state_id
  * @property string $comment
  * @property string $release_date
+ * @property string $release_time
  * @property string $client_date
  * @property integer $created_by_id
  * @property User $createdBy
@@ -45,7 +46,14 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->release_date . ' : ' . $this->platform;
+         if (!empty($this->release_date)) {
+             $releaseDateTime = \DateTime::createFromFormat('Y-m-d H:i:s', $this->release_date . ' ' . ($this->release_time ?? '00:00:00'));
+            if (!empty($this->release_time)) {
+                return $releaseDateTime->format('Y-m-d H:i:s') . ' : ' . $this->platform;
+            }
+            return $releaseDateTime->format('Y-m-d'). ' : ' . $this->platform;
+        }
+         return '';
     }
 
     public static function getPlatformOptions()
@@ -180,6 +188,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 [
                     'project_id',
                     'release_date',
+                    'release_time',
                     'created_by_id'
                 ],
                 'required'
@@ -299,6 +308,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'comment' => Yii::t('app', 'Comment'),
             'release_date' => Yii::t('app', 'Release Date'),
+            'release_time' => Yii::t('app', 'Release Time'),
             'client_date' => Yii::t('app', 'Client Date'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
@@ -371,6 +381,44 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         ])
             ->one();
     }
+    
+    
+    
+    public function getReleasesDateTime()
+    {
+        $query = self::find()->where([
+            'project_id' => $this->project_id
+        ])
+        ->andWhere([
+            'in',
+            'id',
+            [
+                $this->id
+            ]
+        ])
+        ->orderBy('release_date DESC');
+        
+        if ($this->platform_id) {
+            $query->andWhere([
+                'platform_id' => $this->platform_id
+            ]);
+        }
+        return $query;
+    }
+    
+    public function getCurrentRelease()
+    {
+        return $this->getReleasesDateTime()
+        ->andWhere([
+            'not in',
+            'state_id',
+            [
+                ReleaseSheetItem::STATE_RELEASED
+            ]
+        ])
+        ->one();
+    }
+    
 
     public function getPlatform()
     {
@@ -516,6 +564,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $json['state_id'] = $this->state_id;
         $json['comment'] = $this->comment;
         $json['release_date'] = $this->release_date;
+        $json['release_time'] = $this->release_time;
         $json['client_date'] = $this->client_date;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
@@ -583,6 +632,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             $model->state_id = $states[rand(0, count($states))];
             $model->comment = $faker->text;
             $model->release_date = \date('Y-m-d');
+            $model->release_time = \date('H:i:s');
             $model->client_date = \date('Y-m-d');
             $model->save();
         }
