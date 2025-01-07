@@ -46,14 +46,10 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
 
     public function __toString()
     {
-         if (!empty($this->release_date)) {
-             $releaseDateTime = \DateTime::createFromFormat('Y-m-d H:i:s', $this->release_date . ' ' . ($this->release_time ?? '00:00:00'));
-            if (!empty($this->release_time)) {
-                return $releaseDateTime->format('Y-m-d H:i:s') . ' : ' . $this->platform;
-            }
-            return $releaseDateTime->format('Y-m-d'). ' : ' . $this->platform;
+        if (! empty($this->release_time)) {
+            $this->release_date = $this->release_date . ' ' . $this->release_time;
         }
-         return '';
+        return (string) $this->release_date . ' : ' . $this->platform;
     }
 
     public static function getPlatformOptions()
@@ -381,23 +377,21 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         ])
             ->one();
     }
-    
-    
-    
+
     public function getReleasesDateTime()
     {
         $query = self::find()->where([
             'project_id' => $this->project_id
         ])
-        ->andWhere([
+            ->andWhere([
             'in',
             'id',
             [
                 $this->id
             ]
         ])
-        ->orderBy('release_date DESC');
-        
+            ->orderBy('release_date DESC');
+
         if ($this->platform_id) {
             $query->andWhere([
                 'platform_id' => $this->platform_id
@@ -405,20 +399,19 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         }
         return $query;
     }
-    
+
     public function getCurrentRelease()
     {
         return $this->getReleasesDateTime()
-        ->andWhere([
+            ->andWhere([
             'not in',
             'state_id',
             [
                 ReleaseSheetItem::STATE_RELEASED
             ]
         ])
-        ->one();
+            ->one();
     }
-    
 
     public function getPlatform()
     {
