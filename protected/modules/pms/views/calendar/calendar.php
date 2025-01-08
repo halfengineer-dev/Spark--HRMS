@@ -2,7 +2,7 @@
 use app\models\User;
 use yii2fullcalendar\yii2fullcalendar;
 use yii\helpers\Url;
-
+use yii\web\JsExpression;
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -22,15 +22,19 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 <div class="wrapper">
 	<div class="card">
 		<div class="calendar-index">
-				
-
+                <?php
+                $JSEventClick = <<<EOF
+                function(calEvent, jsEvent, view) {
+                 window.location.href = calEvent.url;
+                }
+                EOF;
+                ?>			
 <?=  \app\components\PageHeader::widget(); ?>
 
 </div>
 	</div>
 
 	<div class="page-head">
-	<?php if (!User::isGuest())  echo \app\components\TToolButtons::widget(); ?>
 		<div class="text-end mt-2">
 			<ul class="list-inline color_represent">
 				<li><span class="green_sq"></span> Start-Project</li>
@@ -55,14 +59,11 @@ echo yii2fullcalendar::widget([
     'header' => [
         'center' => 'title',
         'left' => null, // 'prev,next today',
-        'right' => null // 'month,agendaWeek'
+        'right' => 'prev,next' // 'month,agendaWeek'
     ],
     'options' => [
         'lang' => 'eng',
-        'ajaxEvents' => Url::to([
-            '/timetrack/default/jsoncalendar'
-        ])
-        // 'eventClick' => new JsExpression($JSEventClick)
+        'eventClick' => new JsExpression($JSEventClick)
     ]
 ]);
 

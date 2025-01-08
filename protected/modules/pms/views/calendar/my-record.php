@@ -3,7 +3,7 @@ use app\base\TPageHeader;
 use app\models\User;
 use yii2fullcalendar\yii2fullcalendar;
 use yii\helpers\Url;
-
+use yii\web\JsExpression;
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -22,11 +22,17 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	<div class="card">
 		<div class="calendar-index">
 				<?php //  TPageHeader::widget(['title' => 'Release']); ?>
+				<?php
+    $JSEventClick = <<<EOF
+    function(calEvent, jsEvent, view) {
+     window.location.href = calEvent.url;
+    }
+    EOF;
+    ?>			
 			</div>
 	</div>
 	<div class="card">
 		<div class="card-body">
-		  <?php if (!User::isGuest())  echo \app\components\TToolButtons::widget(); ?>
 			<div class="content-section">
 						    
 
@@ -41,13 +47,11 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             'header' => [
                 'center' => 'title',
                 'left' => null, // 'prev,next today',
-                'right' => null // 'month,agendaWeek'
+                'right' => 'prev,next' // 'month,agendaWeek'
             ],
             'options' => [
                 'lang' => 'eng',
-                'ajaxEvents' => Url::to([
-                    '/timetrack/default/jsoncalendar'
-                ])
+                'eventClick' => new JsExpression($JSEventClick)
             ]
         ]);
         ?>
