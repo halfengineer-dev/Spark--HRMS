@@ -845,7 +845,11 @@ class Task extends \app\components\TActiveRecord
         }
         $this->updateActualTime();
 
-        if ($this->milestone) {
+        if ($this->milestone && in_array($this->state_id, [
+            self::STATE_NEW,
+            self::STATE_INPROGRESS,
+            self::STATE_ASSIGNED
+        ])) {
             self::log('  overrun :' . $this->milestone->isDelayed());
             if (! User::isAdmin() && $this->milestone->isDelayed()) {
                 self::log('  Form Error :milestone overrun');
