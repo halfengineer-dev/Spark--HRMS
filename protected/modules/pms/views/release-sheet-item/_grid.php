@@ -43,7 +43,7 @@ use app\models\User;
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getPlatformOptions() : null,
                 'value' => function ($data) {
-                return $data->platformBadge;
+                    return $data->platformBadge;
                 }
             ],
             [
@@ -62,7 +62,12 @@ use app\models\User;
                 }
             ],
             /* 'comment:html',*/
-             'release_date:date',
+             [
+                'attribute' => 'release_date',
+                'value' => function ($data) {
+                    return $data->getReleasesDateTime()->one() ?? '';
+                }
+            ],
             [
                 'attribute' => 'client_date',
                 'format' => 'date',
