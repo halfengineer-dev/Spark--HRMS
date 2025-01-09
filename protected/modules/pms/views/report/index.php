@@ -265,7 +265,7 @@ $form = TActiveForm::begin([
                     $query = $data->getNextReleaseDates();
 
                     $nextRelease = $query->one();
-                    return $nextRelease ? $nextRelease->release_date . ' ' . $lastRelease->release_time : '';
+                    return $nextRelease ? $nextRelease->release_date . ' ' . $nextRelease->release_time : '';
                 }
             ],
 
