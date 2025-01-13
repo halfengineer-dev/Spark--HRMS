@@ -49,7 +49,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'type_id',
                 'value' => $model->getType()
             ],
-            
+
             [
                 'attribute' => 'bank_account_id',
                 'format' => 'raw',
@@ -67,7 +67,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 <?php
 $data = json_decode($model->content, true);
-if ($data) {
+if ($data && isset($data['Record'])) {
     $dataProvider = new ArrayDataProvider([
         'allModels' => $data['Record']
     ]);
