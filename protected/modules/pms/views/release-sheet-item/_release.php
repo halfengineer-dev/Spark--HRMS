@@ -23,7 +23,12 @@ use yii\widgets\Pjax;
         'enableRowClick' => false,
         'columns' => [
             'id',
-            'release_date:date',
+            [
+                'attribute' => 'release_date',
+                'value' => function ($data) {
+                    return $data->getReleasesDateTime()->one() ?? '';
+                }
+            ],
             'comment:html',
             [
                 'attribute' => 'state_id',

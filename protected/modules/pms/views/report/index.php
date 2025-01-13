@@ -255,7 +255,7 @@ $form = TActiveForm::begin([
                     $lastRelease = $query->andWhere([
                         'state_id' => ReleaseSheetItem::STATE_RELEASED
                     ])->one();
-                    return $lastRelease ? $lastRelease->release_date : '';
+                    return $lastRelease ? $lastRelease->release_date . ' ' . $lastRelease->release_time : '';
                 }
             ],
             [
@@ -265,7 +265,7 @@ $form = TActiveForm::begin([
                     $query = $data->getNextReleaseDates();
 
                     $nextRelease = $query->one();
-                    return $nextRelease ? $nextRelease->release_date : '';
+                    return $nextRelease ? $nextRelease->release_date . ' ' . $nextRelease->release_time : '';
                 }
             ],
 

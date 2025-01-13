@@ -2,7 +2,7 @@
 use app\components\PageHeader;
 use app\models\User;
 use yii2fullcalendar\yii2fullcalendar;
-
+use yii\web\JsExpression;
 /* @var $this yii\web\View */
 /* @var $searchModel app\models\search\Calendar */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -14,11 +14,16 @@ use yii2fullcalendar\yii2fullcalendar;
 <div class="wrapper">
 	<div class="card">
 		<div class="calendar-index">
-			<?=PageHeader::widget(); ?>				
+			<?php
+$JSEventClick = <<<EOF
+function(calEvent, jsEvent, view) {
+ window.location.href = calEvent.url;
+}
+EOF;
+?>			
 </div>
 	</div>
 	<div class="page-head">
-	<?php if (!User::isGuest())  echo \app\components\TToolButtons::widget(); ?>
 		 <?php
 echo yii2fullcalendar::widget([
     'id' => 'calendar-' . Yii::$app->controller->action->id,
@@ -30,11 +35,11 @@ echo yii2fullcalendar::widget([
     'header' => [
         'center' => 'title',
         'left' => null, // 'prev,next today',
-        'right' => null // 'month,agendaWeek'
+        'right' => 'prev,next' // 'month,agendaWeek'
     ],
     'options' => [
-        'lang' => 'eng'
-        // 'eventClick' => new JsExpression($JSEventClick)
+        'lang' => 'eng',
+        'eventClick' => new JsExpression($JSEventClick)
     ]
 ]);
 ?>
