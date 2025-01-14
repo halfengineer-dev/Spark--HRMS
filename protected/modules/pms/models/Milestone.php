@@ -91,17 +91,48 @@ class Milestone extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
+    }
+    
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_NSY => "NotStartedYet",
-            self::STATE_ONGOING => "Start",
-            self::STATE_COMPLETED => "Mark Complete",
-            self::STATE_INCOMPLETE => "Mark Failed",
-            self::STATE_CANCELLED => "Cancel"
+            self::STATE_NSY => [
+                self::STATE_ONGOING,
+                self::STATE_COMPLETED,
+                self::STATE_INCOMPLETE,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_ONGOING => [
+                self::STATE_NSY,
+                self::STATE_COMPLETED,
+                self::STATE_INCOMPLETE,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_COMPLETED => [
+                self::STATE_INCOMPLETE,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_INCOMPLETE => [
+                self::STATE_NSY,
+                self::STATE_ONGOING,
+                self::STATE_COMPLETED,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_CANCELLED => [
+                self::STATE_NSY,
+                self::STATE_ONGOING
+            ],
         ];
     }
-
+    
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
