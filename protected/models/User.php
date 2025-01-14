@@ -188,6 +188,40 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
+    }
+    
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_BANNED,
+                self::STATE_DELETED
+            ],
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_BANNED,
+                self::STATE_DELETED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE
+            ],
+            self::STATE_BANNED => [
+                self::STATE_ACTIVE,
+                self::STATE_INACTIVE,
+                self::STATE_DELETED
+            ]
+        ];
+    }
     public function getStateBadge()
     {
         $list = [
