@@ -86,6 +86,28 @@ class LoginHistory extends \app\components\TActiveRecord
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
+    
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
+    }
+    
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_FAILED => [
+                self::STATE_SUCCESS
+            ],
+            self::STATE_SUCCESS => [
+                self::STATE_FAILED
+            ]
+        ];
+    }
 
     public function getStateBadge()
     {
