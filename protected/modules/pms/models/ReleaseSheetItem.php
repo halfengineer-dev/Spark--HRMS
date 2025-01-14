@@ -104,6 +104,41 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
+    
+    
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
+    }
+    
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_DRAFT => [
+                self::STATE_PENDING,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_PENDING => [
+                self::STATE_RELEASED,
+                self::STATE_NOT_RELEASED,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_RELEASED => [
+                self::STATE_NOT_RELEASED
+            ],
+            self::STATE_NOT_RELEASED => [
+                self::STATE_RELEASED
+            ],
+            self::STATE_CANCELLED => [
+                self::STATE_DRAFT
+            ],
+        ];
+    }
 
     public function getMilestoneOptions()
     {
@@ -124,16 +159,6 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
-    {
-        return [
-            self::STATE_DRAFT => "Draft",
-            self::STATE_PENDING => "Pending",
-            self::STATE_RELEASED => "Released",
-            self::STATE_NOT_RELEASED => "Not Released",
-            self::STATE_CANCELLED => "Cancel"
-        ];
-    }
 
     public function getPlatformBadge()
     {
