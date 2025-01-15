@@ -12,6 +12,7 @@ use yii\helpers\HtmlPurifier;
 use app\models\User;
 use app\modules\pms\widgets\Hold;
 use app\models\Feed;
+use app\components\TRichTextEditor;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
@@ -59,7 +60,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 								<h4>Conclusion :</h4>
 							</div>
 							<div class="card-body">
-								<p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+								<p><?php echo TRichTextEditor::process($model->conclusion); ?> </p>
 							</div>
 
 							<hr />
@@ -144,7 +145,7 @@ echo \app\components\TDetailView::widget([
 								<h4>Description :</h4>
 							</div>
 							<div class="card-body">
-								<p> <?php  echo HtmlPurifier::process($model->description);?></p>
+								<p> <?php  echo TRichTextEditor::process($model->description);?></p>
 							</div>
 						</div>
 					</div>
