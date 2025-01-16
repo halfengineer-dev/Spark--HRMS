@@ -527,6 +527,8 @@ class InvoiceController extends TController
             $msg['member'][] = $member;
             $msg['time'][] = \Yii::$app->formatter->asHours($userTime);
         }
+        
+        $a = [];
         $table = '<table style="border-collapse:collapse;margin:auto; border-spacing:0; " cellpadding="10" border="1" width="100%" bordercolor="#ddd" ><tr><th style="border-collapse:collapse;">Team Member</th><th style="border-collapse:collapse;">Working Hours</th></tr>';
         for ($i = 0; $i < count($team); $i ++) {
             $a[$i] = '<tr><td style="text-align:left; border-collapse:collapse; padding: 15px 30px;" >' . $msg['member'][$i] . '</td><td style="border-collapse:collapse; text-align:center">' . $msg['time'][$i] . '</td></tr>';
