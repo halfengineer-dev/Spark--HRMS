@@ -129,10 +129,12 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
                 self::STATE_CANCELLED
             ],
             self::STATE_RELEASED => [
-                self::STATE_NOT_RELEASED
+                self::STATE_NOT_RELEASED,
+                self::STATE_PENDING
             ],
             self::STATE_NOT_RELEASED => [
-                self::STATE_RELEASED
+                self::STATE_RELEASED,
+                self::STATE_PENDING
             ],
             self::STATE_CANCELLED => [
                 self::STATE_DRAFT
