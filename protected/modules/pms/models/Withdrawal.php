@@ -111,6 +111,34 @@ class Withdrawal extends \app\components\TActiveRecord
         ];
     }
 
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
+    }
+    
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_PENDING => [
+                self::STATE_RECIEVED,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_RECIEVED => [
+                self::STATE_PENDING,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_CANCELLED => [
+                self::STATE_PENDING,
+                self::STATE_RECIEVED
+            ]
+        ];
+    }
+    
     public function getState()
     {
         $list = self::getStateOptions();
@@ -127,15 +155,6 @@ class Withdrawal extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
-    }
-
-    public static function getActionOptions()
-    {
-        return [
-            self::STATE_PENDING => "Pending",
-            self::STATE_RECIEVED => "Receive",
-            self::STATE_CANCELLED => "Cancel"
-        ];
     }
 
     public function beforeValidate()

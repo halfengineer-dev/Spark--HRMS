@@ -51,6 +51,33 @@ class Page extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
+    }
+    
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE
+            ]
+        ];
+    }
     public function __toString()
     {
         return (string) $this->title;
