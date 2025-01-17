@@ -1,6 +1,7 @@
 <?php
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Template */
 $this->params['breadcrumbs'][] = [
@@ -47,7 +48,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ]
             ]
         ])?>
-         <?php  echo $model->content;?>
+         <?php  echo TRichTextEditor::process($model->content);?>
          <?php
 
         echo UserAction::widget([

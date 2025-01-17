@@ -2,7 +2,7 @@
 use app\base\BasePageHeader;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
-use yii\helpers\HtmlPurifier;
+use app\components\TRichTextEditor;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\Type */
@@ -37,7 +37,7 @@ $this->params['breadcrumbs'][] = (string) $model;
     				<h4>Description : </h4>
     			</div>
                 <div class="card-body">
-                <p> <?php  echo HtmlPurifier::process($model->description);?> </p>
+                <p> <?php  echo TRichTextEditor::process($model->description);?> </p>
     		  </div>
             </div>
 

@@ -2,6 +2,7 @@
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\Fine */
 
@@ -62,7 +63,7 @@ $this->params['breadcrumbs'][] = (string) $model;
     ])?>
 
 
-<?php  echo $model->description;?>
+<?php  echo TRichTextEditor::process($model->description);?>
 
 
 	

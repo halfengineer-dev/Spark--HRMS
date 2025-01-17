@@ -2,7 +2,7 @@
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use app\base\BasePageHeader;
-
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\models\Page */
 
@@ -31,7 +31,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             <div class="card-header">
 				<h4>DESCRIPTION:</h4>
 			</div>
-            <p><?php echo $model->description; ?></p></div>
+            <p><?php echo TRichTextEditor::process($model->description); ?></p></div>
 						<div class="col-md-6">
     <?php
     

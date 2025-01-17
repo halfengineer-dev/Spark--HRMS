@@ -3,6 +3,7 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\models\User;
 use yii\helpers\Url;
 use app\modules\workflow\widgets\UserAction;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\hris\models\WfhRequest */
 $this->params['breadcrumbs'][] = [
@@ -70,7 +71,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'completed_on:datetime'
             ]
         ])?>
-         <?php  echo $model->description;?>
+         <?php  echo TRichTextEditor::process($model->description);?>
       </div>
 	</div>
 	

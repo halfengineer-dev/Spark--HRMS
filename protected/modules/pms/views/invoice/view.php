@@ -5,6 +5,7 @@ use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use app\modules\pms\models\Payment;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Invoice */
 
@@ -34,7 +35,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 						<h4>Description</h4>
 					</div>
 					<div class="card-body">
-                    <?php  echo $model->description;?>
+                    <?php  echo TRichTextEditor::process($model->description);?>
                 </div>
 
 				</div>

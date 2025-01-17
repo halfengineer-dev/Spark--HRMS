@@ -2,6 +2,7 @@
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use app\models\User;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Vehicle */
 $this->params['breadcrumbs'][] = [
@@ -67,7 +68,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'created_on:datetime'
             ]
         ])?>
-         <?php  echo $model->description;?>
+         <?php  echo TRichTextEditor::process($model->description);?>
       </div>
 	</div>
 	 <?php

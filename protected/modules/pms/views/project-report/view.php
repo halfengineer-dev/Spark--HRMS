@@ -2,6 +2,7 @@
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap5\Progress;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\ProjectReport */
 $this->params['breadcrumbs'][] = [
@@ -37,13 +38,18 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'id',
             /*'title',*/
             /*'content:html',*/
-            'learnings:html',
+               [
+                    'attribute' => 'learnings',
+                    'format' => 'html',
+                    'value' => function ($model) {
+                        return TRichTextEditor::process($model->learnings);
+                    }
+                ],
                 [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
                 ],
-            
-            
+
                 'demo_links:html',
                 'comment',
 
@@ -56,7 +62,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                             'percent' => $model->current_status_id,
                             'label' => $model->current_status_id . '%',
                             'barOptions' => [
-                                'class' => $model->project->getContext(),
+                                'class' => $model->project->getContext()
                             ]
                         ]);
                     }
@@ -66,7 +72,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'project_id',
                     'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('project_id',true)
+                    'value' => $model->getRelatedDataLink('project_id', true)
                 ],
                 'created_on:datetime',
                 [
@@ -77,9 +83,9 @@ $this->params['breadcrumbs'][] = (string) $model;
             ]
         ])?>
         <h5>Content</h5>   
-         <?php  echo $model->content;?>
+         <?php  echo TRichTextEditor::process($model->content);?>
       <h5>Performance</h5>   
-         <?php  echo $model->performance;?>
+         <?php  echo TRichTextEditor::process($model->performance);?>
          <?php
 
         echo UserAction::widget([

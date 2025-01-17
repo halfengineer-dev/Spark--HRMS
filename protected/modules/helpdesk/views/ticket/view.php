@@ -3,7 +3,7 @@ use app\models\search\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\helpdesk\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
-use yii\helpers\HtmlPurifier;
+use app\components\TRichTextEditor;
 use app\components\TActiveForm;
 use kartik\rating\StarRating;
 use yii\helpers\Html;
@@ -44,7 +44,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 						<h4>Conclusion :</h4>
 					</div>
 					<div class="card-body">
-						<p><?php echo HtmlPurifier::process($model->conclusion); ?> </p>
+						<p><?php echo TRichTextEditor::process($model->conclusion); ?> </p>
 					</div>
 
 					<hr />
@@ -54,7 +54,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 						<h4>Description :</h4>
 					</div>
 					<div class="card-body">
-                        <?php  echo HtmlPurifier::process($model->description);?>
+                        <?php  echo TRichTextEditor::process($model->description);?>
                         </div>
 
       <?php

@@ -3,6 +3,7 @@ use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 use yii\helpers\Html;
 use app\models\User;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\GiftType */
 $this->params['breadcrumbs'][] = [
@@ -54,7 +55,7 @@ $this->params['breadcrumbs'][] = (string) $model;
         ])?>
         </div>
 			</div>
-         <?php  echo $model->description;?>
+         <?php  echo TRichTextEditor::process($model->description);?>
       </div>
 	</div>
 	<?php if (User::hasAccess(1000, 'HR')) {?>

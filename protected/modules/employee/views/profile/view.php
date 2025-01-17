@@ -5,6 +5,7 @@ use yii\bootstrap5\Alert;
 use app\models\User;
 use app\components\profileimage\ProfileImage;
 use yii\helpers\Html;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Profile */
 
@@ -115,7 +116,7 @@ if (is_null($model->identity)) {
 
 <?php
 
-echo $model->job_description;
+echo TRichTextEditor::process($model->job_description);
 ?>
 
 		</div>
