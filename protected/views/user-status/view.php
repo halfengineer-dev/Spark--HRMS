@@ -2,6 +2,7 @@
 use app\base\BasePageHeader;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\models\UserStatus */
 $this->params['breadcrumbs'][] = [
@@ -72,7 +73,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<div class="card-body">
 					<p>
                       <?php
-                    echo $model->work_done;
+                      echo TRichTextEditor::process($model->work_done);
                     ?>
                 </p>
 				</div>
@@ -87,7 +88,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 					<p>
                    <?php
 
-                echo $model->extra_work;
+                   echo TRichTextEditor::process($model->extra_work);
                 ?>
                 </p>
 				</div>
@@ -101,7 +102,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 				<div class="card-body">
 					<p>
                       <?php
-                    echo $model->work_pending;
+                      echo TRichTextEditor::process($model->work_pending);
                     ?>
                 </p>
 				</div>

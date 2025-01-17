@@ -2,6 +2,7 @@
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use app\models\User;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\announcement\models\Post */
 
@@ -32,7 +33,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="row">
 				<div class="col-md-6">
 					<p>
-						<strong>CONTENT: </strong> <?php  echo $model->content;?></p>
+						<strong>CONTENT: </strong> <?php  echo TRichTextEditor::process($model->content);?></p>
 				</div>
 
 				<div class="col-md-6">

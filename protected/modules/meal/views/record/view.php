@@ -9,6 +9,7 @@ use app\modules\meal\models\Consumer;
 use app\modules\meal\models\Record as MealRecord;
 use app\modules\attendance\models\Record;
 use yii\helpers\VarDumper;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\meal\models\Record */
 $this->params['breadcrumbs'][] = [
@@ -83,7 +84,7 @@ $data1 = $model->FeedbackData();
         ])?>
          <?php
 
-        echo $model->description;
+         echo TRichTextEditor::process($model->description);
 
         ?>
 </div>

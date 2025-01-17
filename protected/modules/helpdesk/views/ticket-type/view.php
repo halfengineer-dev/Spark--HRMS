@@ -3,7 +3,7 @@ use app\base\BasePageHeader;
 use app\components\TDetailView;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
-use yii\helpers\HtmlPurifier;
+use app\components\TRichTextEditor;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\helpdesk\models\TicketType */
@@ -40,7 +40,7 @@ echo BasePageHeader::widget([
 		<div class="card-body">
             <div class="row">
 			<div class="col-md-6">
-				<?=HtmlPurifier::process($model->description);?>
+				<?=TRichTextEditor::process($model->description);?>
 			</div>
 			<div class="col-md-6">
     <?php

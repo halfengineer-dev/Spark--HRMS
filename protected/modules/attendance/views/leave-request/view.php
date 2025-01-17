@@ -5,6 +5,7 @@ use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Url;
 use app\modules\attendance\models\LeaveRequest;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\attendance\models\LeaveRequest */
 
@@ -76,7 +77,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 					</div>
 					<div class="card-body">
 						<p>
-                    <?php  echo $model->description;?>
+                    <?php  echo TRichTextEditor::process($model->description);?>
                 </p>
 					</div>
 				</div>

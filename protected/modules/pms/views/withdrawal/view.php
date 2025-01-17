@@ -1,6 +1,7 @@
 <?php
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Withdrawal */
 
@@ -69,7 +70,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ]
             ]
         ])?>
-         <?php  echo $model->detail; ?>
+         <?php  echo TRichTextEditor::process($model->detail); ?>
          <?php
 
         echo UserAction::widget([
