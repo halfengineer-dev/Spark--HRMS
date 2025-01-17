@@ -16,8 +16,8 @@ $config = [
     'basePath' => PROTECTED_PATH,
     'runtimePath' => RUNTIME_PATH,
     'bootstrap' => [
-        'log',
         'session',
+        'log',
         'app\components\TBootstrap'
     ],
     'vendorPath' => VENDOR_PATH,
