@@ -313,12 +313,12 @@ $client = $model->client;
 										<td
 											style="padding: 10px 0; width: 40%; text-align: left; font-size: 15px;"
 											colspan="2">
-											<?php if (isset($payment)) { ?>
+											
 												<b style="color: #0170c8;">Terms and Conditions</b>
 											<p
 												style="font-size: 14px; word-break: break-all; display: block;">
-													<?php echo $payment->terms; ?>
-												</p><?php } ?>
+													<?php echo $payment->terms??'Invoice for IT services already provided hence refund is not possible.'; ?>
+												</p>
 						
 										</td>
 										<td style="text-align: right; padding: 10px 15px; width: 50%;"
