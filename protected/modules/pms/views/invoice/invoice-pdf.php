@@ -312,14 +312,10 @@ $client = $model->client;
 									<tr>
 										<td
 											style="padding: 10px 0; width: 40%; text-align: left; font-size: 15px;"
-											colspan="2">
-											
-												<b style="color: #0170c8;">Terms and Conditions</b>
+											colspan="2"><b style="color: #0170c8;">Terms and Conditions</b>
 											<p
 												style="font-size: 14px; word-break: break-all; display: block;">
-													<?php echo $payment->terms??'Invoice for IT services already provided hence refund is not possible.'; ?>
-												</p>
-						
+												<?php echo $payment->terms ?? '<ul><li>Invoice for IT services already provided hence refund is not possible.</li><li>All payments for software services are final and non-refundable.If you need to make any adjustments to your payment, please let us know within three (3) business days. We will process and settle the adjustment promptly.</li></ul>';?></p>
 										</td>
 										<td style="text-align: right; padding: 10px 15px; width: 50%;"
 											colspan="2">
@@ -630,6 +626,10 @@ $client = $model->client;
 		</table>
 	</div>
 	<?php }?>
+
+
+
+
 
 
 
