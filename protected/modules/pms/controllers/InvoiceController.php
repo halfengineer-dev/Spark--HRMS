@@ -193,8 +193,10 @@ class InvoiceController extends TController
         }
         $payment = new Payment();
         $payment->transaction_type_id = $model->transaction_type_id;
-        $payment->terms = 'Invoice for IT services already provided hence refund is not possible.';
-
+        $payment->terms = '<ul>
+    <li>Invoice for IT services already provided hence refund is not possible.</li>
+    <li>All payments for software services are final and non-refundable.If you need to make any adjustments to your payment, please let us know within three (3) business days. We will process and settle the adjustment promptly.</li>
+</ul>';
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $payment->load($post)) {
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -527,7 +529,7 @@ class InvoiceController extends TController
             $msg['member'][] = $member;
             $msg['time'][] = \Yii::$app->formatter->asHours($userTime);
         }
-        
+
         $a = [];
         $table = '<table style="border-collapse:collapse;margin:auto; border-spacing:0; " cellpadding="10" border="1" width="100%" bordercolor="#ddd" ><tr><th style="border-collapse:collapse;">Team Member</th><th style="border-collapse:collapse;">Working Hours</th></tr>';
         for ($i = 0; $i < count($team); $i ++) {
