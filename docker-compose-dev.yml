@@ -54,25 +54,27 @@ services:
       - web
     restart: unless-stopped
     
-################################# MYSQL #########################################
-
+################################# MariaDB Cluster #########################################        
   mysql:
-    image: mysql:8.4
-    volumes:
-      - ./:/var/www/html
-      - ./docker/mysql:/var/lib/mysql
+    image: bitnami/mariadb-galera
+    user: "root:root"
     ports:
-      - 3306
+      - 3306:3306
+    volumes:
+      - ./cluster/mysql:/bitnami
+      - ./:/var/www/html
     environment:
-      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - ALLOW_EMPTY_PASSWORD=yes
+      - MARIADB_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MARIADB_DATABASE=${MYSQL_DATABASE}
+      - MARIADB_USER=${MYSQL_USER}
+      - MARIADB_PASSWORD=${MYSQL_PASSWORD}
     healthcheck:
       test: ["CMD", "mysqladmin", "--user=root", "--password=${MYSQL_ROOT_PASSWORD}", "--host=127.0.0.1", "ping", "--silent"]
       interval: 2s
       timeout: 10s
       retries: 10
+
     restart: unless-stopped
 ##########################################################################
   phpmyadmin:
