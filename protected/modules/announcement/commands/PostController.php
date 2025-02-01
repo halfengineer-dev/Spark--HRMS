@@ -14,13 +14,13 @@ class PostController extends TConsoleController
      */
     public function actionCheckEmails()
     {
-        $mail = EmailQueue::find()->where([
+        $mailQuery = EmailQueue::find()->where([
             'in',
             'state_id',
             EmailQueue::STATE_PENDING
-        ])->all();
+        ]);
 
-        $count = count($mail);
+        $count = $mailQuery->count();
 
         if ($count >= 100) {
 
