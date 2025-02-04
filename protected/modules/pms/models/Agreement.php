@@ -662,6 +662,29 @@ class Agreement extends \app\components\TActiveRecord
 
         // Create a new XPath query
         $xpath = new DOMXPath($dom);
+        
+        // Find the index of the description column
+        $headerCells = $xpath->query('//table//tr[1]/td/div'); // Assuming the first row contains headers
+        $descriptionColumnIndex = -1;
+        
+        foreach ($headerCells as $index => $headerCell) {
+            if (stripos($headerCell->textContent, 'description') !== false) {
+                $descriptionColumnIndex = $index;
+                break;
+            }
+        }
+        
+        // If the description column was found, remove it from each row
+        if ($descriptionColumnIndex !== -1) {
+            $rows = $xpath->query('//table//tr');
+            
+            foreach ($rows as $row) {
+                $cells = $row->getElementsByTagName('td');
+                if ($cells->length > $descriptionColumnIndex) {
+                    $row->removeChild($cells->item($descriptionColumnIndex));
+                }
+            }
+        }
 
         // Find all elements with a rowspan attribute
         $result = $xpath->query('//td/p');
