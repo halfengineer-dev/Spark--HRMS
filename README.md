@@ -25,6 +25,7 @@ It works best with PHP 7.
 * Make sure you have docker and docker-compose installed
 * Copy .env.sample file to .env file and make required changes
 * Run command  docker-compose -f docker-compose-dev.yml up                         ## Check http://localhost:2021 (phpmyadmin)
+* Run command docker exec promis-web-worker-1 composer install
 * Run command docker exec promis-web-worker-1 php console.php module/migrate
 * Run command docker exec promis-web-worker-1 php console.php clear/data                  ##It create user table
 

@@ -47,7 +47,7 @@ services:
 ################################# WEB WORKER #########################################
   web-worker:
     image: toxsltech/lamp
-    entrypoint: /bin/bash  /var/www/html/service-root.sh
+    entrypoint: /bin/bash  /var/www/html/scheduler-root.sh
     environment:
       - FORCE_SSL=${FORCE_SSL:-0}
       - MYSQL_HOST=${MYSQL_HOST}
@@ -139,12 +139,6 @@ services:
       retries: 10
 
     restart: unless-stopped
-#################################### CACHE ######################################
-  memcached:
-    image: memcached:latest
-    ports:
-      - "11211"
-    restart: unless-stopped
 ##########################################################################
   phpmyadmin:
     image: phpmyadmin/phpmyadmin:latest
@@ -190,5 +184,11 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+######################### MEMCACHED ####################################
 
+  memcached:
+    image: memcached:latest
+    ports:
+      - "11211"
+    restart: unless-stopped
 ##################################### END ##################################
