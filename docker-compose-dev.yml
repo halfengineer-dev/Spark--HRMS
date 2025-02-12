@@ -59,7 +59,7 @@ services:
     image: bitnami/mariadb-galera
     user: "root:root"
     ports:
-      - 3306:3306
+      - 3306
     volumes:
       - ./cluster/mysql:/bitnami
       - ./:/var/www/html
