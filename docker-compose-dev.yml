@@ -38,7 +38,7 @@ services:
 ################################# WEB WORKER #########################################
   web-worker:
     image: toxsltech/lamp
-    entrypoint: /bin/bash  /var/www/html/service-root.sh
+    entrypoint: /bin/bash  /var/www/html/scheduler-root.sh
     environment:
       - FORCE_SSL=${FORCE_SSL:-0}
       - MYSQL_HOST=${MYSQL_HOST}
@@ -88,6 +88,12 @@ services:
       - PMA_PASSWORD=${MYSQL_ROOT_PASSWORD}
     depends_on:
       - mysql
+######################### MEMCACHED ####################################
 
+  memcached:
+    image: memcached:latest
+    ports:
+      - "11211"
+    restart: unless-stopped
     
 ##################################### END ##################################
