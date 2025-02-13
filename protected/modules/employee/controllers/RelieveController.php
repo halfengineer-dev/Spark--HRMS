@@ -463,7 +463,7 @@ class RelieveController extends TController
                 'html' => $reply->body
             ]);
             Yii::$app->session->setFlash('success', 'Confirmation Email sent successfully.');
-            $model->state_id = Relieve::STATE_NOTICE_PERIOD;
+
             if ($model->save()) {
                 return $this->redirect($model->getUrl());
             }
