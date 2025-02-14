@@ -62,10 +62,7 @@ services:
       - mysql
       - web
       - memcached
-    deploy:
-      replicas: 2
-      restart_policy:
-        condition: unless-stopped
+    restart: unless-stopped
     logging:
       options:
         max-size: "10m"
