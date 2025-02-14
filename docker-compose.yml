@@ -45,7 +45,7 @@ services:
         max-file: "3"
   
 ################################# WEB WORKER #########################################
-  web-worker:
+  scheduler:
     image: toxsltech/lamp
     entrypoint: /bin/bash  /var/www/html/scheduler-root.sh
     environment:
@@ -62,7 +62,10 @@ services:
       - mysql
       - web
       - memcached
-    restart: unless-stopped
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: unless-stopped
     logging:
       options:
         max-size: "10m"
@@ -70,7 +73,7 @@ services:
 
 ################################# PAMI ######################################### 
 
-  pami-worker:
+  pami:
     image: toxsltech/lamp
     entrypoint: /bin/bash  /var/www/html/service-pami.sh
     environment:
@@ -94,7 +97,7 @@ services:
         max-file: "3"
 
 ################################# TAILS ######################################### 
-  tails-worker:
+  tails:
     image: toxsltech/lamp
     entrypoint: /bin/bash  /var/www/html/service-tails.sh
     environment:
