@@ -406,7 +406,7 @@ class TaskController extends TController
                 if ($model->save()) {
                     return $this->redirect($model->getUrl());
                 }
-                Yii::$app->session->setFlash('success', 'Task NOT assigned ' . $model->getErrorsString());
+                Yii::$app->session->setFlash('warning', 'Task NOT assigned ' . $model->getErrorsString());
             }
         }
 
