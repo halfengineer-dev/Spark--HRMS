@@ -372,6 +372,7 @@ class TaskController extends TController
     public function actionReassign($id, $assign_to_id = null)
     {
         $model = $this->findModel($id);
+        $model->old_assign_to_id = $model->assign_to_id;
         if ($model->state_id == Task::STATE_CLOSED) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to Reassign Close Task.'));
         }
@@ -405,9 +406,10 @@ class TaskController extends TController
                 if ($model->save()) {
                     return $this->redirect($model->getUrl());
                 }
+                Yii::$app->session->setFlash('success', 'Task NOT assigned ' . $model->getErrorsString());
             }
         }
-        $model->old_assign_to_id = $model->assign_to_id;
+
         $searchModel = new Team();
 
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -572,7 +574,7 @@ class TaskController extends TController
             $model->estimated_time = strtotime($post['Task']['estimated_time']) - strtotime('TODAY');
 
             if ($model->save()) {
-
+                Yii::$app->session->setFlash('success', 'Task saved');
                 return $this->redirect($model->getUrl('reassign'));
             }
         }
