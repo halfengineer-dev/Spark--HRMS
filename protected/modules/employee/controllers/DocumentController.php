@@ -221,7 +221,7 @@ class DocumentController extends TController
             'mode' => 'c',
             'format' => 'A4',
            // 'fontsize' => '11',
-            'margin_left' => 20,
+            'margin_left' => 15,
             'margin_right' => 20,
             'margin_top' => 30,
             'margin_bottom' => 30
