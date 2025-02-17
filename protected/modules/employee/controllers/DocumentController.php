@@ -203,7 +203,7 @@ class DocumentController extends TController
         ]);
     }
 
-    public function actionExportPdf($id)
+    public function actionExportPdf($id, $html = false)
     {
         $model = $this->findModel($id);
 
@@ -216,7 +216,11 @@ class DocumentController extends TController
             ->orderBy('id DESC')
             ->one();
 
-        $content = $model->content;
+        $content = TRichTextEditor::print($model->content);
+
+        if ($html) {
+            return $content;
+        }
 
         $mpdf = new TPdfWriter([
             'mode' => 'c',
