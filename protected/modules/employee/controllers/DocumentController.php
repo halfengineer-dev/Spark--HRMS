@@ -24,6 +24,7 @@ use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\modules\review\models\Goal;
+use app\components\TRichTextEditor;
 
 /**
  * DocumentController implements the CRUD actions for Document model.
@@ -220,7 +221,7 @@ class DocumentController extends TController
         $mpdf = new TPdfWriter([
             'mode' => 'c',
             'format' => 'A4',
-           // 'fontsize' => '11',
+            // 'fontsize' => '11',
             'margin_left' => 15,
             'margin_right' => 20,
             'margin_top' => 30,
@@ -243,7 +244,7 @@ class DocumentController extends TController
     public function actionExportDocument($id)
     {
         $model = $this->findModel($id);
-        $content = $model->content;
+        $content = TRichTextEditor::print($model->content);
 
         $path = \Yii::getAlias('@runtime') . '/' . str_replace(' ', '_', $model) . ".odt";
         if (is_file($path)) {
