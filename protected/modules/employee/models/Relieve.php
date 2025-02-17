@@ -12,15 +12,17 @@
 namespace app\modules\employee\models;
 
 use app\models\User;
+use app\modules\attendance\models\AccessCard;
+use app\modules\attendance\models\Record;
 use app\modules\employee\Module;
+use app\modules\payroll\models\SalarySheet;
 use Yii;
-use yii\httpclient\Client;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use app\modules\payroll\models\SalarySheet;
-use yii\helpers\VarDumper;
 use yii\helpers\Url;
-use app\modules\attendance\models\Record;
+use yii\helpers\VarDumper;
+use yii\httpclient\Client;
+use app\modules\asset\models\Log;
 
 /**
  * This is the model class for table "tbl_employee_relieve".
@@ -833,5 +835,35 @@ class Relieve extends \app\components\TActiveRecord
         return Relieve::findActive($state)->select('employee_id')
             ->distinct()
             ->column();
+    }
+
+    public function getActiveAccessCard()
+    {
+        $accessCardQuery = AccessCard::find()->where([
+            'user_id' => $this->employee_id
+        ])->andWhere([
+            'state_id' => AccessCard::STATE_ACTIVE
+        ]);
+        if ($accessCardQuery->count() > 0) {
+            foreach ($accessCardQuery->each() as $asset) {
+                echo $asset->card_id;
+                echo '<br/>' . PHP_EOL;
+            }
+        }
+    }
+
+    public function getAssignedAssets()
+    {
+        $assets = Log::find()->where([
+            'user_id' => $this->employee_id
+        ])->andWhere([
+            'state_id' => Log::STATE_ACTIVE
+        ]);
+        if ($assets->count() > 0) {
+            foreach ($assets->each() as $asset) {
+                echo $asset->device;
+                echo '<br/>' . PHP_EOL;
+            }
+        }
     }
 }

@@ -1,10 +1,9 @@
 
 
 <?php
-use app\modules\asset\models\Connection;
 use app\modules\asset\models\Log;
-use app\modules\pms\models\Task;
 use app\modules\attendance\models\AccessCard;
+use app\modules\pms\models\Task;
 
 ?>
 <!DOCTYPE html>
@@ -32,11 +31,11 @@ img {
 .bold {
 	font-weight: 900;
 }
+
 table {
 	margin-left: 5px;
 	border: 1px solid black;
 }
-
 
 .tg-amwm {
 	font-weight: bold;
@@ -99,12 +98,14 @@ table {
 						<td width="20%"></td>
 					</tr>
 					<tr>
-						<td style="font-size: 14px;" width="30%">Finance / Health Insurance Card</td>
+						<td style="font-size: 14px;" width="30%">Finance / Health
+							Insurance Card</td>
 						<td style="font-size: 14px;" width="50%"><?php echo isset($model->employee->healthCards->card) ? $model->employee->healthCards->card : 'NA';?></td>
 						<td width="20%"></td>
 					</tr>
 					<tr>
-						<td style="font-size: 14px;" width="30%">Office Assets / IT Clearance
+						<td style="font-size: 14px;" width="30%">Office Assets / IT
+							Clearance
 							<ul>
 								<li>&nbsp;Access/Identity Card</li>
 								<li>&nbsp;Laptop</li>
@@ -115,29 +116,13 @@ table {
 						<td style="font-size: 14px;" width="50%">&nbsp;
 							<?= $dept_it->manager ?> <br>
 							<?php
-    $assets = AccessCard::find()->where([
-        'user_id' => $model->employee_id
-    ])->andWhere([
-        'state_id' => AccessCard::STATE_ACTIVE
-    ]);
-    if ($assets->count() > 0) {
-        foreach ($assets->each() as $asset) {
-            echo $asset->card_id;
-        }
-    }
+    echo $model->getActiveAccessCard();
     ?> <br>
     <?php
-    $assets = Log::find()->where([
-        'user_id' => $model->employee_id
-    ])->andWhere([
-        'state_id' => Log::STATE_ACTIVE
-    ]);
-    if ($assets->count() > 0) {
-        foreach ($assets->each() as $asset) {
-            echo $asset->device;
-        }
-    }
-    ?><br><br><br>
+ echo $model->getAssignedAssets();
+    ?><br>
+						<br>
+						<br>
 
 						</td>
 						<td width="20%"></td>
