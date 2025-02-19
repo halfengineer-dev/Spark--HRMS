@@ -16,20 +16,20 @@ use yii\helpers\Html;
     $form = TActiveForm::begin([
         // 'layout' => 'horizontal',
         'id' => 'document-form',
-        'options'=>[
-             'class'=>'row'
-       ]
+        'options' => [
+            'class' => 'row'
+        ]
     ]);
-?>
+    ?>
 <div class="col-md-12">
     <?php
     echo $form->errorSummary($model);
     ?>
 </div>
-<div class="col-md-8 offset-2">
+	<div class="col-md-8 offset-2">
        <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
 
-     <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>
+     <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 
 
     <?php if(User::isAdmin()){?>     <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions()) ?>
@@ -37,13 +37,13 @@ use yii\helpers\Html;
 
                 <?php
 
-if (! $model->isNewRecord)
-    echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::class, [
-        'options' => [
-            'rows' => 6
-        ],
-        'preset' => 'basic'
-    ]); // $form->field($model, 'content')->textarea(['rows' => 6]); ?>
+                if (! $model->isNewRecord)
+                    echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::class, [
+                        'options' => [
+                            'rows' => 6
+                        ],
+                        'preset' => 'basic'
+                    ]); // $form->field($model, 'content')->textarea(['rows' => 6]); ?>
 </div>
 <?php //echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 <div class="form-group col-md-12 text-center">
