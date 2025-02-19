@@ -399,6 +399,11 @@ class Document extends \app\components\TActiveRecord
         return $this->employee->user->department;
     }
 
+    public function getPassport()
+    {
+        return $this->employee->identity->passport_no;
+    }
+
     public function getJoiningDate()
     {
         $profile = $this->employee;
