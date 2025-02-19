@@ -805,6 +805,17 @@ class Profile extends \app\components\TActiveRecord
      *
      * @return \yii\db\ActiveQuery
      */
+    public function getIdentities()
+    {
+        return $this->hasMany(Identity::class, [
+            'employee_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getInvestments()
     {
         return $this->hasMany(Investment::class, [

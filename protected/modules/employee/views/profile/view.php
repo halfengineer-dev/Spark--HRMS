@@ -175,6 +175,7 @@ echo UserAction::widget([
 
 <?php
 $this->context->startPanel();
+$this->context->addPanel('Identities', 'identities', 'Identity', $model /* ,null,true */);
 $this->context->addPanel('Addresses', 'addresses', 'Address', $model /* ,null,true */);
 $this->context->addPanel('Attributes', 'attributes0', 'Attributes', $model /* ,null,true */);
 if (User::hasAccess(5000, 'HR')) {
