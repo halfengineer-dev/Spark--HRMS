@@ -40,7 +40,7 @@ class Document extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return self::listData(Template::findActive()->all());
+        return self::listData(Template::findActive()->orderBy('')->all());
     }
 
     public function getType()

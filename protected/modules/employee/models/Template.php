@@ -33,7 +33,7 @@ class Template extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title;
+        return (string) $this->title . ' [ ' . $this->getType() . ' => ' . date('Y-m-d', strtotime($this->created_on)) . ']';
     }
 
     public static function getCompanyOptions()
@@ -92,7 +92,7 @@ class Template extends \app\components\TActiveRecord
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-    
+
     public function getActionOptions()
     {
         $states = self::getStateOptions();
@@ -102,7 +102,7 @@ class Template extends \app\components\TActiveRecord
         }
         return $allowed_states;
     }
-    
+
     public static function getStateWorkflow()
     {
         return [
