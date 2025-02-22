@@ -53,6 +53,7 @@ if (! empty($menu))
             ],
             'day:date',
             'due_date:date',
+            'billing_date:date',
             'invoice_no',
             [
                 'attribute' => 'check_id',
