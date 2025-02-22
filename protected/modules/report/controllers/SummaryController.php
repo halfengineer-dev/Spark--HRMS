@@ -411,7 +411,7 @@ class SummaryController extends TController
         return $months;
     }
 
-    public function actionBalanceSheet($company_id = null, $years = 0, $months = 0)
+    public function actionBalanceSheet($company_id = null, $years = '0', $months = '0')
     {
         $asc_months = self::getLast12Months($years, $months);
         $dataArray = [];
