@@ -250,7 +250,7 @@ class Milestone extends \app\components\TActiveRecord
                     'estimated_time'
                 ],
                 'integer',
-                'max' => 900,
+                'max' => 1000,
                 'min' => 10
             ],
             [
