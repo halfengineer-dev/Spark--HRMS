@@ -699,7 +699,12 @@ class Document extends \app\components\TActiveRecord
             $template = Template::find()->where([
                 'id' => $this->type_id
             ])->one();
+
+            if(empty($template)){
+                return false;
+            }
         }
+
         $this->content = preg_replace_callback('/{(\w+)}/', function ($matches) {
             $name = $matches[1];
             if ($this->hasProperty($name)) {
@@ -707,6 +712,7 @@ class Document extends \app\components\TActiveRecord
             }
             return $name;
         }, $template->content);
+
         return $this->content;
     }
 
