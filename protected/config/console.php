@@ -221,4 +221,7 @@ $config['modules']['notification'] = [
 $config['modules']['mqtt'] = [
     'class' => 'app\modules\mqtt\Module'
 ];
+$config['modules']['payment'] = [
+    'class' => 'app\modules\payment\Module'
+];
 return $config;

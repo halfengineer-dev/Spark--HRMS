@@ -7,15 +7,15 @@
 # remains the property of ToXSL Technologies Pvt. Ltd. and its partners.
 # Unauthorized copying of this file, via any medium is strictly prohibited.
 #
-# Docker compose for promis project
+# Docker compose for ${PROJECT_NAME} project
 #
 ##########################################################################
 
-name: promis
+name: ${PROJECT_NAME}
 services:
 ################################### WEB #######################################
   web:
-    image: toxsltech/lamp
+    image: ${LAMP_IMAGE}
     ports:
       - 80
     environment:
@@ -46,7 +46,7 @@ services:
   
 ################################# WEB WORKER #########################################
   scheduler:
-    image: toxsltech/lamp
+    image: ${LAMP_IMAGE}
     entrypoint: /bin/bash  /var/www/html/scheduler-root.sh
     environment:
       - FORCE_SSL=${FORCE_SSL:-0}
@@ -72,6 +72,8 @@ services:
 
   pami:
     image: toxsltech/lamp
+
+  
     entrypoint: /bin/bash  /var/www/html/service-pami.sh
     environment:
       - FORCE_SSL=${FORCE_SSL:-0}
@@ -93,9 +95,10 @@ services:
         max-size: "10m"
         max-file: "3"
 
+
 ################################# TAILS ######################################### 
   tails:
-    image: toxsltech/lamp
+    image: ${LAMP_IMAGE}
     entrypoint: /bin/bash  /var/www/html/service-tails.sh
     environment:
       - FORCE_SSL=${FORCE_SSL:-0}

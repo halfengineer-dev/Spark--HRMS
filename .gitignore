@@ -32,7 +32,6 @@ protected/modules/smtp
 protected/modules/settings
 protected/modules/blog
 protected/modules/seo
-protected/modules/paypal
 protected/modules/social
 protected/modules/shadow
 protected/modules/comment
@@ -54,7 +53,7 @@ protected/modules/tails
 protected/modules/videocall
 protected/modules/storage
 protected/modules/calling
-protected/modules/paypal
+protected/modules/payment
 protected/modules/storage
 protected/modules/checklist
 protected/modules/favorite
