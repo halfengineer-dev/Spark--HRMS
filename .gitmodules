@@ -97,9 +97,9 @@
 [submodule "protected/modules/checklist"]
 	path = protected/modules/checklist
 	url = http://192.168.10.21/bootstrap5/checklist.git
-[submodule "protected/modules/paypal"]
-	path = protected/modules/paypal
-	url = http://192.168.10.21/bootstrap5/paypal.git
+[submodule "protected/modules/payment"]
+	path = protected/modules/payment
+	url = http://192.168.10.21/yii2/modules/payment.git
 [submodule "protected/modules/calling"]
 	path = protected/modules/calling
 	url = http://192.168.10.21/bootstrap5/calling.git
