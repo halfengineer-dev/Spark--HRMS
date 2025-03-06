@@ -189,7 +189,7 @@ class TaskController extends TConsoleController
             $task->state_id = Task::STATE_FIXED;
             $task->updateAttributes(['state_id']);
            // $task->save();
-            $task->archive();
+            //$task->archive();
             self::log($task->id . ' :archived  :');
         }
     }
