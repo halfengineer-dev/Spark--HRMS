@@ -1,5 +1,4 @@
 <?php
-
 use app\components\grid\TGridView;
 use app\models\User;
 use yii\helpers\Url;
@@ -67,16 +66,17 @@ use app\modules\pms\models\Invoice;
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('project_id');
-                }
+                },
+                'visible' => Yii::$app->request->isAjax
             ],
-            /* [
+            [
                 'attribute' => 'milestone_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('milestone_id');
                 },
                 'visible' => User::hasRankGreaterThan(9000)
-            ],
+            ],/*
             [
                 'attribute' => 'client_id',
                 'format' => 'raw',
@@ -85,7 +85,13 @@ use app\modules\pms\models\Invoice;
                 },
                 'visible' => User::hasRankGreaterThan(10000)
             ],*/
-             'company_id',
+                [
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('company_id');
+                }
+            ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',

@@ -41,13 +41,14 @@ if (! empty($menu))
                     'columns' => [
                         // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
                         'id',
-                        [
+                        /*[
                             'attribute' => 'project_id',
                             'format' => 'raw',
                             'value' => function ($data) {
                                 return $data->getRelatedDataLink('project_id');
-                            }
-                        ], 
+                            },
+                            'visible' => empty($menu)
+                        ], */
                         /* [
                             'attribute' => 'client_id',
                             'format' => 'raw',
@@ -57,13 +58,7 @@ if (! empty($menu))
                             },
                             'visible' => User::hasRankGreaterThan(10000)
                         ],
-                        [
-                            'attribute' => 'currency_type_id',
-                            'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,
-                            'value' => function ($data) {
-                                return $data->currency;
-                            }
-                        ], */
+                       */
                             [
 
                             'attribute' => 'amountCurrency',
@@ -101,7 +96,14 @@ if (! empty($menu))
                         /* 'milestone_id',*/
                         
                         /* 'company_id',*/
-                         'created_on:datetime',
+                        [
+                            'attribute' => 'company_id',
+                            'format' => 'raw',
+                            'value' => function ($data) {
+                                return $data->getRelatedDataLink('company_id');
+                            }
+                        ],
+                        'created_on:datetime',
                         [
                             'attribute' => 'created_by_id',
                             'format' => 'raw',

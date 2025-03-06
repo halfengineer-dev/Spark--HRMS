@@ -1603,6 +1603,7 @@ class Project extends \app\components\TActiveRecord
             $this->closeTasks();
             // $this->closeMilestones();
             // $this->closeInvoices();
+            $this->closeWithdrawal();
             $this->closeReleaseSheetItems();
             $this->closeTestRequests();
             $this->cancelMeetings();
@@ -1675,6 +1676,26 @@ class Project extends \app\components\TActiveRecord
         foreach ($query->each() as $model) {
             self::log('closing Invoice :' . $model);
             $model->state_id = Invoice::STATE_CANCELLED;
+            $model->save();
+        }
+    }
+
+    public function closeWithdrawal()
+    {
+        $query = Withdrawal::find()->alias('w')
+            ->joinWith('invoice as i')
+            ->andWhere([
+            'i.project_id' => $this->id
+        ])
+            ->andWhere([
+            '!=',
+            'w.state_id',
+            Withdrawal::STATE_PAID
+        ]);
+        self::log('Withdrawal count   :' . $query->count());
+        foreach ($query->each() as $model) {
+            self::log('closing Withdrawal :' . $model);
+            $model->state_id = Withdrawal::STATE_CANCELLED;
             $model->save();
         }
     }

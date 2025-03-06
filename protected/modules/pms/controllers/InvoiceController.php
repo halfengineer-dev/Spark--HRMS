@@ -133,7 +133,7 @@ class InvoiceController extends TController
             }
 
             $searchModel->project_id = $project->id;
-            $params['Invoice']['project_id'] = $project->id;
+            // $params['Invoice']['project_id'] = $project->id;
             $this->menu['report'] = [
                 'label' => '<span class="glyphicon glyphicon-download"></span>Report',
                 'title' => Yii::t('app', 'Report'),
@@ -145,6 +145,10 @@ class InvoiceController extends TController
         }
 
         $dataProvider = $searchModel->search($params);
+
+        $dataProvider->query->andFilterWhere([
+            'project_id' => $searchModel->project_id
+        ]);
 
         $this->updateMenuItems($searchModel);
 
