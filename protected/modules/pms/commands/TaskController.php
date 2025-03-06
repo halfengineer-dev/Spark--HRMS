@@ -182,7 +182,7 @@ class TaskController extends TConsoleController
             ]
         ]);
         
-        self::log('Tasks closed : ' . $query->count());
+        self::log('Tasks pending : ' . $query->count());
         $query->orderBy('t.id ASC');
         $query->limit($this->limit);
         foreach ($query->each() as $task) {
@@ -190,7 +190,7 @@ class TaskController extends TConsoleController
             $task->updateAttributes(['state_id']);
            // $task->save();
             //$task->archive();
-            self::log($task->id . ' :archived  :');
+            self::log($task->id . ' :fixed  :');
         }
     }
     public function actionMilestoneTime()
