@@ -161,7 +161,37 @@ class TaskController extends TConsoleController
             self::log($task->id . ' :archived  :');
         }
     }
-
+    public function actionFixed()
+    {
+        $query = Task::find()->alias('t')->joinWith('project as p');
+        
+        $query->where([
+            'in',
+            't.state_id',
+            [
+                Task::STATE_UNDERREVIEW
+            ]
+        ]);
+        
+        $query->andWhere([
+            'in',
+            'p.state_id',
+            [
+                Project::STATE_CLOSED,
+                Project::STATE_FAILED
+            ]
+        ]);
+        
+        self::log('Tasks closed : ' . $query->count());
+        $query->orderBy('t.id ASC');
+        $query->limit(100);
+        foreach ($query->each() as $task) {
+            $task->state_id = Task::STATE_FIXED;
+            $task->save();
+            $task->archive();
+            self::log($task->id . ' :archived  :');
+        }
+    }
     public function actionMilestoneTime()
     {
         $query = Milestone::find()->alias('t')->joinWith('project as p');
