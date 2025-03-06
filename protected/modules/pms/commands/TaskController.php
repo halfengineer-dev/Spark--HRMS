@@ -178,7 +178,8 @@ class TaskController extends TConsoleController
             'p.state_id',
             [
                 Project::STATE_CLOSED,
-                Project::STATE_FAILED
+                Project::STATE_FAILED,
+                Project::STATE_HOLD
             ]
         ]);
         
