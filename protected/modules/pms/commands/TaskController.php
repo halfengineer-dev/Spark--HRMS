@@ -155,7 +155,7 @@ class TaskController extends TConsoleController
 
         self::log('Tasks closed : ' . $query->count());
         $query->orderBy('t.id ASC');
-        $query->limit(100);
+        $query->limit($this->limit);
         foreach ($query->each() as $task) {
             $task->archive();
             self::log($task->id . ' :archived  :');
@@ -184,7 +184,7 @@ class TaskController extends TConsoleController
         
         self::log('Tasks closed : ' . $query->count());
         $query->orderBy('t.id ASC');
-        $query->limit(100);
+        $query->limit($this->limit);
         foreach ($query->each() as $task) {
             $task->state_id = Task::STATE_FIXED;
             $task->updateAttributes(['state_id']);
