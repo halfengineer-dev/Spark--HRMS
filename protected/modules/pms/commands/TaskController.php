@@ -187,7 +187,8 @@ class TaskController extends TConsoleController
         $query->limit(100);
         foreach ($query->each() as $task) {
             $task->state_id = Task::STATE_FIXED;
-            $task->save();
+            $task->updateAttributes(['state_id']);
+           // $task->save();
             $task->archive();
             self::log($task->id . ' :archived  :');
         }
