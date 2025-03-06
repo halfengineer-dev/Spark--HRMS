@@ -347,7 +347,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money-bill', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Claims'), '//hris/claim', 'check', ! User::isGuest()),
                 self::addModule('payroll'),
-                self::addModule('paypal'),
+                self::addModule('payment'),
                 self::addModule('ytd')
             ], true);
             $nav_left[] = self::adddivider(User::hasDepartment("Finance"));
