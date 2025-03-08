@@ -490,31 +490,6 @@ class UserController extends TController
         ]);
     }
 
-    public function actionLoginUser($token)
-    {
-        $this->layout = 'guest-main';
-        $model = User::findByPasswordResetToken($token);
-        if (! ($model)) {
-            \Yii::$app->session->setFlash('error', 'This URL is expired.');
-        } else {
-
-            $model->removePasswordResetToken();
-            $model->generateAuthKey();
-
-            if ($model->save()) {
-                \Yii::$app->session->setFlash('success', 'Login successfully.');
-                \Yii::$app->user->login($model, 3600 * 24 * 30);
-                return $this->redirect([
-                    'changepassword'
-                ]);
-            } else {
-                \Yii::$app->session->setFlash('error', 'Error while saving  .');
-            }
-        }
-        return $this->redirect([
-            'login'
-        ]);
-    }
 
     /**
      * Updates an existing User model.
