@@ -138,7 +138,7 @@ class FineController extends TController
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
 
-        $model->id = $employee->id;
+        $model->user_id = $employee->id;
         $model->checkRelatedData([
             'created_by_id' => User::class
         ]);
