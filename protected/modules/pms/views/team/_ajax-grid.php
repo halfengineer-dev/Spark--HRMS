@@ -93,7 +93,7 @@ echo TGridView::widget([
             'format' => 'raw',
             'value' => function ($data) {
 
-            return round($data->getPendingTaskHours(), 2);
+                return round($data->getPendingTaskHours(), 2);
             }
         ],
 
@@ -130,23 +130,20 @@ echo TGridView::widget([
             }
         ],
         [
-            'class' => 'app\components\grid\TActionColumn',
+            'class' => 'app\components\grid\TAjaxActionColumn',
             'header' => '<a>Actions</a>',
-            'template' => '{delete}',
             'visible' => User::hasRankGreaterThan('1000'),
-            'buttons' => [
-                'delete' => function ($url, $model, $key) {
+            'value' => function ($data) {
 
-                    return Html::a("<span class='fa fa-trash' title='Delete'></span> ", [
-                        'team/project',
-                        'id' => $model->project_id,
-                        'action' => 'remove',
-                        'user' => $model->user_id
-                    ], [
-                        'class' => 'btn btn-danger'
-                    ]);
-                }
-            ]
+                return Html::a("<span class='fa fa-trash' title='Delete'></span> ", [
+                    'team/project',
+                    'id' => $data->project_id,
+                    'action' => 'remove',
+                    'user' => $data->user_id
+                ], [
+                    'class' => 'ajax-action-column btn btn-danger'
+                ]);
+            }
         ]
     ]
 ]);
