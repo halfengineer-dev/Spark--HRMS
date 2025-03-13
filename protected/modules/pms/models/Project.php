@@ -125,7 +125,7 @@ class Project extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Project-' . $this->id . ':' . $this->title . '[' . $this->getPriority() . ']';
+        return 'Project-' . $this->id . ':' . $this->title;
     }
 
     public function addOwner()
