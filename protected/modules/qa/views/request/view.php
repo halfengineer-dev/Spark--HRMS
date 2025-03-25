@@ -1,10 +1,11 @@
 <?php
 use app\base\BasePageHeader;
+use app\components\TProgress;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\qa\models\Request;
 use app\modules\qa\widgets\TimerWidget;
+use app\modules\tails\widgets\TailsWidget;
 use app\modules\workflow\widgets\UserAction;
-use app\components\TProgress;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
 use yii\helpers\Url;
@@ -34,19 +35,12 @@ $this->params['breadcrumbs'][] = (string) $model;
       </div>
 	</div>
 
-	<div class="card">
-		<div class="card-body">
-            <div class="row">
-            <div class="col-md-6">
-			
-		<div class="card-header"><h4> Description :</h4></div>
-					 <div class="card-body">
-						<?php  echo HtmlPurifier::process($model->description);?>
-						</div>
-		
-			</div>
-			
-			<div class="col-md-6">
+
+	<div class="row">
+		<div class="col-md-7">
+
+			<div class="card">
+				<div class="card-body">
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -129,29 +123,64 @@ $this->params['breadcrumbs'][] = (string) $model;
                     ]
                 ]);
                 ?>
-    			
-
-			<ul class=" float-end btn-group list-inline">
-				<li> <?php echo Html::a('Failed',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_FAIL]),['class'=>'btn btn-warning'])?>
+    				<div class="row">
+						<div class="col-md-12">
+							<div class="text-end mb-2 mt-2">
+								<ul class=" float-end btn-group list-inline">
+									<li> <?php echo Html::a('Failed',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_FAIL]),['class'=>'btn btn-warning'])?>
 					</li>
-				<li><?php echo Html::a('Pass',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_PASS]),['class'=>'btn btn-warning'])?>
+									<li><?php echo Html::a('Pass',Url::toRoute(['/qa/request/update-result','id' => $model->id, 'result' => Request::RESULT_PASS]),['class'=>'btn btn-warning'])?>
 					</li>
-			</ul>
-			
-</div>
-</div>
-</div>
+								</ul>
 
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12">
+							<div class="card-header">
+								<h4>Description :</h4>
+							</div>
+							<div class="card-body">
+						<?php  echo HtmlPurifier::process($model->description);?>
+						</div>
+
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+
+
+		</div>
+		<div class="col-md-5">
+			<div class="card">
+				<div class="card-body">
+				<?php
+
+    $class_name = 'app\modules\tails\widgets\TailsWidget';
+    if (class_exists($class_name)) {
+        ?>
+						<div class="col-md-12">
+				
+				<?=TailsWidget::widget(['type' => $model->platform ,'model' => $model])?>
+				
+				       </div>
+					<?php }?>
+			</div>
+			</div>
+		</div>
 
 	</div>
-    <?php
+		    <?php
 
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
+    echo UserAction::widget([
+        'model' => $model,
+        'attribute' => 'state_id',
+        'states' => $model->getStateOptions()
+    ]);
+    ?>
 	
 	<div class="card">
 		<div class="card-body">
