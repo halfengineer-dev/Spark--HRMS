@@ -11,6 +11,12 @@
 # store the current dir
 CUR_DIR=$(pwd)
 SCRIPT_DIR=$(dirname $0)
+SCRIPT_NAME=$(basename $0)
+ROOT_DIR=$(dirname $SCRIPT_DIR)
+LOG_FILE="$ROOT_DIR/protected/runtime/logs/$SCRIPT_NAME.log"
+echo $LOG_FILE
+touch $LOG_FILE
+exec > >(tee $LOG_FILE) 2>&1
 
 echo "Starting in latest changes for SCRIPTs..."
 

@@ -46,7 +46,8 @@ class TicketController extends TController
                             'delete',
                             'mass',
                             'index',
-                            'fix-ticket'
+                            'fix-ticket',
+                            'reassign',
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -69,14 +70,14 @@ class TicketController extends TController
                             'view',
                             'clone',
                             'ajax',
-'reassign',
+                            'reassign',
                             'search',
                             'select',
                             'conclusion',
                             'update',
                             'pending',
                             'convert',
-'assign-me',
+                            'assign-me',
                             'add-feedback',
                             'escalate',
                             'transfer'
@@ -85,7 +86,7 @@ class TicketController extends TController
                         'roles' => [
                             '@'
                         ]
-                                        ]
+                    ]
                 ]
             ]
         ];
@@ -202,6 +203,12 @@ class TicketController extends TController
     public function actionReassign($id, $assign_to_id = null)
     {
         $model = $this->findModel($id);
+
+
+        if ( model->isReassignAllowed() )
+        {
+            throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
+        }
         $sub_dept_ids = $model->getSubdeparments();
         if ($assign_to_id) {
             $model->assign_to_id = $assign_to_id;
@@ -751,13 +758,13 @@ class TicketController extends TController
                             'label' => '<span class="glyphicon glyphicon-user"></span> AssignMe',
                             'title' => Yii::t('app', 'Assign to me'),
                             'url' => $model->getUrl('assign-me'),
-                            'visible' => $model->isAllowed()
+                            'visible' => $model->isReassignAllowed()
                         ];
                         $this->menu['reassign'] = [
                             'label' => '<span class="glyphicon glyphicon-user"></span> AssignOthers',
                             'title' => Yii::t('app', 'Reassign'),
                             'url' => $model->getUrl('reassign'),
-                            'visible' => $model->isAllowed()
+                            'visible' => $model->isReassignAllowed()
                         ];
                         $this->menu['escalate'] = [
                             'label' => '<span class="glyphicon glyphicon-exclamation-sign"></span> Escalate',
