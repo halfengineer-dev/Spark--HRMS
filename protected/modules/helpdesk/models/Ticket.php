@@ -485,6 +485,7 @@ class Ticket extends \app\components\TActiveRecord
             'id' => 'type_id'
         ]);
     }
+
     public function isAllowed($manager = false)
     {
         if (User::hasRankGreaterThan(10000)) {
@@ -503,7 +504,7 @@ class Ticket extends \app\components\TActiveRecord
             return true;
         }
 
-        if (! empty($this->helpdesk->manager->type_id) && $this->helpdesk->manager->type_id == Yii::$app->user->id) {
+        if (! empty($this->helpdesk->manager->type_id) && $this->helpdesk->manager->type_id == Yii::$app->user->identity->type_id) {
             return true;
         }
 
@@ -517,12 +518,13 @@ class Ticket extends \app\components\TActiveRecord
 
         return false;
     }
+
     public function isReassignAllowed($manager = false)
     {
         if (User::isAdmin()) {
             return true;
         }
-        
+
         if ($this->assign_to_id == Yii::$app->user->id) {
             return true;
         }
@@ -530,7 +532,7 @@ class Ticket extends \app\components\TActiveRecord
             return true;
         }
 
-        if (! empty($this->helpdesk->manager->type_id) && $this->helpdesk->manager->type_id == Yii::$app->user->type_id) {
+        if (! empty($this->helpdesk->manager->type_id) && $this->helpdesk->manager->type_id == Yii::$app->user->identity->type_id) {
             return true;
         }
 
