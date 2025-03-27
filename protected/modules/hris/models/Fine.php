@@ -222,15 +222,6 @@ class Fine extends \app\components\TActiveRecord
             ],
 
             [
-                'end_time',
-                function ($attribute, $params, $vlalidator) {
-                    if ($this->$attribute > date('Y-m-d') || $this->$attribute < date('Y-m-d', strtotime('-89 days'))) {
-                        $this->addError($attribute, 'End time should not be greater than 1 months date and not less than from current date');
-                    }
-                }
-            ],
-
-            [
                 [
                     'amount',
                     'state_id',
