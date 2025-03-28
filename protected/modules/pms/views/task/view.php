@@ -178,8 +178,6 @@ echo \app\components\TDetailView::widget([
 
 echo UserAction::widget([
     'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
 ]);
 ?>
 			</div>

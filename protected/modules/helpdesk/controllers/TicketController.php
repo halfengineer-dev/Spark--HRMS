@@ -80,7 +80,8 @@ class TicketController extends TController
                             'assign-me',
                             'add-feedback',
                             'escalate',
-                            'transfer'
+                            'transfer',
+                            'reassign'
                         ],
                         'allow' => true,
                         'roles' => [

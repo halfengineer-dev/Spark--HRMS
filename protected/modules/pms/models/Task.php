@@ -859,6 +859,7 @@ class Task extends \app\components\TActiveRecord
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
+ 
             if ($this->state_id != self::STATE_INPROGRESS) {
                 $this->stopTimer();
             }
@@ -873,7 +874,7 @@ class Task extends \app\components\TActiveRecord
 
                     break;
                 case self::STATE_INPROGRESS:
-                    if ($this->assign_to_id != Yii::$app->user->identity->id) {
+                    if (!$this->assignTo->isSelf()) {
                         return false;
                     }
                     $this->start_date = date("Y-m-d H:i:s");
@@ -894,7 +895,7 @@ class Task extends \app\components\TActiveRecord
                     $this->end_date = date('Y-m-d H:i:s');
                     break;
                 case self::STATE_FIXED:
-                    if (! User::hasRankGreaterThan(5000) && $this->assignTo->isSelf()) {
+                    if (! User::hasRankGreaterThan(5000) || $this->assignTo->isSelf()) {
                         $this->addError('assign_to_id', 'You cannot mark the task fixed.');
                         return false;
                     }
@@ -1004,6 +1005,7 @@ class Task extends \app\components\TActiveRecord
                 'class' => 'badge bg-warning'
             ]);
         }
+        
         return false;
     }
 
@@ -1976,7 +1978,7 @@ class Task extends \app\components\TActiveRecord
             return true;
         }
 
-        if ($this->hasAttribute('assign_to_id') && $this->assign_to_id == Yii::$app->user->id) {
+        if ($this->hasAttribute('assign_to_id') && $this->assignTo->isSelf()) {
             return true;
         }
 
