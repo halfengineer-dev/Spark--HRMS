@@ -263,7 +263,11 @@ class RecordController extends TController
             if ($model == null) {
                 throw new NotFoundHttpException('The requested record does not exist.');
             }
-            if ($model->state_id != Record::STATE_NEW) {
+            if (in_array($model->state_id, [
+                Record::STATE_CANCELLED,
+                Record::STATE_COMPLETED,
+                Record::STATE_DELETED
+            ])) {
                 throw new NotFoundHttpException('Add employees is not allowed in this state');
             }
         }
@@ -360,8 +364,8 @@ class RecordController extends TController
             'in',
             'state_id',
             [
-                Employee::STATE_CONFIRMED,
-                //Employee::STATE_INVITED
+                Employee::STATE_CONFIRMED
+                // Employee::STATE_INVITED
             ]
         ]);
 
