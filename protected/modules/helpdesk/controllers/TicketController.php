@@ -205,7 +205,7 @@ class TicketController extends TController
     {
         $model = $this->findModel($id);
 
-        if ($model->isReassignAllowed()) {
+        if (! $model->isReassignAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
         $sub_dept_ids = $model->getSubdeparments();
