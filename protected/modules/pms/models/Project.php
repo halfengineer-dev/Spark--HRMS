@@ -1690,7 +1690,7 @@ class Project extends \app\components\TActiveRecord
             ->andWhere([
             '!=',
             'w.state_id',
-            Withdrawal::STATE_PAID
+            Withdrawal::STATE_RECIEVED
         ]);
         self::log('Withdrawal count   :' . $query->count());
         foreach ($query->each() as $model) {
