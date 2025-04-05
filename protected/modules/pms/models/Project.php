@@ -16,16 +16,18 @@ use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\File;
 use app\models\User;
+use app\modules\calling\models\Log;
+use app\modules\calling\models\Message;
 use app\modules\company\models\Company;
 use app\modules\emailreader\models\Email;
 use app\modules\gitlab\models\Event;
 use app\modules\gitlab\models\Merge;
+use app\modules\qa\models\Issue;
 use app\modules\qa\models\Request as TestRequest;
-use yii;
+use app\modules\videocall\models\Session;
+use Yii;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
-use app\modules\qa\models\Issue;
-use app\modules\videocall\models\Session;
 
 /**
  * This is the model class for table "tbl_pms_project".
@@ -2820,6 +2822,20 @@ class Project extends \app\components\TActiveRecord
     public function getWorkingUsersCount()
     {
         return $this->getWorkingUsers()->count();
+    }
+
+    public function getCallHistory()
+    {
+        return $this->hasMany(Log::class, [
+            'to_mobile' => 'phone'
+        ])->via('client');
+    }
+    
+    public function getMessages()
+    {
+        return $this->hasMany(Message::class, [
+            'to_mobile' => 'phone'
+        ])->via('client');
     }
 
     public function showAmount()
