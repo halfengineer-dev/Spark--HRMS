@@ -11,26 +11,25 @@
  */
 namespace app\modules\pms\models;
 
-use app\components\helpers\World;
 use app\components\helpers\TRegExHelper;
+use app\components\helpers\World;
 use app\models\User;
 use app\modules\calling\models\Log;
 use app\modules\calling\models\Message;
 use app\modules\company\models\Company;
-use app\modules\emailreader\helpers\RuleActionHelper;
 use app\modules\emailreader\models\Email;
 use app\modules\emailreader\models\Rule;
 use app\modules\finance\models\Currency;
 use app\modules\mailer\helpers\CampaignHelper;
 use app\modules\mailer\models\Contact;
-use borales\extensions\phoneInput\PhoneInputValidator;
 use app\modules\mailer\models\Contact as MailerContact;
+use borales\extensions\phoneInput\PhoneInputValidator;
 use Yii;
+use kartik\rating\StarRating;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
 use yii\helpers\Html;
 use yii\helpers\StringHelper;
-use kartik\rating\StarRating;
 
 /**
  * This is the model class for table "tbl_pms_client".
@@ -56,7 +55,7 @@ use kartik\rating\StarRating;
  * @property Invoice[] $invoices
  * @property Project[] $projects
  */
-class Client extends \app\components\TActiveRecord implements CampaignHelper, RuleActionHelper
+class Client extends \app\components\TActiveRecord implements CampaignHelper
 {
 
     public $count = 0;
@@ -126,7 +125,7 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper, Ru
         }
         return $allowed_states;
     }
-    
+
     public static function getStateWorkflow()
     {
         return [
