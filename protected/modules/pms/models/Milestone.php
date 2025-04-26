@@ -57,7 +57,7 @@ class Milestone extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'M-' . $this->code . ':' . $this->title . '[' . $this->is_funded .']';
+        return 'M-' . $this->code . ':' . $this->title . '[' . $this->is_funded . ']';
     }
 
     public static function getStateOptions()
@@ -77,15 +77,20 @@ class Milestone extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_NSY => "primary",
             self::STATE_COMPLETED => "success",
             self::STATE_INCOMPLETE => "danger",
             self::STATE_ONGOING => "info",
             self::STATE_CANCELLED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -100,7 +105,7 @@ class Milestone extends \app\components\TActiveRecord
         }
         return $allowed_states;
     }
-    
+
     public static function getStateWorkflow()
     {
         return [
@@ -129,10 +134,10 @@ class Milestone extends \app\components\TActiveRecord
             self::STATE_CANCELLED => [
                 self::STATE_NSY,
                 self::STATE_ONGOING
-            ],
+            ]
         ];
     }
-    
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {

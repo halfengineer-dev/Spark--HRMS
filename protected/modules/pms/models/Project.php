@@ -334,9 +334,9 @@ class Project extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_NSY => "secondary",
             self::STATE_PLAN => "success",
             self::STATE_DEV => "primary",
@@ -346,6 +346,11 @@ class Project extends \app\components\TActiveRecord
             self::STATE_FAILED => "danger",
             self::STATE_ARCHIVED => "warning"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -407,7 +412,6 @@ class Project extends \app\components\TActiveRecord
         foreach (self::getStateWorkflow()[$this->state_id] as $id) {
             $allowed_states[$id] = $states[$id];
         }
-
         return $allowed_states;
     }
 
@@ -2830,7 +2834,7 @@ class Project extends \app\components\TActiveRecord
             'to_mobile' => 'phone'
         ])->via('client');
     }
-    
+
     public function getMessages()
     {
         return $this->hasMany(Message::class, [

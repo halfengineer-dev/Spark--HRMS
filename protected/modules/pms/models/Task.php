@@ -200,9 +200,9 @@ class Task extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_NEW => "secondary",
             self::STATE_ASSIGNED => "success",
             self::STATE_INPROGRESS => "primary",
@@ -211,6 +211,11 @@ class Task extends \app\components\TActiveRecord
             self::STATE_HOLD => "warning",
             self::STATE_CLOSED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -859,7 +864,7 @@ class Task extends \app\components\TActiveRecord
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
- 
+
             if ($this->state_id != self::STATE_INPROGRESS) {
                 $this->stopTimer();
             }
@@ -874,7 +879,7 @@ class Task extends \app\components\TActiveRecord
 
                     break;
                 case self::STATE_INPROGRESS:
-                    if (!$this->assignTo->isSelf()) {
+                    if (! $this->assignTo->isSelf()) {
                         return false;
                     }
                     $this->start_date = date("Y-m-d H:i:s");
@@ -1005,7 +1010,7 @@ class Task extends \app\components\TActiveRecord
                 'class' => 'badge bg-warning'
             ]);
         }
-        
+
         return false;
     }
 

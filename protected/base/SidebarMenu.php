@@ -307,6 +307,8 @@ trait SidebarMenu
             self::addModule('contact')
         ], true);
 
+        $nav_left[] = self::adddivider();
+        $nav_left[] = self::addModule('sdm');
         $nav_left[] = self::adddivider(User::isUser());
 
         $nav_left[] = self::addModule('training');

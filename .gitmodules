@@ -124,3 +124,6 @@
 [submodule "protected/modules/mqtt"]
 	path = protected/modules/mqtt
 	url = http://192.168.10.21/yii2/modules/mqtt.git
+[submodule "protected/modules/sdm"]
+	path = protected/modules/sdm
+	url = http://192.168.10.21/bootstrap5/sdm.git

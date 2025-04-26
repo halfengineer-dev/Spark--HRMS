@@ -141,14 +141,19 @@ class ProjectStatus extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_DRAFT => "secondary",
             self::STATE_SUBMITTED => "success",
             self::STATE_APPROVED => "primary",
             self::STATE_REJECTED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -156,12 +161,7 @@ class ProjectStatus extends \app\components\TActiveRecord
 
     public function getActionOptions()
     {
-        $states = [
-            self::STATE_DRAFT => "Draft",
-            self::STATE_SUBMITTED => "Submit",
-            self::STATE_APPROVED => "Approve",
-            self::STATE_REJECTED => "Reject"
-        ];
+        $states = self::getStateOptions();
         $allowed_states = [];
         foreach (self::getStateWorkflow()[$this->state_id] as $id) {
             $allowed_states[$id] = $states[$id];

@@ -68,17 +68,7 @@ class UserRole extends \app\components\TActiveRecord
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-    
-    public function getActionOptions()
-    {
-        $states = self::getStateOptions();
-        $allowed_states = [];
-        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
-            $allowed_states[$id] = $states[$id];
-        }
-        return $allowed_states;
-    }
-    
+
     public static function getStateWorkflow()
     {
         return [
@@ -97,18 +87,32 @@ class UserRole extends \app\components\TActiveRecord
         ];
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
+    }
 
     public function beforeValidate()
     {

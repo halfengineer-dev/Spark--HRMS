@@ -79,25 +79,31 @@ class Record extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
-            self::STATE_INACTIVE => "secondary",
+        return [
+            self::STATE_INACTIVE => "info",
             self::STATE_ACTIVE => "success",
             self::STATE_COMPLETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
     {
-        return [
-            self::STATE_INACTIVE => "Draft",
-            self::STATE_ACTIVE => "Start",
-            self::STATE_COMPLETED => "Complete"
-        ];
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
     }
 
     public function beforeValidate()
@@ -433,7 +439,7 @@ class Record extends \app\components\TActiveRecord
     {
         switch ($this->state_id) {
             case self::STATE_ACTIVE:
-                //$this->recordMail();
+                // $this->recordMail();
                 break;
             case self::STATE_COMPLETED:
                 break;

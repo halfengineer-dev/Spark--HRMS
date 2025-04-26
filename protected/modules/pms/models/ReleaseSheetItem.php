@@ -48,8 +48,8 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
     {
         if (! empty($this->release_time)) {
             $release_date = $this->release_date . ' ' . $this->release_time;
-        }else{
-            $release_date = $this->release_date ;
+        } else {
+            $release_date = $this->release_date;
         }
         return (string) $release_date . ' : ' . $this->platform;
     }
@@ -104,8 +104,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-    
-    
+
     public function getActionOptions()
     {
         $states = self::getStateOptions();
@@ -115,7 +114,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         }
         return $allowed_states;
     }
-    
+
     public static function getStateWorkflow()
     {
         return [
@@ -138,7 +137,7 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
             ],
             self::STATE_CANCELLED => [
                 self::STATE_DRAFT
-            ],
+            ]
         ];
     }
 
@@ -147,20 +146,24 @@ class ReleaseSheetItem extends \app\components\TActiveRecord
         return self::listData($this->project->getMilestonesPending()->all());
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_DRAFT => "secondary",
-            self::STATE_PENDING => "warning",
+            self::STATE_PENDING => "primary",
             self::STATE_RELEASED => "success",
-            self::STATE_NOT_RELEASED => "primary",
+            self::STATE_NOT_RELEASED => "danger",
             self::STATE_CANCELLED => "warning"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
 
     public function getPlatformBadge()
     {

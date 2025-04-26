@@ -95,17 +95,84 @@ class ProjectReport extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
-            self::STATE_NORMAL => "success",
+        return [
+            self::STATE_NORMAL => "primary",
             self::STATE_GOOD_RATING => "success",
             self::STATE_WARNING => "warning",
-            self::STATE_HIGH_RISK => "danger",
+            self::STATE_HIGH_RISK => "info",
             self::STATE_DISPUTE => "danger",
             self::STATE_NOT_RESPONDING => "danger",
             self::STATE_NOT_PROFITABLE => "danger"
         ];
+    }
+
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_NORMAL => [
+                self::STATE_GOOD_RATING,
+                self::STATE_WARNING,
+                self::STATE_HIGH_RISK,
+                self::STATE_DISPUTE,
+                self::STATE_NOT_RESPONDING,
+                self::STATE_NOT_PROFITABLE
+            ],
+            self::STATE_GOOD_RATING => [
+                self::STATE_NORMAL,
+                self::STATE_WARNING,
+                self::STATE_HIGH_RISK,
+                self::STATE_DISPUTE,
+                self::STATE_NOT_RESPONDING,
+                self::STATE_NOT_PROFITABLE
+            ],
+            self::STATE_WARNING => [
+                self::STATE_NORMAL,
+                self::STATE_GOOD_RATING,
+                self::STATE_HIGH_RISK,
+                self::STATE_DISPUTE,
+                self::STATE_NOT_RESPONDING,
+                self::STATE_NOT_PROFITABLE
+            ],
+            self::STATE_HIGH_RISK => [
+                self::STATE_NORMAL,
+                self::STATE_GOOD_RATING,
+                self::STATE_WARNING,
+                self::STATE_DISPUTE,
+                self::STATE_NOT_RESPONDING,
+                self::STATE_NOT_PROFITABLE
+            ],
+            self::STATE_DISPUTE => [
+                self::STATE_NORMAL,
+                self::STATE_GOOD_RATING,
+                self::STATE_WARNING,
+                self::STATE_HIGH_RISK,
+                self::STATE_NOT_RESPONDING,
+                self::STATE_NOT_PROFITABLE
+            ],
+            self::STATE_NOT_RESPONDING => [
+                self::STATE_NORMAL,
+                self::STATE_GOOD_RATING,
+                self::STATE_WARNING,
+                self::STATE_HIGH_RISK,
+                self::STATE_DISPUTE,
+                self::STATE_NOT_PROFITABLE
+            ],
+            self::STATE_NOT_PROFITABLE => [
+                self::STATE_NORMAL,
+                self::STATE_GOOD_RATING,
+                self::STATE_WARNING,
+                self::STATE_HIGH_RISK,
+                self::STATE_DISPUTE,
+                self::STATE_NOT_RESPONDING
+            ]
+        ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -140,17 +207,14 @@ class ProjectReport extends \app\components\TActiveRecord
         }
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
     {
-        return [
-            self::STATE_NORMAL => "Normal",
-            self::STATE_GOOD_RATING => "5-Star Rating",
-            self::STATE_WARNING => "Warning",
-            self::STATE_HIGH_RISK => "High Risk/May Fail",
-            self::STATE_DISPUTE => "Disputed",
-            self::STATE_NOT_RESPONDING => "Client Not-Responding",
-            self::STATE_NOT_PROFITABLE => "Not Profitable"
-        ];
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
     }
 
     public static function getProjectOptions()

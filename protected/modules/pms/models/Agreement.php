@@ -71,13 +71,18 @@ class Agreement extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -662,22 +667,22 @@ class Agreement extends \app\components\TActiveRecord
 
         // Create a new XPath query
         $xpath = new DOMXPath($dom);
-        
+
         // Find the index of the description column
         $headerCells = $xpath->query('//table//tr[1]/td/div'); // Assuming the first row contains headers
-        $descriptionColumnIndex = -1;
-        
+        $descriptionColumnIndex = - 1;
+
         foreach ($headerCells as $index => $headerCell) {
             if (stripos($headerCell->textContent, 'description') !== false) {
                 $descriptionColumnIndex = $index;
                 break;
             }
         }
-        
+
         // If the description column was found, remove it from each row
-        if ($descriptionColumnIndex !== -1) {
+        if ($descriptionColumnIndex !== - 1) {
             $rows = $xpath->query('//table//tr');
-            
+
             foreach ($rows as $row) {
                 $cells = $row->getElementsByTagName('td');
                 if ($cells->length > $descriptionColumnIndex) {
