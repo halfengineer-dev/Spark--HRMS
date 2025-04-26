@@ -59,7 +59,7 @@ class AwardEvent extends \app\components\TActiveRecord
     const STATE_DELETED = 2;
 
     const STATE_CLOSED = 3;
-    
+
     const STATE_COMPLETED = 4;
 
     public static function getStateOptions()
@@ -79,29 +79,69 @@ class AwardEvent extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
-            self::STATE_CLOSED => "warning",
+            self::STATE_CLOSED => "primary",
             self::STATE_COMPLETED => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_INACTIVE => "Draft",
-            self::STATE_ACTIVE => "Nomination Open",
-            self::STATE_CLOSED => "Nomination Close",
-            self::STATE_COMPLETED => "Complete",
-            self::STATE_DELETED => "Delete"
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_CLOSED,
+                self::STATE_COMPLETED,
+                self::STATE_DELETED
+            ],
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_CLOSED,
+                self::STATE_COMPLETED,
+                self::STATE_DELETED
+            ],
+            self::STATE_CLOSED => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE,
+                self::STATE_COMPLETED,
+                self::STATE_DELETED
+            ],
+            self::STATE_COMPLETED => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE,
+                self::STATE_CLOSED,
+                self::STATE_DELETED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE,
+                self::STATE_CLOSED,
+                self::STATE_COMPLETED
+            ]
         ];
+    }
+
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
     }
 
     public function beforeValidate()

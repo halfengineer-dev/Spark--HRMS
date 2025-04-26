@@ -74,6 +74,40 @@ class WfhRequest extends \app\components\TActiveRecord
         ];
     }
 
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_NEW => [
+                self::STATE_APPROVED,
+                self::STATE_ISSUED,
+                self::STATE_CLOSED,
+                self::STATE_CANCEL
+            ],
+            self::STATE_APPROVED => [
+                self::STATE_ISSUED,
+                self::STATE_CLOSED,
+                self::STATE_CANCEL
+            ],
+            self::STATE_ISSUED => [
+                self::STATE_APPROVED,
+                self::STATE_CLOSED,
+                self::STATE_CANCEL
+            ],
+            self::STATE_CLOSED => [
+                self::STATE_NEW,
+                self::STATE_APPROVED,
+                self::STATE_ISSUED,
+                self::STATE_CANCEL
+            ],
+            self::STATE_CANCEL => [
+                self::STATE_NEW,
+                self::STATE_APPROVED,
+                self::STATE_ISSUED,
+                self::STATE_CLOSED
+            ]
+        ];
+    }
+
     public function getState()
     {
         $list = self::getStateOptions();
@@ -86,15 +120,20 @@ class WfhRequest extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_NEW => "secondary",
             self::STATE_APPROVED => "success",
-            self::STATE_ISSUED => "success",
+            self::STATE_ISSUED => "primary",
             self::STATE_CLOSED => "danger",
             self::STATE_CANCEL => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';

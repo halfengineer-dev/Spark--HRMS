@@ -146,9 +146,9 @@ class Meeting extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_NEW => "secondary",
             self::STATE_SCHEDULED => "success",
             self::STATE_INPROGRESS => "primary",
@@ -156,21 +156,60 @@ class Meeting extends \app\components\TActiveRecord
             self::STATE_CANCELLED => "danger",
             self::STATE_ESCALATED => "danger"
         ];
+    }
+
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_NEW => [
+                self::STATE_INPROGRESS,
+                self::STATE_SCHEDULED,
+                self::STATE_CANCELLED,
+                self::STATE_ESCALATED
+            ],
+            self::STATE_INPROGRESS => [
+                self::STATE_SCHEDULED,
+                self::STATE_CANCELLED,
+                self::STATE_ESCALATED,
+                self::STATE_COMPLETED
+            ],
+            self::STATE_SCHEDULED => [
+                self::STATE_CANCELLED,
+                self::STATE_ESCALATED,
+                self::STATE_COMPLETED
+            ],
+            self::STATE_COMPLETED => [
+                self::STATE_CANCELLED,
+                self::STATE_ESCALATED,
+                self::STATE_NEW
+            ],
+            self::STATE_CANCELLED => [
+                self::STATE_ESCALATED,
+                self::STATE_NEW
+            ],
+            self::STATE_ESCALATED => [
+                self::STATE_CANCELLED,
+                self::STATE_NEW
+            ]
+        ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
     {
-        return [
-            self::STATE_NEW => "New",
-            self::STATE_SCHEDULED => "Scheduled",
-            self::STATE_INPROGRESS => "In-Progress",
-            self::STATE_COMPLETED => "Completed",
-            self::STATE_CANCELLED => "Cancelled",
-            self::STATE_ESCALATED => "Escalated"
-        ];
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
     }
 
     public static function getTypeOptions()

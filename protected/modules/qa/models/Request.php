@@ -136,9 +136,9 @@ class Request extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_REJECTED => "danger",
             self::STATE_ASSIGNED => "success",
             self::STATE_INPROGRESS => "primary",
@@ -147,6 +147,11 @@ class Request extends \app\components\TActiveRecord
             self::STATE_HOLD => "warning",
             self::STATE_COMPLETED => "success"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -159,7 +164,6 @@ class Request extends \app\components\TActiveRecord
         foreach (self::getStateWorkflow()[$this->state_id] as $id) {
             $allowed_states[$id] = $states[$id];
         }
-
         return $allowed_states;
     }
 

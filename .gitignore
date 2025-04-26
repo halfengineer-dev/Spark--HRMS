@@ -66,4 +66,6 @@ protected/modules/workflow
 protected/modules/skill
 protected/modules/gitlab
 protected/modules/fileshare
+protected/modules/mqtt
+protected/modules/sdm
 
