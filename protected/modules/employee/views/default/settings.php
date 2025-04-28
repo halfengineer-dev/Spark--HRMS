@@ -80,14 +80,12 @@ echo $form->field($model, 'updatePermission')
 			<div class="row justify-content-center">
 				<div class="col-xl-4 col-lg-6 col-md-6 ">
 <?php
-echo $form->field($model, 'insurance_cost_per_card')->textInput();
+echo $form->field($model, 'insurance_cost_per_card')->textInput([
+    'onchange' => 'this.form.submit()'
+]);
 ?>
 </div>
 			</div>
-			<div class="text-center">
-    	<?= Html::submitButton('Submit', ['id'=> 'setting-form-submit','class' => 'btn btn-primary']) ?>
-  
-</div>
  <?php TActiveForm::end(); ?>
 		
 		<!-- settings -->

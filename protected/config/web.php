@@ -376,4 +376,7 @@ $config['modules']['esign'] = [
 $config['modules']['mqtt'] = [
     'class' => 'app\modules\mqtt\Module'
 ];
+$config['modules']['sdm'] = [
+    'class' => 'app\modules\sdm\Module'
+];
 return $config;
