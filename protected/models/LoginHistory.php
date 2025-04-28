@@ -86,7 +86,7 @@ class LoginHistory extends \app\components\TActiveRecord
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-    
+
     public function getActionOptions()
     {
         $states = self::getStateOptions();
@@ -96,7 +96,7 @@ class LoginHistory extends \app\components\TActiveRecord
         }
         return $allowed_states;
     }
-    
+
     public static function getStateWorkflow()
     {
         return [
@@ -109,12 +109,17 @@ class LoginHistory extends \app\components\TActiveRecord
         ];
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
-            self::STATE_FAILED => "primary",
+        return [
+            self::STATE_FAILED => "danger",
             self::STATE_SUCCESS => "success"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
