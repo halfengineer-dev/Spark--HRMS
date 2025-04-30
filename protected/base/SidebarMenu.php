@@ -98,7 +98,10 @@ trait SidebarMenu
                 self::addModule('ldap'),
                 self::adddivider(User::isAdmin()),
                 self::addModule("MQTT"),
-                self::adddivider(User::isAdmin())
+                self::adddivider(User::isAdmin()),
+
+                self::addModule('sdm'),
+                self::adddivider()
             ], true),
             self::adddivider(User::hasAccess(5000, 'HR')),
             'ManageTypes' => self::addMenu(Yii::t('app', 'Manage Types'), '#', 'list', User::hasAccess(5000, 'Finance') || User::hasAccess(5000, 'HR'), [
@@ -307,8 +310,6 @@ trait SidebarMenu
             self::addModule('contact')
         ], true);
 
-        $nav_left[] = self::adddivider();
-        $nav_left[] = self::addModule('sdm');
         $nav_left[] = self::adddivider(User::isUser());
 
         $nav_left[] = self::addModule('training');
