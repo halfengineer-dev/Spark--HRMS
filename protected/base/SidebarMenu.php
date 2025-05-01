@@ -99,7 +99,6 @@ trait SidebarMenu
                 self::adddivider(User::isAdmin()),
                 self::addModule("MQTT"),
                 self::adddivider(User::isAdmin()),
-
                 self::addModule('sdm'),
                 self::adddivider()
             ], true),
