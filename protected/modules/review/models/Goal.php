@@ -1509,8 +1509,8 @@ class Goal extends \app\components\TActiveRecord
         $model->end_date = self::updateEndDate($model->start_date);
 
         $model->title = ' Goal - ' . $this->user->full_name . ':' . date('Y-m', strtotime($model->end_date));
-        $model->primary_targets = "";
-        $model->secondary_targets = "";
+        $model->primary_targets =  $this->primary_targets;
+        $model->secondary_targets = $this->secondary_targets;
         $model->type_id = self::TYPE_YEARLY;
         $model->user_id = $this->goalUser->user_id;
         $model->manager_id = $this->user->department->manager_id;
