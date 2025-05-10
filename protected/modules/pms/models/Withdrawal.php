@@ -623,9 +623,11 @@ class Withdrawal extends \app\components\TActiveRecord
     {
         if ($this->state_id == self::STATE_RECIEVED) {
             $this->invoiceUpdate();
+            self::log('checkAndUpdate :$this->state_id == self::STATE_RECIEVED'  );
             return true;
         }
         if (empty($this->payment_link)) {
+            self::log('checkAndUpdate :payment_link invalid'  );
             return false;
         }
         self::log('checkAndUpdate :' . $this->payment_link);
