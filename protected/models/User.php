@@ -197,7 +197,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return $allowed_states;
     }
-    
+
     public static function getStateWorkflow()
     {
         return [
@@ -222,6 +222,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ]
         ];
     }
+
     public function getStateBadge()
     {
         $list = [
@@ -2046,14 +2047,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($date == null) {
             $date = date('Y-m-d');
         }
-        $model = Record::find()->where([
+        $modelQuery = Record::find()->where([
             'user_id' => $this->id,
             'DATE(`day`)' => $date
-        ])->one();
-        if ($model == null) {
+        ]);
+        self::logQuery($modelQuery);
+        if ($modelQuery->count() == 0) {
 
             return 'Absent';
         }
+        $model = $modelQuery->one();
 
         if ($badge) {
             return $model->getStateBadge();
