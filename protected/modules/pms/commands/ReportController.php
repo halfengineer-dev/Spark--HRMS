@@ -56,7 +56,7 @@ class ReportController extends TConsoleController
         // 'type_id' => Department::TYPE_TECHNICAL
         // ]);
         foreach ($departmentQuery->each() as $department) {
-            Team::assignment($department);
+            Team::assignment($department, \Yii::$app->user->company_id, $this->dryRun);
         }
     }
 

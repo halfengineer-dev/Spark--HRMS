@@ -561,7 +561,7 @@ class Team extends \app\components\TActiveRecord
     /**
      * User To Generate Daily User Assignment Report
      */
-    public static function assignment($department = null, $company_id = 0)
+    public static function assignment($department = null, $company_id = 0, $dryrun = false)
     {
         self::log(__FUNCTION__ . ' Send Assignment report ' . $department);
 
@@ -645,6 +645,10 @@ class Team extends \app\components\TActiveRecord
         $html = TEmailTemplateHelper::renderFile('@app/modules/pms/template/assignment.php', [
             'query' => $query
         ]);
+
+        if ($dryrun) {
+            self::log($html);
+        }
         $sub = '[Report]' . " User Assignment ";
 
         if ($department) {
@@ -707,7 +711,7 @@ class Team extends \app\components\TActiveRecord
             $sub .= $department;
         }
         EmailQueue::add([
-            'to' =>  'hr@toxsltech.com',
+            'to' => 'hr@toxsltech.com',
             'cc' => ($department) ? $department->email : null,
             'subject' => $sub,
             'html' => $html
