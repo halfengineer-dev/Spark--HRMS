@@ -2051,7 +2051,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'user_id' => $this->id,
             'DATE(`day`)' => $date
         ]);
-        self::logQuery($modelQuery);
+       // self::logQuery($modelQuery);
         if ($modelQuery->count() == 0) {
 
             return 'Absent';
