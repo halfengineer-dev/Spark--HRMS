@@ -9,24 +9,6 @@ use app\modules\pms\models\Team;
 class ReportController extends TConsoleController
 {
 
-    public $force = false;
-
-    public function options($actionID)
-    {
-        return [
-            'date',
-            'force'
-        ];
-    }
-
-    public function optionAliases()
-    {
-        return [
-            'd' => 'date',
-            'f' => 'force'
-        ];
-    }
-
     /**
      * User To Generate Daily User Assignment Report
      */
