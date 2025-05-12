@@ -648,6 +648,7 @@ class Team extends \app\components\TActiveRecord
 
         if ($dryrun) {
             self::log($html);
+            return 0;
         }
         $sub = '[Report]' . " User Assignment ";
 
