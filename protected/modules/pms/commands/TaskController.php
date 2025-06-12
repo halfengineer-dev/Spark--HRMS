@@ -177,7 +177,7 @@ class TaskController extends TConsoleController
         $query->andWhere([
             '<',
             't.end_date',
-            date('Y-m-d', strtotime('-90 days'))
+            date('Y-m-d', strtotime('-60 days'))
         ]);
 
         self::log('Tasks pending : ' . $query->count());
