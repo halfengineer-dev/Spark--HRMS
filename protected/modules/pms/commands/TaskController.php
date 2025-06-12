@@ -177,6 +177,7 @@ class TaskController extends TConsoleController
             'in',
             'p.state_id',
             [
+                Project::STATE_MAINTANCE,
                 Project::STATE_CLOSED,
                 Project::STATE_FAILED,
                 Project::STATE_HOLD
