@@ -161,10 +161,11 @@ class TaskController extends TConsoleController
             self::log($task->id . ' :archived  :');
         }
     }
+
     public function actionFixed()
     {
         $query = Task::find()->alias('t')->joinWith('project as p');
-        
+
         $query->where([
             'in',
             't.state_id',
@@ -172,29 +173,27 @@ class TaskController extends TConsoleController
                 Task::STATE_UNDERREVIEW
             ]
         ]);
-        
+
         $query->andWhere([
-            'in',
-            'p.state_id',
-            [
-                Project::STATE_MAINTANCE,
-                Project::STATE_CLOSED,
-                Project::STATE_FAILED,
-                Project::STATE_HOLD
-            ]
+            '<',
+            't.end_date',
+            date('Y-m-d', strtotime('-90 days'))
         ]);
-        
+
         self::log('Tasks pending : ' . $query->count());
         $query->orderBy('t.id ASC');
         $query->limit($this->limit);
         foreach ($query->each() as $task) {
             $task->state_id = Task::STATE_FIXED;
-            $task->updateAttributes(['state_id']);
-           // $task->save();
-            //$task->archive();
+            $task->updateAttributes([
+                'state_id'
+            ]);
+            // $task->save();
+            // $task->archive();
             self::log($task->id . ' :fixed  :');
         }
     }
+
     public function actionMilestoneTime()
     {
         $query = Milestone::find()->alias('t')->joinWith('project as p');
