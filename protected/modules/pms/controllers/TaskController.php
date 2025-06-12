@@ -50,8 +50,7 @@ class TaskController extends TController
                             'index',
                             'clear',
                             'delete',
-                            'mass',
-                            'fix-underreview'
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -60,7 +59,7 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
-                            'clone'
+                            'fix-underreview'
                         ],
                         'allow' => true,
                         'ranks' => [
@@ -69,6 +68,7 @@ class TaskController extends TController
                     ],
                     [
                         'actions' => [
+                            'clone',
                             'issue',
                             'managed-tasks',
                             'today-inreview',

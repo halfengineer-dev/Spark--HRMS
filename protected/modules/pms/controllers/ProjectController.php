@@ -56,8 +56,7 @@ class ProjectController extends TController
                             'archive',
                             'unarchive',
                             'delete',
-                            'mass',
-                            'close-all'
+                            'mass'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -75,7 +74,8 @@ class ProjectController extends TController
                             'high-priority',
                             'priority',
                             'unlock',
-                            'client'
+                            'client',
+                            'close-all'
                         ],
                         'allow' => true,
                         'ranks' => [
