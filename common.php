@@ -38,7 +38,12 @@ defined('UPLOAD_PATH') or define('UPLOAD_PATH', BASE_PATH . '/uploads/');
 defined('DB_CONFIG_PATH') or define('DB_CONFIG_PATH', BASE_PATH . '/config/');
 defined('DB_BACKUP_FILE_PATH') or define('DB_BACKUP_FILE_PATH', BASE_PATH . '/db/');
 define('RUNTIME_PATH', BASE_PATH . '/runtime');
-defined('DB_CONFIG_FILE_PATH') or define('DB_CONFIG_FILE_PATH', DB_CONFIG_PATH . 'db.php');
+
+if (getenv('USING_DOCKER')) {
+    defined('DB_CONFIG_FILE_PATH') or define('DB_CONFIG_FILE_PATH', DB_CONFIG_PATH . 'db.docker.php');
+} else {
+    defined('DB_CONFIG_FILE_PATH') or define('DB_CONFIG_FILE_PATH', DB_CONFIG_PATH . 'db.php');
+}
 
 defined('VENDOR_PATH') or define('VENDOR_PATH', __DIR__ . '/vendor/');
 defined('TMP_PATH') or define('TMP_PATH', sys_get_temp_dir());
