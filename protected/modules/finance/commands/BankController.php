@@ -54,7 +54,7 @@ class BankController extends TConsoleController
 
             $banksQuery = Bank::find()->active();
             $banksQuery->andWhere([
-                'like',
+                '=',
                 'bank_name',
                 'ICICI Bank'
             ]);
