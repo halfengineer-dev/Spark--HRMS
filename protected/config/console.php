@@ -21,7 +21,6 @@ $config = [
         'clear' => 'app\components\commands\ClearController',
         'module' => 'app\components\commands\ModuleController',
         'user' => 'app\components\commands\UserController',
-        'device' => 'app\modules\asset\commands\DeviceController',
         'email-queue' => 'app\modules\smtp\commands\EmailQueueController'
     ],
     'components' => [
@@ -223,5 +222,9 @@ $config['modules']['mqtt'] = [
 ];
 $config['modules']['payment'] = [
     'class' => 'app\modules\payment\Module'
+];
+
+$config['modules']['meal'] = [
+    'class' => 'app\modules\meal\Module'
 ];
 return $config;

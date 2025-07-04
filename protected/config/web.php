@@ -29,7 +29,6 @@ $config = [
             'class' => 'app\components\TRequest',
             'trustedHosts' => [
                 '192.168.0.0/20',
-                '172.0.0.0/8'
             ]
         ],
         'cache' => [
@@ -328,9 +327,6 @@ $config['modules']['target'] = [
 ];
 $config['modules']['deployer'] = [
     'class' => 'app\modules\deployer\Module'
-];
-$config['modules']['meal'] = [
-    'class' => 'app\modules\meal\Module'
 ];
 $config['modules']['vaccination'] = [
     'class' => 'app\modules\vaccination\Module'
