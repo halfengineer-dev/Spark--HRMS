@@ -32,6 +32,13 @@ class SettingsForm extends SettingsFormCommon
     public $autoApproveStatusIfMerged = 1;
 
     /**
+     * Auto delete user if no activity in project
+     *
+     * @var integer
+     */
+    public $autoDeleteUserInProject = 0;
+
+    /**
      *
      * @return array the validation rules.
      */
@@ -41,14 +48,16 @@ class SettingsForm extends SettingsFormCommon
             [
                 [
                     'allowExtendTaskEndDate',
-                    'autoApproveStatusIfMerged'
+                    'autoApproveStatusIfMerged',
+                    'autoDeleteUserInProject'
                 ],
                 'required'
             ],
             [
                 [
                     'allowExtendTaskEndDate',
-                    'autoApproveStatusIfMerged'
+                    'autoApproveStatusIfMerged',
+                    'autoDeleteUserInProject'
                 ],
                 'boolean'
             ]
@@ -63,7 +72,8 @@ class SettingsForm extends SettingsFormCommon
     {
         return TArrayHelper::merge(parent::attributeLabels(), [
             'allowExtendTaskEndDate' => \yii::t('app', 'Allow extend task end date'),
-            'autoApproveStatusIfMerged' => \yii::t('app', 'Auto approve status if code is merged')
+            'autoApproveStatusIfMerged' => \yii::t('app', 'Auto approve status if code is merged'),
+            'autoDeleteUserInProject' => \yii::t('app', 'Auto delete user if no activity in project')
         ]);
     }
 }
