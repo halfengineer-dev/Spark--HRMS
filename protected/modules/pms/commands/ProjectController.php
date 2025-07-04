@@ -116,6 +116,7 @@ class ProjectController extends TConsoleController
         }
 
         self::log(__FUNCTION__ . ' Updating Projects ');
+        $settings = new SettingsForm();
         $query = Project::find()->where([
             'in',
             'state_id',
@@ -138,8 +139,10 @@ class ProjectController extends TConsoleController
 
                 $project->holdProgressTasks();
             } else {
-                $deleted = $project->deleteZeroHoursMembers();
-                self::log($project . '  ==> team deleted : ' . $deleted);
+                if ($settings->autoDeleteUserInProject) {
+                    $deleted = $project->deleteZeroHoursMembers();
+                    self::log($project . ' ==> team deleted : ' . $deleted);
+                }
             }
         }
     }
