@@ -15,6 +15,11 @@ use yii\base\Exception;
 use app\modules\meal\models\Record;
 use app\components\TConsoleController;
 
+/**
+ * record controller
+ * @author shiv
+ *
+ */
 class RecordController extends TConsoleController
 {
 
