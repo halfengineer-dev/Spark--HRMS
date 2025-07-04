@@ -24,6 +24,7 @@ $form = TActiveForm::begin([
 echo $model->getFormField($form, 'enable');
 echo $model->getFormField($form, 'allowExtendTaskEndDate');
 echo $model->getFormField($form, 'autoApproveStatusIfMerged');
+echo $model->getFormField($form, 'autoDeleteUserInProject');
 TActiveForm::end();
 ?>
 		
