@@ -67,20 +67,6 @@ abstract class TBaseController extends Controller
         }
 
 
-        if (\Yii::$app->controller->route != '/dashboard/index') {
-
-            $this->menu[] = array(
-                'label' => '<i class="fa fa-backward"> </i> Back',
-                'title' => 'Back',
-                'url' => null,
-                'htmlOptions' => [
-                    'onclick' => 'window.history.back()'
-                ],
-                'icon' => 'fa fa-backward',
-                'id' => 'back_btn'
-            );
-        }
-
 
         // checks if local access control file exists
         $access = $this->checkLocalAccess();
