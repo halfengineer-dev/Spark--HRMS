@@ -223,15 +223,19 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         ];
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
-            self::STATE_INACTIVE => "secondary",
+        return [
+            self::STATE_BANNED => "secondary",
             self::STATE_ACTIVE => "success",
-            self::STATE_BANNED => "warning",
-            self::STATE_DELETED => "danger"
+            self::STATE_DELETED => "danger",
+            self::STATE_INACTIVE => "primary"
         ];
-        // return isset($list[$this->state_id])?\yii\helpers\Html::tag('span', $this->getState(), ['class' => ' badge bg-' . $list[$this->state_id]]):'Not Defined';
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -2051,7 +2055,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'user_id' => $this->id,
             'DATE(`day`)' => $date
         ]);
-       // self::logQuery($modelQuery);
+        // self::logQuery($modelQuery);
         if ($modelQuery->count() == 0) {
 
             return 'Absent';
