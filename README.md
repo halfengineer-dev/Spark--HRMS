@@ -1,10 +1,9 @@
 ##About
-This project is   ProMIS .
+This project is ProMIS .
 
 ##Installation
 
-The minimum required PHP version of Yii is PHP 5.4.
-It works best with PHP 7.
+The minimum required PHP version is PHP 8. It works best with PHP 8.2.
 
 
 ## INSTALLATION
@@ -24,10 +23,10 @@ It works best with PHP 7.
 * Go to **protected->modules** and check all common  modules are cloned.
 * Make sure you have docker and docker-compose installed
 * Copy .env.sample file to .env file and make required changes
-* Run command  docker-compose -f docker-compose-dev.yml up                         ## Check http://localhost:2021 (phpmyadmin)
-* Run command docker exec promis-web-worker-1 composer install
-* Run command docker exec promis-web-worker-1 php console.php module/migrate
-* Run command docker exec promis-web-worker-1 php console.php clear/data                  ##It create user table
+* Run command ** docker-compose -f docker-compose-dev.yml up **                       ## Check http://localhost:2021 (phpmyadmin)
+* Run command ** docker exec promis-web-worker-1 composer install **
+* Run command ** docker exec promis-web-worker-1 php console.php module/migrate **
+* Run command ** docker exec promis-web-worker-1 php console.php clear/data **                 ##It create user table
 
 
 ## Manual Installation

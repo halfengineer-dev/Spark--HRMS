@@ -28,7 +28,7 @@ $config = [
         'request' => [
             'class' => 'app\components\TRequest',
             'trustedHosts' => [
-                '192.168.0.0/20',
+                '192.168.0.0/20'
             ]
         ],
         'cache' => [
@@ -85,43 +85,9 @@ $config = [
             ]
         ]
     ],
-
+    'modules' => [],
     'params' => $params,
 
-    'modules' => [
-
-        'sitemap' => [
-            'class' => 'app\modules\sitemap\Module',
-            'models' => [
-                'app\modules\feature\models\Feature',
-                'app\modules\blog\models\Post'
-            ],
-
-            'urls' => [
-                [
-                    'loc' => '/',
-                    'priority' => '1.0'
-                ],
-
-                [
-                    'loc' => '/site/about'
-                ],
-                [
-                    'loc' => '/site/privacy'
-                ],
-                [
-                    'loc' => '/site/terms'
-                ],
-                [
-                    'loc' => '/site/pricing'
-                ],
-                [
-                    'loc' => '/contact-us'
-                ]
-            ],
-            'enableGzip' => true
-        ]
-    ],
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
         '@npm' => '@vendor/npm-asset'
@@ -187,195 +153,7 @@ if (defined('ENABLE_MEM_CACHE')) {
 if (defined('ENABLE_ERP')) {
     $config['defaultRoute'] = 'dashboard/index';
 }
-$config['modules']['backup'] = [
-    'class' => 'app\modules\backup\Module'
-];
-$config['modules']['mailer'] = [
-    'class' => 'app\modules\mailer\Module',
-    'models' => [
-        'app\models\User',
-        'app\modules\pms\models\Client',
-        'app\modules\employee\models\Profile',
-        'app\modules\finance\models\Vendor'
-    ]
-];
-$config['modules']['emailreader'] = [
-    'class' => 'app\modules\emailreader\Module',
-    'ruleActionHelper' => 'app\modules\pms\models\Client'
-];
-$config['modules']['security'] = [
-    'class' => 'app\modules\security\Module'
-];
 
-$config['modules']['wiki'] = [
-    'class' => 'app\modules\wiki\Module'
-];
-$config['modules']['blog'] = [
-    'class' => 'app\modules\blog\Module'
-];
-$config['modules']['seo'] = [
-    'class' => 'app\modules\seo\Module'
-];
-$config['modules']['shadow'] = [
-    'class' => 'app\modules\shadow\Module'
-];
-$config['modules']['comment'] = [
-    'class' => 'app\modules\comment\Module',
-    'type' => 'facebook'
-];
-$config['modules']['hris'] = [
-    'class' => 'app\modules\hris\Module'
-];
-$config['modules']['review'] = [
-    'class' => 'app\modules\review\Module'
-];
-$config['modules']['notification'] = [
-    'class' => 'app\modules\notification\Module',
-    'isNotify' => false,
-    'isnotificationOnApp' => false
-];
-$config['modules']['employee'] = [
-    'class' => 'app\modules\employee\Module',
-    'empastConfig' => [
-        'host' => 'https://employeepast.com',
-        'access_key' => 'GMFRDLUTjUsRfSTNS4lZHCdRetZ-VFjk'
-    ]
-];
-$config['modules']['pms'] = [
-    'class' => 'app\modules\pms\Module'
-];
-$config['modules']['smtp'] = [
-    'class' => 'app\modules\smtp\Module'
-];
-$config['modules']['settings'] = [
-    'class' => 'app\modules\settings\Module'
-];
-$config['modules']['training'] = [
-    'class' => 'app\modules\training\Module'
-];
-$config['modules']['qa'] = [
-    'class' => 'app\modules\qa\Module'
-];
-$config['modules']['skill'] = [
-    'class' => 'app\modules\skill\Module'
-];
-$config['modules']['poll'] = [
-    'class' => 'app\modules\poll\Module'
-];
-$config['modules']['attendance'] = [
-    'class' => 'app\modules\attendance\Module'
-];
-$config['modules']['report'] = [
-    'class' => 'app\modules\report\Module'
-];
-$config['modules']['feature'] = [
-    'class' => 'app\modules\feature\Module'
-];
-$config['modules']['help'] = [
-    'class' => 'app\modules\help\Module'
-];
-$config['modules']['rbac'] = [
-    'class' => 'app\modules\rbac\Module'
-];
-$config['modules']['company'] = [
-    'class' => 'app\modules\company\Module'
-];
+$config['modules'] = array_merge($config['modules'], require 'modules.php');
 
-$config['modules']['gitlab'] = [
-    'class' => 'app\modules\gitlab\Module'
-];
-$config['modules']['policy'] = [
-    'class' => 'app\modules\policy\Module'
-];
-$config['modules']['asset'] = [
-    'class' => 'app\modules\asset\Module'
-];
-$config['modules']['inventory'] = [
-    'class' => 'app\modules\inventory\Module'
-];
-$config['modules']['finance'] = [
-    'class' => 'app\modules\finance\Module'
-];
-$config['modules']['workflow'] = [
-    'class' => 'app\modules\workflow\Module'
-];
-$config['modules']['payroll'] = [
-    'class' => 'app\modules\payroll\Module',
-    'employeeModel' => 'app\modules\employee\models\profile'
-];
-$config['modules']['contact'] = [
-    'class' => 'app\modules\contact\Module',
-    'leadManagerUrl' => 'https://lead.toxsl.com/lead/push'
-];
-$config['modules']['helpdesk'] = [
-    'class' => 'app\modules\helpdesk\Module'
-];
-$config['modules']['favorite'] = [
-    'class' => 'app\modules\favorite\Module'
-];
-$config['modules']['announcement'] = [
-    'class' => 'app\modules\announcement\Module'
-];
-$config['modules']['todo'] = [
-    'class' => 'app\modules\todo\Module'
-];
-$config['modules']['api'] = [
-    'class' => 'app\modules\api\Module'
-];
-$config['modules']['target'] = [
-    'class' => 'app\modules\target\Module'
-];
-$config['modules']['deployer'] = [
-    'class' => 'app\modules\deployer\Module'
-];
-$config['modules']['vaccination'] = [
-    'class' => 'app\modules\vaccination\Module'
-];
-$config['modules']['overtime'] = [
-    'class' => 'app\modules\overtime\Module'
-];
-$config['modules']['meal'] = [
-    'class' => 'app\modules\meal\Module'
-];
-$config['modules']['payment'] = [
-    'class' => 'app\modules\payment\Module'
-];
-$config['modules']['ytd'] = [
-    'class' => 'app\modules\ytd\Module'
-];
-$config['modules']['calling'] = [
-    'class' => 'app\modules\calling\Module',
-
-    'nameCheckClasses' => [
-        'app\modules\employee\models\Profile' => [
-            'contact_no',
-            'full_name'
-        ],
-        'app\modules\pms\models\Client' => [
-            'phone',
-            'name'
-        ]
-    ]
-];
-$config['modules']['scheduler'] = [
-    'class' => 'app\modules\scheduler\Module'
-];
-$config['modules']['storage'] = [
-    'class' => 'app\modules\storage\Module'
-];
-$config['modules']['videocall'] = [
-    'class' => 'app\modules\videocall\Module'
-];
-$config['modules']['tails'] = [
-    'class' => 'app\modules\tails\Module'
-];
-$config['modules']['esign'] = [
-    'class' => 'app\modules\esign\Module'
-];
-$config['modules']['mqtt'] = [
-    'class' => 'app\modules\mqtt\Module'
-];
-$config['modules']['sdm'] = [
-    'class' => 'app\modules\sdm\Module'
-];
 return $config;
