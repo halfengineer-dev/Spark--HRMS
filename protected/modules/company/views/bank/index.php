@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	</div>
 	<div class="card">
 		<div class="card-body">
-		<?php echo WaitButton::widget(['label'=> 'Start Sync','cmd'=>'/finance/bank/sync-all'])?>
+		<?php echo WaitButton::widget(['label'=> 'Start Sync','cmd'=>'/finance/bank/sync-all -f'])?>
 		</div>
 	</div>
 	<div class="card">
