@@ -71,7 +71,7 @@ services:
 ################################# PAMI ######################################### 
 
   pami:
-    image: toxsltech/lamp
+    image: ${LAMP_IMAGE}
 
   
     entrypoint: /bin/bash  /var/www/html/service-pami.sh
