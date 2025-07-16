@@ -32,6 +32,33 @@ use app\models\File;
             'title',
             [
                 'class' => 'app\components\grid\TSumColumn',
+                'label' => 'CGST',
+                'value' => 'cgst'
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'label' => 'SGST',
+                'value' => 'sgst'
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'label' => 'IGST',
+                'value' => 'igst'
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'label' => 'TDS',
+                'value' => 'tds'
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'label' => 'Total Amount',
+                'value' => function ($data) {
+                    return $data->getTotalTaxAmount();
+                }
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
                 'attribute' => 'amount',
                 'format' => 'raw',
                 'value' => function ($data) {

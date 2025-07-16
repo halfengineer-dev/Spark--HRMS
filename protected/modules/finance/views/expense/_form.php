@@ -30,11 +30,31 @@ $form = TActiveForm::begin([
       <?php echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
       <?php echo  $form->field($model, 'description')->textarea(['rows' => 8]);  ?>
       <?php echo $form->field($model, 'bill_file')->fileInput() ?>
-   </div>
+      <div class="row">
+			<div class="col-md-6">
+		<?php echo $form->field($model, 'amount')->textInput() ?>	
+            </div>
+			<div class="col-md-6">
+            		<?php echo $form->field($model, 'currency_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
+            		</div>
+			<div class="col-md-3">
+            		 <?php echo $form->field($model, 'cgst')->textInput() ?>	
+            		</div>
+			<div class="col-md-3">
+            		  <?php echo $form->field($model, 'sgst')->textInput() ?>
+            		</div>
+			<div class="col-md-3">
+            		 <?php echo $form->field($model, 'igst')->textInput() ?>
+            		</div>
+			<div class="col-md-3">
+            		 <?php echo $form->field($model, 'tds')->textInput() ?>
+            		</div>
 
-	<div class="col-md-3">
-      <?php echo $form->field($model, 'amount')->textInput() ?>	
-      <?php echo $form->field($model, 'recurring_type_id')->dropDownList($model->getRecurringTypeOptions()) ?>
+		</div>
+	</div>
+
+	<div class="col-md-3">	
+	 <?php echo $form->field($model, 'recurring_type_id')->dropDownList($model->getRecurringTypeOptions()) ?>
       <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions()) ?>	
       <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions())  ?>	
       	<?php echo $form->field($model, 'invoice_no')->textInput() ?>
@@ -42,13 +62,11 @@ $form = TActiveForm::begin([
       	<?php echo $form->field($model, 'customer_account')->textInput() ?>	
    </div>
 	<div class="col-md-3">
-	      <?php echo $form->field($model, 'currency_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
-	
-      <div id="expense_file">
+		<div id="expense_file">
          <?php echo $form->field($model, 'check_file')->fileInput()  ?>
           <?php
 
-echo $form->field($model, 'vendor_id')->widget(Select2::class, [
+        echo $form->field($model, 'vendor_id')->widget(Select2::class, [
             'data' => $model->getVendorOptions(),
             'options' => [
                 'placeholder' => '---SELECT---'
