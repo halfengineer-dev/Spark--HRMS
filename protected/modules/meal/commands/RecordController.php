@@ -14,17 +14,19 @@ namespace app\modules\meal\commands;
 use yii\base\Exception;
 use app\modules\meal\models\Record;
 use app\components\TConsoleController;
+use Yii;
 
 /**
  * record controller
- * @author shiv
  *
+ * @author shiv
+ *        
  */
 class RecordController extends TConsoleController
 {
 
     /**
-     * complete pending  meal records
+     * complete pending meal records
      * can run everyday 3pm
      *
      * @param number $m
@@ -35,16 +37,22 @@ class RecordController extends TConsoleController
             'state_id' => Record::STATE_ACTIVE
         ]);
 
-        Record::log("Cleaning up : " . $query->count());
+        self::log("Cleaning up : " . $query->count());
+        $cleanupCache = 0;
         foreach ($query->each() as $record) {
-            Record::log("record   :" . $record->id . ' - ' . $record);
+            self::log("record   :" . $record->id . ' - ' . $record);
             try {
                 $record->state_id = Record::STATE_COMPLETED;
                 $record->save();
+                $cleanupCache = 1;
             } catch (Exception $e) {
                 echo $e->getMessage();
                 echo $e->getTraceAsString();
             }
+        }
+        if ($cleanupCache) {
+            self::log("Cleaning up cache");
+            Yii::$app->cache->flush();
         }
     }
 }
