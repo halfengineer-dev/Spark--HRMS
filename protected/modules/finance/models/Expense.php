@@ -25,6 +25,10 @@ use app\models\File;
  * @property string $title
  * @property integer $currency_id
  * @property integer $amount
+ * @property integer $cgst
+ * @property integer $sgst
+ * @property integer $igst
+ * @property integer $tds
  * @property string $day
  * @property string $due_date
  * @property integer $check_id
@@ -199,6 +203,10 @@ class Expense extends \app\components\TActiveRecord
                     'title',
                     'currency_id',
                     'amount',
+                    'cgst',
+                    'sgst',
+                    'igst',
+                    'tds',
                     'day',
                     'due_date',
                     'recurring_type_id',
@@ -208,8 +216,22 @@ class Expense extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'cgst',
+                    'sgst',
+                    'igst',
+                    'tds'
+                ],
+                'default',
+                'value' => 0
+            ],
+            [
+                [
                     'currency_id',
                     'amount',
+                    'cgst',
+                    'sgst',
+                    'igst',
+                    'tds',
                     'check_id',
                     'type_id',
                     'state_id',
@@ -348,6 +370,10 @@ class Expense extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'title' => Yii::t('app', 'Title'),
             'currency_id' => Yii::t('app', 'Currency'),
+            'cgst' => Yii::t('app', 'CGST'),
+            'sgst' => Yii::t('app', 'SGST'),
+            'igst' => Yii::t('app', 'IGST'),
+            'tds' => Yii::t('app', 'TDS'),
             'amount' => Yii::t('app', 'Amount'),
             'day' => Yii::t('app', 'Date of Payment'),
             'due_date' => Yii::t('app', 'Due Date'),
@@ -532,6 +558,10 @@ class Expense extends \app\components\TActiveRecord
         $json['id'] = $this->id;
         $json['title'] = $this->title;
         $json['currency_id'] = $this->currency_id;
+        $json['cgst'] = $this->cgst;
+        $json['sgst'] = $this->sgst;
+        $json['igst'] = $this->igst;
+        $json['tds'] = $this->tds;
         $json['amount'] = $this->amount;
         $json['day'] = $this->day;
         $json['due_date'] = $this->due_date;
@@ -620,6 +650,10 @@ class Expense extends \app\components\TActiveRecord
 
             $model->title = $faker->text(10);
             $model->currency_id = 1;
+            $model->cgst = $faker->text(10);
+            $model->sgst = $faker->text(10);
+            $model->igst = $faker->text(10);
+            $model->tds = $faker->text(10);
             $model->amount = $faker->text(10);
             $model->day = $faker->date($format = 'Y-m-d', $max = 'now');
             $model->due_date = $faker->date($format = 'Y-m-d', $max = 'now');
@@ -676,6 +710,10 @@ class Expense extends \app\components\TActiveRecord
 
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
             $model->currency_id = isset($item['currency_id']) ? $item['currency_id'] : 1;
+            $model->cgst = isset($item['cgst']) ? $item['cgst'] : $faker->text(10);
+            $model->sgst = isset($item['sgst']) ? $item['sgst'] : $faker->text(10);
+            $model->igst = isset($item['igst']) ? $item['igst'] : $faker->text(10);
+            $model->tds = isset($item['tds']) ? $item['tds'] : $faker->text(10);
             $model->amount = isset($item['amount']) ? $item['amount'] : $faker->text(10);
             $model->day = isset($item['day']) ? $item['day'] : $faker->date($format = 'Y-m-d', $max = 'now');
             $model->due_date = isset($item['due_date']) ? $item['due_date'] : $faker->date($format = 'Y-m-d', $max = 'now');
@@ -805,6 +843,11 @@ class Expense extends \app\components\TActiveRecord
     {
         return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
         // return $this->amount . ' [' . $this->currency->name . ']';
+    }
+
+    public function getTotalTaxAmount()
+    {
+        return (float) $this->cgst + (float) $this->sgst + (float) $this->igst;
     }
 
     public static function getWeeklyNew($start_date, $end_date, $state = null)
