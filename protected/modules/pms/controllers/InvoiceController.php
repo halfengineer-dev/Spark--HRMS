@@ -815,12 +815,12 @@ class InvoiceController extends TController
                             'url' => $model->getUrl('send-email')
                         ];
                         $this->menu['export-pdf'] = [
-                            'label' => '<span class="glyphicon glyphicon-print"></span>',
-                            'title' => Yii::t('app', 'Print'),
+                            'label' => '<span class="glyphicon glyphicon-print"></span> PDF',
+                            'title' => Yii::t('app', 'Print Pdf'),
                             'url' => $model->getUrl('method')
                         ];
                         $this->menu['export-hours-pdf'] = [
-                            'label' => '<span class="glyphicon glyphicon-print"></span> PDF',
+                            'label' => '<span class="glyphicon glyphicon-print"></span> Pdf with team',
                             'title' => Yii::t('app', 'PDF with Working Hours'),
                             'url' => $model->getUrl('export-hours-pdf')
                         ];
