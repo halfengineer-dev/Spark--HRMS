@@ -637,6 +637,7 @@ class Withdrawal extends \app\components\TActiveRecord
         self::log('checkAndUpdate :content :' . $content);
 
         if (empty($content)) {
+            self::log('checkAndUpdate :header :' . VarDumper::dumpAsString($http_response_header));
             return false;
         }
 
