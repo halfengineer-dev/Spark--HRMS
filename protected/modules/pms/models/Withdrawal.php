@@ -17,6 +17,7 @@ use app\modules\finance\models\Currency;
 use Yii;
 use app\models\EmailQueue;
 use yii\helpers\Json;
+use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_pms_withdrawal".
@@ -120,7 +121,7 @@ class Withdrawal extends \app\components\TActiveRecord
         }
         return $allowed_states;
     }
-    
+
     public static function getStateWorkflow()
     {
         return [
@@ -138,7 +139,7 @@ class Withdrawal extends \app\components\TActiveRecord
             ]
         ];
     }
-    
+
     public function getState()
     {
         $list = self::getStateOptions();
@@ -623,17 +624,18 @@ class Withdrawal extends \app\components\TActiveRecord
     {
         if ($this->state_id == self::STATE_RECIEVED) {
             $this->invoiceUpdate();
-            self::log('checkAndUpdate :$this->state_id == self::STATE_RECIEVED'  );
+            self::log('checkAndUpdate :$this->state_id == self::STATE_RECIEVED');
             return true;
         }
         if (empty($this->payment_link)) {
-            self::log('checkAndUpdate :payment_link invalid'  );
+            self::log('checkAndUpdate :payment_link invalid');
             return false;
         }
         self::log('checkAndUpdate :' . $this->payment_link);
         $content = @file_get_contents($this->payment_link . '?json=1');
 
         if (! empty($content)) {
+            self::log('checkAndUpdate :content :' . $content);
             $data = json_decode($content, true);
 
             if ($data && $data['state_id'] == 1) {
@@ -644,6 +646,7 @@ class Withdrawal extends \app\components\TActiveRecord
                 $this->state_id = self::STATE_RECIEVED;
                 $this->converted_on = date('Y-m-d H:i:s');
             }
+            self::log('checkAndUpdate :data :' . VarDumper::dumpAsString($data));
             if ($this->state_id == self::STATE_RECIEVED && $this->save()) {
                 // paid and so mark it
 
