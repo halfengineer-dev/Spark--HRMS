@@ -237,6 +237,12 @@ class Withdrawal extends \app\components\TActiveRecord
                 'max' => 255
             ],
             [
+                [
+                    'payment_link'
+                ],
+                'trim'
+            ],
+            [
                 'payment_link',
                 'url'
             ],
