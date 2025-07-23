@@ -631,8 +631,13 @@ class Withdrawal extends \app\components\TActiveRecord
             self::log('checkAndUpdate :payment_link invalid');
             return false;
         }
-        self::log('checkAndUpdate :' . $this->payment_link);
-        $content = @file_get_contents($this->payment_link . '?json=1');
+        $url = $this->payment_link . '?json=1';
+        self::log('checkAndUpdate :' . $url);
+        $content = @file_get_contents($url, false, stream_context_create([
+            'http' => [
+                'timeout' => 10
+            ]
+        ]));
 
         self::log('checkAndUpdate :content :' . $content);
 
