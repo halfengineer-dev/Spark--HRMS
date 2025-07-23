@@ -634,27 +634,31 @@ class Withdrawal extends \app\components\TActiveRecord
         self::log('checkAndUpdate :' . $this->payment_link);
         $content = @file_get_contents($this->payment_link . '?json=1');
 
-        if (! empty($content)) {
-            self::log('checkAndUpdate :content :' . $content);
-            $data = json_decode($content, true);
+        self::log('checkAndUpdate :content :' . $content);
 
-            if ($data && $data['state_id'] == 1) {
-                $this->state_id = self::STATE_RECIEVED;
-                $this->transaction = $data['remote_tx'];
-                $this->converted_on = date('Y-m-d H:i:s');
-            } elseif (preg_match('/Paid/', $content)) {
-                $this->state_id = self::STATE_RECIEVED;
-                $this->converted_on = date('Y-m-d H:i:s');
-            }
-            self::log('checkAndUpdate :data :' . VarDumper::dumpAsString($data));
-            if ($this->state_id == self::STATE_RECIEVED && $this->save()) {
-                // paid and so mark it
-
-                self::log('paid online and so marked it');
-                $this->updateHistory('paid online and so marked it');
-                return true;
-            }
+        if (empty($content)) {
+            return false;
         }
+
+        $data = json_decode($content, true);
+
+        if ($data && $data['state_id'] == 1) {
+            $this->state_id = self::STATE_RECIEVED;
+            $this->transaction = $data['remote_tx'];
+            $this->converted_on = date('Y-m-d H:i:s');
+        } elseif (preg_match('/Paid/', $content)) {
+            $this->state_id = self::STATE_RECIEVED;
+            $this->converted_on = date('Y-m-d H:i:s');
+        }
+        self::log('checkAndUpdate :data :' . VarDumper::dumpAsString($data));
+        if ($this->state_id == self::STATE_RECIEVED && $this->save()) {
+            // paid and so mark it
+
+            self::log('paid online and so marked it');
+            $this->updateHistory('paid online and so marked it');
+            return true;
+        }
+
         return false;
     }
 }
