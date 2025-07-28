@@ -917,6 +917,14 @@ class ProjectController extends TController
                         // 'visible' => User::isAdmin ()
                     ];
                     if ($model != null) {
+                        $this->menu['chat'] = [
+                            'label' => '<i class="fa fa-inbox"></i>',
+                            'title' => Yii::t('app', 'chat'),
+                            'url' => Url::toRoute([
+                                '/chat/channel/add',
+                                'id' => $model->id
+                            ])
+                        ];
                         $this->menu['priority'] = [
                             'label' => ($model->priority_id == Project::PRIORITY_MEDIUM) ? '<i class="fa-solid fa-arrow-up-right-dots"></i>' : '<i class="fa-solid fa-arrows-left-right-to-line"></i>',
                             'title' => ($model->priority_id == Project::PRIORITY_MEDIUM) ? Yii::t('app', 'High') : Yii::t('app', 'Medium'),

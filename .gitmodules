@@ -58,9 +58,7 @@
 [submodule "protected/modules/brand"]
 	path = protected/modules/brand
 	url = http://192.168.10.21/bootstrap5/brand.git
-[submodule "protected/modules/fileshare"]
-	path = protected/modules/fileshare
-	url = http://192.168.10.21/bootstrap5/fileshare.git
+
 [submodule "protected/modules/gitlab"]
 	path = protected/modules/gitlab
 	url = http://192.168.10.21/bootstrap5/gitlab.git
@@ -127,3 +125,6 @@
 [submodule "protected/modules/sdm"]
 	path = protected/modules/sdm
 	url = http://192.168.10.21/bootstrap5/sdm.git
+[submodule "protected/modules/chat"]
+	path = protected/modules/chat
+	url = http://192.168.10.21/yii2/modules/chat.git

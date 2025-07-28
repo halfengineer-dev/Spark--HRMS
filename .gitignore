@@ -69,3 +69,4 @@ protected/modules/fileshare
 protected/modules/mqtt
 protected/modules/sdm
 
+/cluster/

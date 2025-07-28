@@ -39,7 +39,7 @@ $config = [
             'class' => 'app\modules\settings\components\Keys'
         ],
         'session' => [
-            'class' => 'app\base\TCachedSession'
+            'class' => 'app\components\TSession'
         ],
         'user' => [
             'class' => 'app\components\WebUser'
@@ -130,7 +130,8 @@ if (YII_ENV == 'dev') {
         'allowedIPs' => [
             '127.0.0.1',
             '::1',
-            '192.168.10.*'
+            '192.168.10.*',
+            '*'
         ]
     ];
     $config['components']['errorHandler'] = [

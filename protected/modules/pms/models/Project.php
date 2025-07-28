@@ -18,6 +18,7 @@ use app\models\File;
 use app\models\User;
 use app\modules\calling\models\Log;
 use app\modules\calling\models\Message;
+use app\modules\chat\models\Channel;
 use app\modules\company\models\Company;
 use app\modules\emailreader\models\Email;
 use app\modules\gitlab\models\Event;
@@ -1516,7 +1517,7 @@ class Project extends \app\components\TActiveRecord
 
         $this->getProgress();
 
-        if (\Yii::$app instanceof yii\console\Application) {
+        if (\Yii::$app instanceof \yii\console\Application) {
 
             return true;
         }
@@ -1563,7 +1564,7 @@ class Project extends \app\components\TActiveRecord
 
     public function afterSave($insert, $changedAttributes)
     {
-        if (defined('MIGRATION_IN_PROGRESS') || \Yii::$app instanceof yii\console\Application) {
+        if (defined('MIGRATION_IN_PROGRESS') || \Yii::$app instanceof \yii\console\Application) {
             return parent::afterSave($insert, $changedAttributes);
         }
 
@@ -2880,5 +2881,16 @@ class Project extends \app\components\TActiveRecord
                 $model->save();
             }
         }
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getChannel()
+    {
+        return $this->hasOne(Channel::class, [
+            'project_id' => 'id'
+        ]);
     }
 }

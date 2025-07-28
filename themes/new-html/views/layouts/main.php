@@ -135,6 +135,10 @@ $this->beginPage()?>
 					<div class="right-notification d-flex">
 						<ul class="notification-menu mb-0">
 							<li class="position-relative"><a
+								href="<?= Url::toRoute('/chat')?>" class="apps-dd" title="Chat">
+									<i class="fa fa-inbox app"></i>
+							</a></li>
+							<li class="position-relative"><a
 								href="<?= Url::toRoute('/app/list')?>" class="apps-dd"
 								title="Apps"> <i class="fa fa-th app"></i>
 							</a></li>

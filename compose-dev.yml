@@ -1,0 +1,99 @@
+# #######################################################################
+# 
+# copyrights : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+# author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+# All Rights Reserved.
+# Proprietary and confidential :  All information contained herein is, and
+# remains the property of ToXSL Technologies Pvt. Ltd. and its partners.
+# Unauthorized copying of this file, via any medium is strictly prohibited.
+#
+# Docker compose for ${PROJECT_NAME} project
+#
+##########################################################################
+
+name: ${PROJECT_NAME}
+services:
+################################### WEB #######################################
+  web:
+    image: ${LAMP_IMAGE}
+    ports:
+      - 8080:80
+    environment:
+      - FORCE_SSL=${FORCE_SSL:-0}
+      - MYSQL_HOST=${MYSQL_HOST}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - DOMAIN=${DOMAIN}
+      - USING_DOCKER=true
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - mysql
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: unless-stopped
+    
+################################# WEB WORKER #########################################
+  scheduler:
+    image: ${LAMP_IMAGE}
+    entrypoint: /bin/bash  /var/www/html/scheduler-root.sh
+    environment:
+      - FORCE_SSL=${FORCE_SSL:-0}
+      - MYSQL_HOST=${MYSQL_HOST}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - DOMAIN=${DOMAIN}
+      - USING_DOCKER=true
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - mysql
+      - web
+    restart: unless-stopped
+    
+################################# MariaDB Cluster #########################################        
+  mysql:
+    image: bitnami/mariadb-galera
+    user: "root:root"
+    ports:
+      - 3306
+    volumes:
+      - ./cluster/mysql:/bitnami
+      - ./:/var/www/html
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+      - MARIADB_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MARIADB_DATABASE=${MYSQL_DATABASE}
+      - MARIADB_USER=${MYSQL_USER}
+      - MARIADB_PASSWORD=${MYSQL_PASSWORD}
+    healthcheck:
+      test: ["CMD", "mysqladmin", "--user=root", "--password=${MYSQL_ROOT_PASSWORD}", "--host=127.0.0.1", "ping", "--silent"]
+      interval: 2s
+      timeout: 10s
+      retries: 10
+
+    restart: unless-stopped
+##########################################################################
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    ports:
+      - 2021:80
+    environment:
+      - PMA_HOST=${MYSQL_HOST}
+      - PMA_PORT=3306
+      - PMA_USER=root
+      - PMA_PASSWORD=${MYSQL_ROOT_PASSWORD}
+    depends_on:
+      - mysql
+######################### MEMCACHED ####################################
+
+  memcached:
+    image: memcached:latest
+    ports:
+      - "11211"
+    restart: unless-stopped
+    
+##################################### END ##################################

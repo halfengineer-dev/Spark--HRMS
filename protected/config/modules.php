@@ -163,7 +163,9 @@ $modules['meal'] = [
 $modules['sdm'] = [
     'class' => 'app\modules\sdm\Module'
 ];
-
+$modules['chat'] = [
+    'class' => 'app\modules\chat\Module'
+];
 $modules['api'] = [
     'class' => 'app\modules\api\Module'
 ];
