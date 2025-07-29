@@ -10,6 +10,7 @@ use app\modules\employee\models\Profile;
 use app\modules\notification\models\Notification;
 use app\modules\pms\models\Client;
 use app\modules\smtp\models\EmailQueue as SmtpEmailQueue;
+use app\modules\chat\models\Channel;
 
 /**
  *
@@ -35,8 +36,7 @@ class EmailQueue extends SmtpEmailQueue
                 $to_user_id = $model->assign_to_id;
             } elseif ($model->hasAttribute('manager_id')) {
                 $to_user_id = $model->manager_id;
-            } 
-            elseif (is_object($args['to'])) {
+            } elseif (is_object($args['to'])) {
                 $to_user_id = $args['to']->id;
             } else {
                 $found1 = User::findOne([
@@ -54,6 +54,14 @@ class EmailQueue extends SmtpEmailQueue
                     'title' => $title,
                     'created_by_id' => $created_by_id
                 ]);
+            }
+            if ($model->hasAttribute('project_id')) {
+                $project_id = $model->project_id;
+            } elseif ($model instanceof \app\modules\pms\models\Project) {
+                $project_id = $model->id;
+            }
+            if (isset($project_id)) {
+                Channel::createMessage($title, $project_id, $created_by_id);
             }
         }
 
