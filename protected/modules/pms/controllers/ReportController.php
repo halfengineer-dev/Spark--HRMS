@@ -119,7 +119,7 @@ class ReportController extends TController
         if (parent::beforeAction($action)) {
             Yii::$app->getView()->registerMetaTag([
                 'content' => "60",
-                'name' => 'refresh'
+                'http-equiv' => 'refresh'
             ]);
             return true;
         }
