@@ -61,7 +61,7 @@ class EmailQueue extends SmtpEmailQueue
                 $project_id = $model->id;
             }
             if (isset($project_id)) {
-                Channel::createMessage($title, $project_id, $created_by_id);
+                Channel::createMessage($title, $project_id, $to_user_id);
             }
         }
 
