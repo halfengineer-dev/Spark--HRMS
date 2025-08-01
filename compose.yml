@@ -135,6 +135,7 @@ services:
       - MARIADB_DATABASE=${MYSQL_DATABASE}
       - MARIADB_USER=${MYSQL_USER}
       - MARIADB_PASSWORD=${MYSQL_PASSWORD}
+      - MARIADB_EXTRA_FLAGS=--innodb-buffer-pool-size=4096M
     healthcheck:
       test: ["CMD", "mysqladmin", "--user=root", "--password=${MYSQL_ROOT_PASSWORD}", "--host=127.0.0.1", "ping", "--silent"]
       interval: 2s
