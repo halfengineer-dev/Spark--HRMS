@@ -27,8 +27,6 @@ class EmailQueue extends SmtpEmailQueue
         $model = isset($args['model']) ? $args['model'] : null;
         $title = (isset($args['subject'])) ? $args['subject'] : "EmailQueue";
 
-        $created_by_id = User::getCurrentUser();
-
         if ($model) {
             $to_user_id = $model->created_by_id;
 
@@ -61,7 +59,12 @@ class EmailQueue extends SmtpEmailQueue
                 $project_id = $model->id;
             }
             if (isset($project_id)) {
-                Channel::createMessage($title, $project_id, 1);
+                // create channel message
+                $user = User::findOne($to_user_id);
+                if ($user && $user->isActive() && $user->hasRank(0, 10)) {
+                    $title = "@" . $user . ' ' . $title;
+                }
+                Channel::createMessage($title, $project_id, $created_by_id);
             }
         }
 
