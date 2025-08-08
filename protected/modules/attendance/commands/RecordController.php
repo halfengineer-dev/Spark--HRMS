@@ -454,7 +454,7 @@ class RecordController extends TConsoleController
         }
 
         self::log(__FUNCTION__ . 'Remove Duplicate Attendance starting: ' . $date);
-        
+
         $query = Record::find();
 
         $query->where([
@@ -465,9 +465,7 @@ class RecordController extends TConsoleController
             $date
         ]);
 
-        $list = $query->all();
-
-        foreach ($list as $record) {
+        foreach ($query->each() as $record) {
             $record->deleteIfDuplicate();
         }
     }
