@@ -1055,7 +1055,7 @@ class Record extends \app\components\TActiveRecord
 
             $attendence->syncUserAttendance($force);
         }
-
+        $attendence->deleteIfDuplicate();
         self::log($attendence . ": Checking Attandance state: " . $attendence->getState());
     }
 

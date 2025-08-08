@@ -445,11 +445,16 @@ class RecordController extends TConsoleController
     /**
      * Remove duplicate
      */
-    public function actionRemoveDuplicate()
+    public function actionRemoveDuplicate($date = null)
     {
-        self::log(__FUNCTION__ . 'Remove Duplicate Attendance');
-        $date = date('Y-m-d', strtotime('-3 day'));
+        if ($date == null) {
+            $date = date('Y-m-d', strtotime('-3 day'));
+        } else {
+            $date = date('Y-m-d', strtotime($date));
+        }
 
+        self::log(__FUNCTION__ . 'Remove Duplicate Attendance starting: ' . $date);
+        
         $query = Record::find();
 
         $query->where([
