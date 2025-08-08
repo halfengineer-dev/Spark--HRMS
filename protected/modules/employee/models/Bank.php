@@ -243,18 +243,6 @@ class Bank extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'name'
-                ],
-                'app\components\validators\TNameValidator'
-            ],
-            [
-                [
-                    'passbook_name'
-                ],
-                'app\components\validators\TNameValidator'
-            ],
-            [
-                [
                     'type_id'
                 ],
                 'in',
