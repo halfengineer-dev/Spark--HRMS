@@ -119,7 +119,29 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-       
+################################# TAILS ######################################### 
+  alert:
+    image: ${LAMP_IMAGE}
+    entrypoint: /bin/bash  /var/www/html/alerts-root.sh
+    environment:
+      - FORCE_SSL=${FORCE_SSL:-0}
+      - MYSQL_HOST=${MYSQL_HOST}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - DOMAIN=${DOMAIN}
+      - USING_DOCKER=true
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - mysql
+      - web
+      - memcached
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"       
 ################################# MariaDB Cluster #########################################        
   mysql:
     image: bitnami/mariadb-galera

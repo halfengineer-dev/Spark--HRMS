@@ -28,6 +28,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
+use app\modules\logger\widgets\AlertWidget;
 
 $user = Yii::$app->user->identity;
 
@@ -213,7 +214,7 @@ $this->beginPage()?>
             <?=Breadcrumbs::widget(['links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : []])?>
             <!--body wrapper start-->
 			<section class="main_wrapper">
-			<?= CriticalErrorWidget::widget()?>
+			<?= AlertWidget::widget()?>
                   <?= ShadowWidget::widget ()?>
                   <?= Summary::Widget() ?>
                   <?= Announcements::widget() ?>
