@@ -53,18 +53,21 @@ class EmailQueue extends SmtpEmailQueue
                     'created_by_id' => $created_by_id
                 ]);
             }
+            $project_id = null;
             if ($model->hasAttribute('project_id')) {
                 $project_id = $model->project_id;
             } elseif ($model instanceof \app\modules\pms\models\Project) {
                 $project_id = $model->id;
             }
-            if (isset($project_id)) {
+            if (! empty($project_id)) {
                 // create channel message
                 $user = User::findOne($to_user_id);
-                if ($user && $user->isActive() && $user->hasRank(0, 10)) {
+                if ($user && $user->isActive()) {
                     $title = "@" . $user . ' ' . $title;
                 }
-                Channel::createMessage($title, $project_id, $created_by_id);
+                Channel::createMessage($title, $created_by_id, $project_id);
+            } else {
+                Channel::createMessage($title, $created_by_id, $project_id, 'announcement');
             }
         }
 
