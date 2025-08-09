@@ -101,10 +101,7 @@ if (file_exists(DB_CONFIG_FILE_PATH)) {
 
 $config['components']['mqtt'] = require (DB_CONFIG_PATH . 'mqtt.php');
 
-$config['modules']['logger'] = [
-    'class' => 'app\modules\logger\Module',
-    'sendLogEmailsTo' => 'support@jiwebtech.com'
-];
+
 $config['components']['errorHandler'] = [
     'class' => 'app\modules\logger\components\TErrorHandler'
 ];

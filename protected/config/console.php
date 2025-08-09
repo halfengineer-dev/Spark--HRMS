@@ -75,6 +75,10 @@ if (file_exists(DB_CONFIG_FILE_PATH)) {
 
 $config['components']['mqtt'] = require (DB_CONFIG_PATH . 'mqtt.php');
 
+$config['components']['errorHandler'] = [
+    'class' => 'app\modules\logger\components\TErrorHandler'
+];
+
 if (defined('ENABLE_LDAP')) {
     $config['components']['ldap'] = [
         'class' => 'app\modules\ldap\components\Connection'

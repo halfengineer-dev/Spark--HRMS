@@ -1,6 +1,12 @@
 <?php
 $modules = [];
 
+$modules['logger'] = [
+    'class' => 'app\modules\logger\Module',
+    'sendLogEmailsTo' => 'support@jiwebtech.com'
+];
+
+
 // Add extra if you have to
 $modules['backup'] = [
     'class' => 'app\modules\backup\Module'
