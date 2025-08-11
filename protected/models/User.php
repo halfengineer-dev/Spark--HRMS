@@ -1644,6 +1644,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function isSelf()
     {
+        if (Yii::$app->user->isGuest) {
+            return false;
+        }
         if ($this->id == Yii::$app->user->identity->id)
             return true;
 
