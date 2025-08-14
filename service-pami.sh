@@ -24,5 +24,7 @@ echo "Starting in latest changes for SCRIPTs..."
 while true
 do
 	php $SCRIPT_DIR/service-pami.php
+	sleep 1
+    # Check if the script is still running
 done
 echo "Complete!"
