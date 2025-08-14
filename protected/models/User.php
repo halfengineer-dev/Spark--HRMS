@@ -2887,8 +2887,21 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getAttendanceRecords()
     {
         return $this->hasMany(AttendanceRecord::class, [
-            'created_by_id' => 'id'
+            'user_id' => 'id'
         ]);
+    }
+
+    public function getAttendanceRecordsUserToday()
+    {
+        return $this->hasMany(AttendanceRecord::class, [
+            'user_id' => 'id'
+        ])
+            ->onCondition([
+            '=',
+            'day',
+            date('Y-m-d')
+        ])
+            ->orderBy('day DESC');
     }
 
     public function getAttendanceRecordsUser()
@@ -2897,7 +2910,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'user_id' => 'id'
         ])
             ->onCondition([
-            '<=',
+            '>=',
             'day',
             date('Y-m-d')
         ])
