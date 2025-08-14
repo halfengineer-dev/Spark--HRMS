@@ -35,10 +35,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                 // 'format' => 'raw',
                 // 'value' => $model->getRelatedDataLink('currency_id')
                 // ],
-                'amountCurrency',
                 [
-                    'label' => 'Total Amount',
-                    'value' => Yii::$app->formatter->asCurrency($model->getTotalTaxAmount(), $model->currency->name)
+                    'label' => 'Amount',
+                    'value' => Yii::$app->formatter->asCurrency($model->amount, $model->currency->name),
+                    'format' => 'raw'
                 ],
                 [
                     'label' => 'CGST',
@@ -59,6 +59,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'label' => 'TDS',
                     'value' => Yii::$app->formatter->asCurrency($model->tds, $model->currency->name),
                     'format' => 'raw'
+                ],
+                [
+                    'label' => 'Total Amount',
+                    'value' => Yii::$app->formatter->asCurrency($model->getTotalTaxAmount(), $model->currency->name)
                 ],
                 'day:date',
                 'due_date:date',
