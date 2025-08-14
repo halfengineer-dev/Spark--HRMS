@@ -19,6 +19,7 @@ use app\modules\gitlab\models\Node;
 use Yii;
 use app\modules\qa\models\Request;
 use app\components\helpers\TFileHelper;
+use app\modules\attendance\models\Record;
 
 /**
  * This is the model class for table "tbl_pms_team".
@@ -575,7 +576,8 @@ class Team extends \app\components\TActiveRecord
         $query = User::find()->alias('u');
 
         $query->joinWith([
-            'tasks as t'
+            'tasks as t',
+            'attendanceRecordsUserToday rt'
         ]);
 
         $query->andWhere([
@@ -585,6 +587,14 @@ class Team extends \app\components\TActiveRecord
                 Task::STATE_ASSIGNED,
                 Task::STATE_INPROGRESS,
                 Task::STATE_NEW
+            ]
+        ]);
+        $query->andWhere([
+            'not in',
+            'rt.state_id',
+            [
+                Record::STATE_LEAVE,
+                Record::STATE_ABSENT
             ]
         ]);
 
@@ -646,7 +656,7 @@ class Team extends \app\components\TActiveRecord
             'query' => $query
         ]);
 
-        if ($dryrun) {
+        if ($dryrun || empty($html)) {
             self::log($html);
             return 0;
         }
