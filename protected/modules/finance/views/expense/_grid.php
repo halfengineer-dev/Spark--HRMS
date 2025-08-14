@@ -32,45 +32,49 @@ use app\models\File;
             'title',
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'label' => 'CGST',
-                'value' => 'cgst'
+                'attribute' => 'amount',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Yii::$app->formatter->asCurrency($model->amount, $model->currency->name);
+                }
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'label' => 'SGST',
-                'value' => 'sgst'
+                'attribute' => 'cgst',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Yii::$app->formatter->asCurrency($model->cgst, $model->currency->name);
+                }
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'label' => 'IGST',
-                'value' => 'igst'
+                'attribute' => 'sgst',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Yii::$app->formatter->asCurrency($model->sgst, $model->currency->name);
+                }
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
-                'label' => 'TDS',
-                'value' => 'tds'
+                'attribute' => 'igst',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Yii::$app->formatter->asCurrency($model->igst, $model->currency->name);
+                }
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'attribute' => 'tds',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Yii::$app->formatter->asCurrency($model->tds, $model->currency->name);
+                }
             ],
             [
                 'class' => 'app\components\grid\TSumColumn',
                 'label' => 'Total Amount',
                 'value' => function ($data) {
-                    return $data->getTotalTaxAmount();
-                }
-            ],
-            [
-                'class' => 'app\components\grid\TSumColumn',
-                'attribute' => 'amount',
-                'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->amount;
-                }
-            ],
-            [
-                'attribute' => 'currency_id',
-                'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getCurrencyOptions() : null,
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('currency_id');
+                    return Yii::$app->formatter->asCurrency($data->getTotalTaxAmount(), $data->currency->name);
                 }
             ],
             'day:date',

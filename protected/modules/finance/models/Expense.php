@@ -135,13 +135,36 @@ class Expense extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateWorkflow()
     {
-        $list = [
+        return [
+            self::STATE_PAID => [
+                self::STATE_UNPAID,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_UNPAID => [
+                self::STATE_PAID,
+                self::STATE_CANCELLED
+            ],
+            self::STATE_CANCELLED => [
+                self::STATE_UNPAID,
+                self::STATE_PAID
+            ]
+        ];
+    }
+
+    public static function getStateBadgeClassList()
+    {
+        return [
             self::STATE_UNPAID => "secondary",
             self::STATE_PAID => "success",
             self::STATE_CANCELLED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -847,7 +870,7 @@ class Expense extends \app\components\TActiveRecord
 
     public function getTotalTaxAmount()
     {
-        return (float) $this->cgst + (float) $this->sgst + (float) $this->igst;
+        return (float) $this->cgst + (float) $this->sgst + (float) $this->igst + (float) $this->amount - (float) $this->tds;
     }
 
     public static function getWeeklyNew($start_date, $end_date, $state = null)
