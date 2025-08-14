@@ -40,6 +40,11 @@ use app\modules\pms\models\Task;
 	<tbody>
 	<?php
 foreach ($query->each() as $key => $user) {
+
+    $present = $user->isPresentToday();
+    if ($present == 'Leave' || $present == 'Absent') {
+        continue; // Skip absent users
+    }
     $queryTask = Task::getMy($user->id);
     $taskCount = $queryTask->count();
     $taskTime = $queryTask->sum('estimated_time') - $queryTask->sum('actual_time');
@@ -47,7 +52,7 @@ foreach ($query->each() as $key => $user) {
     ?>
 			<tr>
 			<td><?php echo ($key+1) ?></td>
-			<td><?php echo $user->linkify(null, true) . ' [' . $user->isPresentToday() . ']'; ?></td>
+			<td><?php echo $user->linkify(null, true) . ' [' . $present . ']'; ?></td>
 			<td><?php echo $taskCount;?></td>
 			<td><?php echo Yii::$app->formatter->asHours($taskTime);?></td>
 			<td></td>
