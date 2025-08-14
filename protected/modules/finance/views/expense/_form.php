@@ -1,8 +1,9 @@
 <?php
-use yii\helpers\Html;
 use app\components\TActiveForm;
+use app\components\widgets\AutoSumWidget;
 use app\models\User;
 use kartik\select2\Select2;
+use yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $model app\modules\finance\models\Expense */
@@ -32,24 +33,35 @@ $form = TActiveForm::begin([
       <?php echo $form->field($model, 'bill_file')->fileInput() ?>
       <div class="row">
 			<div class="col-md-6">
-		<?php echo $form->field($model, 'amount')->textInput() ?>	
+		<?php echo $form->field($model, 'amount')->textInput(['id' => 'amount']) ?>	
             </div>
 			<div class="col-md-6">
             		<?php echo $form->field($model, 'currency_id')->dropDownList($model->getCurrencyOptions(), ['prompt' => '']) ?>
             		</div>
 			<div class="col-md-3">
-            		 <?php echo $form->field($model, 'cgst')->textInput() ?>	
+            		 <?php echo $form->field($model, 'cgst')->textInput(['id' => 'cgst']) ?>	
             		</div>
 			<div class="col-md-3">
-            		  <?php echo $form->field($model, 'sgst')->textInput() ?>
+            		  <?php echo $form->field($model, 'sgst')->textInput(['id' => 'sgst']) ?>
             		</div>
 			<div class="col-md-3">
-            		 <?php echo $form->field($model, 'igst')->textInput() ?>
+            		 <?php echo $form->field($model, 'igst')->textInput(['id' => 'igst']) ?>
             		</div>
 			<div class="col-md-3">
-            		 <?php echo $form->field($model, 'tds')->textInput() ?>
+            		 <?php echo $form->field($model, 'tds')->textInput(['id' => 'tds']) ?>
             		</div>
-
+                <?php
+                echo AutoSumWidget::widget([
+                    'inputSelectors' => [
+                        '#cgst',
+                        '#sgst',
+                        '#tds',
+                        '#igst',
+                        '#amount'
+                    ],
+                    'outputSelector' => '#tax-total',
+                    'label' => 'Total Amount: '
+                ])?>
 		</div>
 	</div>
 
