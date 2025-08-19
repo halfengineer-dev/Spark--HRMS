@@ -86,7 +86,7 @@ body {
 
             $currency = $model->currency;
             if ($model->state_id == Invoice::STATE_PAID) {
-                $total += $model->amount;
+                $total += $model->getExchangedAmount();
             }
             ?>
 					<tr style="text-align: left;backgroud-color:<?php echo $model->state_id == Invoice::STATE_PAID ?'grey': 'white'?>">
@@ -104,7 +104,7 @@ body {
 						<td></td>
 						<td style="text-align: right;">Total Paid</td>
 
-						<td style="text-align: center;"><b><?= $currency->symbol ?> <?= $total?></b></td>
+						<td style="text-align: center;"><b>USD <?= $total?></b></td>
 						<td></td>
 						<td></td>
 					</tr>
