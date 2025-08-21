@@ -994,7 +994,7 @@ class Expense extends \app\components\TActiveRecord
         $model->ifsc = $vendor->bank_ifsc;
         // $model->mobile = $this->contact_no;
         $model->model_id = $this->id;
-        $model->model_type = get_class();
+        $model->model_type = Expense::class;
         $model->amount = (string) $this->amount;
         $model->currency_id = $this->currency_id;
         $model->remarks = $remarks;
