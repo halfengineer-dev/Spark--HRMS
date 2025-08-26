@@ -228,7 +228,7 @@ $client = $model->client;
 
 
 						<tr>
-							<td style="padding: 20px 0;" colspan="4">
+							<td style="padding: 20px 0;" colspan="6">
 								<table style="width: 100%; border-spacing: 0;">
 									<tr>
 										<td style="padding: 10px 0; width: 65%; text-align: center;"
@@ -284,7 +284,7 @@ $client = $model->client;
 													<td style="text-align: left; padding: 10px;">
 
 														<p
-															style="color: #000; margin: 0; font-size: 17px; font-weight: 600;">
+															style="color: #000; margin: 0; font-size: 16px; font-weight: 600;">
 															<b>Balance Due</b>
 														</p>
 
@@ -317,13 +317,7 @@ $client = $model->client;
 												style="font-size: 14px; word-break: break-all; display: block;">
 												<?php echo $payment->terms ?? '<ul><li>Invoice for IT services already provided hence refund is not possible.</li><li>All payments for software services are final and non-refundable.If you need to make any adjustments to your payment, please let us know within three (3) business days. We will process and settle the adjustment promptly.</li></ul>';?></p>
 										</td>
-										<td style="text-align: right; padding: 10px 15px; width: 50%;"
-											colspan="2">
-											<table style="width: 100%; border-spacing: 0;">
-
-
-											</table>
-										</td>
+										
 									</tr>
 								</table>
 							</td>
