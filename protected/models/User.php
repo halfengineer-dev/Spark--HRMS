@@ -2909,11 +2909,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $this->hasMany(AttendanceRecord::class, [
             'user_id' => 'id'
         ])
-            ->onCondition([
-            '>=',
-            'day',
-            date('Y-m-d')
-        ])
             ->orderBy('day DESC');
     }
 
