@@ -128,9 +128,9 @@ class Claim extends \app\components\TActiveRecord
         return false;
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_DRAFT => "secondary",
             self::STATE_SUBMITTED => "info",
             self::STATE_APPROVED => "success",
@@ -138,6 +138,11 @@ class Claim extends \app\components\TActiveRecord
             self::STATE_REJECTED => "info",
             self::STATE_PAID => "success"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';

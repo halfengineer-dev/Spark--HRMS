@@ -111,9 +111,9 @@ class Relieve extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_SUBMITTED => "secondary",
             self::STATE_REJECTED => "success",
             self::STATE_ACCEPTED => "danger",
@@ -122,6 +122,11 @@ class Relieve extends \app\components\TActiveRecord
             self::STATE_UNDERCLEARANCE => "primary",
             self::STATE_NOTICE_PERIOD => "secondary"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';

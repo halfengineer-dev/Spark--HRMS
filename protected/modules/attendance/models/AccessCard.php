@@ -70,13 +70,18 @@ class AccessCard extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -88,7 +93,7 @@ class AccessCard extends \app\components\TActiveRecord
             self::STATE_INACTIVE => [
                 self::STATE_ACTIVE,
                 self::STATE_DELETED
-            ], 
+            ],
             self::STATE_ACTIVE => [
                 self::STATE_INACTIVE,
                 self::STATE_DELETED
@@ -98,7 +103,7 @@ class AccessCard extends \app\components\TActiveRecord
             ]
         ];
     }
-    
+
     public function getActionOptions()
     {
         $states = self::getStateOptions();

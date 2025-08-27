@@ -13,7 +13,7 @@ use app\models\User;
 use app\modules\pms\widgets\Hold;
 use app\models\Feed;
 use app\components\TRichTextEditor;
-
+use app\modules\tails\widgets\ChatWidget;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
 
@@ -157,17 +157,8 @@ echo \app\components\TDetailView::widget([
 		<div class="col-md-5">
 			<div class="card">
 				<div class="card-body">
-				<?php
-
-    $class_name = 'app\modules\tails\widgets\TailsWidget';
-    if (class_exists($class_name)) {
-        ?>
-						<div class="col-md-12">
-				
-				<?=TailsWidget::widget(['type' => $model->platform ,'model' => $model])?>
-				
-				       </div>
-					<?php }?>
+                   
+                    <?=ChatWidget::widget(['promt' => Request::TYPE_CONTENT ])?>	
 			</div>
 			</div>
 		</div>
