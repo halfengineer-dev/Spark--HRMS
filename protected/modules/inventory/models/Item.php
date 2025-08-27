@@ -73,26 +73,55 @@ class Item extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger",
             self::STATE_LOW => "warning"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
+    }
+
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete",
-            self::STATE_LOW => "Low"
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_DELETED,
+                self::STATE_LOW
+            ],
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_DELETED,
+                self::STATE_LOW
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE
+            ],
+            self::STATE_LOW => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE,
+                self::STATE_DELETED
+            ]
         ];
     }
 
@@ -282,7 +311,7 @@ class Item extends \app\components\TActiveRecord
             'id' => 'type_id'
         ]);
     }
-    
+
     /**
      *
      * @return \yii\db\ActiveQuery
@@ -531,20 +560,20 @@ class Item extends \app\components\TActiveRecord
         ]);
         return isset($inventory) ? (int) $inventory->count() : 0;
     }
-    
+
     public function isAllowed()
-    { 
+    {
         if (User::isAdmin())
             return true;
-            
-            if (User::hasDepartment("HR")) {
-                return true;
-            }
-            
-            if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
-                return true;
-            }
-            
-            return false;    
+
+        if (User::hasDepartment("HR")) {
+            return true;
+        }
+
+        if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
+            return true;
+        }
+
+        return false;
     }
 }

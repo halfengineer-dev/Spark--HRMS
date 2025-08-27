@@ -61,13 +61,18 @@ class TicketType extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -82,7 +87,7 @@ class TicketType extends \app\components\TActiveRecord
         }
         return $allowed_states;
     }
-    
+
     public static function getStateWorkflow()
     {
         return [
@@ -394,17 +399,17 @@ class TicketType extends \app\components\TActiveRecord
             }
         }
     }
-    
+
     public function isAllowed()
     {
         if (User::isAdmin()) {
             return true;
         }
-        
+
         if ($this->isWorkflowAllowed()) {
             return true;
         }
-        
+
         return false;
     }
 }

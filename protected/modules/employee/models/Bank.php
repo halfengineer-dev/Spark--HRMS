@@ -76,13 +76,18 @@ class Bank extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -101,7 +106,7 @@ class Bank extends \app\components\TActiveRecord
     {
         return self::listData(Profile::findActive()->all());
     }
-    
+
     public function getCountry()
     {
         if (! is_numeric($this->country)) {
@@ -110,7 +115,7 @@ class Bank extends \app\components\TActiveRecord
         $countries = array_values(World::countries());
         return $countries[$this->country];
     }
-    
+
     public static function getCountryOptions()
     {
         $countries = World::countries();
@@ -193,7 +198,7 @@ class Bank extends \app\components\TActiveRecord
                 'string',
                 'max' => 255
             ],
-            
+
             [
                 [
                     'country'
@@ -434,7 +439,7 @@ class Bank extends \app\components\TActiveRecord
             $model->passbook_name = isset($item['passbook_name']) ? $item['passbook_name'] : $faker->name;
 
             $model->ifsc_no = isset($item['ifsc_no']) ? $item['ifsc_no'] : $faker->text(10);
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
 
