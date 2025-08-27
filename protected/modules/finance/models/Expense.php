@@ -954,6 +954,11 @@ class Expense extends \app\components\TActiveRecord
         return parent::isAllowed();
     }
 
+    /**
+     * Get Transactions
+     *
+     * @return \yii\db\ActiveQuery
+     */
     public function getTransactions()
     {
         return $this->hasMany(Transaction::class, [
@@ -961,6 +966,38 @@ class Expense extends \app\components\TActiveRecord
         ])->andWhere([
             'model_type' => get_called_class()
         ]);
+    }
+
+    /**
+     * Get last paid transaction
+     *
+     * @return Transaction|null
+     */
+    public function getPaidTransaction()
+    {
+        return $this->getTransactions()
+            ->cache()
+            ->andWhere([
+            'in',
+            'state_id',
+            [
+                Transaction::STATE_COMPLETED
+            ]
+        ])
+            ->orderBy('id DESC')
+            ->one();
+    }
+
+    public function getPaidTransactionDate()
+    {
+        $last = $this->getPaidTransaction();
+        return $last ? $last->completed_on : null;
+    }
+
+    public function getPaidTransactionUTR()
+    {
+        $last = $this->getPaidTransaction();
+        return $last ? $last->transaction : null;
     }
 
     public function createTranscation($vendor, $remarks, $clean = false)
@@ -1048,7 +1085,7 @@ class Expense extends \app\components\TActiveRecord
                     return $data->amountCurrency;
                 }
             ],
-            'day:date',
+
             'due_date:date',
             [
                 'attribute' => 'check_id',
@@ -1068,6 +1105,8 @@ class Expense extends \app\components\TActiveRecord
                     return $data->getState();
                 }
             ],
+            'paidTransactionDate:datetime',
+            'paidTransactionUTR',
             [
                 'attribute' => 'company_id',
                 'value' => function ($data) {
