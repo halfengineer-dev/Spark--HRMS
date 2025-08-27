@@ -9,6 +9,8 @@ use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
 use yii\helpers\Url;
+use app\modules\tails\widgets\ChatWidget;
+use app\modules\tails\models\Request as TailRequest;
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Request */
 
@@ -157,17 +159,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="col-md-5">
 			<div class="card">
 				<div class="card-body">
-				<?php
-
-    $class_name = 'app\modules\tails\widgets\TailsWidget';
-    if (class_exists($class_name)) {
-        ?>
-						<div class="col-md-12">
-				
-				<?=TailsWidget::widget(['type' => $model->platform ,'model' => $model])?>
-				
-				       </div>
-					<?php }?>
+                <?=ChatWidget::widget(['promt' => TailRequest::TYPE_CONTENT ])?>	
 			</div>
 			</div>
 		</div>
