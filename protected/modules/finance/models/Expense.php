@@ -1105,6 +1105,7 @@ class Expense extends \app\components\TActiveRecord
                     return $data->getState();
                 }
             ],
+            'invoice_no',
             'paidTransactionDate:datetime',
             'paidTransactionUTR',
             [
