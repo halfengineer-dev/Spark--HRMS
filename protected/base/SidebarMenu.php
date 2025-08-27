@@ -341,6 +341,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'money-bill', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Expenses'), '//finance/expense', 'life-ring', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'money-bill', User::isAdmin()),
+                self::addMenu(Yii::t('app', 'Forexes'), '//finance/forex', 'money-bill', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money-bill', User::isAdmin() || User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Inventory'), '//inventory', 'list-alt', User::isAdmin()),
