@@ -60,7 +60,8 @@ class CompanyController extends TController
                     [
                         'actions' => [
                             'index',
-                            'ajax'
+                            'ajax',
+                            'image-upload'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -201,7 +202,7 @@ class CompanyController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-
+            $model->logo_file = $old_image;
             $attachment = $model->saveUploadedFileModel($model, 'logo_file');
             if ($attachment) {
                 $model->updateAttributes([
