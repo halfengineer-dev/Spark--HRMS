@@ -129,8 +129,9 @@ use app\models\File;
                     return $data->getStateBadge();
                 }
             ],
-            /* 'description:html',*/
-             [
+            'paidTransactionDate:datetime',
+            'paidTransactionUTR',
+            [
                 'attribute' => 'company_id',
                 'format' => 'raw',
                 'value' => function ($data) {
