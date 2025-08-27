@@ -201,15 +201,19 @@ class CompanyController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
-        if ($model->load($post) && $model->save()) {
+        if ($model->load($post)) {
+            //skip logo_file if no image is selected
             $model->logo_file = $old_image;
-            $attachment = $model->saveUploadedFileModel($model, 'logo_file');
-            if ($attachment) {
-                $model->updateAttributes([
-                    'logo_file'
-                ]);
+            if ($model->save()) {
+
+                $attachment = $model->saveUploadedFileModel($model, 'logo_file');
+                if ($attachment) {
+                    $model->updateAttributes([
+                        'logo_file'
+                    ]);
+                }
+                return $this->redirect($model->getUrl());
             }
-            return $this->redirect($model->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
