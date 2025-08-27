@@ -94,14 +94,49 @@ class Bond extends \app\components\TActiveRecord
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
+    public static function getStateBadgeClassList()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete",
-            self::STATE_EXPIRED => "Expired"
+            self::STATE_INACTIVE => "secondary",
+            self::STATE_ACTIVE => "success",
+            self::STATE_DELETED => "danger",
+            self::STATE_EXPIRED => "warning"
         ];
+    }
+
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_DELETED,
+                self::STATE_EXPIRED
+            ],
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_DELETED,
+                self::STATE_EXPIRED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE,
+                self::STATE_EXPIRED
+            ],
+            self::STATE_EXPIRED => [
+                self::STATE_INACTIVE,
+                self::STATE_DELETED
+            ]
+        ];
+    }
+
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
     }
 
     public function beforeValidate()
