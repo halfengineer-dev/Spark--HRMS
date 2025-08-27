@@ -1,7 +1,8 @@
 <?php
+use app\base\BasePageHeader;
+use app\components\profileimage\ProfileImage;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
-use app\base\BasePageHeader;
 use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\modules\company\models\Company */
@@ -37,6 +38,12 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'width' => '200',
                 'height' => '200'
             ])?><br /> <br />
+
+					<div class="card card-profile-img">
+					
+            	<?= ProfileImage::widget(['model' =>$model,'uploadUrl' => ['/company/company/image-upload']]) ?>
+            	<?= ProfileImage::widget(['model' =>$model,'uploadUrl' => ['/company/company/image-upload'],'isWebCam' => true]) ?>
+         	    </div>
 				</div>
 				<div class="col-md-10">
                <?php
