@@ -34,7 +34,8 @@ class Module extends TModule
             TController::addMenu(\Yii::t('app', 'Projections'), '//finance/projection', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Income'), '//finance/income', 'lock', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Expense'), '//finance/expense', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Currencies'), '//finance/currency', 'lock', Module::isAdmin())
+            TController::addMenu(\Yii::t('app', 'Currencies'), '//finance/currency', 'lock', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Forexes'), '//finance/forex', 'lock', Module::isAdmin())
         ]);
     }
 
