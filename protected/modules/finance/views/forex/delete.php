@@ -31,7 +31,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
          <?php
 
-echo \app\components\TDetailView::widget([
+        echo \app\components\TDetailView::widget([
             'id' => 'forex-detail-view',
             'model' => $model,
             'options' => [
@@ -43,7 +43,7 @@ echo \app\components\TDetailView::widget([
             'amount',
                 'conversion_rate',
                 'deal_id',
-                'conversion_amount',
+                'converted_amount',
                 'taxes',
                 [
                     'attribute' => 'currency_id',
@@ -74,7 +74,7 @@ echo \app\components\TDetailView::widget([
          <?php  ?>
          <?php
 
-$form = TActiveForm::begin([
+        $form = TActiveForm::begin([
             'id' => 'forex-form',
             'options' => [
                 'class' => 'row'
