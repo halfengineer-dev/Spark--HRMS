@@ -1,19 +1,13 @@
 <?php
 use app\base\BasePageHeader;
+use app\components\TRichTextEditor;
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
-use app\modules\pms\models\Project;
+use app\modules\pms\widgets\Hold;
 use app\modules\pms\widgets\Release;
 use app\modules\pms\widgets\TimerWidget;
-use app\modules\tails\models\Request;
-use app\modules\tails\widgets\TailsWidget;
-use app\modules\workflow\widgets\UserAction;
-use yii\helpers\Html;
-use yii\helpers\HtmlPurifier;
-use app\models\User;
-use app\modules\pms\widgets\Hold;
-use app\models\Feed;
-use app\components\TRichTextEditor;
 use app\modules\tails\widgets\ChatWidget;
+use app\modules\workflow\widgets\UserAction;
 /* @var $this yii\web\View */
 /* @var $model app\modules\pms\models\Task */
 
@@ -157,8 +151,7 @@ echo \app\components\TDetailView::widget([
 		<div class="col-md-5">
 			<div class="card">
 				<div class="card-body">
-                   
-                    <?=ChatWidget::widget(['promt' => Request::TYPE_CONTENT ])?>	
+                    <?=ChatWidget::widget(['promt' => $model->title])?>	
 			</div>
 			</div>
 		</div>
@@ -168,7 +161,7 @@ echo \app\components\TDetailView::widget([
 <?php
 
 echo UserAction::widget([
-    'model' => $model,
+    'model' => $model
 ]);
 ?>
 			</div>

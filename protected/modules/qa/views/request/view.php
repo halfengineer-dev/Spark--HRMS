@@ -4,13 +4,11 @@ use app\components\TProgress;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\qa\models\Request;
 use app\modules\qa\widgets\TimerWidget;
-use app\modules\tails\widgets\TailsWidget;
+use app\modules\tails\widgets\ChatWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
 use yii\helpers\Url;
-use app\modules\tails\widgets\ChatWidget;
-use app\modules\tails\models\Request as TailRequest;
 /* @var $this yii\web\View */
 /* @var $model app\modules\qa\models\Request */
 
@@ -159,7 +157,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="col-md-5">
 			<div class="card">
 				<div class="card-body">
-                <?=ChatWidget::widget(['promt' => TailRequest::TYPE_CONTENT ])?>	
+                <?=ChatWidget::widget(['promt' => $model->title ])?>	
 			</div>
 			</div>
 		</div>
