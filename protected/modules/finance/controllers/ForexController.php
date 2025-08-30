@@ -185,7 +185,7 @@ class ForexController extends TController
         $model->amount = $old->amount;
         $model->conversion_rate = $old->conversion_rate;
         $model->deal_id = $old->deal_id;
-        $model->conversion_amount = $old->conversion_amount;
+        $model->converted_amount = $old->converted_amount;
         $model->taxes = $old->taxes;
         $model->currency_id = $old->currency_id;
         $model->company_id = $old->company_id;
