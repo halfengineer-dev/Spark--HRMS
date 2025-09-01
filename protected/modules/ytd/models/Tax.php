@@ -1,4 +1,5 @@
 <?php
+
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
@@ -9,6 +10,7 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+
 namespace app\modules\ytd\models;
 
 use app\models\User;
@@ -108,25 +110,50 @@ class Tax extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
-    public static function getActionOptions()
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE
+            ],
+
         ];
+    }
+
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
     }
 
     public function beforeValidate()
@@ -138,7 +165,8 @@ class Tax extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+        } else {
+        }
         return parent::beforeValidate();
     }
 
@@ -421,7 +449,7 @@ class Tax extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
             $model->loadDefaultValues();
             $model->employee_id = 1;
@@ -633,12 +661,12 @@ class Tax extends \app\components\TActiveRecord
         $tax_per_month = round($tax->total_tax / $subMonth);
 
         $index = array_search($current_month, $tax->month_arr);
-        for ($i = 0; $i < $index; $i ++) {
+        for ($i = 0; $i < $index; $i++) {
             $attr = $tax->month_arr[$i];
             $tax->$attr = 0;
         }
         $end = $index + $subMonth;
-        for ($i = $index; $i < $end; $i ++) {
+        for ($i = $index; $i < $end; $i++) {
             if (isset($tax->month_arr[$i])) {
                 $attr = $tax->month_arr[$i];
                 $tax->$attr = $tax_per_month;
@@ -733,7 +761,7 @@ class Tax extends \app\components\TActiveRecord
 
     public function getPaidSalaries()
     {
-        list ($startyear, $endYear) = explode('-', $this->year);
+        list($startyear, $endYear) = explode('-', $this->year);
 
         $strtDate = $startyear . '-04';
         $endDate = $endYear . '-03';
@@ -831,8 +859,8 @@ class Tax extends \app\components\TActiveRecord
             'employee_id' => $this->employee_id
         ])
             ->andWhere([
-            'month' => $month_id
-        ])
+                'month' => $month_id
+            ])
             ->orderBy('id desc');
         return $query->one();
     }
@@ -847,7 +875,7 @@ class Tax extends \app\components\TActiveRecord
         $date->modify('-' . 1 . 'years');
 
         $months = [];
-        for ($i = 0; $i < 12; $i ++) {
+        for ($i = 0; $i < 12; $i++) {
             $date->modify('+1 months');
             $months[] = $date->format('Y-m');
         }

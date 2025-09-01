@@ -1,4 +1,5 @@
 <?php
+
 /**
  *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
@@ -9,6 +10,7 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 namespace app\modules\review\models;
 
 use app\components\helpers\TEmailTemplateHelper;
@@ -115,15 +117,20 @@ class Goal extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_DEFINED => "primary",
             self::STATE_INREVIEW => "info",
             self::STATE_COMPLETED => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -187,7 +194,8 @@ class Goal extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-        } else {}
+        } else {
+        }
         return parent::beforeValidate();
     }
 
@@ -675,16 +683,16 @@ class Goal extends \app\components\TActiveRecord
             'user_id' => $id
         ])
             ->andFilterWhere([
-            'between',
-            'day',
-            $start_date,
-            $end_date
-        ])
+                'between',
+                'day',
+                $start_date,
+                $end_date
+            ])
             ->andWhere([
-            'state_id' => [
-                Record::STATE_PRESENT
-            ]
-        ]);
+                'state_id' => [
+                    Record::STATE_PRESENT
+                ]
+            ]);
 
         $count = $query->count();
         return $count;
@@ -698,18 +706,18 @@ class Goal extends \app\components\TActiveRecord
         ])
             ->joinWith('project as p')
             ->andWhere([
-            'state_id' => [
-                Project::STATE_MAINTANCE,
-                Project::STATE_DEV,
-                Project::STATE_PLAN
-            ]
-        ])
+                'state_id' => [
+                    Project::STATE_MAINTANCE,
+                    Project::STATE_DEV,
+                    Project::STATE_PLAN
+                ]
+            ])
             ->andFilterWhere([
-            'between',
-            'p.actual_end_date',
-            $start_date,
-            $end_date
-        ]);
+                'between',
+                'p.actual_end_date',
+                $start_date,
+                $end_date
+            ]);
         $count = $query->count();
         return $count;
     }
@@ -735,7 +743,7 @@ class Goal extends \app\components\TActiveRecord
                 if ($result->total_time != 0) {
 
                     $total += $result->total_time;
-                    $count ++;
+                    $count++;
                 }
             }
 
@@ -827,14 +835,14 @@ class Goal extends \app\components\TActiveRecord
     {
         $query = Goal::findActive()->alias('t')
             ->where([
-            '<',
-            't.end_date',
-            date('Y-m-d')
-        ])
+                '<',
+                't.end_date',
+                date('Y-m-d')
+            ])
             ->joinWith('user as u')
             ->andwhere([
-            'u.state_id' => User::STATE_ACTIVE
-        ]);
+                'u.state_id' => User::STATE_ACTIVE
+            ]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -849,15 +857,15 @@ class Goal extends \app\components\TActiveRecord
     {
         $query = Goal::find()->alias('t')
             ->andFilterWhere([
-            'not',
-            [
-                't.state_id' => self::STATE_COMPLETED
-            ]
-        ])
+                'not',
+                [
+                    't.state_id' => self::STATE_COMPLETED
+                ]
+            ])
             ->joinWith('user as u')
             ->andwhere([
-            'u.state_id' => User::STATE_ACTIVE
-        ]);
+                'u.state_id' => User::STATE_ACTIVE
+            ]);
 
         $model = self::listData($query->all());
         return $model;
@@ -885,18 +893,18 @@ class Goal extends \app\components\TActiveRecord
                 'assign_to_id' => $this->user_id
             ])
                 ->andWhere([
-                'state_id' => [
-                    Task::STATE_UNDERREVIEW,
-                    Task::STATE_FIXED,
-                    Task::STATE_CLOSED
-                ]
-            ])
+                    'state_id' => [
+                        Task::STATE_UNDERREVIEW,
+                        Task::STATE_FIXED,
+                        Task::STATE_CLOSED
+                    ]
+                ])
                 ->andFilterWhere([
-                'between',
-                'end_date',
-                $start_date,
-                $end_date
-            ]);
+                    'between',
+                    'end_date',
+                    $start_date,
+                    $end_date
+                ]);
         }
 
         if ($model_type == 'Request') {
@@ -904,16 +912,16 @@ class Goal extends \app\components\TActiveRecord
                 'assign_to_id' => $this->user_id
             ])
                 ->andWhere([
-                'state_id' => [
-                    Request::STATE_CLOSED
-                ]
-            ])
+                    'state_id' => [
+                        Request::STATE_CLOSED
+                    ]
+                ])
                 ->andFilterWhere([
-                'between',
-                'end_date',
-                $start_date,
-                $end_date
-            ]);
+                    'between',
+                    'end_date',
+                    $start_date,
+                    $end_date
+                ]);
         }
 
         if ($model_type == 'Ticket') {
@@ -977,19 +985,19 @@ class Goal extends \app\components\TActiveRecord
             'user_id' => $id
         ])
             ->andFilterWhere([
-            'between',
-            'day',
-            $start_date,
-            $end_date
-        ])
+                'between',
+                'day',
+                $start_date,
+                $end_date
+            ])
             ->andWhere([
-            'state_id' => [
-                Record::STATE_ABSENT,
-                Record::STATE_LEAVE,
-                Record::STATE_WEEKLY_OFF,
-                Record::STATE_OFFICIAL_OFF
-            ]
-        ])
+                'state_id' => [
+                    Record::STATE_ABSENT,
+                    Record::STATE_LEAVE,
+                    Record::STATE_WEEKLY_OFF,
+                    Record::STATE_OFFICIAL_OFF
+                ]
+            ])
             ->all();
 
         $present = $query;
@@ -1092,7 +1100,7 @@ class Goal extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
 
             $model->title = $faker->text(10);
@@ -1171,14 +1179,14 @@ class Goal extends \app\components\TActiveRecord
         return self::find()->alias('g')
             ->joinWith('user as u')
             ->andWhere([
-            'u.state_id' => User::STATE_ACTIVE,
-            'g.state_id' => Goal::STATE_DEFINED
-        ])
+                'u.state_id' => User::STATE_ACTIVE,
+                'g.state_id' => Goal::STATE_DEFINED
+            ])
             ->andWhere([
-            '>',
-            'g.end_date',
-            date('Y-m-d')
-        ]);
+                '>',
+                'g.end_date',
+                date('Y-m-d')
+            ]);
     }
 
     /**
@@ -1188,25 +1196,25 @@ class Goal extends \app\components\TActiveRecord
     {
         $ids = Goal::find()->select('user_id')
             ->where([
-            'in',
-            'state_id',
-            [
-                Goal::STATE_INACTIVE,
-                Goal::STATE_DEFINED,
-                Goal::STATE_DELETED,
-                Goal::STATE_INREVIEW
-            ]
-        ])
+                'in',
+                'state_id',
+                [
+                    Goal::STATE_INACTIVE,
+                    Goal::STATE_DEFINED,
+                    Goal::STATE_DELETED,
+                    Goal::STATE_INREVIEW
+                ]
+            ])
             ->andWhere([
-            '<',
-            'start_date',
-            date('Y-m-d')
-        ])
+                '<',
+                'start_date',
+                date('Y-m-d')
+            ])
             ->andWhere([
-            '>',
-            'end_date',
-            date('Y-m-d')
-        ])
+                '>',
+                'end_date',
+                date('Y-m-d')
+            ])
             ->distinct('user_id')
             ->column();
 
@@ -1291,8 +1299,8 @@ class Goal extends \app\components\TActiveRecord
     {
         $active_package = $this->user->getEmployeePackages()
             ->andWhere([
-            'state_id' => Package::STATE_ACTIVE
-        ])
+                'state_id' => Package::STATE_ACTIVE
+            ])
             ->one();
         if ($active_package) {
             $model = new Package();
@@ -1537,7 +1545,7 @@ class Goal extends \app\components\TActiveRecord
             $offset = $m % 3;
 
             if ($offset == 1) {
-                $offset = - 1;
+                $offset = -1;
             } elseif ($offset == 2) {
                 $offset = 1;
             }

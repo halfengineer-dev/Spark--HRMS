@@ -1,4 +1,5 @@
 <?php
+
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
@@ -9,6 +10,7 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+
 namespace app\modules\employee\models;
 
 use app\models\User;
@@ -78,15 +80,21 @@ class Gratuity extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger",
             self::STATE_APPROVED => "primary",
             self::STATE_COMPLETED => "success"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -152,10 +160,10 @@ class Gratuity extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-           if ($this->duration < 5) {
+            if ($this->duration < 5) {
                 $this->addError('duration', $this->getAttributeLabel("Experience is less than 5 years"));
                 return false;
-            } 
+            }
         }
         return parent::beforeValidate();
     }
@@ -353,12 +361,12 @@ class Gratuity extends \app\components\TActiveRecord
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
-                Case self::STATE_APPROVED:
+                case self::STATE_APPROVED:
                     if (! User::hasRankGreaterThan(10000)) {
                         return false;
                     }
                     break;
-                Case self::STATE_COMPLETED:
+                case self::STATE_COMPLETED:
                     $this->paid_on = \date('Y-m-d H:i:s');
                     break;
             }
@@ -419,7 +427,7 @@ class Gratuity extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
             $model->loadDefaultValues();
             $model->amount = $faker->text(10);
@@ -470,7 +478,7 @@ class Gratuity extends \app\components\TActiveRecord
     {
         if (User::isAdmin())
             return true;
-            if (User::hasAccess(1000, 'HR') || User::hasAccess(1000, 'Finance') ) {
+        if (User::hasAccess(1000, 'HR') || User::hasAccess(1000, 'Finance')) {
             return true;
         }
         if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {
