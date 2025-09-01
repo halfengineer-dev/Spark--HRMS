@@ -1,4 +1,5 @@
 <?php
+
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
@@ -9,6 +10,7 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+
 namespace app\modules\review\models;
 
 use app\models\User;
@@ -69,13 +71,18 @@ class My extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_PENDING => "secondary",
             self::STATE_COMPLETED => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -344,7 +351,8 @@ class My extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-        } else {}
+        } else {
+        }
         return parent::beforeValidate();
     }
 
@@ -618,7 +626,7 @@ class My extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
 
             $model->performance = $faker->text(10);

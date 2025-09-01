@@ -1,4 +1,5 @@
 <?php
+
 /**
  *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
@@ -9,6 +10,7 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 namespace app\modules\review\models;
 
 use app\components\helpers\TEmailTemplateHelper;
@@ -296,14 +298,20 @@ class Feedback extends \app\components\TActiveRecord
         return isset($list[$this->attitude]) ? $list[$this->attitude] : 'Not Defined';
     }
 
-    public function getStateBadge()
+
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_PENDING => "secondary",
             self::STATE_COMPLETED => "success",
             self::STATE_DELETED => "danger",
             self::STATE_PENDING_HR_REVIEW => "secondary"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -719,7 +727,7 @@ class Feedback extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
 
             $model->month_year = $faker->date($format = 'Y-m-d', $max = 'now');
@@ -806,15 +814,15 @@ class Feedback extends \app\components\TActiveRecord
         return self::find()->alias('f')
             ->joinWith('goal as g')
             ->where([
-            'g.user_id' => $this->goal->user_id
-        ])
+                'g.user_id' => $this->goal->user_id
+            ])
             ->andWhere([
-            'not in',
-            'f.id',
-            [
-                $this->id
-            ]
-        ]);
+                'not in',
+                'f.id',
+                [
+                    $this->id
+                ]
+            ]);
     }
 
     public function getProgressContext($per)

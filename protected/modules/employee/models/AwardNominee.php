@@ -1,4 +1,5 @@
 <?php
+
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
@@ -9,6 +10,7 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+
 namespace app\modules\employee\models;
 
 use app\models\User;
@@ -121,9 +123,9 @@ class AwardNominee extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "primary",
             self::STATE_DELETED => "danger",
@@ -131,6 +133,11 @@ class AwardNominee extends \app\components\TActiveRecord
             self::STATE_REJECTED => "warning",
             self::STATE_CANCELLED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -219,7 +226,8 @@ class AwardNominee extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+        } else {
+        }
         return parent::beforeValidate();
     }
 
@@ -532,12 +540,12 @@ class AwardNominee extends \app\components\TActiveRecord
 
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
-                Case self::STATE_ACTIVE:
+                case self::STATE_ACTIVE:
                     if (! User::hasAccess(5000, 'HR')) {
                         return false;
                     }
                     break;
-                Case self::STATE_CANCELLED:
+                case self::STATE_CANCELLED:
                     if ($old_state != self::STATE_ACTIVE && ! User::hasAccess(5000, 'HR')) {
                         return false;
                     }
@@ -586,20 +594,20 @@ class AwardNominee extends \app\components\TActiveRecord
             'user_id' => $id
         ])
             ->andFilterWhere([
-            'between',
-            'day',
-            $start_date,
-            $end_date
-        ])
+                'between',
+                'day',
+                $start_date,
+                $end_date
+            ])
             ->andWhere([
-            'in',
-            'state_id',
-            [
-                Record::STATE_PRESENT,
-                Record::STATE_WEEKLY_OFF,
-                Record::STATE_OFFICIAL_OFF
-            ]
-        ]);
+                'in',
+                'state_id',
+                [
+                    Record::STATE_PRESENT,
+                    Record::STATE_WEEKLY_OFF,
+                    Record::STATE_OFFICIAL_OFF
+                ]
+            ]);
         return $query->count();
     }
 
@@ -624,11 +632,11 @@ class AwardNominee extends \app\components\TActiveRecord
                 'goal_id' => $goal->id
             ])
                 ->andWhere([
-                'between',
-                'month_year',
-                $end_date,
-                $start_date
-            ])
+                    'between',
+                    'month_year',
+                    $end_date,
+                    $start_date
+                ])
                 ->average('rating');
         }
         if ($rating) {
@@ -727,7 +735,7 @@ class AwardNominee extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
             $model->loadDefaultValues();
             $model->event_id = 1;

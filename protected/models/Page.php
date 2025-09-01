@@ -104,18 +104,22 @@ class Page extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
-            self::STATE_INACTIVE => "secondary",
+        return [
+      self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "info",
             self::STATE_DELETED => "primary"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
     public function beforeValidate()
     {
         if ($this->isNewRecord) {

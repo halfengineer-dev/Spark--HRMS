@@ -102,20 +102,24 @@ class Issue extends \app\components\TActiveRecord
         $list = self::getFrequencyOptions();
         return isset($list[$this->frequency]) ? $list[$this->frequency] : 'Not Defined';
     }
-
-    public function getStateBadge()
+   
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_ACTIVE => "secondary",
             self::STATE_DISCARD => "danger",
             self::STATE_ACCEPTED => "success",
             self::STATE_DEFERRED => "warning"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
     public static function getStateWorkflow()
     {
         return [

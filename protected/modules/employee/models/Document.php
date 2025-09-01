@@ -1,4 +1,5 @@
 <?php
+
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
@@ -9,6 +10,7 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+
 namespace app\modules\employee\models;
 
 use app\models\User;
@@ -70,27 +72,50 @@ class Document extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public function getActionOptions()
     {
-        $list = [
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
+    }
+
+    public static function getStateWorkflow()
+    {
+        return [
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE
+            ]
+        ];
+    }
+
+    public static function getStateBadgeClassList()
+    {
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
-    public static function getActionOptions()
-    {
-        return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
-        ];
-    }
-
     public static function getEmployeeOptions()
     {
         return self::listData(Profile::find()->all());
@@ -105,7 +130,8 @@ class Document extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+        } else {
+        }
         return parent::beforeValidate();
     }
 
@@ -575,8 +601,8 @@ class Document extends \app\components\TActiveRecord
                 'employee_id' => $this->employee_id
             ])
                 ->andWhere([
-                'next_review_date' => $activePackage->effective_from_date
-            ])
+                    'next_review_date' => $activePackage->effective_from_date
+                ])
                 ->one();
         }
         if (! empty($salary)) {
@@ -700,7 +726,7 @@ class Document extends \app\components\TActiveRecord
                 'id' => $this->type_id
             ])->one();
 
-            if(empty($template)){
+            if (empty($template)) {
                 return false;
             }
         }
@@ -721,7 +747,7 @@ class Document extends \app\components\TActiveRecord
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
         $employee = array_keys(self::getEmployeeOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
 
             $model->title = $faker->text(10);

@@ -113,9 +113,10 @@ class Transaction extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+
+        public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_NEW => "primary",
             self::STATE_APPROVED => "warning",
             self::STATE_COMPLETED => "success",
@@ -124,11 +125,16 @@ class Transaction extends \app\components\TActiveRecord
 
             self::STATE_PENDING => "warning"
         ];
+    }
+
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
     public static function getActionOptions()
     {
         return [
@@ -140,6 +146,31 @@ class Transaction extends \app\components\TActiveRecord
             self::STATE_PENDING => "Pending On Bank"
         ];
     }
+
+//     public static function getStateWorkflow()
+// {
+//     return [
+//         self::STATE_NEW => [
+//             self::STATE_APPROVED,
+//             self::STATE_CANCELLED,
+//             self::STATE_FAILED
+//         ],
+//         self::STATE_APPROVED => [
+//             self::STATE_COMPLETED,
+//             self::STATE_CANCELLED
+//         ],
+//         self::STATE_COMPLETED => [],
+//         self::STATE_CANCELLED => [],
+//         self::STATE_FAILED => [
+//             self::STATE_PENDING
+//         ],
+//         self::STATE_PENDING => [
+//             self::STATE_APPROVED,
+//             self::STATE_FAILED
+//         ]
+//     ];
+// }
+
 
     public function beforeValidate()
     {

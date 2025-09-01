@@ -1,4 +1,5 @@
 <?php
+
 /**
  *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
@@ -9,6 +10,7 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 namespace app\modules\qa\models;
 
 use app\models\User;
@@ -42,13 +44,13 @@ class TestCase extends \app\components\TActiveRecord
     }
 
     const PRIORITY_MEDIUM = 0;
-    
+
     const PRIORITY_LOW = 1;
-    
+
     const PRIORITY_HIGH = 2;
-    
+
     const PRIORITY_CRITICAL = 3;
-    
+
     public static function getPriorityOptions()
     {
         return [
@@ -58,7 +60,7 @@ class TestCase extends \app\components\TActiveRecord
             self::PRIORITY_CRITICAL => "Critical"
         ];
     }
-    
+
     public function getPriority()
     {
         $list = self::getPriorityOptions();
@@ -72,7 +74,7 @@ class TestCase extends \app\components\TActiveRecord
 
     public static function getPlatformOptions()
     {
-      return self::listData(Platform::findActive()->all());
+        return self::listData(Platform::findActive()->all());
     }
 
     public function getPlatform()
@@ -102,25 +104,49 @@ class TestCase extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-
-    public static function getActionOptions()
+    public static function getStateWorkflow()
     {
         return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
+            self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_ACTIVE => [
+                self::STATE_INACTIVE,
+                self::STATE_DELETED
+            ],
+            self::STATE_DELETED => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE
+            ],
+
         ];
+    }
+
+    public function getActionOptions()
+    {
+        $states = self::getStateOptions();
+        $allowed_states = [];
+        foreach (self::getStateWorkflow()[$this->state_id] as $id) {
+            $allowed_states[$id] = $states[$id];
+        }
+        return $allowed_states;
     }
 
     public function beforeValidate()
@@ -132,7 +158,8 @@ class TestCase extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
-        } else {}
+        } else {
+        }
         return parent::beforeValidate();
     }
 
@@ -293,7 +320,7 @@ class TestCase extends \app\components\TActiveRecord
     public static function getHasManyRelations()
     {
         $relations = [];
-        
+
         $relations['Results'] = [
             'results',
             'Result',
@@ -340,7 +367,7 @@ class TestCase extends \app\components\TActiveRecord
             return false;
         }
         // TODO : start here
-        
+
         return true;
     }
 
@@ -360,7 +387,7 @@ class TestCase extends \app\components\TActiveRecord
         if ($with_relations) {
             // results
             $list = $this->results;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -372,7 +399,7 @@ class TestCase extends \app\components\TActiveRecord
             }
             // createdBy
             $list = $this->createdBy;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -384,7 +411,7 @@ class TestCase extends \app\components\TActiveRecord
             }
             // type
             $list = $this->type;
-            
+
             if (is_array($list)) {
                 $relationData = [];
                 foreach ($list as $item) {
@@ -407,9 +434,9 @@ class TestCase extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
-            
+
             $model->title = $faker->text(10);
             $model->description = $faker->text;
             $model->expected_result = $faker->text;
@@ -428,17 +455,17 @@ class TestCase extends \app\components\TActiveRecord
             return;
         foreach ($data as $item) {
             $model = new self();
-            
+
             $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
-            
+
             $model->description = isset($item['description']) ? $item['description'] : $faker->text;
-            
+
             $model->expected_result = isset($item['expected_result']) ? $item['expected_result'] : $faker->text;
-            
+
             $model->priority_id = isset($item['priority_id']) ? $item['priority_id'] : 1;
-            
+
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
-            
+
             $model->platform_id = isset($item['platform_id']) ? $item['platform_id'] : 1;
             $model->state_id = self::STATE_ACTIVE;
             $model->save();
