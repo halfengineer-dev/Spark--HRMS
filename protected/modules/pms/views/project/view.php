@@ -26,15 +26,41 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<?php
 $extra = '';
 $extra .= '&nbsp;&nbsp;&nbsp;' . $model->getLockBadge() . '&nbsp;&nbsp;&nbsp;';
-if ($model->getProjectPlatforms()
-    ->active()
-    ->count()) {
-    $extra .= '&nbsp;&nbsp;&nbsp;Platforms:' . $model->getProjectPlatformsList();
+if ($model->getProjectPlatforms()->active()->count()) {
+
+    // Get platform list as array
+    $platforms = $model->getProjectPlatformsListArray();
+    $count = count($platforms);
+
+    $extra .= '&nbsp;&nbsp;&nbsp;Platforms: ';
+
+    if ($count <= 3) {
+        // Show all platforms if there are 3 or fewer (space-separated)
+        $extra .= implode(' ', $platforms);
+    } else {
+        $id = 'platform-list-' . $model->id;
+        $firstThree = array_slice($platforms, 0, 3);
+        $fullList = implode(' ', $platforms);
+
+        $extra .= "<span id='{$id}-preview'>" . implode(' ', $firstThree) . " 
+            <a href='#' onclick='event.preventDefault();
+            document.getElementById(\"{$id}-preview\").style.display=\"none\";
+            document.getElementById(\"{$id}-full\").style.display=\"inline\";'>Read more</a></span>";
+
+        $extra .= "<span id='{$id}-full' style='display:none;'>{$fullList} 
+            <a href='#' onclick='event.preventDefault();
+            document.getElementById(\"{$id}-full\").style.display=\"none\";
+            document.getElementById(\"{$id}-preview\").style.display=\"inline\";'>Read less</a></span>";
+    }
+
+    // Billing info
     $m = $model->getMilestones()->one();
     if ($m) {
-        $extra .= '&nbsp;&nbsp;&nbsp;Billing:' . $m->getType();
+        $extra .= '&nbsp;&nbsp;&nbsp;Billing: ' . $m->getType();
     }
 }
+
+
 echo BasePageHeader::widget([
     'model' => $model,
     'extra' => $extra

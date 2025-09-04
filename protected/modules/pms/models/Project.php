@@ -306,6 +306,17 @@ class Project extends \app\components\TActiveRecord
         return $html;
     }
 
+    public function getProjectPlatformsListArray()
+    {
+        $platforms = [];
+        $query = $this->getProjectPlatforms()->active();
+        foreach ($query->each() as $pl) {
+            $platforms[] = $pl->type->getTitleBadge();
+        }
+
+       return $platforms;
+    }
+
     public function getBugs()
     {
         return $this->hasMany(Task::class, [

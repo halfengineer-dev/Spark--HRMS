@@ -35,9 +35,24 @@ use yii\widgets\Pjax;
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getProjectPlatformOptions() : null,
                 'value' => function ($data) {
-                    return $data->getProjectPlatformsList();
+                    $platforms = $data->getProjectPlatformsListArray();
+                    $count = count($platforms);
+
+                    if ($count < 3) {
+                        return implode('<br>', $platforms);
+                    }
+
+                    $id = 'platform-list-' . $data->id;
+                    $firstPlatform = $platforms[0];
+                    $fullList = implode('<br>', $platforms);
+
+                    $html = "<span id='{$id}-preview'>{$firstPlatform}... <a href='#' onclick='event.preventDefault(); document.getElementById(\"{$id}-preview\").style.display=\"none\"; document.getElementById(\"{$id}-full\").style.display=\"inline\";'>Read more</a></span>";
+                    $html .= "<span id='{$id}-full' style='display:none;'>{$fullList} <a href='#' onclick='event.preventDefault(); document.getElementById(\"{$id}-full\").style.display=\"none\"; document.getElementById(\"{$id}-preview\").style.display=\"inline\";'>Read less</a></span>";
+
+                    return $html;
                 }
             ],
+
             [
                 'header' => 'Pending Tasks',
                 'format' => 'raw',
