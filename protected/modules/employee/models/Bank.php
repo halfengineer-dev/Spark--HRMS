@@ -41,12 +41,21 @@ class Bank extends \app\components\TActiveRecord
         return (string) $this->name;
     }
 
+    const TYPE_CURRENT = 0;
+
+    const TYPE_SAVING = 1;
+
     public static function getTypeOptions()
     {
         return [
-            "Current",
-            "Saving"
+            self::TYPE_CURRENT => "Current",
+            self::TYPE_SAVING => "Saving"
         ];
+    }
+
+    public static function getEmployeeOptions()
+    {
+        return self::listData(Profile::findActive()->all());
     }
 
     public function getType()
@@ -92,7 +101,8 @@ class Bank extends \app\components\TActiveRecord
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
-   public static function getStateWorkflow()
+
+    public static function getStateWorkflow()
     {
         return [
             self::STATE_INACTIVE => [
@@ -106,8 +116,7 @@ class Bank extends \app\components\TActiveRecord
             self::STATE_DELETED => [
                 self::STATE_INACTIVE,
                 self::STATE_ACTIVE
-            ],
-        
+            ]
         ];
     }
 
@@ -120,6 +129,7 @@ class Bank extends \app\components\TActiveRecord
         }
         return $allowed_states;
     }
+
     public function getCountry()
     {
         if (! is_numeric($this->country)) {
