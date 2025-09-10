@@ -10,7 +10,6 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-
 namespace app\modules\employee\models;
 
 use app\components\helpers\TEmailTemplateHelper;
@@ -143,8 +142,6 @@ class Package extends \app\components\TActiveRecord
         return isset($list[$this->designation_id]) ? $list[$this->designation_id] : 'Not Defined';
     }
 
-
-
     public static function getStateBadgeClassList()
     {
         return [
@@ -156,7 +153,6 @@ class Package extends \app\components\TActiveRecord
         ];
     }
 
-
     public function getStateBadge($onlyClass = false)
     {
         $list = self::getStateBadgeClassList();
@@ -164,6 +160,7 @@ class Package extends \app\components\TActiveRecord
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
+
     public function getActionOptions()
     {
         $states = self::getStateOptions();
@@ -413,8 +410,8 @@ class Package extends \app\components\TActiveRecord
             ->cache()
             ->orderBy('created_by_id DESC')
             ->onCondition([
-                'type_id' => 30
-            ]);
+            'type_id' => 30
+        ]);
     }
 
     public function getPreviousAll()
@@ -658,7 +655,7 @@ class Package extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i++) {
+        for ($i = 0; $i < $count; $i ++) {
             $model = new self();
 
             $model->ctc = $faker->text(10);
@@ -819,6 +816,10 @@ class Package extends \app\components\TActiveRecord
                 $this->esi = floor($this->gross * 0.75 / 100);
 
                 $this->insurance = 0;
+                $this->pt = 0;
+            }
+            if ($this->gross < 33333) {
+                // session 2025-26  PT is changed
                 $this->pt = 0;
             }
 
