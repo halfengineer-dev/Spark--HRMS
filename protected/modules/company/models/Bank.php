@@ -260,12 +260,7 @@ class Bank extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
-            [
-                [
-                    'bank_name'
-                ],
-                'app\components\validators\TNameValidator'
-            ],
+ 
             [
                 [
                     'type_id'
