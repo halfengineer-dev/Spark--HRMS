@@ -719,8 +719,9 @@ class Expense extends \app\components\TActiveRecord
 
         if (! $model->save()) {
             self::log('Error : ' . $model->getErrorsString());
+            return false;
         }
-        return $model->save();
+        return true;
     }
 
     public static function addData($data)
