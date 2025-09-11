@@ -541,7 +541,7 @@ class Invoice extends \app\components\TActiveRecord
         if (\Yii::$app instanceof \yii\console\Application) {
             return true;
         }
-        if (! $this->project->isAllowed()) {
+        if (! $this->isAllowed()) {
             return false;
         }
         if (! $this->project->isNotClosed()) {
