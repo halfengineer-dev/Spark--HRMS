@@ -52,7 +52,14 @@ class Withdrawal extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->amount;
+        return (string) $this->getAmountCurrency();
+    }
+
+    public function getAmountCurrency()
+    {
+        return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name, [
+            \NumberFormatter::MAX_SIGNIFICANT_DIGITS => 100
+        ]);
     }
 
     public static function getCurrencyTypeOptions()
@@ -624,11 +631,6 @@ class Withdrawal extends \app\components\TActiveRecord
     public function getExchangedAmount()
     {
         return $this->currency->getExchanged($this->amount);
-    }
-
-    public function getAmountCurrency()
-    {
-        return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name);
     }
 
     public function checkAndUpdate()
