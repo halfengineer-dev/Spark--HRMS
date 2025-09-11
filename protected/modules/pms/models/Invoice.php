@@ -933,7 +933,10 @@ class Invoice extends \app\components\TActiveRecord
         if (User::isAdmin())
             return true;
 
-        if (User::hasRankGreaterThan(9000)) {
+        if (User::hasRankGreaterThan(10000)) {
+            return true;
+        }
+        if ($this->project->manager_id == User::getCurrentUser()) {
             return true;
         }
         if (User::hasAccess(5000, 'Finance')) {
