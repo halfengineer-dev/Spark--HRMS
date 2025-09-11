@@ -58,7 +58,7 @@ class Withdrawal extends \app\components\TActiveRecord
     public function getAmountCurrency()
     {
         if ($this->currency) {
-            return Yii::$app->formatter->asCurrency($this->amount, $this->currency, [
+            return Yii::$app->formatter->asCurrency($this->amount, $this->currency->name, [
                 \NumberFormatter::MAX_SIGNIFICANT_DIGITS => 100
             ]);
         }
