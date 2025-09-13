@@ -151,9 +151,11 @@ class Relieve extends \app\components\TActiveRecord
                 self::STATE_CANCELLED
             ],
             self::STATE_CANCELLED => [
-                self::STATE_REJECTED
+                self::STATE_REJECTED,
+                self::STATE_NOTICE_PERIOD
             ],
             self::STATE_REJECTED => [
+                self::STATE_NOTICE_PERIOD,
                 self::STATE_CANCELLED
             ],
             self::STATE_UNDERCLEARANCE => [
