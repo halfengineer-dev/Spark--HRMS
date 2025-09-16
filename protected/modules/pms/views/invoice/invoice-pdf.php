@@ -281,7 +281,7 @@ $client = $model->client;
 														<p
 															style="color: #000; margin: 0; font-size: 16px; font-weight: 600;">
 															<?php if ($model->state_id == Invoice::STATE_PAID) { ?>
-															<b>Paid Balance</b>
+															<b>Paid</b>
 															<?php } else { ?>
 															<b>Balance Due</b>
 															<?php } ?>
