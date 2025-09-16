@@ -2,6 +2,7 @@
 use app\modules\company\models\Bank;
 use app\modules\pms\models\Payment;
 use yii\helpers\Html;
+use app\modules\pms\models\Invoice;
 ?>
 <html>
 
@@ -48,13 +49,10 @@ $client = $model->client;
 
 						<!--- body start-->
 
-
 						<tr>
 							<td style="width: 100%; padding: 7px 0;" colspan="4">
 								<table
 									style="width: 100%; border-spacing: 0; padding: 0 0 20px;">
-
-
 									<tr>
 										<td colspan="2" style="width: 60%;">
 											<table style="width: 100%" border-collapse="collapse">
@@ -70,8 +68,6 @@ $client = $model->client;
                                     <?= $client->name; ?>
 														</h5>
 													</td>
-
-
 												</tr>
 												<tr>
 													<td colspan="2" style="text-align: left; padding: 3px 0;">
@@ -282,10 +278,13 @@ $client = $model->client;
 
 												<tr style="background: #b6d2e9;">
 													<td style="text-align: left; padding: 10px;">
-
 														<p
 															style="color: #000; margin: 0; font-size: 16px; font-weight: 600;">
+															<?php if ($model->state_id == Invoice::STATE_PAID) { ?>
+															<b>Paid Balance</b>
+															<?php } else { ?>
 															<b>Balance Due</b>
+															<?php } ?>
 														</p>
 
 													</td>
@@ -317,7 +316,7 @@ $client = $model->client;
 												style="font-size: 14px; word-break: break-all; display: block;">
 												<?php echo $payment->terms ?? '<ul><li>Invoice for IT services already provided hence refund is not possible.</li><li>All payments for software services are final and non-refundable.If you need to make any adjustments to your payment, please let us know within three (3) business days. We will process and settle the adjustment promptly.</li></ul>';?></p>
 										</td>
-										
+
 									</tr>
 								</table>
 							</td>
@@ -392,11 +391,9 @@ $client = $model->client;
 		</tr>
 	</table>
 	</htmlpagefooter>
-
+<?php if ( isset($payment) && $payment) { ?>
 	<!-- second pdf -->
 	<pagebreak>
-<?php if ( isset($payment) && $payment) { ?>
-	
 	<div
 		style="background-color: #fff; overflow-x: auto; table-layout: fixed;">
 
@@ -610,9 +607,6 @@ $client = $model->client;
                            </table>
 							</td>
 						</tr>
-
-
-
 						<!-- footer end-->
 					</table>
 				</td>
@@ -620,24 +614,6 @@ $client = $model->client;
 		</table>
 	</div>
 	<?php }?>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 </body>
