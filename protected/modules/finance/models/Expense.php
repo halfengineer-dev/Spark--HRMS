@@ -1033,7 +1033,7 @@ class Expense extends \app\components\TActiveRecord
         // $model->mobile = $this->contact_no;
         $model->model_id = $this->id;
         $model->model_type = Expense::class;
-        $model->amount = (string) $this->amount;
+        $model->amount = (string) $this->getTotalTaxAmount();
         $model->currency_id = $this->currency_id;
         $model->remarks = $remarks;
         $model->bank_id = $this->company->banks[0]->id;
