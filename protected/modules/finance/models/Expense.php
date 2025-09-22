@@ -871,7 +871,7 @@ class Expense extends \app\components\TActiveRecord
 
     public function getTotalTaxAmount()
     {
-        return (float) $this->cgst + (float) $this->sgst + (float) $this->igst + (float) $this->amount - (float) $this->tds;
+        return ((float) $this->cgst + (float) $this->sgst + (float) $this->igst + (float) $this->amount) - ((float) $this->tds);
     }
 
     public static function getWeeklyNew($start_date, $end_date, $state = null)

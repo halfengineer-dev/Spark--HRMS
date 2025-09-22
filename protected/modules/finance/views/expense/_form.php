@@ -55,7 +55,6 @@ $form = TActiveForm::begin([
                     'inputSelectors' => [
                         '#cgst',
                         '#sgst',
-                        '#tds',
                         '#igst',
                         '#amount'
                     ],
