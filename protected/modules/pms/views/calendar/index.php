@@ -9,6 +9,13 @@ use yii\helpers\Url;
         		<?php
         $this->context->startPanel();
 
+        if (User::hasRankGreaterThan(9000)) {
+            $this->context->addPanelUrl('All', Url::toRoute([
+                '/pms/calendar/all',
+                'id' => $id
+            ]));
+        }
+
         $this->context->addPanelUrl('Release', Url::toRoute([
             '/pms/calendar/release',
             'id' => $id
@@ -29,6 +36,12 @@ use yii\helpers\Url;
         if (User::hasRankGreaterThan(9000)) {
             $this->context->addPanelUrl('Invoice', Url::toRoute([
                 '/pms/calendar/invoice',
+                'id' => $id
+            ]));
+        }
+        if (User::hasRankGreaterThan(9000)) {
+            $this->context->addPanelUrl('Team', Url::toRoute([
+                '/pms/calendar/team',
                 'id' => $id
             ]));
         }

@@ -26,7 +26,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<?php
 $extra = '';
 $extra .= '&nbsp;&nbsp;&nbsp;' . $model->getLockBadge() . '&nbsp;&nbsp;&nbsp;';
-if ($model->getProjectPlatforms()->active()->count()) {
+if ($model->getProjectPlatforms()
+    ->active()
+    ->count()) {
 
     // Get platform list as array
     $platforms = $model->getProjectPlatformsListArray();
@@ -59,7 +61,6 @@ if ($model->getProjectPlatforms()->active()->count()) {
         $extra .= '&nbsp;&nbsp;&nbsp;Billing: ' . $m->getType();
     }
 }
-
 
 echo BasePageHeader::widget([
     'model' => $model,
