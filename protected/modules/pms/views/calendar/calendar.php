@@ -42,7 +42,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 				<li><span class="Red_sq"></span> End-Project</li>
 				<li><span class="DRed_sq"></span> End-Milestone</li>
 				<li><span class="pink_sq"></span> Invoice</li>
-				<li><span class="Dpink_sq"></span> ReleaseSheet</li>
+				<li><span class="blue_sq"></span> ReleaseSheet</li>
+				<li><span class="Dpink_sq"></span> Meeting</li>
+				<li><span class="Dpink_sq"></span> Task</li>
 				<li></li>
 			</ul>
 			<div></div>
