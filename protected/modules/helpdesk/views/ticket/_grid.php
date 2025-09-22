@@ -15,7 +15,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'ticket-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'ticket-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -47,7 +47,7 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            /* 'conclusion',*/
+            'conclusion',
             [
                 'attribute' => 'priority_id',
                 'format' => 'raw',
@@ -80,11 +80,13 @@ echo TGridView::widget([
                 }
             ],
             'created_on:datetime',
-             [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
 
             [
                 'class' => 'app\components\grid\TActionColumn',
