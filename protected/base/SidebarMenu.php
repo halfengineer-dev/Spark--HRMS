@@ -100,8 +100,6 @@ trait SidebarMenu
                 self::addModule("MQTT"),
                 self::adddivider(User::isAdmin()),
                 self::addModule('sdm'),
-                self::adddivider(),
-                self::addModule('electricity'),
                 self::adddivider()
             ], true),
             self::adddivider(User::hasAccess(5000, 'HR')),
@@ -358,7 +356,7 @@ trait SidebarMenu
             $nav_left[] = self::adddivider(User::hasDepartment("Finance"));
         }
 
-        $nav_left[] = self::addModule('fileshare');
+        $nav_left[] = self::addModule('electricity');
 
         $nav_left[] = self::addModule('asset', User::hasDepartment("IT"));
 
