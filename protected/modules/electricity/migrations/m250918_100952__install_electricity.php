@@ -21,21 +21,21 @@ use yii\db\Migration;
 /**
  * php console.php module/migrate
  */
-class m250918_100951__install_electricity extends Migration{
+class m250918_100952__install_electricity extends Migration
+{
 
     public function safeUp()
     {
-        
         $dbfile = __DIR__ . '/../db/install.sql';
         if (is_file($dbfile)) {
-        	echo "m250918_100951__install_electricity installing module.... :$dbfile \n";
-            $sql = file_get_contents( $dbfile);
+            echo "m250918_100952__install_electricity installing module.... :$dbfile \n";
+            $sql = file_get_contents($dbfile);
             $this->execute($sql);
         }
     }
-    
+
     public function safeDown()
     {
-        echo "m250918_100951__install_electricity migrating down by doing nothing....\n";
+        echo "m250918_100952__install_electricity migrating down by doing nothing....\n";
     }
 }
