@@ -916,7 +916,8 @@ class LeaveRequest extends \app\components\TActiveRecord
         $full_day = $query->andWhere([
             'state_id' => Record::STATE_LEAVE
         ])->count();
-        $half_day = $query2->andWhere([
+        $query3 = clone $query;
+        $half_day = $query3->andWhere([
             'state_id' => Record::STATE_HALFDAY
         ])->count();
         // calculates the used leaves
