@@ -559,13 +559,11 @@ class LeaveRequest extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PENDING:
-                case self::STATE_CANCELLED:
-                    if (in_array($old_state, [
-                        self::STATE_APPROVED,
-                        self::STATE_REJECTED
-                    ])) {
-                        return true;
+                    if (! (User::isAdmin() || User::hasDepartment('HR'))) {
+                        return false;
                     }
+                    break;
+                case self::STATE_CANCELLED:
 
                     break;
 
