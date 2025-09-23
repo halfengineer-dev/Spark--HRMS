@@ -100,6 +100,8 @@ trait SidebarMenu
                 self::addModule("MQTT"),
                 self::adddivider(User::isAdmin()),
                 self::addModule('sdm'),
+                self::adddivider(),
+                self::addModule('electricity'),
                 self::adddivider()
             ], true),
             self::adddivider(User::hasAccess(5000, 'HR')),

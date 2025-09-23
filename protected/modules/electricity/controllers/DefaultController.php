@@ -28,6 +28,7 @@ use app\modules\electricity\models\SettingsForm;
  */
 class DefaultController extends TController
 {
+
     public function behaviors()
     {
         return [
@@ -41,26 +42,27 @@ class DefaultController extends TController
                         'actions' => [
                             'index',
                             'settings'
-                            
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'ranks' => [
+                            '>=9000'
                         ]
                     ]
                 ]
             ]
         ];
     }
+
     /**
      * Renders the index view for the module
+     *
      * @return string
      */
     public function actionIndex()
     {
         return $this->render('index');
     }
-    
+
     public function actionSettings()
     {
         $model = new SettingsForm();
@@ -78,5 +80,4 @@ class DefaultController extends TController
             'model' => $model
         ]);
     }
-    
 }
