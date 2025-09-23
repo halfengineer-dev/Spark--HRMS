@@ -6,7 +6,6 @@ $modules['logger'] = [
     'sendLogEmailsTo' => 'support@jiwebtech.com'
 ];
 
-
 // Add extra if you have to
 $modules['backup'] = [
     'class' => 'app\modules\backup\Module'
@@ -207,6 +206,9 @@ $modules['employee'] = [
         'host' => 'https://employeepast.com',
         'access_key' => 'GMFRDLUTjUsRfSTNS4lZHCdRetZ-VFjk'
     ]
+];
+$modules['electricity'] = [
+    'class' => 'app\modules\electricity\Module'
 ];
 foreach (glob(__DIR__ . "/common/*.php") as $file) {
 

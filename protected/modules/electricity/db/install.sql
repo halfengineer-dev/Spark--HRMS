@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS `tbl_electricity_meter` (
   `meter_number` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL, 
   `description`  text COLLATE utf8mb4_unicode_ci DEFAULT NULL, 
   `state_id` int(11) NOT NULL,     
-  `type_id` int(11) NOT NULL,            
+ `type_id` INT(11) NOT NULL COMMENT 'Analog,Digital,Smart',    
   `created_on` datetime NOT NULL,
   `updated_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS `tbl_electricity_meter` (
   KEY `FK_electricity_meter_created_by_id` (`created_by_id`),
   CONSTRAINT `FK_electricity_meter_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
  -- --------------------------------------------
 -- TABLE `tbl_electricity_reading`
 -- -------------------------------------------
@@ -36,17 +37,15 @@ CREATE TABLE IF NOT EXISTS `tbl_electricity_reading` (
   `reading_date` date NOT NULL,                          
   `meter_reading`  decimal(10,2),  
   `meter_id` int(11) NOT NULL,
-  `meter_number` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL, 
   `remark`  text COLLATE utf8mb4_unicode_ci DEFAULT NULL, 
   `state_id` int(11) NOT NULL,
-  `type_id` INT(11) NOT NULL COMMENT 'Analog,Digital,Smart',
+  `type_id` INT(11) Default NULL ,
   `created_on` datetime NOT NULL,
   `updated_on` datetime NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   INDEX(`meter_reading`),
    INDEX(`remark`),
-   INDEX(`meter_number`),
   INDEX(`created_on`),
   KEY `FK_electricity_reading_created_by_id` (`created_by_id`),
   KEY `FK_electricity_reading_meter_id` (`meter_id`),
