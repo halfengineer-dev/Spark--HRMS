@@ -1495,6 +1495,7 @@
  	color: white;
  	position: relative;
  	height: 33px;
+ 	padding: .5em 1em;
  }
 
 
@@ -2652,6 +2653,7 @@
  .nav-tabs li {
  	display: inherit;
  	width: auto;
+ 	margin: 1px .3em 0 0;
  }
 
  .task-index .nav-tabs li a,

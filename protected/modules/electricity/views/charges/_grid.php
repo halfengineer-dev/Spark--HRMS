@@ -1,0 +1,78 @@
+<?php
+use app\components\grid\TGridView;
+use yii\helpers\Html;
+use yii\helpers\Url;
+use app\components\grid\TActionColumn;
+use app\models\User;
+
+use yii\grid\GridView;
+use yii\widgets\Pjax;
+/**
+ *
+ * @var yii\web\View $this
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var app\modules\electricity\models\search\Charges $searchModel
+ */
+
+?>
+
+<?php
+
+Pjax::begin([
+    'id' => 'charges-pjax-grid'
+]);
+?>
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'charges-grid-view',
+        'dataProvider' => $dataProvider,
+        'filterModel' => $searchModel,
+        'columns' => [
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+
+            'id',
+            'unit_rate',
+            'valid_from:date',
+            /* 'valid_to:date',*/
+            /* 'description:html',*/
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            // ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+            // 'value' => function ($data) { return $data->getType(); },],
+            'created_on:datetime',
+            /* 'updated_on:datetime',*/
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
+	/* [
+        'attribute' => 'comment',
+        'label' => 'Comment',
+        'format' => 'raw',
+        'value' => function ($data) {
+            return Comment::getLastComment($data);
+        }
+    ],*/
+
+
+            [
+                'class' => TActionColumn::class,
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
+<?php
+
+Pjax::end();
+?>

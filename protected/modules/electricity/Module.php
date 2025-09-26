@@ -17,6 +17,7 @@
 
  */
 namespace app\modules\electricity;
+
 use app\components\TController;
 use app\components\TModule;
 use app\models\User;
@@ -28,19 +29,20 @@ use app\components\filters\AccessRule;
  */
 class Module extends TModule
 {
+
     const NAME = 'electricity';
 
     public $controllerNamespace = 'app\modules\electricity\controllers';
-	
-	//public $defaultRoute = 'electricity';
-	
 
-
+    // public $defaultRoute = 'electricity';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Electricities'), '#', 'key ', Module::isAdmin(), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//electricity', 'lock', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Settings'), '//electricity/default/settings', 'cog', Module::isAdmin())
+        return TController::addMenu(\Yii::t('app', 'Electricity'), '#', 'plug', Module::isAdmin(), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//electricity', 'home', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Charges'), '//electricity/charges', 'bolt', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Meters'), '//electricity/meter', 'tachometer', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Readings'), '//electricity/reading', 'book-reader', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Settings'), '//electricity/default/settings', 'cogs', Module::isAdmin())
         ]);
     }
 
@@ -49,16 +51,15 @@ class Module extends TModule
         return [
             'electricity/<id:\d+>/<title>' => 'electricity/post/view',
             'electricity/<action>' => 'electricity/<action>/index',
-            'electricity/<action>/view/<id:\d+>' => 'electricity/<action>/view',    
-        
+            'electricity/<action>/view/<id:\d+>' => 'electricity/<action>/view'
         ];
     }
     /*
-    public static function getCronJobs()
-    {
-        return [
-            "* * * * * \t /electricity/test",
-        ];
-    }
-    */
+     * public static function getCronJobs()
+     * {
+     * return [
+     * "* * * * * \t /electricity/test",
+     * ];
+     * }
+     */
 }

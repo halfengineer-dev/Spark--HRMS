@@ -356,7 +356,7 @@ trait SidebarMenu
             $nav_left[] = self::adddivider(User::hasDepartment("Finance"));
         }
 
-        $nav_left[] = self::addModule('fileshare');
+        $nav_left[] = self::addModule('electricity');
 
         $nav_left[] = self::addModule('asset', User::hasDepartment("IT"));
 
