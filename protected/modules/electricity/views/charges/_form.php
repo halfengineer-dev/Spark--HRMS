@@ -24,11 +24,13 @@ $form = TActiveForm::begin([
 ]);
 echo $form->errorSummary($model);
 ?>
-                  <?php
+             <div class="col-md-4">     <?php
 
-                echo $form->field($model, 'unit_rate')->textInput([
-                    'maxlength' => 10
-                ])?>
+            echo $form->field($model, 'unit_rate')->textInput([
+                'maxlength' => 3
+            ])?>
+                </div>
+	<div class="col-md-4">
                               <?php
 
                             echo $form->field($model, 'valid_from')->widget(yii\jui\DatePicker::class, [
@@ -37,26 +39,27 @@ echo $form->errorSummary($model);
                                     'class' => 'form-control'
                                 ],
                                 'clientOptions' => [
-                                    'minDate' => \date('Y-m-d', strtotime('-30 days')),
-                                    'maxDate' => \date('Y-m-d'),
+                                    'minDate' => \date('Y-m-d'),
+                                    'maxDate' => \date('Y-m-d', strtotime('+30 days')),
                                     'changeMonth' => true,
                                     'changeYear' => true
                                 ]
                             ])?>
+                                            </div>
                               <?php
-
-                            // echo $form->field($model, 'valid_to')->widget(yii\jui\DatePicker::class, [
-                            // // 'dateFormat' => 'php:Y-m-d',
-                            // 'options' => [
-                            // 'class' => 'form-control'
-                            // ],
-                            // 'clientOptions' => [
-                            // 'minDate' => \date('Y-m-d'),
-                            // 'maxDate' => \date('Y-m-d', strtotime('+30 days')),
-                            // 'changeMonth' => true,
-                            // 'changeYear' => true
-                            // ]
-                            // ]) ?>
+                            /*
+                             * echo $form->field($model, 'valid_to')->widget(yii\jui\DatePicker::class,
+                             * [
+                             * //'dateFormat' => 'php:Y-m-d',
+                             * 'options' => [ 'class' => 'form-control' ],
+                             * 'clientOptions' =>
+                             * [
+                             * 'minDate' => \date('Y-m-d'),
+                             * 'maxDate' => \date('Y-m-d',strtotime('+30 days')),
+                             * 'changeMonth' => true,'changeYear' => true ] ])
+                             */
+                            ?>
+      <div class="col-md-4">
                         <?php
 
                         if (User::isAdmin()) {
@@ -65,25 +68,28 @@ echo $form->errorSummary($model);
                             echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), [
                                 'prompt' => ''
                             ])?>
+                            </div>
       <?php
                         }
-                        ?>                        <?php
+                        ?>        <div class="col-md-6">                 <?php
 
-                        echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
-                            'options' => [
-                                'rows' => 6
-                            ],
-                            'preset' => 'basic'
-                        ]);
-                        $form->field($model, 'description')->textarea([
-                            'rows' => 6
-                        ]);
-                        ?>
-                              <?php
+                        // echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), [
+                        // 'prompt' => ''
+                        // ]) ?>
+                        </div>
 
-                            echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), [
-                                'prompt' => ''
-                            ])?>
+                                <?php
+                                echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
+                                    'options' => [
+                                        'rows' => 6
+                                    ],
+                                    'preset' => 'basic'
+                                ]);
+                                $form->field($model, 'description')->textarea([
+                                    'rows' => 6
+                                ]);
+                                ?>
+
                   <div class="col-md-12 text-end">
       <?=Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'charges-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'])?>
    </div>

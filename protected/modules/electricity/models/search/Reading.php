@@ -48,18 +48,19 @@ class Reading extends ReadingModel
             ],
             [
                 [
-                    'reading_date',
+                    'value'
+                ],
+                'number'
+            ],
+            [
+                [
+                    'date',
+                    'time',
                     'remark',
                     'created_on',
                     'updated_on'
                 ],
                 'safe'
-            ],
-            [
-                [
-                    'meter_reading'
-                ],
-                'number'
             ]
         ];
     }
@@ -104,7 +105,8 @@ class Reading extends ReadingModel
         }
 
         $query->andFilterWhere([
-            'meter_reading' => $this->meter_reading,
+            'value' => $this->value,
+            'time' => $this->time,
             'meter_id' => $this->meter_id,
             'state_id' => $this->state_id,
             'type_id' => $this->type_id,
@@ -118,8 +120,8 @@ class Reading extends ReadingModel
         ])
             ->andFilterWhere([
             'like',
-            'reading_date',
-            $this->reading_date
+            'date',
+            $this->date
         ])
             ->andFilterWhere([
             'like',

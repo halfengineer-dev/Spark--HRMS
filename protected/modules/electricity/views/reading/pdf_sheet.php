@@ -1,52 +1,57 @@
 <?php
 use yii\helpers\Html;
-use app\modules\electricity\models\Reading;
-
-/** @var string $selectedDate */
 /** @var \app\modules\electricity\models\Meter $meter */
-/** @var \app\modules\electricity\models\Reading[]|array $readings */
+/** @var \app\modules\electricity\models\Reading[] $readings */
+/** @var string $startDate */
+/** @var string $duration */
 ?>
 
 <div>
     <h3 style="text-align:center; margin:0;"><strong><u>Electricity Reading Sheet</u></strong></h3>
 </div>
-
 <br>
 
-<table align="center" width="100%" border="1" cellspacing="0" cellpadding="6">
+<table align="center" width="100%" border="1" cellspacing="0" cellpadding="5">
     <tr bgcolor="#ccc">
-        <td colspan="4" style="text-align:center;">
+        <td colspan="5" align="center">
             <b>Meter Number: <?=Html::encode($meter->meter_number)?></b>
         </td>
     </tr>
     <tr bgcolor="#ccc">
-        <td colspan="4" style="text-align:center;">
-            <b>Date: <?=date('d F Y', strtotime($selectedDate)) . " (" . date('l', strtotime($selectedDate)) . ")"?></b>
+        <td colspan="5" align="center">
+            <b>
+                <?php
+                if ($duration == '1') {
+                    echo date('d F Y', strtotime($startDate)) . " (" . date('l', strtotime($startDate)) . ")";
+                } else {
+                    echo date('d F Y', strtotime($startDate)) . " - " . date('d F Y');
+                }
+                ?>
+            </b>
         </td>
     </tr>
     <tr style="background-color:#eee;" align="center">
-        <th width="20%">Meter ID</th>
-        <th width="30%">Meter Reading</th>
-        <th width="30%">Remark</th>
-        <th width="20%">Signature</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Reading</th>
+        <th>Remark</th>
+        <th>Signature</th>
     </tr>
 
-    <?php
-    // If readings exist, use them; otherwise, create one empty Reading for manual entry
-    $rows = ! empty($readings) ? $readings : [
-        new Reading()
-    ];
+        <?php
 
-    foreach ($rows as $reading) :
+        foreach ($readings as $reading) :
+            ?>
+            <tr align="center">
+                <td><?=Html::encode($reading->date ?? '')?></td>
+                <td><?=Html::encode($reading->time ?? '')?></td>
+                <td><?=Html::encode($reading->value ?? '')?></td>
+                <td><?=Html::encode($reading->remark ?? '')?></td>
+                <td></td>
+            </tr>
+        <?php
+        endforeach
+        ;
         ?>
-        <tr align="center">
-            <td><?=Html::encode($meter->meter_number ?? $reading->meter_id)?></td>
-            <td><?=Html::encode($reading->meter_reading ?? '')?></td>
-            <td><?=Html::encode($reading->remark ?? '')?></td>
-            <td></td>
-        </tr>
-    <?php
-    endforeach
-    ;
-    ?>
+
 </table>

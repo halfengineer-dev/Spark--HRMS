@@ -25,13 +25,15 @@ use yii\helpers\ArrayHelper;
 use app\models\EmailQueue;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\Department;
+use yii\db\Query;
 
 /**
  * This is the model class for table "tbl_electricity_reading".
  *
  * @property integer $id
- * @property string $reading_date
- * @property string $meter_reading
+ * @property string $value
+ * @property string $date
+ * @property string $time
  * @property integer $meter_id
  * @property string $remark
  * @property integer $state_id
@@ -47,11 +49,22 @@ class Reading extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->reading_date;
+        return (string) $this->value;
     }
 
     public static function getMeterOptions()
     {
+        /*
+         * return [
+         * self:: METER_TYPE1 => "TYPE1",
+         *
+         * self:: METER_TYPE2 => "TYPE2",
+         *
+         * self:: METER_TYPE3 => "TYPE3",
+         *
+         *
+         * ];
+         */
         return self::listData(Meter::findActive()->all());
     }
 
@@ -92,6 +105,82 @@ class Reading extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
+    }
+
+    /**
+     * Get readings based on type or date range.
+     *
+     * @param string $type
+     *            'today' or 'total'
+     * @param string|null $startDate
+     *            optional start date for custom range
+     * @return array
+     */
+    public static function getReadings($startDate = null)
+    {
+        $query = self::findActive()->orderBy([
+            'date' => SORT_ASC
+        ]);
+
+        $today = date('Y-m-d');
+        $query->andWhere([
+            'DATE(date)' => $today
+        ]);
+
+        return $query->all();
+    }
+
+    /**
+     * Calculate total units from an array of readings.
+     *
+     * @param array $readings
+     * @return float
+     */
+    public static function calculateUnits($readings)
+    {
+        $totalUnits = 0;
+        $prevValue = null;
+
+        foreach ($readings as $r) {
+            if ($prevValue !== null) {
+                $units = $r->value - $prevValue;
+                if ($units > 0) {
+                    $totalUnits += $units;
+                }
+            }
+            $prevValue = $r->value;
+        }
+
+        return $totalUnits;
+    }
+
+    /**
+     * Calculate total charges for readings.
+     *
+     * @param float $totalUnits
+     * @param float|null $unitRate
+     *            optional, if not provided uses Charges model
+     * @return float
+     */
+    public static function calculateCharges($totalUnits, $unitRate = null)
+    {
+        if ($unitRate === null) {
+            $charge = Charges::findActive()->one();
+            $unitRate = $charge ? $charge->unit_rate : 0;
+        }
+
+        return $totalUnits * $unitRate;
+    }
+
+    /**
+     * Original getUnits() logic for backward compatibility.
+     */
+    public static function getUnits()
+    {
+        $readings = self::getReadings();
+        $totalUnits = self::calculateUnits($readings);
+
+        return $totalUnits;
     }
 
     public static function getStateWorkflow()
@@ -145,17 +234,17 @@ class Reading extends \app\components\TActiveRecord
         return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
-    public static function getDailyConsumptionData()
+    public static function getTodayReading()
     {
         $today = date('Y-m-d');
 
         $total = Reading::find()->where([
-            'reading_date' => $today
-        ])->sum('meter_reading');
+            'date' => $today
+        ])->sum('value');
         return $total;
     }
 
-    public function getUnitRate()
+    public static function getUnitRate()
     {
         $charge = Charges::find()->where([
             '<=',
@@ -167,14 +256,7 @@ class Reading extends \app\components\TActiveRecord
         ])
             ->one();
 
-        return $unit_rate = $charge ? $charge->unit_rate : 0;
-    }
-
-    public function getMeterReading()
-    {
-        $total = Reading::find()->sum('meter_reading');
-
-        return $total;
+        return $charge ? $charge->unit_rate : 0;
     }
 
     public static function checkDailyConsumptionLimit()
@@ -182,7 +264,7 @@ class Reading extends \app\components\TActiveRecord
         $setting = new SettingsForm();
         $dailyLimit = $setting->daily_limit;
 
-        $totalConsumption = self::getDailyConsumptionData();
+        $totalConsumption = self::getTodayReading();
 
         if ($totalConsumption > $dailyLimit) {
             self::sendDailyLimitExceededEmail($totalConsumption, $dailyLimit);
@@ -210,9 +292,6 @@ class Reading extends \app\components\TActiveRecord
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
-            if (empty($this->reading_date)) {
-                $this->reading_date = date('Y-m-d');
-            }
             if (empty($this->created_on)) {
                 $this->created_on = \date('Y-m-d H:i:s');
             }
@@ -246,7 +325,6 @@ class Reading extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'meter_reading',
                     'remark',
                     'type_id'
                 ],
@@ -255,7 +333,9 @@ class Reading extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'reading_date',
+                    'value',
+                    'date',
+                    'time',
                     'meter_id',
                     'state_id',
                     'created_on',
@@ -266,17 +346,18 @@ class Reading extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'reading_date',
+                    'value'
+                ],
+                'number'
+            ],
+            [
+                [
+                    'date',
+                    'time',
                     'created_on',
                     'updated_on'
                 ],
                 'safe'
-            ],
-            [
-                [
-                    'meter_reading'
-                ],
-                'number'
             ],
             [
                 [
@@ -291,7 +372,8 @@ class Reading extends \app\components\TActiveRecord
                 [
                     'remark'
                 ],
-                'string'
+                'string',
+                'max' => 128
             ],
             [
                 [
@@ -317,10 +399,21 @@ class Reading extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'remark'
+                ],
+                'trim'
+            ],
+            [
+                [
                     'state_id'
                 ],
                 'in',
                 'range' => array_keys(self::getStateOptions())
+            ],
+            [
+                'value',
+                'checkGreater',
+                'skipOnError' => true
             ],
             [
                 [
@@ -340,8 +433,9 @@ class Reading extends \app\components\TActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
-            'reading_date' => Yii::t('app', 'Reading Date'),
-            'meter_reading' => Yii::t('app', 'Meter Reading'),
+            'value' => Yii::t('app', 'Value'),
+            'date' => Yii::t('app', 'Date'),
+            'time' => Yii::t('app', 'Time'),
             'meter_id' => Yii::t('app', 'Meter'),
             'remark' => Yii::t('app', 'Remark'),
             'state_id' => Yii::t('app', 'State'),
@@ -402,6 +496,53 @@ class Reading extends \app\components\TActiveRecord
         return $relations;
     }
 
+    public function previous()
+    {
+        // Return null if meter_id or id is not set
+        if (! $this->meter_id || ! $this->id) {
+            return null;
+        }
+
+        return self::find()->where([
+            'meter_id' => $this->meter_id
+        ])
+            ->
+        // same meter
+        andWhere([
+            '<',
+            'id',
+            $this->id
+        ])
+            ->
+        // only earlier readings
+        orderBy([
+            'id' => SORT_DESC
+        ])
+            ->
+        // latest of earlier readings
+        one(); // fetch single record
+    }
+
+    public function diffPrevious()
+    {
+        $previousReading = $this->previous();
+
+        if ($previousReading) {
+            return $this->value - $previousReading->value;
+        }
+
+        return null; // No previous reading found
+    }
+
+    public function checkGreater($attribute, $params)
+    {
+        $previousReading = $this->previous();
+
+        if ($previousReading && $this->value <= $previousReading->value) {
+            $this->addError($attribute, 'The value must be greater than the previous reading.');
+        }
+    }
+
     public function beforeDelete()
     {
         if (! parent::beforeDelete()) {
@@ -426,8 +567,9 @@ class Reading extends \app\components\TActiveRecord
     {
         $json = [];
         $json['id'] = $this->id;
-        $json['reading_date'] = $this->reading_date;
-        $json['meter_reading'] = $this->meter_reading;
+        $json['value'] = $this->value;
+        $json['date'] = $this->date;
+        $json['time'] = $this->time;
         $json['meter_id'] = $this->meter_id;
         $json['remark'] = $this->remark;
         $json['state_id'] = $this->state_id;
@@ -473,10 +615,11 @@ class Reading extends \app\components\TActiveRecord
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             $model->loadDefaultValues();
-            $model->reading_date = \date('Y-m-d');
-            $model->meter_reading = $faker->text(10);
+            $model->value = $faker->text(10);
+            $model->date = \date('Y-m-d');
+            $model->time = \date('H:i:s');
             $model->meter_id = 1;
-            $model->remark = $faker->text;
+            $model->remark = $faker->text(10);
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->type_id = 0;
             $model->save();
@@ -494,13 +637,15 @@ class Reading extends \app\components\TActiveRecord
             $model = new self();
             $model->loadDefaultValues();
 
-            $model->reading_date = isset($item['reading_date']) ? $item['reading_date'] : \date('Y-m-d');
+            $model->value = isset($item['value']) ? $item['value'] : $faker->text(10);
 
-            $model->meter_reading = isset($item['meter_reading']) ? $item['meter_reading'] : $faker->text(10);
+            $model->date = isset($item['date']) ? $item['date'] : \date('Y-m-d');
+
+            $model->time = isset($item['time']) ? $item['time'] : \date('H:i:s');
 
             $model->meter_id = isset($item['meter_id']) ? $item['meter_id'] : 1;
 
-            $model->remark = isset($item['remark']) ? $item['remark'] : $faker->text;
+            $model->remark = isset($item['remark']) ? $item['remark'] : $faker->text(10);
             $model->state_id = self::STATE_ACTIVE;
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;

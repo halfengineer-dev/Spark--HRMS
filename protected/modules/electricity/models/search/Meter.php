@@ -47,6 +47,7 @@ class Meter extends MeterModel
             ],
             [
                 [
+                    'title',
                     'meter_number',
                     'description',
                     'created_on',
@@ -106,6 +107,11 @@ class Meter extends MeterModel
             'like',
             'id',
             $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'title',
+            $this->title
         ])
             ->andFilterWhere([
             'like',

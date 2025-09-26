@@ -1,10 +1,7 @@
 <?php
-use yii\widgets\Pjax;
-use app\components\grid\TGridView;
-use yii\helpers\Html;
-use yii\helpers\Url;
 use app\components\grid\TActionColumn;
-use yii\grid\GridView;
+use app\components\grid\TGridView;
+use yii\widgets\Pjax;
 
 /**
  *
@@ -23,7 +20,89 @@ Pjax::begin([
 ]);
 ?>
 
-<?=TGridView::widget(['id' => 'reading-grid-view','dataProvider' => $dataProvider,'filterModel' => $searchModel,'exportable' => true,'headerRowOptions' => ['name' => 'Total Amount'],'rowOptions' => function ($model, $index, $widget, $grid) {return ['data-id' => $model->id,'style' => "cursor:pointer;",'class' => 'table-danger','data-url' => $model->getUrl()];},'showFooter' => true,'footerRowOptions' => ['style' => 'font-weight:bold;color:#7744ff;font-size:150%'],'columns' => ['id','reading_date:date',['attribute' => 'meter_id','format' => 'raw','value' => function ($data) {return $data->getRelatedDataLink('meter_id');}],['attribute' => 'state_id','format' => 'raw','filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,'value' => function ($data) {return $data->getStateBadge();}],['class' => 'app\components\grid\TSumColumn','header' => '<a>Meter Reading</a>','filter' => false,'value' => function ($data) {return $data->meter_reading;},'footer' => $totalReadings],['class' => 'app\components\grid\TSumColumn','header' => '<a>Total Charges</a>','filter' => false,'value' => function ($data) {return $data->meter_reading * $data->getUnitRate();},'footer' => $totalCharges],'created_on:datetime',['attribute' => 'created_by_id','format' => 'raw','value' => function ($data) {return $data->getRelatedDataLink('created_by_id');}],['class' => TActionColumn::class,'header' => '<a>Actions</a>']]]);?>
+<?php
+
+echo TGridView::widget([
+    'id' => 'reading-grid-view',
+    'dataProvider' => $dataProvider,
+    'filterModel' => $searchModel,
+    'exportable' => true,
+    'headerRowOptions' => [
+        'name' => 'Total Amount'
+    ],
+    'rowOptions' => function ($model, $index, $widget, $grid) {
+        return [
+            'data-id' => $model->id,
+            'style' => "cursor:pointer;",
+            'class' => 'table-danger',
+            'data-url' => $model->getUrl()
+        ];
+    },
+    'showFooter' => true,
+    'footerRowOptions' => [
+        'style' => 'font-weight:bold;color:#7744ff;font-size:150%'
+    ],
+    'columns' => [
+        'id',
+        'date:date',
+        'time:time',
+        [
+            'attribute' => 'meter_id',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->getRelatedDataLink('meter_id');
+            }
+        ],
+        [
+            'attribute' => 'state_id',
+            'format' => 'raw',
+            'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+            'value' => function ($data) {
+                return $data->getStateBadge();
+            }
+        ],
+        [
+            'class' => 'app\components\grid\TSumColumn',
+            'header' => '<a>Value</a>',
+            'filter' => false,
+            'value' => function ($data) {
+                return $data->value;
+            }
+        ],
+        [
+            'class' => 'app\components\grid\TSumColumn',
+            'header' => '<a>Total Charges</a>',
+            'filter' => false,
+            'value' => function ($data) {
+                return $data->value * $data->getUnitRate();
+            }
+        ],
+        [
+            'class' => 'app\components\grid\TSumColumn',
+            'header' => '<a>Reading</a>',
+            'filter' => false,
+            'value' => function ($data) {
+
+                return $data->diffPrevious();
+            }
+        ],
+
+        'created_on:datetime',
+        [
+            'attribute' => 'created_by_id',
+            'format' => 'raw',
+            'value' => function ($data) {
+                return $data->getRelatedDataLink('created_by_id');
+            }
+        ],
+        [
+            'class' => TActionColumn::class,
+            'header' => '<a>Actions</a>'
+        ]
+    ]
+]);
+?>
+
 
 <?php
 

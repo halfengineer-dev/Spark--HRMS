@@ -30,6 +30,7 @@ use yii\web\HttpException;
 use app\components\TActiveForm;
 use app\modules\electricity\models\Meter;
 use app\components\TPdfWriter;
+use Mpdf\Mpdf;
 
 /**
  * ReadingController implements the CRUD actions for Reading model.
@@ -81,49 +82,58 @@ class ReadingController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($duration = 1, $unit_rate = 1, $company_id = null)
+    public function actionIndex($duration = 1, $unit_rate = 1)
     {
         $searchModel = new ReadingSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
         $query = $dataProvider->query;
 
-        // Get the current date and calculate the start date based on the selected duration
+        $today = date('Y-m-d');
+
         switch ($duration) {
-            case '1': // Daily
-                $startDate = date('Y-m-d', strtotime('today')); // Today's date
+            case '1':
+
+                $query->andWhere([
+                    'DATE(date)' => $today
+                ]);
                 break;
-            case '30': // Monthly
-                $startDate = date('Y-m-d', strtotime('-30 days')); // 30 days ago
+
+            case '30':
+                $startDate = date('Y-m-d', strtotime('-30 days'));
+                $query->andWhere([
+                    '>=',
+                    'date',
+                    $startDate
+                ]);
                 break;
-            case '365': // Yearly
-                $startDate = date('Y-m-d', strtotime('-365 days')); // 365 days ago
+
+            case '365':
+
+                $startDate = date('Y-m-d', strtotime('-365 days'));
+                $query->andWhere([
+                    '>=',
+                    'date',
+                    $startDate
+                ]);
                 break;
+
             default:
-                $startDate = date('Y-m-d', strtotime('today')); // Default to today
+                $query->andWhere([
+                    'DATE(date)' => $today
+                ]);
                 break;
         }
 
-        // Filter records based on the `created_on` timestamp
-        $query->andWhere([
-            '>=',
-            'created_on',
-            $startDate
-        ]);
-
-        // Calculate total readings and total charges for the filtered period
-        $totalReadings = $query->sum('meter_reading');
+        $totalReadings = $query->sum('value');
         $totalCharges = $totalReadings * $unit_rate;
 
-        // Return the data to the view
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'duration' => $duration,
             'totalReadings' => $totalReadings,
             'totalCharges' => $totalCharges,
-            'unit_rate' => $unit_rate,
-            'company_id' => $company_id
+            'unit_rate' => $unit_rate
         ]);
     }
 
@@ -212,81 +222,125 @@ class ReadingController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionDownloadPdf($date, $id)
+    public function actionDownloadPdf($meter_id, $duration = '1')
     {
-        $meter = Meter::findOne($id);
+        $meter = Meter::findOne($meter_id);
         if (! $meter) {
             throw new \yii\web\NotFoundHttpException("Meter not found.");
         }
 
-        // Normalize date (ensure Y-m-d format)
-        $date = date('Y-m-d', strtotime($date));
-
-        // Fetch readings for this meter on that exact date
-        $readings = Reading::find()->where([
-            'reading_date' => $date
-        ])
-            ->andWhere([
-            'meter_id' => $id
-        ])
-            ->orderBy([
-            'reading_date' => SORT_ASC
-        ])
-            ->all();
-
-        // Initialize PDF
-        $mpdf = new \app\components\TPdfWriter();
-        $mpdf->setFooter('Page {PAGENO}');
-
-        // Render HTML
-        $html = $this->renderPartial('pdf_sheet', [
-            'selectedDate' => $date, // renamed for clarity (single day, not month)
-            'readings' => $readings,
-            'meter' => $meter
+        $query = Reading::find()->where([
+            'meter_id' => $meter_id
         ]);
 
+        $today = date('Y-m-d');
+        $startDate = $today;
+
+        switch ($duration) {
+            case '1':
+                $query->andWhere([
+                    'DATE(date)' => $startDate
+                ]);
+                break;
+            case '30':
+                $startDate = date('Y-m-d', strtotime('-30 days'));
+                $query->andWhere([
+                    '>=',
+                    'date',
+                    $startDate
+                ]);
+                break;
+            case '365':
+                $startDate = date('Y-m-d', strtotime('-365 days'));
+                $query->andWhere([
+                    '>=',
+                    'date',
+                    $startDate
+                ]);
+                break;
+        }
+
+        $readings = $query->orderBy([
+            'date' => SORT_ASC,
+            'time' => SORT_ASC
+        ])->all();
+
+        $html = $this->renderPartial('pdf_sheet', [
+            'meter' => $meter,
+            'readings' => $readings,
+            'startDate' => $startDate,
+            'duration' => $duration
+        ]);
+
+        $mpdf = new Mpdf([
+            'orientation' => 'L'
+        ]);
+        $mpdf->SetFooter('Page {PAGENO}');
         $mpdf->WriteHTML($html);
 
-        // Filename: Electricity-Sheet-MTR001-2025-09-23.pdf
-        $filename = 'Electricity-Sheet-' . $meter->meter_number . '-' . $date . '.pdf';
+        $filename = 'Electricity-Sheet-' . $meter->meter_number . '-' . $duration . '-days.pdf';
         return $mpdf->Output($filename, 'D');
     }
 
-    public function actionSheet($meter_id)
+    public function actionSheet($meter_id, $duration = '1')
     {
         $model = new Reading();
-        $date = date('Y-m-d');
-        $model->reading_date = $date;
+        $get = Yii::$app->request->get();
 
-        $get = \Yii::$app->request->get();
-
-        // Ajax validation
-        if (\Yii::$app->request->isAjax && $model->load($get)) {
-            \Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            return TActiveForm::validate($model);
-        }
-
-        // If filter form is submitted
         if ($model->load($get)) {
             $meter_id = $model->meter_id;
-            $date = $get['Reading']['reading_date'];
+            $duration = $model->duration ?? $duration;
         }
 
-        // Fetch selected meter (like Company in attendance)
         $meter = Meter::findOne($meter_id);
 
-        // Fetch readings (like Users in attendance)
-        $readings = Reading::find()->andWhere([
-            'reading_date' => $date,
+        $query = Reading::find()->where([
             'meter_id' => $meter_id
-        ])
-            ->orderBy('id ASC')
-            ->all(); // ✅ execute query and get array of Reading models
+        ]);
+
+        $startDate = date('Y-m-d');
+
+        switch ($duration) {
+            case '1': // Daily
+
+                $query->andWhere([
+                    'DATE(date)' => $startDate
+                ]);
+                break;
+
+            case '30': // Last 30 days
+                $startDate = date('Y-m-d', strtotime('-30 days'));
+                $query->andWhere([
+                    '>=',
+                    'date',
+                    $startDate
+                ]);
+                break;
+
+            case '365': // Last 365 days
+                $startDate = date('Y-m-d', strtotime('-365 days'));
+                $query->andWhere([
+                    '>=',
+                    'date',
+                    $startDate
+                ]);
+                break;
+
+            default: // fallback daily
+                $query->andWhere([
+                    'DATE(date)' => $startDate
+                ]);
+                break;
+        }
+        $endDate = ($duration == '1') ? $startDate : date('Y-m-d');
+        $readings = $query->orderBy('id ASC')->all();
 
         return $this->render('electricity-sheet', [
-            'date' => $date,
             'readings' => $readings,
             'meter' => $meter,
+            'duration' => $duration,
+            'startDate' => $startDate,
+            'endDate' => $endDate,
             'model' => $model
         ]);
     }
@@ -300,8 +354,9 @@ class ReadingController extends TController
         $model->state_id = Reading::STATE_ACTIVE;
 
         // $model->id = $old->id;
-        $model->reading_date = $old->reading_date;
-        $model->meter_reading = $old->meter_reading;
+        $model->value = $old->value;
+        $model->date = $old->date;
+        $model->time = $old->time;
         $model->meter_id = $old->meter_id;
         $model->remark = $old->remark;
         // $model->state_id = $old->state_id;

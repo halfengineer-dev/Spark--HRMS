@@ -37,11 +37,11 @@ class Module extends TModule
     // public $defaultRoute = 'electricity';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Electricities'), '#', 'plug ', Module::isAdmin(), [
+        return TController::addMenu(\Yii::t('app', 'Electricity'), '#', 'plug', Module::isAdmin(), [
             TController::addMenu(\Yii::t('app', 'Home'), '//electricity', 'home', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Charges'), '//electricity/charges', 'bolt', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Meters'), '//electricity/meter', 'tachometer-alt', Module::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'Reading'), '//electricity/reading', 'book-reader', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Meters'), '//electricity/meter', 'tachometer', Module::isAdmin()),
+            TController::addMenu(\Yii::t('app', 'Readings'), '//electricity/reading', 'book-reader', Module::isAdmin()),
             TController::addMenu(\Yii::t('app', 'Settings'), '//electricity/default/settings', 'cogs', Module::isAdmin())
         ]);
     }
