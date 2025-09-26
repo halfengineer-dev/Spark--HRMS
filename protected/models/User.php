@@ -1988,16 +1988,19 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $user = Yii::$app->user->identity;
 
-        if ($user == null)
+        if ($user == null) {
             return false;
+        }
 
-        if (User::isAdmin())
+        if (User::isAdmin()) {
             return true;
+        }
 
         $department = Department::findByTitle($name);
 
-        if ($department == null)
+        if ($department == null) {
             return false;
+        }
 
         Yii::info($user . ' checking if part of group ' . $department);
         return $department->isAllowedSubDepartments($user->type_id);
@@ -2908,8 +2911,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->hasMany(AttendanceRecord::class, [
             'user_id' => 'id'
-        ])
-            ->orderBy('day DESC');
+        ])->orderBy('day DESC');
     }
 
     public function getAttendanceLeaveRequests()
