@@ -36,6 +36,7 @@ use app\modules\videocall\models\Session;
 
 /**
  * ProjectController implements the CRUD actions for Project model.
+
  */
 class ProjectController extends TController
 {
