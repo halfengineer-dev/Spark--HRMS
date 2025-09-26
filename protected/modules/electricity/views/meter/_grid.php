@@ -24,7 +24,7 @@ Pjax::begin([
 ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'meter-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -32,6 +32,7 @@ echo TGridView::widget([
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
+            'title',
             'meter_number',
             /* 'description:html',*/
             [
@@ -58,6 +59,15 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
+	/* [
+        'attribute' => 'comment',
+        'label' => 'Comment',
+        'format' => 'raw',
+        'value' => function ($data) {
+            return Comment::getLastComment($data);
+        }
+    ],*/
+
 
             [
                 'class' => TActionColumn::class,

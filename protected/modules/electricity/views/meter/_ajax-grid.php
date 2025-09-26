@@ -5,6 +5,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
+ *
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
  * @var app\modules\electricity\models\search\Meter $searchModel
@@ -19,32 +20,69 @@ if (! empty($menu))
 
 
 
-<?php Pjax::begin(['id'=>'meter-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
-    <?php echo TGridView::widget([
-    	'id' => 'meter-ajax-grid-view',
+<?php
+
+Pjax::begin([
+    'id' => 'meter-pjax-ajax-grid',
+    'enablePushState' => false,
+    'enableReplaceState' => false
+]);
+?>
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'meter-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
-           // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
+            // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
+            'title',
             'meter_number',
             /* 'description:html',*/
             [
-			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],
-            /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
-			'value' => function ($data) { return $data->getType();  },],*/
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            [
+                'attribute' => 'type_id',
+                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
+                'value' => function ($data) {
+                    return $data->getType();
+                }
+            ],
             'created_on:datetime',
             /* 'updated_on:datetime',*/
             [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
+	/* [
+        'attribute' => 'comment',
+        'label' => 'Comment',
+        'format' => 'raw',
+        'value' => function ($data) {
+            return Comment::getLastComment($data);
+        }
+    ],*/
 
-            ['class' => TActionColumn::class,'header'=>'<a>Actions</a>'],
-        ],
-    ]); ?>
-<?php Pjax::end(); ?>
+            [
+                'class' => TActionColumn::class,
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
+<?php
+
+Pjax::end();
+?>
 

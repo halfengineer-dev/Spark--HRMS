@@ -23,21 +23,21 @@ use yii\helpers\Url;
                     if ($duration == '1')
                         echo 'class="active"';
                     ?>>
-                        <a href="<?=Url::to(['index','duration' => '1','unit_rate' => $unit_rate,'company_id' => $company_id])?>">Daily</a>
+                        <a href="<?=Url::to(['index','duration' => '1','unit_rate' => $unit_rate])?>">Daily</a>
                     </li>
                     <li <?php
 
                     if ($duration == '30')
                         echo 'class="active"';
                     ?>>
-                        <a href="<?=Url::to(['index','duration' => '30','unit_rate' => $unit_rate,'company_id' => $company_id])?>">Monthly</a>
+                        <a href="<?=Url::to(['index','duration' => '30','unit_rate' => $unit_rate])?>">Monthly</a>
                     </li>
                     <li <?php
 
                     if ($duration == '365')
                         echo 'class="active"';
                     ?>>
-                        <a href="<?=Url::to(['index','duration' => '365','unit_rate' => $unit_rate,'company_id' => $company_id])?>">Yearly</a>
+                        <a href="<?=Url::to(['index','duration' => '365','unit_rate' => $unit_rate])?>">Yearly</a>
                     </li>
                 </ul>
 

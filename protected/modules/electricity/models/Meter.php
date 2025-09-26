@@ -27,6 +27,7 @@ use yii\helpers\ArrayHelper;
  * This is the model class for table "tbl_electricity_meter".
  *
  * @property integer $id
+ * @property string $title
  * @property string $meter_number
  * @property string $description
  * @property integer $state_id
@@ -65,28 +66,6 @@ class Meter extends \app\components\TActiveRecord
     {
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
-    }
-
-    const TYPE_ANALOG = 0;
-
-    const TYPE_DIGITAL = 1;
-
-    const TYPE_SMART = 2;
-
-    public static function getTypeOptions()
-    {
-        return [
-
-            self::TYPE_ANALOG => "Analog",
-            self::TYPE_DIGITAL => "Digital",
-            self::TYPE_SMART => "Smart"
-        ];
-    }
-
-    public function getType()
-    {
-        $list = self::getTypeOptions();
-        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
     }
 
     public function getStateBadgeClassList()
@@ -135,6 +114,28 @@ class Meter extends \app\components\TActiveRecord
         return $allowed_states;
     }
 
+    const TYPE_ANALOG = 0;
+
+    const TYPE_DIGITAL = 1;
+
+    const TYPE_SMART = 2;
+
+    public static function getTypeOptions()
+    {
+        return [
+
+            self::TYPE_ANALOG => "Analog",
+            self::TYPE_DIGITAL => "Digital",
+            self::TYPE_SMART => "Smart"
+        ];
+    }
+
+    public function getType()
+    {
+        $list = self::getTypeOptions();
+        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
+    }
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
@@ -171,27 +172,22 @@ class Meter extends \app\components\TActiveRecord
         return [
             [
                 [
-                    'description',
-                    'type_id'
+                    'description'
                 ],
                 'default',
                 'value' => null
             ],
             [
                 [
+                    'title',
                     'meter_number',
                     'state_id',
+                    'type_id',
                     'created_on',
                     'updated_on',
                     'created_by_id'
                 ],
                 'required'
-            ],
-            [
-                [
-                    'description'
-                ],
-                'string'
             ],
             [
                 [
@@ -210,16 +206,18 @@ class Meter extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'meter_number'
+                    'title',
+                    'description'
                 ],
                 'string',
-                'max' => 30
+                'max' => 128
             ],
             [
                 [
                     'meter_number'
                 ],
-                'unique'
+                'string',
+                'max' => 30
             ],
             [
                 [
@@ -234,6 +232,8 @@ class Meter extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'title',
+                    'description',
                     'meter_number'
                 ],
                 'trim'
@@ -263,6 +263,7 @@ class Meter extends \app\components\TActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
+            'title' => Yii::t('app', 'Title'),
             'meter_number' => Yii::t('app', 'Meter Number'),
             'description' => Yii::t('app', 'Description'),
             'state_id' => Yii::t('app', 'State'),
@@ -292,6 +293,13 @@ class Meter extends \app\components\TActiveRecord
     {
         return $this->hasMany(Reading::class, [
             'meter_id' => 'id'
+        ]);
+    }
+
+    public function getCharges()
+    {
+        return $this->hasMany(Charges::class, [
+            'type_id' => 'id'
         ]);
     }
 
@@ -351,6 +359,7 @@ class Meter extends \app\components\TActiveRecord
     {
         $json = [];
         $json['id'] = $this->id;
+        $json['title'] = $this->title;
         $json['meter_number'] = $this->meter_number;
         $json['description'] = $this->description;
         $json['state_id'] = $this->state_id;
@@ -396,8 +405,9 @@ class Meter extends \app\components\TActiveRecord
         for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             $model->loadDefaultValues();
+            $model->title = $faker->text(10);
             $model->meter_number = $faker->text(10);
-            $model->description = $faker->text;
+            $model->description = $faker->text(10);
             $model->state_id = $states[rand(0, count($states) - 1)];
             $model->type_id = 0;
             $model->save();
@@ -415,9 +425,11 @@ class Meter extends \app\components\TActiveRecord
             $model = new self();
             $model->loadDefaultValues();
 
+            $model->title = isset($item['title']) ? $item['title'] : $faker->text(10);
+
             $model->meter_number = isset($item['meter_number']) ? $item['meter_number'] : $faker->text(10);
 
-            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+            $model->description = isset($item['description']) ? $item['description'] : $faker->text(10);
             $model->state_id = self::STATE_ACTIVE;
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;

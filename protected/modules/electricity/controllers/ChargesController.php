@@ -28,6 +28,7 @@ use app\components\filters\AccessRule;
 use app\models\User;
 use yii\web\HttpException;
 use app\components\TActiveForm;
+use app\modules\electricity\models\Meter;
 
 /**
  * ChargesController implements the CRUD actions for Charges model.
@@ -111,11 +112,19 @@ class ChargesController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd($id)
     {
         $model = new Charges();
         $model->loadDefaultValues();
         $model->state_id = Charges::STATE_ACTIVE;
+
+        if (is_numeric($id)) {
+            $meter = Meter::findOne($id);
+            if ($meter == null) {
+                throw new NotFoundHttpException('The requested meter does not exist.');
+            }
+            $model->type_id = $id;
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class
@@ -178,8 +187,8 @@ class ChargesController extends TController
         $model->unit_rate = $old->unit_rate;
         $model->valid_from = $old->valid_from;
         $model->valid_to = $old->valid_to;
-        // $model->state_id = $old->state_id;
         $model->description = $old->description;
+        // $model->state_id = $old->state_id;
         $model->type_id = $old->type_id;
         // $model->created_on = $old->created_on;
         $model->updated_on = $old->updated_on;

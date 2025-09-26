@@ -22,7 +22,7 @@ $this->params['breadcrumbs'][] = (string) $model;
       <div class="reading-view">
          <?php
 
-echo \app\components\PageHeader::widget([
+        echo \app\components\PageHeader::widget([
             'model' => $model
         ]);
         ?>
@@ -32,28 +32,29 @@ echo \app\components\PageHeader::widget([
       <div class="card-body">
          <?php
 
-echo \app\components\TDetailView::widget([
+        echo \app\components\TDetailView::widget([
             'id' => 'reading-detail-view',
             'model' => $model,
             'attributes' => [
                 'id',
-                'reading_date:date',
-                'meter_reading',
+                'value',
+                'date:date',
+                'time:time',
                 [
                     'attribute' => 'meter_id',
                     'format' => 'raw',
                     'value' => $model->getRelatedDataLink('meter_id')
                 ],
-                'remark:html',
+                /*'remark',*/
             /*[
-			'attribute' => 'state_id',
-			'format'=>'raw',
-			'value' => $model->getStateBadge(),],*/
+            'attribute' => 'state_id',
+            'format'=>'raw',
+            'value' => $model->getStateBadge(),],*/
 //             [
-// 			'attribute' => 'type_id',
-// 			'value' => $model->getType(),
-// 			],
-            'created_on:datetime',
+//                     'attribute' => 'type_id',
+//                     'value' => $model->getType()
+//                 ],
+                'created_on:datetime',
                 'updated_on:datetime',
                 [
                     'attribute' => 'created_by_id',
@@ -62,12 +63,16 @@ echo \app\components\TDetailView::widget([
                 ]
             ]
         ])?>
+              <?php
+
+            echo $model->remark;
+            ?>
          <?php
 
-?>
+        ?>
          <?php
 
-echo UserAction::widget([
+        echo UserAction::widget([
             'model' => $model,
             'attribute' => 'state_id',
             'states' => $model->getStateOptions()

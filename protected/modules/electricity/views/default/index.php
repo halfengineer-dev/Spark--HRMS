@@ -9,42 +9,45 @@ use app\modules\electricity\models\Meter;
 <div class="wrapper">
 	<div class="card">
 		<div class="card-body">
-         <?php
-        echo TDashBox::widget([
-            'items' => [
-                [
-                    'url' => Url::toRoute([
-                        '/electricity/meter/index'
-                    ]),
-                    'data' => Meter::findActive()->count(),
-                    'header' => 'Total Meter'
-                ],
-                [
-                    'url' => Url::toRoute([
-                        '/electricity/charges'
-                    ]),
-                    'data' => Charges::find()->where([
-                        '<=',
-                        'valid_from',
-                        date('Y-m-d')
-                    ])->
-                    sum('unit_rate') ?: 0,
-                    'header' => 'Today Charges'
-                ],
+      <?php
+    echo TDashBox::widget([
+        'items' => [
+            [
+                'url' => Url::toRoute([
+                    '/electricity/meter/index'
+                ]),
+                'data' => Meter::findActive()->count(),
 
-                [
-                    'url' => Url::toRoute([
-                        '/electricity/reading/index'
-                    ]),
-                    'data' => Reading::find()->where([
-                        'reading_date' => date('Y-m-d')
-                    ])->sum('meter_reading') ?: 0,
-                    'header' => 'Today Reading'
-                ]
+                'header' => 'Total Meter'
+            ],
+
+            [
+                'url' => Url::toRoute([
+                    '/electricity/charges'
+                ]),
+                'data' => Reading::getUnitRate(),
+                'header' => 'Meter Charges'
+            ],
+            [
+                'url' => Url::toRoute([
+                    '/electricity/reading/index'
+                ]),
+                'data' => Reading::getUnits(),
+                'header' => 'Today Reading'
+            ],
+
+            [
+                'url' => Url::toRoute([
+                    '/electricity/reading'
+                ]),
+                'color' => 'yellow',
+                'data' => Reading::getUnits() * Reading::getUnitRate(),
+                'header' => 'Total Charges'
             ]
-        ]);
+        ]
+    ]);
+    ?>
 
-        ?>
       </div>
 	</div>
 	<div class="card">

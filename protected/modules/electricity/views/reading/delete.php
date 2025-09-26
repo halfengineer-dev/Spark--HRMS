@@ -24,14 +24,15 @@ $this->params['breadcrumbs'][] = (string)$model;
          'options'=>['class'=>'table table-bordered'],
          'attributes' => [
                      'id',
-            'reading_date:date',
-            'meter_reading',
+            'value',
+            'date:date',
+            'time:time',
             [
             			'attribute' => 'meter_id',
             			'format'=>'raw',
             			'value' => $model->getRelatedDataLink('meter_id'),
             			],
-            'remark:html',
+            'remark',
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',

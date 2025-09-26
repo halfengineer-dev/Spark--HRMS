@@ -30,7 +30,7 @@ Pjax::begin([
 ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'reading-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -38,8 +38,9 @@ echo TGridView::widget([
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'reading_date:date',
-            'meter_reading',
+            'value',
+            'date:date',
+            'time:time',
             [
                 'attribute' => 'meter_id',
                 'format' => 'raw',
@@ -47,7 +48,7 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('meter_id');
                 }
             ],
-            /* 'remark:html',*/
+            /* 'remark',*/
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
@@ -56,13 +57,8 @@ echo TGridView::widget([
                     return $data->getStateBadge();
                 }
             ],
-            [
-                'attribute' => 'type_id',
-                'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
-                'value' => function ($data) {
-                    return $data->getType();
-                }
-            ],
+            /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+			'value' => function ($data) { return $data->getType();  },],*/
             'created_on:datetime',
             /* 'updated_on:datetime',*/
             [

@@ -30,8 +30,8 @@ use yii\helpers\ArrayHelper;
  * @property string $unit_rate
  * @property string $valid_from
  * @property string $valid_to
- * @property integer $state_id
  * @property string $description
+ * @property integer $state_id
  * @property integer $type_id
  * @property string $created_on
  * @property string $updated_on
@@ -114,20 +114,9 @@ class Charges extends \app\components\TActiveRecord
         return $allowed_states;
     }
 
-    const TYPE_DOMESTIC = 0;
-
-    const TYPE_COMMERCIAL = 1;
-
-    const TYPE_INDUSTRIAL = 2;
-
     public static function getTypeOptions()
     {
-        return [
-
-            self::TYPE_DOMESTIC => "Domestic",
-            self::TYPE_COMMERCIAL => "Commercial",
-            self::TYPE_INDUSTRIAL => "Industrial"
-        ];
+        return self::listData(Meter::findActive()->all());
     }
 
     public function getType()
@@ -217,7 +206,8 @@ class Charges extends \app\components\TActiveRecord
                 [
                     'description'
                 ],
-                'string'
+                'string',
+                'max' => 128
             ],
             [
                 [
@@ -229,6 +219,12 @@ class Charges extends \app\components\TActiveRecord
                 'targetAttribute' => [
                     'created_by_id' => 'id'
                 ]
+            ],
+            [
+                [
+                    'description'
+                ],
+                'trim'
             ],
             [
                 [
@@ -258,8 +254,8 @@ class Charges extends \app\components\TActiveRecord
             'unit_rate' => Yii::t('app', 'Unit Rate'),
             'valid_from' => Yii::t('app', 'Valid From'),
             'valid_to' => Yii::t('app', 'Valid To'),
-            'state_id' => Yii::t('app', 'State'),
             'description' => Yii::t('app', 'Description'),
+            'state_id' => Yii::t('app', 'State'),
             'type_id' => Yii::t('app', 'Type'),
             'created_on' => Yii::t('app', 'Created On'),
             'updated_on' => Yii::t('app', 'Updated On'),
@@ -328,8 +324,8 @@ class Charges extends \app\components\TActiveRecord
         $json['unit_rate'] = $this->unit_rate;
         $json['valid_from'] = $this->valid_from;
         $json['valid_to'] = $this->valid_to;
-        $json['state_id'] = $this->state_id;
         $json['description'] = $this->description;
+        $json['state_id'] = $this->state_id;
         $json['type_id'] = $this->type_id;
         if ($with_relations) {
             // createdBy
@@ -363,8 +359,8 @@ class Charges extends \app\components\TActiveRecord
             $model->unit_rate = $faker->text(10);
             $model->valid_from = \date('Y-m-d');
             $model->valid_to = \date('Y-m-d');
+            $model->description = $faker->text(10);
             $model->state_id = $states[rand(0, count($states) - 1)];
-            $model->description = $faker->text;
             $model->type_id = 0;
             $model->save();
         }
@@ -386,9 +382,9 @@ class Charges extends \app\components\TActiveRecord
             $model->valid_from = isset($item['valid_from']) ? $item['valid_from'] : \date('Y-m-d');
 
             $model->valid_to = isset($item['valid_to']) ? $item['valid_to'] : \date('Y-m-d');
-            $model->state_id = self::STATE_ACTIVE;
 
-            $model->description = isset($item['description']) ? $item['description'] : $faker->text;
+            $model->description = isset($item['description']) ? $item['description'] : $faker->text(10);
+            $model->state_id = self::STATE_ACTIVE;
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->save();

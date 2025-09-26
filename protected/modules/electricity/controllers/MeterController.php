@@ -186,6 +186,7 @@ class MeterController extends TController
         $model->state_id = Meter::STATE_ACTIVE;
 
         // $model->id = $old->id;
+        $model->title = $old->title;
         $model->meter_number = $old->meter_number;
         $model->description = $old->description;
         // $model->state_id = $old->state_id;

@@ -11,41 +11,30 @@ use app\modules\electricity\models\Reading;
             <div class="col-md-12">
 
                 <!-- Filter Form -->
-                <div class="card">
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <?php
-                                $form = TActiveForm::begin([
-                                    'options' => [
-                                        'class' => 'row'
-                                    ],
-                                    'action' => Url::current(),
-                                    'id' => 'electricity-form',
-                                    'method' => 'GET'
-                                ]);
-                                ?>
-                                <div class="col-md-6">
-                                    <?=$form->field($model, 'reading_date')->widget(yii\jui\DatePicker::class, ['options' => ['class' => 'form-control'],'clientOptions' => ['changeMonth' => true,'changeYear' => true]])->label('Date')?>
-                                </div>
-                                <div class="col-md-6">
-                                    <?=$form->field($model, 'meter_id')->dropDownList($model->getMeterOptions(), ['prompt' => 'Select Meter'])->label("Meter")?>
-                                </div>
-                                <div class="col-md-12 mt-2">
-                                    <?=Html::submitButton('OK', ['class' => 'btn btn-success btn-sm','type' => 'submit'])?>
-                                </div>
-                                <?php
 
-                                TActiveForm::end();
-                                ?>
+
+                            <!-- Duration Tabs -->
+                            <div class="col-md-6">
+                                <ul class="nav nav-tabs mb-3">
+                                    <li class="<?=$duration == '1' ? 'active' : ''?>">
+                                        <a href="<?=Url::to(['sheet','meter_id' => $meter->id,'duration' => '1'])?>">Daily</a>
+                                    </li>
+                                    <li class="<?=$duration == '30' ? 'active' : ''?>">
+                                        <a href="<?=Url::to(['sheet','meter_id' => $meter->id,'duration' => '30'])?>">Last 30 Days</a>
+                                    </li>
+                                    <li class="<?=$duration == '365' ? 'active' : ''?>">
+                                        <a href="<?=Url::to(['sheet','meter_id' => $meter->id,'duration' => '365'])?>">Last 365 Days</a>
+                                    </li>
+                                </ul>
                             </div>
 
-                            <div class="col-md-4 ps-0">
+                            <div class="col-md-12 my-2 text-end">
                                 <?php
 
-                                if ($model->meter_id && $date) :
+                                if ($meter->id) :
                                     ?>
-                                    <a href="<?=Url::toRoute(['download-pdf','date' => $date,'id' => $model->meter_id])?>" class="btn btn-success vd_btn btn-sm mt-4">
+                                    <a href="<?=Url::toRoute(['download-pdf','meter_id' => $meter->id,'duration' => $duration])?>"
+                                       class="btn btn-success vd_btn btn-sm mt-2">
                                         <i class="fa fa-download append-icon"></i> PDF
                                     </a>
                                 <?php endif;
@@ -56,53 +45,62 @@ use app\modules\electricity\models\Reading;
                     </div>
                 </div>
 
-                <!-- Electricity Sheet -->
+                <!-- Electricity Sheet Table -->
                 <div class="card">
-                    <div class="card-header">Electricity Reading Sheet</div>
+                    <div class="card-header text-center">Electricity Reading Sheet</div>
                     <div class="card-body">
-                        <div id="page">
-                            <div class="table-responsive">
-                                <table align="center" width="100%" border="1" cellspacing="0" cellpadding="5px" class="table table-bordered">
-                                    <tr bgcolor="#ccc">
-                                        <td colspan="4" class="text-center">
-                                            <b><?=$meter ? $meter->meter_number : 'All Meters'?></b>
-                                        </td>
-                                    </tr>
-                                    <tr bgcolor="#ccc">
-                                        <td colspan="4" class="text-center">
-                                            <b>Date: <?=date('d F Y', strtotime($date)) . " (" . date('l', strtotime($date)) . ")"?></b>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <th style="padding: 0.5rem">Meter ID</th>
-                                        <th style="padding: 0.5rem">Reading</th>
-                                        <th style="padding: 0.5rem">Remark</th>
-                                        <th style="padding: 0.5rem">Signature</th>
-                                    </tr>
+                        <div class="table-responsive">
+                            <table class="table table-bordered" width="100%" cellspacing="0" cellpadding="5">
+                                <tr bgcolor="#ccc">
+                                    <td colspan="5" class="text-center">
+                                        <b><?=$meter ? $meter->meter_number : 'All Meters'?></b>
+                                    </td>
+                                </tr>
+                          <tr bgcolor="#ccc">
+    <td colspan="4" class="text-center">
+        <b>
+<?php
+if ($startDate == $endDate) {
+    echo date('d F Y', strtotime($startDate)) . " (" . date('l', strtotime($startDate)) . ")";
+} else {
+    echo date('d F Y', strtotime($startDate)) . " - " . date('d F Y', strtotime($endDate));
+}
+?>
+
+        </b>
+    </td>
+</tr>
+                             <tr style="background-color:#eee;" align="center">
+        <th width="15%">Date</th>
+        <th width="10%">Time</th>
+        <th width="35%">Reading</th>
+        <th width="30%">Remark</th>
+        <th width="10%">Signature</th>
+    </tr>
+
 
                                     <?php
-                                    $rows = ! empty($readings) ? $readings : [
-                                        new Reading()
-                                    ];
-                                    foreach ($rows as $reading) :
+
+                                    foreach ($readings as $reading) :
                                         ?>
                                         <tr>
-                                            <td style="padding: 0.5rem"><?=$meter->meter_number ?? $reading->meter_id?></td>
-                                            <td style="padding: 0.5rem"><?=$reading->meter_reading ?? ''?></td>
-                                            <td style="padding: 0.5rem"><?=$reading->remark ?? ''?></td>
-                                            <td style="padding: 0.5rem"></td>
+                                            <td><?=$reading->date ?? ''?></td>
+                                            <td><?=$reading->time ?? ''?></td>
+                                            <td><?=$reading->value ?? ''?></td>
+                                            <td><?=$reading->remark ?? ''?></td>
+                                            <td></td>
                                         </tr>
                                     <?php
                                     endforeach
                                     ;
                                     ?>
 
-                                </table>
-                            </div>
+                            </table>
                         </div>
                     </div>
                 </div>
                 <!-- End Sheet -->
+
             </div>
         </div>
     </div>

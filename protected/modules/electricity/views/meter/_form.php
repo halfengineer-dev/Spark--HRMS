@@ -24,12 +24,35 @@ $form = TActiveForm::begin([
 ]);
 echo $form->errorSummary($model);
 ?>
-       <div class="col-md-6">
+	<div class="col-md-6">
                   <?php
 
-                echo $form->field($model, 'meter_number')->textInput([
-                    'maxlength' => 30
+                echo $form->field($model, 'title')->textInput([
+                    'maxlength' => 128
                 ])?>
+
+                              <?php
+
+                            echo $form->field($model, 'meter_number')->textInput([
+                                'maxlength' => 30
+                            ])?>
+                             <?php
+
+                            if (User::isAdmin()) {
+                                ?>      <?php
+
+                                echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), [
+                                    'prompt' => ''
+                                ])?>
+      <?php
+                            }
+                            ?>                        <?php
+
+                            echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), [
+                                'prompt' => ''
+                            ])?>
+                                 </div>
+	<div class="col-md-6">
                               <?php
                             echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
                                 'options' => [
@@ -41,25 +64,10 @@ echo $form->errorSummary($model);
                                 'rows' => 6
                             ]);
                             ?>
-                            </div>
 
-                        <?php
 
-                        if (User::isAdmin()) {
-                            ?>    <div class="col-md-6">   <?php
-
-                            echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), [
-                                'prompt' => ''
-                            ])?>
-      <?php
-                        }
-                        ?>                        <?php
-
-                        echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), [
-                            'prompt' => ''
-                        ])?>
-    </div>
-                  <div class="col-md-12 text-end">
+                        </div>
+	<div class="col-md-12 text-end">
       <?=Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'meter-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'])?>
    </div>
    <?php
