@@ -264,7 +264,8 @@ class Withdrawal extends \app\components\TActiveRecord
             [
                 [
                     'transaction',
-                    'invoice_id'
+                    'invoice_id',
+                    'payment_link'
                 ],
                 'unique'
             ],
