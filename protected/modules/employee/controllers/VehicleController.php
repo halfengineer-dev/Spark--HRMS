@@ -143,8 +143,8 @@ class VehicleController extends TController
             'in',
             'u.state_id',
             [
-                User::STATE_ACTIVE,
-                User::STATE_BANNED
+                User::STATE_INACTIVE,
+                User::STATE_DELETED
             ]
         ]);
 
