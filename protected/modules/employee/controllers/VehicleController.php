@@ -147,7 +147,6 @@ class VehicleController extends TController
             if ($user == null) {
                 throw new NotFoundHttpException('The requested post does not exist.');
             }
-            $model->id = $id;
             $model->user_id = $id;
         }
 
