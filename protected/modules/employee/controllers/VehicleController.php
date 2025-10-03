@@ -179,7 +179,7 @@ class VehicleController extends TController
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-        if (! (User::isAdmin() || User::hasDepartment("HR")) && $model->state_id == Vehicle::STATE_ACTIVE) {
+        if (! (User::isAdmin() || User::hasDepartment("Finance") || User::hasAccess(5000, 'HR')) && $model->is_lock == Vehicle::LOCK) {
             throw new HttpException(403, Yii::t('app', 'You cannot update it in current state.'));
         }
         $post = \yii::$app->request->post();
@@ -199,13 +199,13 @@ class VehicleController extends TController
     public function actionLock()
     {
         $vehicles = Vehicle::find()->where([
-            'state_id' => Vehicle::STATE_INACTIVE
+            'is_lock' => Vehicle::UNLOCK
         ]);
 
         foreach ($vehicles->each() as $vehicle) {
-            $vehicle->state_id = Vehicle::STATE_ACTIVE;
+            $vehicle->is_lock = Vehicle::LOCK;
             $vehicle->updateAttributes([
-                'state_id'
+                'is_lock'
             ]);
         }
         return $this->redirect([
@@ -216,13 +216,13 @@ class VehicleController extends TController
     public function actionUnLock()
     {
         $vehicles = Vehicle::find()->where([
-            'state_id' => Vehicle::STATE_ACTIVE
+            'is_lock' => Vehicle::LOCK
         ]);
 
         foreach ($vehicles->each() as $vehicle) {
-            $vehicle->state_id = Vehicle::STATE_INACTIVE;
+            $vehicle->is_lock = Vehicle::UNLOCK;
             $vehicle->updateAttributes([
-                'state_id'
+                'is_lock'
             ]);
         }
         return $this->redirect([

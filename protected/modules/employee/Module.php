@@ -11,6 +11,7 @@ use app\models\User;
 use app\modules\employee\models\AwardType;
 use app\modules\employee\models\Designation;
 use app\modules\employee\models\Profile;
+use app\modules\employee\models\Vehicle;
 
 /**
  * employee module definition class
@@ -62,5 +63,6 @@ class Module extends TModule
         Profile::deleteRelatedAll([
             'id' => $user_id
         ]);
+       
     }
 }

@@ -68,12 +68,25 @@ use app\modules\employee\models\Vehicle;
                 }
             ],
             [
+                'attribute' => 'is_lock',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getLockOptions() : null,
+                'value' => function ($data) {
+                    if ($data->is_lock) {
+                        return '<i class="fa fa-unlock text-success" title="Unlocked"></i>';
+                    } else {
+                        return '<i class="fa fa-lock text-danger" title="Locked"></i>';
+                    }
+                }
+            ],
+                
+            /* [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('created_by_id');
                 }
-            ],
+            ], */
             'created_on:datetime',
 
             [

@@ -35,7 +35,7 @@ if (! empty($menu))
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('user_id');
                 },
-                'visible' => User::hasDepartment('HR') 
+                'visible' => User::hasDepartment('HR')
             ],
             'title',
             'vehicle_no',
@@ -63,12 +63,24 @@ if (! empty($menu))
                 }
             ],
             [
+                'attribute' => 'is_lock',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getLockOptions() : null,
+                'value' => function ($data) {
+                    if ($data->is_lock) {
+                        return '<i class="fa fa-unlock text-success" title="Unlocked"></i>';
+                    } else {
+                        return '<i class="fa fa-lock text-danger" title="Locked"></i>';
+                    }
+                }
+            ],
+            /* [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('created_by_id');
                 }
-            ],
+            ], */
             'created_on:datetime',
             [
                 'class' => 'app\components\grid\TSmartActionColumn',

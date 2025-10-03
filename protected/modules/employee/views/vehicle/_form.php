@@ -1,8 +1,7 @@
 <?php
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
-use kartik\select2\Select2;
+use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Vehicle */
 /* @var $form yii\widgets\ActiveForm */
@@ -17,28 +16,29 @@ $form = TActiveForm::begin([
     'id' => 'vehicle-form',
     'options' => [
         'class' => 'row'
-    ]
+    ],
+    'layout' => TActiveForm::LAYOUT_HORIZONTAL
 ]);
 echo $form->errorSummary($model);
 ?>
-<div class="col-md-9">
+<div class="col-md-12">
                               <?php echo $form->field($model, 'title')->textInput(['maxlength' => 256]) ?>
-                              <?php echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?>
-                              </div>
-	<div class="col-md-3">
-	
-                  
-                   <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(),['prompt' => '' , 'disabled' => true])  ?>
-                              <?php echo $form->field($model, 'vehicle_no')->textInput(['maxlength' => 256])  ?>
+                              <?php //echo  $form->field($model, 'description')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'description')->textarea(['rows' => 6]);  ?>
+                            <?php echo $form->field($model, 'vehicle_no')->textInput(['maxlength' => 256])  ?>
                               
-    <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions(), ['prompt' => ''])  ?>
-                              <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
-                              <?php 
-                              if(User::hasDepartment('HR') && User::hasRankGreaterThan(5000)){
-                                  echo $form->field($model, 'parking_slot_id')->dropDownList($model->getParkingSlotOptions(), ['prompt' => '']);
-                              }?>
-                        <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
-      <?php }?>        
+                             <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
+                              <?php
+
+                            echo $form->field($model, 'parking_slot_id')->dropDownList($model->getParkingSlotOptions(), [
+                                'prompt' => ''
+                            ]);
+                
+                            ?>                <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(),['prompt' => '' , 'disabled' => !User::isAdmin()])  ?>
+ 
+                        <?php if(User::isAdmin()){?>    
+                      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+                        
+      <?php }?>       
       </div>
 	<div class="col-md-12 text-end">
       <?= Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id'=> 'vehicle-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
