@@ -55,11 +55,33 @@ class Vehicle extends \app\components\TActiveRecord
         ];
     }
 
+    const LOCK = 0;
+
+    const UNLOCK = 1;
+
+    public static function getLockOptions()
+    {
+        return [
+            self::LOCK => "lock",
+            self::UNLOCK => "unlock"
+        ];
+    }
+
+    public function getLock()
+    {
+        $list = self::getLockOptions();
+        return isset($list[$this->is_lock]) ? $list[$this->is_lock] : 'Not Defined';
+    }
+
+    const PARKING_FRONT = 0;
+
+    const PARKING_BACK = 1;
+
     public static function getParkingSlotOptions()
     {
         return [
-            self::PARKING_GATE_1 => "Gate 1 (Gym)",
-            self::PARKING_GATE_2 => "Gate 2"
+            self::PARKING_FRONT => "Front",
+            self::PARKING_BACK => "Back"
         ];
     }
 
@@ -95,10 +117,6 @@ class Vehicle extends \app\components\TActiveRecord
     const TYPE_TWO_WHEELER = 0;
 
     const TYPE_FOUR_WHEELER = 1;
-
-    const PARKING_GATE_1 = 0;
-
-    const PARKING_GATE_2 = 1;
 
     public static function getStateOptions()
     {
@@ -205,7 +223,6 @@ class Vehicle extends \app\components\TActiveRecord
                     'title',
                     'type_id',
                     'parking_slot_id',
-                    'company_id',
                     'created_by_id',
                     'state_id',
                     'created_on'
@@ -218,7 +235,8 @@ class Vehicle extends \app\components\TActiveRecord
                     'type_id',
                     'company_id',
                     'state_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'is_lock'
                 ],
                 'integer'
             ],
@@ -284,6 +302,12 @@ class Vehicle extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'vehicle_no'
+                ],
+                'unique'
+            ],
+            [
+                [
                     'type_id'
                 ],
                 'in',
@@ -309,6 +333,7 @@ class Vehicle extends \app\components\TActiveRecord
             'id' => Yii::t('app', 'ID'),
             'user_id' => Yii::t('app', 'User'),
             'title' => Yii::t('app', 'Vehicle Model'),
+            'is_lock' => Yii::t('app', 'Lock'),
             'vehicle_no' => Yii::t('app', 'Vehicle No'),
             'description' => Yii::t('app', 'Description'),
             'company_id' => Yii::t('app', 'Company'),
@@ -412,6 +437,7 @@ class Vehicle extends \app\components\TActiveRecord
         $json['company_id'] = $this->company_id;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
+        $json['is_lock'] = $this->is_lock;
         $json['created_by_id'] = $this->created_by_id;
         $json['created_on'] = $this->created_on;
         if ($with_relations) {
@@ -489,6 +515,7 @@ class Vehicle extends \app\components\TActiveRecord
 
             $model->type_id = isset($item['type_id']) ? $item['type_id'] : 0;
             $model->state_id = self::STATE_ACTIVE;
+            $model->is_lock = isset($item['is_lock']) ? $item['is_lock'] : 0;
             $model->save();
         }
     }

@@ -18,15 +18,14 @@ The minimum required PHP version is PHP 8. It works best with PHP 8.2.
 
 ## Installation using docker
 
-* Open your terminal with in project.
-* Now  run **bash ../scripts/clone-submodules.sh** for clone submodules in your project.
-* Go to **protected->modules** and check all common  modules are cloned.
-* Make sure you have docker and docker-compose installed
-* Copy .env.sample file to .env file and make required changes
-* Run command ** docker-compose -f docker-compose-dev.yml up **                       ## Check http://localhost:2021 (phpmyadmin)
-* Run command ** docker exec promis-web-worker-1 composer install **
-* Run command ** docker exec promis-web-worker-1 php console.php module/migrate **
-* Run command ** docker exec promis-web-worker-1 php console.php clear/data **                 ##It create user table
+- The minimum required PHP version is PHP 8. It works best with PHP 8.2
+- make sure you have docker and docker-compose installed
+- Now  run **bash ../scripts/clone-submodules.sh** for clone submodules in your project.
+- copy .env.example file to .env file and make required changes
+- Run command ** docker-compose -f docker-compose-dev.yml up **                       ## Check http://localhost:2021 (phpmyadmin)
+- Run command ** docker-compose exec web composer install **
+- Run command ** docker-compose exec web  php console.php module/migrate **
+- Run command ** docker-compose exec web  php console.php clear/data **                  ##It create user table
 
 
 ## Manual Installation

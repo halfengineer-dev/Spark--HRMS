@@ -35,7 +35,8 @@ class Vehicle extends VehicleModel
                     'type_id',
                     'state_id',
                     'company_id',
-                    'parking_slot_id'
+                    'parking_slot_id',
+                    'is_lock'
                 ],
                 'integer'
             ],
@@ -98,13 +99,18 @@ class Vehicle extends VehicleModel
             'v.type_id' => $this->type_id,
             'v.state_id' => $this->state_id,
             'v.company_id' => $this->company_id,
-            'v.parking_slot_id' => $this->parking_slot_id,
+            'v.parking_slot_id' => $this->parking_slot_id
         ]);
 
         $query->andFilterWhere([
             'like',
             'v.id',
             $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'v.is_lock',
+            $this->is_lock
         ])
             ->andFilterWhere([
             'like',

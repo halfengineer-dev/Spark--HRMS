@@ -27,6 +27,7 @@ use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
 use app\modules\employee\models\Relieve;
 use app\modules\employee\models\Skill;
+use app\modules\employee\models\Vehicle;
 use app\modules\employee\models\WorkHistory;
 use app\modules\gitlab\models\Commit as GitCommit;
 use app\modules\gitlab\models\Merge as GitMerge;
