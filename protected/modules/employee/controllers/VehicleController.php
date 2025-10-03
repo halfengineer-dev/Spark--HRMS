@@ -405,7 +405,7 @@ class VehicleController extends TController
             case 'index':
                 {
                     $this->menu['expired'] = [
-                        'label' => '<span class="glyphicon glyphicon-tick"></span> Lock',
+                        'label' => '<span class="glyphicon glyphicon-rocket"></span> Expired',
                         'title' => Yii::t('app', 'Expired'),
                         'url' => [
                             'expired'
