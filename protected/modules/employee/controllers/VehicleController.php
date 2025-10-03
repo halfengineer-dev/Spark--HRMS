@@ -151,6 +151,9 @@ class VehicleController extends TController
         foreach ($dataProvider->query->each() as $vehicle) {
             $vehicle->softDelete();
         }
+        return $this->redirect([
+            'index'
+        ]);
     }
 
     /**
