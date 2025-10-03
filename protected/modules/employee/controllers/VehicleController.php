@@ -221,11 +221,17 @@ class VehicleController extends TController
         ]);
     }
 
-    public function actionLock()
+    public function actionLock($id = null)
     {
         $vehicles = Vehicle::find()->where([
             'is_lock' => Vehicle::UNLOCK
         ]);
+
+        if ($id !== null) {
+            $vehicles->andWhere([
+                'id' => $id
+            ]);
+        }
 
         foreach ($vehicles->each() as $vehicle) {
             $vehicle->is_lock = Vehicle::LOCK;
@@ -238,12 +244,17 @@ class VehicleController extends TController
         ]);
     }
 
-    public function actionUnLock()
+    public function actionUnLock($id = null)
     {
         $vehicles = Vehicle::find()->where([
             'is_lock' => Vehicle::LOCK
         ]);
 
+        if ($id !== null) {
+            $vehicles->andWhere([
+                'id' => $id
+            ]);
+        }
         foreach ($vehicles->each() as $vehicle) {
             $vehicle->is_lock = Vehicle::UNLOCK;
             $vehicle->updateAttributes([
@@ -488,6 +499,25 @@ class VehicleController extends TController
                         'visible' => (User::hasDepartment("HR") && User::isAdmin())
                     ];
                     if ($model != null) {
+                        $this->menu['lock'] = [
+                            'label' => '<span class="glyphicon glyphicon-lock"></span> Lock',
+                            'title' => Yii::t('app', 'Lock'),
+                            'url' => [
+                                'lock',
+                                'id' => $model->id
+                            ],
+                            'visible' => User::isAdmin() || User::hasDepartment("HR")
+                        ];
+
+                        $this->menu['un-lock'] = [
+                            'label' => '<span class="fa fa-unlock"></span> Unlock',
+                            'title' => Yii::t('app', 'Unlock'),
+                            'url' => [
+                                'un-lock',
+                                'id' => $model->id
+                            ],
+                            'visible' => User::isAdmin() || User::hasDepartment("HR")
+                        ];
                         $this->menu['clone'] = array(
                             'label' => '<i class="fa fa-clone"></i> Clone',
                             'title' => Yii::t('app', 'Clone'),
