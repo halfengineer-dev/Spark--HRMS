@@ -166,7 +166,7 @@ class VehicleController extends TController
     {
         $model = new Vehicle();
         $model->loadDefaultValues();
-        $model->state_id = Vehicle::STATE_INACTIVE;
+        $model->state_id = Vehicle::STATE_ACTIVE;
 
         if (is_numeric($id)) {
             $user = User::findOne($id);
