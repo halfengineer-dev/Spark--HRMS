@@ -368,13 +368,6 @@ class Vehicle extends \app\components\TActiveRecord
         ])->cache();
     }
 
-    public function getUserDetail()
-    {
-        return $this->hasOne(User::class, [
-            'id' => 'user_id'
-        ]);
-    }
-
     public static function getHasManyRelations()
     {
         $relations = [];
@@ -585,5 +578,12 @@ class Vehicle extends \app\components\TActiveRecord
                 }
             ]
         ];
+    }
+
+    public function softDelete()
+    {
+        $this->state_id = self::STATE_DELETED;
+
+        $this->save();
     }
 }

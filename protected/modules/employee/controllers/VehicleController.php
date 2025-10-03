@@ -130,6 +130,28 @@ class VehicleController extends TController
         ]);
     }
 
+    public function actionExpired()
+    {
+        $searchModel = new VehicleSearch();
+        $params = Yii::$app->request->queryParams;
+
+        $dataProvider = $searchModel->search($params);
+        $this->updateMenuItems($searchModel);
+
+        $dataProvider->query->andWhere([
+            'in',
+            'u.state_id',
+            [
+                User::STATE_ACTIVE,
+                User::STATE_BANNED
+            ]
+        ]);
+
+        foreach ($dataProvider->query->each() as $vehicle) {
+            $vehicle->softDelete();
+        }
+    }
+
     /**
      * Creates a new Vehicle model.
      * If creation is successful, the browser will be redirected to the 'view' page.

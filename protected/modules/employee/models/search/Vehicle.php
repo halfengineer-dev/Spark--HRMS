@@ -80,7 +80,7 @@ class Vehicle extends VehicleModel
     {
         $query = VehicleModel::find()->alias('v')
             ->joinWith('createdBy as cb')
-            ->joinWith('userDetail as u');
+            ->joinWith('user as u');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
