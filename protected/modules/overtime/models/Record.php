@@ -329,7 +329,7 @@ class Record extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
-        if (\Yii::$app instanceof yii\console\Application || defined('MIGRATION_IN_PROGRESS')) {
+        if (\Yii::$app instanceof \yii\console\Application || defined('MIGRATION_IN_PROGRESS')) {
             return true;
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
@@ -342,10 +342,7 @@ class Record extends \app\components\TActiveRecord
                     }
                     break;
                 case self::STATE_ACTIVE:
-                    if ($this->employees == null) {
-                        $this->addError('title', 'Employees Required');
-                        return false;
-                    }
+                   
                     if (! User::hasRankGreaterThan(5000)) {
                         return false;
                     }

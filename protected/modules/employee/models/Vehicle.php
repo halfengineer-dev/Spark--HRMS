@@ -198,6 +198,7 @@ class Vehicle extends \app\components\TActiveRecord
                 $this->created_on = \date('Y-m-d H:i:s');
             }
         } else {}
+        $this->company_id = Yii::$app->user->identity->profile->company_id;
         return parent::beforeValidate();
     }
 
