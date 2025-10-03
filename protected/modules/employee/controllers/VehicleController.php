@@ -54,7 +54,8 @@ class VehicleController extends TController
                             'clone',
                             'lock',
                             'un-lock',
-                            'index'
+                            'index',
+                            'expired'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -403,6 +404,14 @@ class VehicleController extends TController
                 break;
             case 'index':
                 {
+                    $this->menu['expired'] = [
+                        'label' => '<span class="glyphicon glyphicon-tick"></span> Lock',
+                        'title' => Yii::t('app', 'Expired'),
+                        'url' => [
+                            'expired'
+                        ],
+                        'visible' => User::isAdmin() || User::hasDepartment("HR")
+                    ];
                     $this->menu['lock'] = [
                         'label' => '<span class="glyphicon glyphicon-lock"></span> Lock',
                         'title' => Yii::t('app', 'Lock'),
