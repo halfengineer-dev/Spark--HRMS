@@ -18,8 +18,8 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = (string) $model;
 ?>
 <div class="wrapper">
-   <div class="card">
-      <div class="reading-view">
+	<div class="card">
+		<div class="reading-view">
          <?php
 
         echo \app\components\PageHeader::widget([
@@ -27,9 +27,9 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]);
         ?>
       </div>
-   </div>
-   <div class="card">
-      <div class="card-body">
+	</div>
+	<div class="card">
+		<div class="card-body">
          <?php
 
         echo \app\components\TDetailView::widget([
@@ -46,14 +46,15 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'value' => $model->getRelatedDataLink('meter_id')
                 ],
                 /*'remark',*/
-            /*[
-            'attribute' => 'state_id',
-            'format'=>'raw',
-            'value' => $model->getStateBadge(),],*/
-//             [
-//                     'attribute' => 'type_id',
-//                     'value' => $model->getType()
-//                 ],
+            [
+                    'attribute' => 'state_id',
+                    'format' => 'raw',
+                    'value' => $model->getStateBadge()
+                ],
+                // [
+                // 'attribute' => 'type_id',
+                // 'value' => $model->getType()
+                // ],
                 'created_on:datetime',
                 'updated_on:datetime',
                 [
@@ -79,19 +80,18 @@ $this->params['breadcrumbs'][] = (string) $model;
         ]);
         ?>
       </div>
-   </div>
-      <div class="card">
-      <div class="card-body">
-         <div
-            class="reading-panel">
+	</div>
+	<div class="card">
+		<div class="card-body">
+			<div class="reading-panel">
             <?php
             $this->context->startPanel();
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
          </div>
-      </div>
-   </div>
+		</div>
+	</div>
 
   <?php
 

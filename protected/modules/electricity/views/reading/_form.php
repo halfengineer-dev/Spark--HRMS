@@ -21,17 +21,16 @@ $form = TActiveForm::begin([
     'id' => 'reading-form',
     'options' => [
         'class' => 'row'
-    ]
+    ],
+    'layout' => TActiveForm::LAYOUT_HORIZONTAL
 ]);
 echo $form->errorSummary($model);
-?><div class="col-md-4">
+?><div class="col-md-12">
                   <?php
 
                 echo $form->field($model, 'value')->textInput([
                     'maxlength' => 10
                 ])?>
-                </div>
-                <div class="col-md-4">
                               <?php
 
                             echo $form->field($model, 'date')->widget(yii\jui\DatePicker::class, [
@@ -40,14 +39,12 @@ echo $form->errorSummary($model);
                                     'class' => 'form-control'
                                 ],
                                 'clientOptions' => [
-                                    'minDate' => \date('Y-m-d'),
+                                    'minDate' => null,
                                     'maxDate' => \date('Y-m-d'),
                                     'changeMonth' => true,
                                     'changeYear' => true
                                 ]
                             ])?>
-                            </div>
-                            			<div class="col-md-4">
                               <?php
                             echo $form->field($model, 'time')->widget(TimePicker::class, [
                                 'options' => [
@@ -61,18 +58,15 @@ echo $form->errorSummary($model);
                                 ]
                             ]);
                             ?>
-                            </div>
 
                               <?php
 
-                            // echo $form->field($model, 'meter_id')->dropDownList($model->getMeterOptions(), [
-                            // 'prompt' => ''
-                            // ]) ?>
+                            echo $form->field($model, 'meter_id')->dropDownList($model->getMeterOptions(), [
+                                'prompt' => ''
+                            ])?>
                               <?php
                             /* echo $form->field($model, 'remark')->textInput(['maxlength' => 128]) */
                             ?>
-
-                            <div class="col-md-4">
                         <?php
 
                         if (User::isAdmin()) {

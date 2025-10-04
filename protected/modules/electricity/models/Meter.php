@@ -240,6 +240,12 @@ class Meter extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'meter_number'
+                ],
+                'unique'
+            ],
+            [
+                [
                     'state_id'
                 ],
                 'in',
@@ -272,6 +278,37 @@ class Meter extends \app\components\TActiveRecord
             'updated_on' => Yii::t('app', 'Updated On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDailyConsumption($date = null)
+    {
+        $date = $date ?: date('Y-m-d');
+        return (float) $this->getReadings()
+            ->andWhere([
+            'date' => $date
+        ])
+            ->sum('value');
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getMonthlyConsumption($month = null, $year = null)
+    {
+        $month = $month ?: date('m');
+        $year = $year ?: date('Y');
+
+        return (float) $this->getReadings()
+            ->andWhere([
+            'MONTH(date)' => $month,
+            'YEAR(date)' => $year
+        ])
+            ->sum('value');
     }
 
     /**

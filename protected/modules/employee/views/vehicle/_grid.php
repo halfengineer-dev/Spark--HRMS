@@ -31,13 +31,6 @@ use app\modules\employee\models\Vehicle;
             'title',
             'vehicle_no',
             [
-                'attribute' => 'company_id',
-                'filter' => isset($searchModel) ? $searchModel->getCompanyOptions() : null,
-                'value' => function ($data) {
-                    return $data->getCompany();
-                }
-            ],
-            [
                 'attribute' => 'user_id',
                 'format' => 'raw',
                 'value' => function ($data) {

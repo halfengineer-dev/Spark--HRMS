@@ -18,7 +18,7 @@ use app\modules\electricity\models\Meter;
                 ]),
                 'data' => Meter::findActive()->count(),
 
-                'header' => 'Total Meter'
+                'header' => 'Meters'
             ],
 
             [
@@ -26,7 +26,7 @@ use app\modules\electricity\models\Meter;
                     '/electricity/charges'
                 ]),
                 'data' => Reading::getUnitRate(),
-                'header' => 'Meter Charges'
+                'header' => 'Charges'
             ],
             [
                 'url' => Url::toRoute([
@@ -50,184 +50,89 @@ use app\modules\electricity\models\Meter;
 
       </div>
 	</div>
-	<div class="card">
-		<div class="card-body">
-			<div class="row">
-				<div class="col-md-6">
-               <?php
 
-            $data = Charges::daily();
-            echo Highcharts::widget([
-                'options' => [
-                    'credits' => [
-                        'enabled' => false
-                    ],
-                    'title' => [
-                        'text' => 'Charges '
-                    ],
-                    'chart' => [
-                        'type' => 'spline'
-                    ],
-                    'xAxis' => [
-                        'categories' => array_keys($data)
-                    ],
-                    'yAxis' => [
-                        'title' => [
-                            'text' => 'Count'
-                        ]
-                    ],
-                    'series' => [
-                        [
-                            'name' => 'Polls',
-                            'data' => array_values($data)
-                        ]
-                    ]
-                ]
-            ]);
-            $data = Reading::daily();
-
-            echo Highcharts::widget([
-                'options' => [
-                    'credits' => [
-                        'enabled' => false
-                    ],
-                    'title' => [
-                        'text' => 'Reading '
-                    ],
-                    'chart' => [
-                        'type' => 'spline'
-                    ],
-                    'xAxis' => [
-                        'categories' => array_keys($data)
-                    ],
-                    'yAxis' => [
-                        'title' => [
-                            'text' => 'Count'
-                        ]
-                    ],
-                    'series' => [
-                        [
-                            'name' => 'Polls',
-                            'data' => array_values($data)
-                        ]
-                    ]
-                ]
-            ]);
-
-            ?>
-            </div>
-				<div class="col-md-6">
-               <?php
-
-            $data = Reading::monthly();
-            echo Highcharts::widget([
-                'scripts' => [
-                    'highcharts-3d',
-                    'modules/exporting'
+<div class="row">
+    <!-- Daily Consumption Comparison -->
+    <div class="col-md-6">
+        <?= Highcharts::widget([
+            'options' => [
+                'credits' => ['enabled' => false],
+                'chart' => ['type' => 'column'],
+                'title' => ['text' => 'Daily Consumption Comparison'],
+                'xAxis' => [
+                    'categories' => array_map(fn($m) => $m->meter_number, $meters),
+                    'title' => ['text' => 'Meters']
                 ],
-                'options' => [
-                    'credits' => [
-                        'enabled' => false
-                    ],
-                    'chart' => [
-                        'plotBackgroundColor' => null,
-                        'plotBorderWidth' => null,
-                        'plotShadow' => false,
-                        'type' => 'pie'
-                    ],
-                    'title' => [
-                        'text' => 'Statistics'
-                    ],
-                    'tooltip' => [
-                        'valueSuffix' => ''
-                    ],
-                    'plotOptions' => [
-                        'pie' => [
-                            'allowPointSelect' => true,
-                            'cursor' => 'pointer',
-                            'dataLabels' => [
-                                'enabled' => true
-                            ],
-                            // 'format' => '<b>{point.name}</b>: {point.percentage:.1f} %'
-                            'showInLegend' => true
-                        ]
-                    ],
-                    'htmlOptions' => [
-                        'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
-                    ],
-                    'series' => [
-                        [
-                            'name' => 'Total Count',
-                            'colorByPoint' => true,
-                            'data' => [
-                                [
-                                    'name' => 'Reading',
-                                    'color' => '#0096ff',
-                                    'y' => $data,
-                                    'selected' => true
-                                ]
-                            ]
-                        ]
-                    ]
-                ]
-            ]);
-            $data = Charges::monthly();
-            echo Highcharts::widget([
-                'scripts' => [
-                    'highcharts-3d',
-                    'modules/exporting'
+                'yAxis' => [
+                    'title' => ['text' => 'Units Consumed'],
+                    'min' => 0
                 ],
-                'options' => [
-                    'credits' => [
-                        'enabled' => false
+                'legend' => [
+                    'align' => 'center',
+                    'verticalAlign' => 'bottom',
+                    'layout' => 'horizontal'
+                ],
+                'tooltip' => [
+                    'headerFormat' => '<b>{point.key}</b><br>',
+                    'pointFormat' => '{series.name}: {point.y} units'
+                ],
+                'series' => [
+                    [
+                        'name' => 'Previous Day',
+                        'color' => '#FF0000', // red
+                        'data' => array_values($dailyPrevious)
                     ],
-                    'chart' => [
-                        'plotBackgroundColor' => null,
-                        'plotBorderWidth' => null,
-                        'plotShadow' => false,
-                        'type' => 'pie'
-                    ],
-                    'title' => [
-                        'text' => 'Statistics'
-                    ],
-                    'tooltip' => [
-                        'valueSuffix' => ''
-                    ],
-                    'plotOptions' => [
-                        'pie' => [
-                            'allowPointSelect' => true,
-                            'cursor' => 'pointer',
-                            'dataLabels' => [
-                                'enabled' => true
-                            ],
-                            // 'format' => '<b>{point.name}</b>: {point.percentage:.1f} %'
-                            'showInLegend' => true
-                        ]
-                    ],
-                    'htmlOptions' => [
-                        'style' => 'min-width: 100%; height: 400px; margin: 0 auto'
-                    ],
-                    'series' => [
-                        [
-                            'name' => 'Total Count',
-                            'colorByPoint' => true,
-                            'data' => [
-                                [
-                                    'name' => 'Charges',
-                                    'color' => '#0096ff',
-                                    'y' => $data,
-                                    'selected' => true
-                                ]
-                            ]
-                        ]
+                    [
+                        'name' => 'Current Day',
+                        'color' => '#FFA500', // orange
+                        'data' => array_values($dailyCurrent)
                     ]
                 ]
-            ]);
-            ?>
-            </div>
-			</div>
-		</div>
-	</div>
+            ]
+        ]);?>
+    </div>
+
+    <!-- Monthly Consumption Trend -->
+    <div class="col-md-6">
+        <?= Highcharts::widget([
+            'options' => [
+                'credits' => ['enabled' => false],
+                'chart' => ['type' => 'line'],
+                'title' => ['text' => 'Monthly Consumption Trend'],
+                'xAxis' => [
+                    'categories' => array_map(fn($m) => $m->meter_number, $meters),
+                    'title' => ['text' => 'Meters']
+                ],
+                'yAxis' => [
+                    'title' => ['text' => 'Units Consumed'],
+                    'min' => 0
+                ],
+                'legend' => [
+                    'align' => 'center',
+                    'verticalAlign' => 'bottom',
+                    'layout' => 'horizontal'
+                ],
+                'tooltip' => [
+                    'headerFormat' => '<b>{point.key}</b><br>',
+                    'pointFormat' => '{series.name}: {point.y} units'
+                ],
+                'series' => [
+                    [
+                        'name' => 'Previous Month',
+                        'color' => '#FF0000', // red
+                        'data' => array_values($monthlyPrevious)
+                    ],
+                    [
+                        'name' => 'Current Month',
+                        'color' => '#FFA500', // orange
+                        'data' => array_values($monthlyCurrent)
+                    ]
+                ]
+            ]
+        ]);?>
+    </div>
+</div>
+
 	<div class="card">
 		<div class="card-body"></div>
 	</div>

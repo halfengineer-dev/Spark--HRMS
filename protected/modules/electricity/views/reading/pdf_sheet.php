@@ -1,57 +1,56 @@
 <?php
-use yii\helpers\Html;
-/** @var \app\modules\electricity\models\Meter $meter */
-/** @var \app\modules\electricity\models\Reading[] $readings */
-/** @var string $startDate */
-/** @var string $duration */
 ?>
+<div class="card">
+	<div class="card-body">
+		<div class="content-section">
 
-<div>
-    <h3 style="text-align:center; margin:0;"><strong><u>Electricity Reading Sheet</u></strong></h3>
+			<div>
+				<h4 class="text-center" style="text-align: center;">
+					<strong><u>Electricity Reading Sheet</u></strong>
+				</h4>
+			</div>
+			<div id="page">
+
+				<table align="center" width="100%" border="1" cellspacing="0"
+					cellpadding="5px" class="table-bordered">
+					<tr bgcolor="#ccc">
+						<td colspan="7" width="100%" style="text-align: center;"><b>Date : <?php
+
+    echo date('d F Y', strtotime($date)) . " ( " . date('l', strtotime($date)) . " )";
+    ?></b></td>
+					</tr>
+					<tr align="center">
+						<td class="subheading centertxt" width="10%">SR. No</td>
+						<td class="subheading centertxt" width="30%">Date</td>
+						<td class="subheading centertxt" width="25%">Time</td>
+						<td class="subheading centertxt" width="15%">Meter</td>
+						<td class="subheading centertxt" width="15%">Reading</td>
+						<td class="subheading centertxt" width="15%">Total Charges</td>
+						<td class="subheading centertxt" width="15%">Created on</td>
+					</tr>
+			<?php if (!empty($readings)): ?>
+                                        <?php foreach ($readings as $reading): ?>
+                                            <tr>
+						<td style="padding: 0.5rem"><?= $reading->id ?></td>
+						<td style="padding: 0.5rem"><?= $reading->date ?></td>
+						<td style="padding: 0.5rem"><?= $reading->time ?></td>
+						<td style="padding: 0.5rem"><?= $reading->meter->meter_number ?></td>
+						<td style="padding: 0.5rem"><?= $reading->value ?></td>
+						<td style="padding: 0.5rem"><?= $reading->value * $reading->getUnitRate() ?></td>
+						<td style="padding: 0.5rem"><?= $reading->created_on ?></td>
+					</tr>
+                                        <?php endforeach; ?>
+                                    <?php else: ?>
+                                        <tr>
+						<td colspan="7" class="text-center text-muted">No readings found
+							for this date</td>
+					</tr>
+                                    <?php endif; ?>
+		</table>
+
+			</div>
+
+		</div>
+	</div>
 </div>
-<br>
 
-<table align="center" width="100%" border="1" cellspacing="0" cellpadding="5">
-    <tr bgcolor="#ccc">
-        <td colspan="5" align="center">
-            <b>Meter Number: <?=Html::encode($meter->meter_number)?></b>
-        </td>
-    </tr>
-    <tr bgcolor="#ccc">
-        <td colspan="5" align="center">
-            <b>
-                <?php
-                if ($duration == '1') {
-                    echo date('d F Y', strtotime($startDate)) . " (" . date('l', strtotime($startDate)) . ")";
-                } else {
-                    echo date('d F Y', strtotime($startDate)) . " - " . date('d F Y');
-                }
-                ?>
-            </b>
-        </td>
-    </tr>
-    <tr style="background-color:#eee;" align="center">
-        <th>Date</th>
-        <th>Time</th>
-        <th>Reading</th>
-        <th>Remark</th>
-        <th>Signature</th>
-    </tr>
-
-        <?php
-
-        foreach ($readings as $reading) :
-            ?>
-            <tr align="center">
-                <td><?=Html::encode($reading->date ?? '')?></td>
-                <td><?=Html::encode($reading->time ?? '')?></td>
-                <td><?=Html::encode($reading->value ?? '')?></td>
-                <td><?=Html::encode($reading->remark ?? '')?></td>
-                <td></td>
-            </tr>
-        <?php
-        endforeach
-        ;
-        ?>
-
-</table>

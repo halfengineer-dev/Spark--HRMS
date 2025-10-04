@@ -20,17 +20,16 @@ $form = TActiveForm::begin([
     'id' => 'charges-form',
     'options' => [
         'class' => 'row'
-    ]
+    ],
+    'layout' => TActiveForm::LAYOUT_HORIZONTAL
 ]);
 echo $form->errorSummary($model);
 ?>
-             <div class="col-md-4">     <?php
+             <div class="col-md-12">     <?php
 
             echo $form->field($model, 'unit_rate')->textInput([
                 'maxlength' => 3
             ])?>
-                </div>
-	<div class="col-md-4">
                               <?php
 
                             echo $form->field($model, 'valid_from')->widget(yii\jui\DatePicker::class, [
@@ -59,25 +58,6 @@ echo $form->errorSummary($model);
                              * 'changeMonth' => true,'changeYear' => true ] ])
                              */
                             ?>
-      <div class="col-md-4">
-                        <?php
-
-                        if (User::isAdmin()) {
-                            ?>      <?php
-
-                            echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), [
-                                'prompt' => ''
-                            ])?>
-                            </div>
-      <?php
-                        }
-                        ?>        <div class="col-md-6">                 <?php
-
-                        // echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), [
-                        // 'prompt' => ''
-                        // ]) ?>
-                        </div>
-
                                 <?php
                                 echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
                                     'options' => [
@@ -89,11 +69,23 @@ echo $form->errorSummary($model);
                                     'rows' => 6
                                 ]);
                                 ?>
+                                                    <?php
 
-                  <div class="col-md-12 text-end">
+                                                    if (User::isAdmin()) {
+                                                        ?>      
+                            <?php
+
+                                                        echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), [
+                                                            'prompt' => ''
+                                                        ])?>
+<?php
+                                                    }
+                                                    ?>
+
+<div class="col-md-12 text-end">
       <?=Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'charges-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'])?>
    </div>
-   <?php
+<?php
 
 TActiveForm::end();
 ?>

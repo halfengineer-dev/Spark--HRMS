@@ -305,8 +305,14 @@ class Vehicle extends \app\components\TActiveRecord
                 [
                     'vehicle_no'
                 ],
-                'unique'
+                'unique',
+                'targetClass' => Vehicle::class,
+                'targetAttribute' => 'vehicle_no',
+                'when' => function ($model) {
+                    return $model->isNewRecord;
+                }
             ],
+
             [
                 [
                     'type_id'

@@ -54,17 +54,6 @@ class Reading extends \app\components\TActiveRecord
 
     public static function getMeterOptions()
     {
-        /*
-         * return [
-         * self:: METER_TYPE1 => "TYPE1",
-         *
-         * self:: METER_TYPE2 => "TYPE2",
-         *
-         * self:: METER_TYPE3 => "TYPE3",
-         *
-         *
-         * ];
-         */
         return self::listData(Meter::findActive()->all());
     }
 
@@ -425,6 +414,48 @@ class Reading extends \app\components\TActiveRecord
         ];
     }
 
+    public function checkGreater($attribute, $params)
+    {
+        $lastReading = self::find()->where([
+            'meter_id' => $this->meter_id
+        ])
+            ->orderBy([
+            'date' => SORT_DESC,
+            'time' => SORT_DESC
+        ])
+            ->one();
+
+        if ($lastReading && $this->$attribute <= $lastReading->value) {
+            $this->addError($attribute, 'The reading must be greater than the last reading (' . $lastReading->value . ').');
+        }
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getDailyUsage()
+    {
+        $previous = self::find()->where([
+            'meter_id' => $this->meter_id
+        ])
+            ->andWhere([
+            '<',
+            'id',
+            $this->id
+        ])
+            ->orderBy([
+            'id' => SORT_DESC
+        ])
+            ->one();
+
+        if ($previous) {
+            return $this->value - $previous->value;
+        }
+
+        return $this->value;
+    }
+
     /**
      *
      * @inheritdoc
@@ -494,53 +525,6 @@ class Reading extends \app\components\TActiveRecord
             'id'
         ];
         return $relations;
-    }
-
-    public function previous()
-    {
-        // Return null if meter_id or id is not set
-        if (! $this->meter_id || ! $this->id) {
-            return null;
-        }
-
-        return self::find()->where([
-            'meter_id' => $this->meter_id
-        ])
-            ->
-        // same meter
-        andWhere([
-            '<',
-            'id',
-            $this->id
-        ])
-            ->
-        // only earlier readings
-        orderBy([
-            'id' => SORT_DESC
-        ])
-            ->
-        // latest of earlier readings
-        one(); // fetch single record
-    }
-
-    public function diffPrevious()
-    {
-        $previousReading = $this->previous();
-
-        if ($previousReading) {
-            return $this->value - $previousReading->value;
-        }
-
-        return null; // No previous reading found
-    }
-
-    public function checkGreater($attribute, $params)
-    {
-        $previousReading = $this->previous();
-
-        if ($previousReading && $this->value <= $previousReading->value) {
-            $this->addError($attribute, 'The value must be greater than the previous reading.');
-        }
     }
 
     public function beforeDelete()

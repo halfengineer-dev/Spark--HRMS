@@ -39,13 +39,6 @@ if (! empty($menu))
             ],
             'title',
             'vehicle_no',
-            [
-                'attribute' => 'company_id',
-                'filter' => isset($searchModel) ? $searchModel->getCompanyOptions() : null,
-                'value' => function ($data) {
-                    return $data->getCompany();
-                }
-            ],
             /* 'description:html',*/
             [
                 'attribute' => 'type_id',

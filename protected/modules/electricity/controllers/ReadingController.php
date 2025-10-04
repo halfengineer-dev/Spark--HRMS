@@ -18,19 +18,19 @@
  */
 namespace app\modules\electricity\controllers;
 
-use Yii;
-use app\modules\electricity\models\Reading;
-use app\modules\electricity\models\search\Reading as ReadingSearch;
+use app\components\TActiveForm;
 use app\components\TController;
-use yii\web\NotFoundHttpException;
+use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\models\User;
-use yii\web\HttpException;
-use app\components\TActiveForm;
 use app\modules\electricity\models\Meter;
-use app\components\TPdfWriter;
-use Mpdf\Mpdf;
+use app\modules\electricity\models\Reading;
+use app\modules\electricity\models\search\Reading as ReadingSearch;
+use Yii;
+use yii\data\ArrayDataProvider;
+use yii\web\HttpException;
+use yii\web\NotFoundHttpException;
 
 /**
  * ReadingController implements the CRUD actions for Reading model.
@@ -82,58 +82,14 @@ class ReadingController extends TController
      *
      * @return mixed
      */
-    public function actionIndex($duration = 1, $unit_rate = 1)
+    public function actionIndex()
     {
         $searchModel = new ReadingSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $query = $dataProvider->query;
-
-        $today = date('Y-m-d');
-
-        switch ($duration) {
-            case '1':
-
-                $query->andWhere([
-                    'DATE(date)' => $today
-                ]);
-                break;
-
-            case '30':
-                $startDate = date('Y-m-d', strtotime('-30 days'));
-                $query->andWhere([
-                    '>=',
-                    'date',
-                    $startDate
-                ]);
-                break;
-
-            case '365':
-
-                $startDate = date('Y-m-d', strtotime('-365 days'));
-                $query->andWhere([
-                    '>=',
-                    'date',
-                    $startDate
-                ]);
-                break;
-
-            default:
-                $query->andWhere([
-                    'DATE(date)' => $today
-                ]);
-                break;
-        }
-
-        $totalReadings = $query->sum('value');
-        $totalCharges = $totalReadings * $unit_rate;
-
+        $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-            'duration' => $duration,
-            'totalReadings' => $totalReadings,
-            'totalCharges' => $totalCharges,
-            'unit_rate' => $unit_rate
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -158,7 +114,7 @@ class ReadingController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id = null)
     {
         $model = new Reading();
         $model->loadDefaultValues();
@@ -222,126 +178,90 @@ class ReadingController extends TController
      * @param integer $id
      * @return mixed
      */
-    public function actionDownloadPdf($meter_id, $duration = '1')
+    public function actionDownloadPdf($date)
     {
-        $meter = Meter::findOne($meter_id);
-        if (! $meter) {
-            throw new \yii\web\NotFoundHttpException("Meter not found.");
-        }
-
-        $query = Reading::find()->where([
-            'meter_id' => $meter_id
-        ]);
-
-        $today = date('Y-m-d');
-        $startDate = $today;
-
-        switch ($duration) {
-            case '1':
-                $query->andWhere([
-                    'DATE(date)' => $startDate
-                ]);
-                break;
-            case '30':
-                $startDate = date('Y-m-d', strtotime('-30 days'));
-                $query->andWhere([
-                    '>=',
-                    'date',
-                    $startDate
-                ]);
-                break;
-            case '365':
-                $startDate = date('Y-m-d', strtotime('-365 days'));
-                $query->andWhere([
-                    '>=',
-                    'date',
-                    $startDate
-                ]);
-                break;
-        }
-
-        $readings = $query->orderBy([
-            'date' => SORT_ASC,
-            'time' => SORT_ASC
+        $readings = Reading::findActive()->andWhere([
+            'date' => $date
         ])->all();
-
-        $html = $this->renderPartial('pdf_sheet', [
-            'meter' => $meter,
-            'readings' => $readings,
-            'startDate' => $startDate,
-            'duration' => $duration
-        ]);
-
-        $mpdf = new Mpdf([
-            'orientation' => 'L'
-        ]);
-        $mpdf->SetFooter('Page {PAGENO}');
-        $mpdf->WriteHTML($html);
-
-        $filename = 'Electricity-Sheet-' . $meter->meter_number . '-' . $duration . '-days.pdf';
-        return $mpdf->Output($filename, 'D');
+        $mpdf = new TPdfWriter();
+        $mpdf->setFooter('Page {PAGENO}');
+        $mpdf->WriteHTML($this->renderPartial('pdf_sheet', [
+            'date' => $date,
+            'readings' => $readings
+        ]));
+        $filename = 'Reading Sheet' . date('Y-m-d') . '.pdf';
+        $mpdf->Output($filename, 'D');
+        exit();
     }
 
-    public function actionSheet($meter_id, $duration = '1')
+    public function actionExport($meter_id = null, $date = null)
     {
-        $model = new Reading();
-        $get = Yii::$app->request->get();
-
-        if ($model->load($get)) {
-            $meter_id = $model->meter_id;
-            $duration = $model->duration ?? $duration;
+        if ($date == null) {
+            $date = date('Y-m', strtotime("last month"));
         }
 
-        $meter = Meter::findOne($meter_id);
-
-        $query = Reading::find()->where([
+        $result = [];
+        $data = [];
+        $meter = Reading::findActive()->andWhere([
+            'DATE_FORMAT(date, "%Y-%m")' => $date
+        ])->andFilterWhere([
             'meter_id' => $meter_id
         ]);
 
-        $startDate = date('Y-m-d');
-
-        switch ($duration) {
-            case '1': // Daily
-
-                $query->andWhere([
-                    'DATE(date)' => $startDate
-                ]);
-                break;
-
-            case '30': // Last 30 days
-                $startDate = date('Y-m-d', strtotime('-30 days'));
-                $query->andWhere([
-                    '>=',
-                    'date',
-                    $startDate
-                ]);
-                break;
-
-            case '365': // Last 365 days
-                $startDate = date('Y-m-d', strtotime('-365 days'));
-                $query->andWhere([
-                    '>=',
-                    'date',
-                    $startDate
-                ]);
-                break;
-
-            default: // fallback daily
-                $query->andWhere([
-                    'DATE(date)' => $startDate
-                ]);
-                break;
+        if ($meter->count() < 1) {
+            \Yii::$app->session->setFlash('warning', 'No data found');
+            return $this->redirect(\Yii::$app->request->referrer);
         }
-        $endDate = ($duration == '1') ? $startDate : date('Y-m-d');
-        $readings = $query->orderBy('id ASC')->all();
+
+        foreach ($meter->each() as $reading) {
+            $result['date'] = $reading->date != null ? $reading->date : "";
+            $result['time'] = $reading->time != null ? $reading->time : "";
+            $result['meter'] = $reading->meter->meter_number != null ? $reading->meter->meter_number : "";
+            $result['readings'] = $reading->value != null ? $reading->value : "";
+            $result['charges'] = $reading->value * $reading->getUnitRate() != null ? $reading->value * $reading->getUnitRate() : "";
+            $result['created_on'] = $reading->created_on != null ? $reading->created_on : "";
+            $data[] = $result;
+        }
+        $dataProvider = new ArrayDataProvider([
+            'allModels' => $data
+        ]);
+
+        return $this->render('export', [
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionSheet($date = null)
+    {
+        $model = new Reading();
+        if ($date === null) {
+            $date = date('Y-m-d');
+        }
+        $model->date = $date;
+
+        $get = \Yii::$app->request->get();
+
+        if (\Yii::$app->request->isAjax && $model->load($get)) {
+            \Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+
+        if ($model->load($get)) {
+            $date = $model->date;
+        }
+
+        $readings = Reading::findActive()->andWhere([
+            'date' => $date
+        ])
+            ->orderBy([
+            'time' => SORT_ASC
+        ])
+            ->all();
 
         return $this->render('electricity-sheet', [
-            'readings' => $readings,
-            'meter' => $meter,
-            'duration' => $duration,
-            'startDate' => $startDate,
-            'endDate' => $endDate,
-            'model' => $model
+            'date' => $date,
+            'model' => $model,
+            'readings' => $readings
         ]);
     }
 
@@ -398,6 +318,20 @@ class ReadingController extends TController
         }
         return $this->render('delete', [
             'model' => $model
+        ]);
+    }
+
+    public function actionExportMonthlyReport()
+    {
+        $model = new Reading();
+        $meter_id = null;
+        $get = Yii::$app->request->get();
+        if ($model->load($get)) {
+            $meter_id = $model->meter_id;
+        }
+        return $this->render('export-monthly-report', [
+            'model' => $model,
+            'meter_id' => $meter_id
         ]);
     }
 
@@ -462,6 +396,21 @@ class ReadingController extends TController
                 break;
             case 'index':
                 {
+                    $this->menu['reading'] = [
+                        'label' => '<span class="glyphicon glyphicon-download">Today Sheet</span>',
+                        'title' => Yii::t('app', 'Reading'),
+                        'url' => [
+                            'sheet'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+                    $this->menu['export'] = array(
+                        'label' => '<span class="glyphicon glyphicon-file">Export Monthly Sheet</span>',
+                        'title' => Yii::t('app', 'Export'),
+                        'url' => [
+                            'export-monthly-report'
+                        ]
+                    );
                     $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
@@ -532,16 +481,6 @@ class ReadingController extends TController
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
                             'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
-                        ];
-                        $this->menu['electricity'] = [
-                            'label' => '<span class="glyphicon glyphicon-download">ElectricitySheet</span>',
-                            'title' => Yii::t('app', 'Electricity'),
-                            'url' => [
-                                'sheet',
-                                'meter_id' => $model->meter_id
-                            ]
-
                             // 'visible' => User::isAdmin ()
                         ];
                     }

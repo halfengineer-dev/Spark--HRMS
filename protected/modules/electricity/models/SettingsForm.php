@@ -27,7 +27,7 @@ use app\modules\settings\models\SettingsFormCommon;
 class SettingsForm extends SettingsFormCommon
 {
 
-    public $daily_limit;
+    public $daily_limit = 0;
 
     /**
      * Auto approve status if code is merged

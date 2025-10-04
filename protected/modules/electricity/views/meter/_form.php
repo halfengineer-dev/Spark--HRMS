@@ -1,7 +1,7 @@
 <?php
-use yii\helpers\Html;
 use app\components\TActiveForm;
 use app\models\User;
+use yii\helpers\Html;
 /* @var $this yii\web\View */
 /* @var $model app\modules\electricity\models\Meter */
 /* @var $form yii\widgets\ActiveForm */
@@ -20,11 +20,12 @@ $form = TActiveForm::begin([
     'id' => 'meter-form',
     'options' => [
         'class' => 'row'
-    ]
+    ],
+    'layout' => TActiveForm::LAYOUT_HORIZONTAL
 ]);
 echo $form->errorSummary($model);
 ?>
-	<div class="col-md-6">
+<div class="col-md-12">
                   <?php
 
                 echo $form->field($model, 'title')->textInput([
@@ -51,8 +52,6 @@ echo $form->errorSummary($model);
                             echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), [
                                 'prompt' => ''
                             ])?>
-                                 </div>
-	<div class="col-md-6">
                               <?php
                             echo $form->field($model, 'description')->widget(app\components\TRichTextEditor::className(), [
                                 'options' => [
@@ -64,9 +63,7 @@ echo $form->errorSummary($model);
                                 'rows' => 6
                             ]);
                             ?>
-
-
-                        </div>
+                            </div>
 	<div class="col-md-12 text-end">
       <?=Html::submitButton($model->isNewRecord ? Yii::t('app', 'Save') : Yii::t('app', 'Update'), ['id' => 'meter-form-submit','class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'])?>
    </div>
