@@ -191,7 +191,7 @@ trait SidebarMenu
 
         $nav_left['reports'] = self::addMenu(Yii::t('app', 'Reports'), '#', 'table ', (User::hasRankGreaterThan(5000)), [
             self::addMenu(Yii::t('app', 'Projects Report'), '#', 'th', User::hasRankGreaterThan(9000), [
-                self::addMenu(Yii::t('app', 'Home'), '//pms/report', 'file', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Active Reports'), '//pms/report', 'file', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Projects'), '//pms/report/project', 'file', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Hold Report'), '//pms/report/hold', 'book', User::hasRankGreaterThan(9000)),
                 self::addMenu(Yii::t('app', 'Inhouse Report'), '//pms/report/' . Client::INHOUSE, 'table', User::hasRankGreaterThan(9000)),
