@@ -42,11 +42,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'title',
                 'vehicle_no',
                 [
-                    'attribute' => 'company_id',
-                    'format' => 'raw',
-                    'value' => $model->getCompany()
-                ],
-                [
                     'attribute' => 'type_id',
                     'value' => $model->getType()
                 ],

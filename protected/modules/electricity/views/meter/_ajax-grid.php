@@ -1,8 +1,8 @@
 <?php
 use app\components\grid\TActionColumn;
 use app\components\grid\TGridView;
+use app\modules\comment\models\Comment;
 use yii\helpers\Html;
-use yii\grid\GridView;
 use yii\widgets\Pjax;
 /**
  *
@@ -65,14 +65,14 @@ Pjax::begin([
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-	/* [
-        'attribute' => 'comment',
-        'label' => 'Comment',
-        'format' => 'raw',
-        'value' => function ($data) {
-            return Comment::getLastComment($data);
-        }
-    ],*/
+            [
+                'attribute' => 'comment',
+                'label' => 'Comment',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return Comment::getLastComment($data);
+                }
+            ],
 
             [
                 'class' => TActionColumn::class,

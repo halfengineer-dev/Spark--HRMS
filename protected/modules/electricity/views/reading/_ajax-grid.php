@@ -38,7 +38,6 @@ Pjax::begin([
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
             'id',
-            'value',
             'date:date',
             'time:time',
             [
@@ -59,6 +58,22 @@ Pjax::begin([
             ],
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => '<a>Reading</a>',
+                'filter' => false,
+                'value' => function ($data) {
+                    return $data->getDailyUsage();
+                }
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => '<a>Total Charges</a>',
+                'filter' => false,
+                'value' => function ($data) {
+                    return $data->value * $data->getUnitRate();
+                }
+            ],
             'created_on:datetime',
             /* 'updated_on:datetime',*/
             [

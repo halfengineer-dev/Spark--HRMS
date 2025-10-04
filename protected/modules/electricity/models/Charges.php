@@ -183,8 +183,11 @@ class Charges extends \app\components\TActiveRecord
                 [
                     'unit_rate'
                 ],
-                'number'
+                'match',
+                'pattern' => '/^\d{1}(\.\d{1,2})?$/',
+                'message' => 'Unit rate must have max 1 digit before decimal and up to 1 after decimal.'
             ],
+
             [
                 [
                     'valid_from',

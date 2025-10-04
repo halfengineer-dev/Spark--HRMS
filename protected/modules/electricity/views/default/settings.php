@@ -23,11 +23,7 @@ $form = TActiveForm::begin([
     'enableClientValidation' => false
 ]);
 
-echo $form->field($model, 'daily_limit')->textInput([
-    'type' => 'number',
-    'maxlength' => true,
-    'onchange' => 'this.form.submit()'
-]);
+echo $model->getFormField($form, 'daily_limit', 'text');
 // echo $model->getFormField($form, 'allowExtendTaskEndDate');
 // echo $model->getFormField($form, 'autoApproveStatusIfMerged');
 TActiveForm::end();
