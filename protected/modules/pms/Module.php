@@ -7,13 +7,12 @@ namespace app\modules\pms;
 
 use app\components\TController;
 use app\components\TModule;
+use app\models\User;
 use app\modules\helpdesk\models\search\Timer;
-use app\modules\pms\assets\PmsAsset;
 use app\modules\pms\models\Project;
+use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
 use app\modules\pms\models\Team;
-use app\models\User;
-use app\modules\pms\models\ProjectStatus;
 
 /**
  * pms module definition class
