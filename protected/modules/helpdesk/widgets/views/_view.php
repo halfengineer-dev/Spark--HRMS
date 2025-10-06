@@ -1,8 +1,13 @@
 <?php
+use app\modules\helpdesk\assets\HelpdeskAsset;
 use app\modules\helpdesk\models\Timer;
 use yii\helpers\Url;
 ?>
-<?php $timer_state = $model->activeTimer; ?>
+<?php 
+HelpdeskAsset::register(\Yii::$app->getView());
+$timer_state = $model->activeTimer;
+
+?>
 
 	<div class="input-group">
 		<input type="text" placeholder="00:00:00" class="timer"

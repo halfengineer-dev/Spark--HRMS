@@ -25,9 +25,9 @@ class Module extends TModule
     {
         parent::init();
 
-        if (\Yii::$app instanceof \yii\web\Application) {
-            HelpdeskAsset::register(\Yii::$app->getView());
-        }
+//         if (\Yii::$app instanceof \yii\web\Application) {
+//             HelpdeskAsset::register(\Yii::$app->getView());
+//         }
         // custom initialization code goes here
     }
 

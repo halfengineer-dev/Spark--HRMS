@@ -23,6 +23,7 @@ class TimerWidget extends TBaseWidget
     // TODO:create widget according to workflow widget
     public function run()
     {
+
         if (! \Yii::$app->user->isGuest) {
             $timers = Timer::find()->where([
                 'helpdesk_id' => $this->model_id
