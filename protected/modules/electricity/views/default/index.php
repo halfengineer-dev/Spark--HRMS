@@ -20,6 +20,13 @@ use app\modules\electricity\models\Meter;
 
                 'header' => 'Meters'
             ],
+            [
+                'url' => Url::toRoute([
+                    '/electricity/reading/index'
+                ]),
+                'data' => Reading::getUnits(),
+                'header' => 'Today Reading'
+            ],
 
             [
                 'url' => Url::toRoute([
@@ -28,13 +35,7 @@ use app\modules\electricity\models\Meter;
                 'data' => Reading::getUnitRate(),
                 'header' => 'Charges'
             ],
-            [
-                'url' => Url::toRoute([
-                    '/electricity/reading/index'
-                ]),
-                'data' => Reading::getUnits(),
-                'header' => 'Today Reading'
-            ],
+         
 
             [
                 'url' => Url::toRoute([
