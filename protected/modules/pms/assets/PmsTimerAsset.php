@@ -14,7 +14,7 @@ use yii\web\AssetBundle;
  * @author Vladimir Kuprienko <vldmr.kuprienko@gmail.com>
  * @since 1.0
  */
-class PmsAsset extends AssetBundle
+class PmsTimerAsset extends AssetBundle
 {
 
     /**

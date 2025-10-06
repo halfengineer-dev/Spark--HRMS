@@ -28,10 +28,7 @@ class Module extends TModule
     public function init()
     {
         parent::init();
-        if (\Yii::$app instanceof \yii\web\Application) {
 
-            PmsAsset::register(\Yii::$app->getView());
-        }
         // custom initialization code goes here
     }
 

@@ -1,9 +1,10 @@
 <?php
+use app\modules\pms\assets\PmsTimerAsset;
 use app\modules\pms\models\Timer;
 use yii\helpers\Url;
 ?>
 <?php
-
+PmsTimerAsset::register(\Yii::$app->getView());
 $timer_state = $model->activeTimer;
 if (str_contains($model->title, '"')) {
     $str = "'" . '"' . "'";
