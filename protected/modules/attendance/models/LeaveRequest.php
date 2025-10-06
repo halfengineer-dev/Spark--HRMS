@@ -227,8 +227,7 @@ class LeaveRequest extends \app\components\TActiveRecord
                 [
                     'start_date'
                 ],
-                'leaveValidate',
-                'on' => 'add'
+                'validateLeave'
             ],
 
             [
@@ -548,6 +547,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (\Yii::$app instanceof \yii\console\Application) {
             return true;
         }
+
         $start_date = explode(',', $this->start_date);
         if (strtotime($start_date[0]) < strtotime(date('Y-m-d')) && ! User::isAdmin()) {
             \Yii::$app->session->setFlash('info', 'You are not allowed to update leave after date is passed.');
@@ -800,6 +800,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         $count = count($dates);
         $past_leaves_dates = [];
         foreach ($dates as $key => $value) {
+
             $leave = self::find()->where([
                 'created_by_id' => \Yii::$app->user->id
             ])->andWhere([
@@ -828,37 +829,6 @@ class LeaveRequest extends \app\components\TActiveRecord
                 if ($this->is_halfday == 1 || $this->is_shortleave == 1) {
                     $this->addError($attribute, $this->getAttributeLabel(" Please apply separately for separate days in case of halfday."));
                     $valid = false;
-                }
-            }
-        }
-        return $valid;
-    }
-
-    public function leaveValidate($attribute, $params)
-    {
-        $valid = true;
-        $dates = explode(',', $this->start_date);
-        foreach ($dates as $date) {
-            $query = self::find()->where([
-                'like',
-                'start_date',
-                $date
-            ])
-                ->andWhere([
-                'created_by_id' => $this->created_by_id
-            ])
-                ->andWhere([
-                'in',
-                'state_id',
-                [
-                    self::STATE_PENDING,
-                    self::STATE_APPROVED
-                ]
-            ]);
-            foreach ($query->each() as $leave) {
-                if ($leave) {
-                    $this->addError($attribute, "Leave already applied for date '" . $date . "' cannot apply for same date again.");
-                    return false;
                 }
             }
         }

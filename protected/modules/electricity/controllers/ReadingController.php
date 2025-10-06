@@ -50,8 +50,7 @@ class ReadingController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete',
-                            'sheet'
+                            'delete'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -65,11 +64,14 @@ class ReadingController extends TController
                             'view',
                             'update',
                             'clone',
-                            'ajax'
+                            'ajax',
+                            'sheet'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=9000'
+                        'groups' => [
+                            'Directors',
+                            'HR',
+                            'Finance'
                         ]
                     ]
                 ]

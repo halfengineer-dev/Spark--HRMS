@@ -64,8 +64,10 @@ class MeterController extends TController
                             'ajax'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=9000'
+                        'groups' => [
+                            'Directors',
+                            'HR',
+                            'Finance'
                         ]
                     ]
                 ]
