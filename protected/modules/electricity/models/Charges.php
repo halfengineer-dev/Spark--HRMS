@@ -408,7 +408,7 @@ class Charges extends \app\components\TActiveRecord
 
     public function isEditAllowed()
     {
-        if (User::isAdmin()) {
+        if (User::hasDepartment('HR') || User::hasDepartment('Finance')) {
             return true;
         }
         if ($this->hasAttribute('created_by_id') && $this->created_by_id == Yii::$app->user->id) {

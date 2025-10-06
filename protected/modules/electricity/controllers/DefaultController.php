@@ -46,8 +46,10 @@ class DefaultController extends TController
                             'settings'
                         ],
                         'allow' => true,
-                        'ranks' => [
-                            '>=9000'
+                        'groups' => [
+                            'Directors',
+                            'HR',
+                            'Finance'
                         ]
                     ]
                 ]
