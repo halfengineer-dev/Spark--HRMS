@@ -313,10 +313,12 @@ trait SidebarMenu
                     self::addMenu(Yii::t('app', 'Holidays'), '//attendance/holiday', 'calendar-minus', User::hasDepartment("HR")),
                     self::addMenu(Yii::t('app', 'Records'), '//attendance/record', 'file', User::hasDepartment("HR")),
                     self::addMenu(\Yii::t('app', 'Machines'), '//attendance/machine', 'industry', User::isAdmin()),
-                    self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-minus', User::hasDepartment("HR")),
-                    self::addMenu(\Yii::t('app', 'Absent Reports'), '//attendance/record/absent-report', 'bars', User::hasDepartment("HR")),
-                    self::addMenu(\Yii::t('app', 'Attendance Report'), '//attendance/record/attendance-report', 'bars', User::hasDepartment("HR")),
-                    self::addMenu(\Yii::t('app', 'Updation Reports'), '//attendance/record/updation-report', 'list-ul', User::hasDepartment("HR")),
+                    self::addMenu(Yii::t('app', 'Reports'), '#', 'money-bill', User::isAdmin() || User::hasDepartment("Finance"), [
+                        self::addMenu(Yii::t('app', 'Leave Requests'), '//attendance/leave-request', 'calendar-minus', User::hasDepartment("HR")),
+                        self::addMenu(\Yii::t('app', 'Absent Reports'), '//attendance/record/absent-report', 'bars', User::hasDepartment("HR")),
+                        self::addMenu(\Yii::t('app', 'Attendance Report'), '//attendance/record/attendance-report', 'bars', User::hasDepartment("HR")),
+                        self::addMenu(\Yii::t('app', 'Updation Reports'), '//attendance/record/updation-report', 'list-ul', User::hasDepartment("HR"))
+                    ]),
                     self::addMenu(\Yii::t('app', 'Calendar'), '//attendance/calendar', 'calendar-times', User::hasDepartment("HR")),
                     self::addMenu(Yii::t('app', 'Settings'), '//attendance/default/settings', 'cog', ! User::isGuest())
                 ]),
@@ -358,17 +360,18 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Home'), '//finance', 'home', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Bank Summary'), '//finance/bank-summary', 'bank', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'columns', User::hasDepartment("Finance")),
-                self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'money-bill', User::hasDepartment("Finance")),
 
                 self::addMenu(Yii::t('app', 'Currencies'), '//finance/currency', 'money-bill', User::isAdmin()),
-                self::addMenu(Yii::t('app', 'Forexes'), '//finance/forex', 'money-bill', User::hasDepartment("Finance")),
-                self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money-bill', User::isAdmin() || User::hasDepartment("Finance")),
-                self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building', User::hasDepartment("Finance")),
-
+                self::addMenu(Yii::t('app', 'Income'), '#', 'money-bill', User::isAdmin() || User::hasDepartment("Finance"), [
+                    self::addMenu(Yii::t('app', 'Income'), '//finance/income', 'money-bill', User::hasDepartment("Finance")),
+                    self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money-bill', User::hasDepartment("Finance")),
+                    self::addMenu(Yii::t('app', 'Forexes'), '//finance/forex', 'money-bill', User::hasDepartment("Finance"))
+                ]),
                 self::addMenu(Yii::t('app', 'Expenses'), '#', 'money-bill', User::isAdmin() || User::hasDepartment("Finance"), [
                     self::addMenu(Yii::t('app', 'Home'), '//finance/expense', 'life-ring', User::hasDepartment("Finance")),
                     self::addMenu(Yii::t('app', 'Expenses Report'), '//finance/report', 'money-bill', User::isAdmin()),
-                    self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money-bill', User::hasDepartment("Finance"))
+                    self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money-bill', User::isAdmin() || User::hasDepartment("Finance")),
+                    self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building', User::hasDepartment("Finance"))
                 ]),
 
                 self::addMenu(Yii::t('app', 'Inventory'), '#', 'list-alt', User::isAdmin() || User::hasDepartment("Finance"), [
