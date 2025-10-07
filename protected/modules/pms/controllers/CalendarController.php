@@ -860,6 +860,109 @@ class CalendarController extends TController
             $events[] = $event;
         }
 
+        // ---------------------------------
+        // TEAM ATTENDANCE + LEAVE EVENTS
+        // ---------------------------------
+        $teamUserIds = [];
+        if ($id) {
+            $project = Project::findOne($id);
+            if ($project) {
+                $teamUserIds = array_column($project->getTeamListQuery()
+                    ->select('u.id')
+                    ->asArray()
+                    ->all(), 'id');
+            }
+        }
+
+        // --- Attendance (Record) ---
+        $recordsQuery = Record::find()->alias('r')
+            ->joinWith('user as u')
+            ->where([
+            'in',
+            'r.state_id',
+            [
+                Record::STATE_ABSENT,
+                Record::STATE_LEAVE
+            ]
+        ])
+            ->andWhere([
+            'not in',
+            'u.state_id',
+            [
+                User::STATE_BANNED
+            ]
+        ])
+            ->andWhere([
+            'like',
+            'DATE(day)',
+            $y
+        ]);
+
+        if (! empty($teamUserIds)) {
+            $recordsQuery->andWhere([
+                'in',
+                'r.user_id',
+                $teamUserIds
+            ]);
+        }
+
+        foreach ($recordsQuery->each() as $record) {
+            $event = new Event();
+            $event->id = $record->id;
+            $event->title = $record->user->full_name . '[' . $record->user->department . ']';
+            $event->url = $record->url;
+            $event->start = $record->day;
+            $event->backgroundColor = ($record->state_id == Record::STATE_ABSENT) ? '#e55957' : '#1fae66';
+            $events[] = $event;
+        }
+
+        // --- Leave Requests ---
+        $lastmonth = date('Y-m-01', strtotime('-1 month'));
+        $leaves = LeaveRequest::find()->where([
+            '>=',
+            'DATE(created_on)',
+            $lastmonth
+        ]);
+        if (! empty($teamUserIds)) {
+            $leaves->andWhere([
+                'in',
+                'created_by_id',
+                $teamUserIds
+            ]);
+        }
+
+        foreach ($leaves->each() as $leave) {
+            $leavedays = explode(',', $leave->start_date);
+            foreach ($leavedays as $leaveday) {
+                if (Record::find()->where([
+                    'day' => $leaveday,
+                    'user_id' => $leave->created_by_id
+                ])->exists()) {
+                    continue;
+                }
+                $color = '#ccc';
+                $state = 'Pending';
+                if ($leave->state_id == LeaveRequest::STATE_APPROVED) {
+                    $color = '#1fae66';
+                    $state = 'Approved';
+                } elseif ($leave->state_id == LeaveRequest::STATE_REJECTED) {
+                    $color = '#e55957';
+                    $state = 'Rejected';
+                } elseif ($leave->state_id == LeaveRequest::STATE_CANCELLED) {
+                    $color = '#ccc';
+                    $state = 'Cancelled';
+                }
+
+                $event = new Event();
+                $event->id = $leave->id;
+                $event->title = $leave->createdBy->full_name . '[ Leave ' . $state . ']';
+                $event->url = $leave->url;
+                $event->start = $leaveday;
+                $event->backgroundColor = $color;
+                $events[] = $event;
+            }
+        }
+
         // --- Milestone Events ---
         $milestoneQuery = Milestone::find()->where([
             'in',

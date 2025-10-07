@@ -61,18 +61,39 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<h6 class="mb-0 me-5">
 				<span class="text-danger "> Sick days : </span> <small><?= Record::getMonthSickData($model->created_by_id,$model->created_on)  ?></small>
 			</h6>
-			
+
 		</div>
 	</div>
 <?php }?>
 	<div class="card">
 		<div class="card-body">
 			<div class="row">
-
-
-
 				<div class="col-md-6">
-					<div class="card-header">
+					  <?php
+
+    echo \app\components\TDetailView::widget([
+        'id' => 'leave-request-detail-view',
+        'model' => $model,
+        'attributes' => [
+            'id',
+            'start_date:html',
+                            /* 'end_date:datetime', */
+                            'is_halfday:boolean',
+                            /* 'is_shortleave:boolean', */
+                            [
+                'attribute' => 'type_id',
+                'value' => $model->getType()
+            ],
+                            /*'description:html',*/
+                            'created_on:datetime',
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ]
+        ]
+    ])?>
+    <div class="card-header">
 						<h4>Description :</h4>
 					</div>
 					<div class="card-body">
@@ -82,32 +103,11 @@ $this->params['breadcrumbs'][] = (string) $model;
 					</div>
 				</div>
 
-				<div class="col-md-6">  
-    <?php
-
-    echo \app\components\TDetailView::widget([
-        'id' => 'leave-request-detail-view',
-        'model' => $model,
-        'attributes' => [
-            'id',
-            'start_date:html',
-            /* 'end_date:datetime', */
-            'is_halfday:boolean',
-            /* 'is_shortleave:boolean', */
-            [
-                'attribute' => 'type_id',
-                'value' => $model->getType()
-            ],
-            /*'description:html',*/
-            'created_on:datetime',
-            [
-                'attribute' => 'created_by_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('created_by_id')
-            ]
-        ]
-    ])?>
-</div>
+				<div class="col-md-6">
+					<iframe src="<?= Url::to(['/pms/calendar/index']) ?>"
+						style="width: 100%; height: 600px; border: none;"
+						title="Calendar View"> </iframe>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -133,6 +133,9 @@ $this->params['breadcrumbs'][] = (string) $model;
 <?php
 
         $this->context->startPanel();
+        $this->context->addPanelUrl('todo', Url::toRoute([
+            '/pms/team/my-todo'
+        ]));
         $this->context->addPanelUrl('Leaves - Last 30 days', Url::toRoute([
             'leave-request/monthwise-leave',
             'id' => $model->id,
