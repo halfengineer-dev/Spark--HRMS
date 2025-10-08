@@ -55,7 +55,9 @@ class File
             ],
             [
                 'actions' => [
-                    'image'
+                    'image',
+                    'upload',
+                    'upload-image'
                 ],
                 'allow' => true,
                 'roles' => [
