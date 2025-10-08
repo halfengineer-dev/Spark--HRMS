@@ -449,11 +449,11 @@ class Reading extends \app\components\TActiveRecord
         ])
             ->one();
 
-        if ($previous) {
-            return $this->value - $previous->value;
-        }
-
-        return $this->value;
+            if ($previous) {
+                return $this->value - $previous->value;
+            }
+    
+            return 0;
     }
 
     /**

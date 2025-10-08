@@ -27,7 +27,6 @@ use Yii;
 use yii2fullcalendar\models\Event;
 use yii\helpers\Url;
 use yii\web\HttpException;
-use yii\web\NotFoundHttpException;
 
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
@@ -210,6 +209,25 @@ class CalendarController extends TController
             $event->backgroundColor = RandomColor::fromText($model);
             $events[] = $event;
         }
+        $startDate = date('Y-m-01', strtotime($y));
+        $endDate = date('Y-m-t', strtotime($y));
+
+        $period = new \DatePeriod(new \DateTime($startDate), new \DateInterval('P1D'), (new \DateTime($endDate))->modify('+1 day'));
+
+        foreach ($period as $date) {
+            $dayOfWeek = $date->format('N'); // 6 = Saturday, 7 = Sunday
+            if ($dayOfWeek == 6 || $dayOfWeek == 7) {
+                $event = new Event();
+                $event->id = 'weekend-' . $date->format('Ymd');
+                $event->title = 'Weekly Off';
+                $event->url = '#';
+                $event->start = $date->format('Y-m-d');
+                $event->backgroundColor = '#e55957';
+                $event->borderColor = '#e55957';
+                $events[] = $event;
+            }
+        }
+
         $this->updateItems($y);
         return $this->render('holiday_calendar', [
             'events' => $events,
