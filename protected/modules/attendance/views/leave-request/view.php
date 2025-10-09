@@ -133,7 +133,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             '/pms/team/todo',
             'user' => $model->created_by_id
         ]));
-        $this->context->addPanelUrl('todo', Url::toRoute([
+        $this->context->addPanelUrl('Team Calendar', Url::toRoute([
             '/pms/calendar/my',
             'user' => $model->created_by_id
         ]));
