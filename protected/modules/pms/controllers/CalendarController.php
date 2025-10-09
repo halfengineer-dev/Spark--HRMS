@@ -342,11 +342,16 @@ class CalendarController extends TController
         ]);
     }
 
-    public function actionMy($y = null)
+    public function actionMy($y = null, $user = null)
     {
         if ($y == null) {
             $y = date('Y-m');
         }
+
+        if ($user == null) {
+            $user = \Yii::$app->user->id;
+        }
+
         $y = date('Y-m', strtotime($y));
 
         $projectsQuery = Team::find()->alias('t')
@@ -354,8 +359,6 @@ class CalendarController extends TController
             ->select('t.project_id');
         $events = [];
         $projectsQuery->andWhere([
-            'user_id' => \Yii::$app->user->id
-        ])->andWhere([
             'in',
             'p.state_id',
             [
@@ -734,7 +737,7 @@ class CalendarController extends TController
     }
 
     /**
-     * Lists all Project models.
+     * Lists all Project models or just one with id
      *
      * @return mixed
      */
@@ -1011,6 +1014,9 @@ class CalendarController extends TController
 
     /**
      * Lists all leave record for a specific project team.
+     *
+     * @return mixed
+     *
      */
     public function actionTeam($y = null, $id = null)
     {

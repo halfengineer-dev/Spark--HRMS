@@ -134,9 +134,14 @@ $this->params['breadcrumbs'][] = (string) $model;
 
         $this->context->startPanel();
         $this->context->addPanelUrl('todo', Url::toRoute([
-            'pms/team/todo',
+            '/pms/team/todo',
             'user' => $model->created_by_id
         ]));
+        $this->context->addPanelUrl('todo', Url::toRoute([
+            '/pms/calendar/my',
+            'user' => $model->created_by_id
+        ]));
+
         $this->context->addPanelUrl('Leaves - Last 30 days', Url::toRoute([
             'leave-request/monthwise-leave',
             'id' => $model->id,
