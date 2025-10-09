@@ -68,7 +68,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 	<div class="card">
 		<div class="card-body">
 			<div class="row">
-				<div class="col-md-6">
+				<div class="col-md-12">
 					  <?php
 
     echo \app\components\TDetailView::widget([
@@ -103,11 +103,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 					</div>
 				</div>
 
-				<div class="col-md-6">
-					<iframe src="<?= Url::to(['/pms/calendar/index']) ?>"
-						style="width: 100%; height: 600px; border: none;"
-						title="Calendar View"> </iframe>
-				</div>
+
 			</div>
 		</div>
 	</div>
