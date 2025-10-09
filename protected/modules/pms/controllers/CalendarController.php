@@ -369,7 +369,7 @@ class CalendarController extends TController
             ]
         ]);
         $projectsQuery->andWhere([
-            't.user_id' => \Yii::$app->user->id
+            't.user_id' => $user
         ]);
         $releaseQuery = ReleaseSheetItem::find()->alias('r')->where([
             'in',
@@ -417,7 +417,7 @@ class CalendarController extends TController
         ]);
 
         $query->andWhere([
-            'assign_to_id' => \Yii::$app->user->id
+            'assign_to_id' => $user
         ]);
 
         if ($query != null) {
@@ -438,15 +438,7 @@ class CalendarController extends TController
         $month_end = date('Y-m-t', strtotime('+ 1 month'));
         $month_start = date('Y-m-d', $now);
 
-        $query = LeaveRequest::find()->where([
-            'or',
-            [
-                'state_id' => LeaveRequest::STATE_APPROVED
-            ],
-            [
-                'created_by_id' => Yii::$app->user->id
-            ]
-        ])->orwhere([
+        $query = LeaveRequest::find()->orwhere([
             'between',
             'start_date',
             $month_start,
@@ -460,11 +452,10 @@ class CalendarController extends TController
         ]);
 
         $query->andWhere([
-            'created_by_id' => \Yii::$app->user->id
+            'created_by_id' => $user
         ]);
-        $leaves = $query->one();
 
-        if ($leaves != null) {
+        foreach ($query->each() as $leaves) {
             $dates = explode(',', $leaves->start_date);
             foreach ($dates as $date) {
                 $date = trim($date);
@@ -513,7 +504,7 @@ class CalendarController extends TController
             $y
         ]);
         $query2->andWhere([
-            'created_by_id' => \Yii::$app->user->id
+            'created_by_id' => $user
         ]);
 
         $attendances = $query2->one();
@@ -548,7 +539,7 @@ class CalendarController extends TController
         ]);
 
         $query->andWhere([
-            'id' => \Yii::$app->user->id
+            'id' => $user
         ]);
 
         $users = $query->one();
@@ -571,7 +562,7 @@ class CalendarController extends TController
         ]);
 
         $query->andWhere([
-            'user_id' => \Yii::$app->user->id
+            'user_id' => $user
         ]);
 
         foreach ($query->each() as $model) {
