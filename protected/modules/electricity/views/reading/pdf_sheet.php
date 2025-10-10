@@ -25,7 +25,6 @@
 						<td class="subheading centertxt" width="25%">Time</td>
 						<td class="subheading centertxt" width="15%">Meter</td>
 						<td class="subheading centertxt" width="15%">Reading</td>
-						<td class="subheading centertxt" width="15%">Total Charges</td>
 						<td class="subheading centertxt" width="15%">Created on</td>
 					</tr>
 			<?php if (!empty($readings)): ?>
@@ -36,7 +35,6 @@
 						<td style="padding: 0.5rem"><?= $reading->time ?></td>
 						<td style="padding: 0.5rem"><?= $reading->meter->meter_number ?></td>
 						<td style="padding: 0.5rem"><?= $reading->value ?></td>
-						<td style="padding: 0.5rem"><?= $reading->value * $reading->getUnitRate() ?></td>
 						<td style="padding: 0.5rem"><?= $reading->created_on ?></td>
 					</tr>
                                         <?php endforeach; ?>

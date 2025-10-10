@@ -20,6 +20,7 @@ use app\modules\notification\models\Notification;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
+use yii\helpers\Url;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
@@ -405,6 +406,12 @@ class Ticket extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'title'
+                ],
+                'titleUniqueCheck'
+            ],
+            [
+                [
                     'type_id'
                 ],
                 'in',
@@ -418,6 +425,30 @@ class Ticket extends \app\components\TActiveRecord
                 'range' => array_keys(self::getStateOptions())
             ]
         ];
+    }
+
+    public function titleUniqueCheck($attribute)
+    {
+        $valid = true;
+        $ticket = self::find()->where([
+            'title' => $this->title,
+            'helpdesk_id' => $this->helpdesk_id
+        ])
+            ->andWhere([
+            '!=',
+            'id',
+            $this->id
+        ])
+            ->one();
+        if (! empty($ticket)) {
+            $ticketLink = Html::a($ticket->id, [
+                '/helpdesk/ticket/view',
+                'id' => $ticket->id
+            ]);
+            $this->addError('title', 'This title has already been taken in ' . $ticketLink);
+            $valid = false;
+        }
+        return $valid;
     }
 
     /**

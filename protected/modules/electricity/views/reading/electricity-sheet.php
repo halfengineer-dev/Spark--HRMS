@@ -67,7 +67,6 @@ use yii\helpers\Url;
 										<th class="subheading" style="padding: 0.5rem" width="15%">Time</th>
 										<th class="subheading" style="padding: 0.5rem">Meter</th>
 										<th class="subheading" style="padding: 0.5rem">Reading</th>
-										<th class="subheading" style="padding: 0.5rem">Total Charges</th>
 										<th class="subheading" style="padding: 0.5rem">Created on</th>
 									</tr>
 
@@ -79,7 +78,6 @@ use yii\helpers\Url;
 										<td style="padding: 0.5rem"><?= $reading->time ?></td>
 										<td style="padding: 0.5rem"><?= $reading->meter->meter_number ?></td>
 										<td style="padding: 0.5rem"><?= $reading->value ?></td>
-										<td style="padding: 0.5rem"><?= $reading->value * $reading->getUnitRate() ?></td>
 										<td style="padding: 0.5rem"><?= $reading->created_on ?></td>
 									</tr>
                                         <?php endforeach; ?>

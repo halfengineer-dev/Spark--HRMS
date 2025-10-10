@@ -29,6 +29,7 @@ use app\modules\electricity\models\Reading;
 use app\modules\electricity\models\search\Reading as ReadingSearch;
 use Yii;
 use yii\data\ArrayDataProvider;
+use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 
@@ -111,12 +112,26 @@ class ReadingController extends TController
     }
 
     /**
+     * Lists all Meters.
+     *
+     * @return mixed
+     */
+    public function actionSelect()
+    {
+        $this->updateMenuItems();
+
+        return $this->render('select', [
+            'meters' => Meter::findActive()->all()
+        ]);
+    }
+
+    /**
      * Creates a new Reading model.
      * If creation is successful, the browser will be redirected to the 'view' page.
      *
      * @return mixed
      */
-    public function actionAdd($id = null)
+    public function actionAdd($id)
     {
         $model = new Reading();
         $model->loadDefaultValues();
@@ -129,6 +144,7 @@ class ReadingController extends TController
             }
             $model->meter_id = $id;
         }
+        $model->date = date('Y-m-d');
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -220,7 +236,6 @@ class ReadingController extends TController
             $result['time'] = $reading->time != null ? $reading->time : "";
             $result['meter'] = $reading->meter->meter_number != null ? $reading->meter->meter_number : "";
             $result['readings'] = $reading->value != null ? $reading->value : "";
-            $result['charges'] = $reading->value * $reading->getUnitRate() != null ? $reading->value * $reading->getUnitRate() : "";
             $result['created_on'] = $reading->created_on != null ? $reading->created_on : "";
             $data[] = $result;
         }
@@ -417,7 +432,7 @@ class ReadingController extends TController
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
                         'url' => [
-                            'add'
+                            'select'
                         ]
                         // 'visible' => User::isAdmin ()
                     ];

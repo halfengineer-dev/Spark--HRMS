@@ -37,8 +37,9 @@ $this->params['breadcrumbs'][] = (string) $model;
             'model' => $model,
             'attributes' => [
                 'id',
-                'value',
+
                 'date:date',
+                'value',
                 'time:time',
                 [
                     'attribute' => 'meter_id',

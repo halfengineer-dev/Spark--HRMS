@@ -248,33 +248,20 @@ class Reading extends \app\components\TActiveRecord
         return $charge ? $charge->unit_rate : 0;
     }
 
-    public static function checkDailyConsumptionLimit()
+    public static function sendDailyLimitExceededEmail($model)
     {
         $setting = new SettingsForm();
         $dailyLimit = $setting->daily_limit;
-
-        $totalConsumption = self::getTodayReading();
-
-        if ($totalConsumption > $dailyLimit) {
-            self::sendDailyLimitExceededEmail($totalConsumption, $dailyLimit);
-        }
-    }
-
-    public static function sendDailyLimitExceededEmail($totalConsumption, $dailyLimit)
-    {
-        $subject = 'Daily Consumption Limit Exceeded';
-        $to = Department::findByTitle('HR')->email;
-        $from = \Yii::$app->params['adminEmail'];
-        $message = TEmailTemplateHelper::renderFile('@app/modules/electricity/template/reading.php', [
-            'totalConsumption' => $totalConsumption,
-            'dailyLimit' => $dailyLimit
+        $html = TEmailTemplateHelper::renderFile('@app/modules/electricity/template/reading.php', [
+            'model' => $model,
+            'limit' => $dailyLimit
         ]);
-
+        $to = Department::findByTitle('HR')->email;
+        $sub = 'Daily Consumption Limit Exceeded';
         EmailQueue::add([
             'to' => $to,
-            'from' => $from,
-            'subject' => $subject,
-            'html' => $message
+            'subject' => $sub,
+            'html' => $html
         ], true);
     }
 
@@ -428,32 +415,6 @@ class Reading extends \app\components\TActiveRecord
         if ($lastReading && $this->$attribute <= $lastReading->value) {
             $this->addError($attribute, 'The reading must be greater than the last reading (' . $lastReading->value . ').');
         }
-    }
-
-    /**
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getDailyUsage()
-    {
-        $previous = self::find()->where([
-            'meter_id' => $this->meter_id
-        ])
-            ->andWhere([
-            '<',
-            'id',
-            $this->id
-        ])
-            ->orderBy([
-            'id' => SORT_DESC
-        ])
-            ->one();
-
-            if ($previous) {
-                return $this->value - $previous->value;
-            }
-    
-            return 0;
     }
 
     /**
@@ -681,7 +642,11 @@ class Reading extends \app\components\TActiveRecord
                     break;
             }
         }
-        self::checkDailyConsumptionLimit();
+        $setting = new SettingsForm();
+        $dailyLimit = $setting->daily_limit;
+        if ($this->value > $dailyLimit) {
+            static::sendDailyLimitExceededEmail($this);
+        }
         return parent::afterSave($insert, $changedAttributes);
     }
 }
