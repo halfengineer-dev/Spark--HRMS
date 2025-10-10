@@ -3140,7 +3140,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if ($d == null) {
             return false;
         }
-        return $this->managedDepartment->getUsers()
+        return $d->getUsers()
             ->andWhere([
             'u.id' => $id
         ])

@@ -330,6 +330,103 @@ class CalendarController extends TController
         ]);
     }
 
+    public function actionMyDepartment($y = null, $did = null)
+    {
+        $cid = null;
+        if ($y == null) {
+            $y = date('Y-m');
+        }
+        if ($did == null) {
+            $did = \Yii::$app->user->identity->type_id;
+        }
+
+        $usersQuery = User::findActive()->alias('u')
+            ->andWhere([
+            'type_id' => $did
+        ])
+            ->select('id');
+
+        $records = Record::find()->where([
+            'in',
+            'user_id',
+            $usersQuery
+        ]);
+
+        $status = UserStatus::find()->where([
+            'in',
+            'user_id',
+            $usersQuery
+        ]);
+
+        $events = [];
+
+        foreach ($records->each() as $record) {
+            if ($record->state_id == Record::STATE_ABSENT) {
+                $color = '#e55957';
+            } elseif ($record->state_id == Record::STATE_OFFICIAL_OFF || $record->state_id == Record::STATE_WEEKLY_OFF) {
+                $color = '#0033ee';
+            } elseif ($record->state_id == Record::STATE_LEAVE || $record->state_id == Record::STATE_HALFDAY || $record->state_id == Record::STATE_UNAPPROVED_HD || $record->state_id == Record::STATE_EPSL) {
+                $color = '#f0ad4e';
+            } elseif ($record->state_id == Record::STATE_PRESENT || $record->state_id == Record::STATE_SHORTLEAVE || $record->state_id == Record::STATE_EXTRA_PAYABLE || $record->state_id == Record::STATE_EPH) {
+                continue;
+            } else {
+                $color = '#e55957';
+            }
+            // For attendance record
+            $event = new Event();
+            $event->id = $record->id;
+            $event->title = $record->user->full_name . '.' . '[' . $record->user->department . ']' . '.' . '[' . $record->getState() . ']' . (($record->is_verified) ? ' [Locked]' : ' [Unlocked]');
+            $event->url = $record->url;
+            $event->start = $record->day;
+            $event->backgroundColor = $color;
+            $events[] = $event;
+
+            // For Working hours and timings
+            if (! is_null($record->in_time)) {
+                $event = new Event();
+                $event->id = $record->id;
+                $event->title = 'Timing :  ' . \Yii::$app->formatter->asTime($record->in_time) . ' - ' . \Yii::$app->formatter->asTime($record->out_time) . ' [' . \Yii::$app->formatter->asHours($record->total_time) . ']';
+                $event->url = $record->url;
+                $event->start = $record->day;
+                $event->backgroundColor = $color;
+                $events[] = $event;
+
+                // For Actual time
+                $event = new Event();
+                $event->id = $record->id;
+                $event->title = 'Actual Time:  ' . \Yii::$app->formatter->asHours($record->actual_time); // . ' [ IN- ' . $record->in_count . ' OUT- ' . $record->out_count . ' ]';
+                $event->url = $record->url;
+                $event->start = $record->day;
+                $event->backgroundColor = $color;
+                $events[] = $event;
+            }
+        }
+
+        foreach ($status->each() as $user_status) {
+            if ($user_status->state_id == UserStatus::STATE_REJECTED) {
+                $color = '#e55957';
+            } elseif ($user_status->state_id == UserStatus::STATE_SUBMITTED) {
+                $color = '#f0ad4e';
+            } elseif ($user_status->state_id == UserStatus::STATE_APPROVED) {
+                $color = '#1fae66';
+            }
+            // For User-status
+            $status_event = new Event();
+            $status_event->id = $user_status->id;
+            $status_event->title = 'User Status: ' . $user_status->getState();
+            $status_event->url = $user_status->url;
+            $status_event->start = $user_status->date;
+            $status_event->backgroundColor = $color;
+            $events[] = $status_event;
+        }
+
+        $this->updateItems($y, $id, $cid);
+        return $this->render('myd', [
+            'events' => $events,
+            'y' => $y
+        ]);
+    }
+
     public function actionDownloadPdf($date, $id, $user_id)
     {
         $company = Company::findOne($id);
@@ -557,7 +654,7 @@ class CalendarController extends TController
             ])
             // 'visible' => User::isAdmin ()
         ];
-        if (\Yii::$app->controller->action->id != 'holiday') {
+        if ($uid && Yii::$app->controller->action->id != 'holiday') {
 
             $this->menu['Auto Sync'] = [
                 'label' => '<span class="glyphicon glyphicon-ok"></span> Auto Sync',

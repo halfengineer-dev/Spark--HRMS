@@ -77,6 +77,9 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (User::hasRankGreaterThan(9000)) {
             return true;
         }
+        if ($this->project->manager_id == Yii::$app->user->identity->id) {
+            return true;
+        }
         if (User::hasRankGreaterThan(5000) && User::hasDepartment('HR')) {
             return true;
         }
@@ -87,8 +90,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             return true;
         }
 
-        if ($this->project->manager_id == Yii::$app->user->identity->id)
-            return true;
+
 
         if ($this->hasAttribute('created_by_id')) {
             return ($this->created_by_id == Yii::$app->user->id);
