@@ -74,6 +74,9 @@ class ProjectStatus extends \app\components\TActiveRecord
         if (User::isAdmin()) {
             return true;
         }
+        if ($this->created_by_id == Yii::$app->user->id) {
+            return false;
+        }
         if (User::hasRankGreaterThan(9000)) {
             return true;
         }
@@ -90,11 +93,6 @@ class ProjectStatus extends \app\components\TActiveRecord
             return true;
         }
 
-
-
-        if ($this->hasAttribute('created_by_id')) {
-            return ($this->created_by_id == Yii::$app->user->id);
-        }
         if ($this->isWorkflowAllowed()) {
             return true;
         }

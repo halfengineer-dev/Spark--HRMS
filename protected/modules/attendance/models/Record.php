@@ -894,7 +894,16 @@ class Record extends \app\components\TActiveRecord
 
     public function isEditAllowed()
     {
-        if (($this->is_verified) && ! User::isAdmin()) {
+        if (User::isAdmin()) {
+            return true;
+        }
+
+        if ($this->is_verified) {
+            self::log('verified edit not allowed');
+            return false;
+        }
+        if ($this->user_id == Yii::$app->user->id) {
+            self::log('Self edit not allowed');
             return false;
         }
         return $this->isAllowed();
