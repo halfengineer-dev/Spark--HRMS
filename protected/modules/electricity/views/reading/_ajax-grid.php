@@ -58,22 +58,7 @@ Pjax::begin([
             ],
             /* ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
-            [
-                'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>Reading</a>',
-                'filter' => false,
-                'value' => function ($data) {
-                    return $data->getDailyUsage();
-                }
-            ],
-            [
-                'class' => 'app\components\grid\TSumColumn',
-                'header' => '<a>Total Charges</a>',
-                'filter' => false,
-                'value' => function ($data) {
-                    return $data->value * $data->getUnitRate();
-                }
-            ],
+           'value',
             'created_on:datetime',
             /* 'updated_on:datetime',*/
             [

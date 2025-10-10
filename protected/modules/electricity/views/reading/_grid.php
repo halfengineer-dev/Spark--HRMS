@@ -61,31 +61,7 @@ echo TGridView::widget([
                 return $data->getStateBadge();
             }
         ],
-        /* [
-            'class' => 'app\components\grid\TSumColumn',
-            'header' => '<a>Value</a>',
-            'filter' => false,
-            'value' => function ($data) {
-                return $data->value;
-            }
-        ], */
-        [
-            'class' => 'app\components\grid\TSumColumn',
-            'header' => '<a>Reading</a>',
-            'filter' => false,
-            'value' => function ($data) {
-                return $data->getDailyUsage();
-            }
-        ],
-        [
-            'class' => 'app\components\grid\TSumColumn',
-            'header' => '<a>Total Charges</a>',
-            'filter' => false,
-            'value' => function ($data) {
-                return $data->value * $data->getUnitRate();
-            }
-        ],
-
+        'value',
         'created_on:datetime',
         [
             'attribute' => 'created_by_id',
