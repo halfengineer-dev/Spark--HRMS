@@ -114,18 +114,21 @@ class ReportController extends TController
         ];
     }
 
-    public function beforeAction($action)
-    {
-        if (parent::beforeAction($action)) {
-            Yii::$app->getView()->registerMetaTag([
-                'content' => "60",
-                'http-equiv' => 'refresh'
-            ]);
-            return true;
-        }
-        return false;
-    }
-
+    /*
+     *
+     *
+     * public function beforeAction($action)
+     * {
+     * if (parent::beforeAction($action)) {
+     * Yii::$app->getView()->registerMetaTag([
+     * 'content' => "60",
+     * 'http-equiv' => 'refresh'
+     * ]);
+     * return true;
+     * }
+     * return false;
+     * }
+     */
     /**
      * Lists all Project Summary.
      */

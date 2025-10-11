@@ -582,6 +582,85 @@ class CalendarController extends TController
         ]);
     }
 
+    public function actionMyd($y = null, $did = null)
+    {
+        if ($y == null) {
+            $y = date('Y-m');
+        }
+
+        if ($did == null) {
+            $did = \Yii::$app->user->identity->type_id;
+        }
+
+        $usersQuery = User::findActive()->alias('u')
+            ->andWhere([
+            'type_id' => $did
+        ])
+            ->select('id');
+
+        $y = date('Y-m', strtotime($y));
+
+        $now = strtotime(date('Y-m', strtotime('last month')));
+        $month_end = date('Y-m-t', strtotime('+ 1 month'));
+        $month_start = date('Y-m-d', $now);
+
+        $query = LeaveRequest::find()->orwhere([
+            'between',
+            'start_date',
+            $month_start,
+            $month_end
+        ]);
+
+        $query->andWhere([
+            'like',
+            'end_date',
+            $y
+        ]);
+
+        $query->andWhere([
+            'in',
+            'created_by_id',
+            $usersQuery
+        ]);
+
+        foreach ($query->each() as $leaves) {
+            $dates = explode(',', $leaves->start_date);
+            foreach ($dates as $date) {
+                $date = trim($date);
+                if ($leaves->createdBy != null && strtotime($date) >= strtotime($month_start) && strtotime($date) <= strtotime($month_end)) {
+
+                    $dept = $leaves->createdBy->department;
+                    $full_name = $leaves->createdBy->full_name;
+
+                    if ($dept != null) {
+                        $name = ' Leave: ' . $full_name . ' [' . $dept . ']';
+                    } else {
+                        $name = ' Leave: ' . $full_name;
+                    }
+
+                    if ($leaves->is_halfday == 1) {
+                        $title = $name . ' (H)';
+                    } elseif ($leaves->is_shortleave == 1) {
+                        $title = $name . ' (S)';
+                    } else {
+                        $title = $name;
+                    }
+                    $events[] = [
+                        'title' => $title,
+                        'start' => $date,
+                        'url' => $leaves->getUrl(),
+                        'backgroundColor' => $this->getColor($leaves->state_id)
+                    ];
+                }
+            }
+        }
+        $this->updateItems($y);
+        return $this->render('my', [
+            'events' => $events,
+            'y' => $y
+        ]);
+    }
+
     /**
      * Lists all Project models.
      *
