@@ -128,7 +128,7 @@ class Project extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return 'Project-' . $this->id . ':' . $this->title;
+        return 'Project-' . $this->id . ':' . $this->title . '  [' . $this->getState() . ']';
     }
 
     public function addOwner()
@@ -314,7 +314,7 @@ class Project extends \app\components\TActiveRecord
             $platforms[] = $pl->type->getTitleBadge();
         }
 
-       return $platforms;
+        return $platforms;
     }
 
     public function getBugs()
