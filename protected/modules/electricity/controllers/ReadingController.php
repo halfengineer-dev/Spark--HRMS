@@ -66,7 +66,8 @@ class ReadingController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'sheet'
+                            'sheet',
+                            'select'
                         ],
                         'allow' => true,
                         'groups' => [
