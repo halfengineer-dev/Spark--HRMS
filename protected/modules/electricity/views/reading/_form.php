@@ -45,6 +45,7 @@ echo $form->errorSummary($model);
                                     'changeYear' => true
                                 ]
                             ])?>
+                            
                               <?php
                             echo $form->field($model, 'time')->widget(TimePicker::class, [
                                 'options' => [
@@ -58,12 +59,7 @@ echo $form->errorSummary($model);
                                 ]
                             ]);
                             ?>
-
-                              <?php
-
-                            echo $form->field($model, 'meter_id')->dropDownList($model->getMeterOptions(), [
-                                'prompt' => ''
-                            ])?>
+                            
                               <?php
                             /* echo $form->field($model, 'remark')->textInput(['maxlength' => 128]) */
                             ?>

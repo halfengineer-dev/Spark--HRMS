@@ -101,6 +101,7 @@ class Package extends \app\components\TActiveRecord
     {
         return [
             self::STATE_INACTIVE => [
+                self::STATE_ACTIVE,
                 self::STATE_DELETED,
                 self::STATE_APPROVED,
                 self::STATE_REJECTED
@@ -819,7 +820,7 @@ class Package extends \app\components\TActiveRecord
                 $this->pt = 0;
             }
             if ($this->gross < 33333) {
-                // session 2025-26  PT is changed
+                // session 2025-26 PT is changed
                 $this->pt = 0;
             }
 
