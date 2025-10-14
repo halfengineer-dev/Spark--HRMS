@@ -146,6 +146,7 @@ class ReadingController extends TController
             $model->meter_id = $id;
         }
         $model->date = date('Y-m-d');
+        $model->time = '08:00';
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
