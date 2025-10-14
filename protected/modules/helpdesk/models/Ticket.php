@@ -432,7 +432,13 @@ class Ticket extends \app\components\TActiveRecord
         $valid = true;
         $ticket = self::find()->where([
             'title' => $this->title,
-            'helpdesk_id' => $this->helpdesk_id
+            'helpdesk_id' => $this->helpdesk_id,
+            'created_by_id' => $this->created_by_id
+        ])
+            ->andWhere([
+            '>',
+            'created_on',
+            date('Y-m-d H:i:s', strtotime('-7 days'))
         ])
             ->andWhere([
             '!=',
