@@ -100,87 +100,16 @@ class DefaultController extends TController
     }
 
     /**
-     * Daily Electricity Consumption
+     * Daily consumption
      */
     public function actionConsumption($date = null)
     {
-        if (! $date) {
-            $date = date('Y-m-d');
-        }
-
+        $date = $date ?: date('Y-m-d');
         $meters = Meter::find()->all();
         $dataArray = [];
 
         foreach ($meters as $meter) {
-            $previous = Reading::find()->where([
-                'meter_id' => $meter->id,
-                'state_id' => 1
-            ])
-                ->andWhere([
-                '<',
-                'date',
-                $date
-            ])
-                ->orderBy([
-                'date' => SORT_DESC,
-                'time' => SORT_DESC
-            ])
-                ->one();
-            $previousValue = $previous->value ?? 0;
-            $currentReadings = Reading::find()->where([
-                'meter_id' => $meter->id,
-                'state_id' => 1,
-                'date' => $date
-            ])
-                ->orderBy([
-                'time' => SORT_ASC
-            ])
-                ->all();
-
-            $currentValue = $previousValue;
-            foreach ($currentReadings as $r) {
-                $currentValue += $r->value;
-            }
-
-            $consumption = $currentValue - $previousValue;
-            $charge = Charges::find()->where([
-                'type_id' => $meter->id,
-                'state_id' => Charges::STATE_ACTIVE
-            ])
-                ->andWhere([
-                '<=',
-                'valid_from',
-                $date
-            ])
-                ->andWhere([
-                'or',
-                [
-                    '>=',
-                    'valid_to',
-                    $date
-                ],
-                [
-                    'valid_to' => null
-                ]
-            ])
-                ->orderBy([
-                'valid_from' => SORT_DESC
-            ])
-                ->one();
-
-            $unitRate = $charge ? $charge->unit_rate : 0;
-            $cost = $consumption * $unitRate;
-
-            $dataArray[] = [
-                'meter_name' => $meter->title,
-                'meter_number' => $meter->meter_number,
-                'date' => $date,
-                'previous_reading' => $previousValue,
-                'current_reading' => $currentValue,
-                'consumption' => $consumption,
-                'unit_rate' => $unitRate,
-                'cost' => $cost
-            ];
+            $dataArray = array_merge($dataArray, $meter->calculateConsumption($date, $date, 'daily'));
         }
 
         return $this->render('consumption', [
@@ -190,14 +119,11 @@ class DefaultController extends TController
     }
 
     /**
-     * Weekly Electricity Consumption
+     * Weekly consumption
      */
     public function actionWeekly($date = null)
     {
-        if (! $date) {
-            $date = date('Y-m-d');
-        }
-
+        $date = $date ?: date('Y-m-d');
         $week_end = $date;
         $week_start = date('Y-m-d', strtotime($date . ' -6 days'));
 
@@ -205,88 +131,12 @@ class DefaultController extends TController
         $dataArray = [];
 
         foreach ($meters as $meter) {
-
-            // Previous reading (before week start)
-            $previous = Reading::find()->where([
-                'meter_id' => $meter->id,
-                'state_id' => 1
-            ])
-                ->andWhere([
-                '<',
-                'date',
-                $week_start
-            ])
-                ->orderBy([
-                'date' => SORT_DESC,
-                'time' => SORT_DESC
-            ])
-                ->one();
-            $previousValue = $previous->value ?? 0;
-
-            // Current reading (sum of all readings in week)
-            $currentReadings = Reading::find()->where([
-                'meter_id' => $meter->id,
-                'state_id' => 1
-            ])
-                ->andWhere([
-                'between',
-                'date',
-                $week_start,
-                $week_end
-            ])
-                ->orderBy([
-                'date' => SORT_ASC,
-                'time' => SORT_ASC
-            ])
-                ->all();
-
-            $currentValue = $previousValue;
-            foreach ($currentReadings as $r) {
-                $currentValue += $r->value;
+            $currentDate = $week_start;
+            while (strtotime($currentDate) <= strtotime($week_end)) {
+                $dayData = $meter->calculateConsumption($currentDate, $currentDate, 'daily');
+                $dataArray = array_merge($dataArray, $dayData);
+                $currentDate = date('Y-m-d', strtotime($currentDate . ' +1 day'));
             }
-
-            $consumption = $currentValue - $previousValue;
-
-            // Get latest charge
-            $charge = Charges::find()->where([
-                'type_id' => $meter->id,
-                'state_id' => Charges::STATE_ACTIVE
-            ])
-                ->andWhere([
-                '<=',
-                'valid_from',
-                $week_end
-            ])
-                ->andWhere([
-                'or',
-                [
-                    '>=',
-                    'valid_to',
-                    $week_end
-                ],
-                [
-                    'valid_to' => null
-                ]
-            ])
-                ->orderBy([
-                'valid_from' => SORT_DESC
-            ])
-                ->one();
-
-            $unitRate = $charge ? $charge->unit_rate : 0;
-            $cost = $consumption * $unitRate;
-
-            $dataArray[] = [
-                'meter_name' => $meter->title,
-                'meter_number' => $meter->meter_number,
-                'week_start' => $week_start,
-                'week_end' => $week_end,
-                'previous_reading' => $previousValue,
-                'current_reading' => $currentValue,
-                'consumption' => $consumption,
-                'unit_rate' => $unitRate,
-                'cost' => $cost
-            ];
         }
 
         return $this->render('weekly-consumption', [
@@ -297,210 +147,77 @@ class DefaultController extends TController
     }
 
     /**
-     * Monthly Electricity Consumption
+     * Monthly consumption
      */
     public function actionMonthly($month = null)
     {
-        if (! $month) {
-            $month = date('Y-m');
-        }
-
-        $month_start = $month . '-01';
-        $month_end = date('Y-m-t', strtotime($month_start));
+        $month = $month ?: date('Y-m');
+        $start = $month . '-01';
+        $today = date('Y-m-d');
+        $end = min($today, date('Y-m-t', strtotime($start)));
 
         $meters = Meter::find()->all();
         $dataArray = [];
 
         foreach ($meters as $meter) {
+            $weekStart = $start;
 
-            // Previous reading (before month start)
-            $previous = Reading::find()->where([
-                'meter_id' => $meter->id,
-                'state_id' => 1
-            ])
-                ->andWhere([
-                '<',
-                'date',
-                $month_start
-            ])
-                ->orderBy([
-                'date' => SORT_DESC,
-                'time' => SORT_DESC
-            ])
-                ->one();
-            $previousValue = $previous->value ?? 0;
+            while (strtotime($weekStart) <= strtotime($end)) {
+                $weekEnd = date('Y-m-d', min(strtotime($weekStart . ' +6 days'), strtotime($end)));
+                $readings = $meter->getReadingsBetween($weekStart, $weekEnd);
+                if (! empty($readings)) {
+                    $dataArray[] = $meter->calculateConsumption($weekStart, $weekEnd, 'monthly');
+                }
 
-            // Current reading (sum of all readings in month)
-            $currentReadings = Reading::find()->where([
-                'meter_id' => $meter->id,
-                'state_id' => 1
-            ])
-                ->andWhere([
-                'between',
-                'date',
-                $month_start,
-                $month_end
-            ])
-                ->orderBy([
-                'date' => SORT_ASC,
-                'time' => SORT_ASC
-            ])
-                ->all();
-
-            $currentValue = $previousValue;
-            foreach ($currentReadings as $r) {
-                $currentValue += $r->value;
+                $weekStart = date('Y-m-d', strtotime($weekEnd . ' +1 day'));
             }
-
-            $consumption = $currentValue - $previousValue;
-
-            // Get latest charge
-            $charge = Charges::find()->where([
-                'type_id' => $meter->id,
-                'state_id' => Charges::STATE_ACTIVE
-            ])
-                ->andWhere([
-                '<=',
-                'valid_from',
-                $month_end
-            ])
-                ->andWhere([
-                'or',
-                [
-                    '>=',
-                    'valid_to',
-                    $month_start
-                ],
-                [
-                    'valid_to' => null
-                ]
-            ])
-                ->orderBy([
-                'valid_from' => SORT_DESC
-            ])
-                ->one();
-
-            $unitRate = $charge ? $charge->unit_rate : 0;
-            $cost = $consumption * $unitRate;
-
-            $dataArray[] = [
-                'meter_name' => $meter->title,
-                'meter_number' => $meter->meter_number,
-                'month_start' => $month_start,
-                'month_end' => $month_end,
-                'previous_reading' => $previousValue,
-                'current_reading' => $currentValue,
-                'consumption' => $consumption,
-                'unit_rate' => $unitRate,
-                'cost' => $cost
-            ];
         }
 
+        usort($dataArray, function ($a, $b) {
+            return strtotime($b['period_start']) <=> strtotime($a['period_start']);
+        });
         return $this->render('monthly-consumption', [
             'items' => $dataArray,
-            'month' => $month
+            'month' => $month,
+            'upto' => $today
         ]);
     }
 
     /**
-     * Yearly Electricity Consumption
+     * Yearly consumption
+     */
+    /**
+     * Yearly consumption aggregated by month
      */
     public function actionYearly($year = null)
     {
-        if (! $year) {
-            $year = date('Y');
-        }
-
-        $year_start = $year . '-01-01';
-        $year_end = $year . '-12-31';
+        $year = $year ?: date('Y');
+        $startOfYear = $year . '-01-01';
+        $endOfYear = $year . '-12-31';
+        $today = date('Y-m-d');
 
         $meters = Meter::find()->all();
         $dataArray = [];
 
         foreach ($meters as $meter) {
+            $monthStart = $startOfYear;
 
-            // Previous reading (before year start)
-            $previous = Reading::find()->where([
-                'meter_id' => $meter->id,
-                'state_id' => 1
-            ])
-                ->andWhere([
-                '<',
-                'date',
-                $year_start
-            ])
-                ->orderBy([
-                'date' => SORT_DESC,
-                'time' => SORT_DESC
-            ])
-                ->one();
-            $previousValue = $previous->value ?? 0;
+            while (strtotime($monthStart) <= strtotime(min($endOfYear, $today))) {
+                $monthEnd = date('Y-m-t', strtotime($monthStart));
+                $monthEnd = min($monthEnd, $today);
 
-            // Current reading (sum of all readings in year)
-            $currentReadings = Reading::find()->where([
-                'meter_id' => $meter->id,
-                'state_id' => 1
-            ])
-                ->andWhere([
-                'between',
-                'date',
-                $year_start,
-                $year_end
-            ])
-                ->orderBy([
-                'date' => SORT_ASC,
-                'time' => SORT_ASC
-            ])
-                ->all();
+                $readings = $meter->getReadingsBetween($monthStart, $monthEnd);
+                if (! empty($readings)) {
+                    $dataArray[] = $meter->calculateConsumption($monthStart, $monthEnd, 'monthly');
+                }
 
-            $currentValue = $previousValue;
-            foreach ($currentReadings as $r) {
-                $currentValue += $r->value;
+                $monthStart = date('Y-m-01', strtotime($monthStart . ' +1 month'));
             }
-
-            $consumption = $currentValue - $previousValue;
-
-            // Get latest charge
-            $charge = Charges::find()->where([
-                'type_id' => $meter->id,
-                'state_id' => Charges::STATE_ACTIVE
-            ])
-                ->andWhere([
-                '<=',
-                'valid_from',
-                $year_end
-            ])
-                ->andWhere([
-                'or',
-                [
-                    '>=',
-                    'valid_to',
-                    $year_start
-                ],
-                [
-                    'valid_to' => null
-                ]
-            ])
-                ->orderBy([
-                'valid_from' => SORT_DESC
-            ])
-                ->one();
-
-            $unitRate = $charge ? $charge->unit_rate : 0;
-            $cost = $consumption * $unitRate;
-
-            $dataArray[] = [
-                'meter_name' => $meter->title,
-                'meter_number' => $meter->meter_number,
-                'year_start' => $year_start,
-                'year_end' => $year_end,
-                'previous_reading' => $previousValue,
-                'current_reading' => $currentValue,
-                'consumption' => $consumption,
-                'unit_rate' => $unitRate,
-                'cost' => $cost
-            ];
         }
+
+        usort($dataArray, function ($a, $b) {
+            return strtotime($b['period_start']) <=> strtotime($a['period_start']);
+        });
 
         return $this->render('yearly-consumption', [
             'items' => $dataArray,

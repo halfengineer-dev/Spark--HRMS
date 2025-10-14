@@ -155,6 +155,100 @@ class Meter extends \app\components\TActiveRecord
     }
 
     /**
+     * Get previous reading before given date
+     */
+    public function getPreviousReading($date)
+    {
+        return $this->getReadings()
+            ->andWhere([
+            '<',
+            'date',
+            $date
+        ])
+            ->orderBy([
+            'date' => SORT_DESC,
+            'time' => SORT_DESC
+        ])
+            ->one();
+    }
+
+    /**
+     * Get readings within a date range
+     */
+    public function getReadingsBetween($startDate, $endDate)
+    {
+        return $this->getReadings()
+            ->andWhere([
+            'between',
+            'date',
+            $startDate,
+            $endDate
+        ])
+            ->orderBy([
+            'date' => SORT_ASC,
+            'time' => SORT_ASC
+        ])
+            ->all();
+    }
+
+    /**
+     * Get readings for a specific date
+     */
+    public function getReadingsForDate($date)
+    {
+        return $this->getReadings()
+            ->andWhere([
+            'date' => $date
+        ])
+            ->orderBy([
+            'time' => SORT_ASC
+        ])
+            ->all();
+    }
+
+    public function calculateConsumption($startDate, $endDate, $type = 'daily')
+    {
+        $previous = $this->getPreviousReading($startDate);
+        $previousValue = $previous->value ?? '-';
+        $readings = $this->getReadingsBetween($startDate, $endDate);
+        if (empty($readings)) {
+            return [];
+        }
+        $totalConsumption = 0;
+        $data = [];
+
+        foreach ($readings as $r) {
+            $prev = $previous->value ?? $r->value;
+            $consumption = ($prev == 0) ? $r->value : $r->value - $prev;
+            $totalConsumption += $consumption;
+
+            if ($type === 'daily') {
+                $data[] = [
+                    'meter_number' => $this->meter_number,
+                    'date' => $r->date,
+                    'time' => date('h:i A', strtotime($r->time)),
+                    'previous_reading' => $prev,
+                    'current_reading' => $r->value,
+                    'consumption' => $consumption
+                ];
+            }
+        }
+
+        if ($type !== 'daily') {
+            $data = [
+                'meter_number' => $this->meter_number,
+                'period_start' => $startDate,
+                'period_end' => $endDate,
+                'previous_reading' => $previousValue,
+                'current_reading' => $r->value,
+                'consumption' => $totalConsumption
+            ];
+        }
+
+        return $data;
+    }
+
+    /**
      *
      * @inheritdoc
      */
@@ -330,6 +424,19 @@ class Meter extends \app\components\TActiveRecord
     {
         return $this->hasMany(Reading::class, [
             'meter_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getActiveReadings()
+    {
+        return $this->hasMany(Reading::class, [
+            'meter_id' => 'id'
+        ])->andWhere([
+            'state_id' => Reading::STATE_ACTIVE
         ]);
     }
 
