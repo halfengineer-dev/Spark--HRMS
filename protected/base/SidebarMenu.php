@@ -261,8 +261,6 @@ trait SidebarMenu
                     self::addMenu(Yii::t('app', 'Claims'), '//hris/claim', 'check', ! User::isGuest()),
                     self::addMenu(Yii::t('app', 'Insurance Users'), '//employee/package/insurance-users', 'money-bill', User::hasAccess(1000, 'HR') || User::hasAccess(1000, 'Finance')),
                     self::addMenu(Yii::t('app', 'Fine'), '//hris/fine', 'circle-dot', ! User::isGuest()),
-                    self::addMenu(Yii::t('app', 'Policies'), '//policy', 'trophy', ! User::isGuest()),
-                    self::addMenu(Yii::t('app', 'Processes'), '//policy/process', 'trophy', ! User::isGuest()),
                     self::addMenu(Yii::t('app', 'Probation Pending'), '//employee/profile/probation-pending', 'users', User::hasAccess(5000, 'HR')),
                     self::addMenu(Yii::t('app', 'Roasters'), '//employee/roaster', 'file-text', User::hasDepartment("HR")),
                     self::addMenu(Yii::t('app', 'Warnings'), '//employee/warning', 'warning', User::hasDepartment("HR")),
@@ -274,7 +272,9 @@ trait SidebarMenu
                         self::addMenu(Yii::t('app', 'UnderClearance'), '//employee/relieve/underclearance', 'folder-open', User::hasAccess(5000, 'HR'))
                     ])
                 ]),
-
+                self::addMenu(Yii::t('app', 'Policies'), '//policy', 'trophy', ! User::isGuest()),
+                self::addMenu(Yii::t('app', 'Processes'), '//policy/process', 'trophy', ! User::isGuest()),
+                
                 self::addMenu(Yii::t('app', 'Polls'), '//poll/post/index/', 'key', User::hasAccess(1000, 'HR')),
 
                 self::addMenu(Yii::t('app', 'Announcements'), '//announcement/post', 'bullhorn', User::hasAccess(1000, 'HR')),
