@@ -566,7 +566,7 @@ class Invoice extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PAID:
-                    if (! User::hasRankGreaterThan(8000)) {
+                    if (! User::hasRankGreaterThan(9000)) {
                         return false;
                     }
 
