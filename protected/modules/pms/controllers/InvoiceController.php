@@ -17,11 +17,13 @@ use app\components\TPdfWriter;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
 use app\components\helpers\TEmailTemplateHelper;
+use app\components\helpers\TFileHelper;
 use app\models\EmailQueue;
 use app\models\User;
+use app\modules\esign\helpers\PdfSignHelper;
 use app\modules\finance\models\Currency;
-use app\modules\paypal\models\Gateway;
-use app\modules\paypal\models\Transaction;
+use app\modules\payment\models\Gateway;
+use app\modules\payment\models\Transaction;
 use app\modules\pms\models\Client;
 use app\modules\pms\models\Invoice;
 use app\modules\pms\models\InvoiceForm;
@@ -32,11 +34,9 @@ use app\modules\pms\models\ReplyForm;
 use app\modules\pms\models\search\Invoice as InvoiceSearch;
 use app\modules\smtp\models\Account;
 use Yii;
+use yii\helpers\Url;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\helpers\TFileHelper;
-use app\modules\esign\helpers\PdfSignHelper;
-use yii\helpers\Url;
 
 /**
  * InvoiceController implements the CRUD actions for Invoice model.
@@ -85,7 +85,8 @@ class InvoiceController extends TController
                             'report',
                             'client',
                             'export-hours-pdf',
-                            'method'
+                            'method',
+                            'send-email'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -96,8 +97,7 @@ class InvoiceController extends TController
                         'actions' => [
                             'payment',
                             'success',
-                            'pay',
-                            'send-email'
+                            'pay'
                         ],
                         'allow' => true,
                         'roles' => [
