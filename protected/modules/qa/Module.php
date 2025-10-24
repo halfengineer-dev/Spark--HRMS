@@ -20,14 +20,19 @@ class Module extends TModule
 
     public $controllerNamespace = 'app\modules\qa\controllers';
 
-    public function init()
+    /**
+     *
+     * @inheritdoc
+     */
+    public function beforeAction($action)
     {
-        parent::init();
-        if (\Yii::$app instanceof \yii\web\Application) {
-
-            QaAsset::register(\Yii::$app->getView());
+        if (parent::beforeAction($action)) {
+            if (\Yii::$app instanceof \yii\web\Application) {
+                QaAsset::register(\Yii::$app->getView());
+            }
+            return true;
         }
-        // custom initialization code goes here
+        return false;
     }
 
     // public $defaultRoute = 'test';
