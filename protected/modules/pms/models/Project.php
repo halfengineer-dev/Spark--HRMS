@@ -152,7 +152,7 @@ class Project extends \app\components\TActiveRecord
 
     public function isInTeam($user_id = null)
     {
-        if ( \Yii::$app->user->isGuest) {
+        if (\Yii::$app->user->isGuest) {
             return false;
         }
         if ($user_id == null) {
@@ -172,9 +172,12 @@ class Project extends \app\components\TActiveRecord
 
     public function isAllowed($manager = false)
     {
-        if (User::isAdmin())
+        if (User::isGuest()) {
+            return false;
+        }
+        if (User::isAdmin()) {
             return true;
-
+        }
         if ($this->isInTeam()) {
             return true;
         }
