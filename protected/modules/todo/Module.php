@@ -10,34 +10,42 @@
  *
  */
 namespace app\modules\todo;
+
 use app\components\TController;
 use app\components\TModule;
 use app\modules\todo\assets\TodoAssets;
 use app\models\User;
+
 /**
  * todo module definition class
  */
 class Module extends TModule
 {
+
     const NAME = 'todo';
 
     public $controllerNamespace = 'app\modules\todo\controllers';
-		
-    public function init()
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function beforeAction($action)
     {
-        parent::init();
-       
-        if (\Yii::$app instanceof \yii\web\Application) {
-            TodoAssets::register(\Yii::$app->getView());
+        if (parent::beforeAction($action)) {
+            if (\Yii::$app instanceof \yii\web\Application) {
+                TodoAssets::register(\Yii::$app->getView());
+            }
+            return true;
         }
+        return false;
     }
 
     public static function subNav()
     {
         return TController::addMenu(\Yii::t('app', 'TO-DO'), '//todo/task', 'key ', User::isAdmin(), [
             TController::addMenu(\Yii::t('app', 'Category'), '//todo/category', 'lock', User::isAdmin()),
-            TController::addMenu(\Yii::t('app', 'List'), '//todo/task', 'lock', User::isAdmin()),
-            
+            TController::addMenu(\Yii::t('app', 'List'), '//todo/task', 'lock', User::isAdmin())
         ]);
     }
 
@@ -45,5 +53,4 @@ class Module extends TModule
     {
         return __DIR__ . '/db/install.sql';
     }
-    
 }

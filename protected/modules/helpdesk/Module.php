@@ -21,14 +21,19 @@ class Module extends TModule
 
     public $controllerNamespace = 'app\modules\helpdesk\controllers';
 
-    public function init()
+    /**
+     *
+     * @inheritdoc
+     */
+    public function beforeAction($action)
     {
-        parent::init();
-
-//         if (\Yii::$app instanceof \yii\web\Application) {
-//             HelpdeskAsset::register(\Yii::$app->getView());
-//         }
-        // custom initialization code goes here
+        if (parent::beforeAction($action)) {
+            if (\Yii::$app instanceof \yii\web\Application) {
+                HelpdeskAsset::register(\Yii::$app->getView());
+            }
+            return true;
+        }
+        return false;
     }
 
     public static function subNav()
@@ -59,7 +64,7 @@ class Module extends TModule
         ];
     }
 
-    // // Work Transfer of ticket 
+    // // Work Transfer of ticket
     public static function transfer($from_user_id, $to_user_id = null, $softdelete = false)
     {
         $data = [];
