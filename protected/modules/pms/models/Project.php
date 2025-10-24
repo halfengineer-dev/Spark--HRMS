@@ -152,6 +152,9 @@ class Project extends \app\components\TActiveRecord
 
     public function isInTeam($user_id = null)
     {
+        if ( \Yii::$app->user->isGuest) {
+            return false;
+        }
         if ($user_id == null) {
             $user_id = \Yii::$app->user->identity->id;
         }
