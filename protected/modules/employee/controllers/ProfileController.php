@@ -159,8 +159,6 @@ class ProfileController extends TController
                     'id' => $id
                 ]);
             }
-            echo $e->getTraceAsString();
-            exit();
         }
 
         $identity = Identity::find()->where([

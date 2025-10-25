@@ -1775,6 +1775,9 @@ class Profile extends \app\components\TActiveRecord
         if (User::isAdmin()) {
             return true;
         }
+        if (User::hasRankGreaterThan(9000)) {
+            return true;
+        }
         if (\Yii::$app->user->identity->hasAccess(1000, 'HR')) {
             return true;
         }
