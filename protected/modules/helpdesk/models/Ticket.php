@@ -78,9 +78,9 @@ class Ticket extends \app\components\TActiveRecord
 
     const STATE_INPROGRESS = 2;
 
-    const STATE_UNDERREVIEW = 3;
+    const STATE_HOLD = 3;
 
-    const STATE_HOLD = 4;
+    const STATE_UNDERREVIEW = 4;
 
     const STATE_FIXED = 5;
 
@@ -92,8 +92,8 @@ class Ticket extends \app\components\TActiveRecord
             self::STATE_NEW => "New",
             self::STATE_ASSIGNED => "Assigned",
             self::STATE_INPROGRESS => "InProgress",
-            self::STATE_UNDERREVIEW => "UnderReview",
             self::STATE_HOLD => "Hold",
+            self::STATE_UNDERREVIEW => "UnderReview",
             self::STATE_FIXED => "Completed",
             self::STATE_REJECTED => "Rejected"
         ];
@@ -111,8 +111,8 @@ class Ticket extends \app\components\TActiveRecord
             self::STATE_NEW => "secondary",
             self::STATE_ASSIGNED => "success",
             self::STATE_INPROGRESS => "primary",
-            self::STATE_UNDERREVIEW => "secondary",
             self::STATE_HOLD => "warning",
+            self::STATE_UNDERREVIEW => "secondary",
             self::STATE_FIXED => "success",
             self::STATE_REJECTED => "danger"
         ];
@@ -143,16 +143,16 @@ class Ticket extends \app\components\TActiveRecord
                 self::STATE_HOLD,
                 self::STATE_REJECTED
             ],
+            self::STATE_HOLD => [
+                self::STATE_ASSIGNED,
+                self::STATE_REJECTED
+            ],
             self::STATE_UNDERREVIEW => [
                 self::STATE_FIXED,
                 self::STATE_ASSIGNED,
                 self::STATE_REJECTED
             ],
             self::STATE_FIXED => [
-                self::STATE_ASSIGNED,
-                self::STATE_REJECTED
-            ],
-            self::STATE_HOLD => [
                 self::STATE_ASSIGNED,
                 self::STATE_REJECTED
             ],
