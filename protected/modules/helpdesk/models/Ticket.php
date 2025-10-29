@@ -736,7 +736,7 @@ class Ticket extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_FIXED:
-                    if (! (User::isAdmin() || $this->createdBy->isSelf() || $this->helpdesk->manager->isSelf())) {
+                    if (! User::isAdmin() && ! ($this->createdBy->isSelf() || $this->helpdesk->manager->isSelf())) {
                         return false;
                     }
                     break;
@@ -746,7 +746,7 @@ class Ticket extends \app\components\TActiveRecord
                 case self::STATE_ASSIGNED:
                     break;
                 case self::STATE_INPROGRESS:
-                    if (! $this->assignTo->isSelf()) {
+                    if (! User::isAdmin() && ! $this->assignTo->isSelf()) {
                         return false;
                     }
                     break;
