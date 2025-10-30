@@ -28,17 +28,15 @@ foreach ($models as $model) {
 		<tr>
 			<td width="33.33%">Date Of Joining</td>
 			<td width="33.33%"><?= $model->joining_date; ?></td>
-		
-		
-		
+	
 	</table>
 
 <?php
     if (isset($model->currentRoaster)) {
-		$roaster = $model->currentRoaster;
+        $roaster = $model->currentRoaster;
         ?>
 
-	<h2 style="text-align: center">Roaster Effective From (<?php echo $roaster->effective_from_date; ?> to <?php echo $roaster->effective_till_date; ?>)</h2>
+	<h3 style="text-align: center">Roaster Effective From (<?php echo $roaster->effective_from_date; ?> to <?php echo $roaster->effective_till_date; ?>)</h3>
 
 	<table width="100%" border="1" style="border-collapse: collapse"
 		cellpadding="20">
@@ -46,24 +44,21 @@ foreach ($models as $model) {
 			<td width="33.33%">Working Hours</td>
 			<?php
 
-    
         $start_time = Yii::$app->formatter->asTime($roaster->start_time, 'short');
-   
 
         $end_time = Yii::$app->formatter->asTime($roaster->end_time, 'short');
-  
-    ?>
+
+        ?>
 			<td width="33.33%"><?php echo $start_time;?> to <?php echo $end_time;?>
 			</td>
-		</tr>
-		<tr>
+
 			<td width="33.33%">Lunch Timings</td>
 			
 			<?php
 
-    $lunch_start_time = Yii::$app->formatter->asTime($roaster->lunch_start_time, 'short');
-   $lunch_end_time = Yii::$app->formatter->asTime($roaster->lunch_end_time, 'short');
-    ?>
+        $lunch_start_time = Yii::$app->formatter->asTime($roaster->lunch_start_time, 'short');
+        $lunch_end_time = Yii::$app->formatter->asTime($roaster->lunch_end_time, 'short');
+        ?>
 			<td width="33.33%"><?php echo $lunch_start_time;?> to <?php echo $lunch_end_time;?></td>
 		</tr>
 		<tr>
