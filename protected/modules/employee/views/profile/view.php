@@ -1,11 +1,10 @@
 <?php
+use app\components\TRichTextEditor;
+use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap5\Alert;
-use app\models\User;
-use app\components\profileimage\ProfileImage;
 use yii\helpers\Html;
-use app\components\TRichTextEditor;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Profile */
 
@@ -48,7 +47,19 @@ if (is_null($model->identity)) {
 ?>
 	<div class="card">
 		<div class="card-body">
-				
+		<div class="row">
+			<div class="col-md-3">
+			<div class="prof_img">
+                  <?php
+                if (! empty($model->profileImage)) {
+                    echo Html::img($model->profileImage->absoluteUrl, [
+                        'width' => '100%'
+                    ]);
+                }
+                ?>
+                </div>
+	</div>
+			<div class="col-md-9">    		
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -113,7 +124,8 @@ if (is_null($model->identity)) {
             ]
         ]
     ])?>
-
+</div>
+</div>
 <?php
 
 echo TRichTextEditor::process($model->job_description);
@@ -177,13 +189,10 @@ echo UserAction::widget([
 $this->context->startPanel();
 $this->context->addPanel('Identities', 'identities', 'Identity', $model /* ,null,true */);
 $this->context->addPanel('Addresses', 'addresses', 'Address', $model /* ,null,true */);
-$this->context->addPanel('Attributes', 'attributes0', 'Attributes', $model /* ,null,true */);
 
 $this->context->addPanel('Awards', 'activeAwards', 'Award', $model, null, User::hasAccess(5000, 'HR'));
 
 $this->context->addPanel('Banks', 'banks', 'Bank', $model /* ,null,true */);
-
-$this->context->addPanel('Bonds', 'bonds', 'Bond', $model, null, User::hasAccess(1000, 'HR'));
 
 $this->context->addPanel('Call History', 'callHistory', 'Log', $model, null, false);
 $this->context->addPanel('Documents', 'documents', 'Document', $model /* ,null,true */);
@@ -193,7 +202,7 @@ $this->context->addPanel('Fitnesses', 'fitnesses', 'Fitness', $model /* ,null,tr
 $this->context->addPanel('Gratuity', 'gratuity', 'Gratuity', $model /* ,null,true */);
 $this->context->addPanel('HealthCards', 'healthCards', 'HealthCard', $model /* ,null,true */);
 
-$this->context->addPanel('Investments', 'investments', 'Investment', $model, null, User::hasAccess(1000, 'HR'));
+/* $this->context->addPanel('Investments', 'investments', 'Investment', $model, null, User::hasAccess(1000, 'HR')); */
 
 $this->context->addPanel('Roasters', 'roasters', 'Roaster', $model /* ,null,true */);
 $this->context->addPanel('References', 'references', 'Reference', $model /* ,null,true */);
@@ -212,6 +221,8 @@ $this->context->addPanel('Access Card', 'accessCard', 'AccessCard', $model /* ,n
 $this->context->addPanel('Vehicles', 'vehicles', 'Vehicle', $model);
 $this->context->addPanel('WFH', 'hrisWfhRequests', 'WfhRequest', $model);
 $this->context->addPanel('Vaccinations', 'vaccinations', 'Record', $model);
+$this->context->addPanel('Bonds', 'bonds', 'Bond', $model, null, User::hasAccess(1000, 'HR'));
+$this->context->addPanel('Attributes', 'attributes0', 'Attributes', $model /* ,null,true */);
 $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
 
 $this->context->addPanel('Emails In', 'EmailsIn', 'EmailQueue', $model, 'smtp' /* ,null,true */);
