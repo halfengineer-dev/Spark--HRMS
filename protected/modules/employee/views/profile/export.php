@@ -63,26 +63,26 @@ foreach ($models as $model) {
 		</tr>
 		<tr>
 			<td width="33.33%">No. Of Working Saturday</td>
-			<td width="33.33%"><?php echo$roaster->no_saturday_working; ?></td>
+			<td width="33.33%"><?php echo $roaster->no_saturday_working; ?></td>
 			<td width="33.33%">Saturday Payable</td>
-			<td width="33.33%"> <?php echo$roaster->is_payable ? 'Yes' : 'No'; ?></td>
+			<td width="33.33%"> <?php echo $roaster->is_payable ? 'Yes' : 'No'; ?></td>
 		</tr>
 
 		<tr>
 			<td width="33.33%">Leave Allowed</td>
-			<td width="33.33%"> <?php echo$roaster->leaves_allowed ? 'Yes' : 'No'; ?></td>
+			<td width="33.33%"> <?php echo $roaster->leaves_allowed; ?></td>
 			<td width="33.33%">Time Tracking Required</td>
-			<td width="33.33%">  <?php echo$roaster->time_tracking_required ? 'Yes' : 'No'; ?></td>
+			<td width="33.33%">  <?php echo $roaster->time_tracking_required ? 'Yes' : 'No'; ?></td>
 		</tr>
 		<tr>
 			<td width="33.33%">Attendance Required</td>
-			<td width="33.33%"> <?php echo$roaster->is_attendance_required ? 'Yes' : 'No'; ?></td>
+			<td width="33.33%"> <?php echo $roaster->is_attendance_required ? 'Yes' : 'No'; ?></td>
 			<td width="33.33%">Status Required</td>
-			<td width="33.33%">  <?php echo$roaster->is_status_required ? 'Yes' : 'No'; ?></td>
+			<td width="33.33%">  <?php echo $roaster->is_status_required ? 'Yes' : 'No'; ?></td>
 		</tr>
 		<tr>
 			<td width="33.33%">Night Shift</td>
-			<td width="33.33%"> <?php echo$roaster->working_in_night_shift ? 'Yes' : 'No'; ?></td>
+			<td width="33.33%"> <?php echo $roaster->working_in_night_shift ? 'Yes' : 'No'; ?></td>
 		</tr>
 	</table>
 <?php }?>
@@ -92,14 +92,6 @@ foreach ($models as $model) {
 		<span style="border-bottom: 1px solid #000;">Job Description</span>
 	</h3>
 		<?= $model->job_description; ?><br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<br>
-	<br>
 	<br>
 	<br>
 	<br>
