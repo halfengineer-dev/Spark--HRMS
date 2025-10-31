@@ -721,6 +721,19 @@ class LeaveRequest extends \app\components\TActiveRecord
         return null;
     }
 
+    public static function onLeave($date)
+    {
+        return LeaveRequest::find()->where([
+            'state_id' => LeaveRequest::STATE_APPROVED
+        ])
+            ->andWhere([
+            'like',
+            'start_date',
+            $date
+        ])
+            ->count();
+    }
+
     public static function getPendingRequests()
     {
         $leave = new LeaveRequest();
