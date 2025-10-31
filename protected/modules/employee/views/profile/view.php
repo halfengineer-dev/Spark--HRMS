@@ -2,9 +2,11 @@
 use app\components\TRichTextEditor;
 use app\models\User;
 use app\modules\comment\widgets\CommentsWidget;
+use app\modules\employee\widgets\Probation;
 use app\modules\workflow\widgets\UserAction;
 use yii\bootstrap5\Alert;
 use yii\helpers\Html;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\employee\models\Profile */
 
@@ -45,21 +47,16 @@ if (is_null($model->identity)) {
     ]);
 }
 ?>
+<?php
+echo Probation::widget([
+    'model' => $model
+]);
+?>
+		
 	<div class="card">
 		<div class="card-body">
-		<div class="row">
-			<div class="col-md-3">
-			<div class="prof_img">
-                  <?php
-                if (! empty($model->profileImage)) {
-                    echo Html::img($model->profileImage->absoluteUrl, [
-                        'width' => '100%'
-                    ]);
-                }
-                ?>
-                </div>
-	</div>
-			<div class="col-md-9">    		
+			<div class="row">
+				<div class="col-md-9">    		
     <?php
 
     echo \app\components\TDetailView::widget([
@@ -80,8 +77,16 @@ if (is_null($model->identity)) {
             'contact_no:clickToCall',
             'alternate_contact',
             'private_email:email',
+            [
+                'attribute' => 'probation_till',
+                'format' => 'raw',
+                'value' => function ($model) {
+                    return Yii::$app->formatter->asDate($model->probation_till) . (($model->probation_completed) ? '' : $model->getProbationComplete());
+                }
+            ],
+            'probation_completed:date',
             'date_of_birth:date',
-            'probation_till:date',
+
             [
                 'attribute' => 'gender_type_id',
                 'value' => $model->getGenderType()
@@ -125,7 +130,113 @@ if (is_null($model->identity)) {
         ]
     ])?>
 </div>
-</div>
+
+				<div class="col-md-3 pr0">
+					<div class="card profile-panel1">
+						<div class="card-body">
+							<a
+								href="<?=Url::toRoute(['/profile/update-image','id' => $model->id])?>">
+                  <?php
+                if (! empty($model->profileImage)) {
+                    echo Html::img($model->profileImage->absoluteUrl, [
+                        'width' => '100%'
+                    ]);
+                }
+                ?>
+
+                </a>
+                <?php if (User::hasDepartment("HR")) { ?>
+                <div class="text-center p-2">
+								<a
+									href="<?=Url::toRoute(['employee/profile/update-image','id' => $model->id])?>"
+									class="btn btn-info"> Upload Image </a>
+							</div>
+               <?php }?>
+                  <?php
+                $user = $model->user;
+                echo \app\components\TDetailView::widget([
+                    'showToolbar' => false,
+                    'model' => $model,
+                    'columns' => 1,
+                    'attributes' => [
+                        'full_name',
+                        [
+                            'attribute' => 'gender',
+                            'format' => 'raw',
+                            'value' => $model->genderType
+                        ],
+
+                        [
+                            'attribute' => 'role_id',
+                            'format' => 'raw',
+                            'value' => $user->getRelatedDataLink('role_id')
+                        ],
+
+                        [
+                            'attribute' => 'state_id',
+                            'format' => 'raw',
+                            'value' => $model->getStateBadge()
+                        ],
+                        [
+                            'attribute' => 'type_id',
+                            'label' => 'Department',
+                            'format' => 'raw',
+                            'value' => $user->getRelatedDataLink('type_id')
+                        ],
+                        [
+                            'attribute' => 'type_id',
+                            'label' => 'Current Exp.',
+                            'format' => 'raw',
+                            'value' => $user->getCurrentExperience()
+                        ],
+                        [
+                            'attribute' => 'type_id',
+                            'label' => 'Total Exp.',
+                            'format' => 'raw',
+                            'value' => $user->getExperience()
+                        ],
+                        [
+                            'attribute' => 'state_id',
+                            'label' => 'Attendance',
+                            'format' => 'raw',
+                            'value' => $user->getAttendanceBadge()
+                        ],
+                        [
+                            'attribute' => 'state_id',
+                            'label' => 'Currently',
+                            'format' => 'raw',
+                            'value' => $user->getCurrentlyStatus()
+                        ],
+                        [
+                            'label' => 'Working Hours',
+                            'format' => 'raw',
+                            'value' => $model->getWorkingHours()
+                        ],
+                        [
+                            'label' => 'Active Bond',
+                            'format' => 'raw',
+                            'value' => ($model->activeBond) ? $model->activeBond->type : null,
+                            'visible' => ($model->activeBond)
+                        ],
+                        [
+                            'label' => 'Bond Valid till',
+                            'format' => 'date',
+                            'value' => ($model->activeBond) ? $model->activeBond->valid_till : null,
+                            'visible' => ($model->activeBond)
+                        ],
+                        [
+                            'attribute' => 'rating',
+                            'label' => 'Last Rating',
+                            'format' => 'text',
+                            'value' => $user->getLatestRating()
+                        ],
+                        'created_on:date'
+                    ]
+                ])?>
+               </div>
+					</div>
+				</div>
+			</div>
 <?php
 
 echo TRichTextEditor::process($model->job_description);

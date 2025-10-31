@@ -74,7 +74,9 @@ class ProfileController extends TController
                             'image-upload',
                             'image',
                             'update-image',
-                            'export-access-card-pdf'
+                            'export-access-card-pdf',
+                            'probation-complete',
+                            'checklist'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -85,7 +87,7 @@ class ProfileController extends TController
                     ],
                     [
                         'actions' => [
-                            'view',
+                            'view'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -187,6 +189,32 @@ class ProfileController extends TController
         ]);
 
         $title = "Responsibility Letter";
+        $mpdf = new TPdfWriter([
+            'mode' => 'utf-8',
+            'format' => 'A4-P',
+            'margin_left' => 20,
+            'margin_right' => 20,
+            'margin_top' => 10,
+            'margin_bottom' => 10,
+            'margin_header' => 0,
+            'margin_footer' => 0
+        ]);
+        $mpdf->WriteHTML($html);
+        $mpdf->Output($title . '.pdf', 'I');
+        exit();
+    }
+
+    public function actionChecklist($id)
+    {
+        $model = Profile::find()->where([
+            'id' => $id
+        ])->one();
+
+        $html = $this->renderPartial('checklist', [
+            'model' => $model
+        ]);
+
+        $title = "Checklist";
         $mpdf = new TPdfWriter([
             'mode' => 'utf-8',
             'format' => 'A4-P',
@@ -483,6 +511,16 @@ class ProfileController extends TController
         ]);
     }
 
+    public function actionProbationComplete($id)
+    {
+        $user = $this->findModel($id);
+        $user->probation_completed = date('Y-m-d');
+        $user->updateAttributes([
+            'probation_completed'
+        ]);
+        return $this->redirect($user->getUrl());
+    }
+
     /**
      * Finds the Profile model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
@@ -578,7 +616,7 @@ class ProfileController extends TController
                         'visible' => User::hasDepartment('HR')
                     ];
                     if ($model != null) {
-                       
+
                         $this->menu['select-account'] = [
                             'label' => '<span class="glyphicon glyphicon-send"></span> Email',
                             'title' => Yii::t('app', 'Send Confirmation Email'),
@@ -588,7 +626,7 @@ class ProfileController extends TController
                             ]),
                             'visible' => User::hasDepartment('HR')
                         ];
-                       
+
                         $this->menu['profile/update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
@@ -615,6 +653,16 @@ class ProfileController extends TController
                             'title' => Yii::t('app', 'Responsibility Letter'),
                             'url' => [
                                 'export-pdf',
+                                'id' => $model->id
+                            ],
+                            'visible' => User::hasDepartment('HR')
+                        ];
+
+                        $this->menu['checklist'] = [
+                            'label' => '<span class="glyphicon glyphicon-list-alt"></span> Checklist',
+                            'title' => Yii::t('app', 'Checklist'),
+                            'url' => [
+                                'checklist',
                                 'id' => $model->id
                             ],
                             'visible' => User::hasDepartment('HR')

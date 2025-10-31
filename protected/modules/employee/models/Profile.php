@@ -28,6 +28,7 @@ use app\modules\review\models\Goal;
 use app\modules\vaccination\models\Record as VaccinationRecord;
 use app\modules\ytd\models\Investment;
 use Yii;
+use yii\helpers\Html;
 use yii\helpers\Url;
 
 /**
@@ -53,6 +54,7 @@ use yii\helpers\Url;
  * @property string $working_hours
  * @property integer $resume_id
  * @property string $probation_till
+ * @property string $probation_completed
  * @property integer $type_id
  * @property integer $state_id
  * @property string $created_on
@@ -343,7 +345,8 @@ class Profile extends \app\components\TActiveRecord
                     'date_of_birth',
                     'exit_date',
                     'probation_till',
-                    'created_on'
+                    'created_on',
+                    'probation_completed'
                 ],
                 'safe'
             ],
@@ -353,7 +356,8 @@ class Profile extends \app\components\TActiveRecord
                     'joining_date',
                     'date_of_birth',
                     'exit_date',
-                    'probation_till'
+                    'probation_till',
+                    'probation_completed'
                 ],
                 'date'
             ],
@@ -526,6 +530,7 @@ class Profile extends \app\components\TActiveRecord
             'working_hours' => Yii::t('app', 'Working Hours'),
             'resume_id' => Yii::t('app', 'Resume'),
             'probation_till' => Yii::t('app', 'Probation Till'),
+            'probation_completed' => Yii::t('app', 'Probation Completed'),
             'type_id' => Yii::t('app', 'Type'),
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
@@ -1342,6 +1347,7 @@ class Profile extends \app\components\TActiveRecord
         $json['working_hours'] = $this->working_hours;
         $json['resume_id'] = $this->resume_id;
         $json['probation_till'] = $this->probation_till;
+        $json['probation_completed'] = $this->probation_completed;
         $json['type_id'] = $this->type_id;
         $json['state_id'] = $this->state_id;
         $json['created_on'] = $this->created_on;
@@ -1986,6 +1992,13 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(VaccinationRecord::class, [
             'user_id' => 'id'
+        ]);
+    }
+
+    public function getProbationComplete()
+    {
+        return Html::a('Completed', $this->getUrl('probation-complete'), [
+            'class' => 'btn btn-success ms-5'
         ]);
     }
 }
