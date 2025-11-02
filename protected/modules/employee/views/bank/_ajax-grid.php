@@ -21,7 +21,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'bank-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'bank-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -36,10 +36,15 @@ echo TGridView::widget([
             'country',
           /*  ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
-           /* [
-			'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-			'value' => function ($data) { return $data->getStateBadge();  },],*/
-             'created_on:datetime',
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            'created_on:datetime',
           /*  [
 				'attribute' => 'created_by_id',
 				'format'=>'raw',

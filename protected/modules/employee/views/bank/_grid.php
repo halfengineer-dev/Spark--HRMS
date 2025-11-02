@@ -35,8 +35,8 @@ Pjax::begin([
             'name',
             'account',
             'passbook_name',
-            /* 'ifsc_no',
-            ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
+            'ifsc_no',
+             /*  ['attribute' => 'type_id','filter'=>isset($searchModel)?$searchModel->getTypeOptions():null,
 			'value' => function ($data) { return $data->getType();  },],*/
             [
                 'attribute' => 'country',
@@ -51,10 +51,15 @@ Pjax::begin([
 				'attribute' => 'created_by_id',
 				'format'=>'raw',
 				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],
+				],*/
 		    [
-				    'attribute' => 'state_id','format'=>'raw','filter'=>isset($searchModel)?$searchModel->getStateOptions():null,
-				    'value' => function ($data) { return $data->getStateBadge();  },],*/
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
           /* [
 				'attribute' => 'employee_id',
 				'format'=>'raw',
