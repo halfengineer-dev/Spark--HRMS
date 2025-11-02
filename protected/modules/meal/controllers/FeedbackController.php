@@ -11,20 +11,18 @@
  */
 namespace app\modules\meal\controllers;
 
-use Yii;
-use app\modules\meal\models\Feedback;
-use app\modules\meal\models\search\Feedback as FeedbackSearch;
+use app\components\TActiveForm;
 use app\components\TController;
-use yii\web\NotFoundHttpException;
+use app\models\User;
+use app\modules\meal\models\Feedback;
+use app\modules\meal\models\FeedbackForm;
+use app\modules\meal\models\Record;
+use app\modules\meal\models\search\Feedback as FeedbackSearch;
+use Yii;
 use yii\filters\AccessControl;
 use yii\filters\AccessRule;
-use app\models\User;
 use yii\web\HttpException;
-use app\components\TActiveForm;
-use app\modules\meal\models\Record;
-use app\modules\meal\models\FeedbackForm;
-use app\modules\meal\models\Consumer;
-use yii\helpers\VarDumper;
+use yii\web\NotFoundHttpException;
 
 /**
  * FeedbackController implements the CRUD actions for Feedback model.
@@ -128,15 +126,9 @@ class FeedbackController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id = null, $record_id)
+    public function actionAdd($id = null)
     {
-        if ($record_id == null) {
-            $this->redirect([
-                'feedback'
-            ]);
-        }
         $model = new Feedback();
-        $model->record_id = $record_id;
         $model->loadDefaultValues();
         $model->state_id = Feedback::STATE_ACTIVE;
 
@@ -372,7 +364,7 @@ class FeedbackController extends TController
                             'label' => '<i class="fa fa-clone"></i> Clone',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone'),
-                            'visible' => User::isAdmin ()
+                            'visible' => User::isAdmin()
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',

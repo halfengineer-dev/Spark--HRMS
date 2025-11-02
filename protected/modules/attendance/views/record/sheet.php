@@ -5,6 +5,7 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\helpers\ArrayHelper;
 use app\modules\company\models\Company;
+use app\modules\employee\models\Profile;
 ?>
 
 <div class="wrapper">
@@ -41,7 +42,7 @@ use app\modules\company\models\Company;
                                     ->label('Date');
                                 ?>
                                 </div>
-                                <div class="col-md-5">
+								<div class="col-md-5">
                                 <?php
                                 echo $form->field($model, 'company_id')
                                     ->dropDownList($model->getCompanyDropdown())
@@ -86,6 +87,15 @@ TActiveForm::end();
 				<div class="card">
 					<div class="card-header">Attendance Sheet</div>
 					<div class="card-body">
+						<div>
+							<b>Total Employee : <?php echo $totalEmployee?></b>
+						</div>
+						<div>
+							<b>Present employee : <?php echo $presentEmployee?></b>
+						</div>
+						<div>
+							<b>Today Leave employee : <?php echo $onLeave?></b>
+						</div>
 
 						<div id="page">
 							<div class="table-responsive">
@@ -103,6 +113,7 @@ TActiveForm::end();
         echo date('d F Y', strtotime($date)) . " ( " . date('l', strtotime($date)) . " )";
         ?></b></td>
 									</tr>
+
 									<tr>
 										<th class="subheading" style="padding: 0.5rem">User ID</th>
 										<th class="subheading" style="padding: 0.5rem">Name</th>

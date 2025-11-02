@@ -274,7 +274,7 @@ trait SidebarMenu
                 ]),
                 self::addMenu(Yii::t('app', 'Policies'), '//policy', 'trophy', ! User::isGuest()),
                 self::addMenu(Yii::t('app', 'Processes'), '//policy/process', 'trophy', ! User::isGuest()),
-                
+
                 self::addMenu(Yii::t('app', 'Polls'), '//poll/post/index/', 'key', User::hasAccess(1000, 'HR')),
 
                 self::addMenu(Yii::t('app', 'Announcements'), '//announcement/post', 'bullhorn', User::hasAccess(1000, 'HR')),
@@ -286,11 +286,6 @@ trait SidebarMenu
                     self::addMenu(Yii::t('app', 'Project Status'), '//pms/project-status/', 'check-square', User::hasAccess(5000, "HR")),
                     self::addMenu(Yii::t('app', 'Rejected User Status'), '//user-status/all-rejected', 'check-square', User::hasAccess(5000, "HR")),
                     self::addMenu(Yii::t('app', 'Status'), '//report/user/status', 'th', User::hasAccess(5000, "HR"))
-                ]),
-                self::adddivider(User::hasDepartment("HR")),
-                self::addMenu(Yii::t('app', 'Bond Users'), '#', 'file-text', User::hasDepartment("HR"), [
-                    self::addMenu(Yii::t('app', 'Active Bond Users'), '//employee/bond/active', 'file-text', User::hasAccess(1000, "HR")),
-                    self::addMenu(Yii::t('app', 'Expired Bond Users'), '//employee/bond/expired', 'hourglass-end', User::hasAccess(1000, "HR"))
                 ]),
                 self::adddivider(User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Awards'), '#', 'trophy', User::hasDepartment("HR"), [
@@ -328,6 +323,11 @@ trait SidebarMenu
                 self::addModule('overtime'),
                 self::adddivider(),
                 self::addModule('meal'),
+                self::adddivider(User::hasDepartment("HR")),
+                self::addMenu(Yii::t('app', 'Bond Users'), '#', 'file-text', User::hasDepartment("HR"), [
+                    self::addMenu(Yii::t('app', 'Active Bond Users'), '//employee/bond/active', 'file-text', User::hasAccess(1000, "HR")),
+                    self::addMenu(Yii::t('app', 'Expired Bond Users'), '//employee/bond/expired', 'hourglass-end', User::hasAccess(1000, "HR"))
+                ]),
                 self::addMenu(Yii::t('app', 'Settings'), '//employee/default/settings', 'cog', ! User::isGuest())
             ], true);
         }

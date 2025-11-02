@@ -797,11 +797,17 @@ class RecordController extends TController
             ]
         ])
             ->orderBy('u.id ASC');
+        $totalEmployee = Profile::findActive()->count();
+        $onLeave = LeaveRequest::onLeave($date);
+        $presentEmployee = $totalEmployee - $onLeave;
         return $this->render('sheet', [
             'date' => $date,
             'users' => $users,
             'company' => $company,
-            'model' => $model
+            'model' => $model,
+            'totalEmployee' => $totalEmployee,
+            'onLeave' => $onLeave,
+            'presentEmployee' => $presentEmployee
         ]);
     }
 
@@ -822,12 +828,18 @@ class RecordController extends TController
             ]
         ])
             ->orderBy('u.id ASC');
+            $totalEmployee = Profile::findActive()->count();
+            $onLeave = LeaveRequest::onLeave($date);
+            $presentEmployee = $totalEmployee - $onLeave;
         $mpdf = new TPdfWriter();
         $mpdf->setFooter('Page {PAGENO}');
         $mpdf->WriteHTML($this->renderPartial('pdf_sheet', [
             'date' => $date,
             'users' => $users,
-            'company' => $company
+            'company' => $company,
+            'totalEmployee' => $totalEmployee,
+            'onLeave' => $onLeave,
+            'presentEmployee' => $presentEmployee
         ]));
         $filename = 'Atendance Sheet' . date('Y-m-d') . '.pdf';
         $mpdf->Output($filename, 'D');

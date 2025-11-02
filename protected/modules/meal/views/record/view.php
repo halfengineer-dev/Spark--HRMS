@@ -1,15 +1,12 @@
 <?php
+use app\components\TRichTextEditor;
 use app\components\useraction\UserAction;
-use app\modules\comment\widgets\CommentsWidget;
-use yii\helpers\Url;
 use app\models\User;
-use miloschuman\highcharts\Highcharts;
-use yii\bootstrap\Progress;
+use app\modules\comment\widgets\CommentsWidget;
 use app\modules\meal\models\Consumer;
 use app\modules\meal\models\Record as MealRecord;
-use app\modules\attendance\models\Record;
-use yii\helpers\VarDumper;
-use app\components\TRichTextEditor;
+use miloschuman\highcharts\Highcharts;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\meal\models\Record */
 $this->params['breadcrumbs'][] = [
@@ -84,7 +81,7 @@ $data1 = $model->FeedbackData();
         ])?>
          <?php
 
-         echo TRichTextEditor::process($model->description);
+        echo TRichTextEditor::process($model->description);
 
         ?>
 </div>
@@ -257,7 +254,7 @@ if (User::hasDepartment("HR") || User::hasDepartment("Trainings")) {
                 'consumer/non-consumers',
                 'id' => $model->id
             ]));
-            $this->context->addPanel('Feedback', 'feedback', 'Feedback', $model, null, false);
+            $this->context->addPanel('Feedback', 'feedback', 'Feedback', $model /* , null, false */);
             $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
