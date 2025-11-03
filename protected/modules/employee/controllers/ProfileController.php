@@ -513,12 +513,22 @@ class ProfileController extends TController
 
     public function actionProbationComplete($id)
     {
-        $user = $this->findModel($id);
-        $user->probation_completed = date('Y-m-d');
-        $user->updateAttributes([
-            'probation_completed'
+        $model = $this->findModel($id);
+
+        $post = \yii::$app->request->post();
+        if (\yii::$app->request->isAjax && $model->load($post)) {
+            \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            return TActiveForm::validate($model);
+        }
+        if ($model->load($post)) {
+            if ($model->save()) {
+                return $this->redirect($model->getUrl());
+            }
+        }
+        $this->updateMenuItems($model);
+        return $this->render('probation', [
+            'model' => $model
         ]);
-        return $this->redirect($user->getUrl());
     }
 
     /**

@@ -261,12 +261,12 @@ class ProfileController extends TConsoleController
     public function actionAutoBan($days = 7)
     {
         $moduleSettings = new SettingsForm();
-        
+
         if (! $moduleSettings->enable) {
             self::log("Module not enabled");
             return ExitCode::OK;
         }
-        
+
         $users = User::find()->andWhere([
             'in',
             'state_id',
@@ -468,6 +468,34 @@ class ProfileController extends TConsoleController
         }
 
         return true;
+    }
+
+    /**
+     * Sync probation for user on complete
+     *
+     * @return string
+     */
+    public function actionProbationComplete()
+    {
+        // Find profiles whose probation_till date is older than 6 months
+        $profiles = Profile::find()->where([
+            '<=',
+            'DATE_ADD(probation_till, INTERVAL 6 MONTH)',
+            date('Y-m-d')
+        ]);
+
+        self::log('Profiles found to mark probation complete: ' . $profiles->count());
+
+        foreach ($profiles->each() as $profile) {
+            if (! isset($profile->probation_completed)) {
+                $profile->probation_completed = date('Y-m-d', strtotime($profile->probation_till . ' +6 months'));
+                $profile->updateAttributes([
+                    'probation_completed'
+                ]);
+            }
+        }
+
+        self::log('Probation completion process finished successfully.');
     }
 }
 
