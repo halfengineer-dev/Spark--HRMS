@@ -1997,7 +1997,7 @@ class Profile extends \app\components\TActiveRecord
 
     public function getProbationComplete()
     {
-        return Html::a('Completed', $this->getUrl('probation-complete'), [
+        return Html::a('Mark Complete', $this->getUrl('probation-complete'), [
             'class' => 'btn btn-success ms-5'
         ]);
     }
