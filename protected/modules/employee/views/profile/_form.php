@@ -136,19 +136,28 @@ echo $form->field($model, 'alternate_contact')
 		</div>
 		 
   <?php echo $form->field($model, 'working_hours')->dropDownList($model->getWorkingTypeOptions(), ['prompt' => ''])//->textInput(['maxlength' => 128]) ?>
-<?php /*echo $form->field($model, 'resume_id')->dropDownList($model->getResumeOptions(), ['prompt' => '']) */ ?>
+<?php echo $form->field($model, 'resume_id')->dropDownList($model->getResumeOptions(), ['prompt' => ''])  ?>
 <?php
 echo $form->field($model, 'probation_till')->widget(yii\jui\DatePicker::class, [
     'options' => [
         'class' => 'form-control'
     ],
     'clientOptions' => [
-        'minDate' => date('Y-m-d'),
         'changeMonth' => true,
         'changeYear' => true
     ]
 ])?>
-	 		
+<?php
+echo $form->field($model, 'probation_completed')->widget(yii\jui\DatePicker::class, [
+    'options' => [
+        'class' => 'form-control'
+    ],
+    'clientOptions' => [
+       
+        'changeMonth' => true,
+        'changeYear' => true
+    ]
+])?>
 <?php /* echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) */ ?>
 <?php if(User::isAdmin()){?>	 <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
 	 <?php }?>		
