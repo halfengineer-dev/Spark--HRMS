@@ -47,7 +47,7 @@ echo $form->field($model, 'end_time')->widget(yii\jui\DatePicker::class, [
 ])?>
 
 		 <?php echo $form->field($model, 'amount')->textInput()  ?>
-		 	 <?php echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(),['prompt' => ''/*, 'disabled' => true]*/])  ?>
+		 <?php //echo $form->field($model, 'user_id')->dropDownList($model->getUserOptions(),['prompt' => ''/*, 'disabled' => true]*/])  ?>
 	 		
 
 
