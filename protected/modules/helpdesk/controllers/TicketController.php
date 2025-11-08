@@ -226,7 +226,14 @@ class TicketController extends TController
             'type_id' => $model->helpdesk->type->id,
             'u.state_id' => User::STATE_ACTIVE
         ]);
-
+        $dataProvider->query->joinWith('role as r');
+        $dataProvider->query->andWhere([
+            'not in',
+            'r.rank_id',
+            [
+                1
+            ]
+        ]);
         $dataProvider->query->orWhere([
             'and',
             [
