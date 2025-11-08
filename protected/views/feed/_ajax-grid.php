@@ -24,7 +24,7 @@ use yii\widgets\Pjax;
 				</table>
 
 			</div>
-			<span><?=//Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
+			<span><?php //echo Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
 		</div>
 	</div>
 
