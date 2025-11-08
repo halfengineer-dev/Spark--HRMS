@@ -11,7 +11,7 @@ use app\models\Feed;
                     <?php
                     echo ListView::widget([
                         'dataProvider' => $dataProvider,
-                        'layout' => "{items}{pager}\n",
+                        //'layout' => "{items}{pager}\n",
                         'itemView' => '_list'
                     ]);
                     ?>

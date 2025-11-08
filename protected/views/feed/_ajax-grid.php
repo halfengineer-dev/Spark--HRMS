@@ -15,7 +15,7 @@ use yii\widgets\Pjax;
                                         <?php
                                         echo ListView::widget([
                                             'dataProvider' => $dataProvider,
-                                            'layout' => "{summary}\n\n{items}",
+                                            //'layout' => "{summary}\n\n{items}",
                                             'itemView' => '//feed/_list'
                                         ]);
                                         ?>
@@ -24,7 +24,7 @@ use yii\widgets\Pjax;
 				</table>
 
 			</div>
-			<span><?=Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
+			<span><?=//Html::a('Show More ... ', Url::toRoute('/feed/more'), ['class' => 'btn btn-success']);?></span>
 		</div>
 	</div>
 
