@@ -68,8 +68,8 @@ class ReportController extends TController
             $title = date('Y', strtotime($year));
             $searchAttribute = date('Y', strtotime($year));
         }
-        $dataProvider->query->andFilterWhere([
-            'YEAR(`day`)' => $year
+        $dataProvider->query->andFilterWhere(['like',
+            'day' => $searchAttribute
         ]);
         $data = [];
         $record = [];

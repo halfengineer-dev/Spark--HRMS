@@ -25,29 +25,29 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
 ;
 ?>
 <div class="wrapper">
-		<div class="card">
-			<header class="card-header"> <?php echo Yii::t('app','Expenses Report');?> </header>
-			<div class="task-index card-body">
-					<ul class="nav nav-tabs">
-						<li <?php if($duration == 'yearly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['index', 'duration' => 'yearly','id'=> $company_id])?>">Yearly</a></li>
-						<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
-							href="<?=Url::to(['index', 'duration' => 'monthly','id'=> $company_id])?>">Monthly</a></li>
+	<div class="card">
+		<header class="card-header"> <?php echo Yii::t('app','Expenses Report');?> </header>
+		<div class="task-index card-body">
+			<ul class="nav nav-tabs">
+				<li <?php if($duration == 'yearly'){?> class="active" <?php }?>><a
+					href="<?=Url::to(['index', 'duration' => 'yearly','id'=> $company_id])?>">Yearly</a></li>
+				<li <?php if($duration == 'monthly'){?> class="active" <?php }?>><a
+					href="<?=Url::to(['index', 'duration' => 'monthly','id'=> $company_id])?>">Monthly</a></li>
 
-					</ul>
-				
-				<div class="mt-20 mb-20">
+			</ul>
+
+			<div class="mt-20 mb-20">
             	 <?php
             $form = TActiveForm::begin([
                 'id' => 'expense-form',
                 'method' => "GET",
-                'options'=>[
-                    'class'=>'row'
+                'options' => [
+                    'class' => 'row'
                 ]
             ]);
             ?>
             <div class="col-sm-3">
-						<label>Company</label>
+					<label>Company</label>
             <?php
 
             echo Html::dropDownList('company_id', Html::encode($company_id), ArrayHelper::map(Company::findActive()->all(), 'id', 'title'), [
@@ -57,8 +57,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
             ]);
             ?>
         </div>
-					<div class="col-md-3">
-						<label><?php echo ($duration == 'yearly')?'Year':'Month'?>&nbsp;&nbsp;</label> <br>
+				<div class="col-md-3">
+					<label><?php echo ($duration == 'yearly')?'Year':'Month'?>&nbsp;&nbsp;</label>
+					<br>
 				<?php
 
     echo DatePicker::widget([
@@ -77,7 +78,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Expense');
     ]);
     ?>
 				</div>
-					<div class="col-md-2">
+				<div class="col-md-2">
        				 <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'expense-form-submit','class' =>  'btn btn-success mt-20' ]) ?>
     			</div>
 				 <?php TActiveForm::end(); ?>
@@ -132,7 +133,7 @@ echo Highcharts::widget([
 				<div class="content-section">
 				<?php Pjax::begin(['id'=>'expense-pjax-grid']); ?>
     <?php
-    $dataProvider =  $dataProvider;
+    $dataProvider = $dataProvider;
     echo TGridView::widget([
         'id' => 'expense-grid-view',
         'dataProvider' => $dataProvider,
@@ -152,20 +153,20 @@ echo Highcharts::widget([
             [
                 'header' => '<a>Amount (USD)</a>',
                 'attribute' => 'amount',
-                'footer' => $dataProvider->query->sum('amount'),
+                'footer' => $dataProvider->query->sum('amount')
             ],
             [
                 'header' => '<a>Paid (USD)</a>',
                 'attribute' => 'sum',
-                'value' => function ($data) {
-                    return $data->getExpenseAmount(Expense::TYPE_YEARLY, Expense::STATE_PAID);
+                'value' => function ($data) use ($duration) {
+                    return $data->getExpenseAmount($duration == 'yearly' ? Expense::TYPE_YEARLY : Expense::TYPE_MONTHLY, Expense::STATE_PAID);
                 }
             ],
             [
                 'header' => '<a>UnPaid (USD)</a>',
                 'attribute' => 'sumpaid',
-                'value' => function ($data) {
-                return $data->getExpenseAmount(Expense::TYPE_YEARLY, Expense::STATE_UNPAID);
+                'value' => function ($data)use ($duration) {
+                return $data->getExpenseAmount($duration == 'yearly' ? Expense::TYPE_YEARLY : Expense::TYPE_MONTHLY, Expense::STATE_UNPAID);
                 }
             ]
         ]
@@ -174,6 +175,6 @@ echo Highcharts::widget([
 
 <?php Pjax::end(); ?>
 				</div>
-			</div>
 		</div>
 	</div>
+</div>
