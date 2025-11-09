@@ -7,11 +7,11 @@
 # remains the property of ToXSL Technologies Pvt. Ltd. and its partners.
 # Unauthorized copying of this file, via any medium is strictly prohibited.
 #
-# Docker compose for ${PROJECT_NAME} project
+# Docker compose for promis project
 #
 ##########################################################################
 
-name: ${PROJECT_NAME}
+name: promis
 services:
 ################################### WEB #######################################
   web:
@@ -56,15 +56,14 @@ services:
     
 ################################# MariaDB Cluster #########################################        
   mysql:
-    image: bitnami/mariadb-galera
+    image: mariadb
     user: "root:root"
     ports:
       - 3306
     volumes:
-      - ./cluster/mysql:/bitnami
+      - ./cluster/mysql:/var/lib/mysql
       - ./:/var/www/html
     environment:
-      - ALLOW_EMPTY_PASSWORD=yes
       - MARIADB_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MARIADB_DATABASE=${MYSQL_DATABASE}
       - MARIADB_USER=${MYSQL_USER}

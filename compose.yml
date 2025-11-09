@@ -7,11 +7,11 @@
 # remains the property of ToXSL Technologies Pvt. Ltd. and its partners.
 # Unauthorized copying of this file, via any medium is strictly prohibited.
 #
-# Docker compose for ${PROJECT_NAME} project
+# Docker compose for promis project
 #
 ##########################################################################
 
-name: ${PROJECT_NAME}
+name: promis
 services:
 ################################### WEB #######################################
   web:

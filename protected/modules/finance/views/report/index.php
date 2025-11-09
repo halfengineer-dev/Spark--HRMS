@@ -4,6 +4,7 @@ use app\components\grid\TGridView;
 use app\modules\company\models\Company;
 use app\modules\finance\models\Expense;
 use miloschuman\highcharts\Highcharts;
+use yii\data\ArrayDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -133,6 +134,31 @@ echo Highcharts::widget([
 				<div class="content-section">
 				<?php Pjax::begin(['id'=>'expense-pjax-grid']); ?>
     <?php
+    $dataProviderType = new ArrayDataProvider([
+        'allModels' => $data
+    ]);
+
+    echo TGridView::widget([
+        'id' => 'summary-grid-view',
+        'dataProvider' => $dataProviderType,
+        'enableRowClick' => false,
+        'showFooter' => true,
+        'footerRowOptions' => [
+            'style' => 'font-weight:bold;color:#ff44ff;font-size:150%'
+        ],
+        'columns' => [
+            [
+                'header' => '<a>name</a>',
+                'value' => 'name'
+            ],
+            [
+                'class' => 'app\components\grid\TSumColumn',
+                'header' => '<a>Expense (USD)</a>',
+                'value' => 'y'
+            ]
+        ]
+    ]);
+
     $dataProvider = $dataProvider;
     echo TGridView::widget([
         'id' => 'expense-grid-view',
@@ -165,8 +191,8 @@ echo Highcharts::widget([
             [
                 'header' => '<a>UnPaid (USD)</a>',
                 'attribute' => 'sumpaid',
-                'value' => function ($data)use ($duration) {
-                return $data->getExpenseAmount($duration == 'yearly' ? Expense::TYPE_YEARLY : Expense::TYPE_MONTHLY, Expense::STATE_UNPAID);
+                'value' => function ($data) use ($duration) {
+                    return $data->getExpenseAmount($duration == 'yearly' ? Expense::TYPE_YEARLY : Expense::TYPE_MONTHLY, Expense::STATE_UNPAID);
                 }
             ]
         ]
