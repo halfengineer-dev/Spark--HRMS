@@ -136,7 +136,7 @@ echo $form->field($model, 'alternate_contact')
 		</div>
 		 
   <?php echo $form->field($model, 'working_hours')->dropDownList($model->getWorkingTypeOptions(), ['prompt' => ''])//->textInput(['maxlength' => 128]) ?>
-<?php echo $form->field($model, 'resume_id')->dropDownList($model->getResumeOptions(), ['prompt' => ''])  ?>
+<?php echo $form->field($model, 'resume_id') ?>
 <?php
 echo $form->field($model, 'probation_till')->widget(yii\jui\DatePicker::class, [
     'options' => [
@@ -153,7 +153,7 @@ echo $form->field($model, 'probation_completed')->widget(yii\jui\DatePicker::cla
         'class' => 'form-control'
     ],
     'clientOptions' => [
-       
+
         'changeMonth' => true,
         'changeYear' => true
     ]
