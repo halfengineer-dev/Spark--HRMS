@@ -219,16 +219,15 @@ class Profile extends \app\components\TActiveRecord
                 self::STATE_DELETED
             ],
             self::STATE_ACTIVE => [
-                self::STATE_INACTIVE,
                 self::STATE_BANNED,
                 self::STATE_DELETED
             ],
             self::STATE_BANNED => [
                 self::STATE_ACTIVE,
-                self::STATE_INACTIVE
+                self::STATE_DELETED
             ],
             self::STATE_DELETED => [
-                self::STATE_INACTIVE
+                self::STATE_ACTIVE
             ]
         ];
     }
