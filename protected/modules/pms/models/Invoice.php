@@ -147,10 +147,10 @@ class Invoice extends \app\components\TActiveRecord
     {
         return [
             "Cash/Cheque",
-            "Online(upwork)",
-            "PayPal/Payoneer",
-            "WireTransfer/ACH/NEFT",
-            "WesternUnion"
+            "upwork",
+            "PayPal/Stripe/Payoneer",
+            "WireTransfer/ACH/NEFT/BankTransfer",
+            "Others"
         ];
     }
 
