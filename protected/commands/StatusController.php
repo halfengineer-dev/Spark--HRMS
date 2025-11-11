@@ -55,7 +55,7 @@ class StatusController extends TConsoleController
                 }
                 $dayStatus->save();
             }
-            // Record::statusAttendance($dayStatus);
+            Record::statusAttendance($dayStatus);
         }
 
         return true;
