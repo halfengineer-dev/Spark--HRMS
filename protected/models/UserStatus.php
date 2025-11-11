@@ -986,14 +986,13 @@ class UserStatus extends \app\components\TActiveRecord
         $query = ProjectStatus::find()->where([
             'created_by_id' => $this->created_by_id,
             'date' => $this->date
+        ])->andWhere([
+            'not in',
+            'state_id',
+            ProjectStatus::STATE_APPROVED
         ]);
 
-        foreach ($query->each() as $project) {
-            if ($project->state_id != ProjectStatus::STATE_APPROVED) {
-                return false;
-            }
-        }
-        return true;
+        return $query->count() == 0;
     }
 
     public function getAttendanceRecord()
