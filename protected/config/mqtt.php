@@ -1,7 +1,10 @@
 <?php
 return [
-    'class' => 'app\modules\mqtt\components\MqttManager'
-    // 'server' => 'mysql:host=127.0.0.1;dbname=test',
-    // 'username' => 'root',
-    // 'password' => '',
+    'class' => 'app\modules\mqtt\components\MqttManager',
+    'host' => 'mqtt.jiweb.in',
+    
+//     'port' =>1883,
+//     'portSSL' =>8883,
+//     'wsportSSL' =>8084,
+//     'wsport' =>8083,
 ];
