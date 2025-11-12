@@ -460,7 +460,7 @@ class Warning extends \app\components\TActiveRecord
 
     public function getDepartment()
     {
-        return $this->employee->department;
+        return $this->employee->user->department;
     }
 
     public function getDesignation()
