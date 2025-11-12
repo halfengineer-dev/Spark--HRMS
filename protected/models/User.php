@@ -1640,7 +1640,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $user = Yii::$app->user->identity;
         if ($user == null)
             return false;
-        return ($user->isActive() && $user->hasRank(1000));
+        return ($user->isActive() && $user->hasRank(5000));
     }
 
     public function isSelf()
