@@ -761,10 +761,6 @@ class Reading extends \app\components\TActiveRecord
                 'date' => SORT_ASC
             ])->one();
 
-            $last = $query->orderBy([
-                'date' => SORT_DESC
-            ])->one();
-
             if ($last && $reading) {
 
                 $count[$day] = $last->value - $reading->value;
