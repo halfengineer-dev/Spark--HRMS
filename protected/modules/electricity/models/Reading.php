@@ -140,6 +140,9 @@ class Reading extends \app\components\TActiveRecord
         $query->andWhere([
             'meter_id' => $this->meter_id
         ]);
+        $query->andFilterWhere([
+            'time' => $this->time
+        ]);
         $query->andWhere([
             '<=',
             'DATE(date)',
