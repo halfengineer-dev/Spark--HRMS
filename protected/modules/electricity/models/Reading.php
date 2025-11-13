@@ -765,9 +765,9 @@ class Reading extends \app\components\TActiveRecord
                 'date' => SORT_DESC
             ])->one();
 
-            if ($last) {
+            if ($last && $reading) {
 
-                $count[$day] = $last->value - $reading ? $reading->value : 0;
+                $count[$day] = $last->value - $reading->value;
             } else {
                 $count[$day] = 0;
             }
