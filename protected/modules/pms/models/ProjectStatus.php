@@ -83,13 +83,13 @@ class ProjectStatus extends \app\components\TActiveRecord
         if ($this->project->manager_id == Yii::$app->user->identity->id) {
             return true;
         }
-        if (User::hasRankGreaterThan(5000) && User::hasDepartment('HR')) {
+        if ( User::hasDepartment('HR')) {
             return true;
         }
-        if (User::hasRankGreaterThan(1000) && Yii::$app->user->identity->department->isAllowedSubDepartments($this->createdBy->type_id)) {
+        if ( Yii::$app->user->identity->department->isAllowedSubDepartments($this->createdBy->type_id)) {
             return true;
         }
-        if (User::hasRankGreaterThan(5000) && Yii::$app->user->identity->isManagedUser($this->created_by_id)) {
+        if (Yii::$app->user->identity->isManagedUser($this->created_by_id)) {
             return true;
         }
 
@@ -514,8 +514,9 @@ class ProjectStatus extends \app\components\TActiveRecord
 
             switch ($this->state_id) {
                 case self::STATE_APPROVED:
-                    if (! User::isAdmin() && $this->created_by_id == Yii::$app->user->id)
+                    if (! User::isAdmin() && $this->createdBy->isSelf()) {
                         return false;
+                    }
                     if ($this->project->git_enabled && $this->getUnapprovedGitMergesCount() > 0) {
                         $this->addError('title', 'Unmerged requests found on git');
                         return false;
@@ -530,8 +531,9 @@ class ProjectStatus extends \app\components\TActiveRecord
                 case self::STATE_DRAFT:
                     return false;
                 case self::STATE_REJECTED:
-                    if (! User::isAdmin() && $this->created_by_id == Yii::$app->user->id)
+                    if (! User::isAdmin() && $this->created_by_id == Yii::$app->user->id) {
                         return false;
+                    }
 
                 case self::STATE_SUBMITTED:
                     break;
