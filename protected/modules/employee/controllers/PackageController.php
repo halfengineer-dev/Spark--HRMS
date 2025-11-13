@@ -425,8 +425,8 @@ class PackageController extends TController
         $model = new Package();
         $model->loadDefaultValues();
         $model->state_id = Package::STATE_ACTIVE;
-        $model->effective_from_date = Goal::updateStartDate($model->effective_from_date);
-        $model->next_review_date = Goal::updateEndDate($model->effective_from_date);
+        $model->effective_from_date = Goal::updateStartDate($old->effective_from_date ?? date('Y-m-d'));
+        $model->next_review_date = Goal::updateEndDate($old->next_review_date);
 
         $model->gross = $old->gross;
 
