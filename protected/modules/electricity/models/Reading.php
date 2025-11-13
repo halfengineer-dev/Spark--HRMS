@@ -763,7 +763,7 @@ class Reading extends \app\components\TActiveRecord
 
             if ($last && $reading) {
 
-                $count[$day] = $last->value - $reading->value;
+                $count[$day] = $reading->value - $last->value;
             } else {
                 $count[$day] = 0;
             }
