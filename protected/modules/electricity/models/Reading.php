@@ -117,6 +117,9 @@ class Reading extends \app\components\TActiveRecord
         $query->andFilterWhere([
             'DATE(date)' => $startDate
         ]);
+        $query->andFilterWhere([
+            'time' => $this->time
+        ]);
 
         return $query;
     }
