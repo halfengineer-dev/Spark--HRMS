@@ -56,6 +56,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'attribute' => 'lastReading',
                     'value' => $model->getLastReading()
                 ],
+                [
+                    'attribute' => 'UnitsConsumed',
+                    'value' => $model->getUnitsConsumed()
+                ],
                 'created_on:datetime',
                 'updated_on:datetime',
                 [

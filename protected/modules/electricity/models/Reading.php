@@ -151,13 +151,11 @@ class Reading extends \app\components\TActiveRecord
      * @param array $readings
      * @return float
      */
-    public function calculateUnitsConsumed($since = '-1 day')
+    public function getUnitsConsumed($since = '-1 day')
     {
-        $startDate = date('Y-m-d', strtotime($since));
+        $lastreading = $this->getLastReading($since);
 
-        $this->getReadings($startDate)->one;
-
-        return $totalUnits;
+        return $this->value - ($lastreading ? $lastreading->value : 0);
     }
 
     /**
