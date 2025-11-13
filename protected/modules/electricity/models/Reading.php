@@ -130,7 +130,7 @@ class Reading extends \app\components\TActiveRecord
     {
         $startDate = date('Y-m-d', strtotime($since));
 
-        $query = self::findActive()->orderBy([
+        $query = self::findActive()->cache()->orderBy([
             'date' => SORT_DSC
         ]);
         $query->andWhere([
