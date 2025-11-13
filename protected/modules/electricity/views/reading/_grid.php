@@ -62,6 +62,19 @@ echo TGridView::widget([
             }
         ],
         'value',
+        [
+            'class' => 'app\components\grid\TSumColumn',
+            'attribute' => 'UnitsConsumed',
+            'value' => function ($data) {
+                return $data->getUnitsConsumed();
+            }
+        ],
+        [
+            'attribute' => 'LastReading',
+            'value' => function ($data) {
+                return $data->getLastReading();
+            }
+        ],
         'created_on:datetime',
         [
             'attribute' => 'created_by_id',
