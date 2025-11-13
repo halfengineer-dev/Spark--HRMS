@@ -129,16 +129,16 @@ class Reading extends \app\components\TActiveRecord
      */
     public function getLastReading($since = '-1 day')
     {
-        $startDate = date('Y-m-d', strtotime($since));
+        $startDate = date('Y-m-d', strtotime($since, strtotime($this->date)));
 
         $query = self::findActive()->cache()->orderBy([
-            'date' => Sort::SORT_DESC
+            'date' => SORT_DESC
         ]);
         $query->andWhere([
             'meter_id' => $this->meter_id
         ]);
         $query->andWhere([
-            '<',
+            '<=',
             'DATE(date)',
             $startDate
         ]);
@@ -155,8 +155,12 @@ class Reading extends \app\components\TActiveRecord
     public function getUnitsConsumed($since = '-1 day')
     {
         $lastreading = $this->getLastReading($since);
-
-        return $this->value - ($lastreading ? $lastreading->value : 0);
+        self::log('Last Reading: ' . $lastreading);
+        self::log('Current Reading: ' . $this);
+        if ($lastreading) {
+            return $this->value - $lastreading->value;
+        }
+        return 0;
     }
 
     /**
