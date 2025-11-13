@@ -44,7 +44,12 @@ echo TGridView::widget([
     ],
     'columns' => [
         'id',
-        'date:date',
+        [
+            'attribute' => 'date',
+            'value' => function ($data) {
+                return date('Y-m-d l', strtotime($data->date));
+            }
+        ],
         'time:time',
         [
             'attribute' => 'meter_id',
