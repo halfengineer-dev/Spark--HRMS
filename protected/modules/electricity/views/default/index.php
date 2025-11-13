@@ -24,7 +24,7 @@ use app\modules\electricity\models\Meter;
                 'url' => Url::toRoute([
                     '/electricity/reading/index'
                 ]),
-                'data' => Reading::getUnits(),
+                'data' => Reading::findActive()->count(),
                 'header' => 'Today Reading'
             ],
 
@@ -34,16 +34,6 @@ use app\modules\electricity\models\Meter;
                 ]),
                 'data' => Reading::getUnitRate(),
                 'header' => 'Charges'
-            ],
-         
-
-            [
-                'url' => Url::toRoute([
-                    '/electricity/reading'
-                ]),
-                'color' => 'yellow',
-                'data' => Reading::getUnits() * Reading::getUnitRate(),
-                'header' => 'Total Charges'
             ]
         ]
     ]);
@@ -52,89 +42,44 @@ use app\modules\electricity\models\Meter;
       </div>
 	</div>
 
-<div class="row">
-    <!-- Daily Consumption Comparison -->
-    <div class="col-md-6">
-        <?= Highcharts::widget([
-            'options' => [
-                'credits' => ['enabled' => false],
-                'chart' => ['type' => 'column'],
-                'title' => ['text' => 'Daily Consumption Comparison'],
-                'xAxis' => [
-                    'categories' => array_map(fn($m) => $m->meter_number, $meters),
-                    'title' => ['text' => 'Meters']
-                ],
-                'yAxis' => [
-                    'title' => ['text' => 'Units Consumed'],
-                    'min' => 0
-                ],
-                'legend' => [
-                    'align' => 'center',
-                    'verticalAlign' => 'bottom',
-                    'layout' => 'horizontal'
-                ],
-                'tooltip' => [
-                    'headerFormat' => '<b>{point.key}</b><br>',
-                    'pointFormat' => '{series.name}: {point.y} units'
-                ],
-                'series' => [
-                    [
-                        'name' => 'Previous Day',
-                        'color' => '#FF0000', // red
-                        'data' => array_values($dailyPrevious)
-                    ],
-                    [
-                        'name' => 'Current Day',
-                        'color' => '#FFA500', // orange
-                        'data' => array_values($dailyCurrent)
-                    ]
-                ]
-            ]
-        ]);?>
-    </div>
-
-    <!-- Monthly Consumption Trend -->
-    <div class="col-md-6">
-        <?= Highcharts::widget([
-            'options' => [
-                'credits' => ['enabled' => false],
-                'chart' => ['type' => 'line'],
-                'title' => ['text' => 'Monthly Consumption Trend'],
-                'xAxis' => [
-                    'categories' => array_map(fn($m) => $m->meter_number, $meters),
-                    'title' => ['text' => 'Meters']
-                ],
-                'yAxis' => [
-                    'title' => ['text' => 'Units Consumed'],
-                    'min' => 0
-                ],
-                'legend' => [
-                    'align' => 'center',
-                    'verticalAlign' => 'bottom',
-                    'layout' => 'horizontal'
-                ],
-                'tooltip' => [
-                    'headerFormat' => '<b>{point.key}</b><br>',
-                    'pointFormat' => '{series.name}: {point.y} units'
-                ],
-                'series' => [
-                    [
-                        'name' => 'Previous Month',
-                        'color' => '#FF0000', // red
-                        'data' => array_values($monthlyPrevious)
-                    ],
-                    [
-                        'name' => 'Current Month',
-                        'color' => '#FFA500', // orange
-                        'data' => array_values($monthlyCurrent)
-                    ]
-                ]
-            ]
-        ]);?>
-    </div>
-</div>
-
 	<div class="card">
-		<div class="card-body"></div>
+		<div class="card-body">
+			<div class="row">
+				<div class="col-md-12">
+               <?php
+
+            $data = Reading::monthly();
+            echo Highcharts::widget([
+                'options' => [
+                    'credits' => array(
+                        'enabled' => false
+                    ),
+                    'title' => [
+                        'text' => 'Monthly  '
+                    ],
+                    'chart' => [
+                        'type' => 'spline'
+                    ],
+                    'xAxis' => [
+                        'categories' => array_keys($data)
+                    ],
+                    'yAxis' => [
+                        'title' => [
+                            'text' => 'Count'
+                        ]
+                    ],
+                    'series' => [
+                        [
+                            'name' => 'readings',
+                            'data' => array_values($data)
+                        ]
+                    ]
+                ]
+            ]);
+            ?>
+            </div>
+
+			</div>
+		</div>
 	</div>
 </div>

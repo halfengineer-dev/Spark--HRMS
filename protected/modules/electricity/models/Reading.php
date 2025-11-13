@@ -200,17 +200,6 @@ class Reading extends \app\components\TActiveRecord
         return $totalUnits * $unitRate;
     }
 
-    /**
-     * Original getUnits() logic for backward compatibility.
-     */
-    public static function getUnits()
-    {
-        $readings = self::getReadings();
-        $totalUnits = self::calculateUnits($readings);
-
-        return $totalUnits;
-    }
-
     public static function getStateWorkflow()
     {
         return [
@@ -687,5 +676,52 @@ class Reading extends \app\components\TActiveRecord
             static::sendDailyLimitExceededEmail($this);
         }
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    /**
+     * Get number of records created in each month
+     *
+     * @param integer $state
+     * @param integer $created_by_id
+     * @param string $dateAttribute
+     * @return number[]
+     */
+    public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'date')
+    {
+        $date = new \DateTime(date('Y-m'));
+
+        $date->modify('-1 year');
+
+        $count = [];
+        $query = self::find()->cache();
+        for ($i = 1; $i <= 12; $i ++) {
+            $date->modify('+1 months');
+            $year = $date->format('Y');
+            $month = $date->format('m');
+
+            $query->where([
+                "MONTH($dateAttribute)" => $month,
+                "YEAR($dateAttribute)" => $year
+            ]);
+
+            $query->andFilterWhere([
+                'created_by_id' => $created_by_id
+            ]);
+
+            $first = $query->orderBy([
+                'date' => SORT_ASC
+            ])->one();
+            $last = $query->orderBy([
+                'date' => SORT_DESC
+            ])->one();
+
+            if ($first && $last) {
+
+                $count["$year-$month"] = $last->value - $first->value;
+            } else {
+                $count["$year-$month"] = 0;
+            }
+        }
+        return $count;
     }
 }
