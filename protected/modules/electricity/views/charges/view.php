@@ -4,7 +4,7 @@ use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
 /* @var $model app\modules\electricity\models\Charges */
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Electricities'),
+    'label' => Yii::t('app', 'Electricity'),
     'url' => [
         '/electricity'
     ]

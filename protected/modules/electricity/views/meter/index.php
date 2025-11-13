@@ -7,7 +7,7 @@ use yii\grid\GridView;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Electricities'),
+    'label' => Yii::t('app', 'Electricity'),
     'url' => [
         '/electricity'
     ]

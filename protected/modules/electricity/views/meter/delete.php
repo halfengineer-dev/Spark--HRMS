@@ -6,7 +6,7 @@ use app\components\TActiveForm;
 /* @var $this yii\web\View */
 /* @var $model app\modules\electricity\models\Meter */
 $this->params['breadcrumbs'][] = [
-    'label' => Yii::t('app', 'Electricities'),
+    'label' => Yii::t('app', 'Electricity'),
     'url' => [
         '/electricity'
     ]
