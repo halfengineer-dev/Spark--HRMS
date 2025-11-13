@@ -52,10 +52,10 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'format' => 'raw',
                     'value' => $model->getStateBadge()
                 ],
-                // [
-                // 'attribute' => 'type_id',
-                // 'value' => $model->getType()
-                // ],
+                [
+                    'attribute' => 'lastReading',
+                    'value' => $model->getLastReading()
+                ],
                 'created_on:datetime',
                 'updated_on:datetime',
                 [
@@ -87,6 +87,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="reading-panel">
             <?php
             $this->context->startPanel();
+            $this->context->addPanel('Readings', 'readings', 'Reading', $model /* ,null,true */);
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>

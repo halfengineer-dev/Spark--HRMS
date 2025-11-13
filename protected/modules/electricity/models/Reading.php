@@ -49,7 +49,7 @@ class Reading extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->value;
+        return (string) $this->value . ' -  [' . $this->date . ' ' . $this->time . ']';
     }
 
     public static function getMeterOptions()
@@ -105,18 +105,59 @@ class Reading extends \app\components\TActiveRecord
      *            optional start date for custom range
      * @return array
      */
-    public static function getReadings($startDate = null)
+    public function getReadings($startDate = null)
     {
         $query = self::findActive()->orderBy([
-            'date' => SORT_ASC
+            'date' => SORT_DSC
         ]);
-
-        $today = date('Y-m-d');
         $query->andWhere([
-            'DATE(date)' => $today
+            'meter_id' => $this->meter_id
+        ]);
+        $query->andFilterWhere([
+            'DATE(date)' => $startDate
         ]);
 
-        return $query->all();
+        return $query;
+    }
+
+    /**
+     * Calculate total units from an array of readings.
+     *
+     * @param array $readings
+     * @return float
+     */
+    public function getLastReading($since = '-1 day')
+    {
+        $startDate = date('Y-m-d', strtotime($since));
+
+        $query = self::findActive()->orderBy([
+            'date' => SORT_DSC
+        ]);
+        $query->andWhere([
+            'meter_id' => $this->meter_id
+        ]);
+        $query->andWhere([
+            '<',
+            'DATE(date)',
+            $startDate
+        ]);
+
+        return $query->one();
+    }
+
+    /**
+     * Calculate total units from an array of readings.
+     *
+     * @param array $readings
+     * @return float
+     */
+    public function calculateUnitsConsumed($since = '-1 day')
+    {
+        $startDate = date('Y-m-d', strtotime($since));
+
+        $this->getReadings($startDate)->one;
+
+        return $totalUnits;
     }
 
     /**
