@@ -109,7 +109,7 @@ class Reading extends \app\components\TActiveRecord
     public function getReadings($startDate = null)
     {
         $query = self::findActive()->orderBy([
-            'date' => SORT_DSC
+            'date' => SORT_DESC
         ]);
         $query->andWhere([
             'meter_id' => $this->meter_id
