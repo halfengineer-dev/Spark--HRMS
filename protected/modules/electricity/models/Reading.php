@@ -735,4 +735,44 @@ class Reading extends \app\components\TActiveRecord
         }
         return $count;
     }
+
+    public static function daily($state = null, $created_by_id = null, $dateAttribute = 'date')
+    {
+        $date = new \DateTime();
+        $date->modify('-30 days');
+
+        $count = [];
+        $query = self::find()->cache(60);
+        $last = null;
+        for ($i = 1; $i <= 30; $i ++) {
+            $date->modify('+1 days');
+            $day = $date->format('Y-m-d');
+
+            $query->where([
+                "DATE($dateAttribute)" => $day
+            ]);
+            if ($created_by_id !== null) {
+                $query->andWhere([
+                    'created_by_id' => $created_by_id
+                ]);
+            }
+
+            $reading = $query->orderBy([
+                'date' => SORT_ASC
+            ])->one();
+
+            $last = $query->orderBy([
+                'date' => SORT_DESC
+            ])->one();
+
+            if ($last) {
+
+                $count[$day] = $last->value - $reading ? $reading->value : 0;
+            } else {
+                $count[$day] = 0;
+            }
+            $last = $reading;
+        }
+        return $count;
+    }
 }

@@ -82,4 +82,44 @@ use app\modules\electricity\models\Meter;
 			</div>
 		</div>
 	</div>
+	<div class="card">
+		<div class="card-body">
+			<div class="row">
+				<div class="col-md-12">
+               <?php
+
+            $data = Reading::daily();
+            echo Highcharts::widget([
+                'options' => [
+                    'credits' => array(
+                        'enabled' => false
+                    ),
+                    'title' => [
+                        'text' => 'Daily  '
+                    ],
+                    'chart' => [
+                        'type' => 'spline'
+                    ],
+                    'xAxis' => [
+                        'categories' => array_keys($data)
+                    ],
+                    'yAxis' => [
+                        'title' => [
+                            'text' => 'Units Consumed'
+                        ]
+                    ],
+                    'series' => [
+                        [
+                            'name' => 'readings',
+                            'data' => array_values($data)
+                        ]
+                    ]
+                ]
+            ]);
+            ?>
+            </div>
+
+			</div>
+		</div>
+	</div>
 </div>
