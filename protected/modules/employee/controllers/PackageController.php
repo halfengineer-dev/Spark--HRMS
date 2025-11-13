@@ -611,7 +611,7 @@ class PackageController extends TController
                             'label' => '<i class="fa fa-clone"></i> Clone',
                             'title' => Yii::t('app', 'Clone'),
                             'url' => $model->getUrl('clone'),
-                            'visible' => User::isAdmin()
+                            'visible' => User::hasDepartment("HR")
                         );
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
