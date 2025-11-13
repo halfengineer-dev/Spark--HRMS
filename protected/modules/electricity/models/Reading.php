@@ -287,12 +287,10 @@ class Reading extends \app\components\TActiveRecord
         return $charge ? $charge->unit_rate : 0;
     }
 
-    public static function sendDailyLimitExceededEmail($model)
+    public function sendDailyLimitExceededEmail($dailyLimit)
     {
-        $setting = new SettingsForm();
-        $dailyLimit = $setting->daily_limit;
         $html = TEmailTemplateHelper::renderFile('@app/modules/electricity/template/reading.php', [
-            'model' => $model,
+            'model' => $this,
             'limit' => $dailyLimit
         ]);
         $to = Department::findByTitle('HR')->email;
@@ -301,7 +299,7 @@ class Reading extends \app\components\TActiveRecord
             'to' => $to,
             'subject' => $sub,
             'html' => $html
-        ], true);
+        ]);
     }
 
     public function beforeValidate()
@@ -683,8 +681,8 @@ class Reading extends \app\components\TActiveRecord
         }
         $setting = new SettingsForm();
         $dailyLimit = $setting->daily_limit;
-        if ($this->value > $dailyLimit) {
-            static::sendDailyLimitExceededEmail($this);
+        if ($this->getUnitsConsumed() > $dailyLimit) {
+            $this->sendDailyLimitExceededEmail($dailyLimit);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
