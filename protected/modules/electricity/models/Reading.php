@@ -26,6 +26,7 @@ use app\models\EmailQueue;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\Department;
 use yii\db\Query;
+use yii\data\Sort;
 
 /**
  * This is the model class for table "tbl_electricity_reading".
@@ -131,7 +132,7 @@ class Reading extends \app\components\TActiveRecord
         $startDate = date('Y-m-d', strtotime($since));
 
         $query = self::findActive()->cache()->orderBy([
-            'date' => SORT_DSC
+            'date' => Sort::SORT_DESC
         ]);
         $query->andWhere([
             'meter_id' => $this->meter_id
