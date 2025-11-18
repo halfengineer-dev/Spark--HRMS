@@ -232,7 +232,6 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper
                     'name',
                     'email',
                     'alternate_email',
-                    'skype_id',
                     'company_name',
                     'address'
                 ],
@@ -274,7 +273,6 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper
                     'name',
                     'email',
                     'alternate_email',
-                    'skype_id',
                     'country',
                     'phone',
                     'company_name',
@@ -284,16 +282,29 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper
             ],
             [
                 [
-                    'name'
+                    'email'
                 ],
-                'app\components\validators\TNameValidator'
+                'email'
             ],
             [
                 [
                     'email'
                 ],
-                'email'
+                'filter',
+                'filter' => function ($data) {
+                    return strtolower($data);
+                }
             ],
+            [
+                [
+                    'name'
+                ],
+                'filter',
+                'filter' => function ($data) {
+                    return ucwords($data);
+                }
+            ],
+                    
             /* [
                 [
                     'company_name'
@@ -326,7 +337,6 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper
             'company_name' => Yii::t('app', 'Company Name'),
             'tax_no' => Yii::t('app', 'Tax No./GST'),
             'registration_no' => Yii::t('app', 'Registration No./CIN'),
-            'skype_id' => Yii::t('app', 'Skype'),
             'address' => Yii::t('app', 'Address'),
             'country' => Yii::t('app', 'Country'),
             'rating_id' => Yii::t('app', 'Rating'),
@@ -509,7 +519,6 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper
         $json['company_name'] = $this->company_name;
         $json['tax_no'] = $this->tax_no;
         $json['registration_no'] = $this->registration_no;
-        $json['skype_id'] = $this->skype_id;
         $json['address'] = $this->address;
         $json['country'] = $this->country;
         $json['rating_id'] = $this->rating_id;
@@ -589,7 +598,6 @@ class Client extends \app\components\TActiveRecord implements CampaignHelper
             $model->phone = $faker->phoneNumber;
             $model->alternate_email = $faker->email;
             $model->company_name = $faker->company;
-            $model->skype_id = $faker->companyEmail;
             $model->address = $faker->address;
             $model->country = $faker->country;
             $model->state_id = $states[rand(0, count($states) - 1)];

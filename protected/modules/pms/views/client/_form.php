@@ -52,11 +52,6 @@ $form = TActiveForm::begin([
         ?>
           <?php
 
-        echo $form->field($model, 'skype_id')->textInput([
-            'maxlength' => 128
-        ])?>
-          <?php
-
         echo $form->field($model, 'alternate_email')->textInput([
             'maxlength' => 255
         ])?>
