@@ -8,7 +8,6 @@ namespace app\modules\pms\models\search;
 use app\modules\pms\models\Client as ClientModel;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\models\User;
 
 /**
  * Client represents the model behind the search form about `app\modules\pms\models\Client`.
@@ -46,7 +45,6 @@ class Client extends ClientModel
                     'email',
                     'alternate_email',
                     'company_name',
-                    'skype_id',
                     'address',
                     'country',
                     'created_on',
@@ -117,7 +115,7 @@ class Client extends ClientModel
             'c.name',
             $this->name
         ])
-        ->andFilterWhere([
+            ->andFilterWhere([
             'like',
             'c.company_name',
             $this->company_name
@@ -136,11 +134,6 @@ class Client extends ClientModel
             'like',
             'c.alternate_email',
             $this->alternate_email
-        ])
-            ->andFilterWhere([
-            'like',
-            'c.skype_id',
-            $this->skype_id
         ])
             ->andFilterWhere([
             'like',

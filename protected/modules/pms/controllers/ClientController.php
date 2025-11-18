@@ -59,7 +59,7 @@ class ClientController extends TController
                             'view',
                             'ajax',
                             'update',
-                            'index',
+                            'index'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -256,8 +256,6 @@ class ClientController extends TController
         $model->alternate_email = $old->alternate_email;
 
         $model->company_name = $old->company_name;
-
-        $model->skype_id = $old->skype_id;
 
         $model->address = $old->address;
 
