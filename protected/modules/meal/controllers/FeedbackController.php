@@ -75,10 +75,20 @@ class FeedbackController extends TController
      *
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($id = null)
     {
         $searchModel = new FeedbackSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        if (is_numeric($id)) {
+            $record = Record::findOne($id);
+            if ($record == null) {
+                throw new NotFoundHttpException('The requested record does not exist.');
+            }
+            $dataProvider->query->andWhere([
+                'record_id' => $id
+            ]);
+        }
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
