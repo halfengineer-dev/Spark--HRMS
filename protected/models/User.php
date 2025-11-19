@@ -63,6 +63,7 @@ use app\modules\review\models\Goal as ReviewGoal;
 use app\modules\review\models\My as ReviewMy;
 use app\modules\target\models\Goal as TargetGoal;
 use app\modules\wiki\models\Document as WikiDocument;
+use app\modules\training\models\Attendee as TrainingAttendee;
 use Yii;
 use yii\caching\TagDependency;
 use yii\data\ActiveDataProvider;
@@ -118,6 +119,7 @@ use yii\web\NotFoundHttpException;
  * @property AttendanceRecord[] $attendanceRecords
  * @property AttendanceLeaveRequest[] $attendanceLeaveRequests
  * @property WikiDocument[] $wikiDocuments
+ * @property TrainigSession[] $trainigSessions
  */
 class User extends \app\components\TActiveRecord implements \yii\web\IdentityInterface
 {
@@ -2932,6 +2934,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getWikiDocuments()
     {
         return $this->hasMany(WikiDocument::class, [
+            'created_by_id' => 'id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTrainingAttendees()
+    {
+        return $this->hasMany(TrainingAttendee::class, [
             'created_by_id' => 'id'
         ]);
     }
