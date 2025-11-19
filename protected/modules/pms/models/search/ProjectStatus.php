@@ -14,8 +14,9 @@ use yii\data\ActiveDataProvider;
  */
 class ProjectStatus extends ProjectStatusModel
 {
+
     public $department_id;
-    
+
     public $manager_id;
 
     /**
@@ -56,7 +57,8 @@ class ProjectStatus extends ProjectStatusModel
                     'work_done',
                     'work_pending',
                     'rate',
-                    'created_on'
+                    'created_on',
+                    'updated_on'
                 ],
                 'safe'
             ]
@@ -146,6 +148,11 @@ class ProjectStatus extends ProjectStatusModel
             'like',
             't.created_on',
             $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            't.updated_on',
+            $this->updated_on
         ]);
 
         if (is_numeric($this->project_id)) {

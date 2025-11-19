@@ -11,21 +11,20 @@
  */
 namespace app\modules\pms\models;
 
+use app\components\helpers\TArrayHelper;
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\EmailQueue;
 use app\models\Feed;
 use app\models\User;
+use app\modules\finance\models\Currency;
 use app\modules\gitlab\models\Commit;
+use app\modules\gitlab\models\Event;
+use app\modules\gitlab\models\Merge;
 use app\modules\helpdesk\models\Timer;
 use app\modules\pms\models\Timer as PmsTimer;
 use app\modules\qa\models\Timer as QaTimer;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\components\helpers\TArrayHelper;
-use app\models\EmailQueue;
-use app\components\helpers\TEmailTemplateHelper;
-use app\modules\gitlab\models\Event;
-use app\modules\gitlab\models\Merge;
-use app\modules\finance\models\Currency;
-use yii\helpers\VarDumper;
 
 /**
  * This is the model class for table "tbl_pms_project_status".
@@ -41,6 +40,7 @@ use yii\helpers\VarDumper;
  * @property integer $type_id
  * @property integer $project_id
  * @property string $created_on
+ * @property string $updated_on
  * @property integer $created_by_id === Related data ===
  * @property User $createdBy
  * @property Project $project
@@ -83,10 +83,10 @@ class ProjectStatus extends \app\components\TActiveRecord
         if ($this->project->manager_id == Yii::$app->user->identity->id) {
             return true;
         }
-        if ( User::hasDepartment('HR')) {
+        if (User::hasDepartment('HR')) {
             return true;
         }
-        if ( Yii::$app->user->identity->department->isAllowedSubDepartments($this->createdBy->type_id)) {
+        if (Yii::$app->user->identity->department->isAllowedSubDepartments($this->createdBy->type_id)) {
             return true;
         }
         if (Yii::$app->user->identity->isManagedUser($this->created_by_id)) {
@@ -209,10 +209,15 @@ class ProjectStatus extends \app\components\TActiveRecord
             if (empty($this->created_on)) {
                 $this->created_on = date('Y-m-d H:i:s');
             }
+            if (empty($this->updated_on)) {
+                $this->updated_on = date('Y-m-d H:i:s');
+            }
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+        } else {
+            $this->updated_on = date('Y-m-d H:i:s');
+        }
 
         return parent::beforeValidate();
     }
@@ -250,7 +255,8 @@ class ProjectStatus extends \app\components\TActiveRecord
                     'date',
                     'created_on',
                     'totalTime',
-                    'avg_rate'
+                    'avg_rate',
+                    'updated_on'
                 ],
                 'safe'
             ],
@@ -344,6 +350,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             'type_id' => Yii::t('app', 'Type'),
             'project_id' => Yii::t('app', 'Project'),
             'created_on' => Yii::t('app', 'Created On'),
+            'updated_on' => Yii::t('app', 'Updated On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
@@ -688,6 +695,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         $json['type_id'] = $this->type_id;
         $json['project_id'] = $this->project_id;
         $json['created_on'] = $this->created_on;
+        $json['updated_on'] = $this->updated_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
             // createdBy
