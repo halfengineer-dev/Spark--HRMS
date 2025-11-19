@@ -55,6 +55,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
 
             'created_on:datetime',
+            'updated_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
@@ -72,7 +73,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
 			<p>
                         <?php
-                        echo  TRichTextEditor::process($model->work_done);
+                        echo TRichTextEditor::process($model->work_done);
                         ?>
                 </p>
 		</div>
