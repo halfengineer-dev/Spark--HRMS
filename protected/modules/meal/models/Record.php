@@ -247,7 +247,7 @@ class Record extends \app\components\TActiveRecord
         ])->cache(100);
     }
 
-    public function getFeedback()
+    public function getFeedbacks()
     {
         return $this->hasMany(Feedback::class, [
             'record_id' => 'id'
