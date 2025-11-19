@@ -79,7 +79,7 @@ if (is_null($model->profile)) {
                     $this->context->addPanel('Monthly Feedbacks', 'feedbacks', 'Feedback', $model);
                 }
                 $this->context->addPanel('Skills', 'skills', 'Skill', $model);
-                $this->context->addPanel('Tranings', 'trainingAttendees', 'Skill', $model);
+                $this->context->addPanel('Tranings', 'trainingAttendees', 'TrainingAttendees', $model);
                 $this->context->addPanel('GitCommits', 'gitCommits', 'Commit', $model);
 
                 if (Yii::$app->hasModule('payroll')) {
