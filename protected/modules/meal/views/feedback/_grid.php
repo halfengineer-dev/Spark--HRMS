@@ -23,7 +23,7 @@ use yii\widgets\Pjax;
         'id' => 'feedback-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
-        'exportable' => user::hasDepartment('HR'),
+        'exportable' => User::hasDepartment('HR'),
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
@@ -70,8 +70,8 @@ use yii\widgets\Pjax;
                     return $data->getRatings($data->overall);
                 }
             ],
-            /* 'description:html',*/
-            
+            'description:html',
+
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
