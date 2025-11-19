@@ -67,7 +67,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'visible' => User::isAdmin()
             ],
             'company_name',
-            'skype_id',
             'address',
             'country',
             [
