@@ -2945,7 +2945,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getTrainingAttendees()
     {
         return $this->hasMany(TrainingAttendee::class, [
-            'created_by_id' => 'id'
+            'user_id' => 'id'
         ]);
     }
 
