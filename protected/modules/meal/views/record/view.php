@@ -254,11 +254,12 @@ if (User::hasDepartment("HR") || User::hasDepartment("Trainings")) {
                 'consumer/non-consumers',
                 'id' => $model->id
             ]));
-            $this->context->addPanelUrl('Feedback [' . $model->getFeedbacks() . ']', Url::toRoute([
+            $this->context->addPanelUrl('Feedback [' . $model->getFeedbacks()
+                ->count() . ']', Url::toRoute([
                 'feedback/index',
                 'id' => $model->id
             ]));
-           // $this->context->addPanel('Feedback', 'feedback', 'Feedback', $model /* , null, false */);
+            // $this->context->addPanel('Feedback', 'feedback', 'Feedback', $model /* , null, false */);
             $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->endPanel();
             ?>
