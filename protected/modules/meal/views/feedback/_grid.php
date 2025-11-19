@@ -23,6 +23,7 @@ use yii\widgets\Pjax;
         'id' => 'feedback-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => user::hasDepartment('HR'),
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
@@ -79,11 +80,13 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('created_by_id');
                 }
             ],
-            /* [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],*/
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
 
             [
                 'class' => 'app\components\grid\TActionColumn',
