@@ -1319,6 +1319,65 @@ class Profile extends \app\components\TActiveRecord
         return true;
     }
 
+    public function afterSave($insert, $changedAttributes)
+    {
+        $old_state = isset($changedAttributes['state_id']) ? $changedAttributes['state_id'] : $this->state_id;
+
+        if ($insert || $old_state != $this->state_id) {
+            switch ($this->state_id) {
+
+                case self::STATE_ACTIVE:
+                    // TODO
+                    break;
+
+                case self::STATE_INACTIVE:
+                    // TODO
+                    break;
+
+                case self::STATE_DELETED:
+                    $this->softDeleteRelated(Address::class, [
+                        'employee_id' => $this->id
+                    ]);
+                    $this->softDeleteRelated(Attributes::class, [
+                        'employee_id' => $this->id
+                    ]);
+                    $this->softDeleteRelated(Award::class, [
+                        'employee_id' => $this->id
+                    ]);
+                    $this->softDeleteRelated(Bank::class, [
+                        'employee_id' => $this->id
+                    ]);
+                    $this->softDeleteRelated(HealthCard::class, [
+                        'employee_id' => $this->id
+                    ]);
+                    $this->softDeleteRelated(Document::class, [
+                        'employee_id' => $this->id
+                    ]);
+                    $this->softDeleteRelated(Family::class, [
+                        'employee_id' => $this->id
+                    ]);
+                    $this->softDeleteRelated(WorkHistory::class, [
+                        'employee_id' => $this->id
+                    ]);
+                    $this->softDeleteRelated(Vehicle::class, [
+                        'user_id' => $this->id
+                    ]);
+                    break;
+            }
+        }
+
+        Yii::$app->cache->flush();
+
+        parent::afterSave($insert, $changedAttributes);
+    }
+
+    protected function softDeleteRelated($modelClass, $condition)
+    {
+        return $modelClass::updateAll([
+            'state_id' => $modelClass::STATE_DELETED
+        ], $condition);
+    }
+
     public function asJson($with_relations = false)
     {
         $json = [];

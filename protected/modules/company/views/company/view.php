@@ -89,7 +89,8 @@ echo UserAction::widget([
             <?php
             $this->context->startPanel();
             $this->context->addPanel('Identities', 'entities', 'Identity', $model /* ,null,true */);
-            $this->context->addPanel('Banks', 'banks', 'Bank', $model /* ,null,true */);
+            $this->context->addPanel('Banks', 'banks', 'Bank', $model /* ,null,true */);   
+            $this->context->addPanel('Health Policies', 'policies', 'GroupHealthPolicy', $model /* ,null,true */);
             $this->context->addPanel('Branches', 'branches', 'Branch', $model /* ,null,true */);
             $this->context->addPanel('Contacts', 'contacts', 'Contact', $model /* ,null,true */);
             $this->context->addPanel('EmployeeProfiles', 'employeeProfiles', 'Profile', $model /* ,null,true */);

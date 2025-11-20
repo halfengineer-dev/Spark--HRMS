@@ -112,21 +112,22 @@ class ProfileController extends TConsoleController
     public function actionUserConfirmation($m = 3)
     {
         self::log(__FUNCTION__ . 'Sending Users Pending For Confirmation Letter');
-
         $query = User::find()->alias('u')
             ->joinWith('profile as p')
             ->andWhere([
-            'in',
-            'u.state_id',
-            [
-                User::STATE_ACTIVE
-            ]
+            'u.state_id' => User::STATE_ACTIVE
         ])
             ->andWhere([
-            '=',
+            '<=',
             'DATE(p.joining_date)',
             date('Y-m-d', strtotime("-$m months"))
+        ])
+            ->andWhere([
+            'is',
+            'p.probation_completed',
+            null
         ]);
+
         if ($query->count() > 0) {
             $title = "Users Pending For Confirmation Letter" . ' !';
             $message = TEmailTemplateHelper::renderFile('@app/modules/employee/template/confirmation.php', [

@@ -298,6 +298,17 @@ class Company extends \app\components\TActiveRecord
             'company_id' => 'id'
         ]);
     }
+    
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPolicies()
+    {
+        return $this->hasMany(GroupHealthPolicy::class, [
+            'company_id' => 'id'
+        ]);
+    }
 
     /**
      *
@@ -535,6 +546,11 @@ class Company extends \app\components\TActiveRecord
             'feeds',
             'Feed',
             'model_id'
+        ];
+        $relations['policies'] = [
+            'policies',
+            'GroupHealthPolicy',
+            'company_id'
         ];
         return $relations;
     }
