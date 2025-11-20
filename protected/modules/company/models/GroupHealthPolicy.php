@@ -27,6 +27,7 @@ use Yii;
  *
  * @property integer $id
  * @property string $policy_number
+ * @property string $company_name
  * @property string $start_date
  * @property string $end_date
  * @property string $description
@@ -222,7 +223,8 @@ class GroupHealthPolicy extends \app\components\TActiveRecord
                     'start_date',
                     'end_date',
                     'company_id',
-                    'created_by_id'
+                    'created_by_id',
+                    'company_name'
                 ],
                 'required'
             ],
@@ -365,6 +367,7 @@ class GroupHealthPolicy extends \app\components\TActiveRecord
         return [
             'id' => Yii::t('app', 'ID'),
             'policy_number' => Yii::t('app', 'Policy Number'),
+            'company_name' => Yii::t('app', 'Policy Company Name'),
             'start_date' => Yii::t('app', 'Start Date'),
             'end_date' => Yii::t('app', 'End Date'),
             'description' => Yii::t('app', 'Description'),
@@ -462,6 +465,7 @@ class GroupHealthPolicy extends \app\components\TActiveRecord
         $json = [];
         $json['id'] = $this->id;
         $json['policy_number'] = $this->policy_number;
+        $json['company_name'] = $this->company_name;
         $json['start_date'] = $this->start_date;
         $json['end_date'] = $this->end_date;
         $json['description'] = $this->description;
@@ -520,6 +524,7 @@ class GroupHealthPolicy extends \app\components\TActiveRecord
             $model = new self();
             $model->loadDefaultValues();
             $model->policy_number = $faker->text(10);
+            $model->company_name = $faker->text(10);
             $model->start_date = \date('Y-m-d');
             $model->end_date = \date('Y-m-d');
             $model->description = $faker->text;
@@ -552,6 +557,7 @@ class GroupHealthPolicy extends \app\components\TActiveRecord
             $model->loadDefaultValues();
 
             $model->policy_number = isset($item['policy_number']) ? $item['policy_number'] : $faker->text(10);
+            $model->company_name = isset($item['company_name']) ? $item['company_name'] : $faker->text(10);
 
             $model->start_date = isset($item['start_date']) ? $item['start_date'] : \date('Y-m-d');
 

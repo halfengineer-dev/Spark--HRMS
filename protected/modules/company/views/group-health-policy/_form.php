@@ -24,6 +24,7 @@ $form = TActiveForm::begin([
 echo $form->errorSummary($model);
 ?>
          <div class="col-md-6">
+           <?php echo $form->field($model, 'company_name')->textInput(['maxlength' => 255]) ?>
                   <?php echo $form->field($model, 'policy_number')->textInput(['maxlength' => 255]) ?>
                               <?php
                             echo $form->field($model, 'start_date')->widget(DatePicker::class, [
@@ -32,7 +33,6 @@ echo $form->errorSummary($model);
                                     'class' => 'form-control'
                                 ],
                                 'clientOptions' => [
-                                    'minDate' => \date('Y-m-d'),
                                     'maxDate' => \date('Y-m-d', strtotime('+30 days')),
                                     'changeMonth' => true,
                                     'changeYear' => true
@@ -45,7 +45,6 @@ echo $form->errorSummary($model);
                                     'class' => 'form-control'
                                 ],
                                 'clientOptions' => [
-                                    'minDate' => \date('Y-m-d'),
                                     'maxDate' => \date('Y-m-d', strtotime('+30 days')),
                                     'changeMonth' => true,
                                     'changeYear' => true

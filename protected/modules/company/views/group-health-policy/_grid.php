@@ -19,7 +19,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'group-health-policy-pjax-grid']); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'group-health-policy-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -31,7 +31,8 @@ echo TGridView::widget([
             'start_date:date',
             'end_date:date',
             /* 'description:html',*/
-            /* 'product_name',*/
+             'product_name',
+            'company_name',
             /* 'total_lives',*/
             /* 'sum_insured',*/
             /* 'basic_premium',*/
@@ -48,13 +49,13 @@ echo TGridView::widget([
                     return $data->getRelatedDataLink('company_id');
                 }
             ],
-            [
+            /* [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getType();
                 }
-            ],
+            ], */
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
