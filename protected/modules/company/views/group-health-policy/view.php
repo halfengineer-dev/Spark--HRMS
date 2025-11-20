@@ -27,7 +27,7 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
          <?php
 
-echo \app\components\TDetailView::widget([
+        echo \app\components\TDetailView::widget([
             'id' => 'group-health-policy-detail-view',
             'model' => $model,
             'attributes' => [
@@ -36,7 +36,8 @@ echo \app\components\TDetailView::widget([
                 'start_date:date',
                 'end_date:date',
             /*'description:html',*/
-            'product_name',
+                'company_name',
+                'product_name',
                 'total_lives',
                 'sum_insured',
                 'basic_premium',
@@ -71,7 +72,7 @@ echo \app\components\TDetailView::widget([
          <?php  echo $model->description;?>
          <?php
 
-echo UserAction::widget([
+        echo UserAction::widget([
             'model' => $model,
             'attribute' => 'state_id',
             'states' => $model->getStateOptions()

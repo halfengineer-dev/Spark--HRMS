@@ -125,7 +125,6 @@ class GroupHealthPolicyController extends TController
             }
             $model->company_id = $id;
         }
-        $model->policy_number = "GHP-" . "$company->title-" . date('ymdhis');
         $model->checkRelatedData([
             'company_id' => Company::class,
             'created_by_id' => User::class

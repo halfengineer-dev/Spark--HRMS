@@ -35,6 +35,7 @@ if (! empty($menu))
             'end_date:date',
             /* 'description:html',*/
              'product_name',
+            'company_name',
             /* 'total_lives',*/
             /* 'sum_insured',*/
             /* 'basic_premium',*/

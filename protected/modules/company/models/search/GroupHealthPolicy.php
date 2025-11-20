@@ -58,7 +58,8 @@ class GroupHealthPolicy extends GroupHealthPolicyModel
                     'agent_mobile',
                     'agent_email',
                     'created_on',
-                    'updated_on'
+                    'updated_on',
+                    'company_name'
                 ],
                 'safe'
             ],
@@ -129,6 +130,11 @@ class GroupHealthPolicy extends GroupHealthPolicyModel
             'like',
             'id',
             $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'company_name',
+            $this->company_name
         ])
             ->andFilterWhere([
             'like',

@@ -135,6 +135,7 @@ DROP TABLE IF EXISTS `tbl_company_group_health_policy`;
 CREATE TABLE IF NOT EXISTS `tbl_company_group_health_policy` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `policy_number` VARCHAR(255) NOT NULL,
+  `company_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `start_date` DATE NOT NULL,
   `end_date` DATE NOT NULL,
   `description` TEXT DEFAULT NULL,
