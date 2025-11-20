@@ -520,6 +520,16 @@ class ProfileController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        if ($model->probation_till) {
+            $probationTill = strtotime($model->probation_till);
+            $threeMonthsAfter = strtotime('+3 months', $probationTill);
+            $now = time();
+            if ($threeMonthsAfter <= $now) {
+                $model->probation_completed = date('Y-m-d', $threeMonthsAfter);
+            } else {
+                $model->probation_completed = date('Y-m-d');
+            }
+        }
         if ($model->load($post)) {
             if ($model->save()) {
                 return $this->redirect($model->getUrl());

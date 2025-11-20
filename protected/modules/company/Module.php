@@ -23,11 +23,12 @@ class Module extends TModule
 
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Companies'), '#', 'industry ', (User::hasDepartment("HR")|| User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000), [
-            TController::addMenu(\Yii::t('app', 'Home'), '//company', 'industry', (User::hasDepartment("HR")|| User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000)),
-            TController::addMenu(\Yii::t('app', 'Identities'), '//company/identity', 'id-badge', (User::hasDepartment("HR")|| User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000)),
-            TController::addMenu(\Yii::t('app', 'Contacts'), '//company/contact', 'id-card', (User::hasDepartment("HR")|| User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000)),
-            TController::addMenu(\Yii::t('app', 'Banks'), '//company/bank', 'bank', (User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000))
+        return TController::addMenu(\Yii::t('app', 'Companies'), '#', 'industry ', (User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000), [
+            TController::addMenu(\Yii::t('app', 'Home'), '//company', 'industry', (User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000)),
+            TController::addMenu(\Yii::t('app', 'Identities'), '//company/identity', 'id-badge', (User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000)),
+            TController::addMenu(\Yii::t('app', 'Contacts'), '//company/contact', 'id-card', (User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000)),
+            TController::addMenu(\Yii::t('app', 'Banks'), '//company/bank', 'bank', (User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000)),
+            TController::addMenu(\Yii::t('app', 'Health Policies'), '//company/group-health-policy', 'id-badge', (User::hasDepartment("HR") || User::hasDepartment("Finance")) && User::hasRankGreaterThan(5000))
         ]);
     }
 

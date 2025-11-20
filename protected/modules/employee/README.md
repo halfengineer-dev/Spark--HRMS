@@ -27,3 +27,7 @@ add below code in web.php file, located at *protected/config/web.php*
 
      if (yii::$app->hasModule('employee'))
                 $this->nav_left[] = \app\modules\employee\Module::subNav();
+
+
+// commands
+ - employee/profile/probation-complete (Sync probation for user on complete)
