@@ -762,7 +762,7 @@ class Expense extends \app\components\TActiveRecord
      * @param string $dateAttribute
      * @return number[]
      */
-    public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'due_date')
+    public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'due_date', $date = null)
     {
         $date = new \DateTime(date('Y-m'));
 
