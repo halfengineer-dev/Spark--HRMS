@@ -321,7 +321,7 @@ class CurrencyLog extends \app\components\TActiveRecord
      * @param string $dateAttribute
      * @return number[]
      */
-    public static function monthlyData($currency_id, $dateAttribute = 'created_on')
+    public static function monthlyData($currency_id, $dateAttribute = 'created_on', $date = null)
     {
         $date = new \DateTime(date('Y-m'));
 

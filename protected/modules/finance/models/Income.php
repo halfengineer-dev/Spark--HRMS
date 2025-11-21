@@ -519,7 +519,7 @@ class Income extends \app\components\TActiveRecord
      * @param string $dateAttribute
      * @return number[]
      */
-    public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'created_on')
+    public static function monthly($state = null, $created_by_id = null, $dateAttribute = 'created_on', $date = null)
     {
         $date = new \DateTime(date('Y-m'));
 
