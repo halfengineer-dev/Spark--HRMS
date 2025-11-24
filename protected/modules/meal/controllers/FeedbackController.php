@@ -88,6 +88,15 @@ class FeedbackController extends TController
             $dataProvider->query->andWhere([
                 'record_id' => $id
             ]);
+            $this->menu['add'] = [
+                'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                'title' => Yii::t('app', 'Feedback Add'),
+                'url' => [
+                    'feedback/add',
+                    'id' => $id
+                ]
+                // 'visible' => User::isAdmin ()
+            ];
         }
         $this->updateMenuItems();
         return $this->render('index', [
@@ -316,14 +325,7 @@ class FeedbackController extends TController
                 break;
             case 'index':
                 {
-                    $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'feedback'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ];
+
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
