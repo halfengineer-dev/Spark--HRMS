@@ -822,7 +822,7 @@ class LeaveRequest extends \app\components\TActiveRecord
                 self::STATE_CANCELLED
             ]);
 
-            if ($this->scenario == 'update') {
+            if (! $this->isNewRecord) {
                 $leave->andWhere([
                     '!=',
                     'id',
