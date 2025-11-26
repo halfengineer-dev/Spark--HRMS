@@ -77,6 +77,13 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('assign_to_id');
                 }
             ],
+            [
+                'attribute' => 'pending_on_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('pending_on_id');
+                }
+            ],
             'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
