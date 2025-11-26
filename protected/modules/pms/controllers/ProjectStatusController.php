@@ -387,9 +387,9 @@ class ProjectStatusController extends TController
         if (! ($model->isEditAllowed()))
             throw new HttpException(403, Yii::t('app', 'You are not allowed to Update Approved Project Status.'));
 
-        $old_work_time = $model->work_time;
-        // $work_time = $model->todayProjectWorkTime();
-        // $work_time += $model->todayRequestWorkTime();
+        // $old_work_time = $model->work_time;
+        $old_work_time = $model->todayProjectWorkTime();
+        $old_work_time += $model->todayRequestWorkTime();
         $post = Yii::$app->request->post();
         if (Yii::$app->request->isAjax && $model->load($post)) {
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;

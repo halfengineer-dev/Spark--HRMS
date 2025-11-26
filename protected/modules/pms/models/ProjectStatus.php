@@ -75,7 +75,7 @@ class ProjectStatus extends \app\components\TActiveRecord
             return true;
         }
         if ($this->created_by_id == Yii::$app->user->id) {
-            return false;
+            return true;
         }
         if (User::hasRankGreaterThan(9000)) {
             return true;
