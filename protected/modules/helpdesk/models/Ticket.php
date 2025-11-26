@@ -21,6 +21,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
 use yii\helpers\Url;
+use app\modules\comment\models\Comment;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
@@ -41,6 +42,7 @@ use yii\helpers\Url;
  * @property integer $estimated_time
  * @property integer $actual_time
  * @property string $created_on
+ * @property integer $pending_on_id
  * @property integer $assign_to_id
  * @property integer $created_by_id === Related data ===
  * @property User $assignTo
@@ -306,7 +308,8 @@ class Ticket extends \app\components\TActiveRecord
                     'created_on',
                     'estimated_time',
                     'actual_time',
-                    'assign_to_id'
+                    'assign_to_id',
+                    'pending_on_id'
                 ],
                 'safe'
             ],
@@ -354,6 +357,17 @@ class Ticket extends \app\components\TActiveRecord
                 'targetClass' => User::class,
                 'targetAttribute' => [
                     'assign_to_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'pending_on_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => User::class,
+                'targetAttribute' => [
+                    'pending_on_id' => 'id'
                 ]
             ],
             [
@@ -480,6 +494,7 @@ class Ticket extends \app\components\TActiveRecord
             'actual_time' => Yii::t('app', 'Actual Time'),
             'created_on' => Yii::t('app', 'Created On'),
             'assign_to_id' => Yii::t('app', 'Assign To'),
+            'pending_on_id' => Yii::t('app', 'Pending On'),
             'created_by_id' => Yii::t('app', 'Created By')
         ];
     }
@@ -492,6 +507,17 @@ class Ticket extends \app\components\TActiveRecord
     {
         return $this->hasOne(User::class, [
             'id' => 'assign_to_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPendingOn()
+    {
+        return $this->hasOne(User::class, [
+            'id' => 'pending_on_id'
         ]);
     }
 
@@ -526,6 +552,35 @@ class Ticket extends \app\components\TActiveRecord
         return $this->hasOne(TicketType::class, [
             'id' => 'type_id'
         ]);
+    }
+
+    /**
+     * Check if the last comment on this record was added by the assigned user.
+     *
+     * This method retrieves the most recent comment and compares its creator ID
+     * with the current `assign_to_id` of the model.
+     *
+     * @return bool Returns true if the last comment exists and was created by the assignee,
+     *         otherwise false.
+     */
+    public function isCommentByAssignee()
+    {
+        $lastComment = $this->getComments()
+            ->andWhere([
+            'not like',
+            'comment',
+            'State Changed'
+        ])
+            ->orderBy([
+            'created_on' => SORT_DESC
+        ])
+            ->one();
+
+        if (! $lastComment) {
+            return false;
+        }
+
+        return $lastComment->created_by_id === $this->assign_to_id;
     }
 
     public function isAllowed($manager = false)
@@ -602,6 +657,11 @@ class Ticket extends \app\components\TActiveRecord
         $relations = [];
         $relations['assign_to_id'] = [
             'assignTo',
+            'User',
+            'id'
+        ];
+        $relations['pending_on_id'] = [
+            'pendingOn',
             'User',
             'id'
         ];
