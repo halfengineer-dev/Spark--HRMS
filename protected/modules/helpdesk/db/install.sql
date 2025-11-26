@@ -65,6 +65,7 @@ CREATE TABLE IF NOT EXISTS `tbl_helpdesk_ticket` (
   `rating` int(11) DEFAULT NULL,
   `created_on` datetime NOT NULL,
   `assign_to_id` int(11) NOT NULL,
+  `pending_on_id` int(11) NOT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   INDEX(`title`),
@@ -72,10 +73,12 @@ CREATE TABLE IF NOT EXISTS `tbl_helpdesk_ticket` (
   KEY `fk_helpdesk_ticket_type_id` (`type_id`),
   KEY `fk_helpdesk_ticket_create_user_id` (`created_by_id`),
   KEY `fk_helpdesk_ticket_assign_to_id` (`assign_to_id`),
+  KEY `fk_helpdesk_ticket_pending_on_id` (`pending_on_id`),
   CONSTRAINT `fk_helpdesk_ticket_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_helpdesk_ticket_type` (`id`),
   CONSTRAINT `fk_helpdesk_ticket_helpdesk_id` FOREIGN KEY (`helpdesk_id`) REFERENCES `tbl_helpdesk_type` (`id`),
   CONSTRAINT `fk_helpdesk_ticket_create_user_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_helpdesk_ticket_assign_to_id` FOREIGN KEY (`assign_to_id`) REFERENCES `tbl_user` (`id`)
+  CONSTRAINT `fk_helpdesk_ticket_assign_to_id` FOREIGN KEY (`assign_to_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_helpdesk_ticket_pending_on_id` FOREIGN KEY (`pending_on_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- -------------------------------------------

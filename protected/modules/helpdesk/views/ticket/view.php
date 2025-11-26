@@ -97,8 +97,8 @@ $this->params['breadcrumbs'][] = (string) $model;
                                 <?php TActiveForm::end(); ?>
                               
                                 <?php
-                                if ($model->rating != null) {
-                                    ?>
+        if ($model->rating != null) {
+            ?>
 
                                    <div class="text-center">
 						<img src="<?= $this->theme->getUrl('img/thank-you.png');?>"
@@ -107,9 +107,10 @@ $this->params['breadcrumbs'][] = (string) $model;
 					</div>
                                     
                                 <?php
-                                }}
+        }
+    }
 
-                                ?>    
+    ?>    
 				</div>
 
 				<div class="col-sm-6">
@@ -145,6 +146,11 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'assign_to_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('assign_to_id')
+            ],
+            [
+                'attribute' => 'pending_on_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('pending_on_id')
             ],
             'planned_start_date:date',
             'planned_end_date:date',
