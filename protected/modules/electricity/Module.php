@@ -37,7 +37,7 @@ class Module extends TModule
     // public $defaultRoute = 'electricity';
     public static function subNav()
     {
-        return TController::addMenu(\Yii::t('app', 'Electricity'), '#', 'plug', (User::hasDepartment("HR") || User::hasDepartment("Finance")), [
+        return TController::addMenu(\Yii::t('app', 'Electricity'), '#', 'plug', User::hasDepartment("HR"), [
             TController::addMenu(\Yii::t('app', 'Home'), '//electricity', 'home', (User::hasDepartment("HR"))),
             TController::addMenu(\Yii::t('app', 'Meters'), '//electricity/meter', 'tachometer', (User::hasDepartment("HR"))),
             TController::addMenu(\Yii::t('app', 'Readings'), '//electricity/reading', 'book-reader', (User::hasDepartment("HR"))),
