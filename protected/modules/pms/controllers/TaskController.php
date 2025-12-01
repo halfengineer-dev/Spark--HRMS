@@ -1076,6 +1076,7 @@ class TaskController extends TController
                                 ]
                                 // 'visible' => User::isAdmin ()
                             ];
+                           
                             $this->menu['extend-fifteen'] = [
                                 'label' => '<span class="glyphicon glyphicon-time">15+</span>',
                                 'title' => Yii::t('app', 'Add 15 Minutes'),
@@ -1095,7 +1096,7 @@ class TaskController extends TController
                                     'time' => Task::THIRTY
                                 ]
                                 // 'visible' => User::isAdmin ()
-                            ];
+                            ]; /*
                             $this->menu['extend-date'] = [
                                 'label' => '<span class="glyphicon glyphicon-time ">1+</span>',
                                 'title' => Yii::t('app', 'Add 1 day'),
@@ -1116,7 +1117,7 @@ class TaskController extends TController
                                 ]
                                 // 'visible' => User::isAdmin ()
                             ];
-                        }
+                        }*/
                         $this->menu['assign-me'] = [
                             'label' => '<span class="glyphicon glyphicon-user"></span> AssignMe',
                             'title' => Yii::t('app', 'Assign to me'),
