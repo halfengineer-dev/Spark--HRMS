@@ -11,17 +11,8 @@
  */
 namespace app\modules\helpdesk\models;
 
-use app\components\helpers\TEmailTemplateHelper;
 use app\models\EmailQueue;
-use app\models\User;
-use app\modules\asset\models\Log;
-use app\modules\helpdesk\models\search\Ticket as TicketSearch;
-use app\modules\notification\models\Notification;
-use Yii;
-use yii\data\ActiveDataProvider;
-use yii\helpers\Html;
-use yii\helpers\Url;
-use app\modules\comment\models\Comment;
+use app\components\helpers\TEmailTemplateHelper;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
@@ -880,6 +871,9 @@ class Ticket extends \app\components\TActiveRecord
             }
             // $this->updateHistory($sub);
         }
+        if (isset($changedAttributes['pending_on_id'])) {
+            //$this->updateHistory('Pending On Changed to :  ' . $this->assignTo);
+        }
         return parent::afterSave($insert, $changedAttributes);
     }
 
@@ -1380,7 +1374,20 @@ class Ticket extends \app\components\TActiveRecord
 
     public function onComment($comment)
     {
-        $msg = 'Added comment to ' . $this->label();
-        $this->updateFeeds($msg);
-    }
+        $sub = 'New Comment on Ticket #' . $this->id;
+        $message = TEmailTemplateHelper::renderFile('@app/modules/helpdesk/template/comment.php', [
+            'model' => $this,
+            'comment' => $comment
+        ]);
+        
+        EmailQueue::add([
+            'to' => $this->createdBy->email,
+            'subject' => $sub,
+            'html' => $message
+        ], false);
+        
+        if(  $comment->created_by_id == $this->pending_on_id ){
+            $this->pending_on_id = $this->assign_to_id;
+            $this->save();
+        }
 }
