@@ -240,6 +240,9 @@ class Ticket extends \app\components\TActiveRecord
                 $this->planned_end_date = date('Y-m-d', strtotime($this->end_date));
             }
         }
+        if (empty($this->pending_on_id)) {
+            $this->pending_on_id = $this->assign_to_id;
+        }
         return parent::beforeValidate();
     }
 
@@ -1373,5 +1376,11 @@ class Ticket extends \app\components\TActiveRecord
         if ($this->hasAttribute('id')) {
             $this->updateFeeds($msg);
         }
+    }
+
+    public function onComment($comment)
+    {
+        $msg = 'Added comment to ' . $this->label();
+        $this->updateFeeds($msg);
     }
 }

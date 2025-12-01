@@ -1156,7 +1156,7 @@ class ProjectStatus extends \app\components\TActiveRecord
         return true;
     }
 
-    public function onComment()
+    public function onComment($comment)
     {
         if ($this->allowEmails) {
             $message = TEmailTemplateHelper::renderFile('@app/modules/comment/template/newComment.php', [

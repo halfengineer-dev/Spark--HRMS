@@ -2003,7 +2003,7 @@ class Task extends \app\components\TActiveRecord
         ]);
     }
 
-    public function onComment()
+    public function onComment($comment)
     {
         $message = TEmailTemplateHelper::renderFile('@app/modules/pms/template/newComment.php', [
             'user' => $this->assignTo,

@@ -802,7 +802,7 @@ class UserStatus extends \app\components\TActiveRecord
         return 0;
     }
 
-    public function onComment()
+    public function onComment($comment)
     {
         if ($this->allowEmails) {
             $message = TEmailTemplateHelper::renderFile('@app/modules/comment/template/newComment.php', [
