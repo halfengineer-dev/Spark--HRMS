@@ -19,6 +19,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use app\modules\notification\models\Notification;
 use app\modules\helpdesk\models\search\Ticket as TicketSearch;
+use app\modules\asset\models\Log;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
@@ -1382,5 +1383,19 @@ class Ticket extends \app\components\TActiveRecord
             $this->pending_on_id = $this->assign_to_id;
             $this->save();
         }
+    }
+
+    public function getLogs()
+    {
+        $query = Log::find()->where([
+            'user_id' => $this->created_by_id
+        ])->andWhere([
+            'in',
+            'state_id',
+            [
+                Log::STATE_ACTIVE
+            ]
+        ]);
+        return $query;
     }
 }
