@@ -198,6 +198,7 @@ $this->context->startPanel();
 if (User::isAdmin() || User::hasDepartment("HR") || User::hasDepartment("IT")) {
     $this->context->addPanel('Tickets', 'tickets', 'Ticket', $model, null, false);
     $this->context->addPanel('Similar', 'similarTickets', 'Ticket', $model, null, false);
+    $this->context->addPanel('Assets', 'logs', 'Log', $model, null, false);
 }
 $this->context->addPanel('Files', 'files', 'File', $model);
 $this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
