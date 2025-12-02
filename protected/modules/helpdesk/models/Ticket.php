@@ -13,6 +13,12 @@ namespace app\modules\helpdesk\models;
 
 use app\models\EmailQueue;
 use app\components\helpers\TEmailTemplateHelper;
+use app\models\User;
+use yii\helpers\Html;
+use Yii;
+use yii\data\ActiveDataProvider;
+use app\modules\notification\models\Notification;
+use app\modules\helpdesk\models\search\Ticket as TicketSearch;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
@@ -181,20 +187,6 @@ class Ticket extends \app\components\TActiveRecord
     {
         $list = self::getPriorityOptions();
         return isset($list[$this->priority_id]) ? $list[$this->priority_id] : 'Not Defined';
-    }
-
-    public function getLogs()
-    {
-        $query = Log::find()->where([
-            'user_id' => $this->created_by_id
-        ])->andWhere([
-            'in',
-            'state_id',
-            [
-                Log::STATE_ACTIVE
-            ]
-        ]);
-        return $query;
     }
 
     public function getAssignToOptions()
@@ -872,7 +864,7 @@ class Ticket extends \app\components\TActiveRecord
             // $this->updateHistory($sub);
         }
         if (isset($changedAttributes['pending_on_id'])) {
-            //$this->updateHistory('Pending On Changed to :  ' . $this->assignTo);
+            // $this->updateHistory('Pending On Changed to : ' . $this->assignTo);
         }
         return parent::afterSave($insert, $changedAttributes);
     }
@@ -1379,15 +1371,16 @@ class Ticket extends \app\components\TActiveRecord
             'model' => $this,
             'comment' => $comment
         ]);
-        
+
         EmailQueue::add([
             'to' => $this->createdBy->email,
             'subject' => $sub,
             'html' => $message
         ], false);
-        
-        if(  $comment->created_by_id == $this->pending_on_id ){
+
+        if ($comment->created_by_id == $this->pending_on_id) {
             $this->pending_on_id = $this->assign_to_id;
             $this->save();
         }
+    }
 }
