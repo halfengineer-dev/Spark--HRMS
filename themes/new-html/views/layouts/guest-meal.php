@@ -19,11 +19,21 @@ AppAsset::register($this);
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="shortcut icon"
 	href="<?=$this->theme->getUrl ('img/favicon.png')?>">
+	
+		<?php
+$this->registerCssFile($this->theme->getUrl('css/all.css'));
+$this->registerCssFile($this->theme->getUrl('css/style.css'));
+$this->registerCssFile($this->theme->getUrl('css/style.css'));
+$this->registerJsFile($this->theme->getUrl('js/staticscript.js'));
+$this->registerJsFile($this->theme->getUrl('js/custom.js'));
+?>
+
 <link rel="stylesheet"
 	href="<?php echo $this->theme->getUrl('css/all.css')?>">
 <link href="<?php echo $this->theme->getUrl('css/style.css')?>"
 	rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('css/meal.css')?>"	rel="stylesheet" type="text/css">
+<link href="<?php echo $this->theme->getUrl('css/meal.css')?>"
+	rel="stylesheet" type="text/css">
 <script type="text/javascript"
 	src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
 </head>

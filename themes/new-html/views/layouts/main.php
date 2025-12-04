@@ -17,7 +17,7 @@ use app\modules\announcement\widgets\Announcements;
 use app\modules\attendance\widgets\Summary;
 use app\modules\help\widgets\RemoteHelpWidget;
 use app\modules\helpdesk\widgets\PendingTicket;
-use app\modules\logger\widgets\CriticalErrorWidget;
+use app\modules\logger\widgets\AlertWidget;
 use app\modules\meal\widgets\MealCount;
 use app\modules\notification\widgets\NotificationWidget;
 use app\modules\shadow\components\ShadowWidget;
@@ -28,7 +28,6 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Breadcrumbs;
 use yii\widgets\Menu;
-use app\modules\logger\widgets\AlertWidget;
 
 $user = Yii::$app->user->identity;
 
@@ -51,17 +50,14 @@ $this->beginPage()?>
     $this->head()?>
       <meta name="viewport"
 	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<link rel="shortcut icon"
-	href="<?=$this->theme->getUrl ( 'img/favicon.png' )?>" type="image/png">
-<link href="<?php echo $this->theme->getUrl('css/style-admin.css')?>"
-	rel="stylesheet">
-<link
-	href="<?php echo $this->theme->getUrl('css/style-responsive.css')?>"
-	rel="stylesheet">
-<link href="<?php echo $this->theme->getUrl('css/all.css')?>"
-	rel="stylesheet">
-<link href="<?php echo $this->theme->getUrl('css/glyphicon.css')?>"
-	rel="stylesheet">
+	
+	
+			<?php
+$this->registerCssFile($this->theme->getUrl('css/style-admin.css'));
+$this->registerCssFile($this->theme->getUrl('css/style-responsive.css'));
+$this->registerCssFile($this->theme->getUrl('css/all.css'));
+$this->registerCssFile($this->theme->getUrl('css/glyphicon.css'));
+?>
 </head>
 <body
 	class="sticky-header <?php echo Yii::$app->session->get('is_collapsed') ?>">
@@ -244,8 +240,11 @@ $this->beginPage()?>
 		<!-- body content end-->
 	</section>
 	<!--common scripts for all pages-->
-	<script src="<?php echo $this->theme->getUrl ('js/custom-modal.js')?>"></script>
-	<script src="<?php echo $this->theme->getUrl ('js/scripts.js')?>"></script>
+	
+	<?php
+$this->registerJsFile($this->theme->getUrl('js/custom-modal.js'));
+$this->registerJsFile($this->theme->getUrl('js/scripts.js'));
+?>
       <?php
     $this->endBody()?>
    </body>

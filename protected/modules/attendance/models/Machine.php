@@ -94,13 +94,18 @@ class Machine extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
@@ -432,9 +437,9 @@ class Machine extends \app\components\TActiveRecord
         $mqtt = Yii::$app->mqtt;
         $mqtt->send($this->getEventId(), $msg ?? $this->getAbsoluteUrl('display'));
     }
+
     public function isCafeteria()
     {
         return $this->type_id == Machine::TYPE_CAFETERIA;
     }
-
 }
