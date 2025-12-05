@@ -50,7 +50,6 @@ class Bank extends \app\components\TActiveRecord
         return (string) $this->title . '[' . $this->company . ']';
     }
 
-
     public static function getTypeOptions()
     {
         return self::getCurrencyOptions();
@@ -98,25 +97,21 @@ class Bank extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
-    }
-
-    public static function getActionOptions()
-    {
-        return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
-        ];
     }
 
     public static function getCompanyOptions()
@@ -260,7 +255,7 @@ class Bank extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
- 
+
             [
                 [
                     'type_id'
@@ -559,7 +554,7 @@ class Bank extends \app\components\TActiveRecord
                 $html .= '<tr><th style="text-align:left">IFSC Code/Routing Code :</th><td>' . $bank->ifsc_code . '</td></tr>';
             }
             $html .= '<tr><th style="text-align:left">Currency :</th><td>' . $bank->currency . '</td></tr>';
-            
+
             $html .= '<tr><th style="text-align:left">Address :</th><td>' . $bank->address . '</td></tr><tr><th style="text-align:left">Country :</th><td>' . $bank->country . '</td></tr></table><br>';
         } else if ($value == Payment::TYPE_PAYPAL_PAYONEER) {
             $html = '<table style="color:#000;"><tr><th style="text-align:left">Bank Name :</th><td>' . $bank->bank_name . '</td></tr><tr><th style="text-align:left">Account No. :</th><td>' . $bank->debit_account_no . '</td></tr><tr><th style="text-align:left">SWIFT Code :</th><td>' . $bank->swift_code . '</td></tr>';
@@ -568,7 +563,7 @@ class Bank extends \app\components\TActiveRecord
                 $html .= '<tr><th style="text-align:left">IBAN Code :</th><td>' . $bank->iban . '</td></tr>';
             }
             $html .= '<tr><th style="text-align:left">Currency :</th><td>' . $bank->currency . '</td></tr>';
-            
+
             $html .= '<tr><th style="text-align:left">Address :</th><td>' . $bank->address . '</td></tr><tr><th style="text-align:left">Country :</th><td>' . $bank->country . '</td></tr></table>';
         }
 

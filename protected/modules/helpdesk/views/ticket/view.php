@@ -1,10 +1,10 @@
 <?php
-use app\components\TActiveForm;
-use app\components\TRichTextEditor;
 use app\models\search\User;
 use app\modules\comment\widgets\CommentsWidget;
 use app\modules\helpdesk\widgets\TimerWidget;
 use app\modules\workflow\widgets\UserAction;
+use app\components\TRichTextEditor;
+use app\components\TActiveForm;
 use kartik\rating\StarRating;
 use yii\helpers\Html;
 use yii\helpers\Url;

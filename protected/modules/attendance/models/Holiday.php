@@ -60,27 +60,32 @@ class Holiday extends \app\components\TActiveRecord
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
 
-    public function getStateBadge()
+    public static function getStateBadgeClassList()
     {
-        $list = [
+        return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "success",
             self::STATE_DELETED => "danger"
         ];
+    }
+
+    public function getStateBadge($onlyClass = false)
+    {
+        $list = self::getStateBadgeClassList();
         return isset($list[$this->state_id]) ? \yii\helpers\Html::tag('span', $this->getState(), [
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
 
-    public static function getActionOptions()
-    {
-        return [
-            self::STATE_INACTIVE => "Deactivate",
-            self::STATE_ACTIVE => "Activate",
-            self::STATE_DELETED => "Delete"
-        ];
-    }
-
+    // public static function getActionOptions()
+    // {
+    // return [
+    // self::STATE_INACTIVE => "Deactivate",
+    // self::STATE_ACTIVE => "Activate",
+    // self::STATE_DELETED => "Delete"
+    // ];
+    // }
+    
     public static function getTypeOptions()
     {
         return [
@@ -340,7 +345,7 @@ class Holiday extends \app\components\TActiveRecord
         }
         return parent::isAllowed();
     }
-    
+
     // returns whether Holiday exist for the given date
     public static function isHoliday($date = null)
     {
@@ -350,9 +355,9 @@ class Holiday extends \app\components\TActiveRecord
         return self::find()->where([
             'day' => $date
         ])
-        ->andWhere([
+            ->andWhere([
             'is_working' => Holiday::IS_NOT_WORKING
         ])
-        ->exists();
+            ->exists();
     }
 }
