@@ -793,7 +793,7 @@ class Ticket extends \app\components\TActiveRecord
                     return false;
                     break;
                 case self::STATE_ASSIGNED:
-                    $this->pending_on = $this->assign_to_id;
+                    $this->pending_on_id = $this->assign_to_id;
                     break;
                 case self::STATE_INPROGRESS:
                     if (! User::isAdmin() && ! $this->assignTo->isSelf()) {
