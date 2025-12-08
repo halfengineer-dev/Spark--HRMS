@@ -550,7 +550,7 @@ class Ticket extends \app\components\TActiveRecord
      * @return bool Returns true if the last comment exists and was created by the assignee,
      *         otherwise false.
      */
-    public function isCommentByAssignee()
+    public function isCommented()
     {
         $lastComment = $this->getComments()
             ->andWhere([
@@ -558,16 +558,15 @@ class Ticket extends \app\components\TActiveRecord
             'comment',
             'State Changed'
         ])
+            ->andWhere([
+            'created_by_id' => Yii::$app->user->id
+        ])
             ->orderBy([
             'created_on' => SORT_DESC
         ])
             ->one();
 
-        if (! $lastComment) {
-            return false;
-        }
-
-        return $lastComment->created_by_id === $this->assign_to_id;
+        return $lastComment ? true : false;
     }
 
     public function isAllowed($manager = false)

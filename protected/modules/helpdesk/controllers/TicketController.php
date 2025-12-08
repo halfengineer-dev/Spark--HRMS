@@ -208,7 +208,7 @@ class TicketController extends TController
     {
         $model = $this->findModel($id);
 
-        if (! $model->isCommentByAssignee()) {
+        if (! $model->isCommented()) {
             Yii::$app->session->setFlash('error', 'First assignee must add a comment.');
             return $this->redirect($model->getUrl());
         }
