@@ -552,6 +552,9 @@ class Ticket extends \app\components\TActiveRecord
      */
     public function isCommented()
     {
+        if (User::isAdmin()) {
+            return true;
+        }
         $lastComment = $this->getComments()
             ->andWhere([
             'not like',
@@ -790,6 +793,7 @@ class Ticket extends \app\components\TActiveRecord
                     return false;
                     break;
                 case self::STATE_ASSIGNED:
+                    $this->pending_on = $this->assign_to_id;
                     break;
                 case self::STATE_INPROGRESS:
                     if (! User::isAdmin() && ! $this->assignTo->isSelf()) {
@@ -815,6 +819,7 @@ class Ticket extends \app\components\TActiveRecord
             }
         }
         // TODO : start here
+
         return true;
     }
 
