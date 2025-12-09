@@ -57,7 +57,7 @@ use yii\widgets\Pjax;
                 'template' => '{select}',
                 'buttons' => [
                     'select' => function ($url, $model) {
-                        return Html::a('<span class="glyphicon glyphicon-eye-open"></span>', $url, [
+                        return Html::a('<span class="glyphicon glyphicon-doc">Select</span>', $url, [
                             'title' => Yii::t('app', 'Select')
                         ]);
                     }
