@@ -168,7 +168,14 @@ class DocumentController extends TController
         if (! $employee->isAllowed()) {
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
+        if (is_numeric($t)) {
+            $template = Template::findOne($id);
+        }
+        if (! isset($template)) {
+            throw new NotFoundHttpException('The requested template does not exist.');
+        }
         $model->employee_id = $employee->id;
+        $this->type_id = $t;
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -179,6 +186,7 @@ class DocumentController extends TController
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
+        $model->updateContent();
         if ($model->load($post)) {
             $model->title = $model->type . '-' . $employee->full_name;
 

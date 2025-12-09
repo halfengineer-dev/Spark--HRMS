@@ -37,13 +37,12 @@ use yii\helpers\Html;
 
                 <?php
 
-                if (! $model->isNewRecord)
-                    echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::class, [
-                        'options' => [
-                            'rows' => 6
-                        ],
-                        'preset' => 'basic'
-                    ]); // $form->field($model, 'content')->textarea(['rows' => 6]); ?>
+                echo $form->field($model, 'content')->widget(app\components\TRichTextEditor::class, [
+                    'options' => [
+                        'rows' => 6
+                    ],
+                    'preset' => 'basic'
+                ]); // $form->field($model, 'content')->textarea(['rows' => 6]); ?>
 </div>
 <?php //echo $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
 <div class="form-group col-md-12 text-center">
