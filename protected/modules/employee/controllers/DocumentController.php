@@ -25,6 +25,7 @@ use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
 use app\modules\review\models\Goal;
 use app\components\TRichTextEditor;
+use app\modules\employee\models\search\Template;
 
 /**
  * DocumentController implements the CRUD actions for Document model.
@@ -116,13 +117,44 @@ class DocumentController extends TController
     }
 
     /**
+     * Lists all Template models.
+     *
+     * @return mixed
+     */
+    public function actionSelect($id, $t = null)
+    {
+        if ($t != null) {
+            return $this->redirect([
+                'add',
+                'id' => $id,
+                't' => $t
+            ]);
+        }
+        $searchModel = new Template();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $this->updateMenuItems();
+        return $this->render('select', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            't' => $t,
+            'id' => $id
+        ]);
+    }
+
+    /**
      * Creates a new Document model.
      * If creation is successful, the browser will be redirected to the 'view' page.
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id, $t = null)
     {
+        if ($t == null) {
+            return $this->redirect([
+                'select',
+                'id' => $id
+            ]);
+        }
         $model = new Document();
         $model->loadDefaultValues();
         $model->state_id = Document::STATE_ACTIVE;
