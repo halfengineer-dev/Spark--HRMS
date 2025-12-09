@@ -22,6 +22,7 @@ use yii\widgets\Pjax;
         'id' => 'template-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'enableRowClick' => false,
         'columns' => [
             'id',
             'title',
