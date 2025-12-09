@@ -37,7 +37,7 @@ class AppAsset extends AssetBundle
     ];
 
     public $jsOptions = [
-        'position' => \yii\web\View::POS_END,
+        'position' => \yii\web\View::POS_HEAD,
         'async' => 'async'
     ];
 
