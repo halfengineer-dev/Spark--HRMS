@@ -57,21 +57,17 @@ use yii\widgets\Pjax;
                 'header' => '<a>Actions</a>',
                 'template' => '{select}',
                 'buttons' => [
-                    'select' => function ($url, $model) {
+                    'select' => function ($url, $model) use ($id, $t) {
+                        $url = Url::toRoute([
+                            'document/add',
+                            'id' => $id,
+                            't' => $t
+                        ]);
                         return Html::a('<span class="glyphicon glyphicon-doc">Select</span>', $url, [
                             'title' => Yii::t('app', 'Select')
                         ]);
                     }
-                ],
-                'urlCreator' => function ($action, $model, $key, $index) use ($id, $t) {
-
-                    $url = Url::toRoute([
-                        'document/add',
-                        'id' => $id,
-                        't' => $t
-                    ]);
-                    return $url;
-                }
+                ]
             ]
         ]
     ]);
