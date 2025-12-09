@@ -66,7 +66,7 @@ use yii\widgets\Pjax;
                 'urlCreator' => function ($action, $model, $key, $index) use ($id, $t) {
 
                     $url = Url::toRoute([
-                        '/' . $this->context->route,
+                        'document/add',
                         'id' => $id,
                         't' => $t
                     ]);
