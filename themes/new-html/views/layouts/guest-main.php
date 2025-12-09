@@ -1,12 +1,12 @@
 <?php
-use app\assets\AppAsset;
+use app\assets\GuestAppAsset;
 use app\components\gdpr\Gdpr;
 use app\modules\contact\widgets\ChatScript;
 use app\modules\seo\widgets\LogWidget;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-AppAsset::register($this);
+GuestAppAsset::register($this);
 ?>
 <?php
 
@@ -16,7 +16,7 @@ $this->beginPage()?>
 <head>
       <?php
 
-$this->head()?>
+    $this->head()?>
       <meta charset="utf-8" />
       <?=Html::csrfMetaTags()?>
       <title><?=Html::encode($this->title);?></title>
@@ -24,14 +24,6 @@ $this->head()?>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="shortcut icon"
 	href="<?=$this->theme->getUrl('img/favicon.png')?>">
-<link rel="stylesheet"
-	href="<?php
-
-echo $this->theme->getUrl('css/all.css')?>">
-<link href="<?php
-
-echo $this->theme->getUrl('css/style.css')?>"
-	rel="stylesheet" type="text/css">
 <script type="text/javascript"
 	src="<?php
 
@@ -45,21 +37,26 @@ echo $this->theme->getUrl('js/staticscript.js')?>"></script>
 	data-smooth-scrolling="1">
       <?php
 
-$this->beginBody()?>
+    $this->beginBody()?>
       <!----------------- Header Start--------------------- -->
 	<header>
 
-  <nav class="navbar navbar-expand-lg bg-white res-header">
-  <div class="container-fluid">
-  <div class="logo"> <a class="navbar-brand" href="<?=Url::home();?>"><img
+		<nav class="navbar navbar-expand-lg bg-white res-header">
+			<div class="container-fluid">
+				<div class="logo">
+					<a class="navbar-brand" href="<?=Url::home();?>"><img
 						src="<?php
 
-echo $this->theme->getUrl('img/logo.png')?>"
-						class="img-fluid" alt="logo"> </a></div>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar" aria-controls="collapsibleNavbar" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+    echo $this->theme->getUrl('img/logo.png')?>"
+						class="img-fluid" alt="logo"> </a>
+				</div>
+				<button class="navbar-toggler" type="button"
+					data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar"
+					aria-controls="collapsibleNavbar" aria-expanded="false"
+					aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="collapsibleNavbar">
 
 
 					<ul
@@ -69,7 +66,7 @@ echo $this->theme->getUrl('img/logo.png')?>"
 						</a></li>
                      <?php
 
-if (! defined('ENABLE_ERP')) {
+                    if (! defined('ENABLE_ERP')) {
                         ?>
                      <li class=""><a
 							href="<?=Url::toRoute('/features');?>" class="mega-link"> <span
@@ -81,8 +78,7 @@ if (! defined('ENABLE_ERP')) {
 						<li class=""><a href="<?=Url::toRoute('/site/contact');?>"
 							class="mega-link"> <span class="menu-text">Contact Us</span></a></li>
                         <?php
-
-}
+                    }
                     ?>
                      <li class=""><a
 							href="<?=Url::toRoute(Yii::$app->user->loginUrl);?>"
@@ -108,30 +104,30 @@ if (! defined('ENABLE_ERP')) {
 				<div class="col-sm-12">
 					<div class="copyright text-center">
 						<ul class="footer_bottom_ul">
-							<li><a href="<?php
+							<li><a
+								href="<?php
 
-echo Url::toRoute([
+    echo Url::toRoute([
         '/site/terms'
-    ])?>"> Terms
-									of services</a></li>
-							<li><a href="<?php
+    ])?>"> Terms of services</a></li>
+							<li><a
+								href="<?php
 
-echo Url::toRoute([
+    echo Url::toRoute([
         '/site/about'
-    ])?>"> About
-									Us</a></li>
-							<li><a href="<?php
+    ])?>"> About Us</a></li>
+							<li><a
+								href="<?php
 
-echo Url::toRoute([
+    echo Url::toRoute([
         '/site/privacy'
-    ])?>">
-									Privacy Policy</a></li>
+    ])?>"> Privacy Policy</a></li>
 						</ul>
-						<ul class="social d-flex justify-content-center align-items-center">
+						<ul
+							class="social d-flex justify-content-center align-items-center">
 							<li><a href="<?=Yii::$app->params['twitter']?>" target="_blank">
-							<i
-									class="fab fa-x-twitter"></i>
-						</a></li>
+									<i class="fab fa-x-twitter"></i>
+							</a></li>
 							<li><a href="<?=Yii::$app->params['facebook']?>" target="_blank"><i
 									class="fab fa-facebook"></i></a></li>
 							<li><a href="<?=Yii::$app->params['youtube']?>" target="_blank"><i
@@ -141,8 +137,7 @@ echo Url::toRoute([
 							<div class="col-md-12 text-center">
 								<p class="mb-0">&copy; 2016-<?php
 
-echo date('Y')?>  <a
-										target="_blank" href="<?=Url::home();?>"><?=Yii::$app->name?></a>
+    echo date('Y')?>  <a target="_blank" href="<?=Url::home();?>"><?=Yii::$app->name?></a>
 									| All Rights Reserved. Powered By <a target="_blank"
 										href="<?=Yii::$app->params['companyUrl'];?>"><?=Yii::$app->params['company']?></a>
 								</p>
@@ -160,30 +155,30 @@ echo date('Y')?>  <a
 				<div class="col-sm-12">
 					<div class="copyright text-center">
 						<ul class="footer_bottom_ul">
-							<li><a href="<?php
+							<li><a
+								href="<?php
 
-echo Url::toRoute([
+    echo Url::toRoute([
         '/site/terms'
-    ])?>"> Terms
-									of services</a></li>
-							<li><a href="<?php
+    ])?>"> Terms of services</a></li>
+							<li><a
+								href="<?php
 
-echo Url::toRoute([
+    echo Url::toRoute([
         '/site/about'
-    ])?>"> About
-									Us</a></li>
-							<li><a href="<?php
+    ])?>"> About Us</a></li>
+							<li><a
+								href="<?php
 
-echo Url::toRoute([
+    echo Url::toRoute([
         '/site/privacy'
-    ])?>">
-									Privacy Policy</a></li>
+    ])?>"> Privacy Policy</a></li>
 						</ul>
-						<ul class="social d-flex justify-content-center align-items-center">
+						<ul
+							class="social d-flex justify-content-center align-items-center">
 							<li><a href="<?=Yii::$app->params['twitter']?>" target="_blank">
-							<i
-									class="fab fa-x-twitter"></i>
-						</a></li>
+									<i class="fab fa-x-twitter"></i>
+							</a></li>
 							<li><a href="<?=Yii::$app->params['facebook']?>" target="_blank"><i
 									class="fab fa-facebook"></i></a></li>
 							<li><a href="<?=Yii::$app->params['youtube']?>" target="_blank"><i
@@ -193,8 +188,7 @@ echo Url::toRoute([
 							<div class="col-md-12 text-center">
 								<p class="mb-0">&copy; 2016-<?php
 
-echo date('Y')?>  <a
-										target="_blank" href="<?=Url::home();?>"><?=Yii::$app->name?></a>
+    echo date('Y')?>  <a target="_blank" href="<?=Url::home();?>"><?=Yii::$app->name?></a>
 									| All Rights Reserved. Powered By <a target="_blank"
 										href="<?=Yii::$app->params['companyUrl'];?>"><?=Yii::$app->params['company']?></a>
 								</p>
@@ -210,18 +204,18 @@ echo date('Y')?>  <a
 
       <?php
 
-echo ChatScript::widget([
+    echo ChatScript::widget([
         'visible' => (YII_ENV == 'prod')
     ]);
     ?>
       <?php
 
-echo LogWidget::widget([
+    echo LogWidget::widget([
         'visible' => (YII_ENV == 'prod')
     ])?>
       <?php
 
-$this->endBody()?>
+    $this->endBody()?>
    </body>
    <?php
 
