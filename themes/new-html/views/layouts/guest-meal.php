@@ -1,11 +1,8 @@
 <?php
-use app\assets\AppAsset;
-use yii\helpers\Url;
+use app\assets\MealAsset;
 use yii\helpers\Html;
 
-use app\components\gdpr\Gdpr;
-
-AppAsset::register($this);
+MealAsset::register($this);
 ?>
 <?php $this->beginPage()?>
 <!DOCTYPE html>
@@ -21,21 +18,10 @@ AppAsset::register($this);
 	href="<?=$this->theme->getUrl ('img/favicon.png')?>">
 	
 		<?php
-$this->registerCssFile($this->theme->getUrl('css/all.css'));
-$this->registerCssFile($this->theme->getUrl('css/style.css'));
-$this->registerCssFile($this->theme->getUrl('css/style.css'));
 $this->registerJsFile($this->theme->getUrl('js/staticscript.js'));
 $this->registerJsFile($this->theme->getUrl('js/custom.js'));
 ?>
 
-<link rel="stylesheet"
-	href="<?php echo $this->theme->getUrl('css/all.css')?>">
-<link href="<?php echo $this->theme->getUrl('css/style.css')?>"
-	rel="stylesheet" type="text/css">
-<link href="<?php echo $this->theme->getUrl('css/meal.css')?>"
-	rel="stylesheet" type="text/css">
-<script type="text/javascript"
-	src="<?php echo $this->theme->getUrl('js/custom.js')?>"></script>
 </head>
 <body id="login-page" data-active="login-page "
 	data-smooth-scrolling="1">
