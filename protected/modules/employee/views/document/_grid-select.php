@@ -62,12 +62,12 @@ use yii\widgets\Pjax;
                         ]);
                     }
                 ],
-                'urlCreator' => function ($action, $model, $key, $index) use ($uId, $t) {
+                'urlCreator' => function ($action, $model, $key, $index) use ($id, $t) {
                     if ($action === 'view') {
                         $url = Url::toRoute([
                             '/' . $this->context->route,
-                            'id' => $uId,
-                            't' => $t,
+                            'id' => $id,
+                            't' => $t
                         ]);
                         return $url;
                     }
