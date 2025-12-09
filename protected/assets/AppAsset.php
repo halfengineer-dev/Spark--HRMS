@@ -17,11 +17,20 @@ use yii\web\AssetBundle;
 class AppAsset extends AssetBundle
 {
 
-    public $basePath = '@webroot';
-
     public $baseUrl = '@web';
 
-    public $css = [];
+    public $sourcePath = 'themes/new-html';
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public $css = [
+        'css/style-admin.css',
+        'css/style-responsive.css',
+        'css/all.css',
+        'css/glyphicon.css'
+    ];
 
     public $jsOptions = [
         'position' => \yii\web\View::POS_HEAD,

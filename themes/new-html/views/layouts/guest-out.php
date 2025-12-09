@@ -1,5 +1,5 @@
 <?php
-use app\assets\AppAsset;
+use app\assets\GuestOutAsset;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -7,7 +7,7 @@ use yii\helpers\Url;
 /* @var $content string */
 
 $this->title = yii::$app->name;
-AppAsset::register($this);
+GuestOutAsset::register($this);
 ?>
 <?php $this->beginPage()?>
 <!DOCTYPE html>
@@ -21,11 +21,7 @@ AppAsset::register($this);
 	<?php $this->head()?>
 	<link rel="shortcut icon"
 	href="<?= $this->theme->getUrl('img/favicon.png')?>" type="image/png">
-	
-			<?php
-$this->registerCssFile($this->theme->getUrl('css/all.css'));
-$this->registerCssFile($this->theme->getUrl('assets/css/styles.css'));
-?>
+
 </head>
 <body class="home-page">
 	<?php $this->beginBody()?>
