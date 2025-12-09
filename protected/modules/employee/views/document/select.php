@@ -37,10 +37,9 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 				
 				<?php
 
-echo $this->render('_grid-select', [
+    echo $this->render('_grid-select', [
         'dataProvider' => $dataProvider,
         'searchModel' => $searchModel,
-        't' => $t,
         'id' => $id
     ]);
     ?>

@@ -136,7 +136,6 @@ class DocumentController extends TController
         return $this->render('select', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            't' => $t,
             'id' => $id
         ]);
     }
