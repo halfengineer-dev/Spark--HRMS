@@ -32,8 +32,12 @@ class AppAsset extends AssetBundle
         'css/glyphicon.css'
     ];
 
+    public $cssOptions = [
+        'position' => \yii\web\View::POS_HEAD
+    ];
+
     public $jsOptions = [
-        'position' => \yii\web\View::POS_HEAD,
+        'position' => \yii\web\View::POS_END,
         'async' => 'async'
     ];
 
