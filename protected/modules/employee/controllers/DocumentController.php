@@ -174,7 +174,7 @@ class DocumentController extends TController
             throw new NotFoundHttpException('The requested template does not exist.');
         }
         $model->employee_id = $employee->id;
-        $this->type_id = $t;
+        $model->type_id = $t;
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
