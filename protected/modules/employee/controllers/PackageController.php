@@ -200,6 +200,10 @@ class PackageController extends TController
         }
         $model->employee_id = $employee->id;
 
+        $model->effective_from_date = date('Y-m-d H:i:s');
+        $model->next_review_date = Goal::updateEndDate($model->effective_from_date);
+        $model->lock_date = $model->next_review_date;
+
         $model->checkRelatedData([
             'created_by_id' => User::class,
             'employee_id' => Profile::class
