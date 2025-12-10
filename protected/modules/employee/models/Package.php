@@ -48,6 +48,7 @@ use yii\helpers\Url;
  * @property integer $type_id
  * @property integer $employee_id
  * @property string $next_review_date
+ * @property string $effective_from_date
  * @property string $created_on
  * @property string $updated_on
  * @property integer $created_by_id === Related data ===
@@ -249,7 +250,9 @@ class Package extends \app\components\TActiveRecord
                     'insurance',
                     'employee_id',
                     'created_on',
-                    'created_by_id'
+                    'created_by_id',
+                    'effective_from_date',
+                    'next_review_date'
                 ],
                 'required'
             ],
