@@ -32,7 +32,7 @@ use app\modules\company\models\Company;
  * @property integer $created_by_id
  * @property string $created_on === Related data ===
  * @property User $createdBy
- * @property User $user
+ * @property Profile $user
  */
 class Vehicle extends \app\components\TActiveRecord
 {
@@ -401,7 +401,7 @@ class Vehicle extends \app\components\TActiveRecord
         ];
         $relations['user_id'] = [
             'user',
-            'User',
+            'Profile',
             'id'
         ];
         return $relations;

@@ -207,9 +207,10 @@ class PackageController extends TController
 
         if ($goal_id) {
             $goal = Goal::findOne($goal_id);
-            if ($goal) {
-                $model = $goal->getUpdatedPackage(null, $amount);
+            if ($goal == null) {
+                throw new NotFoundHttpException('The requested goal does not exist.');
             }
+            $model = $goal->getUpdatedPackage(null, $amount);
         }
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {

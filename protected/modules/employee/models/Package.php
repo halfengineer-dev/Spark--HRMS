@@ -205,7 +205,12 @@ class Package extends \app\components\TActiveRecord
             }
         }
         $this->updated_on = date('Y-m-d H:i:s');
-
+        if (empty($this->effective_from_date)) {
+            $this->effective_from_date = date('Y-m-d H:i:s');
+        }
+        if (empty($this->next_review_date)) {
+            $this->next_review_date = Goal::updateEndDate($this->effective_from_date);
+        }
         if (empty($this->lock_date)) {
             $this->lock_date = $this->next_review_date;
         }
