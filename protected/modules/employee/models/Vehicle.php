@@ -369,7 +369,7 @@ class Vehicle extends \app\components\TActiveRecord
      */
     public function getUser()
     {
-        return $this->hasOne(User::class, [
+        return $this->hasOne(Profile::class, [
             'id' => 'user_id'
         ])->cache();
     }
