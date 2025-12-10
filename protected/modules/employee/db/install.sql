@@ -128,7 +128,7 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_vehicle` (
   KEY `fk_employee_vehicle_created_by_id` (`created_by_id`),
   KEY `fk_employee_vehicle_company_id` (`company_id`),
   CONSTRAINT `fk_employee_vehicle_created_by_id` FOREIGN KEY (`created_by_id`)   REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_employee_vehicle_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_employee_vehicle_user` FOREIGN KEY (`user_id`) REFERENCES `tbl_employee_profile` (`id`),
   CONSTRAINT `fk_employee_vehicle_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
