@@ -33,7 +33,7 @@ class Template extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title . ' [ ' . $this->getType() . ' => ' . date('Y-m-d', strtotime($this->created_on)) . ']';
+        return (string) $this->title . ' [ ' . $this->getCompany() . '=> ' . $this->getType() . ' => ' . date('Y-m-d', strtotime($this->created_on)) . ']';
     }
 
     public static function getCompanyOptions()
@@ -120,7 +120,7 @@ class Template extends \app\components\TActiveRecord
             ]
         ];
     }
-    
+
     public static function getStateBadgeClassList()
     {
         return [
@@ -137,6 +137,7 @@ class Template extends \app\components\TActiveRecord
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
+
     public function beforeValidate()
     {
         if ($this->isNewRecord) {
