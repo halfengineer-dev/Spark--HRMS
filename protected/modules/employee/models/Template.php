@@ -33,7 +33,7 @@ class Template extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title . ' [ ' . $this->getCompany() . '=> ' . $this->getType() . ' => ' . date('Y-m-d', strtotime($this->created_on)) . ']';
+        return (string) $this->title . ' [ ' . $this->company . '=> ' . $this->getType() . ' => ' . date('Y-m-d', strtotime($this->created_on)) . ']';
     }
 
     public static function getCompanyOptions()
