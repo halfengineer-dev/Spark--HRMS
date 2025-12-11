@@ -15,47 +15,34 @@ class TimerController extends TConsoleController
     {
         self::log(__FUNCTION__ . ' Send Summary  of ticket ,request , premission,task');
         $date = date('Y-m-d', strtotime('-1 day'));
-        $models = [
-            'app\modules\pms\models\Task' => [
-                'state_id' => [
-                    Task::STATE_UNDERREVIEW,
-                    Ticket::STATE_FIXED
-                ]
-            ],
-            'app\modules\qa\models\Request' => [
-                'state_id' => [
-                    Request::STATE_COMPLETED,
-                    Request::STATE_CLOSED
-                ]
-            ],
-            'app\modules\helpdesk\models\Ticket' => [
-                'state_id' => [
-                    Ticket::STATE_FIXED,
-                    Ticket::STATE_UNDERREVIEW
-                ]
-            ]
-        ];
 
         $data = [];
-        foreach ($models as $modelClass => $conditions) {
+        $qTask = Task::getTaskSummaryQuery($date, Task::STATE_UNDERREVIEW, 0);
+        $ct = $qTask->count();
+        $t = floor($qTask->sum('actual_time') / 3600);
+        self::log("Tasks Under Review : $ct , Actual Time : $t Hrs ");
+        $data['Tasks']['count'] = $ct;
+        $data['Tasks']['actual_time'] = $t;
 
-            $query = $modelClass::find()->alias('t')
-                ->joinWith('feeds as f')
-                ->andState($conditions['state_id'])
-                ->andWhere([
-                'DATE(f.created_on)' => $date
-            ]);
+        $qRequest = Request::getRequestSummaryQuery($date, Request::STATE_COMPLETED, 0);
+        $cr = $qRequest->count();
+        $r = floor($qRequest->sum('actual_time') / 3600);
+        self::log("QA Requests Completed : $cr , Actual Time : $r Hrs ");
+        $data['QA Requests']['count'] = $cr;
+        $data['QA Requests']['actual_time'] = $r;
 
-            $data[$modelClass::label(2)]['count'] = $query->count();
-            $data[$modelClass::label(2)]['actual_time'] = \Yii::$app->formatter->asHours($query->sum('actual_time'));
-        }
+        $qTicket = Ticket::getTicketSummaryQuery($date, Ticket::STATE_FIXED, 0);
+        $ct = $qTicket->count();
+        $t = floor($qTicket->sum('actual_time') / 3600);
+        $data['Tickets']['count'] = $ct;
+        $data['Tickets']['actual_time'] = $t;
 
         $html = TEmailTemplateHelper::renderFile('@app/modules/report/template/summary.php', [
             'data' => $data
         ]);
         $toEmails = [
             'pc@toxsltech.com',
-           // 'qa@toxsltech.com',
+            // 'qa@toxsltech.com',
             'shiv@toxsltech.com'
         ];
         $sub = '[Report]' . " Daily Summary ";
