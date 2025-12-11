@@ -30,14 +30,14 @@ if (! empty($menu))
 
             'id',
             'title',
-            /* 'content:html',*/
+            /* 'content:html',
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('type_id');
                 }
-            ],
+            ],*/
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
