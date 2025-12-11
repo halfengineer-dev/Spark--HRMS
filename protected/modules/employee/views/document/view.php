@@ -39,11 +39,17 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             // 'title',
+
             [
-                'attribute' => 'company',
+                'attribute' => 'employee_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('employee_id')
+            ],
+            [
+                'attribute' => 'company_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('docCompany');
+                    return $data->getRelatedDataLink('company_id');
                 }
             ],
 
@@ -61,11 +67,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
                 'value' => $model->getRelatedDataLink('created_by_id')
-            ],
-            [
-                'attribute' => 'employee_id',
-                'format' => 'raw',
-                'value' => $model->getRelatedDataLink('employee_id')
             ]
         ]
     ])?>
