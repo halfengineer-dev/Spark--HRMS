@@ -51,12 +51,6 @@ class Document extends \app\components\TActiveRecord
         return self::listData(Company::findActive()->orderBy('id DESC')->all());
     }
 
-    public function getType()
-    {
-        $list = self::getTypeOptions();
-        return isset($list[$this->type_id]) ? $list[$this->type_id] : 'Not Defined';
-    }
-
     const STATE_INACTIVE = 0;
 
     const STATE_ACTIVE = 1;
@@ -300,6 +294,17 @@ class Document extends \app\components\TActiveRecord
      * @return \yii\db\ActiveQuery
      */
     public function getTemplate()
+    {
+        return $this->hasOne(Template::class, [
+            'id' => 'type_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getType()
     {
         return $this->hasOne(Template::class, [
             'id' => 'type_id'
@@ -663,7 +668,7 @@ class Document extends \app\components\TActiveRecord
         return "{previous}";
     }
 
-    public function getaddress()
+    public function getAddress()
     {
         $profile = $this->employee;
         if ($profile != null) {
