@@ -43,12 +43,12 @@ class Document extends \app\components\TActiveRecord
 
     public static function getTypeOptions()
     {
-        return self::listData(Template::findActive()->orderBy('id DESC')->all());
+        return self::listData(Template::findActive()->orderBy('title ASC')->all());
     }
 
     public static function getCompanyOptions()
     {
-        return self::listData(Company::findActive()->orderBy('id DESC')->all());
+        return self::listData(Company::findActive()->orderBy('title ASC')->all());
     }
 
     const STATE_INACTIVE = 0;
