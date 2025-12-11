@@ -15,18 +15,38 @@ use app\modules\employee\models\Document as DocumentModel;
  */
 class Document extends DocumentModel
 {
+
     /**
+     *
      * @inheritdoc
      */
     public function rules()
     {
         return [
-            [['id', 'type_id', 'state_id', 'created_by_id', 'employee_id'], 'integer'],
-            [['title', 'content', 'created_on'], 'safe'],
+            [
+                [
+                    'id',
+                    'type_id',
+                    'state_id',
+                    'created_by_id',
+                    'employee_id',
+                    'company_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'title',
+                    'content',
+                    'created_on'
+                ],
+                'safe'
+            ]
         ];
     }
 
     /**
+     *
      * @inheritdoc
      */
     public function scenarios()
@@ -34,9 +54,12 @@ class Document extends DocumentModel
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-    public function beforeValidate(){
-            return true;
+
+    public function beforeValidate()
+    {
+        return true;
     }
+
     /**
      * Creates data provider instance with search query applied
      *
@@ -48,16 +71,16 @@ class Document extends DocumentModel
     {
         $query = DocumentModel::find();
 
-		        $dataProvider = new ActiveDataProvider([
+        $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort' => [
-						'defaultOrder' => [
-								'id' => SORT_DESC
-						]
-				]
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
         ]);
 
-        if (!($this->load($params) && $this->validate())) {
+        if (! ($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
 
@@ -65,13 +88,34 @@ class Document extends DocumentModel
             'type_id' => $this->type_id,
             'state_id' => $this->state_id,
             'created_by_id' => $this->created_by_id,
-            'employee_id' => $this->employee_id,
+            'employee_id' => $this->employee_id
         ]);
 
-        $query->andFilterWhere(['like', 'id', $this->id])
-            ->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'content', $this->content])
-            ->andFilterWhere(['like', 'created_on', $this->created_on]);
+        $query->andFilterWhere([
+            'like',
+            'id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'company_id',
+            $this->company_id
+        ])
+            ->andFilterWhere([
+            'like',
+            'title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'content',
+            $this->content
+        ])
+            ->andFilterWhere([
+            'like',
+            'created_on',
+            $this->created_on
+        ]);
 
         return $dataProvider;
     }
