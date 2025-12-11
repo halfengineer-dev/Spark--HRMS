@@ -184,7 +184,7 @@ class DocumentController extends TController
             throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
         }
         if (is_numeric($t)) {
-            $template = Template::findOne($id);
+            $template = Template::findOne($t);
         }
         if (! isset($template)) {
             throw new NotFoundHttpException('The requested template does not exist.');
