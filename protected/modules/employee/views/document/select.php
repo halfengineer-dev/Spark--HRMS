@@ -25,8 +25,7 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
 	<div class="card">
 
 		<div class="template-index">
-			<?=  \app\components\PageHeader::widget(); ?>
-
+		<?=\app\components\PageHeader::widget(['title' => Yii::t('app', 'Templates')]);?>
 		</div>
 
 	</div>

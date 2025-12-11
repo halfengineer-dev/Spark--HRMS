@@ -18,7 +18,7 @@ use yii\widgets\Pjax;
 <?php Pjax::begin(['id'=>'template-pjax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'template-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -26,7 +26,13 @@ echo TGridView::widget([
             'id',
             'title',
             /* 'content:html',*/
-            /* 'company_id',*/
+            [
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('company_id');
+                }
+            ],
             [
                 'attribute' => 'type_id',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
@@ -34,6 +40,7 @@ echo TGridView::widget([
                     return $data->getType();
                 }
             ],
+
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',

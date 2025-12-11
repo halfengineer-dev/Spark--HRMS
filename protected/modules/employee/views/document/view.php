@@ -39,11 +39,19 @@ $this->params['breadcrumbs'][] = (string) $model;
         'attributes' => [
             'id',
             // 'title',
-            /* 'content:html', */
+            [
+                'attribute' => 'company',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('docCompany');
+                }
+            ],
+
             [
                 'attribute' => 'type_id',
-                'value' => $model->getType()
-            ], 
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('type_id')
+            ],
            /* [
 			'attribute' => 'state_id',
 			'format'=>'raw',
@@ -64,8 +72,6 @@ $this->params['breadcrumbs'][] = (string) $model;
 
 
 <?php  echo TRichTextEditor::process($model->content);?>
-
-
 		<?php
 
 echo UserAction::widget([
