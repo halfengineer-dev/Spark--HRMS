@@ -130,13 +130,23 @@ class DocumentController extends TController
                 't' => $t
             ]);
         }
+        if (is_numeric($id)) {
+            $employee = Profile::findOne($id);
+        }
+        if (! isset($employee)) {
+            throw new NotFoundHttpException('The requested employee does not exist.');
+        }
+        if (! $employee->isAllowed()) {
+            throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
+        }
+
         $searchModel = new Template();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->andWhere([
             'state_id' => Template::STATE_ACTIVE
         ]);
         $dataProvider->query->andFilterWhere([
-            'company_id' => Yii::$app->user->identity->company_id
+            'company_id' => $employee->company_id
         ]);
         $this->updateMenuItems();
         return $this->render('select', [
