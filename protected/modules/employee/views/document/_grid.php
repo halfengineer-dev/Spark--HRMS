@@ -41,14 +41,14 @@ Pjax::begin([
                 }
             ],
 
-            [
+           /* [
                 'attribute' => 'type_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->type;
+                    return $data->getRelatedDataLink('type_id');
                 }
-            ],
+            ],*/
             [
                 'attribute' => 'state_id',
                 'format' => 'raw',
