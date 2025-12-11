@@ -46,7 +46,7 @@ Pjax::begin([
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getRelatedDataLink('type_id');
+                    return $data->type;
                 }
             ],
             [
