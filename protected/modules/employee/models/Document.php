@@ -678,7 +678,7 @@ class Document extends \app\components\TActiveRecord
         }
     }
 
-    public function getCompany()
+    public function getCompanyName()
     {
         return $this->employee->company->legal_name;
     }
@@ -787,6 +787,8 @@ class Document extends \app\components\TActiveRecord
             $name = $matches[1];
             if ($this->hasProperty($name)) {
                 return $this->{$name};
+            } elseif (strstr($name, 'ComapnyName')) {
+                return $this->getCompanyName();
             }
             return $name;
         }, $template->content);
