@@ -29,6 +29,7 @@ use yii\helpers\Html;
 	<div class="col-md-8 offset-2">
        <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
 
+     <?php echo $form->field($model, 'company_id')->dropDownList($model->getCompanyOptions())  ?>
      <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
 
 

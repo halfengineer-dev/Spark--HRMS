@@ -31,11 +31,22 @@ Pjax::begin([
             'id',
             'title',
             /*'content:html',*/
+            
+            [
+                'attribute' => 'company_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getCompanyOptions() : null,
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('company');
+                }
+            ],
+
             [
                 'attribute' => 'type_id',
+                'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getTypeOptions() : null,
                 'value' => function ($data) {
-                    return $data->getType();
+                    return $data->getRelatedDataLink('type_id');
                 }
             ],
             [

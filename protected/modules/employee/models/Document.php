@@ -10,13 +10,13 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
 namespace app\modules\employee\models;
 
 use app\models\User;
 use app\modules\attendance\models\Record;
 use Yii;
 use yii\helpers\Html;
+use app\modules\company\models\Company;
 
 /**
  * This is the model class for table "tbl_employee_document".
@@ -29,6 +29,7 @@ use yii\helpers\Html;
  * @property string $created_on
  * @property integer $created_by_id
  * @property integer $employee_id === Related data ===
+ * @property integer $company_id
  * @property User $createdBy
  * @property Profile $employee
  */
@@ -43,6 +44,11 @@ class Document extends \app\components\TActiveRecord
     public static function getTypeOptions()
     {
         return self::listData(Template::findActive()->orderBy('id DESC')->all());
+    }
+
+    public static function getCompanyOptions()
+    {
+        return self::listData(Company::findActive()->orderBy('id DESC')->all());
     }
 
     public function getType()
@@ -116,6 +122,7 @@ class Document extends \app\components\TActiveRecord
             'class' => 'badge bg-' . $list[$this->state_id]
         ]) : 'Not Defined';
     }
+
     public static function getEmployeeOptions()
     {
         return self::listData(Profile::find()->all());
@@ -130,8 +137,7 @@ class Document extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {
-        }
+        } else {}
         return parent::beforeValidate();
     }
 
@@ -158,7 +164,8 @@ class Document extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'created_by_id',
-                    'employee_id'
+                    'employee_id',
+                    'company_id'
                 ],
                 'required'
             ],
@@ -173,7 +180,8 @@ class Document extends \app\components\TActiveRecord
                     'type_id',
                     'state_id',
                     'created_by_id',
-                    'employee_id'
+                    'employee_id',
+                    'company_id'
                 ],
                 'integer'
             ],
@@ -199,6 +207,17 @@ class Document extends \app\components\TActiveRecord
                 'targetClass' => User::class,
                 'targetAttribute' => [
                     'created_by_id' => 'id'
+                ]
+            ],
+            [
+                [
+                    'company_id'
+                ],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Company::class,
+                'targetAttribute' => [
+                    'company_id' => 'id'
                 ]
             ],
             [
@@ -249,7 +268,8 @@ class Document extends \app\components\TActiveRecord
             'state_id' => Yii::t('app', 'State'),
             'created_on' => Yii::t('app', 'Created On'),
             'created_by_id' => Yii::t('app', 'Created By'),
-            'employee_id' => Yii::t('app', 'Employee')
+            'employee_id' => Yii::t('app', 'Employee'),
+            'company_id' => Yii::t('app', 'Company')
         ];
     }
 
@@ -272,6 +292,28 @@ class Document extends \app\components\TActiveRecord
     {
         return $this->hasOne(Profile::class, [
             'id' => 'employee_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTemplate()
+    {
+        return $this->hasOne(Template::class, [
+            'id' => 'type_id'
+        ]);
+    }
+
+    /**
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCompany()
+    {
+        return $this->hasOne(Company::class, [
+            'id' => 'company_id'
         ]);
     }
 
@@ -298,6 +340,16 @@ class Document extends \app\components\TActiveRecord
         $relations['employee_id'] = [
             'employee',
             'Profile',
+            'id'
+        ];
+        $relations['type_id'] = [
+            'template',
+            'Template',
+            'id'
+        ];
+        $relations['company_id'] = [
+            'company',
+            'Company',
             'id'
         ];
         return $relations;
@@ -601,8 +653,8 @@ class Document extends \app\components\TActiveRecord
                 'employee_id' => $this->employee_id
             ])
                 ->andWhere([
-                    'next_review_date' => $activePackage->effective_from_date
-                ])
+                'next_review_date' => $activePackage->effective_from_date
+            ])
                 ->one();
         }
         if (! empty($salary)) {
@@ -747,7 +799,7 @@ class Document extends \app\components\TActiveRecord
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
         $employee = array_keys(self::getEmployeeOptions());
-        for ($i = 0; $i < $count; $i++) {
+        for ($i = 0; $i < $count; $i ++) {
             $model = new self();
 
             $model->title = $faker->text(10);

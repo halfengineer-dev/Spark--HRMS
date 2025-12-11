@@ -364,14 +364,19 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_document` (
   `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `type_id` int(11) NOT NULL DEFAULT '0',
   `state_id` int(11) NOT NULL DEFAULT '0',
+  `employee_id` int(11) NOT NULL,
+  `company_id` int(11) NOT NULL,
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
-  `employee_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_employee_document_created_by_id` (`created_by_id`),
   KEY `fk_employee_document_employee_id` (`employee_id`),
+  KEY `fk_employee_document_type_id` (`type_id`),
+  KEY `fk_employee_document_company_id` (`company_id`),
   CONSTRAINT `fk_employee_document_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
-  CONSTRAINT `fk_employee_document_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`)
+  CONSTRAINT `fk_employee_document_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`),
+  CONSTRAINT `fk_employee_document_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_employee_template` (`id`),
+  CONSTRAINT `fk_employee_document_company_id` FOREIGN KEY (`company_id`) REFERENCES `tbl_company` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
