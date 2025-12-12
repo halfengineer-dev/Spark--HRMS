@@ -695,7 +695,7 @@ class UserController extends TController
 
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
             // TODO: change redirect to return url
-            return $this->goBack(Yii::$app->getHomeUrl());
+            return $this->goBack(Url::home());
         }
         return $this->render('login', [
             'model' => $model
