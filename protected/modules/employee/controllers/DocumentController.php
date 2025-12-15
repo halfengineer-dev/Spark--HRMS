@@ -62,7 +62,8 @@ class DocumentController extends TController
                             'ajax',
                             'view',
                             'export-pdf',
-                            'export-document'
+                            'export-document',
+                            'select'
                         ],
                         'allow' => true,
                         'groups' => [
