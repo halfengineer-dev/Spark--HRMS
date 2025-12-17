@@ -51,7 +51,11 @@ $this->head()?>
       <meta name="viewport"
 	content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <link rel="shortcut icon"
-	href="<?=$this->theme->getUrl('img/favicon.png')?>">
+	href="<?=$this->theme->getUrl('img/favicon.png')?>">	
+<?=$this->registerCssFile($this->theme->getUrl('css/style-admin.css'), ['depends' => [AppAsset::class]])?>
+<?= $this->registerCssFile($this->theme->getUrl('css/style-responsive.css'), ['depends' => [AppAsset::class]])?>
+<?= $this->registerCssFile($this->theme->getUrl('css/all.css'), ['depends' => [AppAsset::class]])?>
+<?= $this->registerCssFile($this->theme->getUrl('css/glyphicon.css'), ['depends' => [AppAsset::class]])?>
 </head>
 <body
 	class="sticky-header <?php echo Yii::$app->session->get('is_collapsed') ?>">

@@ -24,15 +24,10 @@ $this->beginPage()?>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="shortcut icon"
 	href="<?=$this->theme->getUrl('img/favicon.png')?>">
-<script type="text/javascript"
-	src="<?php
-
-echo $this->theme->getUrl('js/custom.js')?>"></script>
-<script type="text/javascript"
-	src="<?php
-
-echo $this->theme->getUrl('js/staticscript.js')?>"></script>
+<?= $this->registerJsFile($this->theme->getUrl('js/custom.js'));?>
+<?= $this->registerJsFile($this->theme->getUrl('js/staticscript.js'));?>
 </head>
+
 <body id="login-page" data-active="login-page "
 	data-smooth-scrolling="1">
       <?php
