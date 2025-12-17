@@ -16,7 +16,7 @@ MealAsset::register($this);
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="shortcut icon"
 	href="<?=$this->theme->getUrl ('img/favicon.png')?>">
-	
+
 		<?php
 $this->registerJsFile($this->theme->getUrl('js/staticscript.js'));
 $this->registerJsFile($this->theme->getUrl('js/custom.js'));

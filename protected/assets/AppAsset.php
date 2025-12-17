@@ -17,33 +17,21 @@ use yii\web\AssetBundle;
 class AppAsset extends AssetBundle
 {
 
+    public $basePath = '@webroot';
+    
     public $baseUrl = '@web';
-
-    public $sourcePath = 'themes/new-html';
-
-    /**
-     *
-     * @inheritdoc
-     */
-    public $css = [
-        'css/style-admin.css',
-        'css/style-responsive.css',
-        'css/all.css',
-        'css/glyphicon.css'
-    ];
-
-    public $cssOptions = [
-        'position' => \yii\web\View::POS_HEAD
-    ];
-
+    
+    public $css = [];
+    
     public $jsOptions = [
         'position' => \yii\web\View::POS_HEAD,
         'async' => 'async'
     ];
-
+    
     public $depends = [
         'yii\web\YiiAsset',
         'yii\bootstrap5\BootstrapAsset',
         'yii\bootstrap5\BootstrapPluginAsset'
     ];
+    
 }
