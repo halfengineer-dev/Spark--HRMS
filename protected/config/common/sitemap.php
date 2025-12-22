@@ -27,6 +27,9 @@ return [
             ],
             [
                 'loc' => '/contact-us'
+            ],
+            [
+                'loc' => '/sdm/default/apis'
             ]
         ],
         'enableGzip' => true
