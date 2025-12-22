@@ -596,7 +596,7 @@ class Record extends \app\components\TActiveRecord
             $model->save();
         }
     }
-
+    
     public function getEvents($type_id = null)
     {
         $start_date = date("Y-m-d 06:00:00", strtotime($this->day));
