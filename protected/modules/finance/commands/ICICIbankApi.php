@@ -31,7 +31,9 @@ class ICICIbankApi extends Component
     ];
 
     // public $endpoint = 'https://api.icicibank.com:8443';
-    public $endpoint = 'https://apibankingone.icicibank.com';
+    //public $endpoint = 'https://apibankingone.icicibank.com';
+    public $endpoint = 'https://apibankingone.icici.bank.in';
+    
 
     public $header;
 
@@ -58,8 +60,8 @@ class ICICIbankApi extends Component
 
         if ($this->modeUAT) {
             $this->params["AGGRID"] = "CUST0247";
-            $this->params['URN'] = 'URN';
-            $this->endpoint = 'https://apigwuat.icicibank.com:8443';
+            $this->params['URN'] = 'URN';           
+            $this->endpoint = 'https://apibankingonesandbox.icicibank.in';
             $this->params["USERID"] = "CIBTESTING2";
             $this->params["CORPID"] = "CIBNEXT";
         }
