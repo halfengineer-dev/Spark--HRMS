@@ -9,25 +9,36 @@
 #
 # Docker compose for promis project
 #
-##########################################################################
+# ##########################################################################
 
 name: promis
+
+x-app-defaults: &app-defaults
+  image: ${LAMP_IMAGE}
+  environment:
+    - FORCE_SSL=${FORCE_SSL:-0}
+    - MYSQL_HOST=${MYSQL_HOST}
+    - MYSQL_DATABASE=${MYSQL_DATABASE}
+    - MYSQL_USER=${MYSQL_USER}
+    - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+    - DOMAIN=${DOMAIN}
+    - USING_DOCKER=true
+  volumes:
+    - ./:/var/www/html
+  restart: unless-stopped
+  logging:
+    options:
+      max-size: "10m"
+      max-file: "3"
+  networks:
+    - promis-net
+
 services:
 ################################### WEB #######################################
   web:
-    image: ${LAMP_IMAGE}
+    <<: *app-defaults
     ports:
       - 80
-    environment:
-      - FORCE_SSL=${FORCE_SSL:-0}
-      - MYSQL_HOST=${MYSQL_HOST}
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-      - DOMAIN=${DOMAIN}
-      - USING_DOCKER=true
-    volumes:
-      - ./:/var/www/html
     depends_on:
       - mysql
       - memcached
@@ -39,112 +50,51 @@ services:
       - traefik.enable=true
       - traefik.http.services.web.loadBalancer.sticky.cookie=true
       - traefik.http.routers.web.rule=PathPrefix(`/`)
-    logging:
-      options:
-        max-size: "10m"
-        max-file: "3"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
   
 ################################# WEB WORKER #########################################
   scheduler:
-    image: ${LAMP_IMAGE}
+    <<: *app-defaults
     entrypoint: /bin/bash  /var/www/html/scheduler-root.sh
-    environment:
-      - FORCE_SSL=${FORCE_SSL:-0}
-      - MYSQL_HOST=${MYSQL_HOST}
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-      - DOMAIN=${DOMAIN}
-      - USING_DOCKER=true
-    volumes:
-      - ./:/var/www/html
     depends_on:
       - mysql
       - web
       - memcached
-    restart: unless-stopped
-    logging:
-      options:
-        max-size: "10m"
-        max-file: "3"
 
 ################################# PAMI ######################################### 
-
   pami:
-    image: ${LAMP_IMAGE}
-
-  
+    <<: *app-defaults
     entrypoint: /bin/bash  /var/www/html/service-pami.sh
-    environment:
-      - FORCE_SSL=${FORCE_SSL:-0}
-      - MYSQL_HOST=${MYSQL_HOST}
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-      - DOMAIN=${DOMAIN}
-      - USING_DOCKER=true
-    volumes:
-      - ./:/var/www/html
     depends_on:
       - mysql
       - web
       - memcached
-    restart: unless-stopped
-    logging:
-      options:
-        max-size: "10m"
-        max-file: "3"
-
 
 ################################# TAILS ######################################### 
   tails:
-    image: ${LAMP_IMAGE}
+    <<: *app-defaults
     entrypoint: /bin/bash  /var/www/html/service-tails.sh
-    environment:
-      - FORCE_SSL=${FORCE_SSL:-0}
-      - MYSQL_HOST=${MYSQL_HOST}
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-      - DOMAIN=${DOMAIN}
-      - USING_DOCKER=true
-    volumes:
-      - ./:/var/www/html
     depends_on:
       - mysql
       - web
       - memcached
-    restart: unless-stopped
-    logging:
-      options:
-        max-size: "10m"
-        max-file: "3"
-################################# TAILS ######################################### 
+
+################################# ALERT ######################################### 
   alert:
-    image: ${LAMP_IMAGE}
+    <<: *app-defaults
     entrypoint: /bin/bash  /var/www/html/alerts-root.sh
-    environment:
-      - FORCE_SSL=${FORCE_SSL:-0}
-      - MYSQL_HOST=${MYSQL_HOST}
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-      - DOMAIN=${DOMAIN}
-      - USING_DOCKER=true
-    volumes:
-      - ./:/var/www/html
     depends_on:
       - mysql
       - web
       - memcached
-    restart: unless-stopped
-    logging:
-      options:
-        max-size: "10m"
-        max-file: "3"       
+      
 ################################# MariaDB Cluster #########################################        
   mysql:
-    image: bitnami/mariadb-galera
+    image: docker.jiweb.com/bitnami/mariadb-galera:latest
     user: "root:root"
     ports:
       - 3306
@@ -163,11 +113,13 @@ services:
       interval: 2s
       timeout: 10s
       retries: 10
-
     restart: unless-stopped
+    networks:
+      - promis-net
+
 ##########################################################################
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:latest
+    image: phpmyadmin/phpmyadmin:5
     ports:
       - 2021:80
     environment:
@@ -177,12 +129,13 @@ services:
       - PMA_PASSWORD=${MYSQL_ROOT_PASSWORD}
     depends_on:
       - mysql
-    profiles: ["dev"] # only runs with dev profile
+    profiles: ["dev"]
+    networks:
+      - promis-net
     
 ############################### TRAEFIK ###########################################
-    
   load-balancer:
-    image: traefik
+    image: traefik:v2.10
     command:
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false
@@ -190,31 +143,32 @@ services:
       - --entrypoints.web.forwardedHeaders.insecure      
       - --entryPoints.web.proxyProtocol.trustedIPs=192.168.0.0/20
       - --log.level=TRACE
-#      - --api.dashboard=true
-#      - --api.insecure=true
-#      - --api.debug=true
       - --accesslog=true
     ports:
       - "80:80"
-  #    - "8080:8080"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     labels:
       - traefik.enable=true
-  #    - traefik.http.routers.mydashboard.entrypoints=8080
-  #    - traefik.http.routers.mydashboard.service=api@internal
-    restart: unless-stopped  
+    restart: unless-stopped
     depends_on:
       - web
     logging:
       options:
         max-size: "10m"
         max-file: "3"
+    networks:
+      - promis-net
+      
 ######################### MEMCACHED ####################################
-
   memcached:
-    image: memcached:latest
-    ports:
-      - "11211"
+    image: memcached:1.6-alpine
     restart: unless-stopped
+    networks:
+      - promis-net
+
 ##################################### END ##################################
+
+networks:
+  promis-net:
+    driver: bridge

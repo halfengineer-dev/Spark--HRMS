@@ -1,5 +1,5 @@
 # #######################################################################
-# 
+#
 # copyrights : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
 # author	 : Shiv Charan Panjeta < shiv@toxsl.com >
 # All Rights Reserved.
@@ -9,73 +9,81 @@
 #
 # Docker compose for promis project
 #
-##########################################################################
+# ##########################################################################
 
 name: promis
+
+x-app-defaults: &app-defaults
+  image: ${LAMP_IMAGE}
+  environment:
+    - FORCE_SSL=${FORCE_SSL:-0}
+    - MYSQL_HOST=${MYSQL_HOST}
+    - MYSQL_DATABASE=${MYSQL_DATABASE}
+    - MYSQL_USER=${MYSQL_USER}
+    - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+    - DOMAIN=${DOMAIN}
+    - USING_DOCKER=true
+  volumes:
+    - ./:/var/www/html
+  restart: unless-stopped
+  networks:
+    - promis-net
+
 services:
-################################### WEB #######################################
+  ################################### WEB #######################################
   web:
-    image: ${LAMP_IMAGE}
+    <<: *app-defaults
     ports:
       - 8080:80
-    environment:
-      - FORCE_SSL=${FORCE_SSL:-0}
-      - MYSQL_HOST=${MYSQL_HOST}
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-      - DOMAIN=${DOMAIN}
-      - USING_DOCKER=true
-    volumes:
-      - ./:/var/www/html
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     deploy:
       replicas: 1
       restart_policy:
         condition: unless-stopped
-    
-################################# WEB WORKER #########################################
+
+  ################################# WEB WORKER #########################################
   scheduler:
-    image: ${LAMP_IMAGE}
+    <<: *app-defaults
     entrypoint: /bin/bash  /var/www/html/scheduler-root.sh
-    environment:
-      - FORCE_SSL=${FORCE_SSL:-0}
-      - MYSQL_HOST=${MYSQL_HOST}
-      - MYSQL_DATABASE=${MYSQL_DATABASE}
-      - MYSQL_USER=${MYSQL_USER}
-      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
-      - DOMAIN=${DOMAIN}
-      - USING_DOCKER=true
-    volumes:
-      - ./:/var/www/html
     depends_on:
-      - mysql
-      - web
-    restart: unless-stopped
-    
-################################# MariaDB Cluster #########################################        
+      mysql:
+        condition: service_healthy
+      web:
+        condition: service_started
+
+  ################################# MariaDB Cluster #########################################
   mysql:
-    image: mariadb
-    user: "root:root"
+    image: mariadb:10.11
     ports:
       - 3306
     volumes:
       - ./cluster/mysql:/var/lib/mysql
-      - ./:/var/www/html
     environment:
       - MARIADB_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MARIADB_DATABASE=${MYSQL_DATABASE}
       - MARIADB_USER=${MYSQL_USER}
       - MARIADB_PASSWORD=${MYSQL_PASSWORD}
     healthcheck:
-      test: ["CMD", "mysqladmin", "--user=root", "--password=${MYSQL_ROOT_PASSWORD}", "--host=127.0.0.1", "ping", "--silent"]
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "--user=root",
+          "--password=${MYSQL_ROOT_PASSWORD}",
+          "--host=127.0.0.1",
+          "ping",
+          "--silent",
+        ]
       interval: 2s
       timeout: 10s
       retries: 10
-
     restart: unless-stopped
-##########################################################################
+    networks:
+      - promis-net
+
+  ##########################################################################
   phpmyadmin:
     image: phpmyadmin/phpmyadmin:latest
     ports:
@@ -86,13 +94,23 @@ services:
       - PMA_USER=root
       - PMA_PASSWORD=${MYSQL_ROOT_PASSWORD}
     depends_on:
-      - mysql
-######################### MEMCACHED ####################################
+      mysql:
+        condition: service_healthy
+    networks:
+      - promis-net
+
+  ######################### MEMCACHED ####################################
 
   memcached:
-    image: memcached:latest
+    image: memcached:1.6-alpine
     ports:
       - "11211"
     restart: unless-stopped
-    
+    networks:
+      - promis-net
+
 ##################################### END ##################################
+
+networks:
+  promis-net:
+    driver: bridge
