@@ -28,6 +28,7 @@ Pjax::begin([
         'id' => 'client-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'exportable' => User::isAdmin(),
         'columns' => [
             // ['class' => 'yii\grid\SerialColumn','header'=>'<a>S.No.<a/>'],
 
