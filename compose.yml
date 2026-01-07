@@ -94,15 +94,14 @@ services:
       
 ################################# MariaDB Cluster #########################################        
   mysql:
-    image: docker.jiweb.com/bitnami/mariadb-galera:latest
+    image: mariadb
     user: "root:root"
     ports:
       - 3306
     volumes:
-      - ./cluster/mysql:/bitnami
+      - ./cluster/mysql:/var/lib/mysql
       - ./:/var/www/html
     environment:
-      - ALLOW_EMPTY_PASSWORD=yes
       - MARIADB_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MARIADB_DATABASE=${MYSQL_DATABASE}
       - MARIADB_USER=${MYSQL_USER}
@@ -119,7 +118,7 @@ services:
 
 ##########################################################################
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin:5
+    image: phpmyadmin/phpmyadmin
     ports:
       - 2021:80
     environment:
@@ -135,7 +134,7 @@ services:
     
 ############################### TRAEFIK ###########################################
   load-balancer:
-    image: traefik:v2.10
+    image: traefik
     command:
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false
@@ -162,7 +161,7 @@ services:
       
 ######################### MEMCACHED ####################################
   memcached:
-    image: memcached:1.6-alpine
+    image: memcached
     restart: unless-stopped
     networks:
       - promis-net

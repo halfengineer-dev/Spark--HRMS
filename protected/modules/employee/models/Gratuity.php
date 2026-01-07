@@ -10,7 +10,6 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
 namespace app\modules\employee\models;
 
 use app\models\User;
@@ -79,7 +78,6 @@ class Gratuity extends \app\components\TActiveRecord
         $list = self::getStateOptions();
         return isset($list[$this->state_id]) ? $list[$this->state_id] : 'Not Defined';
     }
-
 
     public static function getStateBadgeClassList()
     {
@@ -427,7 +425,7 @@ class Gratuity extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i++) {
+        for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             $model->loadDefaultValues();
             $model->amount = $faker->text(10);
@@ -550,6 +548,7 @@ class Gratuity extends \app\components\TActiveRecord
         $salarySheet->gratuity = $this->amount;
         $salarySheet->in_hand = $this->amount;
         $salarySheet->state_id = 1;
+        $salarySheet->type_id = SalarySheet::TYPE_GRATUITY;
         $salarySheet->ctc = 0;
         $salarySheet->paid_days = '1';
         $salarySheet->total_days = '1';

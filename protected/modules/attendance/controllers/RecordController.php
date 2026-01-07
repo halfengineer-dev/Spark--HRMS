@@ -828,9 +828,9 @@ class RecordController extends TController
             ]
         ])
             ->orderBy('u.id ASC');
-            $totalEmployee = Profile::findActive()->count();
-            $onLeave = LeaveRequest::onLeave($date);
-            $presentEmployee = $totalEmployee - $onLeave;
+        $totalEmployee = Profile::findActive()->count();
+        $onLeave = LeaveRequest::onLeave($date);
+        $presentEmployee = $totalEmployee - $onLeave;
         $mpdf = new TPdfWriter();
         $mpdf->setFooter('Page {PAGENO}');
         $mpdf->WriteHTML($this->renderPartial('pdf_sheet', [
@@ -846,9 +846,9 @@ class RecordController extends TController
         exit();
     }
 
-    public function actionToday($email = null)
+    public function actionToday($company_id = null, $email = null)
     {
-        $company_id = Yii::$app->user->company;
+        $company_id = $company_id ?? Yii::$app->user->company;
 
         $model = new Record();
         if (is_numeric($company_id)) {
@@ -875,8 +875,6 @@ class RecordController extends TController
 
     public function previewReport($company, $date, $ret = false, $email = null)
     {
-        $company_id = Yii::$app->user->company;
-
         $subQuery = User::find()->alias('u')
             ->joinWith('profile as p')
             ->andWhere([
@@ -889,7 +887,7 @@ class RecordController extends TController
         ]);
 
         $subQuery->andFilterWhere([
-            'p.company_id' => $company_id
+            'p.company_id' => $company->id
         ]);
 
         $subQuery->andWhere([

@@ -36,8 +36,7 @@ services:
     ports:
       - 8080:80
     depends_on:
-      mysql:
-        condition: service_healthy
+      - mysql
     deploy:
       replicas: 1
       restart_policy:
@@ -48,14 +47,12 @@ services:
     <<: *app-defaults
     entrypoint: /bin/bash  /var/www/html/scheduler-root.sh
     depends_on:
-      mysql:
-        condition: service_healthy
-      web:
-        condition: service_started
+      - mysql
+      - web
 
   ################################# MariaDB Cluster #########################################
   mysql:
-    image: mariadb:10.11
+    image: mariadb
     ports:
       - 3306
     volumes:
@@ -94,15 +91,14 @@ services:
       - PMA_USER=root
       - PMA_PASSWORD=${MYSQL_ROOT_PASSWORD}
     depends_on:
-      mysql:
-        condition: service_healthy
+      - mysql
     networks:
       - promis-net
 
   ######################### MEMCACHED ####################################
 
   memcached:
-    image: memcached:1.6-alpine
+    image: memcached
     ports:
       - "11211"
     restart: unless-stopped
