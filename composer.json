@@ -24,7 +24,7 @@
 	"minimum-stability" : "stable",
 	"prefer-stable" : true,
 	"require" : {
-		"php" : ">=8.1.0",
+		"php" : ">=8.2.0",
 		"yiisoft/yii2" : "*",
 		"yiisoft/yii2-jui" : "*",
 		"yiisoft/yii2-imagine" : "*",

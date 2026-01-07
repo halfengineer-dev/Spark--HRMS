@@ -64,7 +64,10 @@ services:
       - mysql
       - web
       - memcached
-
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: unless-stopped
 ################################# PAMI ######################################### 
   pami:
     <<: *app-defaults
