@@ -12,14 +12,15 @@
 namespace app\modules\attendance\commands;
 
 use app\components\TConsoleController;
+use app\components\helpers\TArrayHelper;
 use app\components\helpers\TEmailTemplateHelper;
+use app\models\Department;
 use app\models\EmailQueue;
 use app\models\User;
 use app\models\UserStatus;
 use app\modules\attendance\models\Event;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\attendance\models\Record;
-use app\models\Department;
 
 class RecordController extends TConsoleController
 {
@@ -30,20 +31,20 @@ class RecordController extends TConsoleController
 
     public function options($actionID)
     {
-        return [
+        return TArrayHelper::merge(parent::options($actionID), [
             'date',
             'force',
             'extra'
-        ];
+        ]);
     }
 
     public function optionAliases()
     {
-        return [
+        return TArrayHelper::merge(parent::optionAliases(), [
             'd' => 'date',
             'f' => 'force',
             'e' => 'extra'
-        ];
+        ]);
     }
 
     /**
