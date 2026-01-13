@@ -242,8 +242,8 @@ class ExpenseController extends TController
                         'check_file'
                     ]);
                 }
+                return $this->redirect($model->getUrl());
             }
-            return $this->redirect($model->getUrl());
         }
 
         $this->updateMenuItems();
