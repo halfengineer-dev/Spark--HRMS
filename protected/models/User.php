@@ -1286,17 +1286,20 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $json['id'] = $this->id;
         $json['full_name'] = $this->full_name;
         $json['email'] = $this->email;
-        $json['date_of_birth'] = $this->date_of_birth;
-        $json['gender'] = $this->gender;
-        $json['about_me'] = $this->about_me;
-        $json['contact_no'] = $this->contact_no;
-        $json['address'] = $this->address;
-        $json['latitude'] = $this->latitude;
-        $json['longitude'] = $this->longitude;
-        $json['city'] = $this->city;
-        $json['country'] = $this->country;
-        $json['zipcode'] = $this->zipcode;
-        $json['language'] = $this->language;
+        /*
+         * $json['date_of_birth'] = $this->date_of_birth;
+         * $json['gender'] = $this->gender;
+         * $json['about_me'] = $this->about_me;
+         * $json['contact_no'] = $this->contact_no;
+         * $json['address'] = $this->address;
+         * $json['latitude'] = $this->latitude;
+         * $json['longitude'] = $this->longitude;
+         * $json['city'] = $this->city;
+         * $json['country'] = $this->country;
+         * $json['zipcode'] = $this->zipcode;
+         * $json['timezone'] = $this->timezone;
+         * $json['language'] = $this->language;
+         */
         $json['profile_file'] = (! empty($this->profile->profile_image)) ? $this->getUrl('image') : $this->profile_file;
         $json['tos'] = $this->tos;
         $json['role_id'] = $this->role_id;
@@ -1306,7 +1309,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $json['last_action_time'] = $this->last_action_time;
         $json['last_password_change'] = $this->last_password_change;
         $json['login_error_count'] = $this->login_error_count;
-        $json['timezone'] = $this->timezone;
+
         $json['created_on'] = $this->created_on;
         $json['created_by_id'] = $this->created_by_id;
         if ($with_relations) {
