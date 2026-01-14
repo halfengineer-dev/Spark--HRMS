@@ -194,6 +194,9 @@ class EventController extends ApiBaseController
         if ($model->type_id == Event::TYPE_OUT) {
             $response['msg'] = 'Thank You';
         }
+        $response['link'] = Url::to([
+            'attendance/machine/display-all',
+        ], true);
         $response['record'] = Record::updateAttendance($model);
         if ($gate->isCafeteria() && \Yii::$app->hasModule('meal')) {
             $out = Consumer::handleEvent($model);
