@@ -13,17 +13,17 @@ namespace app\modules\attendance\controllers;
 
 use app\components\TActiveForm;
 use app\components\TController;
+use app\components\TPdfWriter;
+use app\components\filters\AccessControl;
+use app\components\filters\AccessRule;
+use app\components\helpers\TFileHelper;
 use app\models\User;
 use app\modules\attendance\models\AccessCard;
 use app\modules\attendance\models\search\AccessCard as AccessCardSearch;
+use app\modules\employee\models\Profile;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
-use app\components\filters\AccessControl;
-use app\components\filters\AccessRule;
-use app\modules\employee\models\Profile;
-use app\components\helpers\TFileHelper;
-use app\components\TPdfWriter;
 
 /**
  * AccessCardController implements the CRUD actions for AccessCard model.
@@ -44,7 +44,8 @@ class AccessCardController extends TController
                         'actions' => [
                             'clear',
                             'delete',
-                            'mass'
+                            'mass',
+                            'export'
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
@@ -82,6 +83,17 @@ class AccessCardController extends TController
         ];
     }
 
+    public function actions()
+    {
+        return [
+            'export' => [
+                'class' => 'app\components\actions\ExportAllAction',
+                'modelClass' => AccessCard::class,
+                'format' => 'json'
+            ]
+        ];
+    }
+
     /**
      * Lists all AccessCard models.
      *
@@ -101,9 +113,11 @@ class AccessCardController extends TController
     public function actionExportPdf($id)
     {
         $model = Profile::findOne($id);
-        $access_card = $model->getAccessCard()->andOnCondition([
+        $access_card = $model->getAccessCard()
+            ->andOnCondition([
             'state_id' => 1
-        ])->one();
+        ])
+            ->one();
         $mpdf = new TPdfWriter();
 
         $html = Yii::$app->view->render('@app/modules/attendance/views/access-card/access_card.php', [
@@ -298,6 +312,14 @@ class AccessCardController extends TController
                 break;
             case 'index':
                 {
+                    $this->menu['Export'] = [
+                        'label' => '<i class="fa fa-print"></i> ' . Yii::t('app', 'Export'),
+                        'title' => Yii::t('app', 'Export'),
+                        'url' => [
+                            'export'
+                        ],
+                        'visible' => User::isAdmin()
+                    ];
 
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
