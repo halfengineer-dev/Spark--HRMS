@@ -218,6 +218,7 @@ class TicketController extends TController
         $sub_dept_ids = $model->getSubdeparments();
         if ($assign_to_id) {
             $model->assign_to_id = $assign_to_id;
+            $model->pending_on_id = $assign_to_id;
             $model->state_id = Ticket::STATE_ASSIGNED;
 
             if ($model->save()) {
