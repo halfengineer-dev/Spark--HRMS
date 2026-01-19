@@ -1,5 +1,8 @@
 <?php
 use app\components\grid\TGridView;
+use app\modules\pms\models\ProjectStatus;
+use yii\helpers\Html;
+use yii\helpers\Url;
 use yii\widgets\Pjax;
 /**
  *
@@ -11,7 +14,7 @@ use yii\widgets\Pjax;
 ?>
 <div class="wrapper">
 	<div class="card">
-        <div class="project-status-view card-body">
+		<div class="project-status-view card-body">
 			<h3>
 			<?php echo Yii::t('app','Project Status')?>
 			
@@ -43,6 +46,13 @@ use yii\widgets\Pjax;
             /* 'work_done:html',*/
             /* 'work_pending:html',*/
             'workTime',
+            [
+                'attribute' => 'depends_on',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getPendingApproval()->count();
+                }
+            ],
             /* 'rate',*/
             [
                 'attribute' => 'state_id',
