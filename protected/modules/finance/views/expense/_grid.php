@@ -82,6 +82,19 @@ use app\models\File;
             'billing_date:date',
             'invoice_no',
             [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+
+            [
+                'class' => 'app\components\grid\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ],
+            [
                 'attribute' => 'check_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getCheckOptions() : null,
@@ -121,14 +134,7 @@ use app\models\File;
                     return $data->getRelatedDataLink('type_id');
                 }
             ],
-            [
-                'attribute' => 'state_id',
-                'format' => 'raw',
-                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
-                'value' => function ($data) {
-                    return $data->getStateBadge();
-                }
-            ],
+
             'paidTransactionDate:datetime',
             'paidTransactionUTR',
             [
@@ -145,11 +151,6 @@ use app\models\File;
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('created_by_id');
                 }
-            ],
-
-            [
-                'class' => 'app\components\grid\TActionColumn',
-                'header' => '<a>Actions</a>'
             ]
         ]
     ]);
