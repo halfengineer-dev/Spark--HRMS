@@ -1335,7 +1335,7 @@ class Profile extends \app\components\TActiveRecord
                     break;
 
                 case self::STATE_DELETED:
-                    $this->softDeleteRelated(Address::class, [
+                     /* $this->softDeleteRelated(Address::class, [
                         'employee_id' => $this->id
                     ]);
                     $this->softDeleteRelated(Attributes::class, [
@@ -1344,7 +1344,7 @@ class Profile extends \app\components\TActiveRecord
                     $this->softDeleteRelated(Award::class, [
                         'employee_id' => $this->id
                     ]);
-                    $this->softDeleteRelated(Bank::class, [
+                   $this->softDeleteRelated(Bank::class, [
                         'employee_id' => $this->id
                     ]);
                     $this->softDeleteRelated(HealthCard::class, [
@@ -1358,7 +1358,7 @@ class Profile extends \app\components\TActiveRecord
                     ]);
                     $this->softDeleteRelated(WorkHistory::class, [
                         'employee_id' => $this->id
-                    ]);
+                    ]);*/
                     $this->softDeleteRelated(Vehicle::class, [
                         'user_id' => $this->id
                     ]);
