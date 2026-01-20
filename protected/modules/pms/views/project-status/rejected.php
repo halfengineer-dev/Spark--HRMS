@@ -4,6 +4,7 @@ use app\models\User;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
+use app\modules\pms\models\ProjectStatus;
 /* @var $this yii\web\View */
 /* @var $searchModel app\modules\pms\models\search\ProjectStatus */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -51,7 +52,20 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Index');
             /* 'release_info:html',*/
             /* 'work_done:html',*/
             /* 'work_pending:html',*/
-            'workTime', 
+            'workTime',
+            [
+                'attribute' => 'depends_on',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    $count = $data->getPendingApproval()->count();
+
+                    return Html::a($count, Url::toRoute([
+                        '/pms/team/project-status',
+                        'ProjectStatus[state_id]' => ProjectStatus::STATE_SUBMITTED
+                    ]));
+                }
+            ],
+                
             /* 'rate',*/
             [
                 'attribute' => 'state_id',
