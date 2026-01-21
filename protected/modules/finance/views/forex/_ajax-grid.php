@@ -32,10 +32,10 @@ if (! empty($menu))
             'id',
             'title',
             'amount',
-            /* 'conversion_rate',*/
-            /* 'deal_id',*/
+            'conversion_rate',
+            'deal_id',
             'converted_amount',
-            /* 'taxes',*/
+            'taxes',
             [
                 'attribute' => 'currency_id',
                 'format' => 'raw',

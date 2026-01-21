@@ -38,6 +38,7 @@ use yii\widgets\Pjax;
                     return $data->getRelatedDataLink('currency_id');
                 }
             ],
+            'deal_id',
             [
                 'attribute' => 'company_id',
                 'format' => 'raw',
@@ -60,7 +61,7 @@ use yii\widgets\Pjax;
                     return $data->getType();
                 }
             ],
-            /* 'created_on:datetime',*/
+            'created_on:datetime',
             [
                 'attribute' => 'created_by_id',
                 'format' => 'raw',
