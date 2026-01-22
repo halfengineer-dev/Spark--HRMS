@@ -430,6 +430,9 @@ class Ticket extends \app\components\TActiveRecord
 
     public function titleUniqueCheck($attribute)
     {
+        if (! $this->isNewRecord) {
+            return true;
+        }
         $valid = true;
         $ticket = self::find()->where([
             'title' => $this->title,
@@ -440,11 +443,6 @@ class Ticket extends \app\components\TActiveRecord
             '>',
             'created_on',
             date('Y-m-d H:i:s', strtotime('-7 days'))
-        ])
-            ->andWhere([
-            '!=',
-            'id',
-            $this->id
         ])
             ->one();
         if (! empty($ticket)) {
