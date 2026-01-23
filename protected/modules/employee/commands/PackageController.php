@@ -2,19 +2,9 @@
 namespace app\modules\employee\commands;
 
 use app\components\TConsoleController;
-use app\components\helpers\TEmailTemplateHelper;
-use app\models\Department;
-use app\models\EmailQueue;
-use app\models\User;
-use app\modules\announcement\models\Post as AnnouncementPost;
-use app\modules\attendance\models\Record;
+use app\components\helpers\TArrayHelper;
 use app\modules\employee\models\Package;
 use app\modules\employee\models\Profile;
-use app\modules\employee\models\Relieve;
-use app\modules\employee\models\Roaster;
-use yii\helpers\VarDumper;
-use app\modules\employee\models\HealthCard;
-use app\modules\employee\models\Award;
 
 class PackageController extends TConsoleController
 {
@@ -25,18 +15,18 @@ class PackageController extends TConsoleController
 
     public function options($actionID)
     {
-        return [
+        return TArrayHelper::merge(parent::options($actionID), [
             'date',
             'force'
-        ];
+        ]);
     }
 
     public function optionAliases()
     {
-        return [
+        return TArrayHelper::merge(parent::optionAliases(), [
             'd' => 'date',
             'f' => 'force'
-        ];
+        ]);
     }
 
     public function actionInsurance($m = null)
