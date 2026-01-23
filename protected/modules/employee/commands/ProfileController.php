@@ -2,6 +2,7 @@
 namespace app\modules\employee\commands;
 
 use app\components\TConsoleController;
+use app\components\helpers\TArrayHelper;
 use app\components\helpers\TEmailTemplateHelper;
 use app\models\Department;
 use app\models\EmailQueue;
@@ -26,20 +27,20 @@ class ProfileController extends TConsoleController
 
     public function options($actionID)
     {
-        return [
+        return TArrayHelper::merge(parent::options($actionID), [
             'employee',
             'date',
             'force'
-        ];
+        ]);
     }
 
     public function optionAliases()
     {
-        return [
+        return TArrayHelper::merge(parent::optionAliases(), [
             'e' => 'employee',
             'd' => 'date',
             'f' => 'force'
-        ];
+        ]);
     }
 
     /**
