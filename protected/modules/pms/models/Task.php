@@ -1936,7 +1936,7 @@ class Task extends \app\components\TActiveRecord
             $query->andFilterWhere([
                 'p.company_id' => $company_id
             ]);
-        } else {
+        } elseif(! Yii::$app->user->isGuest) {
             $query->andFilterWhere([
                 'p.company_id' => Yii::$app->user->company
             ]);
