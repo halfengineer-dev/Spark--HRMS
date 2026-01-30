@@ -166,7 +166,7 @@ $client = $model->client;
 																</td>
 																<td align="left" style="font-size: 14px;">
 																	: <?php if (!empty($model->paid_on)) { ?>
-																<?= \Yii::$app->formatter->asDate($model->paid_on, 'medium'); ?>
+																<b>Paid</b>
 															<?php } else { ?>
 																<b>Pending</b>
 															<?php } ?>
