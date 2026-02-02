@@ -603,7 +603,9 @@ class Forex extends \app\components\TActiveRecord
         $department = Department::findByTitle('Finance');
 
         if ($department) {
-            $financeUsers = User::find()->all();
+            $financeUsers = User::find()->where([
+                'type_id' => $department->id
+            ])->all();
             foreach ($financeUsers as $user) {
                 EmailQueue::add([
                     'to' => $user->email,
