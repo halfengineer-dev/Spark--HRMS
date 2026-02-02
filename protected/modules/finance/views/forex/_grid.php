@@ -28,16 +28,28 @@ use yii\widgets\Pjax;
 
             'id',
             'title',
-            'amount',
-            'conversion_rate',
-            'converted_amount',
             [
+                'attribute' => 'amount',
+                'value' => function ($data) {
+                    return Yii::$app->formatter->asCurrency($data->amount, $data->currency->name);
+                },
+                'format' => 'raw'
+            ],
+            [
+                'attribute' => 'converted_amount',
+                'value' => function ($data) {
+                    return Yii::$app->formatter->asCurrency($data->converted_amount, $data->currency->name);
+                },
+                'format' => 'raw'
+            ],
+            'conversion_rate',
+            /* [
                 'attribute' => 'currency_id',
                 'format' => 'raw',
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('currency_id');
                 }
-            ],
+            ], */
             'deal_id',
             [
                 'attribute' => 'company_id',

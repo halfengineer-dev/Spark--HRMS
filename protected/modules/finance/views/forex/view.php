@@ -33,16 +33,28 @@ $this->params['breadcrumbs'][] = (string) $model;
             'attributes' => [
                 'id',
                 'title',
-                'amount',
+                [
+                    'attribute' => 'amount',
+                    'value' => function ($data) {
+                        return Yii::$app->formatter->asCurrency($data->converted_amount, $data->currency->name);
+                    },
+                    'format' => 'raw'
+                ],
                 'conversion_rate',
                 'deal_id',
-                'converted_amount',
-                'taxes',
                 [
+                    'attribute' => 'converted_amount',
+                    'value' => function ($data) {
+                        return Yii::$app->formatter->asCurrency($data->converted_amount, $data->currency->name);
+                    },
+                    'format' => 'raw'
+                ],
+                'taxes',
+                /* [
                     'attribute' => 'currency_id',
                     'format' => 'raw',
                     'value' => $model->getRelatedDataLink('currency_id')
-                ],
+                ], */
                 [
                     'attribute' => 'company_id',
                     'format' => 'raw',
