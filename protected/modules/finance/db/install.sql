@@ -319,7 +319,7 @@ CREATE TABLE `tbl_finance_forex` (
   `currency_id` int(11) NOT NULL,
   `company_id` int(11) DEFAULT NULL,
   `type_id` int(11) NOT NULL,
-  `state_id` int(11) NOT NULL DEFAULT '0' COMMENT 'Inactive, Active, Deleted',
+  `state_id` int(11) NOT NULL DEFAULT '0' COMMENT 'Inactive, Active,Complete, Deleted',
   `created_on` datetime DEFAULT NULL,
   `created_by_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),

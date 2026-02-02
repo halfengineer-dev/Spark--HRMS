@@ -18,8 +18,11 @@
  */
 namespace app\modules\finance\models;
 
+use app\components\helpers\TEmailTemplateHelper;
+use app\models\Department;
 use app\models\User;
 use app\modules\company\models\Company;
+use app\modules\smtp\models\EmailQueue;
 use Yii;
 
 /**
@@ -83,7 +86,9 @@ class Forex extends \app\components\TActiveRecord
 
     const STATE_ACTIVE = 1;
 
-    const STATE_DELETED = 2;
+    const STATE_COMPLETE = 2;
+
+    const STATE_DELETED = 3;
 
     public static function getStateOptions()
     {
@@ -91,6 +96,7 @@ class Forex extends \app\components\TActiveRecord
 
             self::STATE_INACTIVE => "Inactive",
             self::STATE_ACTIVE => "Active",
+            self::STATE_COMPLETE => "Complete",
             self::STATE_DELETED => "Deleted"
         ];
     }
@@ -104,8 +110,9 @@ class Forex extends \app\components\TActiveRecord
     public function getStateBadgeClassList()
     {
         return [
-            self::STATE_INACTIVE => "success",
-            self::STATE_ACTIVE => "success",
+            self::STATE_INACTIVE => "secondary",
+            self::STATE_ACTIVE => "primary",
+            self::STATE_COMPLETE => "success",
             self::STATE_DELETED => "danger"
         ];
     }
@@ -124,11 +131,17 @@ class Forex extends \app\components\TActiveRecord
 
             self::STATE_INACTIVE => [
                 self::STATE_ACTIVE,
-                self::STATE_DELETED
+                self::STATE_DELETED,
+                self::STATE_COMPLETE
             ],
             self::STATE_ACTIVE => [
                 self::STATE_INACTIVE,
-                self::STATE_DELETED
+                self::STATE_DELETED,
+                self::STATE_COMPLETE
+            ],
+            self::STATE_COMPLETE => [
+                self::STATE_INACTIVE,
+                self::STATE_ACTIVE
             ],
             self::STATE_DELETED => [
                 self::STATE_INACTIVE,
@@ -571,5 +584,36 @@ class Forex extends \app\components\TActiveRecord
         }
 
         return parent::afterSave($insert, $changedAttributes);
+    }
+
+    /**
+     * Sends the hourly summary to ALL users in the Finance department
+     *
+     * @param Forex[] $models
+     */
+    public static function sendReminderEmail($models)
+    {
+        $html = TEmailTemplateHelper::renderFile('@app/modules/finance/template/forex.php', [
+            'models' => $models
+        ]);
+
+        $sub = 'Hourly Finance Alert: Active Forex Deals Status';
+
+        // Find the Finance department ID first
+        $department = Department::findByTitle('Finance');
+
+        if ($department) {
+            $financeUsers = User::find()->all();
+            foreach ($financeUsers as $user) {
+                EmailQueue::add([
+                    'to' => $user->email,
+                    'subject' => $sub,
+                    'html' => $html
+                ]);
+            }
+            return true;
+        }
+
+        return false;
     }
 }
