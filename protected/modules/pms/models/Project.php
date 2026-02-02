@@ -187,7 +187,12 @@ class Project extends \app\components\TActiveRecord
         if (! User::isAdmin() && $this->is_public == self::IS_PRIVATE) {
             return false;
         }
-
+        
+        //testing
+        if (User::hasRankGreaterThan(5000)) {
+            return true;
+        }
+        
         if (Yii::$app->user->identity->department->type_id == 0 && in_array($this->type_id, [
             5,
             6
