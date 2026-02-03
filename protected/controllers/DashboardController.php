@@ -15,8 +15,9 @@ use app\base\TDefaultData;
 use app\components\TController;
 use app\components\filters\AccessControl;
 use app\components\filters\AccessRule;
-use yii\helpers\Url;
 use app\models\User;
+use app\modules\finance\models\Forex;
+use yii\helpers\Url;
 
 class DashboardController extends TController
 {
@@ -106,6 +107,15 @@ class DashboardController extends TController
             $items['user-status'] = [
                 'label' => 'User Status',
                 'url' => Url::toRoute('/user-status/pending')
+            ];
+        }
+        if (User::hasDepartment("Finance")) {
+            $items['forex'] = [
+                'label' => 'Pending Forexes',
+                'url' => Url::toRoute([
+                    '/finance/forex/index',
+                    'Forex[state_id]' => Forex::STATE_INACTIVE
+                ])
             ];
         }
         $items['feed'] = [
