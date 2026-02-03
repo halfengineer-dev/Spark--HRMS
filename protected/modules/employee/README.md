@@ -31,3 +31,4 @@ add below code in web.php file, located at *protected/config/web.php*
 
 // commands
  - employee/profile/probation-complete (Sync probation for user on complete)
+ - employee/profile/hris-to-employee (Migrate claim,fine,wfh,benefit data from hris to employees)

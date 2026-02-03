@@ -34,8 +34,8 @@ use app\modules\gitlab\models\Merge as GitMerge;
 use app\modules\gitlab\models\Node;
 use app\modules\helpdesk\models\Ticket;
 use app\modules\helpdesk\models\Ticket as HelpdeskTicket;
-use app\modules\hris\models\Benefit;
-use app\modules\hris\models\Claim;
+use app\modules\employee\models\Benefit;
+use app\modules\employee\models\Claim;
 use app\modules\ldap\components\LdapUserTrait;
 use app\modules\pms\models\Agreement as PmsAgreement;
 use app\modules\pms\models\Client as PmsClient;
@@ -1039,7 +1039,6 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         \app\modules\announcement\Module::beforeDelete($this->id);
         \app\modules\favorite\Module::beforeDelete($this->id);
         \app\modules\helpdesk\Module::beforeDelete($this->id);
-        \app\modules\hris\Module::beforeDelete($this->id);
         \app\modules\poll\Module::beforeDelete($this->id);
         \app\modules\review\Module::beforeDelete($this->id);
 

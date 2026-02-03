@@ -9,9 +9,11 @@ use app\components\TController;
 use app\components\TModule;
 use app\models\User;
 use app\modules\employee\models\AwardType;
+use app\modules\employee\models\Claim;
 use app\modules\employee\models\Designation;
+use app\modules\employee\models\Fine;
 use app\modules\employee\models\Profile;
-use app\modules\employee\models\Vehicle;
+use app\modules\employee\models\WfhRequest;
 
 /**
  * employee module definition class
@@ -63,6 +65,5 @@ class Module extends TModule
         Profile::deleteRelatedAll([
             'id' => $user_id
         ]);
-       
     }
 }

@@ -20,9 +20,9 @@ use app\models\User;
 use app\modules\attendance\models\AccessCard;
 use app\modules\calling\models\Log;
 use app\modules\company\models\Company;
-use app\modules\hris\models\Claim;
-use app\modules\hris\models\Fine;
-use app\modules\hris\models\WfhRequest as HrisWfhRequest;
+use app\modules\employee\models\Claim;
+use app\modules\employee\models\Fine;
+use app\modules\employee\models\WfhRequest as HrisWfhRequest;
 use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
 use app\modules\vaccination\models\Record as VaccinationRecord;
@@ -1294,6 +1294,15 @@ class Profile extends \app\components\TActiveRecord
             'user_id' => $this->id
         ]);
         Vehicle::deleteRelatedAll([
+            'user_id' => $this->id
+        ]);
+        Claim::deleteRelatedAll([
+            'created_by_id' => $this->id
+        ]);
+        Fine::deleteRelatedAll([
+            'created_by_id' => $this->id
+        ]);
+        WfhRequest::deleteRelatedAll([
             'user_id' => $this->id
         ]);
         return true;

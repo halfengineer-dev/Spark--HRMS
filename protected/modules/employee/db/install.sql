@@ -272,7 +272,6 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_bank` (
 
 
 -- -------------------------------------------
-
 -- TABLE `tbl_employee_education`
 
 -- -------------------------------------------
@@ -840,6 +839,103 @@ CREATE TABLE IF NOT EXISTS `tbl_employee_gift` (
   CONSTRAINT `fk_employee_gift_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
   CONSTRAINT `fk_employee_gift_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `tbl_employee_profile` (`id`),
   CONSTRAINT `fk_employee_gift_type_id` FOREIGN KEY (`type_id`) REFERENCES `tbl_employee_gift_type` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- -------------------------------------------
+-- TABLE `tbl_employee_benefit`
+-- -------------------------------------------
+  DROP TABLE IF EXISTS `tbl_employee_benefit`;
+  CREATE TABLE IF NOT EXISTS `tbl_employee_benefit` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+ `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+ `terms_and_conditions` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+ `validity` int(11) NOT NULL,
+ `amount` int(11) DEFAULT NULL,
+ `state_id` int(11) NOT NULL DEFAULT '0',
+ `type_id`  int(11) NOT NULL DEFAULT '0',
+ `created_on` datetime NOT NULL,
+ `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_employee_benefit_created_by_id` (`created_by_id`),
+  CONSTRAINT `fk_employee_benefit_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -------------------------------------------
+-- TABLE `tbl_employee_claim`
+-- -------------------------------------------
+ DROP TABLE IF EXISTS `tbl_employee_claim`;
+ CREATE TABLE IF NOT EXISTS `tbl_employee_claim` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+ `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+ `benefit_id` int(11) NOT NULL,
+ `date` date DEFAULT NULL,
+ `for_date` date DEFAULT NULL,
+ `amount` int(11) DEFAULT NULL,
+ `user_id` int(11) DEFAULT NULL,
+ `state_id` int(11) NOT NULL DEFAULT '0',
+ `type_id`  int(11) NOT NULL DEFAULT '0',
+ `created_on` datetime NOT NULL,
+ `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_employee_claim_created_by_id` (`created_by_id`),
+  KEY `fk_employee_claim_benefit_id` (`benefit_id`),
+  KEY `fk_employee_claim_user_id` (`user_id`),
+  CONSTRAINT `fk_employee_claim_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`),
+  CONSTRAINT `fk_employee_claim_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_employee_profile` (`id`),
+  CONSTRAINT `fk_employee_claim_benefit_id` FOREIGN KEY (`benefit_id`) REFERENCES `tbl_employee_benefit` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+-- -------------------------------------------
+-- TABLE `tbl_employee_fine`
+-- -------------------------------------------
+  DROP TABLE IF EXISTS `tbl_employee_fine`;
+  CREATE TABLE IF NOT EXISTS `tbl_employee_fine` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+ `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+ `end_time` datetime DEFAULT NULL,
+ `amount` int(11) DEFAULT NULL,
+ `user_id` int(11) DEFAULT NULL,
+ `state_id` int(11) NOT NULL DEFAULT '0',
+ `type_id`  int(11) NOT NULL DEFAULT '0',
+ `created_on` datetime NOT NULL,
+ `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_employee_fine_created_by_id` (`created_by_id`),
+  KEY `fk_employee_fine_user_id` (`user_id`),
+  CONSTRAINT `fk_employee_fine_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_employee_profile` (`id`),
+  CONSTRAINT `fk_employee_fine_created_by_id` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- -------------------------------------------
+-- TABLE `tbl_employee_wfh_request`
+-- -------------------------------------------
+DROP TABLE IF EXISTS `tbl_employee_wfh_request`;
+CREATE TABLE IF NOT EXISTS `tbl_employee_wfh_request` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `conclusion` varchar(256) COLLATE utf8mb4_unicode_ci,
+  `alternate_contact` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_id`  int(11) NOT NULL,
+  `type_id` int(11) DEFAULT NULL,
+  `state_id` int(11) NOT NULL DEFAULT '0',
+  `created_on` datetime NOT NULL,
+  `approved_on` datetime DEFAULT NULL,
+  `completed_on` datetime DEFAULT NULL,
+  `created_by_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),	
+  KEY `fk_employee_wfh_request_created_by` (`created_by_id`),
+  KEY `fk_employee_wfh_request_user_id` (`user_id`),
+  CONSTRAINT `fk_employee_wfh_request_user_id` FOREIGN KEY (`user_id`) REFERENCES `tbl_employee_profile` (`id`),
+  CONSTRAINT `fk_employee_wfh_request_created_by` FOREIGN KEY (`created_by_id`) REFERENCES `tbl_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -------------------------------------------

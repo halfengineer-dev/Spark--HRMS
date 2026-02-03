@@ -1,0 +1,67 @@
+<?php
+use app\components\grid\TGridView;
+use yii\helpers\Html;
+use yii\widgets\Pjax;
+/**
+ *
+ * @var yii\web\View $this
+ * @var yii\data\ActiveDataProvider $dataProvider
+ * @var app\modules\employee\models\search\WfhRequest $searchModel
+ */
+
+?>
+
+<?php
+if (! empty($menu))
+    echo Html::a($menu['label'], $menu['url'], $menu['htmlOptions']);
+?>
+
+
+
+<?php Pjax::begin(['id'=>'wfh-request-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
+    <?php
+
+    echo TGridView::widget([
+        'id' => 'wfh-request-ajax-grid-view',
+        'dataProvider' => $dataProvider,
+        'filterModel' => $searchModel,
+        'columns' => [
+
+            'id',
+            /* 'description:html',*/
+            [
+                'attribute' => 'user_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->assignTo;
+                }
+            ],
+            /* 'conclusion',*/
+            'alternate_contact',
+            /* 'address',*/
+            [
+                'attribute' => 'state_id',
+                'format' => 'raw',
+                'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
+                'value' => function ($data) {
+                    return $data->getStateBadge();
+                }
+            ],
+            'created_on:datetime',
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
+
+            [
+                'class' => 'app\components\grid\TActionColumn',
+                'header' => '<a>Actions</a>'
+            ]
+        ]
+    ]);
+    ?>
+<?php Pjax::end(); ?>
+
