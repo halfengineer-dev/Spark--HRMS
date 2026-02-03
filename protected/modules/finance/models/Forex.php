@@ -86,17 +86,14 @@ class Forex extends \app\components\TActiveRecord
 
     const STATE_ACTIVE = 1;
 
-    const STATE_COMPLETE = 2;
-
-    const STATE_DELETED = 3;
+    const STATE_DELETED = 2;
 
     public static function getStateOptions()
     {
         return [
 
-            self::STATE_INACTIVE => "Inactive",
-            self::STATE_ACTIVE => "Active",
-            self::STATE_COMPLETE => "Complete",
+            self::STATE_INACTIVE => "Pending",
+            self::STATE_ACTIVE => "Complete",
             self::STATE_DELETED => "Deleted"
         ];
     }
@@ -112,7 +109,6 @@ class Forex extends \app\components\TActiveRecord
         return [
             self::STATE_INACTIVE => "secondary",
             self::STATE_ACTIVE => "primary",
-            self::STATE_COMPLETE => "success",
             self::STATE_DELETED => "danger"
         ];
     }
@@ -131,17 +127,11 @@ class Forex extends \app\components\TActiveRecord
 
             self::STATE_INACTIVE => [
                 self::STATE_ACTIVE,
-                self::STATE_DELETED,
-                self::STATE_COMPLETE
+                self::STATE_DELETED
             ],
             self::STATE_ACTIVE => [
                 self::STATE_INACTIVE,
-                self::STATE_DELETED,
-                self::STATE_COMPLETE
-            ],
-            self::STATE_COMPLETE => [
-                self::STATE_INACTIVE,
-                self::STATE_ACTIVE
+                self::STATE_DELETED
             ],
             self::STATE_DELETED => [
                 self::STATE_INACTIVE,

@@ -11,7 +11,6 @@
  */
 use app\base\TDashboard;
 use app\models\User;
-use app\modules\finance\widgets\ForexActive;
 use app\modules\review\widgets\ReviewPackage;
 
 $this->params['breadcrumbs'][] = [
@@ -21,10 +20,6 @@ $this->params['breadcrumbs'][] = [
 
 <div class="wrapper">
 <?= ReviewPackage::widget()?>
-<?php if (User::hasDepartment("Finance")){ ?>
-    <?= ForexActive::widget(); ?>
-<?php } ?>
-
 	<div class="card">
 		<div class="card-body">
 			Welcome <strong>
@@ -41,6 +36,7 @@ if (User::isAdmin()) {
     echo $this->render('_admin');
 }
 ?>
+
 <?= $this->render ( '_my' )?>
 <?= $this->render ( '_managed')?>
 
