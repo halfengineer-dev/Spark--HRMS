@@ -36,9 +36,6 @@ $modules['comment'] = [
 $modules['pms'] = [
     'class' => 'app\modules\pms\Module'
 ];
-$modules['hris'] = [
-    'class' => 'app\modules\hris\Module'
-];
 $modules['notification'] = [
     'class' => 'app\modules\notification\Module',
     'isNotify' => false,

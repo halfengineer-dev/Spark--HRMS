@@ -35,13 +35,13 @@ use yii\helpers\Url;
                 'attendance/calendar/attendance'
             ]));
             $this->context->addPanelUrl('Birthday', Url::toRoute([
-                'hris/calendar/birthday'
+                'employee/calendar/birthday'
             ]));
             $this->context->addPanelUrl('Clear/Exits', Url::toRoute([
-                'hris/calendar/relieve'
+                'employee/calendar/relieve'
             ]));
             $this->context->addPanelUrl('Review/Appraisal', Url::toRoute([
-                'hris/calendar/appraisal'
+                'employee/calendar/appraisal'
             ]));
         }
         $this->context->endPanel();

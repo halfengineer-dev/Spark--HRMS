@@ -1,0 +1,109 @@
+<?php
+use app\components\useraction\UserAction;
+use app\modules\comment\widgets\CommentsWidget;
+use yii\helpers\Html;
+use app\components\TActiveForm;
+/* @var $this yii\web\View */
+/* @var $model app\modules\employee\models\Benefit */
+
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Employee'),
+    'url' => [
+        '/employee'
+    ]
+];
+$this->params['breadcrumbs'][] = [
+    'label' => Yii::t('app', 'Benefits'),
+    'url' => [
+        'index'
+    ]
+];
+$this->params['breadcrumbs'][] = (string) $model;
+?>
+
+<div class="wrapper">
+	<div class="card">
+		<div class="benefit-view card-body">
+			<h4 class="text-danger">Are you sure you want to delete this item?
+				All related data is deleted</h4>
+			<?php echo  \app\components\PageHeader::widget(['model'=>$model]); ?>
+
+</div>
+	</div>
+	<div class="card">
+		<div class="card-body">
+    <?php
+
+echo \app\components\TDetailView::widget([
+        'id' => 'benefit-detail-view',
+        'model' => $model,
+        'options' => [
+            'class' => 'table table-bordered'
+        ],
+        'attributes' => [
+            'id',
+            /*'title',*/
+            /*'description:html',*/
+            'terms_and_conditions',
+            'validity',
+            'amount',
+
+            [
+                'attribute' => 'type_id',
+                'value' => $model->getType()
+            ],
+            'created_on:datetime',
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => $model->getRelatedDataLink('created_by_id')
+            ]
+        ]
+    ])?>
+
+
+<?php  echo $model->description;?>
+
+
+
+<?php
+$form = TActiveForm::begin([
+
+    'id' => 'benefit-form'
+]);
+
+echo $form->errorSummary($model);
+?>
+
+	 <div class="form-group">
+				<div class="col-md-12 mt-2 text-end">
+			
+        <?= Html::submitButton('Confirm', ['id'=> 'benefit-form-submit','class' =>'btn btn-success']) ?>
+    </div>
+			</div>
+
+    <?php TActiveForm::end(); ?>
+
+		</div>
+	</div>
+
+
+
+	<div class="card">
+		<div class="card-body">
+			<div class="benefit-panel">
+
+<?php
+$this->context->startPanel();
+$this->context->addPanel('Claims', 'claims', 'Claim', $model /* ,null,true */);
+$this->context->addPanel('Activities', 'feeds', 'Feed', $model /* ,null,true */);
+
+$this->context->endPanel();
+?>
+				</div>
+		</div>
+	</div>
+
+<?php echo CommentsWidget::widget(['model'=>$model]); ?>
+
+</div>
