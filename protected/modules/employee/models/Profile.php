@@ -20,11 +20,10 @@ use app\models\User;
 use app\modules\attendance\models\AccessCard;
 use app\modules\calling\models\Log;
 use app\modules\company\models\Company;
-use app\modules\employee\models\Claim;
-use app\modules\employee\models\Fine;
 use app\modules\employee\models\WfhRequest as HrisWfhRequest;
 use app\modules\review\models\Feedback;
 use app\modules\review\models\Goal;
+use app\modules\travel\models\Request;
 use app\modules\vaccination\models\Record as VaccinationRecord;
 use app\modules\ytd\models\Investment;
 use Yii;
@@ -189,6 +188,13 @@ class Profile extends \app\components\TActiveRecord
     {
         return $this->hasMany(Roaster::class, [
             'user_id' => 'id'
+        ]);
+    }
+
+    public function getTravels()
+    {
+        return $this->hasMany(Request::class, [
+            'employee_id' => 'id'
         ]);
     }
 

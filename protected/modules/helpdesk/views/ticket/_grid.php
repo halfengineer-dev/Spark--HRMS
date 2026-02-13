@@ -79,9 +79,17 @@ use yii\widgets\Pjax;
             ],
             [
                 'attribute' => 'pending_on_id',
+                'label' => 'Pending On',
                 'format' => 'raw',
-                'value' => function ($data) {
-                    return $data->getRelatedDataLink('pending_on_id');
+                'value' => function ($model) {
+                    $lastComment = $model->lastComment;
+                    if (! $lastComment) {
+                        return $model->getRelatedDataLink('assign_to_id');
+                    }
+                    if ($lastComment->created_by_id == $model->created_by_id) {
+                        return $model->getRelatedDataLink('assign_to_id');
+                    }
+                    return $model->getRelatedDataLink('created_by_id');
                 }
             ],
             'created_on:datetime',

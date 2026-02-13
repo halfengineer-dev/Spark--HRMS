@@ -18,7 +18,7 @@ if (! empty($menu))
 <?php Pjax::begin(['id'=>'ticket-pjax-ajax-grid','enablePushState'=>false,'enableReplaceState'=>false]); ?>
     <?php
 
-echo TGridView::widget([
+    echo TGridView::widget([
         'id' => 'ticket-ajax-grid-view',
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
@@ -63,16 +63,20 @@ echo TGridView::widget([
              //   'EstimatedTime',
             //'ActualTime',
              'created_on:datetime',
-             [
-				'attribute' => 'assign_to_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('assign_to_id');  },
-				],
-             [
-				'attribute' => 'created_by_id',
-				'format'=>'raw',
-				'value' => function ($data) { return $data->getRelatedDataLink('created_by_id');  },
-				],
+            [
+                'attribute' => 'assign_to_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('assign_to_id');
+                }
+            ],
+            [
+                'attribute' => 'created_by_id',
+                'format' => 'raw',
+                'value' => function ($data) {
+                    return $data->getRelatedDataLink('created_by_id');
+                }
+            ],
 
             [
                 'class' => 'app\components\grid\TActionColumn',

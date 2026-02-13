@@ -79,12 +79,11 @@ class TicketController extends TController
                             'pending',
                             'convert',
                             'assign-me',
-                            'pending-me',
-                            'pending-other',
                             'add-feedback',
                             'escalate',
                             'transfer',
-                            'reassign'
+                            'reassign',
+                            'pending-on'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -141,6 +140,44 @@ class TicketController extends TController
         ]);
 
         $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionPendingOn()
+    {
+        $searchModel = new TicketSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $query = $dataProvider->query;
+        $userId = Yii::$app->user->id;
+
+        $query->andWhere([
+            'not in',
+            'r.state_id',
+            [
+                Ticket::STATE_FIXED
+            ]
+        ]);
+        $query->innerJoinWith([
+            'lastComment lc'
+        ]);
+        $query->andWhere([
+            '!=',
+            'lc.created_by_id',
+            $userId
+        ]);
+        $query->andWhere([
+            'OR',
+            [
+                'r.created_by_id' => $userId
+            ],
+            [
+                'r.assign_to_id' => $userId
+            ]
+        ]);
+
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -256,57 +293,6 @@ class TicketController extends TController
 
         $this->updateMenuItems();
         return $this->render('reassign', [
-            'model' => $model,
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider
-        ]);
-    }
-
-    public function actionPendingOther($id, $pending_on_id = null)
-    {
-        $model = $this->findModel($id);
-
-        $sub_dept_ids = $model->getSubdeparments();
-        if ($pending_on_id) {
-            $model->pending_on_id = $pending_on_id;
-
-            if ($model->save()) {
-                return $this->redirect($model->getUrl());
-            } else {
-                $errors = $model->getFirstErrors();
-                Yii::$app->session->setFlash('error', implode('<br>', $errors));
-            }
-        }
-        $model->pending_on_id = $model->pending_on_id;
-        $searchModel = new \app\models\search\User();
-        $params = Yii::$app->request->queryParams;
-        $dataProvider = $searchModel->search($params);
-        $dataProvider->query->andWhere([
-            'type_id' => $model->helpdesk->type->id,
-            'u.state_id' => User::STATE_ACTIVE
-        ]);
-        $dataProvider->query->joinWith('role as r');
-        $dataProvider->query->andWhere([
-            'not in',
-            'r.rank_id',
-            [
-                1
-            ]
-        ]);
-        $dataProvider->query->orWhere([
-            'and',
-            [
-                'in',
-                'type_id',
-                $sub_dept_ids
-            ],
-            [
-                'u.state_id' => User::STATE_ACTIVE
-            ]
-        ]);
-
-        $this->updateMenuItems();
-        return $this->render('pending-by', [
             'model' => $model,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
@@ -819,19 +805,6 @@ class TicketController extends TController
                             ]),
                             'visible' => User::hasRankGreaterThan('1000')
                         ];
-                        $this->menu['pending-on-me'] = [
-                            'label' => '<span class="glyphicon glyphicon-user"></span> PendingByMe',
-                            'title' => Yii::t('app', 'Pending by me'),
-                            'url' => $model->getUrl('pending-me'),
-                            'visible' => $model->isReassignAllowed()
-                        ];
-
-                        $this->menu['pending-on-other'] = [
-                            'label' => '<span class="glyphicon glyphicon-user"></span> PendingByOther',
-                            'title' => Yii::t('app', 'Pending by Other'),
-                            'url' => $model->getUrl('pending-other'),
-                            'visible' => $model->isReassignAllowed()
-                        ];
 
                         $this->menu['assign-me'] = [
                             'label' => '<span class="glyphicon glyphicon-user"></span> AssignMe',
@@ -875,23 +848,6 @@ class TicketController extends TController
             $model->assign_to_id = Yii::$app->user->id;
             if ($model->save()) {
                 \Yii::$app->session->setFlash('success', 'Ticket assign successfully!!!');
-            } else {
-                \Yii::$app->session->setFlash('error', 'Error while assigning ticket to yourself!!!');
-            }
-        }
-
-        return $this->redirect($model->getUrl());
-    }
-
-    public function actionPendingMe($id)
-    {
-        $model = $this->findModel($id);
-        $sub_dept_ids = $model->getSubdeparments();
-        if (User::isAdmin() || in_array(Yii::$app->user->identity->type_id, $sub_dept_ids)) {
-
-            $model->pending_on_id = Yii::$app->user->id;
-            if ($model->save()) {
-                \Yii::$app->session->setFlash('success', 'Pending status updated successfully!!!');
             } else {
                 \Yii::$app->session->setFlash('error', 'Error while assigning ticket to yourself!!!');
             }

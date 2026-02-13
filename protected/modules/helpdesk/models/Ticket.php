@@ -11,15 +11,16 @@
  */
 namespace app\modules\helpdesk\models;
 
-use app\models\EmailQueue;
 use app\components\helpers\TEmailTemplateHelper;
+use app\models\EmailQueue;
 use app\models\User;
-use yii\helpers\Html;
+use app\modules\asset\models\Log;
+use app\modules\comment\models\Comment;
+use app\modules\helpdesk\models\search\Ticket as TicketSearch;
+use app\modules\notification\models\Notification;
 use Yii;
 use yii\data\ActiveDataProvider;
-use app\modules\notification\models\Notification;
-use app\modules\helpdesk\models\search\Ticket as TicketSearch;
-use app\modules\asset\models\Log;
+use yii\helpers\Html;
 
 /**
  * This is the model class for table "tbl_helpdesk_ticket".
@@ -568,6 +569,24 @@ class Ticket extends \app\components\TActiveRecord
             ->one();
 
         return $lastComment ? true : false;
+    }
+
+    /**
+     * get last commented user id.
+     */
+    public function getLastComment()
+    {
+        return $this->hasOne(Comment::class, [
+            'model_id' => 'id'
+        ])
+            ->alias('lc')
+            ->onCondition([
+            'lc.model_type' => self::class,
+            'lc.id' => Comment::find()->select('MAX(id)')
+                ->where([
+                'model_type' => self::class
+            ])
+        ]);
     }
 
     public function isAllowed($manager = false)

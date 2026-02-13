@@ -258,6 +258,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Benefits'), '//employee/benefit', 'plus-square', User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Benefits'), '//employee/benefit/active', 'plus-square', User::hasRankGreaterThan(100) && ! User::hasDepartment("HR")),
                 self::addMenu(Yii::t('app', 'Claims'), '//employee/claim', 'check', ! User::isGuest()),
+                self::addMenu(Yii::t('app', 'Travel Requests'), '//travel/request', 'bus', ! User::isGuest()),
                 self::addMenu(Yii::t('app', 'Insurance Users'), '//employee/package/insurance-users', 'money-bill', User::hasAccess(1000, 'HR') || User::hasAccess(1000, 'Finance')),
                 self::addMenu(Yii::t('app', 'Fine'), '//employee/fine', 'circle-dot', ! User::isGuest()),
                 self::addMenu(Yii::t('app', 'Probation Pending'), '//employee/profile/probation-pending', 'users', User::hasAccess(5000, 'HR')),
@@ -381,7 +382,8 @@ trait SidebarMenu
                 self::addModule('payroll'),
                 self::addModule('payment'),
                 self::addModule('ytd'),
-                self::addModule('electricity')
+                self::addModule('electricity'),
+                self::addModule('travel')
             ], true);
             $nav_left[] = self::adddivider(User::hasDepartment("Finance"));
         }

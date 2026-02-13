@@ -174,6 +174,9 @@ $modules['api'] = [
 $modules['sitemap'] = [
     'class' => 'app\modules\sitemap\Module'
 ];
+$modules['travel'] = [
+    'class' => 'app\modules\travel\Module'
+];
 $modules['calling'] = [
     'class' => 'app\modules\calling\Module',
 
