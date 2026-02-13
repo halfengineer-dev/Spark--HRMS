@@ -122,6 +122,15 @@ class DashboardController extends TController
                 ])
             ];
         }
+        
+        $items['pending-travel-request'] = [
+            'label' => 'Pending Travel Requests',
+            'url' => Url::toRoute('travel/request/pending')
+        ];
+        $items['ongoing-tours'] = [
+            'label' => 'Ongoing Tours',
+            'url' => Url::toRoute('travel/request/ongoing')
+        ];
         $items['feed'] = [
             'label' => 'Recent Activities',
             'url' => Url::toRoute('/feed/more')

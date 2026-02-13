@@ -1013,8 +1013,6 @@ class Request extends \app\components\TActiveRecord
     public function getTotalExpenses()
     {
         $total = 0;
-
-        // Sum from all 4 categories
         foreach ($this->activeBookings as $b)
             $total += ($b->charges + $b->extra_charges);
         foreach ($this->activeAccomodations as $a)

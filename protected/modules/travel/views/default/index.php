@@ -1,12 +1,13 @@
 <?php
 use app\components\TDashBox;
+use app\modules\travel\models\Expense;
 use app\modules\travel\models\Request;
 use app\modules\travel\models\Route;
-use app\modules\travel\models\Expense;
 use app\modules\travel\models\search\Request as RequestSearch;
 use app\modules\travel\models\search\Route as RouteSearch;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
+use app\modules\travel\models\Type;
 
 $this->title = 'Travel Dashboard';
 
@@ -20,7 +21,48 @@ $today = date('Y-m-d');
 	<!-- ===================== DASHBOARD CARDS ===================== -->
 	<div class="card">
 		<div class="card-body">
-            <?=TDashBox::widget(['items' => [['url' => Url::toRoute(['/travel/request']),'data' => Request::find()->count(),'header' => 'Total Requests'],['url' => Url::toRoute(['/travel/request','RequestSearch[state_id]' => Request::STATE_PENDING]),'data' => Request::find()->where(['state_id' => Request::STATE_PENDING])->count(),'header' => 'Pending Requests'],['url' => Url::toRoute(['/travel/route','RouteSearch[state_id]' => Route::STATE_APPROVED]),'data' => Route::find()->where(['state_id' => Route::STATE_APPROVED])->count(),'header' => 'Approved Tours']]]);?>
+            <?php
+
+            echo TDashBox::widget([
+                'items' => [
+                    [
+                        'url' => Url::toRoute([
+                            '/travel/type'
+                        ]),
+                        'data' => Type::find()->count(),
+                        'header' => 'Total Types'
+                    ],
+                    [
+                        'url' => Url::toRoute([
+                            '/travel/request'
+                        ]),
+                        'data' => Request::find()->count(),
+                        'header' => 'Total Requests'
+                    ],
+                    [
+                        'url' => Url::toRoute([
+                            '/travel/request',
+                            'RequestSearch[state_id]' => Request::STATE_PENDING
+                        ]),
+                        'data' => Request::find()->where([
+                            'state_id' => Request::STATE_PENDING
+                        ])->count(),
+                        'header' => 'Pending Requests',
+                        'color' => 'orange'
+                    ],
+                    [
+                        'url' => Url::toRoute([
+                            '/travel/route',
+                            'RouteSearch[state_id]' => Route::STATE_APPROVED
+                        ]),
+                        'data' => Route::find()->where([
+                            'state_id' => Route::STATE_APPROVED
+                        ])->count(),
+                        'header' => 'Approved Tours'
+                    ]
+                ]
+            ]);
+            ?>
         </div>
 	</div>
 
@@ -117,36 +159,6 @@ $today = date('Y-m-d');
 		</div>
 	</div>
 
-	<!-- ===================== ONGOING TOURS GRID ===================== -->
-	<div class="card">
-		<div class="card-body">
-			<h4 class="mb-3">Ongoing Travel Tours</h4>
-            <?php
-            $routeSearch = new RouteSearch();
-            $routeProvider = $routeSearch->search(Yii::$app->request->queryParams);
-
-            $routeProvider->query->andWhere([
-                '<=',
-                'departure_date',
-                $today
-            ])
-                ->andWhere([
-                '>=',
-                'arrival_date',
-                $today
-            ])
-                ->andWhere([
-                'state_id' => Route::STATE_APPROVED
-            ]);
-
-            echo $this->render('/route/_grid', [
-                'dataProvider' => $routeProvider,
-                'searchModel' => $routeSearch
-            ]);
-            ?>
-        </div>
-	</div>
-
 
 	<!-- ===================== PENDING REQUEST GRID ===================== -->
 	<div class="card">
@@ -166,6 +178,80 @@ $today = date('Y-m-d');
             ?>
         </div>
 	</div>
+
+	<!-- ===================== ONGOING TOURS GRID ===================== -->
+	<div class="card">
+		<div class="card-body">
+			<h4 class="mb-3">Ongoing Travel Tours</h4>
+            <?php
+            $routeSearch = new RequestSearch();
+            $routeProvider = $routeSearch->search(Yii::$app->request->queryParams);
+
+            $routeProvider->query->andWhere([
+                '<=',
+                'travel_date',
+                $today
+            ])
+                ->andWhere([
+                'or',
+                [
+                    '>=',
+                    'return_date',
+                    $today
+                ],
+                [
+                    'return_date' => null
+                ]
+            ])
+                ->andWhere([
+                'state_id' => Request::STATE_APPROVED
+            ]);
+
+            echo $this->render('/request/_grid', [
+                'dataProvider' => $routeProvider,
+                'searchModel' => $routeSearch
+            ]);
+            ?>
+        </div>
+	</div>
+
+	<!-- ===================== ONGOING ROUTE GRID ===================== -->
+	<div class="card">
+		<div class="card-body">
+			<h4 class="mb-3">Ongoing Travel Routes</h4>
+            <?php
+            $routeSearch = new RouteSearch();
+            $routeProvider = $routeSearch->search(Yii::$app->request->queryParams);
+
+            $routeProvider->query->andWhere([
+                '<=',
+                'departure_date',
+                $today
+            ])
+                ->andWhere([
+                'or',
+                [
+                    '>=',
+                    'arrival_date',
+                    $today
+                ],
+                [
+                    'arrival_date' => null
+                ]
+            ])
+                ->andWhere([
+                'state_id' => Route::STATE_APPROVED
+            ]);
+
+            echo $this->render('/route/_grid', [
+                'dataProvider' => $routeProvider,
+                'searchModel' => $routeSearch
+            ]);
+            ?>
+        </div>
+	</div>
+
+
 
 
 

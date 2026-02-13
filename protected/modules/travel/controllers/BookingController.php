@@ -26,7 +26,6 @@ use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\travel\models\Booking;
 use app\modules\travel\models\Request;
-use app\modules\travel\models\Route;
 use app\modules\travel\models\search\Booking as BookingSearch;
 use Yii;
 use yii\web\HttpException;
@@ -50,16 +49,18 @@ class BookingController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'index'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'groups' => [
+                            'Directors',
+                            'HR',
+                            'Finance'
+                        ]
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
                             'view',
                             'update',
