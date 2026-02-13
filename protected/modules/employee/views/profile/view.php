@@ -324,6 +324,7 @@ $this->context->addPanel('Warnings', 'warnings', 'Warning', $model /* ,null,true
 $this->context->addPanel('Gifts', 'gifts', 'Gift', $model /* ,null,true */);
 $this->context->addPanel('Claims', 'claims', 'Claim', $model /* ,null,true */);
 $this->context->addPanel('Fines', 'fines', 'Fine', $model /* ,null,true */);
+$this->context->addPanel('Travel Requests', 'travels', 'Request', $model /* ,null,true */);
 
 $this->context->addPanel('Packages', 'activePackages', 'Package', $model, null, User::hasAccess(5000, 'HR'));
 

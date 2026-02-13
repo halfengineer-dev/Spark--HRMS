@@ -1,0 +1,163 @@
+<?php
+/**
+ *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
+ *
+ * All Rights Reserved.
+ * Proprietary and confidential :  All information contained herein is, and remains
+ * the property of ToXSL Technologies Pvt. Ltd. and its partners.
+ * Unauthorized copying of this file, via any medium is strictly prohibited.
+ *
+ ████████╗ ██████╗ ██╗  ██╗███████╗██╗
+ ╚══██╔══╝██╔═══██╗╚██╗██╔╝██╔════╝██║
+ .  ██║   ██║   ██║ ╚███╔╝ ███████╗██║
+ .  ██║   ██║   ██║ ██╔██╗ ╚════██║██║
+ .  ██║   ╚██████╔╝██╔╝ ██╗███████║███████╗
+ .  ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝
+
+ */
+namespace app\modules\travel\models\search;
+
+use app\modules\travel\models\Booking as BookingModel;
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+
+/**
+ * Booking represents the model behind the search form about `app\modules\travel\models\Booking`.
+ */
+class Booking extends BookingModel
+{
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function rules()
+    {
+        return [
+            [
+                [
+                    'id',
+                    'file',
+                    'currency_id',
+                    'request_id',
+                    'route_id',
+                    'mode',
+                    'state_id',
+                    'type_id',
+                    'created_by_id'
+                ],
+                'integer'
+            ],
+            [
+                [
+                    'title',
+                    'provider_name',
+                    'pnr',
+                    'seat_no',
+                    'created_on',
+                    'updated_on'
+                ],
+                'safe'
+            ],
+            [
+                [
+                    'charges',
+                    'extra_charges'
+                ],
+                'number'
+            ]
+        ];
+    }
+
+    /**
+     *
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        // bypass scenarios() implementation in the parent class
+        return Model::scenarios();
+    }
+
+    public function beforeValidate()
+    {
+        return true;
+    }
+
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return ActiveDataProvider
+     */
+    public function search($params)
+    {
+        $query = BookingModel::find();
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'sort' => [
+                'defaultOrder' => [
+                    'id' => SORT_DESC
+                ]
+            ]
+        ]);
+
+        if (! ($this->load($params) && $this->validate())) {
+            return $dataProvider;
+        }
+
+        $query->andFilterWhere([
+            'file' => $this->file,
+            'charges' => $this->charges,
+            'extra_charges' => $this->extra_charges,
+            'currency_id' => $this->currency_id,
+            'request_id' => $this->request_id,
+            'route_id' => $this->route_id,
+            'mode' => $this->mode,
+            'state_id' => $this->state_id,
+            'type_id' => $this->type_id,
+            'created_by_id' => $this->created_by_id
+        ]);
+
+        $query->andFilterWhere([
+            'like',
+            'id',
+            $this->id
+        ])
+            ->andFilterWhere([
+            'like',
+            'title',
+            $this->title
+        ])
+            ->andFilterWhere([
+            'like',
+            'provider_name',
+            $this->provider_name
+        ])
+            ->andFilterWhere([
+            'like',
+            'pnr',
+            $this->pnr
+        ])
+            ->andFilterWhere([
+            'like',
+            'seat_no',
+            $this->seat_no
+        ])
+            ->andFilterWhere([
+            'like',
+            'created_on',
+            $this->created_on
+        ])
+            ->andFilterWhere([
+            'like',
+            'updated_on',
+            $this->updated_on
+        ]);
+
+        return $dataProvider;
+    }
+}

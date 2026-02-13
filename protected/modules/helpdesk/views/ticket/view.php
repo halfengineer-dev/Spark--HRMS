@@ -149,8 +149,18 @@ $this->params['breadcrumbs'][] = (string) $model;
             ],
             [
                 'attribute' => 'pending_on_id',
+                'label' => 'Pending On',
                 'format' => 'raw',
-                'value' => $model->getRelatedDataLink('pending_on_id')
+                'value' => function ($model) {
+                    $lastComment = $model->lastComment;
+                    if (! $lastComment) {
+                        return $model->getRelatedDataLink('assign_to_id');
+                    }
+                    if ($lastComment->created_by_id == $model->created_by_id) {
+                        return $model->getRelatedDataLink('assign_to_id');
+                    }
+                    return $model->getRelatedDataLink('created_by_id');
+                }
             ],
             'planned_start_date:date',
             'planned_end_date:date',

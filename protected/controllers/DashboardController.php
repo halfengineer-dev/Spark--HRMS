@@ -96,6 +96,10 @@ class DashboardController extends TController
                 'label' => 'Leave Request',
                 'url' => Url::toRoute('attendance/leave-request/pending')
             ];
+            $items['Pending On ticket'] = [
+                'label' => 'Pending On Tickets',
+                'url' => Url::toRoute('helpdesk/ticket/pending-on')
+            ];
             $items['ticket'] = [
                 'label' => 'Tickets',
                 'url' => Url::toRoute('helpdesk/ticket/pending')
