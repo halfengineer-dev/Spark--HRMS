@@ -26,7 +26,6 @@ use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\travel\models\Event;
 use app\modules\travel\models\Request;
-use app\modules\travel\models\Route;
 use app\modules\travel\models\search\Event as EventSearch;
 use Yii;
 use yii\web\HttpException;
@@ -50,16 +49,18 @@ class EventController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'index'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'groups' => [
+                            'Directors',
+                            'HR',
+                            'Finance'
+                        ]
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
                             'view',
                             'update',
@@ -303,14 +304,16 @@ class EventController extends TController
                 break;
             case 'index':
                 {
-                   /*  $this->menu['add'] = [
-                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                        'title' => Yii::t('app', 'Add'),
-                        'url' => [
-                            'add'
-                        ]
-                        // 'visible' => User::isAdmin ()
-                    ]; */
+                    /*
+                     * $this->menu['add'] = [
+                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                     * 'title' => Yii::t('app', 'Add'),
+                     * 'url' => [
+                     * 'add'
+                     * ]
+                     * // 'visible' => User::isAdmin ()
+                     * ];
+                     */
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),

@@ -51,16 +51,18 @@ class RouteController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'index'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'groups' => [
+                            'Directors',
+                            'HR',
+                            'Finance'
+                        ]
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
                             'view',
                             'update',

@@ -51,22 +51,26 @@ class RequestController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'index'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'groups' => [
+                            'Directors',
+                            'HR',
+                            'Finance'
+                        ]
                     ],
                     [
                         'actions' => [
-                            'index',
                             'add',
                             'view',
                             'update',
                             'clone',
                             'ajax',
-                            'conclusion'
+                            'conclusion',
+                            'pending',
+                            'ongoing'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -87,7 +91,59 @@ class RequestController extends TController
     {
         $searchModel = new RequestSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        if (! User::isAdmin() && ! User::hasDepartment("Finance")) {
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionPending()
+    {
+        $searchModel = new RequestSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $dataProvider->query->andWhere([
+            'state_id' => Request::STATE_PENDING
+        ]);
+        if (! User::isAdmin() || ! User::hasDepartment("Finance")) {
+            $dataProvider->query->andWhere([
+                'employee_id' => Yii::$app->user->id
+            ]);
+        }
+        $this->updateMenuItems();
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
+        ]);
+    }
+
+    public function actionOngoing()
+    {
+        $searchModel = new RequestSearch();
+        $params = Yii::$app->request->queryParams;
+        $dataProvider = $searchModel->search($params);
+        $today = date('Y-m-d');
+        $dataProvider->query->andWhere([
+            '<=',
+            'travel_date',
+            $today
+        ])
+            ->andWhere([
+            'or',
+            [
+                '>=',
+                'return_date',
+                $today
+            ],
+            [
+                'return_date' => null
+            ]
+        ])
+            ->andWhere([
+            'state_id' => Request::STATE_APPROVED
+        ]);
+        if (! User::isAdmin() || ! User::hasDepartment("Finance")) {
             $dataProvider->query->andWhere([
                 'employee_id' => Yii::$app->user->id
             ]);

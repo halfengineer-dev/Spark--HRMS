@@ -44,8 +44,10 @@ class DefaultController extends TController
                             'settings'
                         ],
                         'allow' => true,
-                        'roles' => [
-                            '@'
+                        'groups' => [
+                            'Directors',
+                            'HR',
+                            'Finance'
                         ]
                     ]
                 ]

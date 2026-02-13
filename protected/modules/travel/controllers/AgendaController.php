@@ -25,7 +25,6 @@ use app\components\filters\AccessRule;
 use app\models\User;
 use app\modules\travel\models\Agenda;
 use app\modules\travel\models\Request;
-use app\modules\travel\models\Route;
 use app\modules\travel\models\search\Agenda as AgendaSearch;
 use Yii;
 use yii\web\HttpException;
@@ -49,12 +48,15 @@ class AgendaController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete'
+                            'delete',
+                            'index'
                         ],
                         'allow' => true,
-                        'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                        'groups' => [
+                            'Directors',
+                            'HR',
+                            'Finance'
+                        ]
                     ],
                     [
                         'actions' => [
