@@ -534,7 +534,7 @@ class ProjectStatus extends \app\components\TActiveRecord
                         $this->addError('title', 'Team Project Status pending.!!');
                         return false;
                     }
-                    if (! User::hasRankGreaterThan(9000)) {
+                    if (! User::hasRankGreaterThan(5000)) {
                         return false;
                     }
 
