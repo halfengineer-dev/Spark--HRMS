@@ -249,8 +249,8 @@ class Request extends \app\components\TActiveRecord
             'request_id' => $requestId
         ])
             ->orderBy([
-            'departure_date' => SORT_ASC
-        ])
+                'departure_date' => SORT_ASC
+            ])
             ->all();
 
         return ArrayHelper::map($routes, 'id', function ($route) {
@@ -701,7 +701,7 @@ class Request extends \app\components\TActiveRecord
 
     public function beforeDelete()
     {
-        if (! parent::beforeDelete()) {
+        if (!parent::beforeDelete()) {
             return false;
         }
         // TODO : start here
@@ -732,16 +732,18 @@ class Request extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
-        if (! parent::beforeSave($insert)) {
+        if (!parent::beforeSave($insert)) {
             return false;
         }
         $old_state = $this->oldAttributes['state_id'] ?? $this->state_id;
 
         if ($old_state != $this->state_id) {
-            if (! User::isAdmin() && ! in_array($this->state_id, [
-                self::STATE_INREVIEW,
-                self::STATE_PENDING
-            ])) {
+            if (
+                !User::isAdmin() && !in_array($this->state_id, [
+                    self::STATE_INREVIEW,
+                    self::STATE_PENDING
+                ])
+            ) {
                 return false;
             }
             switch ($this->state_id) {
@@ -927,7 +929,7 @@ class Request extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
             $model->loadDefaultValues();
             $model->name = $faker->text(10);

@@ -38,7 +38,7 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'amount',
                 'value' => function ($data) {
-                    return Yii::$app->formatter->asCurrency($data->getAmount(), $data->currency->name);
+                    return Yii::$app->formatter->asCurrency($data->getAmount(), $data->currency->name ?? 'inr');
                 },
                 'format' => 'raw'
             ],

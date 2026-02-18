@@ -220,6 +220,8 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'align-justify', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'balance-scale', User::isAdmin())
             ]),
+            
+            self::addMenu(Yii::t('app', 'Travel Report'), '//travel/report', 'line-chart', User::isAdmin()),
 
             self::addMenu(Yii::t('app', 'Assets'), '#', 'th', User::isAdmin(), [
                 self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'align-justify', User::isAdmin()),

@@ -43,7 +43,6 @@ $this->params['breadcrumbs'][] = (string) $model;
                     'value' => $model->getRelatedDataLink('route_id')
                 ],
                 'location',
-                'file',
             /*[
 			'attribute' => 'state_id',
 			'format'=>'raw',

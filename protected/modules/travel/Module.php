@@ -45,6 +45,7 @@ class Module extends TModule
             TController::addMenu(\Yii::t('app', 'Events'), '//travel/event', 'calendar', User::isAdmin() || User::hasDepartment("Finance")),
             TController::addMenu(\Yii::t('app', 'Expenses'), '//travel/expense', 'credit-card', User::isAdmin() || User::hasDepartment("Finance")),
             TController::addMenu(\Yii::t('app', 'Participants'), '//travel/participant', 'users', User::isAdmin() || User::hasDepartment("Finance")),
+            TController::addMenu(\Yii::t('app', 'Report'), '//travel/default/report', 'line-chart', User::isAdmin() || User::hasDepartment("Finance")),
             TController::addMenu(\Yii::t('app', 'Settings'), '//travel/default/settings', 'cog', User::isAdmin() || User::hasDepartment("Finance"))
         ]);
     }
@@ -52,6 +53,7 @@ class Module extends TModule
     public static function getRules()
     {
         return [
+            'travel/report' => 'travel/default/report',
             'travel/<id:\d+>/<title>' => 'travel/post/view',
             'travel/<action>' => 'travel/<action>/index',
             'travel/<action>/view/<id:\d+>' => 'travel/<action>/view'
