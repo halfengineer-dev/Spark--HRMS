@@ -1,4 +1,5 @@
 <?php
+use app\components\TRichTextEditor;
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
@@ -36,18 +37,13 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'amount',
                     'value' => function ($data) {
-                        return Yii::$app->formatter->asCurrency($data->amount, $data->currency->name);
+                        return Yii::$app->formatter->asCurrency($data->amount, $data->currency->name ?? 'inr');
                     },
                     'format' => 'raw'
                 ],
                 [
                     'attribute' => 'mode',
                     'value' => $model->getMode()
-                ],
-                [
-                    'attribute' => 'currency_id',
-                    'format' => 'raw',
-                    'value' => $model->getRelatedDataLink('currency_id')
                 ],
                 [
                     'attribute' => 'request_id',
@@ -75,7 +71,7 @@ $this->params['breadcrumbs'][] = (string) $model;
                 ]
             ]
         ])?>
-         <?php  ?>
+          <div> Reason : <?= TRichTextEditor::process($model->reason ?? '-');?></div>
          <?php
 
         echo UserAction::widget([

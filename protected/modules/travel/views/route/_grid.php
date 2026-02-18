@@ -30,7 +30,7 @@ use yii\widgets\Pjax;
             'title',
             'destination',
             'departure_date:datetime',
-            /* 'arrival_date:datetime',*/
+            'arrival_date:datetime',
             [
                 'attribute' => 'mode',
                 'filter' => isset($searchModel) ? $searchModel->getModeOptions() : null,

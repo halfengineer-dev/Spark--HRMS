@@ -1,4 +1,5 @@
 <?php
+use app\components\TRichTextEditor;
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
 /* @var $this yii\web\View */
@@ -27,13 +28,12 @@ $this->params['breadcrumbs'][] = (string) $model;
 		<div class="card-body">
          <?php
 
-echo \app\components\TDetailView::widget([
+        echo \app\components\TDetailView::widget([
             'id' => 'participant-detail-view',
             'model' => $model,
             'attributes' => [
                 'id',
                 'name',
-                'purpose:html',
                 [
                     'attribute' => 'request_id',
                     'format' => 'raw',
@@ -65,10 +65,10 @@ echo \app\components\TDetailView::widget([
                 ]
             ]
         ])?>
-         <?php  ?>
+         <div> Purpose : <?= TRichTextEditor::process($model->purpose ?? '-');?></div>
          <?php
 
-echo UserAction::widget([
+        echo UserAction::widget([
             'model' => $model,
             'attribute' => 'state_id',
             'states' => $model->getStateOptions()

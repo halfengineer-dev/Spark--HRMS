@@ -44,21 +44,21 @@ $this->params['breadcrumbs'][] = (string) $model;
                 [
                     'attribute' => 'charges',
                     'value' => function ($data) {
-                        return Yii::$app->formatter->asCurrency($data->charges, $data->currency->name);
+                        return Yii::$app->formatter->asCurrency($data->charges, $data->currency->name ?? 'inr');
                     },
                     'format' => 'raw'
                 ],
                 [
                     'attribute' => 'extra_charges',
                     'value' => function ($data) {
-                        return Yii::$app->formatter->asCurrency($data->extra_charges, $data->currency->name);
+                        return Yii::$app->formatter->asCurrency($data->extra_charges, $data->currency->name ?? 'inr');
                     },
                     'format' => 'raw'
                 ],
                 [
                     'attribute' => 'amount',
                     'value' => function ($data) {
-                        return Yii::$app->formatter->asCurrency($data->getAmount(), $data->currency->name);
+                        return Yii::$app->formatter->asCurrency($data->getAmount(), $data->currency->name ?? 'inr');
                     },
                     'format' => 'raw'
                 ],
