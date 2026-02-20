@@ -16,7 +16,7 @@ body {
 </style>
 </head>
 
-<body style="background-color: #fff; color: #202020; line-height: 24px;">
+<body style="background: #fff; color: #202020; line-height: 24px;">
 
 <?php $client = $model->client;?>
 
