@@ -12,7 +12,7 @@ use app\modules\pms\models\Invoice;
 
 </head>
 
-<body style="background-color: #fff; color: #202020;">
+<body style="background: #fff; color: #202020;">
    <?php
 $contact = ($model->company && $model->company->activeContact) ? $model->company->activeContact : '';
 $entity = ($model->company && $model->company->activeEntity) ? $model->company->activeEntity : '';
@@ -20,7 +20,7 @@ $client = $model->client;
 ?>
 
 	<!-- first pdf -->
-	<div style="background-color: transparent; overflow-x: auto;">
+	<div style="background: transparent; overflow-x: auto;">
 
 		<table width="100%" cellpadding="0" cellspacing="0"
 			style="margin: 30px auto; max-width: 100%; background: transparent; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 40px 64px 20px; table-layout: fixed;">
@@ -395,7 +395,7 @@ $client = $model->client;
 	<!-- second pdf -->
 	<pagebreak>
 	<div
-		style="background-color: #fff; overflow-x: auto; table-layout: fixed;">
+		style="background: #fff; overflow-x: auto; table-layout: fixed;">
 
 		<table width="100%" cellpadding="0" cellspacing="0"
 			style="margin: 10px auto; max-width: 100%; background: #fff; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 40px 50px 64px; table-layout: fixed;">
