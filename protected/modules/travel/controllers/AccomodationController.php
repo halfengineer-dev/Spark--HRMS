@@ -116,11 +116,19 @@ class AccomodationController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id = null, $route_id = null)
     {
         $model = new Accomodation();
         $model->loadDefaultValues();
         $model->state_id = Accomodation::STATE_PLANNED;
+        if (is_numeric($route_id)) {
+            $route = Route::findOne($route_id);
+            if ($route == null) {
+                throw new NotFoundHttpException('The requested route does not exist.');
+            }
+            $model->route_id = $route_id;
+            $id = $route->request_id;
+        }
         if (is_numeric($id)) {
             $request = Request::findOne($id);
             if ($request == null) {

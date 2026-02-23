@@ -31,11 +31,12 @@ echo $form->errorSummary($model);
                             
                    </div>
 			<div class="col-md-6">
+			<?php if (!Yii::$app->request->get('route_id')) { ?>
                      <?php
-                    echo $form->field($model, 'route_id')->dropDownList(Request::getRouteOptions($model->request_id), [
-                        'prompt' => 'Select Route'
-                    ])?>
-                             
+    echo $form->field($model, 'route_id')->dropDownList(Request::getRouteOptions($model->request_id), [
+        'prompt' => 'Select Route'
+    ])?>
+                            <?php }?> 
                     </div>
 		</div>
 		<div class="row">

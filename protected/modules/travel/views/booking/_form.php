@@ -99,10 +99,12 @@ echo $form->errorSummary($model);
 
 		<div class="row">
 			<div class="col-md-6">
-              <?php
-            echo $form->field($model, 'route_id')->dropDownList(Request::getRouteOptions($model->request_id), [
-                'prompt' => 'Select Route'
-            ])?>
+             	<?php if (!Yii::$app->request->get('route_id')) { ?>
+			  <?php
+                echo $form->field($model, 'route_id')->dropDownList(Request::getRouteOptions($model->request_id), [
+                    'prompt' => 'Select Route'
+                ])?>
+  <?php }?> 
 			</div>
 			<div class="col-md-6">
               <?php echo $form->field($model, 'mode')->dropDownList($model->getModeOptions(), ['prompt' => '']) ?>

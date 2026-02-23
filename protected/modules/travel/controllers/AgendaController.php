@@ -29,6 +29,7 @@ use app\modules\travel\models\search\Agenda as AgendaSearch;
 use Yii;
 use yii\web\HttpException;
 use yii\web\NotFoundHttpException;
+use app\modules\travel\models\Route;
 
 /**
  * AgendaController implements the CRUD actions for Agenda model.
@@ -115,12 +116,20 @@ class AgendaController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id = null, $route_id = null)
     {
         $model = new Agenda();
         $model->loadDefaultValues();
         $model->state_id = Agenda::STATE_ACTIVE;
 
+        if (is_numeric($route_id)) {
+            $route = Route::findOne($route_id);
+            if ($route == null) {
+                throw new NotFoundHttpException('The requested route does not exist.');
+            }
+            $model->route_id = $route_id;
+            $id = $route->request_id;
+        }
         if (is_numeric($id)) {
             $request = Request::findOne($id);
             if ($request == null) {

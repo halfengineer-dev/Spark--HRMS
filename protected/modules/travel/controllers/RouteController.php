@@ -68,7 +68,8 @@ class RouteController extends TController
                             'update',
                             'clone',
                             'ajax',
-                            'conclusion'
+                            'conclusion',
+                            'export-expenses'
                         ],
                         'allow' => true,
                         'roles' => [

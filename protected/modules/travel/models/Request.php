@@ -410,7 +410,7 @@ class Request extends \app\components\TActiveRecord
     {
         return [
             'id' => Yii::t('app', 'ID'),
-            'name' => Yii::t('app', 'Name'),
+            'name' => Yii::t('app', 'Title'),
             'destination' => Yii::t('app', 'Destination'),
             'travel_date' => Yii::t('app', 'Travel Date'),
             'return_date' => Yii::t('app', 'Return Date'),
