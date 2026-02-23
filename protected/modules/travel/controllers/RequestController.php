@@ -70,7 +70,8 @@ class RequestController extends TController
                             'ajax',
                             'conclusion',
                             'pending',
-                            'ongoing'
+                            'ongoing',
+                            'export-expenses'
                         ],
                         'allow' => true,
                         'roles' => [

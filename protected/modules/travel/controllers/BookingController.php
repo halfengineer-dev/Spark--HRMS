@@ -26,6 +26,7 @@ use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\travel\models\Booking;
 use app\modules\travel\models\Request;
+use app\modules\travel\models\Route;
 use app\modules\travel\models\search\Booking as BookingSearch;
 use Yii;
 use yii\web\HttpException;
@@ -115,12 +116,20 @@ class BookingController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id = null, $route_id = null)
     {
         $model = new Booking();
         $model->loadDefaultValues();
         $model->state_id = Booking::STATE_PENDING;
 
+        if (is_numeric($route_id)) {
+            $route = Route::findOne($route_id);
+            if ($route == null) {
+                throw new NotFoundHttpException('The requested route does not exist.');
+            }
+            $model->route_id = $route_id;
+            $id = $route->request_id;
+        }
         if (is_numeric($id)) {
             $request = Request::findOne($id);
             if ($request == null) {

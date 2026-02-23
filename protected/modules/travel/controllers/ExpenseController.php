@@ -26,6 +26,7 @@ use app\models\User;
 use app\modules\finance\models\Currency;
 use app\modules\travel\models\Expense;
 use app\modules\travel\models\Request;
+use app\modules\travel\models\Route;
 use app\modules\travel\models\search\Expense as ExpenseSearch;
 use Yii;
 use yii\web\HttpException;
@@ -115,12 +116,20 @@ class ExpenseController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id = null, $route_id = null)
     {
         $model = new Expense();
         $model->loadDefaultValues();
         $model->state_id = Expense::STATE_REQUESTED;
 
+        if (is_numeric($route_id)) {
+            $route = Route::findOne($route_id);
+            if ($route == null) {
+                throw new NotFoundHttpException('The requested route does not exist.');
+            }
+            $model->route_id = $route_id;
+            $id = $route->request_id;
+        }
         if (is_numeric($id)) {
             $request = Request::findOne($id);
             if ($request == null) {

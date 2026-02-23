@@ -2,6 +2,7 @@
 use app\components\TRichTextEditor;
 use app\components\useraction\UserAction;
 use app\modules\comment\widgets\CommentsWidget;
+use yii\helpers\Url;
 /* @var $this yii\web\View */
 /* @var $model app\modules\travel\models\Route */
 $this->params['breadcrumbs'][] = [
@@ -33,8 +34,8 @@ $this->params['breadcrumbs'][] = (string) $model;
             'model' => $model,
             'attributes' => [
                 'id',
-            /*'title',*/
-            'destination',
+                'title',
+                'destination',
                 'departure_date:datetime',
                 'arrival_date:datetime',
                 [
@@ -82,12 +83,38 @@ $this->params['breadcrumbs'][] = (string) $model;
 			<div class="route-panel">
             <?php
             $this->context->startPanel();
-            $this->context->addPanel('Accomodations', 'accomodations', 'Accomodation', $model /* ,null,true */);
-            $this->context->addPanel('Agendas', 'agendas', 'Agenda', $model /* ,null,true */);
-            $this->context->addPanel('Bookings', 'bookings', 'Booking', $model /* ,null,true */);
-            $this->context->addPanel('Events', 'events', 'Event', $model /* ,null,true */);
-            $this->context->addPanel('Expenses', 'expenses', 'Expense', $model /* ,null,true */);
-            $this->context->addPanel('Participants', 'participants', 'Participant', $model /* ,null,true */);
+
+            $this->context->addPanel('Agendas', 'agendas', 'Agenda', $model, 'travel', true, Url::to([
+                '/travel/agenda/add',
+                'route_id' => $model->id
+            ]));
+
+            if ($model->isApproved()) {
+                $this->context->addPanel('Accomodations', 'accomodations', 'Accomodation', $model, 'travel', true, Url::to([
+                    '/travel/accomodation/add',
+                    'route_id' => $model->id
+                ]));
+
+                $this->context->addPanel('Bookings', 'bookings', 'Booking', $model, 'travel', true, Url::to([
+                    '/travel/booking/add',
+                    'route_id' => $model->id
+                ]));
+
+                $this->context->addPanel('Events', 'events', 'Event', $model, 'travel', true, Url::to([
+                    '/travel/event/add',
+                    'route_id' => $model->id
+                ]));
+
+                $this->context->addPanel('Expenses', 'expenses', 'Expense', $model, 'travel', true, Url::to([
+                    '/travel/expense/add',
+                    'route_id' => $model->id
+                ]));
+            }
+            $this->context->addPanel('Participants', 'participants', 'Participant', $model, 'travel', true, Url::to([
+                '/travel/participant/add',
+                'route_id' => $model->id
+            ]));
+
             $this->context->addPanel('Feeds', 'feeds', 'Feed', $model /* ,null,true */);
             $this->context->addPanel('Files', 'files', 'File', $model /* ,null,true */);
             $this->context->endPanel();

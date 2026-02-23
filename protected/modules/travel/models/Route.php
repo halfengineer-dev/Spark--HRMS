@@ -244,6 +244,26 @@ class Route extends \app\components\TActiveRecord
     }
 
     /**
+     * Check if model is approved or completed
+     *
+     * @return bool
+     */
+    public function isApproved()
+    {
+        // Admin or Finance → always allow
+        if (User::isAdmin() || User::hasDepartment('Finance')) {
+            return true;
+        }
+
+        // For other users → allow only if state matches
+        return in_array($this->state_id, [
+            self::STATE_APPROVED,
+            self::STATE_COMPLETE,
+            self::STATE_CANCELLED
+        ]);
+    }
+
+    /**
      *
      * @inheritdoc
      */

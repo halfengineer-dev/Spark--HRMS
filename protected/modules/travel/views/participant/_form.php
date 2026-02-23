@@ -24,10 +24,12 @@ echo $form->errorSummary($model);
 ?>
                   <?php echo $form->field($model, 'name')->textInput(['maxlength' => 256]) ?>
                               <?php echo  $form->field($model, 'purpose')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); ?>
-                              <?php
-                            echo $form->field($model, 'route_id')->dropDownList(Request::getRouteOptions($model->request_id), [
-                                'prompt' => 'Select Route'
-                            ])?>
+                            	<?php if (!Yii::$app->request->get('route_id')) { ?>
+			  <?php
+                                echo $form->field($model, 'route_id')->dropDownList(Request::getRouteOptions($model->request_id), [
+                                    'prompt' => 'Select Route'
+                                ])?>
+  <?php }?> 
                               <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => ''])  ?>
                         <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
       <?php }?>                        <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>

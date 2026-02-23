@@ -96,10 +96,12 @@ echo $form->errorSummary($model);
                               <?php echo $form->field($model, 'file')->fileInput()  ?>
                               </div>
 			<div class="col-md-6">
-<?php
-echo $form->field($model, 'route_id')->dropDownList(Request::getRouteOptions($model->request_id), [
-    'prompt' => 'Select Route'
-])?>
+	<?php if (!Yii::$app->request->get('route_id')) { ?>
+			  <?php
+    echo $form->field($model, 'route_id')->dropDownList(Request::getRouteOptions($model->request_id), [
+        'prompt' => 'Select Route'
+    ])?>
+  <?php }?> 
                           </div>
 
 		</div>
