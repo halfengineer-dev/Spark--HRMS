@@ -45,7 +45,7 @@ echo $form->field($model, 'travel_date')->widget(DatePicker::class, [
         'class' => 'form-control'
     ],
     'clientOptions' => [
-        'minDate' => \date('Y-m-d'),
+        //'minDate' => \date('Y-m-d'),
         'maxDate' => \date('Y-m-d', strtotime('+30 days')),
         'changeMonth' => true,
         'changeYear' => true
@@ -61,7 +61,7 @@ echo $form->field($model, 'travel_date')->widget(DatePicker::class, [
             'class' => 'form-control'
         ],
         'clientOptions' => [
-            'minDate' => \date('Y-m-d'),
+            //'minDate' => \date('Y-m-d'),
             'maxDate' => \date('Y-m-d', strtotime('+30 days')),
             'changeMonth' => true,
             'changeYear' => true

@@ -53,7 +53,7 @@ echo $form->errorSummary($model);
                                     'pluginOptions' => [
                                         'autoclose' => true,
                                         'format' => 'yyyy-mm-dd hh:ii:ss',
-                                        'startDate' => date('Y-m-d'),
+                                        //'startDate' => date('Y-m-d'),
                                         'endDate' => date('Y-m-d', strtotime('+30 days')),
                                         'todayHighlight' => true
                                     ]
@@ -70,7 +70,7 @@ echo $form->errorSummary($model);
                                                                 'pluginOptions' => [
                                                                     'autoclose' => true,
                                                                     'format' => 'yyyy-mm-dd hh:ii:ss',
-                                                                    'startDate' => date('Y-m-d'),
+                                                                   // 'startDate' => date('Y-m-d'),
                                                                     'endDate' => date('Y-m-d', strtotime('+30 days')),
                                                                     'todayHighlight' => true
                                                                 ]

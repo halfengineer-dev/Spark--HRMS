@@ -37,7 +37,7 @@ echo $form->errorSummary($model);
                                     'pluginOptions' => [
                                         'autoclose' => true,
                                         'format' => 'yyyy-mm-dd hh:ii:ss',
-                                        'startDate' => date('Y-m-d'),
+                                        // 'startDate' => date('Y-m-d'),
                                         'endDate' => date('Y-m-d', strtotime('+30 days')),
                                         'todayHighlight' => true
                                     ]
@@ -54,7 +54,7 @@ echo $form->errorSummary($model);
                                                                 'pluginOptions' => [
                                                                     'autoclose' => true,
                                                                     'format' => 'yyyy-mm-dd hh:ii:ss',
-                                                                    'startDate' => date('Y-m-d'),
+                                                                    // 'startDate' => date('Y-m-d'),
                                                                     'endDate' => date('Y-m-d', strtotime('+30 days')),
                                                                     'todayHighlight' => true
                                                                 ]
@@ -85,8 +85,8 @@ echo $form->errorSummary($model);
 			<?php if (!Yii::$app->request->get('route_id')) { ?>
 			  <?php
     echo $form->field($model, 'route_id')->dropDownList(Request::getRouteOptions($model->request_id), [
-    'prompt' => 'Select Route'
-])?>
+        'prompt' => 'Select Route'
+    ])?>
   <?php }?> 
                               
                               </div>
