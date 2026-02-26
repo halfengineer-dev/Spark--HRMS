@@ -260,6 +260,21 @@ class Accomodation extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'check_out',
+                    'check_in'
+                ],
+                'validateRequest'
+            ],
+            [
+                'check_out',
+                'compare',
+                'compareAttribute' => 'check_in',
+                'operator' => '>=',
+                'enableClientValidation' => true,
+                'message' => 'Check Out date must be after or equal to check in date.'
+            ],
+            [
+                [
                     'address'
                 ],
                 'string'
@@ -373,6 +388,16 @@ class Accomodation extends \app\components\TActiveRecord
                 'range' => array_keys(self::getTypeOptions())
             ]
         ];
+    }
+
+    /**
+     * Custom validator that triggers the logic stored in the Request model
+     */
+    public function validateRequest($attribute, $params)
+    {
+        if (! $this->hasErrors() && $this->request) {
+            $this->request->validateDate($this, $attribute);
+        }
     }
 
     /**

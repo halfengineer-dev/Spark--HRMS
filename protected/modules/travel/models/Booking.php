@@ -270,6 +270,21 @@ class Booking extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'start_time',
+                    'end_time'
+                ],
+                'validateRequest'
+            ],
+            [
+                'end_time',
+                'compare',
+                'compareAttribute' => 'start_time',
+                'operator' => '>=',
+                'enableClientValidation' => true,
+                'message' => 'End Time must be after or equal to start date.'
+            ],
+            [
+                [
                     'extra_charges'
                 ],
                 'default',
@@ -420,6 +435,16 @@ class Booking extends \app\components\TActiveRecord
                 'range' => array_keys(self::getTypeOptions())
             ]
         ];
+    }
+
+    /**
+     * Custom validator that triggers the logic stored in the Request model
+     */
+    public function validateRequest($attribute, $params)
+    {
+        if (! $this->hasErrors() && $this->request) {
+            $this->request->validateDate($this, $attribute);
+        }
     }
 
     /**

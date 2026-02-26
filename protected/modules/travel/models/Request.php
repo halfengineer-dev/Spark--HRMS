@@ -249,8 +249,8 @@ class Request extends \app\components\TActiveRecord
             'request_id' => $requestId
         ])
             ->orderBy([
-                'departure_date' => SORT_ASC
-            ])
+            'departure_date' => SORT_ASC
+        ])
             ->all();
 
         return ArrayHelper::map($routes, 'id', function ($route) {
@@ -386,6 +386,17 @@ class Request extends \app\components\TActiveRecord
                 'trim'
             ],
             [
+                'return_date',
+                'compare',
+                'compareAttribute' => 'travel_date',
+                'operator' => '>=',
+                'enableClientValidation' => true,
+                'when' => function ($model) {
+                    return ! empty($model->return_date);
+                },
+                'message' => Yii::t('app', 'Return date cannot be before the travel date.')
+            ],
+            [
                 [
                     'state_id'
                 ],
@@ -400,6 +411,39 @@ class Request extends \app\components\TActiveRecord
                 'range' => array_keys(self::getTypeOptions())
             ]
         ];
+    }
+
+    /**
+     * Centralized validator to check if a child model's date
+     * falls within this Request's travel window.
+     * * @param \yii\base\Model $model The child model (Route, Expense, etc.)
+     *
+     * @param string $attribute
+     *            The attribute to validate (e.g., 'departure_date')
+     */
+    public function validateDate($model, $attribute)
+    {
+        $childDate = strtotime($model->$attribute);
+        $startDate = strtotime($this->travel_date);
+
+        // Check against Start Date
+        if ($childDate < $startDate) {
+            $model->addError($attribute, Yii::t('app', "{attribute} cannot be before the Travel start date ({date}).", [
+                'attribute' => $model->getAttributeLabel($attribute),
+                'date' => $this->travel_date
+            ]));
+        }
+
+        // Check against Return Date (if it exists)
+        if (! empty($this->return_date)) {
+            $returnDate = strtotime($this->return_date);
+            if ($childDate > $returnDate) {
+                $model->addError($attribute, Yii::t('app', "{attribute} cannot be after the Travel end date ({date}).", [
+                    'attribute' => $model->getAttributeLabel($attribute),
+                    'date' => $this->return_date
+                ]));
+            }
+        }
     }
 
     /**
@@ -701,7 +745,7 @@ class Request extends \app\components\TActiveRecord
 
     public function beforeDelete()
     {
-        if (!parent::beforeDelete()) {
+        if (! parent::beforeDelete()) {
             return false;
         }
         // TODO : start here
@@ -732,18 +776,16 @@ class Request extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
-        if (!parent::beforeSave($insert)) {
+        if (! parent::beforeSave($insert)) {
             return false;
         }
         $old_state = $this->oldAttributes['state_id'] ?? $this->state_id;
 
         if ($old_state != $this->state_id) {
-            if (
-                !User::isAdmin() && !in_array($this->state_id, [
-                    self::STATE_INREVIEW,
-                    self::STATE_PENDING
-                ])
-            ) {
+            if (! User::isAdmin() && ! in_array($this->state_id, [
+                self::STATE_INREVIEW,
+                self::STATE_PENDING
+            ])) {
                 return false;
             }
             switch ($this->state_id) {
@@ -929,7 +971,7 @@ class Request extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i++) {
+        for ($i = 0; $i < $count; $i ++) {
             $model = new self();
             $model->loadDefaultValues();
             $model->name = $faker->text(10);

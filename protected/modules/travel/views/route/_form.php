@@ -43,7 +43,7 @@ echo $form->errorSummary($model);
                         'pluginOptions' => [
                             'autoclose' => true,
                             'format' => 'yyyy-mm-dd hh:ii:ss',
-                           // 'startDate' => date('Y-m-d'),
+                            // 'startDate' => date('Y-m-d'),
                             'endDate' => date('Y-m-d', strtotime('+30 days')),
                             'todayHighlight' => true
                         ]
@@ -59,7 +59,7 @@ echo $form->errorSummary($model);
                         'pluginOptions' => [
                             'autoclose' => true,
                             'format' => 'yyyy-mm-dd hh:ii:ss',
-                            //'startDate' => date('Y-m-d'),
+                            // 'startDate' => date('Y-m-d'),
                             'endDate' => date('Y-m-d', strtotime('+30 days')),
                             'todayHighlight' => true
                         ]
@@ -74,7 +74,7 @@ echo $form->errorSummary($model);
                      <?php echo $form->field($model, 'type_id')->dropDownList($model->getTypeOptions(), ['prompt' => '']) ?>
                     </div>
 			<div class="col-md-6">
-                     <?php echo $form->field($model, 'destination')->textInput(['maxlength' => 255]) ?>
+                   <?php echo $form->field($model, 'mode')->dropDownList($model->getModeOptions(), ['prompt' => '']) ?>
                     </div>
 
 		</div>
@@ -83,8 +83,6 @@ echo $form->errorSummary($model);
 	<div class="col-md-6">
 
 		<div class="row">
-			<div class="col-md-6">
-                    <?php echo $form->field($model, 'mode')->dropDownList($model->getModeOptions(), ['prompt' => '']) ?> </div>
 			<div class="col-md-6">
                       <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
       <?php }?>        

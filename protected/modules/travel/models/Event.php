@@ -271,6 +271,21 @@ class Event extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'end_time',
+                    'start_time'
+                ],
+                'validateRequest'
+            ],
+            [
+                'end_time',
+                'compare',
+                'compareAttribute' => 'start_time',
+                'operator' => '>=',
+                'enableClientValidation' => true,
+                'message' => 'End Time must be after or equal to start time.'
+            ],
+            [
+                [
                     'purpose',
                     'conclusion'
                 ],
@@ -383,6 +398,16 @@ class Event extends \app\components\TActiveRecord
                 'range' => array_keys(self::getTypeOptions())
             ]
         ];
+    }
+
+    /**
+     * Custom validator that triggers the logic stored in the Request model
+     */
+    public function validateRequest($attribute, $params)
+    {
+        if (! $this->hasErrors() && $this->request) {
+            $this->request->validateDate($this, $attribute);
+        }
     }
 
     /**
