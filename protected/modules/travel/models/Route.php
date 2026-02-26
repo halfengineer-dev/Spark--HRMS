@@ -329,13 +329,6 @@ class Route extends \app\components\TActiveRecord
             ],
             [
                 [
-                    'destination'
-                ],
-                'string',
-                'max' => 255
-            ],
-            [
-                [
                     'created_by_id'
                 ],
                 'exist',
@@ -369,6 +362,22 @@ class Route extends \app\components\TActiveRecord
             ],
             [
                 [
+                    'departure_date',
+                    'arrival_date'
+                ],
+                'validateRequest'
+            ],
+            [
+                'arrival_date',
+                'compare',
+                'compareAttribute' => 'departure_date',
+                'operator' => '>=',
+                'enableClientValidation' => true,
+                'message' => 'Arrival date must be after or equal to Departure date.'
+            ],
+
+            [
+                [
                     'title',
                     'destination'
                 ],
@@ -396,6 +405,16 @@ class Route extends \app\components\TActiveRecord
                 'range' => array_keys(self::getTypeOptions())
             ]
         ];
+    }
+
+    /**
+     * Custom validator that triggers the logic stored in the Request model
+     */
+    public function validateRequest($attribute, $params)
+    {
+        if (! $this->hasErrors() && $this->request) {
+            $this->request->validateDate($this, $attribute);
+        }
     }
 
     public function scenarios()

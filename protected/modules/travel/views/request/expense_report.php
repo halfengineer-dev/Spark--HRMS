@@ -1,5 +1,6 @@
 <?php
 use yii\helpers\Html;
+$currencyTotals = [];
 ?>
 <style>
 body {
@@ -121,7 +122,7 @@ body {
 		</tr>
 	</thead>
 	<tbody>
-        <?php foreach ($routes as $route) : ?>
+        <?php foreach ($routes as $route) { ?>
         <tr>
 			<td><strong><?= $route->title ?></strong><br> <small><?= $route->purpose ?></small>
 			</td>
@@ -139,7 +140,7 @@ body {
             </td>
 		</tr>
         <?php } ?>
-        <?php endforeach; ?>
+        <?php } ?>
 	</tbody>
 </table>
 <?php } ?>
@@ -160,28 +161,29 @@ body {
 	<tbody>
             <?php
     $subtotalBookings = 0;
-    foreach ($bookings as $b) :
+    foreach ($bookings as $b) {
         $amount = $b->getAmount();
         $subtotalBookings += $amount;
+        $currencyName = $b->currency->name ?? 'USD';
+        if (! isset($currencyTotals[$currencyName])) {
+            $currencyTotals[$currencyName] = 0;
+        }
+        $currencyTotals[$currencyName] += $amount;
         ?>
             <tr>
 			<td><?= Html::encode($b->title) ?> (<?= Html::encode($b->provider_name) ?>)</td>
 			<td><?= $b->getMode() ?></td>
-			<td><?= $b->route ?? '-'?></td>
+			<td><?= $b->route ?? '-' ?></td>
 			<td><?= Yii::$app->formatter->asCurrency($b->charges, $b->currency->name) ?></td>
 			<td><?= Yii::$app->formatter->asCurrency($b->extra_charges, $b->currency->name) ?></td>
 			<td class="text-right"><?= Yii::$app->formatter->asCurrency($amount, $b->currency->name) ?></td>
 		</tr>
-            <?php endforeach; ?>
-            <tr class="subtotal-row">
-			<td colspan="5" class="text-right">Booking Subtotal:</td>
-			<td class="text-right"><?= Yii::$app->formatter->asCurrency($subtotalBookings, $bookings[0]->currency->name) ?></td>
-		</tr>
+            <?php } ?>
 	</tbody>
 </table>
 <?php } ?>
 
-<?php if ($accommodations): ?>
+<?php if ($accommodations){ ?>
 <div class="section-title">2. ACCOMMODATION</div>
 <table class="table">
 	<thead>
@@ -198,29 +200,30 @@ body {
 	<tbody>
             <?php
     $subtotalAcc = 0;
-    foreach ($accommodations as $a) :
+    foreach ($accommodations as $a) {
         $amount = $a->getAmount();
         $subtotalAcc += $amount;
+        $currencyName = $a->currency->name ?? 'USD';
+        if (! isset($currencyTotals[$currencyName])) {
+            $currencyTotals[$currencyName] = 0;
+        }
+        $currencyTotals[$currencyName] += $amount;
         ?>
             <tr>
 			<td><?= Html::encode($a->title) ?><br> <small><?= Html::encode($a->address) ?></small></td>
-			<td><?= $b->route ?? '-'?></td>
+			<td><?= $a->route ?? '-' ?></td>
 			<td><?= $a->check_in ?></td>
 			<td><?= $a->check_out ?></td>
 			<td><?= Yii::$app->formatter->asCurrency($a->charges, $a->currency->name) ?></td>
 			<td><?= Yii::$app->formatter->asCurrency($a->extra_charges, $a->currency->name) ?></td>
 			<td class="text-right"><?= Yii::$app->formatter->asCurrency($amount, $a->currency->name) ?></td>
 		</tr>
-            <?php endforeach; ?>
-            <tr class="subtotal-row">
-			<td colspan="6" class="text-right">Accommodation Subtotal:</td>
-			<td class="text-right"><?= Yii::$app->formatter->asCurrency($subtotalAcc, $accommodations[0]->currency->name) ?></td>
-		</tr>
+            <?php } ?>
 	</tbody>
 </table>
-<?php endif; ?>
+<?php } ?>
 
-<?php if ($events): ?>
+<?php if ($events){ ?>
 <div class="section-title">3. EVENT DURING TRAVEL</div>
 <table class="table">
 	<thead>
@@ -237,29 +240,30 @@ body {
 	<tbody>
             <?php
     $subtotalEvents = 0;
-    foreach ($events as $ev) :
+    foreach ($events as $ev) {
         $amount = $ev->getAmount();
         $subtotalEvents += $amount;
+        $currencyName = $ev->currency->name ?? 'USD';
+        if (! isset($currencyTotals[$currencyName])) {
+            $currencyTotals[$currencyName] = 0;
+        }
+        $currencyTotals[$currencyName] += $amount;
         ?>
             <tr>
 			<td><?= Html::encode($ev->title) ?></td>
-			<td><?= $b->route ?? '-'?></td>
+			<td><?= $ev->route ?? '-' ?></td>
 			<td><?= $ev->start_time ?></td>
 			<td><?= $ev->end_time ?></td>
 			<td><?= Yii::$app->formatter->asCurrency($ev->charges, $ev->currency->name) ?></td>
 			<td><?= Yii::$app->formatter->asCurrency($ev->extra_charges, $ev->currency->name) ?></td>
 			<td class="text-right"><?= Yii::$app->formatter->asCurrency($amount, $ev->currency->name) ?></td>
 		</tr>
-            <?php endforeach; ?>
-            <tr class="subtotal-row">
-			<td colspan="6" class="text-right">Events Subtotal:</td>
-			<td class="text-right"><?= Yii::$app->formatter->asCurrency($subtotalEvents, $events[0]->currency->name) ?></td>
-		</tr>
+            <?php } ?>
 	</tbody>
 </table>
-<?php endif; ?>
+<?php } ?>
 
-<?php if ($expenses): ?>
+<?php if ($expenses){ ?>
 <div class="section-title">4. MISCELLANEOUS & EXTRA EXPENSES</div>
 <table class="table">
 	<thead>
@@ -274,24 +278,47 @@ body {
 	<tbody>
             <?php
     $subtotalMisc = 0;
-    foreach ($expenses as $ex) :
-        $subtotalMisc += $ex->amount;
+    foreach ($expenses as $ex) {
+        $amount = $ex->amount;
+        $subtotalMisc += $amount;
+        $currencyName = $ex->currency->name ?? 'USD';
+        if (! isset($currencyTotals[$currencyName])) {
+            $currencyTotals[$currencyName] = 0;
+        }
+        $currencyTotal[$currencyName] = ($currencyTotals[$currencyName] ?? 0) + $amount;
+        $currencyTotals[$currencyName] = $currencyTotal[$currencyName];
         ?>
             <tr>
 			<td><?= Html::encode($ex->title) ?></td>
 			<td><?= $ex->getMode() ?></td>
-			<td><?= $b->route ?? '-'?></td>
+			<td><?= $ex->route ?? '-' ?></td>
 			<td><?= Html::encode($ex->reason) ?></td>
 			<td class="text-right"><?= Yii::$app->formatter->asCurrency($ex->amount, $ex->currency->name) ?></td>
 		</tr>
-            <?php endforeach; ?>
-            <tr class="subtotal-row">
-			<td colspan="4" class="text-right">Misc Subtotal:</td>
-			<td class="text-right"><?= Yii::$app->formatter->asCurrency($subtotalMisc, $expenses[0]->currency->name) ?></td>
-		</tr>
+            <?php } ?>
 	</tbody>
 </table>
-<?php endif; ?>
+<?php } ?>
+
+<?php if (!empty($currencyTotals)){ ?>
+<div class="section-title">EXPENSE SUMMARY BY CURRENCY</div>
+<table class="table">
+	<thead>
+		<tr>
+			<th>Currency</th>
+			<th class="text-right">Total Amount</th>
+		</tr>
+	</thead>
+	<tbody>
+        <?php foreach ($currencyTotals as $currency => $total){ ?>
+        <tr>
+			<td><strong><?= Html::encode($currency) ?></strong></td>
+			<td class="text-right"><strong><?= Yii::$app->formatter->asCurrency($total, $currency) ?></strong></td>
+		</tr>
+        <?php } ?>
+	</tbody>
+</table>
+<?php } ?>
 
 <div class="grand-total">
 	<strong>GRAND TOTAL EXPENSES: </strong> <span
