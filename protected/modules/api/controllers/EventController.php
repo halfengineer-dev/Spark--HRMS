@@ -208,6 +208,7 @@ class EventController extends ApiBaseController
         }
 
         $response['event'] = $model;
+        $response['message']=$out;
         $gate->notifyGate($response['msg']);
         return $response;
     }
