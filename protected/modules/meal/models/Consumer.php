@@ -445,7 +445,7 @@ class Consumer extends \app\components\TActiveRecord
         $record = Record::find()->where([
             'day' => $event->date
         ])->one();
-        if (empty($record)) {
+        if (empty($record) || ! $record->isActive()) {
             return null;
         }
         $model = Consumer::find()->where([
@@ -460,9 +460,7 @@ class Consumer extends \app\components\TActiveRecord
             $model->state_id = self::STATE_IN;
             $model->in_time = \date('Y-m-d H:i:s');
             $model->type_id = $event->user->role_id;
-            if (!$model->save()) {
-                return $model->getErrors();               
-            } else {
+            if ($model->save()) {
                 return 'Enjoy Your Meal';
             }
         }
