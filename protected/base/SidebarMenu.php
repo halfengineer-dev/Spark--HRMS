@@ -49,6 +49,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Reviews'), '//review/goal/my', 'flag', User::isUser()),
                 self::addMenu(Yii::t('app', 'Tickets'), '//helpdesk/ticket/my', 'ticket', User::isUser()),
                 self::addMenu(\Yii::t('app', 'WFH Requests'), '//employee/wfh-request/my', 'th-list', User::isUser()),
+                self::addMenu(\Yii::t('app', 'Travel Requests'), '//travel/request', 'plane', User::isUser()),
                 self::addMenu(\Yii::t('app', 'YTD'), '//ytd/investment/my', 'th-list', User::isUser())
             ]),
             'Team' => self::addMenu(Yii::t('app', 'Team'), '#', 'users', User::hasRankGreaterThan(1000), [
@@ -220,7 +221,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'align-justify', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'balance-scale', User::isAdmin())
             ]),
-            
+
             self::addMenu(Yii::t('app', 'Travel Report'), '//travel/report', 'line-chart', User::isAdmin()),
 
             self::addMenu(Yii::t('app', 'Assets'), '#', 'th', User::isAdmin(), [

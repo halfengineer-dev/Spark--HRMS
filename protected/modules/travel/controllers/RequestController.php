@@ -51,8 +51,7 @@ class RequestController extends TController
                     [
                         'actions' => [
                             'clear',
-                            'delete',
-                            'index'
+                            'delete'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -71,7 +70,8 @@ class RequestController extends TController
                             'conclusion',
                             'pending',
                             'ongoing',
-                            'export-expenses'
+                            'export-expenses',
+                            'index'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -92,6 +92,11 @@ class RequestController extends TController
     {
         $searchModel = new RequestSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        if (! User::isAdmin() || ! User::hasDepartment("Finance")) {
+            $dataProvider->query->andWhere([
+                'employee_id' => Yii::$app->user->id
+            ]);
+        }
         $this->updateMenuItems();
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -177,19 +182,26 @@ class RequestController extends TController
      *
      * @return mixed
      */
-    public function actionAdd($id)
+    public function actionAdd($id = null)
     {
         $model = new Request();
         $model->loadDefaultValues();
         $model->state_id = Request::STATE_PENDING;
 
-        if (is_numeric($id)) {
-            $employeeprofile = Profile::findOne($id);
-            if ($employeeprofile == null) {
-                throw new NotFoundHttpException('The requested employee profile does not exist.');
-            }
-            $model->employee_id = $id;
+        if (! is_numeric($id)) {
+            $profile = Profile::findOne([
+                'created_by_id' => Yii::$app->user->id
+            ]);
+        } else {
+            $profile = Profile::findOne($id);
         }
+
+        if ($profile === null) {
+            throw new NotFoundHttpException('The requested employee profile does not exist.');
+        }
+
+        // Assign the actual ID (Primary Key) to your model
+        $model->employee_id = $profile->id;
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -435,16 +447,16 @@ class RequestController extends TController
                 break;
             case 'index':
                 {
-                    /*
-                     * $this->menu['add'] = [
-                     * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
-                     * 'title' => Yii::t('app', 'Add'),
-                     * 'url' => [
-                     * 'add'
-                     * ]
-                     * // 'visible' => User::isAdmin ()
-                     * ];
-                     */
+
+                    $this->menu['add'] = [
+                        'label' => '<span class="glyphicon glyphicon-plus"></span>',
+                        'title' => Yii::t('app', 'Add'),
+                        'url' => [
+                            'add'
+                        ]
+                        // 'visible' => User::isAdmin ()
+                    ];
+
                     $this->menu['clear'] = [
                         'label' => '<span class="glyphicon glyphicon-remove"></span>',
                         'title' => Yii::t('app', 'Clear'),
