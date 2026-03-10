@@ -369,11 +369,11 @@ trait SidebarMenu
                     self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money-bill', User::hasDepartment("Finance")),
                     self::addMenu(Yii::t('app', 'Forexes'), '//finance/forex', 'money-bill', User::hasDepartment("Finance"))
                 ]),
-                self::addMenu(Yii::t('app', 'Expenses'), '#', 'money-bill', User::isAdmin() || User::hasRankGreaterThan(9000), [
-                    self::addMenu(Yii::t('app', 'Home'), '//finance/expense', 'life-ring', User::hasRankGreaterThan(9000)),
+                self::addMenu(Yii::t('app', 'Expenses'), '#', 'money-bill', User::isAdmin() || User::hasDepartment("Finance") || User::hasRankGreaterThan(9000), [
+                    self::addMenu(Yii::t('app', 'Home'), '//finance/expense', 'life-ring', User::hasDepartment("Finance") || User::hasRankGreaterThan(9000)),
                     self::addMenu(Yii::t('app', 'Expenses Report'), '//finance/report', 'money-bill', User::isAdmin()),
                     self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money-bill', User::isAdmin() || User::hasDepartment("Finance")),
-                    self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building', User::hasDepartment("Finance"))
+                    self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building', User::hasRankGreaterThan(9000) || User::hasDepartment("Finance"))
                 ]),
 
                 self::addMenu(Yii::t('app', 'Inventory'), '#', 'list-alt', User::isAdmin() || User::hasDepartment("Finance"), [

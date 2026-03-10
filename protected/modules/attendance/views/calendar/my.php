@@ -31,23 +31,25 @@ use app\modules\attendance\models\Record;
     $date = (\Yii::$app->request->get('y')) ? \Yii::$app->request->get('y') : date('Y-m');
     $full_present = Record::getTotalPresentMonthDays($id, $date);
     $half_present = Record::getTotalPresentMonthDays($id, $date, true);
-    $paidDays = $full_present + ($half_present / 2);
+    $extraPayable = Record::getMonthSummary($id, Record::STATE_EP);
+    $extraPayableHalfDay = Record::getMonthSummary($id, Record::STATE_EPH);
+    $paidDays = $full_present + ($half_present / 2) + $extraPayable + ($extraPayableHalfDay / 2);
     ?>
     
     		<h6 class="mb-0 me-5">
 				<span class="text-success "> Total Paid days : </span> <small><?= $paidDays?></small>
 			</h6>
 			<h6 class="mb-0 me-5">
-				<span class="text-success "> Present days : </span> <small><?= Record::getMonthSummary($id,Record::STATE_PRESENT)  ?></small>
+				<span class="text-success "> Present days : </span> <small><?= $full_present ?></small>
 			</h6>
 			<h6 class="mb-0 me-5">
-				<span class="text-success">Extra Payable : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EXTRA_PAYABLE)  ?></small>
+				<span class="text-success">Extra Payable : </span> <small><?= $extraPayable ?></small>
 			</h6>
 			<h6 class="mb-0 me-5">
-				<span class="text-success ">Extra Payable Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_EPH)  ?></small>
+				<span class="text-success ">Extra Payable Half day : </span> <small><?= $extraPayableHalfDay ?></small>
 			</h6>
 			<h6 class="mb-0 me-5">
-				<span class="text-info "> Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_HALFDAY)  ?></small>
+				<span class="text-info "> Half day : </span> <small><?= $half_present  ?></small>
 			</h6>
 			<h6 class="mb-0 me-5">
 				<span class="text-info ">UnApproved Half day : </span> <small><?= Record::getMonthSummary($id,Record::STATE_UNAPPROVED_HD)  ?></small>
