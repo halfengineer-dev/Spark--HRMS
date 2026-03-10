@@ -510,7 +510,7 @@ class Vendor extends \app\components\TActiveRecord
         if (User::isAdmin())
             return true;
 
-        if (User::hasDepartment("Finance")) {
+        if (User::hasDepartment("Finance") || User::hasRankGreaterThan(9000)) {
             return true;
         }
 
