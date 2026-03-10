@@ -948,11 +948,13 @@ class Expense extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::hasDepartment('Finance')) {
+        if (User::isAdmin()) {
             return true;
         }
-
-        return parent::isAllowed();
+        if (User::hasDepartment('HR') || User::hasDepartment('PC')) {
+            return true;
+        }
+        return false;
     }
 
     /**
