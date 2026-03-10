@@ -60,8 +60,9 @@ class VendorController extends TController
                         ],
                         'allow' => true,
                         'groups' => [
-                            'Finance',
-                            'Directors'
+                            'HR',
+                            'Directors',
+                            'PC'
                         ]
                     ]
                 ]
