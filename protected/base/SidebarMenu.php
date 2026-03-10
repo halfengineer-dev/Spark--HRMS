@@ -358,7 +358,7 @@ trait SidebarMenu
         }
         $nav_left[] = self::adddivider(User::isUser());
         if (yii::$app->hasModule('finance')) {
-            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money-bill ', User::hasDepartment("HR") || User::hasRankGreaterThan(9000), [
+            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finance'), '#', 'money-bill ', User::hasDepartment("Finance") || User::hasRankGreaterThan(9000), [
                 self::addMenu(Yii::t('app', 'Home'), '//finance', 'home', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Bank Summary'), '//finance/bank-summary', 'bank', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'columns', User::hasDepartment("Finance")),
