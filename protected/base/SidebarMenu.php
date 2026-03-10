@@ -220,7 +220,7 @@ trait SidebarMenu
                 self::addMenu(Yii::t('app', 'Summary'), '//report/summary', 'align-justify', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Balance Sheet'), '//report/summary/balance-sheet', 'balance-scale', User::isAdmin())
             ]),
-            
+
             self::addMenu(Yii::t('app', 'Travel Report'), '//travel/report', 'line-chart', User::isAdmin()),
 
             self::addMenu(Yii::t('app', 'Assets'), '#', 'th', User::isAdmin(), [
@@ -357,7 +357,7 @@ trait SidebarMenu
         }
         $nav_left[] = self::adddivider(User::isUser());
         if (yii::$app->hasModule('finance')) {
-            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money-bill ', User::hasDepartment('HR'), [
+            $nav_left['finance'] = self::addMenu(Yii::t('app', 'Finances'), '#', 'money-bill ', User::hasRankGreaterThan(9000), [
                 self::addMenu(Yii::t('app', 'Home'), '//finance', 'home', User::isAdmin()),
                 self::addMenu(Yii::t('app', 'Bank Summary'), '//finance/bank-summary', 'bank', User::hasDepartment("Finance")),
                 self::addMenu(Yii::t('app', 'Projections'), '//finance/projection', 'columns', User::hasDepartment("Finance")),
@@ -368,8 +368,8 @@ trait SidebarMenu
                     self::addMenu(Yii::t('app', 'Withdrawals'), '//pms/withdrawal', 'money-bill', User::hasDepartment("Finance")),
                     self::addMenu(Yii::t('app', 'Forexes'), '//finance/forex', 'money-bill', User::hasDepartment("Finance"))
                 ]),
-                self::addMenu(Yii::t('app', 'Expenses'), '#', 'money-bill', User::isAdmin() || User::hasDepartment("Finance"), [
-                    self::addMenu(Yii::t('app', 'Home'), '//finance/expense', 'life-ring', User::hasDepartment("Finance")),
+                self::addMenu(Yii::t('app', 'Expenses'), '#', 'money-bill', User::isAdmin() || User::hasRankGreaterThan(9000), [
+                    self::addMenu(Yii::t('app', 'Home'), '//finance/expense', 'life-ring', User::hasRankGreaterThan(9000)),
                     self::addMenu(Yii::t('app', 'Expenses Report'), '//finance/report', 'money-bill', User::isAdmin()),
                     self::addMenu(Yii::t('app', 'Transactions'), '//finance/transaction', 'money-bill', User::isAdmin() || User::hasDepartment("Finance")),
                     self::addMenu(Yii::t('app', 'Vendors'), '//finance/vendor', 'building', User::hasDepartment("Finance"))
