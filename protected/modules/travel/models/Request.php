@@ -655,7 +655,7 @@ class Request extends \app\components\TActiveRecord
      */
     public function isApproved()
     {
-        // Admin or Finance → always allow
+        $this->refresh();
         if (User::isAdmin() || User::hasDepartment('Finance')) {
             return true;
         }
@@ -1097,7 +1097,7 @@ class Request extends \app\components\TActiveRecord
                     break;
             }
         }
-
+        Yii::$app->cache->flush();
         return parent::afterSave($insert, $changedAttributes);
     }
 }
