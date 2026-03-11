@@ -31,7 +31,7 @@ use app\modules\attendance\models\Record;
     $date = (\Yii::$app->request->get('y')) ? \Yii::$app->request->get('y') : date('Y-m');
     $full_present = Record::getTotalPresentMonthDays($id, $date);
     $half_present = Record::getTotalPresentMonthDays($id, $date, true);
-    $extraPayable = Record::getMonthSummary($id, Record::STATE_EP);
+    $extraPayable = Record::getMonthSummary($id, Record::STATE_EXTRA_PAYABLE);
     $extraPayableHalfDay = Record::getMonthSummary($id, Record::STATE_EPH);
     $paidDays = $full_present + ($half_present / 2) + $extraPayable + ($extraPayableHalfDay / 2);
     ?>
