@@ -326,6 +326,9 @@ class Event extends \app\components\TActiveRecord
         }
         if ($insert) {
             Yii::$app->cache->set('Last_event' . $this->machine_event_id, $this->id);
+            if ($this->machineEvent) {
+                $this->machineEvent->notifyGate($this->id);
+            }
         }
 
         return parent::afterSave($insert, $changedAttributes);
