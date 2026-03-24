@@ -63,7 +63,7 @@ class ProfileController extends TConsoleController
         ]);
 
         foreach ($query->each() as $user) {
-            if (! $user->isActive()) {
+            if (!$user->isActive()) {
                 continue;
             }
             $title = "Happy Birthday " . $user . ' !';
@@ -116,18 +116,18 @@ class ProfileController extends TConsoleController
         $query = User::find()->alias('u')
             ->joinWith('profile as p')
             ->andWhere([
-            'u.state_id' => User::STATE_ACTIVE
-        ])
+                'u.state_id' => User::STATE_ACTIVE
+            ])
             ->andWhere([
-            '<=',
-            'DATE(p.joining_date)',
-            date('Y-m-d', strtotime("-$m months"))
-        ])
+                '<=',
+                'DATE(p.joining_date)',
+                date('Y-m-d', strtotime("-$m months"))
+            ])
             ->andWhere([
-            'is',
-            'p.probation_completed',
-            null
-        ]);
+                'is',
+                'p.probation_completed',
+                null
+            ]);
 
         if ($query->count() > 0) {
             $title = "Users Pending For Confirmation Letter" . ' !';
@@ -173,23 +173,23 @@ class ProfileController extends TConsoleController
         $query = Package::find()->alias('p')
             ->joinWith('employee as e')
             ->where([
-            'p.state_id' => Package::STATE_ACTIVE,
-            'p.meal_benefits' => 0
-        ])
+                'p.state_id' => Package::STATE_ACTIVE,
+                'p.meal_benefits' => 0
+            ])
             ->andWhere([
-            'e.state_id' => Profile::STATE_ACTIVE
-        ])
+                'e.state_id' => Profile::STATE_ACTIVE
+            ])
             ->andWhere([
-            '<=',
-            'DATE(e.created_on)',
-            '2021-06-01'
-        ]);
+                '<=',
+                'DATE(e.created_on)',
+                '2021-06-01'
+            ]);
         self::log('Packages  Found: ' . $query->count());
         foreach ($query->each() as $package) {
             self::log($package->employee . ' (CTC- ' . $package->ctc . ' )');
             $package->meal_benefits = Package::MEAL_BENEFITS;
             $package->ctc += $package->meal_benefits;
-            if (! $package->save()) {
+            if (!$package->save()) {
                 $package->getErrorsString();
                 continue;
             }
@@ -213,13 +213,13 @@ class ProfileController extends TConsoleController
                 foreach ($roastersQuery->each() as $roaster) {
 
                     self::log($count . ' :Roaster: ' . $roaster->id . ' [ ' . $user . ' ]');
-                    if (! $roaster->isActive() && $count > 1) {
+                    if (!$roaster->isActive() && $count > 1) {
 
                         self::log('Deleted Roaster: ' . $roaster->id . ' [ ' . $roaster->user . ' ]');
                         $roaster->delete();
                     }
 
-                    $count --;
+                    $count--;
                 }
             }
         }
@@ -234,7 +234,7 @@ class ProfileController extends TConsoleController
         self::log('Roasters Found: ' . $query->count());
         foreach ($query->each() as $user) {
             self::log(' user: ' . $user);
-            if (! $user->profile) {
+            if (!$user->profile) {
                 continue;
             }
 
@@ -264,7 +264,7 @@ class ProfileController extends TConsoleController
     {
         $moduleSettings = new SettingsForm();
 
-        if (! $moduleSettings->enable) {
+        if (!$moduleSettings->enable) {
             self::log("Module not enabled");
             return ExitCode::OK;
         }
@@ -277,7 +277,7 @@ class ProfileController extends TConsoleController
                 User::STATE_BANNED
             ]
         ]);
-        if (! empty($this->emplyee)) {
+        if (!empty($this->emplyee)) {
             $users->andWhere([
                 'in',
                 'id',
@@ -303,7 +303,7 @@ class ProfileController extends TConsoleController
             self::log($user->id . ':User: ' . $user);
             $absent = [];
             $records = $user->getAttendanceRecordsUser()
-                ->orderBy('id DESC')
+                ->orderBy('day DESC')
                 ->limit($days);
 
             self::log($user->id . ':User: getAttendanceRecordsUser :' . $records->count());
@@ -410,8 +410,8 @@ class ProfileController extends TConsoleController
             'expiring_on',
             date('Y-m-d')
         ])->andWhere([
-            'state_id' => HealthCard::STATE_INACTIVE
-        ]);
+                    'state_id' => HealthCard::STATE_INACTIVE
+                ]);
 
         self::log('Package  getHealthCards : ' . $queryCards->count());
 
@@ -428,10 +428,10 @@ class ProfileController extends TConsoleController
         $awardsQuery = Award::find()->andWhere([
             'paid_on' => null
         ])->andWhere([
-            '<',
-            'created_on',
-            date('Y-m-d', strtotime('-1 month'))
-        ]);
+                    '<',
+                    'created_on',
+                    date('Y-m-d', strtotime('-1 month'))
+                ]);
 
         self::log('Award Found in Completed State : ' . $awardsQuery->count());
 
@@ -489,7 +489,7 @@ class ProfileController extends TConsoleController
         self::log('Profiles found to mark probation complete: ' . $profiles->count());
 
         foreach ($profiles->each() as $profile) {
-            if (! isset($profile->probation_completed)) {
+            if (!isset($profile->probation_completed)) {
                 $profile->probation_completed = date('Y-m-d', strtotime($profile->probation_till . ' +6 months'));
                 $profile->updateAttributes([
                     'probation_completed'

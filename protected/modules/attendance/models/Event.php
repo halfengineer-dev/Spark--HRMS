@@ -140,7 +140,7 @@ class Event extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+        } 
         return parent::beforeValidate();
     }
 
@@ -252,8 +252,8 @@ class Event extends \app\components\TActiveRecord
         return $this->hasMany(Feed::class, [
             'model_id' => 'id'
         ])->andWhere([
-            'model_type' => self::class
-        ]);
+                    'model_type' => self::class
+                ]);
     }
 
     /**
@@ -297,7 +297,7 @@ class Event extends \app\components\TActiveRecord
 
     public function beforeDelete()
     {
-        if (! parent::beforeDelete()) {
+        if (!parent::beforeDelete()) {
             return false;
         }
         // TODO : start here
@@ -306,7 +306,7 @@ class Event extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
-        if (! parent::beforeSave($insert)) {
+        if (!parent::beforeSave($insert)) {
             return false;
         }
         // TODO : start here
@@ -326,6 +326,10 @@ class Event extends \app\components\TActiveRecord
         }
         if ($insert) {
             Yii::$app->cache->set('Last_event' . $this->machine_event_id, $this->id);
+            if ($this->machineEvent) {
+
+                $this->machineEvent->notifyGate($this->id);
+            }
         }
 
         return parent::afterSave($insert, $changedAttributes);
@@ -381,7 +385,7 @@ class Event extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
 
             $model->type_id = 0;
@@ -412,7 +416,7 @@ class Event extends \app\components\TActiveRecord
             $model->state_id = self::STATE_ALLOWED;
 
             $model->user_id = isset($item['user_id']) ? $item['user_id'] : 1;
-            if (! $model->save()) {
+            if (!$model->save()) {
                 self::log($model->getErrorsString());
             }
         }
@@ -430,10 +434,10 @@ class Event extends \app\components\TActiveRecord
             'type_id' => $this->type_id,
             'machine_event_id' => $this->machine_event_id
         ])->andWhere([
-            '>=',
-            'created_on',
-            date("Y-m-d H:i:s", strtotime("-" . $m . ' minutes'))
-        ]);
+                    '>=',
+                    'created_on',
+                    date("Y-m-d H:i:s", strtotime("-" . $m . ' minutes'))
+                ]);
     }
 
     public function getPreviousEvents()
@@ -461,7 +465,7 @@ class Event extends \app\components\TActiveRecord
     {
         $event = $this->getEventTypeOff();
 
-        if (! empty($event)) {
+        if (!empty($event)) {
 
             if ($event->type_id == Event::TYPE_OUT) {
                 $diff = strtotime($this->time) - strtotime($event->time);
@@ -477,7 +481,7 @@ class Event extends \app\components\TActiveRecord
     {
         $event = $this->getEventTypeOff();
 
-        if (! empty($event)) {
+        if (!empty($event)) {
             $diff = strtotime($this->time) - strtotime($event->time);
             \Yii::info(' This Time:' . $diff);
             return \Yii::$app->formatter->asHours($diff);
@@ -489,13 +493,13 @@ class Event extends \app\components\TActiveRecord
         $typeOff = $this->type_id == self::TYPE_OUT ? self::TYPE_IN : self::TYPE_OUT;
         $event = $this->getPreviousEvents()
             ->andWhere([
-            '<',
-            'id',
-            $this->id
-        ])
+                '<',
+                'id',
+                $this->id
+            ])
             ->andWhere([
-            'type_id' => $typeOff
-        ])
+                'type_id' => $typeOff
+            ])
             ->orderBy('id DESC')
             ->one();
 
