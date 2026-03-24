@@ -14,7 +14,7 @@ namespace app\modules\attendance\models;
 use app\models\User;
 use app\modules\company\models\Company;
 use Yii;
-use yii\helpers\IpHelper;
+use yii\helpers\Json;
 
 /**
  * This is the model class for table "tbl_attendance_machine".
@@ -435,9 +435,9 @@ class Machine extends \app\components\TActiveRecord
     public function notifyGate($msg = null)
     {
         $mqtt = Yii::$app->mqtt;
-        $mqtt->send($this->getEventId(), $msg ?? [
+        $mqtt->send($this->getEventId(), $msg ?? Json::encode([
             'url' => $this->getAbsoluteUrl('display-all')
-        ]);
+        ]));
     }
 
     public function isCafeteria()
