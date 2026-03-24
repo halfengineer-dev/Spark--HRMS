@@ -195,7 +195,7 @@ class EventController extends ApiBaseController
             $response['msg'] = 'Thank You';
         }
         $response['link'] = Url::to([
-            'attendance/machine/display-all',
+            'attendance/machine/display-all'
         ], true);
         $response['record'] = Record::updateAttendance($model);
         if ($gate->isCafeteria() && \Yii::$app->hasModule('meal')) {
@@ -208,7 +208,7 @@ class EventController extends ApiBaseController
         }
 
         $response['event'] = $model;
-        $gate->notifyGate($response['msg']);
+        $gate->notifyGate($response['link']);
         return $response;
     }
 

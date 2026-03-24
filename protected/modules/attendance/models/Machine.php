@@ -435,7 +435,7 @@ class Machine extends \app\components\TActiveRecord
     public function notifyGate($msg = null)
     {
         $mqtt = Yii::$app->mqtt;
-        $mqtt->send($this->getEventId(), $msg ?? $this->getAbsoluteUrl('display'));
+        $mqtt->send($this->getEventId(), $msg?? $this->getAbsoluteUrl('display-all'));
     }
 
     public function isCafeteria()
