@@ -194,7 +194,7 @@ class EventController extends ApiBaseController
         if ($model->type_id == Event::TYPE_OUT) {
             $response['msg'] = 'Thank You';
         }
-        $response['link'] = Url::to([
+        $response['url'] = Url::to([
             'attendance/machine/display-all'
         ], true);
         $response['record'] = Record::updateAttendance($model);
@@ -208,7 +208,7 @@ class EventController extends ApiBaseController
         }
 
         $response['event'] = $model;
-        $gate->notifyGate($response['link']);
+        $gate->notifyGate($response);
         return $response;
     }
 
