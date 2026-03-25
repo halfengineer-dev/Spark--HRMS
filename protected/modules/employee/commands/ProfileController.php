@@ -303,6 +303,11 @@ class ProfileController extends TConsoleController
             self::log($user->id . ':User: ' . $user);
             $absent = [];
             $records = $user->getAttendanceRecordsUser()
+            ->andWhere([
+                '<',
+                'day',
+                date('Y-m-d')
+            ])
                 ->orderBy('day DESC')
                 ->limit($days);
 
