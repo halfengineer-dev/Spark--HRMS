@@ -435,7 +435,7 @@ class Machine extends \app\components\TActiveRecord
     public function notifyGate($msg = null)
     {
         $mqtt = Yii::$app->mqtt;
-        $mqtt->send($this->getEventId(), $msg ?? Json::encode([
+        $mqtt->send($this->getEventId(), Json::encode($msg ?? [
             'url' => $this->getAbsoluteUrl('display-all')
         ]));
     }
