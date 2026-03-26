@@ -1182,12 +1182,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'app\components\validators\TPasswordValidator'
             ],
 
-            [
-                [
-                    'full_name'
-                ],
-                'app\components\validators\TNameValidator'
-            ],
+            // [
+            //     [
+            //         'full_name'
+            //     ],
+            //     'app\components\validators\TNameValidator'
+            // ],
             [
                 'email',
                 'email'

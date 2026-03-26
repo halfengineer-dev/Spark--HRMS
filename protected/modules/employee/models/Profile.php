@@ -471,12 +471,12 @@ class Profile extends \app\components\TActiveRecord
                 ],
                 'trim'
             ],
-            [
-                [
-                    'full_name'
-                ],
-                'app\components\validators\TNameValidator'
-            ],
+            // [
+            //     [
+            //         'full_name'
+            //     ],
+            //     'app\components\validators\TNameValidator'
+            // ],
             [
                 [
                     'gender_type_id'
