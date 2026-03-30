@@ -189,9 +189,12 @@ class RequestController extends TController
         $model->state_id = Request::STATE_PENDING;
 
         if (! is_numeric($id)) {
-            $profile = Profile::findOne([
-                'created_by_id' => Yii::$app->user->id
-            ]);
+            $profile = Profile::findOne(Yii::$app->user->id);
+            if ($profile === null) {
+                $profile = Profile::findOne([
+                    'created_by_id' => Yii::$app->user->id
+                ]);
+            }
         } else {
             $profile = Profile::findOne($id);
         }
