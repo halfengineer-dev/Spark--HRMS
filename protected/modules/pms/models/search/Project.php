@@ -129,7 +129,8 @@ class Project extends ProjectModel
             't.is_lock' => $this->is_lock,
             't.old_project_id' => $this->old_project_id,
             't.state_id' => $this->state_id,
-            't.progress_id' => $this->progress_id
+            't.progress_id' => $this->progress_id,
+            't.company_id' => $this->company_id
         ]);
 
         $query->andFilterWhere([
