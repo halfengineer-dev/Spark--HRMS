@@ -580,9 +580,8 @@ class Milestone extends \app\components\TActiveRecord
                         $this->addError('title', 'You cannot mark the milestone completed as there is Assigned/In-progress tasks there');
                         return false;
                     }
-                    if (! User::isAdmin() && $this->getInvoices()->count() == 0) {
+                    if (! User::isAdmin() && $this->project->track_budget && $this->getInvoices()->count() == 0) {
                         $this->addError('title', 'You cannot mark the milestone completed unless payment is made.');
-
                         return false;
                     }
                 case self::STATE_INCOMPLETE:
