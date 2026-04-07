@@ -14,7 +14,6 @@
  .  ██║   ██║   ██║ ██╔██╗ ╚════██║██║
  .  ██║   ╚██████╔╝██╔╝ ██╗███████║███████╗
  .  ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝
-
  */
 namespace app\modules\finance\controllers;
 
@@ -41,7 +40,7 @@ class ForexController extends TController
     {
         return [
             'access' => [
-                'class' => AccessControl::class,
+                'class' => AccessControl::class ,
                 'ruleConfig' => [
                     'class' => AccessRule::class
                 ],
@@ -53,8 +52,8 @@ class ForexController extends TController
                         ],
                         'allow' => true,
                         'matchCallback' => function () {
-                            return User::isAdmin();
-                        }
+                    return User::isAdmin();
+                }
                     ],
                     [
                         'actions' => [
@@ -113,17 +112,17 @@ class ForexController extends TController
      *
      * @return mixed
      */
-    public function actionAdd(/* $id*/)
+    public function actionAdd( /* $id*/)
     {
         $model = new Forex();
         $model->loadDefaultValues();
-        $model->state_id = Forex::STATE_ACTIVE;
+        $model->state_id = Forex::STATE_INACTIVE;
         if (Yii::$app->user->getCompany() != 0) {
             $model->company_id = Yii::$app->user->getCompany();
         }
         $model->checkRelatedData([
-            'company_id' => Company::class,
-            'created_by_id' => User::class,
+            'company_id' => Company::class ,
+            'created_by_id' => User::class ,
             'currency_id' => Currency::class
         ]);
         $post = \yii::$app->request->post();
@@ -178,7 +177,7 @@ class ForexController extends TController
 
         $model = new Forex();
         $model->loadDefaultValues();
-        $model->state_id = Forex::STATE_ACTIVE;
+        $model->state_id = Forex::STATE_INACTIVE;
 
         // $model->id = $old->id;
         $model->title = $old->title;
@@ -264,11 +263,12 @@ class ForexController extends TController
     {
         if (($model = Forex::findOne($id)) !== null) {
 
-            if ($accessCheck && ! ($model->isAllowed()))
+            if ($accessCheck && !($model->isAllowed()))
                 throw new HttpException(403, Yii::t('app', 'You are not allowed to access this page.'));
 
             return $model;
-        } else {
+        }
+        else {
             throw new NotFoundHttpException('The requested page does not exist.');
         }
     }
@@ -277,8 +277,7 @@ class ForexController extends TController
     {
         switch (\Yii::$app->controller->action->id) {
 
-            case 'add':
-                {
+            case 'add': {
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -289,8 +288,7 @@ class ForexController extends TController
                     ];
                 }
                 break;
-            case 'index':
-                {
+            case 'index': {
                     $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
@@ -312,8 +310,7 @@ class ForexController extends TController
                     ];
                 }
                 break;
-            case 'update':
-                {
+            case 'update': {
                     $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'add'),
@@ -334,8 +331,7 @@ class ForexController extends TController
                 break;
 
             default:
-            case 'view':
-                {
+            case 'view': {
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),

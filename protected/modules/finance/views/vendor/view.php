@@ -42,6 +42,7 @@ $this->params['breadcrumbs'][] = (string) $model;
             'full_name',
                 'contact_no:clickToCall',
                 'email:email',
+                'gst_number',
             /*'description:html',*/
             'bank_account',
                 'bank_ifsc',

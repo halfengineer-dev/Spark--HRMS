@@ -282,6 +282,7 @@ CREATE TABLE `tbl_finance_vendor` (
   `full_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `contact_no` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
   `email` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `gst_number` varchar(15) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `description` text COLLATE utf8mb4_unicode_ci,
   `bank_account` varchar(32) DEFAULT NULL,
   `bank_ifsc` varchar(16) DEFAULT NULL,

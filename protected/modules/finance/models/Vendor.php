@@ -25,6 +25,7 @@ use app\modules\calling\models\Log;
  * @property string $contact_no
  * @property string $email
  * @property string $description
+ * @property string $gst_number
  * @property string $bank_account
  * @property string $bank_ifsc
  * @property string $bank_name
@@ -177,6 +178,7 @@ class Vendor extends \app\components\TActiveRecord
                 [
                     'title',
                     'full_name',
+                    'gst_number',
                     'email'
                 ],
                 'string',
@@ -203,6 +205,12 @@ class Vendor extends \app\components\TActiveRecord
                 ],
                 'string',
                 'max' => 16
+            ],
+            [
+                [
+                    'gst_number'
+                ],
+                'app\components\validators\TGStinValidator'
             ],
             [
                 [
@@ -234,7 +242,8 @@ class Vendor extends \app\components\TActiveRecord
                     'contact_no',
                     'bank_account',
                     'bank_name',
-                    'bank_ifsc'
+                    'bank_ifsc',
+                    'gst_number'
                 ],
                 'trim'
             ],
@@ -287,6 +296,7 @@ class Vendor extends \app\components\TActiveRecord
             'full_name' => Yii::t('app', 'Full Name'),
             'contact_no' => Yii::t('app', 'Contact No'),
             'email' => Yii::t('app', 'Email'),
+            'gst_number' => Yii::t('app', 'GST Number'),
             'description' => Yii::t('app', 'Description'),
             'bank_account' => Yii::t('app', 'Bank Account'),
             'bank_ifsc' => Yii::t('app', 'Bank IFSC'),
@@ -409,6 +419,7 @@ class Vendor extends \app\components\TActiveRecord
         $json['full_name'] = $this->full_name;
         $json['contact_no'] = $this->contact_no;
         $json['email'] = $this->email;
+        $json['gst_number'] = $this->gst_number;
         $json['description'] = $this->description;
         $json['bank_account'] = $this->bank_account;
         $json['bank_ifsc'] = $this->bank_ifsc;
