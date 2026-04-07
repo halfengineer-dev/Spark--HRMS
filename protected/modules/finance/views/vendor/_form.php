@@ -47,6 +47,7 @@ echo $form->errorSummary($model);
       
                      </div>
 	<div class="col-md-4">
+                      <?php echo $form->field($model, 'gst_number')->textInput(['maxlength' => 15])  ?>
                       <?php echo $form->field($model, 'bank_account')->textInput(['maxlength' => 32])  ?>
                       <?php echo $form->field($model, 'bank_ifsc')->textInput(['maxlength' => 16])  ?>
                       <?php if(User::isAdmin()){?>     
