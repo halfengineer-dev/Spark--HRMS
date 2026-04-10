@@ -551,8 +551,10 @@ class LeaveRequestController extends TController
             if ($model->save()) {
                 $model->updateHistory("Leave request cancelled");
             }
+        } else {
+            \Yii::$app->session->setFlash('error', 'Approved leave Cannot be updated');
         }
-        \Yii::$app->session->setFlash('error', 'Approved leave Cannot be updated');
+
         return $this->redirect($model->getUrl());
     }
 

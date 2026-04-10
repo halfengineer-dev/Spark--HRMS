@@ -157,11 +157,11 @@ class LeaveRequest extends \app\components\TActiveRecord
         return [
             self::STATE_PENDING => [
                 self::STATE_APPROVED,
-                self::STATE_REJECTED
-                // self::STATE_CANCELLED
+                self::STATE_REJECTED,
+                self::STATE_CANCELLED
             ],
             self::STATE_APPROVED => [ // self::STATE_REJECTED,
-                                       // self::STATE_CANCELLED
+                // self::STATE_CANCELLED
             ],
             self::STATE_REJECTED => [
                 self::STATE_APPROVED
@@ -173,7 +173,7 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function isEditAllowed()
     {
-        if (($this->state_id == self::STATE_APPROVED) && ! User::isAdmin()) {
+        if (($this->state_id == self::STATE_APPROVED) && !User::isAdmin()) {
             return false;
         }
         return $this->isAllowed();
@@ -188,7 +188,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } else {}
+        }
         return parent::beforeValidate();
     }
 
@@ -354,20 +354,20 @@ class LeaveRequest extends \app\components\TActiveRecord
         $leaves = self::find()->alias('l')
             ->joinWith('createdBy as u')
             ->where([
-            '>=',
-            'start_date',
-            date('Y-m-d')
-        ])
+                '>=',
+                'start_date',
+                date('Y-m-d')
+            ])
             ->andWhere([
-            'in',
-            'u.type_id',
-            $this->createdBy->type_id
-        ])
+                'in',
+                'u.type_id',
+                $this->createdBy->type_id
+            ])
             ->andWhere([
-            'not in',
-            'l.id',
-            $this->id
-        ]);
+                'not in',
+                'l.id',
+                $this->id
+            ]);
 
         return $leaves;
     }
@@ -380,13 +380,13 @@ class LeaveRequest extends \app\components\TActiveRecord
             'created_by_id' => $this->created_by_id
         ])
             ->andWhere([
-            'in',
-            'state_id',
-            [
-                LeaveRequest::STATE_PENDING,
-                LeaveRequest::STATE_APPROVED
-            ]
-        ])
+                'in',
+                'state_id',
+                [
+                    LeaveRequest::STATE_PENDING,
+                    LeaveRequest::STATE_APPROVED
+                ]
+            ])
             ->all();
 
         if ($leaves != null) {
@@ -402,7 +402,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             }
         }
 
-        if (! empty($ids)) {
+        if (!empty($ids)) {
             $ids = array_unique($ids);
         }
         return self::find()->andWhere([
@@ -420,7 +420,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         if ($month !== null) {
             $limitmonth = $month;
         }
-        for ($i = 1; $i < $limitmonth; $i ++) {
+        for ($i = 1; $i < $limitmonth; $i++) {
             $months[] = date("m", strtotime(" -$i month"));
         }
 
@@ -428,13 +428,13 @@ class LeaveRequest extends \app\components\TActiveRecord
             'created_by_id' => $this->created_by_id
         ])
             ->andWhere([
-            'in',
-            'state_id',
-            [
-                LeaveRequest::STATE_PENDING,
-                LeaveRequest::STATE_APPROVED
-            ]
-        ])
+                'in',
+                'state_id',
+                [
+                    LeaveRequest::STATE_PENDING,
+                    LeaveRequest::STATE_APPROVED
+                ]
+            ])
             ->all();
 
         if ($leaves != null) {
@@ -449,7 +449,7 @@ class LeaveRequest extends \app\components\TActiveRecord
             }
         }
 
-        if (! empty($ids)) {
+        if (!empty($ids)) {
             $ids = array_unique($ids);
         }
 
@@ -477,13 +477,13 @@ class LeaveRequest extends \app\components\TActiveRecord
             $date
         ])
             ->andWhere([
-            'in',
-            'state_id',
-            $state
-        ])
+                'in',
+                'state_id',
+                $state
+            ])
             ->andWhere([
-            'user_id' => $this->created_by_id
-        ]);
+                'user_id' => $this->created_by_id
+            ]);
     }
 
     public function getEmailsIn()
@@ -494,10 +494,10 @@ class LeaveRequest extends \app\components\TActiveRecord
             'from',
             $this->createdBy->profile->private_email
         ])->andWhere([
-            'in',
-            'DATE(created_on)',
-            $dates
-        ]);
+                    'in',
+                    'DATE(created_on)',
+                    $dates
+                ]);
     }
 
     public function getSixMonthsAttendance()
@@ -520,18 +520,18 @@ class LeaveRequest extends \app\components\TActiveRecord
             $date
         ])
             ->andWhere([
-            'in',
-            'state_id',
-            $state
-        ])
+                'in',
+                'state_id',
+                $state
+            ])
             ->andWhere([
-            'user_id' => $this->created_by_id
-        ]);
+                'user_id' => $this->created_by_id
+            ]);
     }
 
     public function beforeDelete()
     {
-        if (! parent::beforeDelete()) {
+        if (!parent::beforeDelete()) {
             return false;
         }
         // TODO : start here
@@ -540,7 +540,7 @@ class LeaveRequest extends \app\components\TActiveRecord
 
     public function beforeSave($insert)
     {
-        if (! parent::beforeSave($insert)) {
+        if (!parent::beforeSave($insert)) {
             return false;
         }
 
@@ -549,7 +549,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         }
 
         $start_date = explode(',', $this->start_date);
-        if (strtotime($start_date[0]) < strtotime(date('Y-m-d')) && ! User::isAdmin()) {
+        if (strtotime($start_date[0]) < strtotime(date('Y-m-d')) && !User::isAdmin()) {
             \Yii::$app->session->setFlash('info', 'You are not allowed to update leave after date is passed.');
             return false;
         }
@@ -559,7 +559,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         if ($old_state != $this->state_id) {
             switch ($this->state_id) {
                 case self::STATE_PENDING:
-                    if (! (User::isAdmin() || User::hasDepartment('HR'))) {
+                    if (!(User::isAdmin() || User::hasDepartment('HR'))) {
                         return false;
                     }
                     break;
@@ -571,12 +571,12 @@ class LeaveRequest extends \app\components\TActiveRecord
                     if ($this->createdBy->isSelf()) {
                         return false;
                     }
-                    if (! (User::isAdmin() || User::hasDepartment('HR'))) {
+                    if (!(User::isAdmin() || User::hasDepartment('HR'))) {
                         return false;
                     }
                     break;
                 case self::STATE_REJECTED:
-                    if (! (User::isAdmin() || User::hasDepartment('HR'))) {
+                    if (!(User::isAdmin() || User::hasDepartment('HR'))) {
                         return false;
                     }
                     break;
@@ -600,24 +600,21 @@ class LeaveRequest extends \app\components\TActiveRecord
                     $view = "@app/modules/attendance/template/leave-request.php";
                     $subject = "Leave Requested : " . $this->start_date;
                     break;
-                case self::STATE_APPROVED:
-                    {
-                        $to = $this->createdBy->email;
-                        $from = \Yii::$app->user->identity->email;
-                        $subject = "Leave Approved: " . $this->start_date;
-                    }
+                case self::STATE_APPROVED: {
+                    $to = $this->createdBy->email;
+                    $from = \Yii::$app->user->identity->email;
+                    $subject = "Leave Approved: " . $this->start_date;
+                }
                     break;
 
-                case self::STATE_REJECTED:
-                    {
+                case self::STATE_REJECTED: {
 
-                        $subject = "Leave Rejected : " . $this->start_date;
-                    }
+                    $subject = "Leave Rejected : " . $this->start_date;
+                }
                     break;
-                case self::STATE_CANCELLED:
-                    {
-                        $subject = "Leave Cancelled : " . $this->start_date;
-                    }
+                case self::STATE_CANCELLED: {
+                    $subject = "Leave Cancelled : " . $this->start_date;
+                }
                     break;
             }
 
@@ -675,7 +672,7 @@ class LeaveRequest extends \app\components\TActiveRecord
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
 
             $model->start_date = $faker->text;
@@ -727,10 +724,10 @@ class LeaveRequest extends \app\components\TActiveRecord
             'state_id' => LeaveRequest::STATE_APPROVED
         ])
             ->andWhere([
-            'like',
-            'start_date',
-            $date
-        ])
+                'like',
+                'start_date',
+                $date
+            ])
             ->count();
     }
 
@@ -738,7 +735,7 @@ class LeaveRequest extends \app\components\TActiveRecord
     {
         $leave = new LeaveRequest();
         $leave = LeaveRequest::findActive(LeaveRequest::STATE_PENDING);
-        if (! User::isAdmin() && ! User::hasRankGreaterThan('1000')) {
+        if (!User::isAdmin() && !User::hasRankGreaterThan('1000')) {
             $leave->andWhere([
                 'created_by_id' => \Yii::$app->user->id
             ]);
@@ -767,11 +764,11 @@ class LeaveRequest extends \app\components\TActiveRecord
             ]);
         }
 
-        if (! User::isAdmin() && ! (\Yii::$app->user->identity->department->title == "HR"))
+        if (!User::isAdmin() && !(\Yii::$app->user->identity->department->title == "HR"))
             $leaves->andWhere([
                 'created_by_id' => \Yii::$app->user->id
             ]);
-        if (! empty($leaves)) {
+        if (!empty($leaves)) {
             foreach ($leaves->each() as $leave) {
                 $future_ids[] = $leave->id;
             }
@@ -786,7 +783,7 @@ class LeaveRequest extends \app\components\TActiveRecord
         $query->andWhere([
             'state_id' => self::STATE_PENDING
         ]);
-        if (! User::isAdmin() && ! (\Yii::$app->user->identity->department->title == "HR"))
+        if (!User::isAdmin() && !(\Yii::$app->user->identity->department->title == "HR"))
             $query->andWhere([
                 'created_by_id' => \Yii::$app->user->id
             ]);
@@ -815,14 +812,14 @@ class LeaveRequest extends \app\components\TActiveRecord
         foreach ($dates as $key => $value) {
 
             $leave = self::find()->where([
-                'created_by_id' => \Yii::$app->user->id
+                'created_by_id' => $this->created_by_id
             ])->andWhere([
-                '!=',
-                'state_id',
-                self::STATE_CANCELLED
-            ]);
+                        '!=',
+                        'state_id',
+                        self::STATE_CANCELLED
+                    ]);
 
-            if (! $this->isNewRecord) {
+            if (!$this->isNewRecord) {
                 $leave->andWhere([
                     '!=',
                     'id',
@@ -834,9 +831,8 @@ class LeaveRequest extends \app\components\TActiveRecord
             $leave->andWhere($expression);
             $past_leaves_dates = $leave->all();
             if ($past_leaves_dates != null) {
-
-                $this->addError($attribute, $this->getAttributeLabel($value . "Leave applied for past dates"));
-                $valid = true;
+                $this->addError($attribute, $value . " Leave already applied for this date.");
+                $valid = false;
             }
             if ($count > 1) {
                 if ($this->is_halfday == 1 || $this->is_shortleave == 1) {
@@ -863,6 +859,9 @@ class LeaveRequest extends \app\components\TActiveRecord
         if (is_null($user_id)) {
             $user_id = \Yii::$app->user->identity->id;
         }
+        if ($user_id instanceof LeaveRequest) {
+            $user_id = $user_id->created_by_id;
+        }
         $leaves = 0;
         $date = date('Y-m-d');
         // finds latest payroll attendance record
@@ -887,11 +886,11 @@ class LeaveRequest extends \app\components\TActiveRecord
         $query = Record::find()->where([
             'user_id' => $user_id
         ])->andWhere([
-            'between',
-            'day',
-            $date,
-            date('Y-m-d')
-        ]);
+                    'between',
+                    'day',
+                    $date,
+                    date('Y-m-d')
+                ]);
 
         $query2 = clone $query;
         $full_day = $query->andWhere([
