@@ -186,7 +186,7 @@ class ClientStatusController extends TController
             return TActiveForm::validate($model);
         }
         if ($model->load($post) && $model->save()) {
-            return $this->goBack($model->getUrl());
+            return $this->redirect($model->project->getUrl());
         }
         $this->updateMenuItems($model);
         return $this->render('update', [
