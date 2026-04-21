@@ -23,6 +23,7 @@ use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\web\Application;
+use app\modules\payroll\models\Attendance;
 
 /**
  * This is the model class for table "tbl_attendance_record".
@@ -2052,7 +2053,7 @@ class Record extends \app\components\TActiveRecord
                 'in',
                 'state_id',
                 [
-                    self::STATE_EPH,
+                   // self::STATE_EPH,
                     self::STATE_HALFDAY,
                     self::STATE_UNAPPROVED_HD
                 ]
@@ -2064,12 +2065,38 @@ class Record extends \app\components\TActiveRecord
                 [
                     self::STATE_ABSENT,
                     self::STATE_LEAVE,
-                    self::STATE_EPH,
+                   // self::STATE_EPH,
                     self::STATE_HALFDAY,
                     self::STATE_UNAPPROVED_HD
                 ]
             ]);
         }
         return $records->count();
+    }
+    
+    /**
+     * Custom function to handle leave balance logic without changing the core function
+     */
+    public static function getLiveCalculatedBalance($user_id = null)
+    {
+        $lastMonthRecord = Attendance::find()->where([
+            'employee_id' => $user_id
+        ])
+        ->andWhere([
+            '<',
+            'month',
+            Yii::$app->request->get('y')
+        ])
+        ->orderBy([
+            'month' => SORT_DESC
+        ])
+        ->one();
+        $finalBalance = 1; // currenct month addition
+        
+        if ($lastMonthRecord) {
+            $finalBalance += $lastMonthRecord->leave_balance; // pending from last leave balance
+        }
+        
+        return ($finalBalance > 0) ? $finalBalance : 0;
     }
 }
