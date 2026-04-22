@@ -3,617 +3,467 @@ use app\modules\company\models\Bank;
 use app\modules\pms\models\Payment;
 use yii\helpers\Html;
 use app\modules\pms\models\Invoice;
-?>
-<html>
 
-<head>
-<title>pdf</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+/* @var $model app\modules\pms\models\Invoice */
+/* @var $payment app\modules\pms\models\Payment */
 
-</head>
-
-<body style="background: #fff; color: #202020;">
-   <?php
-$contact = ($model->company && $model->company->activeContact) ? $model->company->activeContact : '';
 $entity = ($model->company && $model->company->activeEntity) ? $model->company->activeEntity : '';
 $client = $model->client;
+
 ?>
+<!DOCTYPE html>
+<html lang="en">
 
-	<!-- first pdf -->
-	<div style="background: transparent; overflow-x: auto;">
+<head>
+<meta charset="UTF-8">
+<title>Tax Invoice - <?= $model->code ?></title>
+<style>
+@import
+	url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap')
+	;
 
-		<table width="100%" cellpadding="0" cellspacing="0"
-			style="margin: 30px auto; max-width: 100%; background: transparent; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 40px 64px 20px; table-layout: fixed;">
+.items-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 30px;
+	border: 1px solid #ddd;
+}
+
+.items-table td {
+	padding: 15px;
+	border: 1px solid #ddd;
+	font-size: 14px;
+	vertical-align: top;
+	word-wrap: break-word;
+	white-space: normal;
+}
+
+.items-table th, .address-table th, .invoice-details-table th {
+	background: rgb(13, 110, 253);
+	color: #fff;
+	text-align: left;
+	padding: 12px 15px;
+	font-size: 13px;
+	text-transform: uppercase;
+	font-weight: bold;
+	border: 1px solid rgb(13, 110, 253);
+}
+
+.items-table th.text-right {
+	text-align: right;
+}
+
+.item-desc {
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+
+.item-sub-desc {
+	font-size: 12px;
+	color: #666;
+	white-space: normal;
+}
+
+.chunk-spacing {
+	padding-top: 80px !important;
+}
+
+.invoice-container {
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 10px 40px 40px 40px;
+	background: #fff;
+}
+
+.header {
+	margin-bottom: 40px;
+	border-bottom: 2px solid #f0f0f0;
+	padding-bottom: 20px;
+}
+
+.header-left {
+	width: 60%;
+}
+
+.header-right {
+	width: 40%;
+	text-align: right;
+}
+
+.tax-invoice-title {
+	font-size: 32px;
+	font-weight: 800;
+	color: rgb(13, 110, 253);
+	text-transform: uppercase;
+	margin: 0;
+	letter-spacing: 1px;
+}
+
+.logo {
+	max-width: 160px;
+	height: auto;
+}
+
+.address-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 30px;
+	border: 1px solid #ddd;
+}
+
+.address-table td {
+	padding: 15px;
+	border: 1px solid #ddd;
+	vertical-align: top;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.address-name {
+	font-size: 15px;
+	font-weight: 700;
+	color: rgb(13, 110, 253);
+	margin-bottom: 6px;
+	text-transform: uppercase;
+}
+
+.trn-label {
+	font-size: 12px;
+	font-weight: 500;
+	color: #333;
+	margin-top: 10px;
+	border-top: 1px solid #eee;
+	padding-top: 10px;
+}
+
+.invoice-details-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 30px;
+	border: 1px solid #ddd;
+}
+
+.invoice-details-table td {
+	padding: 10px 15px;
+	font-size: 14px;
+	border: 1px solid #ddd;
+	color: #1a1a1a;
+	font-weight: 600;
+}
+
+.totals-section {
+	width: 100%;
+	margin-top: 20px;
+}
+
+.totals-table {
+	width: 320px;
+	margin-left: auto;
+	border-collapse: collapse;
+}
+
+.totals-table td {
+	padding: 8px 15px;
+	font-size: 14px;
+	border: 1px solid #ddd;
+}
+
+.totals-label {
+	color: #666;
+	text-align: left;
+}
+
+.totals-value {
+	text-align: right;
+	font-weight: 600;
+}
+
+.payment-info {
+	background: #fdfdfd;
+	border: 1px solid #eee;
+	padding: 15px;
+	border-radius: 6px;
+	margin-top: 20px;
+}
+
+.payment-title {
+	font-size: 14px;
+	font-weight: 700;
+	color: rgb(13, 110, 253);
+	margin-bottom: 10px;
+	text-transform: uppercase;
+}
+
+.status-badge {
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.status-paid {
+	background: #e6f7ed;
+	color: #0d8a43;
+}
+
+.status-pending {
+	background: #fff4e6;
+	color: #b45d00;
+}
+</style>
+</head>
+
+<body>
+
+	<div class="invoice-container">
+		<!-- Header -->
+		<table width="100%" class="header" border="0" cellpadding="0"
+			cellspacing="0">
 			<tr>
-				<td align="center">
-					<table cellspacing="0" cellpadding="0" style="width: 100%;">
-						<!--- header start-->
-						<tr>
-							<td style="padding: 20px 0 0px;" colspan="4">
-								<table style="width: 100%; border-bottom: 1px solid #000;">
-									<tr>
-										<td colspan="2"
-											style="padding: 0 0 10px; width: 100%; text-align: left; margin: 0; font-size: 35px; font-weight: 800; color: #0083eb; text-transform: uppercase;">
-											<b>Invoice</b>
-										</td>
-										<td style="padding: 0 0 10px; width: 50%; text-align: right"
-											colspan="2"><img src="<?= $model->company->getImageUrl()?>"
-											alt="logo" style="width: 120px;"></td>
-
-
-									</tr>
-								</table>
-							</td>
-						</tr>
-						<!--- header end-->
-
-						<!--- body start-->
-
-						<tr>
-							<td style="width: 100%; padding: 7px 0;" colspan="4">
-								<table
-									style="width: 100%; border-spacing: 0; padding: 0 0 20px;">
-									<tr>
-										<td colspan="2" style="width: 60%;">
-											<table style="width: 100%" border-collapse="collapse">
-												<tr>
-													<td colspan="2"
-														style="text-align: left; text-transform: uppercase; color: #0083eb; padding: 5px 0;">
-														<h6 style="margin: 0; font-size: 18px;">To :</h6>
-													</td>
-												</tr>
-												<tr>
-													<td colspan="2" style="text-align: left; padding: 3px 0;">
-														<h5 style="font-size: 16px; margin: 0; color: #000;">
-                                    <?= $client->name; ?>
-														</h5>
-													</td>
-												</tr>
-												<tr>
-													<td colspan="2" style="text-align: left; padding: 3px 0;">
-														<p style="margin: 0; font-size: 14px; color: #000;">
-															<b> <?= $client->company_name; ?></b>
-														</p>
-													</td>
-												</tr>
-												<tr>
-													<td colspan="2"
-														style="text-align: left; padding: 3px 0; width: 30%">
-														<p style="margin: 0; font-size: 14px; color: #000;">
-															<?= $client->address; ?>
-														</p>
-													</td>
-												</tr>
-												<tr>
-													<td colspan="2"
-														style="margin: 0; font-size: 14px; color: #000; text-align: left; padding: 3px 0;">
-														<?php if (!empty($client && $client->registration_no)) { ?>
-															<b style="font-weight: 600;"> Registration No./CIN : </b>
-															<?= $client->registration_no ?><br>
-														<?php } ?>
-													</td>
-
-												</tr>
-
-												<tr>
-													<td colspan="2"
-														style="margin: 0; font-size: 14px; color: #000; text-align: left; padding: 3px 0;">
-														<?php if (!empty($client && $client->tax_no)) { ?>
-															<b style="font-weight: 600;">Tax No./GST : </b>
-															<?= $client->tax_no ?>
-														<?php } ?>
-													</td>
-												</tr>
-											</table>
-										</td>
-
-
-
-										<td style="text-align: right;" colspan="2"
-											style="width:40%; margin-left:auto; ">
-											<table border-collapse="collapse"
-												style="width: 100%; border-spacing: 0; margin-left: auto">
-												<tr>
-
-													<td colspan="4"
-														style="text-align: left; background: #d0e3f2; padding: 8px 10px; font-size: 14px; width: 280px;">
-														<table style="width: 100%;">
-															<tr>
-																<td align="left" style="width: 140px; font-size: 14px;">
-																	<p style="margin-bottom: 0;">Invoice no</p>
-																</td>
-																<td align="left" style="font-size: 14px;">
-																	: <?= $model->code ?>
-																	</td>
-															</tr>
-														</table>
-														<table style="width: 100%">
-															<tr>
-																<td align="left" style="width: 140px; font-size: 14px;">
-																	<p style="margin-bottom: 0;">Transaction No</p>
-																</td>
-																<td align="left" style="font-size: 14px;">
-																	: <?= $model->transaction ?>
-																	</td>
-															</tr>
-														</table>
-														<?php if ($model->gst) { ?>
-														<table style="width: 100%">
-															<tr>
-																<td align="left" style="width: 140px; font-size: 14px;">
-																	<p style="margin-bottom: 0;">GST</p>
-																</td>
-																<td align="left" style="font-size: 14px;">
-																	: <?= $model->gst ?>
-																	</td>
-															</tr>
-														</table>
-														<?php } ?>
-														<table style="width: 100%">
-															<tr>
-																<td align="left" style="width: 140px; font-size: 14px;">
-																	<p style="margin-bottom: 0;">Date</p>
-																</td>
-																<td align="left" style="font-size: 14px;">
-																	: <?= \Yii::$app->formatter->asDate($model->invoiced_on, 'medium'); ?>
-																	</td>
-															</tr>
-														</table>
-														<table style="width: 100%">
-															<tr>
-																<td align="left" style="width: 140px; font-size: 14px;">
-																	<p style="margin-bottom: 0;">Payment Status</p>
-																</td>
-																<td align="left" style="font-size: 14px;">
-																	: <?php if (!empty($model->paid_on)) { ?>
-																<b>Paid</b>
-															<?php } else { ?>
-																<b>Pending</b>
-															<?php } ?>
-																	</td>
-															</tr>
-														</table>
-													</td>
-												</tr>
-
-											</table>
-										</td>
-
-									</tr>
-
-								</table>
-							</td>
-
-						</tr>
-
-						<tr>
-							<td style="padding: 20px 0;" colspan="4">
-								<table
-									style="width: 100%; border-spacing: 0; border-collapse: collapse;">
-									<tr style="background: #0170c8">
-
-										<th
-											style="color: #fff; font-size: 14px; font-weight: 600; padding: 10px 15px; text-align: left; border: 1px solid #000; border-bottom: none">
-											<b> Item & Description</b>
-										</th>
-										<th
-											style="color: #fff; font-size: 14px; font-weight: 600; padding: 10px 15px; text-align: right; border: 1px solid #000; border-bottom: none">
-											<b> Amount</b>
-										</th>
-									</tr>
-									<tr>
-
-										<td
-											style="font-size: 14px; font-weight: 400; padding: 10px 15px; text-align: left; border: 1px solid #000;">
-											<p style="font-size: 14px;">
-												<?php echo $model->project ?>
-											</p> <small style="font-size: 14px;">
-												<?php echo $model->description ?>
-											</small>
-										</td>
-
-										<td
-											style="font-size: 14px; font-weight: 400; padding: 10px 15px; text-align: right; border: 1px solid #000;">
-											<?php echo $model->amountCurrency ?>
-										</td>
-									</tr>
-
-								</table>
-							</td>
-						</tr>
-
-
-						<tr>
-							<td style="padding: 20px 0;" colspan="6">
-								<table style="width: 100%; border-spacing: 0;">
-									<tr>
-										<td style="padding: 10px 0; width: 65%; text-align: center;"
-											colspan="3"></td>
-										<td
-											style="text-align: right; padding: 10px 15px; width: 35%; background: #d0e3f2;"
-											colspan="1">
-											<table style="width: 100%; border-spacing: 0;">
-												<tr>
-													<td style="text-align: left; padding: 4px;">
-														<p style="color: #000; margin: 0; font-size: 14px;">Sub
-															Total :</p>
-
-
-
-													</td>
-													<td style="text-align: right; padding: 4px;">
-														<p style="color: #000; margin: 0; font-size: 14px;">
-															<?php echo $model->amountCurrency ?>
-														</p>
-
-													</td>
-												</tr>
-												<?php if (isset($model->gst)) { ?>
-													<tr>
-													<td style="text-align: left; padding: 4px;">
-														<p style="color: #000; margin: 0; font-size: 14px;">GST(<?= $model->gst . '%' ?>) : </p>
-													</td>
-													<td style="text-align: right; padding: 4px;">
-														<p style="color: #000; margin: 0; font-size: 14px;">
-																<?php echo $model->getTaxAmount(); ?>
-															</p>
-													</td>
-												</tr>
-												<?php } ?>
-												<tr>
-													<td style="text-align: left; padding: 4px;">
-
-														<p
-															style="color: #000; margin: 0; font-size: 14px; font-weight: 600;">Grand
-															Total :</p>
-
-													</td>
-													<td style="text-align: right; padding: 4px;">
-
-														<p style="color: #000; margin: 0; font-size: 14px;">
-															<?php echo $model->getAmountWithTax(); ?>
-														</p>
-													</td>
-												</tr>
-
-												<tr style="background: #b6d2e9;">
-													<td style="text-align: left; padding: 10px;">
-														<p
-															style="color: #000; margin: 0; font-size: 16px; font-weight: 600;">
-															<?php if ($model->state_id == Invoice::STATE_PAID) { ?>
-															<b>Paid</b>
-															<?php } else { ?>
-															<b>Balance Due</b>
-															<?php } ?>
-														</p>
-
-													</td>
-													<td style="text-align: right; padding: 10px;">
-
-														<p
-															style="color: #000; margin: 0; font-size: 17px; font-weight: 600;">
-															<b>
-																<?php echo $model->getAmountWithTax(); ?></b>
-														</p>
-													</td>
-												</tr>
-											</table>
-										</td>
-									</tr>
-								</table>
-							</td>
-						</tr>
-
-
-						<tr>
-							<td style="padding: 20px 0;" colspan="4" width="100%">
-								<table style="width: 100%; border-spacing: 0;">
-									<tr>
-										<td
-											style="padding: 10px 0; width: 40%; text-align: left; font-size: 15px;"
-											colspan="2"><b style="color: #0170c8;">Terms and Conditions</b>
-											<p
-												style="font-size: 14px; word-break: break-all; display: block;">
-												<?php echo $payment->terms ?? '<ul><li>Invoice for IT services already provided hence refund is not possible.</li><li>All payments for software services are final and non-refundable.If you need to make any adjustments to your payment, please let us know within three (3) business days. We will process and settle the adjustment promptly.</li></ul>';?></p>
-										</td>
-
-									</tr>
-								</table>
-							</td>
-						</tr>
-
-
-						<!--- body end-->
-						<!-- footer start-->
-
-
-						<sethtmlpagefooter name="ToxslSignature" value="on"
-							show-this-page="1" />
-
-
-						<!-- footer end-->
-					</table>
+				<td class="header-left">
+					<h1 class="tax-invoice-title">Invoice</h1>
+					<div style="margin-top: 15px;">
+						<?php if (!empty($model->paid_on)) { ?>
+							<span class="status-badge status-paid">Paid</span>
+						<?php } else { ?>
+							<span class="status-badge status-pending">Pending</span>
+						<?php } ?>
+					</div>
 				</td>
+				<td class="header-right"><img
+					src="<?= $model->company->getImageUrl() ?>" class="logo" alt="logo"></td>
 			</tr>
 		</table>
-	</div>
 
-	<htmlpagefooter name="ToxslSignature">
-	<table width="100%" name='footer'
-		style="padding: 20px 35px 45px; margin-top: 40px;">
-
-
-		<tr>
-
-			<td
-				style='font-size: 13px; color: #000; text-align: left; padding: 0;'>
-
-				<b style="color: #0170c8;"><?php echo ($model->company && $model->company->legal_name) ? $model->company->legal_name : '' ?>
-						</b>
-
-
-			</td>
-
-		</tr>
-		<tr>
-			<td
-				style='font-size: 12px; color: #000; text-align: left; padding: 0;'>
-					
-						<?php echo ($model->company && $model->company->address) ? $model->company->address : '' ?>
-	
-					
-				</td>
-		</tr>
-
-
-
-		<tr>
-			<td
-				style='font-size: 12px; color: #000; text-align: left; padding: 0;'>
-					
+		<!-- Addresses -->
+		<table class="address-table">
+			<thead>
+				<tr>
+					<th width="50%">BILL FROM</th>
+					<th width="50%">BILL TO</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>
+						<div class="address-name">
+							<?php echo ($model->company && $model->company->legal_name) ? $model->company->legal_name : '' ?>
+						</div>
+						<div>
+							<?php echo ($model->company && $model->company->address) ? $model->company->address : '' ?>
+						</div>
 						<?php if (!empty($entity && $entity->registration_no)) { ?>
-							<b style="font-weight: 600;">Registration No./CIN : </b>
-							<?= $entity->registration_no ?><br>
+							<div class="trn-label">
+							<strong>Registration No./CIN:</strong> <?= $entity->registration_no ?>
+							</div>
+						<?php } else { ?>
+							<div class="trn-label">
+							<strong>Registration No./CIN:</strong> 
+						</div>
 						<?php } ?>
-					
-				</td>
-		</tr>
-		<tr>
-			<td
-				style='font-size: 12px; color: #000; text-align: left; padding: 0;'>
-				
 						<?php if (!empty($entity && $entity->gst)) { ?>
-							<b style="font-weight: 600;">Tax No./GST : </b>
-							<?= $entity->gst ?><br>
+							<div class="trn-label">
+							<strong>VAT/GST:</strong> <?= $entity->gst ?>
+							</div>
 						<?php } ?>
-				
-				</td>
-		</tr>
-	</table>
-	</htmlpagefooter>
-<?php if ( isset($payment) && $payment) { ?>
-	<!-- second pdf -->
-	<pagebreak>
-	<div
-		style="background: #fff; overflow-x: auto; table-layout: fixed;">
+					</td>
+					<td>
+						<div class="address-name"><?= $client->company_name ?: $client->name ?></div>
+						<div><?php echo($client->address); ?></div>
+						<?php if ($client->phone) { ?>
+							<div style="margin-top: 8px;">
+							<strong>Tel:</strong> <?= $client->phone ?>
+							</div>
+						<?php } ?>
+						<?php if (!empty($client && $client->registration_no)) { ?>
+							<div class="trn-label">
+							<strong>Registration No./CIN:</strong> <?= $client->registration_no ?>
+							</div>
+						<?php } ?>
+						<?php if (!empty($client && $client->tax_no)) { ?>
+							<div class="trn-label">
+							<strong>VAT/GST:</strong> <?= $client->tax_no ?>
+							</div>
+						<?php } ?>
+					</td>
+				</tr>
+			</tbody>
+		</table>
 
-		<table width="100%" cellpadding="0" cellspacing="0"
-			style="margin: 10px auto; max-width: 100%; background: #fff; box-shadow: 2px 2px 20px 4px rgba(0, 0, 0, 0.07); padding: 40px 50px 64px; table-layout: fixed;">
-			<tr>
-				<td align="center">
-					<table cellspacing="0" cellpadding="0" style="width: 100%;">
+		<!-- Invoice Details -->
+		<table class="invoice-details-table">
+			<thead>
+				<tr>
+					<th width="25%">Invoice no</th>
+					<th width="25%">Date</th>
+					<th width="25%">GST</th>
+					<th width="25%">Payment Status</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td><?= $model->code ?></td>
+					<td><?= \Yii::$app->formatter->asDate($model->invoiced_on, 'medium') ?></td>
+					<td><?= $model->transaction ?: 'N/A' ?></td>
+					<td>
+						<?php if (!empty($model->paid_on)) { ?>
+							Paid
+						<?php } else { ?>
+							Pending
+						<?php } ?>
+					</td>
+				</tr>
+			</tbody>
+		</table>
 
-						<!--- header start-->
-						<tr>
-							<td style="padding: 0;" colspan="4">
-								<table style="width: 100%;" cellpadding="0" cellspacing="0">
-									<tr>
-										<td colspan="1" width="50%"></td>
-										<td style="padding: 0 0 10px; width: 50%; text-align: right"
-											colspan="3"><img src="<?= $model->company->getImageUrl()?>"
-											alt="logo" style="width: 120px;"></td>
-									</tr>
-								</table>
-							</td>
-						</tr>
-						<!--- header end-->
+		<!-- Items Table -->
+		<table class="items-table">
+			<thead>
+				<tr>
+					<th width="60%">Item & Description</th>
+					<th class="text-right" width="20%">Amount</th>
+					<th class="text-right" width="20%">Total</th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php
+    $description = $model->description;
+    $chunks = preg_split('/(.{1,700})(\s|$)/s', $description, - 1, PREG_SPLIT_DELIM_CAPTURE);
+    $chunks = array_filter($chunks);
+    $first = true;
+    ?>
 
-						<!--- body start-->
-						        <?php  if($model->withdrawals) { ?>
-						<tr>
-							<td style="padding: 0 0 10px;" colspan="4">
-								<table
-									style="width: 100%; border-spacing: 0; border: 1px solid #000;"
-									cellspacing="0" cellpadding="0">
+				<?php foreach ($chunks as $index => $chunk) { ?>
+					<tr>
+					<td class="<?= !$first ? 'chunk-spacing' : '' ?>">
 
-									<tr>
+							<?php if ($first) { ?>
+								<div class="item-desc"><?= $model->project ?></div>
+							<?php } ?>
 
-										<td
-											style="background: #0170c8; color: #fff; font-size: 18px; font-weight: 400; padding: 10px 15px; text-align: left;">
-											<b>Payment Link</b>
-										</td>
-									</tr>
-									<tr>
-										<td
-											style="padding: 30px 15px; text-align: left; border: 1px solid #fff;">
-                                    <?php
-        foreach ($model->pendingWithdrawals as $withdrawls) {
-            ?>
-                                       <p
-												style="color: #888888; margin: 0; margin-top: 5px; margin-bottom: 0;">
-                                          <?= Html::a($withdrawls->payment_link, $withdrawls->payment_link); ?>
-                                       </p>
+							<div class="item-sub-desc">
+								<?= nl2br(trim($chunk)) ?>
+							</div>
+					</td>
 
-                                       <?php
-        }
-        ?>
-        				</td>
-									</tr>
+					<td class="text-right">
+							<?= $first ? $model->amountCurrency : '' ?>
+						</td>
 
+					<td class="text-right">
+							<?= $first ? $model->amountCurrency : '' ?>
+						</td>
+				</tr>
+					<?php
 
-
-								</table>
-							</td>
-						</tr>
-       <?php
+$first = false;
     }
     ?>
-						<tr>
-							<td style="padding: 0px 0;" colspan="4">
-								<table
-									style="width: 100%; border-spacing: 0; border: 1px solid #000;"
-									cellspacing="0" cellpadding="0">
-									<tr>
-
-										<th
-											style="background: #0170c8; border: 0; color: #fff; font-size: 18px; font-weight: 400; padding: 10px 15px; text-align: left;">
-											<b>Payment Options</b>
-										</th>
-
-									</tr>
-									<tr>
-										<td style="height: 10px;"></td>
-									</tr>
-                                    <?php
-    foreach ($payment->transaction_type_id as $key => $value) {
-        if ($value == Payment::TYPE_ONLINE_UPWORK) {
-            ?>
-                <?php if($entity) {?>
-                              <tr>
-
-										<td style="border-bottom: 1px solid #000;">
-											<table style="width: 100%; border-spacing: 0;"
-												cellspacing="0" cellpadding="0">
-												<tr>
-													<td
-														style="font-size: 16px; font-weight: 300; padding: 10px; text-align: left; border: 1px solid #fff;">
-														<b> <?= $key +1?>. Online/Paypal</b>
-													</td>
-												</tr>
-												<tr>
-													<td style="padding: 10px; text-align: center;">
-                                       
-                                     <?php
-
-                $link = $model->getAbsoluteUrl('pay');
-                $link1 = $entity->website . '/paypal/transaction/add?a=' . $model->amount . '&c=' . $model->currency . '&d=' . $model . '';
-                ?>
-				 <?php echo '<barcode code="' . $link1 . '" size="1.0" type="QR" error="M" class="barcode" />'; ?><br>
-														<br> <a href="<?= $link1 ?>"><?= $link?></a> 
-				<?php } ?>
-                                    </td>
-												</tr>
-											</table>
-										</td>
-									</tr>
-									<tr>
-										<td style="padding: 5px 0;"></td>
-									</tr>
-                              
-                              
-                              <?php
-        } else if ($value == Payment::TYPE_WIRETRANSFER) {
-            $banksQuery = $model->company->getBanks()->andWhere([
-                'state_id' => Bank::STATE_ACTIVE,
-                'type_id' => $model->currency_type_id
-            ]);
-            ?>
-                                 <tr>
-										<td style="border-top: 1px solid #000;">
-											<table style="width: 100%; border-spacing: 0;"
-												cellspacing="0" cellpadding="0">
-												<tr>
-													<td
-														style="font-size: 16px; font-weight: 300; padding: 10px 0 0; text-align: left; border: 1px solid #fff;">
-														<b> <?= $key +1  .'. '.$payment->getTransactionType($value)?></b>
-													</td>
-												</tr>
-
-												<tr>
-													<td
-														style="color: #888888; padding: 7px 10px 10px; font-size: 8px; text-align: left;">
-									    <?php
-
-            echo '<pre>';
-            foreach ($banksQuery->each() as $bank) {
-                echo $bank->getPaymentMethodData($bank, $value);
-            }
-            ?>
-   </td>
-												</tr>
-											</table>
-										</td>
-									</tr>
-                                 <?php
-        } else if ($value == Payment::TYPE_PAYPAL_PAYONEER) {
-            $banksQuery = $model->company->getBanks()->andWhere([
-                'state_id' => Bank::STATE_ACTIVE,
-                'type_id' => $model->currency_type_id
-            ]);
-            ?>
-			
-                                 <tr>
-										<td style="border-bottom: 1px solid #fff;">
-											<table style="width: 100%; border-spacing: 0;"
-												cellspacing="0" cellpadding="0">
-												<tr>
-													<td
-														style="font-size: 16px; font-weight: 300; padding: 10px; text-align: left; border: 1px solid #fff;">
-														<b> <?= $key +1  .'. '.$payment->getTransactionType($value)?></b>
-													</td>
-												</tr>
-												<tr>
-													
- <?php
-
-            if ($model->withdrawals) {
-                foreach ($model->withdrawals as $withdrawls) {
-                    ?>
-					<td
-														style="color: #888888; text-align: left; padding: 10px 15px; border-top: 1px solid #000; border-bottom: 1px solid #000;">
-														<p style="color: #888888;">
-                                          <?= Html::a($withdrawls->payment_link, $withdrawls->payment_link); ?>
-                                       </p>
-
-                                       <?php
-                }
-            }
-            ?>
-</td>
-												</tr>
-												<tr>
-													<td
-														style="color: #888888; padding: 10px; font-size: 8px; text-align: left;">
-									    <?php
-
-            echo '<pre>';
-            foreach ($banksQuery->each() as $bank) {
-                echo $bank->getPaymentMethodData($bank, $value);
-            }
-            ?>
-										
-   </td>
-												</tr>
-											</table>
-										</td>
-									</tr>
-									<tr>
-										<td style="padding: 5px 0;"></td>
-									</tr>
-                                 <?php }?>
-
-                <?php } ?>
-                             
-                           </table>
-							</td>
-						</tr>
-						<!-- footer end-->
-					</table>
-				</td>
-			</tr>
+			</tbody>
 		</table>
+
+		<!-- Totals -->
+		<div class="totals-section">
+			<table class="totals-table">
+				<tr>
+					<td class="totals-label">Sub Total :</td>
+					<td class="totals-value"><?php echo $model->amountCurrency ?></td>
+				</tr>
+				<?php if (isset($model->gst)) { ?>
+					<tr>
+					<td class="totals-label">GST(<?= $model->gst . '%' ?>) :</td>
+					<td class="totals-value"><?php echo $model->getTaxAmount(); ?></td>
+				</tr>
+				<?php } ?>
+				<tr>
+					<td class="totals-label">Grand Total :</td>
+					<td class="totals-value"><?php echo $model->getAmountWithTax(); ?></td>
+				</tr>
+				<tr>
+					<td class="totals-label" style="padding-top: 15px;">
+						<?php if ($model->state_id == Invoice::STATE_PAID) { ?>
+							<b>Paid</b>
+						<?php } else { ?>
+							<b>Balance Due</b>
+						<?php } ?>
+					</td>
+					<td class="totals-value"
+						style="padding-top: 15px; font-size: 16px;"><b><?php echo $model->getAmountWithTax(); ?></b>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<pagebreak> <!-- Payment & Terms -->
+		<div class="payment-info">
+			<div class="payment-title">Terms and Conditions</div>
+			<div style="font-size: 13px; color: #555;">
+					<?php echo $payment->terms ?? '<ul><li>Invoice for IT services already provided hence refund is not possible.</li><li>All payments for software services are final and non-refundable.If you need to make any adjustments to your payment, please let us know within three (3) business days. We will process and settle the adjustment promptly.</li></ul>'; ?>
+				</div>
+		</div>
+	
 	</div>
-	<?php }?>
+
+	<?php if (isset($payment) && $payment && !empty($payment->transaction_type_id)) { ?>
+		<pagebreak>
+	<div class="invoice-container">
+		<div class="header"
+			style="border-bottom: 2px solid rgb(13, 110, 253);">
+			<h1 class="tax-invoice-title" style="font-size: 24px;">Payment
+				Instructions</h1>
+		</div>
+
+				<?php if ($model->withdrawals) { ?>
+					<div class="payment-info" style="margin-bottom: 20px;">
+			<div class="payment-title">Payment Link</div>
+			<div style="padding: 10px;">
+							<?php foreach ($model->pendingWithdrawals as $withdrawls) { ?>
+								<p style="margin: 5px 0;">
+									<?= Html::a($withdrawls->payment_link, $withdrawls->payment_link); ?>
+								</p>
+							<?php } ?>
+						</div>
+		</div>
+				<?php } ?>
+
+				<?php foreach ($payment->transaction_type_id as $key => $value) { ?>
+					<div class="payment-info" style="margin-bottom: 20px;">
+			<div class="payment-title">
+							<?= ($key + 1) ?>. <?= $payment->getTransactionType($value) ?>
+						</div>
+
+						<?php if ($value == Payment::TYPE_ONLINE_UPWORK && $entity) { ?>
+							<div style="text-align: center; padding: 20px;">
+								<?php
+            $link = $model->getAbsoluteUrl('pay');
+            $link1 = $entity->website . '/paypal/transaction/add?a=' . $model->amount . '&c=' . $model->currency . '&d=' . $model . '';
+            ?>
+								<p>Scan to Pay</p>
+				<barcode code="<?= $link1 ?>" size="1.2" type="QR" error="M" />
+				<br> <br> <a href="<?= $link1 ?>"
+					style="color: rgb(13, 110, 253); text-decoration: none; font-weight: 600;"><?= $link ?></a>
+			</div>
+						<?php } elseif ($value == Payment::TYPE_WIRETRANSFER || $value == Payment::TYPE_PAYPAL_PAYONEER) { ?>
+							<div style="font-size: 14px; white-space: pre-wrap; color: #444;">
+								<?php
+            $banksQuery = $model->company->getBanks()->andWhere([
+                'state_id' => Bank::STATE_ACTIVE,
+                'type_id' => $model->currency_type_id
+            ]);
+            foreach ($banksQuery->each() as $bank) {
+                echo $bank->getPaymentMethodData($bank, $value) . "\n\n";
+            }
+            ?>
+							</div>
+						<?php } ?>
+					</div>
+				<?php } ?>
+			</div>
+		<?php } ?>
+
+
+
 
 
 </body>

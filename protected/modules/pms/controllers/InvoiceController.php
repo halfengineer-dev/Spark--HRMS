@@ -441,7 +441,7 @@ class InvoiceController extends TController
         $mpdf = new TPdfWriter([
             'margin_left' => 0,
             'margin_right' => 0,
-            'margin_top' => 0,
+            'margin_top' => 10,
             'margin_bottom' => 17,
             'margin_header' => 0,
             'margin_footer' => 0,
