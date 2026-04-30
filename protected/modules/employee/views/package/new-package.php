@@ -1,6 +1,7 @@
 <?php
 use app\modules\employee\models\Package;
 use app\models\User;
+use app\modules\payroll\models\SettingsForm;
 
 ?>
 <?php
@@ -91,17 +92,19 @@ echo \app\components\TDetailView::widget([
         'conveyance_allowance',
         'tds',
         'medical',
+
         [
             'attribute' => 'meal_benefits',
             'format' => 'raw',
-            'value' => isset($package->meal_benefits) ? $package->meal_benefits : 0
+            'value' => isset($package->meal_benefits) ? $package->meal_benefits : 0,
+            'visible' => (new SettingsForm())->enable_meal
         ],
         'loyalty_bonus',
         'insurance',
         'gratuity',
         'gross',
         'ctc',
-        'in_hand',
+        'inHand',
         'pf',
         'employer_pf',
         'esi',
@@ -155,7 +158,8 @@ echo \app\components\TDetailView::widget([
             [
                 'attribute' => 'meal_benefits',
                 'format' => 'raw',
-                'value' => isset($revised_package->meal_benefits) ? $revised_package->meal_benefits : 0
+                'value' => isset($revised_package->meal_benefits) ? $revised_package->meal_benefits : 0,
+                'visible' => (new SettingsForm())->enable_meal
             ],
             'loyalty_bonus',
 
@@ -163,12 +167,11 @@ echo \app\components\TDetailView::widget([
             'gratuity',
             'gross',
             'ctc',
-            'in_hand',
+            'inHand',
             'pf',
             'employer_pf',
             'esi',
             'employer_esi',
-
             'totalDeductions',
 
             'effective_from_date',

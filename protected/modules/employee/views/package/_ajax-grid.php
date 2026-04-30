@@ -30,8 +30,8 @@ if (! empty($menu))
 
             'id',
             'ctc',
-            //'basic',
-            'in_hand',
+            // 'basic',
+            'inHand',
             /* 'hra',*/
             /* 'others',*/
             /* 'conveyance_allowance',*/
@@ -65,7 +65,7 @@ if (! empty($menu))
                 'attribute' => 'designation_id',
                 'format' => 'raw',
                 'value' => function ($data) {
-                return $data->getDesignation();
+                    return $data->getDesignation();
                 }
             ],
             'effective_from_date:date',
