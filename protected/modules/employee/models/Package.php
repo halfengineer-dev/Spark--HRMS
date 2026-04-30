@@ -18,6 +18,7 @@ use app\models\User;
 use Yii;
 use yii\helpers\Html;
 use app\modules\review\models\Goal;
+use app\modules\payroll\models\SettingsForm;
 use yii\helpers\Url;
 
 /**
@@ -746,8 +747,21 @@ class Package extends \app\components\TActiveRecord
 
     public function getTotalDeductions()
     {
-        $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt + $this->meal_benefits;
-        return $this->total;
+        $payrollSettings = new SettingsForm();
+        if ($payrollSettings->enable_meal) {
+            return $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt + $this->meal_benefits;
+        } else {
+            return $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt;
+        }
+    }
+
+    public function getInHand()
+    {
+        $payrollSettings = new SettingsForm();
+        if ($payrollSettings->enable_meal) {
+            return $this->in_hand;
+        }
+        return $this->in_hand + $this->meal_benefits;
     }
 
     public function isAllowed()
@@ -846,7 +860,7 @@ class Package extends \app\components\TActiveRecord
     public function loadDefaultValues($skipIfSet = true)
     {
         parent::loadDefaultValues($skipIfSet);
-        $this->meal_benefits = 2000;
+        $this->meal_benefits = 0;
         $this->insurance = self::syncInsuranceAmount();
         $this->pt = 200;
         $this->state_id = Package::STATE_INACTIVE;
@@ -872,7 +886,14 @@ class Package extends \app\components\TActiveRecord
     {
         // $this->gross = $this->basic + $this->hra + $this->others + $this->medical + $this->conveyance_allowance + $this->meal_benefits;
         $this->ctc = $this->gross + $this->employer_pf + $this->employer_esi + $this->gratuity;
-        $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt + $this->meal_benefits;
+
+        $payrollSettings = new SettingsForm();
+        if ($payrollSettings->enable_meal) {
+            $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt + $this->meal_benefits;
+        } else {
+            $this->total = $this->pf + $this->esi + $this->loyalty_bonus + $this->tds + $this->insurance + $this->pt;
+        }
+
         $this->in_hand = $this->gross - $this->total;
     }
 
