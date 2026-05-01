@@ -284,18 +284,15 @@ body {
 			<tbody>
 				<tr>
 					<td>
-						<div class="address-name"><?= $client->company_name ?: $client->name ?></div>
+					<div> <strong><?= $client->name ?: $client->name ?></strong></div>
+						<div class="address-name"><?= $client->company_name ?: $client->company_name ?></div>
 						<div><?= nl2br($client->address); ?></div>
 						<?php if ($client->phone) { ?>
 							<div style="margin-top: 8px;">
 							<strong>Tel:</strong> <?= $client->phone ?>
 							</div>
 						<?php } ?>
-						<?php if (!empty($client && $client->registration_no)) { ?>
-							<div class="trn-label">
-							<strong>Registration No./CIN:</strong> <?= $client->registration_no ?>
-							</div>
-						<?php } ?>
+						
 						<?php if (!empty($client && $client->tax_no)) { ?>
 							<div class="trn-label">
 							<strong>VAT/GST:</strong> <?= $client->tax_no ?>
@@ -309,16 +306,6 @@ body {
 						<div>
 						<?php echo ($model->company && $model->company->address) ? $model->company->address : '' ?>
 						</div>
-						<?php if (!empty($model->company && $model->company->registration_no)) { ?>
-							<div class="trn-label">
-							<strong>Registration No./CIN:</strong> <?= $model->company->registration_no ?>
-							</div>
-						<?php } ?>
-						<?php if (!empty($model->company && $model->company->gst)) { ?>
-							<div class="trn-label">
-							<strong>VAT/GST:</strong> <?= $model->company->gst ?>
-							</div>
-						<?php } ?>
 					</td>
 				</tr>
 			</tbody>
