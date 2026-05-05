@@ -19,6 +19,7 @@ use Yii;
 use yii\helpers\Html;
 use app\modules\review\models\Goal;
 use app\modules\payroll\models\SettingsForm;
+use app\modules\employee\models\SettingsForm as EmployeeSettingsForm;
 use yii\helpers\Url;
 
 /**
@@ -869,7 +870,7 @@ class Package extends \app\components\TActiveRecord
 
     public static function syncInsuranceAmount()
     {
-        $moduleSettings = new SettingsForm();
+        $moduleSettings = new EmployeeSettingsForm();
 
         $m = $moduleSettings->insurance_cost_per_card;
         if ($m == 0) {
