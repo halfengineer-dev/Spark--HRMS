@@ -184,7 +184,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             self::STATE_DELETED => "Deleted"
         ];
     }
-
+    public static function getStateActionList()
+    {
+        return [
+            self::STATE_INACTIVE => "Set Inactive",
+            self::STATE_ACTIVE => "Set Active",
+            self::STATE_BANNED => "Ban",
+            self::STATE_DELETED => "Delete"
+        ];
+    }
     public function getState()
     {
         $list = self::getStateOptions();
@@ -193,7 +201,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
     public function getActionOptions()
     {
-        $states = self::getStateOptions();
+        $states = self::getStateActionList();
         $allowed_states = [];
         foreach (self::getStateWorkflow()[$this->state_id] as $id) {
             $allowed_states[$id] = $states[$id];
