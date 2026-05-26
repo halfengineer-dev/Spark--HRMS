@@ -564,7 +564,10 @@ class Currency extends \app\components\TActiveRecord
                 'SGD',
                 'EUR',
                 'INR',
-                'GBP'
+                'GBP',
+                'AED',
+                'CAD',
+                'SAR',
             ];
             foreach ($list as $name) {
                 $new_model = new Currency();
