@@ -312,7 +312,15 @@ class UserController extends TController
                 }
             }
         }
+        
         @ob_clean();
+        
+        // Set headers for caching
+        Yii::$app->response->headers->set('Pragma', 'public');
+        Yii::$app->response->headers->set('Cache-Control', 'public, max-age=3600');
+        Yii::$app->response->headers->set('Expires', gmdate('D, d M Y H:i:s', time() + 3600) . ' GMT');
+        
+        
         return Yii::$app->response->sendFile($file);
     }
 
