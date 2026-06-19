@@ -35,7 +35,8 @@ class SiteController extends TController
                             'privacy',
                             'terms',
                             'features',
-                            'captcha'
+                            'captcha',
+                            'logo'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -66,6 +67,10 @@ class SiteController extends TController
             ],
             'captcha' => [
                 'class' => 'yii\captcha\CaptchaAction'
+            ],
+            'logo' => [
+                'class' => 'app\components\actions\LogoAction',
+                'default' => '/img/logo.png'
             ]
         ];
     }

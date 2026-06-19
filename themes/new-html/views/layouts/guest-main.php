@@ -40,9 +40,7 @@ $this->beginPage()?>
 			<div class="container-fluid">
 				<div class="logo">
 					<a class="navbar-brand" href="<?=Url::home();?>"><img
-						src="<?php
-
-    echo $this->theme->getUrl('img/logo.png')?>"
+						src="<?php echo Url::to(['/site/logo']); ?>"
 						class="img-fluid" alt="logo"> </a>
 				</div>
 				<button class="navbar-toggler" type="button"
