@@ -230,7 +230,7 @@ class PostController extends TController
                     $new->poll_id = $id;
                     $new->user_id = $sessionId;
                     $new->save();
-                    if (! empty($announcementCategory && $user != null)) {
+                    if (! empty($announcementCategory) && $user != null) {
                         $postUser->user_id = $sessionId;
                         $postUser->announcement_id = $announcemnt->id;
                         $postUser->state_id = PostUser::STATE_ACTIVE;

@@ -293,7 +293,7 @@ body {
 							</div>
 						<?php } ?>
 						
-						<?php if (!empty($client && $client->tax_no)) { ?>
+						<?php if ($client && !empty($client->tax_no)) { ?>
 							<div class="trn-label">
 							<strong>VAT/GST:</strong> <?= $client->tax_no ?>
 							</div>

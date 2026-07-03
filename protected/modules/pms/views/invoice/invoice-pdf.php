@@ -254,7 +254,7 @@ $client = $model->client;
 						<div>
 							<?php echo ($model->company && $model->company->address) ? $model->company->address : '' ?>
 						</div>
-						<?php if (!empty($entity && $entity->registration_no)) { ?>
+						<?php if ($entity && !empty($entity->registration_no)) { ?>
 							<div class="trn-label">
 							<strong>Registration No./CIN:</strong> <?= $entity->registration_no ?>
 							</div>
@@ -263,7 +263,7 @@ $client = $model->client;
 							<strong>Registration No./CIN:</strong> 
 						</div>
 						<?php } ?>
-						<?php if (!empty($entity && $entity->gst)) { ?>
+						<?php if ($entity && !empty($entity->gst)) { ?>
 							<div class="trn-label">
 							<strong>VAT/GST:</strong> <?= $entity->gst ?>
 							</div>
@@ -277,12 +277,12 @@ $client = $model->client;
 							<strong>Tel:</strong> <?= $client->phone ?>
 							</div>
 						<?php } ?>
-						<?php if (!empty($client && $client->registration_no)) { ?>
+						<?php if ($client && !empty($client->registration_no)) { ?>
 							<div class="trn-label">
 							<strong>Registration No./CIN:</strong> <?= $client->registration_no ?>
 							</div>
 						<?php } ?>
-						<?php if (!empty($client && $client->tax_no)) { ?>
+						<?php if ($client && !empty($client->tax_no)) { ?>
 							<div class="trn-label">
 							<strong>VAT/GST:</strong> <?= $client->tax_no ?>
 							</div>
