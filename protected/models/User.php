@@ -2148,7 +2148,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function getPrevEvents($date)
     {
         $start_date = date("Y-m-d 08:00:00", strtotime($date));
-        $end_date = date("Y-m-d 08:00:00", strtotime(' +1 day', strtotime($start_date)));
+        $end_date = date("Y-m-d 08:30:00", strtotime(' +1 day', strtotime($start_date)));
 
         $query = Event::find()->where([
             'user_id' => $this->id
