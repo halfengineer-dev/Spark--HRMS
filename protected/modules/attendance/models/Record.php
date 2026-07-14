@@ -608,8 +608,8 @@ class Record extends \app\components\TActiveRecord
             $end_date   = date('Y-m-d 06:00:00', strtotime('+1 day', strtotime($this->day)));
         } else {
             // Day/Evening Shift: IN ~7-9 AM, OUT ~5-7 PM same day
-            $start_date = date('Y-m-d 06:00:00', strtotime($this->day));
-            $end_date   = date('Y-m-d 09:00:00', strtotime($this->day));
+            $start_date = date("Y-m-d 06:00:00", strtotime($this->day));
+            $end_date = date("Y-m-d 06:00:00", strtotime(' +1 day', strtotime($this->day)));
         }
         $query = Event::find()->active()
             ->andWhere([
