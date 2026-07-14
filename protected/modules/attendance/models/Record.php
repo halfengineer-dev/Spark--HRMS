@@ -600,7 +600,7 @@ class Record extends \app\components\TActiveRecord
     
     public function getEvents($type_id = null)
     {
-        $start_date = date("Y-m-d 08:30:00", strtotime($this->day));
+        $start_date = date("Y-m-d 06:00:00", strtotime($this->day));
         $end_date = date("Y-m-d 06:00:00", strtotime(' +1 day', strtotime($this->day)));
         $query = Event::find()->active()
             ->andWhere([
@@ -1871,7 +1871,7 @@ class Record extends \app\components\TActiveRecord
 
     public function getRecordEvents($type_id = null)
     {
-        $start_date = date("Y-m-d 08:30:00", strtotime($this->day));
+        $start_date = date("Y-m-d 06:00:00", strtotime($this->day));
         $end_date = date("Y-m-d 06:00:00", strtotime(' +1 day', strtotime($this->day)));
 
         $query = Event::find()->active()
