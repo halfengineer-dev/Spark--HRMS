@@ -797,7 +797,7 @@ class RecordController extends TController
             ]
         ])
             ->orderBy('u.id ASC');
-        $totalEmployee = Profile::findActive()->count();
+        $totalEmployee = $users->count();
         $onLeave = LeaveRequest::onLeave($date);
         $presentEmployee = $totalEmployee - $onLeave;
         return $this->render('sheet', [
@@ -828,7 +828,7 @@ class RecordController extends TController
             ]
         ])
             ->orderBy('u.id ASC');
-        $totalEmployee = Profile::findActive()->count();
+        $totalEmployee = $users->count();
         $onLeave = LeaveRequest::onLeave($date);
         $presentEmployee = $totalEmployee - $onLeave;
         $mpdf = new TPdfWriter();
