@@ -1,4 +1,5 @@
 <?php
+
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
@@ -9,6 +10,7 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+
 namespace app\modules\attendance\models;
 
 use app\models\Feed;
@@ -140,7 +142,7 @@ class Event extends \app\components\TActiveRecord
             if (empty($this->created_by_id)) {
                 $this->created_by_id = self::getCurrentUser();
             }
-        } 
+        }
         return parent::beforeValidate();
     }
 
@@ -252,8 +254,8 @@ class Event extends \app\components\TActiveRecord
         return $this->hasMany(Feed::class, [
             'model_id' => 'id'
         ])->andWhere([
-                    'model_type' => self::class
-                ]);
+            'model_type' => self::class
+        ]);
     }
 
     /**
@@ -434,10 +436,10 @@ class Event extends \app\components\TActiveRecord
             'type_id' => $this->type_id,
             'machine_event_id' => $this->machine_event_id
         ])->andWhere([
-                    '>=',
-                    'created_on',
-                    date("Y-m-d H:i:s", strtotime("-" . $m . ' minutes'))
-                ]);
+            '>=',
+            'created_on',
+            date("Y-m-d H:i:s", strtotime("-" . $m . ' minutes'))
+        ]);
     }
 
     public function getPreviousEvents()
@@ -508,7 +510,10 @@ class Event extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        return true;
+        if (User::isAdmin() || User::hasDepartment('HR') || User::hasRankGreaterThan(5000)) {
+            return true;
+        }
+        return false;
     }
 
     public function isCafeteria()

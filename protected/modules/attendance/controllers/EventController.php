@@ -1,4 +1,5 @@
 <?php
+
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
@@ -9,6 +10,7 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+
 namespace app\modules\attendance\controllers;
 
 use Yii;
@@ -55,7 +57,6 @@ class EventController extends TController
                             'add',
                             'view',
                             'clone',
-                            'ajax',
                             'user-events'
                         ],
                         'allow' => true,
@@ -79,6 +80,7 @@ class EventController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
+                            '@',
                             '*',
                             '?'
                         ]
@@ -312,8 +314,7 @@ class EventController extends TController
     {
         switch (\Yii::$app->controller->action->id) {
 
-            case 'add':
-                {
+            case 'add': {
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -324,8 +325,7 @@ class EventController extends TController
                     ];
                 }
                 break;
-            case 'index':
-                {
+            case 'index': {
                     $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
@@ -347,8 +347,7 @@ class EventController extends TController
                     ];
                 }
                 break;
-            case 'update':
-                {
+            case 'update': {
                     $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'add'),
@@ -369,8 +368,7 @@ class EventController extends TController
                 break;
 
             default:
-            case 'view':
-                {
+            case 'view': {
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -383,20 +381,20 @@ class EventController extends TController
                         $this->menu['clone'] = [
                             'label' => '<i class="fa fa-clone"></i>',
                             'title' => Yii::t('app', 'Clone'),
-                            'url' => $model->getUrl('clone')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('clone'),
+                            'visible' => $model->isAllowed()
                         ];
                         $this->menu['update'] = [
                             'label' => '<span class="glyphicon glyphicon-pencil"></span>',
                             'title' => Yii::t('app', 'Update'),
-                            'url' => $model->getUrl('update')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('update'),
+                            'visible' => $model->isAllowed()
                         ];
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
-                            // 'visible' => User::isAdmin ()
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::isAdmin()
                         ];
                     }
                 }
