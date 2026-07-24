@@ -262,7 +262,7 @@ class EventController extends ApiBaseController
      *              required={"emp_code"},
      *              @OA\Property(property="emp_code", type="string", example="EMP-001"),
      *              @OA\Property(property="type_id", type="integer", example=0, description="0 for IN, 1 for OUT, 2 for Lunch"),
-     *              @OA\Property(property="timestamp", type="string", example="2026-07-24 10:00:00", description="Optional timestamp")
+     *              @OA\Property(property="created_on", type="string", example="2026-07-24 10:00:00", description="Optional timestamp")
      *          )
      *     ),
      *     @OA\Response(response="200", description="Event saved and attendance record updated")
@@ -280,12 +280,13 @@ class EventController extends ApiBaseController
 
         $request = \Yii::$app->request;
         $empCode = $request->post('emp_code');
+        $createdOn = $request->post('created_on');
+        $tid = $request->post('type_id');
         if (empty($empCode)) {
             $body = $request->bodyParams;
             $empCode = isset($body['emp_code']) ? $body['emp_code'] : null;
             $tid = isset($body['type_id']) ? $body['type_id'] : null;
-        } else {
-            $tid = $request->post('type_id');
+            $createdOn = isset($body['created_on']) ? $body['created_on'] : null;
         }
 
         if (empty($empCode)) {
@@ -316,16 +317,16 @@ class EventController extends ApiBaseController
         $model->user_id = $user->id;
         $model->created_by_id = $user->id;
         $model->machine_event_id = 0;
-        $model->date = $date;
-        $model->time = $time;
         $model->state_id = Event::STATE_ALLOWED;
+        $model->created_on = $createdOn;
+        $model->date = date('Y-m-d', strtotime($createdOn));
+        $model->time = date('H:i:s', strtotime($createdOn));
 
         if ($tid !== null && in_array((int)$tid, [Event::TYPE_IN, Event::TYPE_OUT, Event::TYPE_EXTRA])) {
             $model->type_id = (int)$tid;
         } else {
             $model->type_id = Event::TYPE_IN;
         }
-
         if (!$model->save()) {
             $response['msg'] = 'Event not saved';
             $response['errors'] = $model->getErrors();
