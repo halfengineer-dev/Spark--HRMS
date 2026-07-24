@@ -1,4 +1,5 @@
 <?php
+
 /**
  *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
@@ -9,6 +10,7 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 namespace app\modules\attendance\controllers;
 
 use app\components\TActiveForm;
@@ -61,7 +63,6 @@ class RecordController extends TController
                     [
                         'actions' => [
                             'add',
-                            'view',
                             'update',
                             'ajax',
                             'sheet',
@@ -107,7 +108,8 @@ class RecordController extends TController
                         'actions' => [
                             'ajax',
                             'user',
-                            'record-user'
+                            'record-user',
+                            'view'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -541,8 +543,7 @@ class RecordController extends TController
     {
         switch (\Yii::$app->controller->action->id) {
 
-            case 'record-user':
-                {
+            case 'record-user': {
                     $this->menu['calendar/user'] = [
                         'label' => '<span class="glyphicon glyphicon-calendar"></span> Calender',
                         'title' => Yii::t('app', 'Calender'),
@@ -571,8 +572,7 @@ class RecordController extends TController
                     ];
                 }
                 break;
-            case 'add':
-                {
+            case 'add': {
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -587,8 +587,7 @@ class RecordController extends TController
             case "updation-report":
             case 'calendar':
             case 'event-list':
-            case 'index':
-                {
+            case 'index': {
                     $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'Add'),
@@ -655,8 +654,7 @@ class RecordController extends TController
                     ];
                 }
                 break;
-            case 'update':
-                {
+            case 'update': {
                     $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'add'),
@@ -675,8 +673,7 @@ class RecordController extends TController
                     ];
                 }
                 break;
-            case 'export':
-                {
+            case 'export': {
                     $this->menu['export'] = [
                         'label' => '<i class="fa fa-print"></i> ' . Yii::t('app', 'Export'),
                         'title' => 'Export',
@@ -690,15 +687,14 @@ class RecordController extends TController
 
             default:
 
-            case 'view':
-                {
+            case 'view': {
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
                         'url' => [
                             'index'
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin() || User::hasDepartment('HR') || User::hasRankGreaterThan(5000)
                     ];
                     $this->menu['sync-user-attendance'] = [
                         'label' => '<span class="glyphicon glyphicon-ok"></span> Auto Sync',
@@ -706,8 +702,8 @@ class RecordController extends TController
                         'url' => [
                             'sync-user-attendance',
                             'id' => $model->id
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin() || User::hasDepartment('HR') || User::hasRankGreaterThan(5000)
                     ];
                     $this->menu['unlock'] = [
                         'label' => ($model->is_verified) ? Yii::t('app', 'Unlock') : Yii::t('app', 'Lock'),
@@ -733,8 +729,8 @@ class RecordController extends TController
                         'url' => [
                             'update',
                             'id' => $model->id
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin() || User::hasDepartment('HR') || User::hasRankGreaterThan(5000)
                     ];
                     $this->menu['report'] = [
                         'label' => '<span class="glyphicon glyphicon-file"></span> Attendance Report',
@@ -742,8 +738,8 @@ class RecordController extends TController
                         'url' => [
                             'report',
                             'id' => $model->user_id
-                        ]
-                        // 'visible' => User::isAdmin ()
+                        ],
+                        'visible' => User::isAdmin() || User::hasDepartment('HR') || User::hasRankGreaterThan(5000)
                     ];
 
                     if ($model != null) {
@@ -753,14 +749,15 @@ class RecordController extends TController
                             'url' => [
                                 'clone',
                                 'id' => $model->id
-                            ]
-                            // 'visible' => User::isAdmin ()
+                            ],
+                            'visible' => User::isAdmin() || User::hasDepartment('HR') || User::hasRankGreaterThan(5000)
                         );
 
                         $this->menu['delete'] = [
                             'label' => '<span class="glyphicon glyphicon-trash"></span>',
                             'title' => Yii::t('app', 'Delete'),
-                            'url' => $model->getUrl('delete')
+                            'url' => $model->getUrl('delete'),
+                            'visible' => User::isAdmin() || User::hasDepartment('HR') || User::hasRankGreaterThan(5000)
                             // 'visible' => User::isAdmin ()
                         ];
                     }
@@ -786,16 +783,16 @@ class RecordController extends TController
         $users = User::find()->alias('u')
             ->joinWith('profile as p')
             ->andWhere([
-            'p.company_id' => $company_id,
-            'u.state_id' => User::STATE_ACTIVE
-        ])
+                'p.company_id' => $company_id,
+                'u.state_id' => User::STATE_ACTIVE
+            ])
             ->andWhere([
-            'not in',
-            'u.role_id',
-            [
-                '1'
-            ]
-        ])
+                'not in',
+                'u.role_id',
+                [
+                    '1'
+                ]
+            ])
             ->orderBy('u.id ASC');
         $totalEmployee = $users->count();
         $onLeave = LeaveRequest::onLeave($date);
@@ -817,16 +814,16 @@ class RecordController extends TController
         $users = User::find()->alias('u')
             ->joinWith('profile as p')
             ->andWhere([
-            'u.state_id' => User::STATE_ACTIVE,
-            'p.company_id' => $id
-        ])
+                'u.state_id' => User::STATE_ACTIVE,
+                'p.company_id' => $id
+            ])
             ->andWhere([
-            'not in',
-            'u.role_id',
-            [
-                '1'
-            ]
-        ])
+                'not in',
+                'u.role_id',
+                [
+                    '1'
+                ]
+            ])
             ->orderBy('u.id ASC');
         $totalEmployee = $users->count();
         $onLeave = LeaveRequest::onLeave($date);
@@ -878,13 +875,13 @@ class RecordController extends TController
         $subQuery = User::find()->alias('u')
             ->joinWith('profile as p')
             ->andWhere([
-            'in',
-            'u.state_id',
-            [
-                User::STATE_ACTIVE,
-                User::STATE_BANNED
-            ]
-        ]);
+                'in',
+                'u.state_id',
+                [
+                    User::STATE_ACTIVE,
+                    User::STATE_BANNED
+                ]
+            ]);
 
         $subQuery->andFilterWhere([
             'p.company_id' => $company->id
@@ -902,23 +899,23 @@ class RecordController extends TController
         $users = Record::find()->alias('r')
             ->joinWith('user as u')
             ->where([
-            'r.day' => $date
-        ])
+                'r.day' => $date
+            ])
             ->andWhere([
-            'not in',
-            'r.state_id',
-            [
-                Record::STATE_PRESENT
-            ]
-        ])
+                'not in',
+                'r.state_id',
+                [
+                    Record::STATE_PRESENT
+                ]
+            ])
             ->andWhere([
-            'in',
-            'r.user_id',
-            $subQuery
-        ])
+                'in',
+                'r.user_id',
+                $subQuery
+            ])
             ->orderBy([
-            'u.full_name' => SORT_ASC
-        ]);
+                'u.full_name' => SORT_ASC
+            ]);
 
         $data = [
             'date' => $date,
@@ -981,11 +978,11 @@ class RecordController extends TController
         $profile = Profile::find()->alias('p')
             ->joinWith('user as u')
             ->andWhere([
-            'u.state_id' => User::STATE_ACTIVE
-        ])
+                'u.state_id' => User::STATE_ACTIVE
+            ])
             ->andFilterWhere([
-            'company_id' => $company_id
-        ]);
+                'company_id' => $company_id
+            ]);
         $profile->andWhere([
             '!=',
             'u.role_id',
@@ -1025,7 +1022,7 @@ class RecordController extends TController
                 $result['Current Status'] = "New Joinee";
             }
             $number = cal_days_in_month(CAL_GREGORIAN, $month, $year);
-            for ($i = 1; $i <= $number; $i ++) {
+            for ($i = 1; $i <= $number; $i++) {
                 $date = sprintf("%s-%s-%02d", $year, $month, $i);
                 $dayName = date('D', strtotime($date));
                 $result[$i . '-' . $dayName] = Record::getAttandanceStateLetter($date, $user);
@@ -1059,8 +1056,8 @@ class RecordController extends TController
         $query = Record::find()->alias('a')
             ->joinwith('user as u')
             ->where([
-            'day' => $date
-        ]);
+                'day' => $date
+            ]);
 
         foreach ($query->each() as $record) {
             $record->syncUserAttendance();
@@ -1121,10 +1118,10 @@ class RecordController extends TController
                         'state_id' => User::STATE_ACTIVE
                     ])
                         ->andWhere([
-                        '!=',
-                        'role_id',
-                        User::ROLE_ADMIN
-                    ])
+                            '!=',
+                            'role_id',
+                            User::ROLE_ADMIN
+                        ])
                         ->one();
                     if (! empty($user)) {
                         Record::mark($date, $user);
@@ -1170,15 +1167,15 @@ class RecordController extends TController
             'user_id' => $user_id
         ])
             ->andWhere([
-            '>=',
-            'day',
-            $start_date
-        ])
+                '>=',
+                'day',
+                $start_date
+            ])
             ->andWhere([
-            '<=',
-            'day',
-            $end_date
-        ]);
+                '<=',
+                'day',
+                $end_date
+            ]);
         $data = [];
         foreach ($query->each() as $event) {
             $data[] = [
