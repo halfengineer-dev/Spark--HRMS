@@ -1,4 +1,5 @@
 <?php
+
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author    : Shiv Charan Panjeta < shiv@toxsl.com >
@@ -9,6 +10,7 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
+
 namespace app\modules\api\controllers;
 
 use app\models\User;
@@ -42,10 +44,6 @@ use yii\helpers\Url;
  *      name="bearerAuth",
  *      type="http",
  *      scheme="bearer",
- * )
- * @OA\Server(
- *   url="http://localhost/promis-one-1066/",
- *   description="main server",
  * )
  *
  */
@@ -102,8 +100,8 @@ class EventController extends ApiBaseController
         ];
         $gate = Machine::findActive()->cache()
             ->andWhere([
-            'ip_address' => \yii::$app->request->userIP
-        ])
+                'ip_address' => \yii::$app->request->userIP
+            ])
             ->one();
 
         if (empty($gate)) {
@@ -120,9 +118,9 @@ class EventController extends ApiBaseController
 
         $card = AccessCard::find()->cacheTagged('AccessCard')
             ->where([
-            'card_id' => $cid,
-            'state_id' => AccessCard::STATE_ACTIVE
-        ])
+                'card_id' => $cid,
+                'state_id' => AccessCard::STATE_ACTIVE
+            ])
             ->one();
 
         if (empty($card)) {
@@ -251,6 +249,99 @@ class EventController extends ApiBaseController
             $response['msg'] = 'Gate is temporarily closed.';
             $response['status'] = '400';
         }
+        return $response;
+    }
+
+    /**
+     * @OA\Post(
+     *     path="/api/event/hook",
+     *     description="Webhook action to record entry/exit events and update attendance records",
+     *     @OA\RequestBody(
+     *          required=true,
+     *          @OA\JsonContent(
+     *              required={"emp_code"},
+     *              @OA\Property(property="emp_code", type="string", example="EMP-001"),
+     *              @OA\Property(property="type_id", type="integer", example=0, description="0 for IN, 1 for OUT, 2 for Lunch"),
+     *              @OA\Property(property="timestamp", type="string", example="2026-07-24 10:00:00", description="Optional timestamp")
+     *          )
+     *     ),
+     *     @OA\Response(response="200", description="Event saved and attendance record updated")
+     * )
+     */
+    public function actionHook()
+    {
+        \Yii::$app->response->format = 'json';
+        $response = [
+            'controller' => $this->id,
+            'action' => $this->action->id,
+            'status' => '400',
+            'msg' => 'Bad Request'
+        ];
+
+        $request = \Yii::$app->request;
+        $empCode = $request->post('emp_code');
+        if (empty($empCode)) {
+            $body = $request->bodyParams;
+            $empCode = isset($body['emp_code']) ? $body['emp_code'] : null;
+            $tid = isset($body['type_id']) ? $body['type_id'] : null;
+        } else {
+            $tid = $request->post('type_id');
+        }
+
+        if (empty($empCode)) {
+            $response['msg'] = 'emp_code parameter is required.';
+            return $response;
+        }
+
+        $empCode = trim($empCode);
+
+        $user = User::find()->alias('u')
+            ->joinWith('profile as p')
+            ->where([
+                'p.id' => $empCode,
+                'u.state_id' => User::STATE_ACTIVE
+            ])
+            ->one();
+
+        if (empty($user)) {
+            $response['msg'] = 'User not found or is inactive.';
+            $response['status'] = '404';
+            return $response;
+        }
+
+        $date = date('Y-m-d');
+        $time = date('H:i:s');
+
+        $model = new Event();
+        $model->user_id = $user->id;
+        $model->created_by_id = $user->id;
+        $model->machine_event_id = 0;
+        $model->date = $date;
+        $model->time = $time;
+        $model->state_id = Event::STATE_ALLOWED;
+
+        if ($tid !== null && in_array((int)$tid, [Event::TYPE_IN, Event::TYPE_OUT, Event::TYPE_EXTRA])) {
+            $model->type_id = (int)$tid;
+        } else {
+            $model->type_id = Event::TYPE_IN;
+        }
+
+        if (!$model->save()) {
+            $response['msg'] = 'Event not saved';
+            $response['errors'] = $model->getErrors();
+            $response['status'] = '400';
+            return $response;
+        }
+
+        $response['msg'] = 'Welcome !!!';
+        if ($model->type_id == Event::TYPE_OUT) {
+            $response['msg'] = 'Thank You';
+        }
+
+        $response['record'] = Record::updateAttendance($model);
+        $response['event'] = $model;
+        $response['status'] = '200';
+
         return $response;
     }
 }
