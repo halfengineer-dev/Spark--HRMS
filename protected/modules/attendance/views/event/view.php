@@ -2,7 +2,7 @@
 use app\modules\comment\widgets\CommentsWidget;
 
 use app\base\BasePageHeader;
-
+use app\models\User;
 use app\modules\workflow\widgets\UserAction;
 
 /* @var $this yii\web\View */
