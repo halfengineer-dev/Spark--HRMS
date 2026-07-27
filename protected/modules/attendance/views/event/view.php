@@ -73,14 +73,17 @@ echo \app\components\TDetailView::widget([
 	
 </div>
 	</div>
-<?php
-
-echo UserAction::widget([
-    'model' => $model,
-    'attribute' => 'state_id',
-    'states' => $model->getStateOptions()
-]);
-?>
+    <?php if (User::isAdmin() || User::hasDepartment('HR')) { ?>
+        <div class="card">
+            <?php
+            echo UserAction::widget([
+                'model' => $model,
+                'attribute' => 'state_id',
+                'states' => $model->getStateOptions()
+            ]);
+            ?>
+        </div>
+    <?php } ?>
 
 	<div class="card">
 		<div class="card-body">

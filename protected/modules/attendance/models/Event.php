@@ -510,10 +510,7 @@ class Event extends \app\components\TActiveRecord
 
     public function isAllowed()
     {
-        if (User::isAdmin() || User::hasDepartment('HR') || User::hasRankGreaterThan(5000)) {
-            return true;
-        }
-        return false;
+      return true;
     }
 
     public function isCafeteria()
