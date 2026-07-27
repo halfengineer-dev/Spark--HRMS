@@ -67,7 +67,8 @@ class EventController extends TController
                     ],
                     [
                         'actions' => [
-                            'view'
+                            'view',
+                            'ajax'
                         ],
                         'allow' => true,
                         'roles' => [
@@ -80,7 +81,6 @@ class EventController extends TController
                         ],
                         'allow' => true,
                         'roles' => [
-                            '@',
                             '*',
                             '?'
                         ]
