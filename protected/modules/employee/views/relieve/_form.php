@@ -29,7 +29,7 @@ use yii\helpers\Html;
 
 	<div class="col-md-9">
  <?php echo $form->field($model, 'title')->textInput(['maxlength' => 128]) ?>
- <?php echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
+ <?php //echo $form->field($model, 'employee_id')->dropDownList($model->getEmployeeOptions(), ['prompt' => '', 'disabled' => true]) ?>
  <?php echo  $form->field($model, 'reason')->widget ( app\components\TRichTextEditor::className (), [ 'options' => [ 'rows' => 6 ],'preset' => 'basic' ] ); //$form->field($model, 'reason')->textarea(['rows' => 6]); ?>
 	 		
 	 		
