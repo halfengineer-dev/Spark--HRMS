@@ -863,9 +863,9 @@ class Profile extends \app\components\TActiveRecord
         return $this->getPackages()->onCondition([
             'AND',
             [
-                '!=',
+                'not in',
                 'state_id',
-                Package::STATE_INACTIVE
+                [Package::STATE_INACTIVE, Package::STATE_DELETED]
             ]
         ]);
     }

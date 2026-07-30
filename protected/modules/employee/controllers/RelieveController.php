@@ -250,9 +250,7 @@ class RelieveController extends TController
             $employee = Profile::findOne($id);
         }
 
-        $package = Package::find()->where([
-            'employee_id' => $id
-        ])->one();
+        $package = $employee->getActivePackages()->one();
         if (! isset($employee)) {
             throw new NotFoundHttpException('The requested employee does not exist.');
         }
