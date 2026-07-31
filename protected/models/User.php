@@ -1453,6 +1453,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public static function findByUsername($username)
     {
+        if ( empty($username)) {
+			return null;
+		}
         if (defined('ENABLE_LDAP')) {
             if (! strstr($username, '@')) {
                 $username = $username . '@' . ENABLE_LDAP;
