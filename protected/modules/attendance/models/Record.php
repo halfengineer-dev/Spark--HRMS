@@ -10,7 +10,6 @@
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  *
  */
-
 namespace app\modules\attendance\models;
 
 use app\components\helpers\TEmailTemplateHelper;
@@ -510,6 +509,9 @@ class Record extends \app\components\TActiveRecord
         if (! parent::beforeSave($insert)) {
             return false;
         }
+        if (\Yii::$app instanceof \yii\console\Application) {
+            return true;
+        }
         if (\Yii::$app instanceof Application) {
             if ($insert) {
                 $this->type_id = self::TYPE_AUTO;
@@ -524,7 +526,14 @@ class Record extends \app\components\TActiveRecord
         if ($this->is_verified && ! User::isAdmin()) {
             return false;
         }
+        $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
 
+        if (!$insert && $old_state != $this->state_id) {
+
+            if (! User::isAdmin()) {
+                return false;
+            }
+        }
         return true;
     }
 
@@ -585,7 +594,7 @@ class Record extends \app\components\TActiveRecord
     public static function addTestData($count = 1)
     {
         $faker = \Faker\Factory::create();
-        for ($i = 0; $i < $count; $i++) {
+        for ($i = 0; $i < $count; $i ++) {
             $model = new self();
 
             $model->day = date("Y-m-d 08:30:00");
@@ -607,7 +616,7 @@ class Record extends \app\components\TActiveRecord
         if ($this->shift_type_id == self::SHIFT_TYPE_NIGHT) {
             // Night Shift: IN ~7-8 PM, OUT ~6-8:30 AM next day
             $start_date = date('Y-m-d 08:30:00', strtotime($this->day));
-            $end_date   = date('Y-m-d 08:30:00', strtotime('+1 day', strtotime($this->day)));
+            $end_date = date('Y-m-d 08:30:00', strtotime('+1 day', strtotime($this->day)));
         } else {
             // Day/Evening Shift: IN ~7-9 AM, OUT ~5-7 PM same day
             $start_date = date("Y-m-d 06:00:00", strtotime($this->day));
@@ -616,14 +625,14 @@ class Record extends \app\components\TActiveRecord
         $query = Event::find()->active()
             ->andWhere([
 
-                'user_id' => $this->user_id
-            ])
+            'user_id' => $this->user_id
+        ])
             ->andWhere([
-                'between',
-                'created_on',
-                $start_date,
-                $end_date
-            ]);
+            'between',
+            'created_on',
+            $start_date,
+            $end_date
+        ]);
 
         if ($type_id != null) {
             $query->andWhere([
@@ -772,7 +781,7 @@ class Record extends \app\components\TActiveRecord
             }
         }
         if (count($in_events) == count($out_events)) {
-            for ($i = 0; $i < count($in_events); $i++) {
+            for ($i = 0; $i < count($in_events); $i ++) {
                 $time += strtotime($out_events[$i]['date'] . " " . $out_events[$i]['time']) - strtotime($in_events[$i]['date'] . " " . $in_events[$i]['time']);
             }
         }
@@ -807,9 +816,9 @@ class Record extends \app\components\TActiveRecord
     {
         $attendance = Record::find()->cache()
             ->andWhere([
-                'user_id' => $user->id,
-                'day' => $date
-            ])
+            'user_id' => $user->id,
+            'day' => $date
+        ])
             ->one();
 
         if ($attendance == null) {
@@ -967,8 +976,8 @@ class Record extends \app\components\TActiveRecord
         $is_holiday = Holiday::find()->cache()
             ->active()
             ->andWhere([
-                'day' => $this->day
-            ])
+            'day' => $this->day
+        ])
             ->one();
         return $is_holiday ? $is_holiday->is_working == Holiday::IS_NOT_WORKING : false;
     }
@@ -1390,8 +1399,8 @@ class Record extends \app\components\TActiveRecord
         $is_holiday = Holiday::find()->cache()
             ->active()
             ->andWhere([
-                'day' => $this->day
-            ])
+            'day' => $this->day
+        ])
             ->one();
         if ($is_holiday && $is_holiday->is_working == Holiday::IS_NOT_WORKING) {
             $state_id = Record::STATE_OFFICIAL_OFF;
@@ -1444,13 +1453,13 @@ class Record extends \app\components\TActiveRecord
 
         $leave = LeaveRequest::find()->cache()
             ->where([
-                'created_by_id' => $this->user_id,
-                'state_id' => LeaveRequest::STATE_APPROVED
-            ])
+            'created_by_id' => $this->user_id,
+            'state_id' => LeaveRequest::STATE_APPROVED
+        ])
             ->andWhere(new \yii\db\Expression('FIND_IN_SET(:date,start_date)'))
             ->addParams([
-                ':date' => $this->day
-            ])
+            ':date' => $this->day
+        ])
             ->one();
 
         $total_time = (int) $this->total_time;
@@ -1548,28 +1557,28 @@ class Record extends \app\components\TActiveRecord
             'user_id' => $this->user_id
         ])
             ->andWhere([
-                'in',
-                'state_id',
-                [
-                    Record::STATE_PRESENT
-                    // Record::STATE_SHORTLEAVE
-                ]
-            ])
+            'in',
+            'state_id',
+            [
+                Record::STATE_PRESENT
+                // Record::STATE_SHORTLEAVE
+            ]
+        ])
             ->andWhere([
-                '>',
-                'day',
-                date('Y-m-d', strtotime('-1 month'))
-            ])
+            '>',
+            'day',
+            date('Y-m-d', strtotime('-1 month'))
+        ])
             ->andWhere([
-                '!=',
-                'DAYNAME(day)',
-                'Saturday'
-            ])
+            '!=',
+            'DAYNAME(day)',
+            'Saturday'
+        ])
             ->andWhere([
-                '!=',
-                'day',
-                date('Y-m-d')
-            ]);
+            '!=',
+            'day',
+            date('Y-m-d')
+        ]);
 
         $total = $query->sum('total_time');
 
@@ -1589,18 +1598,18 @@ class Record extends \app\components\TActiveRecord
             'user_id' => $this->user_id
         ])
             ->andWhere([
-                'in',
-                'state_id',
-                [
-                    Record::STATE_ABSENT,
-                    Record::STATE_LEAVE
-                ]
-            ])
+            'in',
+            'state_id',
+            [
+                Record::STATE_ABSENT,
+                Record::STATE_LEAVE
+            ]
+        ])
             ->andWhere([
-                '>',
-                'day',
-                date('Y-m-d', strtotime('-1 month'))
-            ]);
+            '>',
+            'day',
+            date('Y-m-d', strtotime('-1 month'))
+        ]);
         return $query->count();
     }
 
@@ -1643,35 +1652,35 @@ class Record extends \app\components\TActiveRecord
             'user_id' => $this->user_id
         ])
             ->andWhere([
-                'in',
-                'state_id',
-                [
-                    self::STATE_LEAVE
-                ]
-            ])
+            'in',
+            'state_id',
+            [
+                self::STATE_LEAVE
+            ]
+        ])
             ->andWhere([
-                'between',
-                'day',
-                $dateFrom,
-                $dateTo
-            ]);
+            'between',
+            'day',
+            $dateFrom,
+            $dateTo
+        ]);
 
         $queryHD = self::find()->where([
             'user_id' => $this->user_id
         ])
             ->andWhere([
-                'in',
-                'state_id',
-                [
-                    self::STATE_HALFDAY
-                ]
-            ])
+            'in',
+            'state_id',
+            [
+                self::STATE_HALFDAY
+            ]
+        ])
             ->andWhere([
-                'between',
-                'day',
-                $dateFrom,
-                $this->day
-            ]);
+            'between',
+            'day',
+            $dateFrom,
+            $this->day
+        ]);
         $offdays = $query->count() + $queryHD->count() / 2;
         self::log($dateFrom . 'getWeekLeaves = ' . $offdays);
         return $offdays;
@@ -1685,35 +1694,35 @@ class Record extends \app\components\TActiveRecord
             'user_id' => $this->user_id
         ])
             ->andWhere([
-                'in',
-                'state_id',
-                [
-                    self::STATE_ABSENT
-                ]
-            ])
+            'in',
+            'state_id',
+            [
+                self::STATE_ABSENT
+            ]
+        ])
             ->andWhere([
-                'between',
-                'day',
-                $dateFrom,
-                $dateTo
-            ]);
+            'between',
+            'day',
+            $dateFrom,
+            $dateTo
+        ]);
 
         $queryHD = self::find()->where([
             'user_id' => $this->user_id
         ])
             ->andWhere([
-                'in',
-                'state_id',
-                [
-                    self::STATE_UNAPPROVED_HD
-                ]
-            ])
+            'in',
+            'state_id',
+            [
+                self::STATE_UNAPPROVED_HD
+            ]
+        ])
             ->andWhere([
-                'between',
-                'day',
-                $dateFrom,
-                $this->day
-            ]);
+            'between',
+            'day',
+            $dateFrom,
+            $this->day
+        ]);
         $offdays = $query->count() + $queryHD->count() / 2;
         self::log($dateFrom . 'getWeekAbsent = ' . $offdays);
         return $offdays;
@@ -1744,22 +1753,22 @@ class Record extends \app\components\TActiveRecord
             'user_id' => $this->user_id
         ])
             ->andWhere([
-                'DAYNAME(day)' => 'Saturday'
-            ])
+            'DAYNAME(day)' => 'Saturday'
+        ])
             ->andWhere([
-                'between',
-                'day',
-                date('Y-m', strtotime($this->day)) . '-01',
-                date('Y-m-d', strtotime('-1 day ', strtotime($this->day)))
-            ])
+            'between',
+            'day',
+            date('Y-m', strtotime($this->day)) . '-01',
+            date('Y-m-d', strtotime('-1 day ', strtotime($this->day)))
+        ])
             ->andWhere([
-                'in',
-                'state_id',
-                [
-                    self::STATE_PRESENT,
-                    self::STATE_ABSENT
-                ]
-            ]);
+            'in',
+            'state_id',
+            [
+                self::STATE_PRESENT,
+                self::STATE_ABSENT
+            ]
+        ]);
         // self::logQuery($query);
         return (int) $query->count();
     }
@@ -1841,13 +1850,13 @@ class Record extends \app\components\TActiveRecord
             'is_verified' => $verified ? Record::IS_NOT_VERIFED : Record::IS_VERIFIED
         ])
             ->andWhere([
-                'like',
-                'day',
-                $ym
-            ])
+            'like',
+            'day',
+            $ym
+        ])
             ->andFilterWhere([
-                'user_id' => $user_id
-            ]);
+            'user_id' => $user_id
+        ]);
 
         self::log('updating Record for user ' . $records->count());
 
@@ -1885,7 +1894,7 @@ class Record extends \app\components\TActiveRecord
         if ($this->shift_type_id == self::SHIFT_TYPE_NIGHT) {
             // Night Shift: IN ~7-8 PM, OUT ~6-8:30 AM next day
             $start_date = date('Y-m-d 08:30:00', strtotime($this->day));
-            $end_date   = date('Y-m-d 08:30:00', strtotime('+1 day', strtotime($this->day)));
+            $end_date = date('Y-m-d 08:30:00', strtotime('+1 day', strtotime($this->day)));
         } else {
             // Day/Evening Shift: IN ~7-9 AM, OUT ~5-7 PM same day
             $start_date = date("Y-m-d 06:00:00", strtotime($this->day));
@@ -1895,14 +1904,14 @@ class Record extends \app\components\TActiveRecord
         $query = Event::find()->active()
             ->where([
 
-                'user_id' => $this->user_id
-            ])
+            'user_id' => $this->user_id
+        ])
             ->andWhere([
-                'between',
-                'created_on',
-                $start_date,
-                $end_date
-            ]);
+            'between',
+            'created_on',
+            $start_date,
+            $end_date
+        ]);
 
         if (isset($type_id)) {
             $query->andWhere([
@@ -1963,8 +1972,8 @@ class Record extends \app\components\TActiveRecord
         $is_holiday = Holiday::find()->cache()
             ->active()
             ->andWhere([
-                'day' => date('Y-m-d', strtotime($date))
-            ])
+            'day' => date('Y-m-d', strtotime($date))
+        ])
             ->one();
 
         if ($is_holiday) {
@@ -1995,20 +2004,20 @@ class Record extends \app\components\TActiveRecord
                 'user_id' => $id
             ])
                 ->andWhere([
-                    'in',
-                    'state_id',
-                    $state
-                ])
+                'in',
+                'state_id',
+                $state
+            ])
                 ->andWhere([
-                    '=',
-                    'year(day)',
-                    $year
-                ])
+                '=',
+                'year(day)',
+                $year
+            ])
                 ->andWhere([
-                    '=',
-                    'month(day)',
-                    $month
-                ])
+                '=',
+                'month(day)',
+                $month
+            ])
                 ->count();
         }
     }
@@ -2024,18 +2033,18 @@ class Record extends \app\components\TActiveRecord
                 'user_id' => $id
             ])
                 ->andWhere([
-                    'is_sick' => self::IS_SICK
-                ])
+                'is_sick' => self::IS_SICK
+            ])
                 ->andWhere([
-                    '=',
-                    'year(day)',
-                    $year
-                ])
+                '=',
+                'year(day)',
+                $year
+            ])
                 ->andWhere([
-                    '=',
-                    'month(day)',
-                    $month
-                ])
+                '=',
+                'month(day)',
+                $month
+            ])
                 ->count();
         }
     }
@@ -2057,15 +2066,15 @@ class Record extends \app\components\TActiveRecord
             'user_id' => $userId
         ])
             ->andWhere([
-                '=',
-                'year(day)',
-                $year
-            ])
+            '=',
+            'year(day)',
+            $year
+        ])
             ->andWhere([
-                '=',
-                'month(day)',
-                $month
-            ]);
+            '=',
+            'month(day)',
+            $month
+        ]);
         if ($half) {
             $records = $records->andWhere([
                 'in',
@@ -2101,13 +2110,13 @@ class Record extends \app\components\TActiveRecord
             'employee_id' => $user_id
         ])
             ->andWhere([
-                '<',
-                'month',
-                Yii::$app->request->get('y')
-            ])
+            '<',
+            'month',
+            Yii::$app->request->get('y')
+        ])
             ->orderBy([
-                'month' => SORT_DESC
-            ])
+            'month' => SORT_DESC
+        ])
             ->one();
         $finalBalance = 1; // currenct month addition
 
