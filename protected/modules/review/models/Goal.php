@@ -577,31 +577,41 @@ class Goal extends \app\components\TActiveRecord
             switch ($this->state_id) {
 
                 case self::STATE_DEFINED:
+                    if ( User::isAdmin()){
+                        return true;
+                    }
                     if (! User::isManager()) {
                         return false;
                     }
                     if ($this->primary_targets == null) {
                         $this->addError('danger', 'Define targets first to mark the goal defined.');
                         return false;
-                    } elseif (! User::isAdmin() && $old_state != self::STATE_INACTIVE) {
+                    } elseif ($old_state != self::STATE_INACTIVE) {
                         if (self::STATE_DEFINED)
                             $this->addError('state_id', 'Goal cannot move to this state.');
                         return false;
                     }
                     break;
                 case self::STATE_INACTIVE:
-                    if (! User::isAdmin() && $old_state != self::STATE_DEFINED) {
+                    if ( User::isAdmin()){
+                        return true;
+                    }
+                    if ( $old_state != self::STATE_DEFINED) {
                         $this->addError('state_id', 'Goal cannot be marked new after defining targets.');
                         return false;
                     }
                     break;
                 case self::STATE_INREVIEW:
-                    if (! User::isAdmin() && $old_state != self::STATE_DEFINED) {
+                    // Calculates the overall rating from all feedbacks of the Goal
+                    $this->final_rating = $this->getFinalRating();
+                    if ( User::isAdmin()){
+                        return true;
+                    }
+                    if ( $old_state != self::STATE_DEFINED) {
                         $this->addError('state_id', 'Goal cannot be marked inreview before defining targets');
                         return false;
                     }
-                    // Calculates the overall rating from all feedbacks of the Goal
-                    $this->final_rating = $this->getFinalRating();
+         
                     break;
             }
         }

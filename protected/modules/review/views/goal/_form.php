@@ -61,6 +61,9 @@ use yii\helpers\Html;
                         'changeYear' => true
                     ]
                 ])?>
+                
+                <?php if(User::isAdmin()){?>      <?php echo $form->field($model, 'state_id')->dropDownList($model->getStateOptions(), ['prompt' => '']) ?>
+      <?php }?>      
             </div>
        
  <div class="form-group col-md-12 text-end">
