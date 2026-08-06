@@ -1,5 +1,6 @@
 <?php
 use app\components\TActiveForm;
+use app\models\User;
 use yii\helpers\Html;
 
 /* @var $this yii\web\View */
