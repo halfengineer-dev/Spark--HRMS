@@ -530,7 +530,7 @@ class Record extends \app\components\TActiveRecord
 
         if (!$insert && $old_state != $this->state_id) {
 
-            if (! User::isAdmin()) {
+            if (! User::hasAccess(5000, 'HR')) {
                 return false;
             }
         }
