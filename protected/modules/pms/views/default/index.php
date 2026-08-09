@@ -5,6 +5,7 @@ use app\modules\pms\models\Task;
 use miloschuman\highcharts\Highcharts;
 use yii\helpers\Url;
 use app\base\TDashboard;
+use yii\helpers\Html;
 
 $this->title = Yii::t('app', 'PMS Dashboard');
 $this->params['breadcrumbs'][] = Yii::t('app', 'Project Management');
