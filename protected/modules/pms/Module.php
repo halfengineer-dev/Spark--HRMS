@@ -9,6 +9,7 @@ use app\components\TController;
 use app\components\TModule;
 use app\models\User;
 use app\modules\helpdesk\models\search\Timer;
+use app\modules\pms\assets\PmsAsset;
 use app\modules\pms\models\Project;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
@@ -29,6 +30,17 @@ class Module extends TModule
         parent::init();
 
         // custom initialization code goes here
+    }
+
+    public function beforeAction($action)
+    {
+        if (parent::beforeAction($action)) {
+            if (\Yii::$app instanceof \yii\web\Application) {
+                PmsAsset::register(\Yii::$app->getView());
+            }
+            return true;
+        }
+        return false;
     }
 
     // public $defaultRoute = 'pms';

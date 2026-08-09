@@ -523,17 +523,18 @@ class Record extends \app\components\TActiveRecord
         }
         $this->in_count = $this->getRecordEvents(Event::TYPE_IN)->count() ?? 0;
         $this->out_count = $this->getRecordEvents(Event::TYPE_OUT)->count() ?? 0;
-        if ($this->is_verified && ! User::isAdmin()) {
+        if (!$this->isEditAllowed() && ! User::isAdmin()) {
+            //Only admins allowed to edit records
             return false;
         }
         $old_state = isset($this->oldAttributes['state_id']) ? $this->oldAttributes['state_id'] : $this->state_id;
 
-        if (!$insert && $old_state != $this->state_id) {
+       /* if (!$insert && $old_state != $this->state_id) {
 
             if (! User::hasAccess(5000, 'HR')) {
                 return false;
             }
-        }
+        }*/
         return true;
     }
 
@@ -930,7 +931,15 @@ class Record extends \app\components\TActiveRecord
             self::log('Self edit not allowed');
             return false;
         }
-        return $this->isAllowed();
+        if ($this->user->type_id == Yii::$app->user->type_id) {
+            self::log('Self department edit not allowed');
+            return false;
+        }
+        if ( User::hasAccess(5000,'HR')) {
+			self::log('HR edit allowed');
+			return true;
+		}
+        return false;
     }
 
     public function getRoaster()

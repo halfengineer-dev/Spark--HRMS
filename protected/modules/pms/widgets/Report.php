@@ -65,12 +65,22 @@ class Report extends TBaseWidget
 
     public function renderHtml()
     {
+        $bannerClass = ($this->alertClass == 'danger') ? 'banner-report-danger' : 'banner-report-warning';
         ?>
-<div class="alert alert-<?=$this->alertClass?>"
-	style="text-align: center; color: red;">
-	<h3><?=$this->remainingDaysMSG?></h3>
-	<p>Please create project report now. <?=Html::a('Report', Url::to(['/pms/project-report/add/','id' => $this->project->id]))?></p>
+<div class="pms-banner-widget <?= $bannerClass ?>">
+	<div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+		<div class="d-flex align-items-center">
+			<div class="rounded-circle bg-white text-dark d-flex align-items-center justify-content-center mr-3 shadow-sm" style="width: 48px; height: 48px; font-size: 1.4rem; flex-shrink: 0; color: #d97706 !important;">
+				<i class="fa fa-exclamation-triangle"></i>
+			</div>
+			<div>
+				<h4 class="font-weight-bold mb-1 text-white"><?= Html::encode($this->remainingDaysMSG) ?></h4>
+				<p class="mb-0 small text-white opacity-90"><?= \Yii::t('app', 'Regular status reporting keeps stakeholders aligned. Please submit your update.') ?></p>
+			</div>
+		</div>
+		<?= Html::a('<i class="fa fa-plus-circle mr-1"></i> ' . \Yii::t('app', 'Create Project Report'), Url::to(['/pms/project-report/add/', 'id' => $this->project->id]), ['class' => 'btn btn-sm btn-light font-weight-bold shadow-sm px-3 py-2', 'style' => 'color: #d97706; border-radius: 20px;']) ?>
+	</div>
 </div>
 <?php
     }
-}
+}

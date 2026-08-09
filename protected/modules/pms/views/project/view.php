@@ -20,9 +20,10 @@ $this->params['breadcrumbs'][] = [
 $this->params['breadcrumbs'][] = (string) $model;
 ?>
 
-<div class="wrapper">
-	<div class="card">
-		<div class="project-view">
+<div class="wrapper pms-project-view">
+	<div class="card shadow-sm border-0 rounded-lg mb-4">
+		<div class="card-body p-4 bg-white rounded-lg">
+			<div class="project-view">
 			<?php
 $extra = '';
 $extra .= '&nbsp;&nbsp;&nbsp;' . $model->getLockBadge() . '&nbsp;&nbsp;&nbsp;';
@@ -69,43 +70,38 @@ echo BasePageHeader::widget([
 
 ?>
         </div>
+		</div>
 	</div>
+
+	<!-- Status Banners Section -->
 	<div class="row">
 		<div class="col-md-12">
-
  			<?php
-
-    echo Hold::widget([
-        'project' => $model
-    ]);
-    ?>
+			echo Hold::widget([
+				'project' => $model
+			]);
+			?>
 		   	<?php
-
-    echo Report::widget([
-        'project' => $model
-    ]);
-    ?>
+			echo Report::widget([
+				'project' => $model
+			]);
+			?>
 		  	<?php
-
-    echo Release::widget([
-        'project' => $model
-    ]);
-    ?>
-
-<?php
-
-echo Execution::widget([
-    'project' => $model
-]);
-?>
-           </div>
+			echo Release::widget([
+				'project' => $model
+			]);
+			?>
+			<?php
+			echo Execution::widget([
+				'project' => $model
+			]);
+			?>
+		</div>
 	</div>
 
-
-	<div class="card">
-		<div class="card-body">
-			<div class="project-panel bg-primary">
-
+	<div class="card shadow-sm border-0 rounded-lg mb-4">
+		<div class="card-body p-4">
+			<div class="project-panel">
                         <?php
                         $this->context->startPanel();
 
