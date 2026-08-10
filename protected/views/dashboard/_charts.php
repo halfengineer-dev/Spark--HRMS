@@ -29,7 +29,7 @@ $totalLogs = class_exists(Log::class) ? (int) Log::find()->count() : 0;
 <div class="row dashboard-charts mt-4">
     <div class="col-lg-6 col-md-12 mb-4">
         <div class="card shadow-sm border-0 h-100 chart-card">
-            <div class="card-header bg-white border-0 pt-3 pb-0 d-flex justify-content-between align-items-center">
+            <div class="card-header border-0 d-flex justify-content-between align-items-center">
                 <h5 class="card-title font-weight-bold text-dark mb-0">
                     <i class="fa fa-pie-chart text-primary mr-2"></i> Workload & Task Overview
                 </h5>
@@ -80,7 +80,7 @@ $totalLogs = class_exists(Log::class) ? (int) Log::find()->count() : 0;
 
     <div class="col-lg-6 col-md-12 mb-4">
         <div class="card shadow-sm border-0 h-100 chart-card">
-            <div class="card-header bg-white border-0 pt-3 pb-0 d-flex justify-content-between align-items-center">
+            <div class="card-header border-0 d-flex justify-content-between align-items-center">
                 <h5 class="card-title font-weight-bold text-dark mb-0">
                     <i class="fa fa-bar-chart text-success mr-2"></i> Activity & System Snapshot
                 </h5>
