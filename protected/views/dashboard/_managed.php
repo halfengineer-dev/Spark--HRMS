@@ -1,4 +1,5 @@
 <?php
+
 use app\base\TBaseDashBox;
 use app\modules\pms\models\ProjectStatus;
 use app\modules\pms\models\Task;
@@ -42,10 +43,10 @@ if ($query->count() > 0) {
                     ]
                 ])
                     ->andWhere([
-                    'in',
-                    'project_id',
-                    $query->select('id')
-                ])
+                        'in',
+                        'project_id',
+                        $query->select('id')
+                    ])
                     ->count(),
                 'header' => "Pending Tasks"
             ],
@@ -63,10 +64,10 @@ if ($query->count() > 0) {
                     ]
                 ])
                     ->andWhere([
-                    'in',
-                    'project_id',
-                    $query->select('id')
-                ])
+                        'in',
+                        'project_id',
+                        $query->select('id')
+                    ])
                     ->count(),
                 'header' => "Pending Test-Requests"
             ]

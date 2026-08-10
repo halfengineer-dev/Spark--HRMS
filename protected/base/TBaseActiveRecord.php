@@ -1,4 +1,5 @@
 <?php
+
 /**
  *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
@@ -9,6 +10,7 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 namespace app\base;
 
 use app\models\File;
@@ -157,10 +159,10 @@ class TBaseActiveRecord extends ActiveRecord
         $query = Lock::find()->alias('l')
             ->joinWith('workflow as w')
             ->where([
-            'w.model_type' => get_called_class(),
-            'l.model_id' => $this->id,
-            'l.state_id' => Lock::STATE_LOCKED
-        ]);
+                'w.model_type' => get_called_class(),
+                'l.model_id' => $this->id,
+                'l.state_id' => Lock::STATE_LOCKED
+            ]);
         return $query->count();
     }
 
@@ -178,9 +180,9 @@ class TBaseActiveRecord extends ActiveRecord
             'model_id' => 'id'
         ])
             ->andWhere([
-            'model_type' => get_called_class(),
-            'state_id' => FavoriteItem::STATE_ACTIVE
-        ])
+                'model_type' => get_called_class(),
+                'state_id' => FavoriteItem::STATE_ACTIVE
+            ])
             ->cache();
     }
 
