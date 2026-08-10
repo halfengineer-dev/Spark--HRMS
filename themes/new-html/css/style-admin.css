@@ -3496,3 +3496,56 @@
 .prof_img {
 	margin-top: 50px;
 }
+
+/* Dashboard V2 Styles */
+.dashboard-v2 .gap-2 {
+	gap: 0.5rem;
+}
+.dashboard-hero-card {
+	background: linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
+	border-left: 4px solid #4e73df !important;
+	border-radius: 12px;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dashboard-hero-card:hover {
+	box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08) !important;
+}
+.hero-avatar {
+	width: 54px;
+	height: 54px;
+	background: linear-gradient(135deg, #4e73df 0%, #2e59d9 100%) !important;
+	box-shadow: 0 4px 10px rgba(78, 115, 223, 0.3);
+}
+.dashboox-v2 {
+	border-radius: 12px !important;
+	transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+	box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+.dashboox-v2:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.15) !important;
+}
+.stat-icon-wrapper {
+	width: 42px;
+	height: 42px;
+	background-color: rgba(255, 255, 255, 0.25);
+	backdrop-filter: blur(4px);
+}
+.chart-card {
+	border-radius: 12px !important;
+	transition: box-shadow 0.3s ease;
+}
+.chart-card:hover {
+	box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+}
+.badge-light-primary {
+	background-color: #eaecf4;
+	color: #4e73df;
+}
+.badge-light-success {
+	background-color: #e8fadf;
+	color: #1cc88a;
+}
+.letter-spacing-1 {
+	letter-spacing: 0.5px;
+}

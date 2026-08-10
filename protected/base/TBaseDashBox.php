@@ -68,25 +68,32 @@ class TBaseDashBox extends TDashBox
 
 <!--state overview start-->
 
-<div class="row state-overview">
+<div class="row state-overview my-2">
 	<?php
         foreach ($this->items as $key => $item) {
 
             if (! $item['visible'])
                 continue;
 
+            $iconClass = !empty($item['icon']) ? 'fa fa-' . $item['icon'] : 'fa fa-tachometer';
             ?>
 	
 
-		<div class="col-lg-3 col-xl-3 col-md-6 col-sm-6 col-12">
-		<div class="<?php echo $item['color']?> dashboox widget-overview">
+		<div class="col-lg-3 col-xl-3 col-md-6 col-sm-6 col-12 mb-3">
+		<div class="<?php echo $item['color']?> dashboox widget-overview dashboox-v2 p-3 rounded shadow-sm position-relative overflow-hidden">
+			<div class="d-flex justify-content-between align-items-center mb-2">
+				<div class="stat-icon-wrapper rounded-circle d-flex align-items-center justify-content-center">
+					<i class="<?php echo $iconClass; ?> fa-lg"></i>
+				</div>
+				<span class="badge badge-pill badge-light font-weight-bold">View</span>
+			</div>
 			<div class="value-view">
-				<h3>
+				<h3 class="mb-1 font-weight-bold">
 					<?php echo $item['data']?>	
 				</h3>
 			</div>
 			<div class="content-view">
-				<h6><?php echo $item['header']?></h6>
+				<h6 class="mb-0 text-uppercase letter-spacing-1 text-truncate"><?php echo $item['header']?></h6>
 				<a href="<?php echo $item['url']?>"> </a>
 			</div>
 
