@@ -39,6 +39,7 @@ use yii\helpers\Html;
     <?php
        echo $form->field($model, 'start_date')->widget(yii\jui\DatePicker::class, [
                 // 'dateFormat' => 'php:Y-m-d',
+                'language' => 'en-US',
                 'options' => [
                     'class' => 'form-control'
                 ],
@@ -52,6 +53,7 @@ use yii\helpers\Html;
             	 	
  <?php echo $form->field($model, 'end_date')->widget(yii\jui\DatePicker::class, [
                     // 'dateFormat' => 'php:Y-m-d',
+                    'language' => 'en-US',
                     'options' => [
                         'class' => 'form-control'
                     ],
