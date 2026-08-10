@@ -1,4 +1,8 @@
 <?php
+/**
+ * @copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
+ * @author     : Shiv Charan Panjeta < shiv@toxsl.com >
+ */
 use app\components\TActiveForm;
 use app\components\grid\TGridView;
 use yii\data\ArrayDataProvider;
@@ -6,52 +10,75 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\jui\DatePicker;
 
-?>
-<?php
 $this->params['breadcrumbs'][] = [
     'label' => Yii::t('app', 'Report'),
-    'url' => [
-        'index'
-    ]
+    'url' => ['index']
 ];
-$this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
+$this->params['breadcrumbs'][] = Yii::t('app', 'Monthly Summary Report');
 
+$selectedMonth = isset($month) ? $month : date('Y-m');
 ?>
 <div class="wrapper">
-	<div class="card">
-		<header class="card-header"> <?php echo Yii::t('app','Summary Report');?> </header>
-		<div class="task-index card-body">
-			<ul class="nav nav-tabs">
-				<li><a href="<?php echo Url::toRoute(['index'])?>">Daily Summary</a></li>
-				<li><a class="" href="<?php echo Url::toRoute(['weekly'])?>">Weekly
-						Summary</a></li>
-				<li class="active"><a class=""
-					href="<?php echo Url::toRoute(['monthly'])?>">Monthly Summary</a></li>
-				<li><a class="" href="<?php echo Url::toRoute(['yearly'])?>">Yearly
-						Summary</a></li>
-			</ul>
+    <!-- Navigation Tabs Header -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white border-0 pt-3 pb-2 d-flex flex-wrap justify-content-between align-items-center">
+            <ul class="nav nav-pills mb-2 mb-md-0">
+                <li class="nav-item">
+                    <a class="nav-link text-dark font-weight-bold" href="<?= Url::toRoute(['index']) ?>">
+                        <i class="fa fa-calendar-check-o mr-1"></i> Daily Summary
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark font-weight-bold" href="<?= Url::toRoute(['weekly']) ?>">
+                        <i class="fa fa-calendar-minus-o mr-1"></i> Weekly Summary
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active font-weight-bold" href="<?= Url::toRoute(['monthly']) ?>">
+                        <i class="fa fa-calendar mr-1"></i> Monthly Summary
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark font-weight-bold" href="<?= Url::toRoute(['yearly']) ?>">
+                        <i class="fa fa-calendar-o mr-1"></i> Yearly Summary
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark font-weight-bold" href="<?= Url::toRoute(['balance-sheet']) ?>">
+                        <i class="fa fa-line-chart mr-1"></i> Balance Sheet
+                    </a>
+                </li>
+            </ul>
 
-			<div class="mb-20 mt-20">
-            		<?php
+            <div class="d-flex align-items-center">
+                <a href="<?= Url::toRoute(['export', 'type' => 'monthly', 'date' => $selectedMonth . '-01']) ?>" class="btn btn-sm btn-outline-success rounded-pill px-3 shadow-xs">
+                    <i class="fa fa-file-excel-o mr-1"></i> Export CSV
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Bar Card -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-3">
+            <?php
             $form = TActiveForm::begin([
                 'id' => 'daily-form',
                 'method' => "GET",
-                'options' => [
-                    'class' => 'row'
-                ]
+                'options' => ['class' => 'form-inline d-flex flex-wrap align-items-center gap-2'],
+                'action' => Url::current()
             ]);
-
             ?>
-			<div class="col-md-3">
-
+            <label class="font-weight-bold text-dark mr-2 mb-0">Select Month (YYYY-MM):</label>
+            <div class="input-group input-group-sm mr-2">
                 <?php
                 echo DatePicker::widget([
                     'name' => 'date',
-                    'value' => isset($month) ? $month : date('Y-m'),
+                    'value' => $selectedMonth,
                     'dateFormat' => 'yyyy-MM',
                     'options' => [
+                        'class' => 'form-control form-control-sm',
                         'autoclose' => true,
-                        'minViewMode' => '1'
                     ],
                     'clientOptions' => [
                         'maxDate' => 'yyyy-MM',
@@ -60,42 +87,35 @@ $this->params['breadcrumbs'][] = Yii::t('app', 'Summary Report');
                     ]
                 ]);
                 ?>
-		</div>
+            </div>
+            <?= Html::submitButton('<i class="fa fa-search mr-1"></i> Filter', ['id' => 'daily-form-submit', 'class' => 'btn btn-sm btn-primary rounded-pill px-3']) ?>
 
-				<div class="col-md-1">
-        <?= Html::submitButton(Yii::t('app', 'Ok'), ['id'=> 'daily-form-submit','class' =>  'btn btn-success' ]) ?>
+            <div class="ml-auto text-muted font-weight-bold small">
+                <i class="fa fa-calendar mr-1"></i> Month Span: <span class="badge badge-light-primary text-dark"><?= Html::encode($selectedMonth . '-01') ?> &rarr; <?= date('Y-m-d') ?></span>
+            </div>
+            <?php TActiveForm::end(); ?>
+        </div>
     </div>
-   
-					
- <?php TActiveForm::end(); ?>
 
-
-		</div>
-			<div class="row">
-				<div class="col-md-12">
-					<strong>
-						<p>Data from  :  <?php echo $month.'-01 to '.date('Y-m-d');?></p>
-					</strong>
-				</div>
-			</div>
-
-		
-			<?php
-
-echo TGridView::widget([
-    'id' => 'export-grid-view',
-    'enableRowClick' =>false,
-    'dataProvider' => new ArrayDataProvider([
-        'allModels' => $items,
-        'pagination' => [
-            'pageSize' => 10
-        ]
-    ])
-]);
-?>
+    <!-- Summary Data Grid Card -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-3">
+            <h5 class="card-title font-weight-bold text-dark mb-3">
+                <i class="fa fa-table text-primary mr-2"></i> Monthly Operational Breakdown
+            </h5>
+            <?php
+            echo TGridView::widget([
+                'id' => 'export-grid-view',
+                'enableRowClick' => false,
+                'summary' => false,
+                'dataProvider' => new ArrayDataProvider([
+                    'allModels' => $items,
+                    'pagination' => [
+                        'pageSize' => 20
+                    ]
+                ])
+            ]);
+            ?>
+        </div>
+    </div>
 </div>
-
-	</div>
-
-</div>
-

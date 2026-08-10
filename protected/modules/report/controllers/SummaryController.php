@@ -52,7 +52,8 @@ class SummaryController extends TController
                             'monthly',
                             'yearly',
                             'daily',
-                            'balance-sheet'
+                            'balance-sheet',
+                            'export'
                         ],
                         'allow' => true,
                         'groups' => [
@@ -463,5 +464,106 @@ class SummaryController extends TController
             'asc_months' => $asc_months,
             'months' => $months
         ]);
+    }
+
+    public function actionExport($type = 'daily', $date = null, $years = '0', $months = '0')
+    {
+        if (! isset($date)) {
+            $date = date('Y-m-d');
+        }
+
+        $filename = "report-" . $type . "-" . date('Y-m-d') . ".csv";
+
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename=' . $filename);
+
+        $output = fopen('php://output', 'w');
+
+        if ($type === 'balance-sheet') {
+            fputcsv($output, ['Month', 'New/Extended Projects', 'Gross Income ($)', 'Net Income ($)', 'Expenses ($)', 'Projected Projects', 'Projected Income ($)', 'Projected Expenses ($)']);
+            $asc_months = self::getLast12Months($years, $months);
+            foreach ($asc_months as $key) {
+                $expense = Expense::getExpensesSummary($key, null, null);
+                $gross = Invoice::getInvoiceSummary($key, Invoice::STATE_PAID, null);
+                $income = round($gross * 0.95);
+                $newProj = Milestone::getNewMilestones($key, null, 0) + Milestone::getNewMilestones($key, null, 1);
+                $projProj = Projection::getProjectionAmount($key, "project");
+                $projInc = Projection::getProjectionAmount($key, "income");
+                $projExp = Projection::getProjectionAmount($key, "expense");
+
+                fputcsv($output, [$key, $newProj, $gross, $income, $expense, $projProj, $projInc, $projExp]);
+            }
+        } else {
+            fputcsv($output, ['Category', 'Primary Metric / New', 'Secondary Metric / Pending', 'Tertiary Metric / Completed']);
+
+            $models = [
+                'Project' => 'Project',
+                'User' => 'User',
+                'Status' => 'Work Time',
+                'Invoice' => 'Invoices',
+                'Expense' => 'Expenses',
+                'Task' => 'Task',
+                'Tickets' => 'Tickets',
+                'Inventory & Assets' => 'Inventory & Assets',
+                'TestRequest' => 'TestRequest'
+            ];
+
+            foreach ($models as $key => $value) {
+                $columns = [];
+                $columns['id'] = $value;
+
+                switch ($key) {
+                    case 'Project':
+                        $columns['first'] = Project::getProjectSummary($date, null) . ' [ New ]';
+                        $columns['second'] = Project::getProjectSummary($date, Project::STATE_FAILED) . ' [ Failed ]';
+                        $columns['third'] = Project::getProjectSummary($date, Project::STATE_CLOSED) . ' [ Completed ]';
+                        break;
+                    case 'User':
+                        $columns['first'] = User::getUserReport($date) . ' [ New ]';
+                        $columns['second'] = User::getRemovedUserSummary($date) . ' [ Deleted ]';
+                        $columns['third'] = User::getUserReport($date, 10) . ' [ Trainee ]';
+                        break;
+                    case 'Status':
+                        $columns['first'] = UserStatus::getDailyWorkTime($date) . ' [ User Status Hours ]';
+                        $columns['second'] = ProjectStatus::getDailyTime($date) . ' [ Technical Working Hours ]';
+                        $columns['third'] = ProjectStatus::getDailyTime($date, null, 1) . ' [ Non-Technical Working Hours ]';
+                        break;
+                    case 'Invoice':
+                        $columns['first'] = Invoice::getInvoiceSummary($date) . ' [ New Invoices (USD) ]';
+                        $columns['second'] = Invoice::getInvoiceSummary($date, Invoice::STATE_SUBMITTED) . ' [ Pending Invoices (USD) ]';
+                        $columns['third'] = Invoice::getInvoiceSummary($date, Invoice::STATE_PAID) . ' [ Paid Invoices (USD) ]';
+                        break;
+                    case 'Expense':
+                        $columns['first'] = Expense::getExpensesSummary($date) . ' [ New Expenses (USD) ]';
+                        $columns['second'] = Expense::getExpensesSummary($date, Expense::STATE_UNPAID) . ' [ Pending Expenses (USD) ]';
+                        $columns['third'] = Expense::getExpensesSummary($date, Expense::STATE_PAID) . ' [ Paid Expenses (USD) ]';
+                        break;
+                    case 'Task':
+                        $columns['first'] = Task::getTaskSummary($date) . ' [ New ]';
+                        $columns['second'] = Task::getTaskSummary($date, Task::STATE_INPROGRESS) . ' [ Pending ]';
+                        $columns['third'] = Task::getTaskSummary($date, Task::STATE_UNDERREVIEW) . ' [ Completed ]';
+                        break;
+                    case 'Tickets':
+                        $columns['first'] = Ticket::getTicketSummary($date) . ' [ New ]';
+                        $columns['second'] = Ticket::getTicketSummary($date, Ticket::STATE_INPROGRESS) . ' [ Pending ]';
+                        $columns['third'] = Ticket::getTicketSummary($date, Ticket::STATE_UNDERREVIEW) . ' [ Completed ]';
+                        break;
+                    case 'Inventory & Assets':
+                        $columns['first'] = Item::getInventorySummary($date) . ' [ New Inventory ]';
+                        $columns['second'] = Device::getReportAsset($date) . ' [ New Assets ]';
+                        $columns['third'] = Device::getReportAsset($date, Device::STATE_DISCARD) . ' [ Discarded Assets ]';
+                        break;
+                    case 'TestRequest':
+                        $columns['first'] = Request::getTestRequestSummary($date, null) . ' [ New ]';
+                        $columns['second'] = Request::getTestRequestSummary($date, Request::STATE_INPROGRESS) . ' [ InProgress ]';
+                        $columns['third'] = Request::getTestRequestSummary($date, Request::STATE_COMPLETED) . ' [ Completed ]';
+                        break;
+                }
+                fputcsv($output, [$columns['id'], $columns['first'], $columns['second'], $columns['third']]);
+            }
+        }
+
+        fclose($output);
+        exit();
     }
 }

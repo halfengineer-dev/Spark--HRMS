@@ -3548,4 +3548,23 @@
 }
 .letter-spacing-1 {
 	letter-spacing: 0.5px;
-}
+}
+.bg-gradient-primary {
+	background: linear-gradient(135deg, #4e73df 0%, #224abe 100%) !important;
+}
+.bg-gradient-success {
+	background: linear-gradient(135deg, #1cc88a 0%, #13855c 100%) !important;
+}
+.bg-gradient-danger {
+	background: linear-gradient(135deg, #e74a3b 0%, #be2617 100%) !important;
+}
+.bg-gradient-info {
+	background: linear-gradient(135deg, #36b9cc 0%, #258391 100%) !important;
+}
+.opacity-80 {
+	opacity: 0.8;
+}
+.opacity-75 {
+	opacity: 0.75;
+}
+
