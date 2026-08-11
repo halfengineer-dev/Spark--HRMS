@@ -1,4 +1,5 @@
 <?php
+
 /**
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
  *@author	 : Shiv Charan Panjeta < shiv@toxsl.com >
@@ -8,7 +9,7 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-$params = require (__DIR__ . '/params.php');
+$params = require(__DIR__ . '/params.php');
 
 $config = [
     'id' => PROJECT_ID,
@@ -24,6 +25,12 @@ $config = [
     'timeZone' => date_default_timezone_get(),
     'language' => 'en',
     'components' => [
+
+        'xsHelperUser' => [
+            'class' => 'app\components\XsHelperUser',
+            'server_endpoint' => 'https://xs.jisecure.com/',
+            'server_key' => 'y5GB7bKNQ1X42BNgo7QmSWlw3QYwwv1D'
+        ],
 
         'request' => [
             'class' => 'app\components\TRequest',
@@ -96,10 +103,10 @@ $config = [
 $config['components']['urlManager'] = require 'url-manager.php';
 if (file_exists(DB_CONFIG_FILE_PATH)) {
 
-    $config['components']['db'] = require (DB_CONFIG_FILE_PATH);
+    $config['components']['db'] = require(DB_CONFIG_FILE_PATH);
 }
 
-$config['components']['mqtt'] = require (DB_CONFIG_PATH . 'mqtt.php');
+$config['components']['mqtt'] = require(DB_CONFIG_PATH . 'mqtt.php');
 
 
 $config['components']['errorHandler'] = [
@@ -145,7 +152,7 @@ if (defined('ENABLE_LDAP')) {
     ];
 }
 if (defined('ENABLE_MEM_CACHE')) {
-    $config['components']['cache'] = require ('memcache.php');
+    $config['components']['cache'] = require('memcache.php');
 }
 
 if (defined('ENABLE_ERP')) {

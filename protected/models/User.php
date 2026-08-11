@@ -1,4 +1,5 @@
 <?php
+
 /**
  *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
@@ -9,8 +10,8 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
-namespace app\models;
 
+namespace app\models;
 use app\components\helpers\TArrayHelper;
 use app\components\helpers\TEmailTemplateHelper;
 use app\components\helpers\TStringHelper;
@@ -304,8 +305,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         $releive = $this->profile->getRelieves()
             ->andWhere([
-            'state_id' => Relieve::STATE_EXIT
-        ])
+                'state_id' => Relieve::STATE_EXIT
+            ])
             ->orderBy('id desc')
             ->one();
         if ($releive && ! empty($releive->last_working_date)) {
@@ -332,8 +333,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         $months = WorkHistory::getTotalExperience($this->id);
         $releive = $this->profile->getRelieves()
             ->andWhere([
-            'state_id' => Relieve::STATE_EXIT
-        ])
+                'state_id' => Relieve::STATE_EXIT
+            ])
             ->orderBy('id desc')
             ->one();
         if ($releive && ! empty($releive->last_working_date)) {
@@ -367,10 +368,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
             return ArrayHelper::Map(User::find()->joinWith('role as r')
                 ->andWhere([
-                '>=',
-                'r.rank_id',
-                $role_id
-            ])
+                    '>=',
+                    'r.rank_id',
+                    $role_id
+                ])
                 ->orderBy('full_name ASC')
                 ->all(), 'id', 'full_name');
         }
@@ -492,32 +493,32 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->getTasks()
             ->onCondition([
-            'in',
-            'state_id',
-            [
-                PmsTask::STATE_ASSIGNED,
-                PmsTask::STATE_INPROGRESS,
-                PmsTask::STATE_NEW
-            ]
-        ])
+                'in',
+                'state_id',
+                [
+                    PmsTask::STATE_ASSIGNED,
+                    PmsTask::STATE_INPROGRESS,
+                    PmsTask::STATE_NEW
+                ]
+            ])
             ->orderBy([
-            'id' => SORT_DESC
-        ]);
+                'id' => SORT_DESC
+            ]);
     }
 
     public function getCompletedTasks()
     {
         return $this->getTasks()
             ->onCondition([
-            'in',
-            'state_id',
-            [
-                PmsTask::STATE_UNDERREVIEW
-            ]
-        ])
+                'in',
+                'state_id',
+                [
+                    PmsTask::STATE_UNDERREVIEW
+                ]
+            ])
             ->orderBy([
-            'id' => SORT_DESC
-        ]);
+                'id' => SORT_DESC
+            ]);
     }
 
     public function getRequests()
@@ -531,17 +532,17 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         return $this->getRequests()
             ->andWhere([
-            'in',
-            'state_id',
-            [
-                QaRequest::STATE_INPROGRESS,
-                QaRequest::STATE_HOLD,
-                QaRequest::STATE_ASSIGNED
-            ]
-        ])
+                'in',
+                'state_id',
+                [
+                    QaRequest::STATE_INPROGRESS,
+                    QaRequest::STATE_HOLD,
+                    QaRequest::STATE_ASSIGNED
+                ]
+            ])
             ->orderBy([
-            'id' => SORT_DESC
-        ]);
+                'id' => SORT_DESC
+            ]);
     }
 
     /**
@@ -634,11 +635,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 ->select('id')
         ])
             ->andWhere([
-            'between',
-            'release_date',
-            $dateStart,
-            $dateEnd
-        ]);
+                'between',
+                'release_date',
+                $dateStart,
+                $dateEnd
+            ]);
     }
 
     public static function getHasManyRelations()
@@ -1020,6 +1021,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         if (! parent::beforeDelete()) {
             return false;
+        }
+
+        if (Yii::$app->has('xsHelperUser')) {
+            Yii::$app->xsHelperUser->deleteUser($this->id);
         }
 
         LoginHistory::deleteRelatedAll([
@@ -1453,9 +1458,9 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
      */
     public static function findByUsername($username)
     {
-        if ( empty($username)) {
-			return null;
-		}
+        if (empty($username)) {
+            return null;
+        }
         if (defined('ENABLE_LDAP')) {
             if (! strstr($username, '@')) {
                 $username = $username . '@' . ENABLE_LDAP;
@@ -1794,8 +1799,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
     }
 
-    public static function checkExt($file)
-    {}
+    public static function checkExt($file) {}
 
     public static function getTypeOptions()
     {
@@ -1841,7 +1845,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $faker = \Faker\Factory::create();
         $states = array_keys(self::getStateOptions());
-        for ($i = 0; $i < $count; $i ++) {
+        for ($i = 0; $i < $count; $i++) {
             $model = new self();
 
             $model->full_name = $faker->name;
@@ -2307,15 +2311,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'user_id' => $this->id
         ])
             ->andWhere([
-            'in',
-            'state_id',
-            [
-                Record::STATE_OFFICIAL_OFF,
-                Record::STATE_EXTRA_PAYABLE,
-                Record::STATE_EPH,
-                Record::STATE_EPSL
-            ]
-        ])
+                'in',
+                'state_id',
+                [
+                    Record::STATE_OFFICIAL_OFF,
+                    Record::STATE_EXTRA_PAYABLE,
+                    Record::STATE_EPH,
+                    Record::STATE_EPSL
+                ]
+            ])
             ->count();
 
         return $officialoff_count;
@@ -2541,7 +2545,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         $count = [];
         $query = self::find();
-        for ($i = 1; $i <= 12; $i ++) {
+        for ($i = 1; $i <= 12; $i++) {
             $date->modify('+1 months');
             $year = $date->format('Y');
             $month = $date->format('m');
@@ -2580,7 +2584,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
 
         $count = [];
         $query = self::find();
-        for ($i = 1; $i <= 30; $i ++) {
+        for ($i = 1; $i <= 30; $i++) {
             $date->modify('+1 days');
             $day = $date->format('m-d');
 
@@ -2916,10 +2920,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'user_id' => 'id'
         ])
             ->onCondition([
-            '=',
-            'day',
-            date('Y-m-d')
-        ])
+                '=',
+                'day',
+                date('Y-m-d')
+            ])
             ->orderBy('day DESC');
     }
 
@@ -3018,8 +3022,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'user_id' => $this->id
         ])
             ->andWhere([
-            'DATE(`day`)' => date('Y-m-d')
-        ])
+                'DATE(`day`)' => date('Y-m-d')
+            ])
             ->one();
 
         if ($attendance != null) {
@@ -3097,10 +3101,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             'user_id' => $this->id
         ])
             ->andWhere([
-            '!=',
-            'user_id',
-            \Yii::$app->user->identity->id
-        ])
+                '!=',
+                'user_id',
+                \Yii::$app->user->identity->id
+            ])
             ->orderBy('id DESC')
             ->one();
         if ($goal) {
@@ -3168,8 +3172,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         }
         return $d->getUsers()
             ->andWhere([
-            'u.id' => $id
-        ])
+                'u.id' => $id
+            ])
             ->cache()
             ->count();
     }
@@ -3426,11 +3430,11 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             ->cache()
             ->joinWith('role as r')
             ->andWhere([
-            'between',
-            'r.rank_id',
-            $l,
-            $h
-        ])
+                'between',
+                'r.rank_id',
+                $l,
+                $h
+            ])
             ->orderBy('full_name ASC');
 
         return $query;
@@ -3439,6 +3443,15 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     public function afterSave($insert, $changedAttributes)
     {
         Yii::$app->cache->flush();
+
+        if (Yii::$app->has('xsHelperUser')) {
+            $payload = [
+                'emp_code'   => "{$this->id}",
+                'full_name'       => trim($this->full_name ?: ($this->first_name . ' ' . $this->last_name)),
+                'state_id'   => $this->state_id
+            ];
+            Yii::$app->xsHelperUser->saveUser($payload);
+        }
 
         parent::afterSave($insert, $changedAttributes);
     }
@@ -3472,8 +3485,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         if (\Yii::$app instanceof \yii\web\Application) {
 
             switch ($this->state_id) {
-                case self::STATE_DELETED:
-                    {
+                case self::STATE_DELETED: {
                         $list = $this->getTranaferList();
                         $count = array_sum(array_values($list));
                         if ($count) {
@@ -3572,16 +3584,16 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
     {
         $goal = ReviewGoal::find()->cache()
             ->where([
-            'user_id' => $this->id
-        ])
+                'user_id' => $this->id
+            ])
             ->orderBy('id DESC')
             ->one();
         if ($goal) {
             $feedback = Feedback::find()->cache()
                 ->Where([
-                'goal_id' => $goal->id,
-                'state_id' => Feedback::STATE_COMPLETED
-            ])
+                    'goal_id' => $goal->id,
+                    'state_id' => Feedback::STATE_COMPLETED
+                ])
                 ->orderBy('id DESC')
                 ->one();
             if ($feedback) {
@@ -3628,8 +3640,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return TargetGoal::find()->alias('g')
             ->joinWith('userData.userData as u')
             ->where([
-            'u.id' => $this->id
-        ]);
+                'u.id' => $this->id
+            ]);
     }
 
     /**
@@ -3644,8 +3656,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $query->select('u.id')
         ])
             ->andWhere([
-            'state_id' => ProjectStatus::STATE_SUBMITTED
-        ]);
+                'state_id' => ProjectStatus::STATE_SUBMITTED
+            ]);
     }
 
     /**
@@ -3738,10 +3750,10 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return User::find()->alias('u')
             ->joinWith('role as r')
             ->where([
-            '>=',
-            'r.rank_id',
-            User::hasRankGreaterThan(10)
-        ])
+                '>=',
+                'r.rank_id',
+                User::hasRankGreaterThan(10)
+            ])
             ->one();
     }
 
