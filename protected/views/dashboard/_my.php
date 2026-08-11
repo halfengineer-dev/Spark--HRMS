@@ -1,4 +1,5 @@
 <?php
+
 use app\base\TBaseDashBox;
 use app\modules\attendance\models\LeaveRequest;
 use app\modules\helpdesk\models\Ticket;
@@ -53,5 +54,3 @@ echo TBaseDashBox::widget([
         ]
     ]
 ]);
-
-?>

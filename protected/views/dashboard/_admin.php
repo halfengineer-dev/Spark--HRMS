@@ -1,4 +1,5 @@
 <?php
+
 use app\base\TBaseDashBox;
 use app\models\EmailQueue;
 use app\modules\logger\models\Log;
@@ -48,5 +49,3 @@ echo TBaseDashBox::widget([
         ]
     ]
 ]);
-
-?>
