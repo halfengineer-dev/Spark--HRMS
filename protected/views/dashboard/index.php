@@ -47,7 +47,7 @@ if ($hour < 12) {
                 <div class="col-lg-7 col-md-12 text-lg-right">
                     <div class="d-flex align-items-center justify-content-lg-end flex-wrap gap-2">
                         <span class="text-white-70 small font-weight-bold text-uppercase mr-2 letter-spacing-1">Quick Actions:</span>
-                        <a href="<?= Url::toRoute('/pms/task/add') ?>" class="btn btn-quick-action btn-task">
+                        <a href="<?= Url::toRoute('/pms/project/my') ?>" class="btn btn-quick-action btn-task">
                             <i class="fa fa-plus-circle mr-1"></i> Create Task
                         </a>
                         <a href="<?= Url::toRoute('/user-status/add') ?>" class="btn btn-quick-action btn-status">
