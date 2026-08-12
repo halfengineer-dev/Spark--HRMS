@@ -63,16 +63,16 @@ class XsSyncController extends TConsoleController
         }
 
         try {
-            $response           = $request->send();
-            $this->lastResponse = $response->getContent();
+            $response = $request->send();
+            $content  = $response->getContent();
 
             if ($response->isOk) {
-                self::log("Response Status: " . $response->getStatusCode() . " content: " . $this->lastResponse);
+                self::log("Response Status: " . $response->getStatusCode() . " content: " . $content);
                 return true;
             }
 
-            self::error("Response Error: " . $response->getStatusCode() . " content: " . $this->lastResponse);
-            return $this->lastResponse;
+            self::error("Response Error: " . $response->getStatusCode() . " content: " . $content);
+            return $content;
         } catch (Exception $e) {
             self::error('apiRequest failed [' . $endpoint . ']: ' . $e->getMessage());
             return $e->getMessage();
@@ -101,19 +101,25 @@ class XsSyncController extends TConsoleController
 
         $success = 0;
         $failed  = 0;
-
+        $settingsForm = new SettingsForm();
         foreach ($query->each() as $index => $user) {
             /** @var User $user */
             $fullName = trim($user->full_name ?: ($user->first_name . ' ' . $user->last_name));
 
             if ($user->state_id == User::STATE_DELETED) {
-                $result = $this->apiRequest('/api/employee/delete?emp_code=' . urlencode($user->id));
+                $deleteUrl = '/api/employee/delete?emp_code=' . urlencode($user->id);
+                if (!empty($settingsForm->xs_company_id)) {
+                    $deleteUrl .= '&company_id=' . urlencode($settingsForm->xs_company_id);
+                }
+                $result = $this->apiRequest($deleteUrl);
             } else {
                 $payload = [
                     'emp_code'    => (string) $user->id,
                     'full_name'   => $fullName,
-                    'state_id'    => $user->state_id
+                    'state_id'    => $user->state_id,
+                    'company_id'    => $settingsForm->xs_company_id
                 ];
+
                 $result = $this->apiRequest('/api/employee/add', $payload);
             }
 
