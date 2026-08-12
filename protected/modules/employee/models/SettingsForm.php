@@ -28,6 +28,10 @@ class SettingsForm extends SettingsFormCommon
 
     public $updatePermission = 0;
 
+    public $xs_url = 'https://xs.jisecure.com/';
+
+    public $xs_key = '';
+
     /**
      *
      * @return array the validation rules.
@@ -56,6 +60,19 @@ class SettingsForm extends SettingsFormCommon
                     'insurance_cost_per_card',
                 ],
                 'integer'
+            ],
+            [
+                [
+                    'xs_url',
+                    'xs_key'
+                ],
+                'string'
+            ],
+            [
+                [
+                    'xs_url'
+                ],
+                'url'
             ]
         ]);
     }
@@ -68,7 +85,9 @@ class SettingsForm extends SettingsFormCommon
     {
         return TArrayHelper::merge(parent::attributeLabels(), [
             'imageUploadPermission' => \yii::t('app', 'Image Upload Permission to all users'),
-            'updatePermission' => \yii::t('app', 'Profile Update Permission to all users')
+            'updatePermission' => \yii::t('app', 'Profile Update Permission to all users'),
+            'xs_url' => \yii::t('app', 'XS Server URL'),
+            'xs_key' => \yii::t('app', 'XS Server Key/Token')
         ]);
     }
 }

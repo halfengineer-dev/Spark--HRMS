@@ -72,7 +72,6 @@ class DefaultController extends TController
             }
         }
         return $this->render('settings', [
-
             'model' => $model
         ]);
     }
