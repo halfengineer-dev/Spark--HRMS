@@ -32,3 +32,4 @@ add below code in web.php file, located at *protected/config/web.php*
 // commands
  - employee/profile/probation-complete (Sync probation for user on complete)
  - employee/profile/hris-to-employee (Migrate claim,fine,wfh,benefit data from hris to employees)
+ - employee/xs-sync/users [state] (Sync users to XS remote server. e.g. php console.php employee/xs-sync/users  1)

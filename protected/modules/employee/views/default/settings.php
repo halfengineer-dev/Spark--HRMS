@@ -86,6 +86,24 @@ echo $form->field($model, 'insurance_cost_per_card')->textInput([
 ?>
 </div>
 			</div>
+			<div class="row justify-content-center">
+				<div class="col-xl-4 col-lg-6 col-md-6 ">
+<?php
+echo $form->field($model, 'xs_url')->textInput([
+    'onchange' => 'this.form.submit()'
+]);
+?>
+</div>
+			</div>
+			<div class="row justify-content-center">
+				<div class="col-xl-4 col-lg-6 col-md-6 ">
+<?php
+echo $form->field($model, 'xs_key')->textInput([
+    'onchange' => 'this.form.submit()'
+]);
+?>
+</div>
+			</div>
  <?php TActiveForm::end(); ?>
 		
 		<!-- settings -->
