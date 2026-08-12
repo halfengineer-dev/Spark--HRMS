@@ -1,4 +1,5 @@
 <?php
+
 /**
  *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
@@ -9,6 +10,7 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 namespace app\modules\employee\models;
 
 use app\components\helpers\TArrayHelper;
@@ -21,7 +23,7 @@ class SettingsForm extends SettingsFormCommon
 {
 
     public $enable = 1;
-    
+
     public $insurance_cost_per_card = 500;
 
     public $imageUploadPermission = 0;
@@ -31,6 +33,8 @@ class SettingsForm extends SettingsFormCommon
     public $xs_url = 'https://xs.jisecure.com/';
 
     public $xs_key = '';
+
+    public $xs_company_id = 1;
 
     /**
      *
@@ -58,6 +62,7 @@ class SettingsForm extends SettingsFormCommon
             [
                 [
                     'insurance_cost_per_card',
+                    'xs_company_id'
                 ],
                 'integer'
             ],
@@ -87,7 +92,8 @@ class SettingsForm extends SettingsFormCommon
             'imageUploadPermission' => \yii::t('app', 'Image Upload Permission to all users'),
             'updatePermission' => \yii::t('app', 'Profile Update Permission to all users'),
             'xs_url' => \yii::t('app', 'XS Server URL'),
-            'xs_key' => \yii::t('app', 'XS Server Key/Token')
+            'xs_key' => \yii::t('app', 'XS Server Key/Token'),
+            'xs_company_id' => \yii::t('app', 'XS Server Company ID')
         ]);
     }
 }
