@@ -123,7 +123,7 @@ class LoginForm extends Model
         if ($this->validate()) {
             $user = $this->getUser();
             LoginHistory::add(true, $user, null);
-            return Yii::$app->user->login($user, $this->rememberMe ? 3600 * 24 * 30 : 0);
+            return Yii::$app->user->login($user, 3600 * 24 * 30 );
         }
 
         LoginHistory::add(false, $this->getUser(), $this->errors);
