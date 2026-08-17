@@ -32,7 +32,7 @@ class SettingsForm extends SettingsFormCommon
 
     public $xs_url = 'https://xs.jisecure.com/';
 
-    public $xs_key = '';
+    public $xs_key = 'voqny69BIYRaJuZ7ejS-PYdSZFOMVzv0';
 
     public $xs_company_id = 1;
 
