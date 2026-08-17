@@ -43,7 +43,20 @@ class XsSyncController extends TConsoleController
     private function apiRequest(string $endpoint, array $data = [], string $method = 'POST')
     {
         $settingsForm = new SettingsForm();
-        $url = rtrim($settingsForm->xs_url, '/') . $endpoint;
+
+        $xsUrl = \Yii::$app->settings->getValue('xs_url', null, 'employee');
+        if (empty($xsUrl) && \Yii::$app->has('xsHelperUser')) {
+            $xsUrl = \Yii::$app->xsHelperUser->server_endpoint;
+        }
+        $xsUrl = $xsUrl ?: $settingsForm->xs_url;
+
+        $xsKey = \Yii::$app->settings->getValue('xs_key', null, 'employee');
+        if (empty($xsKey) && \Yii::$app->has('xsHelperUser')) {
+            $xsKey = \Yii::$app->xsHelperUser->server_key;
+        }
+        $xsKey = $xsKey ?: $settingsForm->xs_key;
+
+        $url = rtrim($xsUrl, '/') . $endpoint;
 
         self::log("Sending Request to {$url} with method {$method}");
 
@@ -54,8 +67,8 @@ class XsSyncController extends TConsoleController
             ->setUrl($url)
             ->setOptions(['timeout' => 60, 'connectTimeout' => 20]);
 
-        if ($settingsForm->xs_key) {
-            $request->headers->set('Authorization', 'Bearer ' . $settingsForm->xs_key);
+        if ($xsKey) {
+            $request->headers->set('Authorization', 'Bearer ' . $xsKey);
         }
 
         if (! empty($data)) {
