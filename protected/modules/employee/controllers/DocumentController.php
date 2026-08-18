@@ -1,4 +1,5 @@
 <?php
+
 /**
  *
  *@copyright : ToXSL Technologies Pvt. Ltd. < www.toxsl.com >
@@ -9,6 +10,7 @@
  * the property of ToXSL Technologies Pvt. Ltd. and its partners.
  * Unauthorized copying of this file, via any medium is strictly prohibited.
  */
+
 namespace app\modules\employee\controllers;
 
 use app\components\TActiveForm;
@@ -153,7 +155,7 @@ class DocumentController extends TController
         return $this->render('select', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'id' => $id
+            'employee' => $employee
         ]);
     }
 
@@ -192,6 +194,9 @@ class DocumentController extends TController
         }
         $model->employee_id = $employee->id;
         $model->type_id = $t;
+        if (! empty($employee->company_id)) {
+            $model->company_id = $employee->company_id;
+        }
 
         $model->checkRelatedData([
             'created_by_id' => User::class,
@@ -199,11 +204,19 @@ class DocumentController extends TController
         ]);
         $post = \yii::$app->request->post();
         if (\yii::$app->request->isAjax && $model->load($post)) {
+            $model->employee_id = $employee->id;
+            if (empty($model->company_id) && ! empty($employee->company_id)) {
+                $model->company_id = $employee->company_id;
+            }
             \yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             return TActiveForm::validate($model);
         }
         $model->updateContent();
         if ($model->load($post)) {
+            $model->employee_id = $employee->id;
+            if (empty($model->company_id) && ! empty($employee->company_id)) {
+                $model->company_id = $employee->company_id;
+            }
             $model->title = $model->type . '-' . $employee->full_name;
 
             // setting Test in content because content cannot be blank
@@ -267,8 +280,8 @@ class DocumentController extends TController
 
         $goal = $employee->getMyReviewGoals()
             ->andWhere([
-            'state_id' => Goal::STATE_DEFINED
-        ])
+                'state_id' => Goal::STATE_DEFINED
+            ])
             ->orderBy('id DESC')
             ->one();
 
@@ -431,8 +444,7 @@ class DocumentController extends TController
     {
         switch (\Yii::$app->controller->action->id) {
 
-            case 'add':
-                {
+            case 'add': {
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -443,8 +455,7 @@ class DocumentController extends TController
                     ];
                 }
                 break;
-            case 'index':
-                {
+            case 'index': {
                     /*
                      * $this->menu['add'] = [
                      * 'label' => '<span class="glyphicon glyphicon-plus"></span>',
@@ -468,8 +479,7 @@ class DocumentController extends TController
                     ];
                 }
                 break;
-            case 'update':
-                {
+            case 'update': {
                     $this->menu['add'] = [
                         'label' => '<span class="glyphicon glyphicon-plus"></span>',
                         'title' => Yii::t('app', 'add'),
@@ -488,8 +498,7 @@ class DocumentController extends TController
                     ];
                 }
                 break;
-            case 'clone':
-                {
+            case 'clone': {
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
@@ -502,8 +511,7 @@ class DocumentController extends TController
                 break;
 
             default:
-            case 'view':
-                {
+            case 'view': {
                     $this->menu['index'] = [
                         'label' => '<span class="glyphicon glyphicon-list"></span>',
                         'title' => Yii::t('app', 'Manage'),
