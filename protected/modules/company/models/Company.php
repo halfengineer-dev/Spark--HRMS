@@ -56,7 +56,7 @@ class Company extends \app\components\TActiveRecord
 
     public function __toString()
     {
-        return (string) $this->title;
+        return (string) $this->legal_name ?? $this->title;
     }
 
     const STATE_INACTIVE = 0;
