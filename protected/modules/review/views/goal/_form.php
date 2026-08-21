@@ -59,7 +59,7 @@ use yii\helpers\Html;
                     ],
                     'clientOptions' => [
                         'minDate' => date('Y-m-d', strtotime($model->isNewRecord ? '-1 month':'-13 months')),
-                        'maxDate' => date('Y-m-d', strtotime('+1 years')),
+                        'maxDate' => date('Y-m-d', strtotime('+15 months')),
                         'changeMonth' => true,
                         'changeYear' => true
                     ]
