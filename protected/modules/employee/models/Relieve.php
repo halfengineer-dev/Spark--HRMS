@@ -245,7 +245,7 @@ class Relieve extends \app\components\TActiveRecord
             [
                 'submit_date',
                 function ($attribute, $params, $validator) {
-                    if ($this->isNewRecord && ($this->$attribute > date('Y-m-d', strtotime('+32 days')) || $this->$attribute < date('Y-m-d', strtotime('-32 days')))) {
+                    if ($this->isNewRecord && (strtotime($this->$attribute) >  strtotime('+7 days') || strtotime($this->$attribute) <  strtotime('-32 days'))) {
                         $this->addError($attribute, 'Please enter valid submit date');
                     }
                 }
