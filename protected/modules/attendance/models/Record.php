@@ -931,7 +931,7 @@ class Record extends \app\components\TActiveRecord
             self::log('Self edit not allowed');
             return false;
         }
-        if ($this->user->type_id == Yii::$app->user->type_id) {
+        if ($this->user->type_id == Yii::$app->user->identity->type_id) {
             self::log('Self department edit not allowed');
             return false;
         }
