@@ -135,7 +135,7 @@ class XsSyncController extends TConsoleController
                     'full_name'   => $fullName,
                     'state_id'    => $user->state_id,
                     'company_id'  => $xsCompanyId,
-                    'image_url'   => $user->getImageUrl()
+                    'image_url'   => $user->getImageAbsoluteUrl()
                 ];
 
                 $result = $this->apiRequest('/api/employee/add', $payload);
