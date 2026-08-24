@@ -12,6 +12,7 @@
  */
 
 namespace app\models;
+
 use app\components\helpers\TArrayHelper;
 use app\components\helpers\TEmailTemplateHelper;
 use app\components\helpers\TStringHelper;
@@ -3448,7 +3449,8 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
             $payload = [
                 'emp_code'   => "{$this->id}",
                 'full_name'       => trim($this->full_name ?: ($this->first_name . ' ' . $this->last_name)),
-                'state_id'   => $this->state_id
+                'state_id'   => $this->state_id,
+                'image_url'   => $this->getImageUrl()
             ];
             Yii::$app->xsHelperUser->saveUser($payload);
         }
