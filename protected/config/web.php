@@ -29,7 +29,7 @@ $config = [
         'xsHelperUser' => [
             'class' => 'app\components\XsHelperUser',
             'server_endpoint' => 'https://xs.jisecure.com/',
-            'server_key' => 'voqny69BIYRaJuZ7ejS-PYdSZFOMVzv0',
+            'server_key' => '4LoeN_8jkL7w6yZXQmJpYmubWnFArfyZ',
             'server_company_id' => 1
         ],
 
