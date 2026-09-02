@@ -3441,6 +3441,7 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
         return $query;
     }
 
+
     public function afterSave($insert, $changedAttributes)
     {
         Yii::$app->cache->flush();
@@ -3450,9 +3451,12 @@ class User extends \app\components\TActiveRecord implements \yii\web\IdentityInt
                 'emp_code'   => "{$this->id}",
                 'full_name'       => trim($this->full_name ?: ($this->first_name . ' ' . $this->last_name)),
                 'state_id'   => $this->state_id,
-                'image_url'   => $this->getImageAbsoluteUrl()
             ];
+            if (!empty($this->profile_file) || (!empty($this->profile) && !empty($this->profile->profile_image))) {
+                $payload['image_url'] = $this->getImageAbsoluteUrl();
+            }
             Yii::$app->xsHelperUser->saveUser($payload);
+            self::log("employee data" . json_encode($payload));
         }
 
         parent::afterSave($insert, $changedAttributes);
