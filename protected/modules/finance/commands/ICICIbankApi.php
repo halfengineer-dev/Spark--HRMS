@@ -26,7 +26,7 @@ class ICICIbankApi extends Component
     public $modeUAT = 0;
 
     public $apikey = [
-        'a9803f761bd34b8d877350561fac4a75', // prod
+        '7VDKzPgZsuZ5R3isOaJ084rI7JCVV29c',//'a9803f761bd34b8d877350561fac4a75', // prod
         'a94887ad0abb4d24b915d7932eb90663' // UAT
     ];
 
