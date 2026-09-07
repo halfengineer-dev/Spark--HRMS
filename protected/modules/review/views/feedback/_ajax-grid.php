@@ -24,7 +24,7 @@ use yii\widgets\Pjax;
             [
                 'attribute' => 'manager_id',
                 'format' => 'raw',
-                'visible' => User::isAdmin(),
+               // 'visible' => User::isAdmin(),
                 'value' => function ($data) {
                     return $data->getRelatedDataLink('manager_id');
                 }
@@ -33,7 +33,7 @@ use yii\widgets\Pjax;
                 'attribute' => 'state_id',
                 'format' => 'raw',
                 'filter' => isset($searchModel) ? $searchModel->getStateOptions() : null,
-                'visible' => User::isAdmin(),
+               // 'visible' => User::isAdmin(),
                 'value' => function ($data) {
                     return $data->getStateBadge();
                 }
