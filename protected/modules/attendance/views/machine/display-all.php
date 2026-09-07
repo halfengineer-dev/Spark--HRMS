@@ -84,6 +84,7 @@ $this->context->endPanel(0, 1);
 
 echo MqttClientWidget::widget([
     'events' => $events,
+    'mqttInfo' => Yii::$app->mqtt->asJson(true),
     'pjax' => '#display'
 ])?>
 
