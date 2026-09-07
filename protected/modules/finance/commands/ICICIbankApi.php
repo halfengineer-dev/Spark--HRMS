@@ -50,9 +50,7 @@ class ICICIbankApi extends Component
     {
         parent::init();
 
-        if (YII_ENV == 'dev') {
-            $this->modeUAT = 1;
-        }
+       
 
         $this->params = array_merge($this->default_params, $this->params);
 
